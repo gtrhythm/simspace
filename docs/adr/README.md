@@ -26,6 +26,9 @@
 (考虑过但没选的,以及为什么——这一节是 ADR 最有价值的部分)
 ```
 
+> **编号预留**:0017–0028 留给后续 session(design-delta 提出的建议编号),
+> 在对应 ADR 真正写出来之前**不建占位文件**,以免索引指向空链接。
+
 ## 索引
 
 | # | 标题 | 状态 | 日期 |
@@ -46,3 +49,4 @@
 | [0014](./0014-reproducibility-vs-evidence.md) | 可复现性 vs 证据:证书必须带不确定性 | Accepted | 2026-10-20 |
 | [0015](./0015-judgment-function-first-class.md) | 判定函数是一等公民(Agent 全程 coding + 自验) | Accepted | 2026-10-20 |
 | [0016](./0016-certificate-alignment.md) | 证书对齐 NASA-STD-7009B + GSN + 运行时合同;承认保真度无标尺 | Accepted | 2026-10-20 |
+| [0029](./0029-ir-field-naming-arbitration.md) | IR 顶层段的字段级裁决(两份规格并存时的唯一真源) | Accepted | 2026-10-20 |

@@ -3,7 +3,8 @@
 > 角色:设计借鉴专员。
 > 产出:**可直接执行的工单级设计增量**,不是综述。
 > 上游上下文(不要重复):`docs/research/survey-2026-10-similar-systems.md`(已有调研)、
-> `docs/DESIGN.md`(总体设计)、`docs/ARCHITECTURE_v1.md`(v1 提案)、`docs/BASELINE.md`(行为契约)、
+> `docs/DESIGN.md`(总体设计;**第二部分 §14 已给出这批顶层段的规范形状 —— 见本文 §0.4 的字段级对齐表**)、
+> `docs/ARCHITECTURE_v1.md`(v1 提案)、`docs/BASELINE.md`(行为契约)、
 > `docs/adr/0001..0016*.md`(16 条已定决策)。
 > 本文件只回答一件事:**IR 顶层段长什么样、每条增量落在哪个文件哪个函数、怎么当天验证。**
 
@@ -62,6 +63,49 @@
 > 实际在 FMI 3.0.2 里 **Terminals and Icons 是 §2.4.9**;`§2.4.2` = Attributes and Capability Flags、
 > `§2.4.3` = Physical Units(BaseUnit)—— 后两个与任务描述一致。
 > 编号依据 `fmi/docs/2_4_common_schema.adoc` 的 `====` 标题顺序(156/274/328/584/779/842/865/1672/1857/2307)。
+
+### 0.4 与 `docs/DESIGN.md` 第二部分 §14 的对齐(必读)
+
+**本文件写作期间,`docs/DESIGN.md` 被并发升格(commit `6b039ca`,1500 行,两部 + 附录 A–G),
+其第二部分 §14「模型 IR 规范(v1)」已经给出了这批顶层段的规范形状。**
+
+⇒ **本文件不是 §14 的替代品,而是它的"可执行细化"**:§14 说"要有什么",本文件说
+"落在哪个文件的哪个函数、字段叫什么类型、默认关闭怎么证明逐位一致、当天怎么验"。
+
+**但两边的字段名有若干出入(尤其是 `channels` / `port` / `library` / `coupling` 四处)。
+凡本文件 JSON 片段与 §14 不一致之处,以本表为准;本表未列出的字段视为两方一致。**
+
+| 段 / 字段 | DESIGN.md §14(现行) | 本文件原写法 | 裁决建议(需 ADR-0029 落定) |
+|---|---|---|---|
+| `space.rules.laws` 枚举 | `friction: coulomb/none/viscous`;`contact: penalty/speculative`;`integrator: semi_implicit_euler/explicit_euler` | 同,但 `integrator` 多 `rk4`、`friction` 多 `custom` | 采纳 §14 枚举;**增补 `rk4`**;`custom` 只能指向已注册律 id(封闭) |
+| `space.rules.dims` | 有(`2`/`3`) | 未提 | 采纳 §14 |
+| `space.rules.overrides` | 无 | 有(按 relation id 局部覆盖) | **本文件增量 1 独有** → 采纳 |
+| `space.rules.conservation` 缺省 | `momentum: enforce` | `monitor` | 采纳 §14 的缺省 |
+| `entities[].channels[]` 字段名 | `name`/`unit`/`init`/`domain`/`evolves_by`/`affects` | `id`/`dim`/`init`/`min`+`max`/`rate` | **统一到 §14 的 `name`/`unit`/`domain`/`evolves_by`/`affects`**;本文件另加 `rate`(fast/slow) |
+| `relations[].port` 形状 | **字典**:`{port_name: {quantity, direction, matching}}` | 数组:`[{name, quantity, direction, match}]` | **采纳 §14 的字典形**(顺序无歧义、便于 diff) |
+| `relations[].ports[].matching` | `matching`(默认按 quantity + direction) | `match`(`plug`/`bus`/`sequence`/`none`,抄 FMI) | 采纳 §14 的 `matching`;取值并集 = §14 默认 `by_quantity` + FMI 四规则名 |
+| `library[].id` / 版本 | `id` + 独立 `version` 字段 | `id` 内嵌 `@v2` | 采纳 §14(`id` + `version`);`uses[].fragment` 用 `lib.spur_gear@1.2.0` 引用 |
+| `library[].params` | 直接给值 `{"ratio": "-0.5"}` | 给带域的表 `{"ratio": {dim,min,max}}` | **两者都要**:库侧给域(schema),`uses` 侧给值(实例化) |
+| `library[].interface` | 无(用 `provides`) | `interface.{inputs,outputs}` | 采纳 §14 的 `provides`;`interface` 属"接口契约"阶段,本期不做 |
+| `library[].variants` | 无 | 有(`{lumped:{impl,tier}, detailed:{...}}`) | **本文件增量 3 独有**;与 §14 `class.impl_pref` 职责重叠 → 需裁决 |
+| `uses[].prefix` | 无(`as` 即前缀) | 有(`prefix` 必填) | 采纳 §14:`as` 即命名空间前缀;`prefix` 可选(默认 = `as + "/"`),显式给才允许改名 |
+| `uses[].variant` / `uses[].bind` | `bind` 有;`variant` 无 | `variant` 有;`bind` 无 | **两者都要**:`bind` 端口绑定(§14)+ `variant` 变体(本文件) |
+| `defaults` / `class` | `defaults` 扁平;`class` 独立段 `{id, overrides, impl_pref}`;元素上 `class` 引用 | `defaults` 分层;`class` 只作元素上的字符串 | 采纳 §14:`defaults` 扁平 + `class` 独立段;元素上写 `"class": "<id>"` |
+| `partitions[].solver` | 字符串 `"builtin:planar"` | 对象 `{kind, engine}` | 采纳 §14 字符串;但**将来拆出 `kind`** 以便 `remote:`/`offline:` |
+| `coupling.scheme` | `sequential-explicit` 等 | preCICE 原名 `serial-explicit` | **采纳 §14**,但需注明 `sequential` 是 `serial` 的别名(preCICE 原名是 `serial-explicit`) |
+| `coupling.macro_step` | `macro_step` | `time_window` | 采纳 §14 的 `macro_step`(preCICE 原名 `time-window-size`) |
+| `coupling.exchanges[]` | `from`/`to`/`relation`/`port`/`unit`/`direction`/`relaxation` | `id`/`from`/`to`/`relation`/`ports[]`/`substeps`/`initialize` | 合并:`ports[]`(多量,仿 preCICE `data` 可多)+ 保留 `relaxation` + 加 `substeps`/`initialize` |
+| `coupling.convergence` | 对象 `{relative, absolute}` | 数组 `[{data, measure, limit, suffices, strict}]` | **采纳本文件**(preCICE 就是按量分开的数组);§14 的对象形作简写糖 |
+| `coupling.max_iter` / `acceleration` | `max_iter`;`acceleration` 字符串 | `max_iterations`;`acceleration: {kind, initial_relaxation}` | 采纳 §14 命名;`initial_relaxation` 另设 `acceleration_options` |
+| `coupling.determinism` | `{seed, reproducible}` | 无 | 采纳 §14(ADR-0011 已要求种子进 `assumptions`) |
+| `coupling.on_failure` | 无 | 有(`action`/`return_last_successful_time`/`fallback`) | **本文件增量 7 独有**(对齐 FMI earlyReturn)→ 采纳 |
+| `partitions[].rate` | 无 | 有(int) | **本文件增量 6 独有** → 采纳 |
+| `quantities` 顶层词表 | 无(§14 的 `port.quantity` 是裸字符串) | 有 | **本文件增量 9 独有**:裸字符串无法校验"同名不同义" → 采纳词表,但**词表可选**(缺失时退化为"字符串相等即匹配") |
+| `unit_exports` | §17.2「对外单位交换格式」有 | 有 | 对齐 §17.2 |
+
+> ⚠️ **三条硬约束仍然成立**(§14 也遵守):
+> (1) 所有新段**可选**,缺省 = 逐位一致;(2) `containment` / `partitions` / `uses` 是**第二种边**,
+> 不参与实现晶格;(3) 未知顶层段 → L1 报错(§14.10),**不静默忽略**。
 
 ---
 
@@ -367,8 +411,10 @@
   - **Modelica `package`**:`chapters/packages.tex:20`:"Modelica defines a method for locating a package
     by providing a standard mapping of package names to storage places, typically file or directory
     locations in the file system." => **包名 → 存储位置**是一等映射,可被工具解析。
-  - **Modelica `short class definition`**:`chapters/inheritance.tex:694` —— 一行式类定义
-    (`replaceable model NonlinearResistor = Resistor(R=100);`)是库条目的最小写法。
+  - **Modelica `short class definition`**:`chapters/inheritance.tex:933` —— 一行式类定义
+    (`replaceable model NonlinearResistor = Resistor(R=100);`)是库条目的最小写法;
+    其语义定义见 `chapters/inheritance.tex:694`("the redeclare of classes uses the short-class-definition
+    construct, which is a special case of normal class definitions")。
 
 - **我们的落点**
   - `kernel/simspace/ir.py`:新增顶层段 `library`(数组)和 `uses`(数组);
@@ -1033,7 +1079,19 @@
     `chapters/functions.tex:8`:函数的体是"algorithm section"或"external function specifier";
     外部函数的参数只能是"component references、标量常量表达式、数组的 size"
     (`chapters/functions.tex` 的 external function interface 段,约 :1842 起)=> **律的体不能闭包、不能任意回调**。
-  - **preCICE**:`Impl` 的 `provides` 字段把"这个实现能产出哪些可观测量"写成**声明**。
+  - **Genesis 的真实先例(带历史的内部状态确实存在)**: `genesis/engine/states/entities.py` 的
+    `MPMEntityState` 里带 `_C`(变形梯度)、`_F`、`_Jp`(塑性积分)—— 这正是 ADR-0013 说的 `z`:
+    **有历史、改变材料本身、不能当几何量**。
+    但它们是**硬编码在 Python 类里的**(按实体 kind 写死),**不是声明式的**,也没有单位声明、没有值域、
+    不能被用户引用 ⇒ **"内部状态是真实需求"有先例,"内部状态的声明式载体"是空白**。
+    另外 `genesis/engine/states/solvers.py` 的 `SolverCheckpoint` 用 `DataKind` 区分
+    "**必须 checkpoint 的状态**"与"**可重算的状态**"
+    (docstring:"A trajectory frame may hold the state alone, and writing it back recomputes what it leaves out.")
+    => **"哪些状态必须存、哪些能重算"这个问题被真实实现区分过**,我们的通道也要回答它
+    (本期用 `rate: fast/slow` + "慢通道按宏步积分"近似回答,精确版留给 ADR-0025)。
+  - **我们已有的先例**:`kernel/simspace/registry.py:52` 的 `Impl.provides` 把
+    "这个实现能产出哪些可观测量"写成**声明** —— 这是"产出物声明化"的既有范式,
+    通道只是同一范式在**状态**侧的对称物。
   - **调研结论(已在本项目调研里,此处只引用不重复)**:`survey-2026-10-similar-systems.md` §3.7 结论 ——
     **"带历史的内部状态变量"没有任何标准把它提升为一等可交换对象**;
     在 FMI 里,损伤变量只是 FMU 内部的连续状态,跨分区只能当普通 output 传,语义要自己约定。
@@ -1146,7 +1204,8 @@
       member names and order, or high level restrictions for connections."
       示例:`Modelica.Mechanics.Translational.Interfaces.Flange_a`。
     * `matchingRule`(:2025-2069):"`matchingRule` describes the rules for variable matching in a connection
-      of terminals";"When connecting two terminals, each terminal's `matchingRule` is evaluated independently
+      of terminals";"there are four predefined matching rules: `plug`, `bus`, `sequence`, and `none`";
+      "When connecting two terminals, each terminal's `matchingRule` is evaluated independently
       for that terminal";"For hierarchical (nested) terminals, matching is performed at each level according to
       the `matchingRule` of that level."
     * => **端口匹配是"逐端独立判定"的,不是"两边一样就行"**。
@@ -1200,7 +1259,7 @@
   | `relations[].ports[].name` | str | 必须是该关系类型端口表里的名字(否则 L1 报错) |
   | `relations[].ports[].quantity` | str | 必须在 `quantities` 词表内 |
   | `relations[].ports[].direction` | str | `in` / `out` / `inout` |
-  | `relations[].ports[].match` | str | `plug` / `bus`(默认 `plug`)—— 抄 FMI `matchingRule` |
+  | `relations[].ports[].match` | str | `plug` / `bus` / `sequence` / `none`(默认 `plug`)—— 抄 FMI `matchingRule` 的四个预定义规则 |
 
   **连接集 quantity 规则的实现**(抄 Modelica `connectors.tex:600-605`):
   两个关系 `r1`、`r2` 通过**共享实体**构成一个"连接集" => 它们的同名端口 quantity 必须一致。
@@ -1873,6 +1932,7 @@
 | **ADR-0026** | 端口 quantity 与连接集匹配规则 | 9、10 | quantity 是实例级、词表全局、只在连接集内比对;与量纲检查互补不重叠 |
 | **ADR-0027** | 外部后端 ABI 词汇 | 12 | 只借 DCPLib 分类法不抄字节布局;JSON over pipe |
 | **ADR-0028** | 扩展点注册表与实例隔离 | 13 | 注册表是实现目录、实例数据在 scene、全局单例被 ADR-0013 明确拒绝 |
+| **ADR-0029** | IR 顶层段字段名对齐(`DESIGN.md` §14 vs 本文件 §0.4) | 1–9 | `channels` / `port` / `library` / `coupling` 四处字段名有出入;两边同时存在时必须有一份裁决,否则实现会各写各的 |
 
 ### 2.2 与已有 ADR **不冲突**但需要补注的(建议在原 ADR 上加一行"实现落点")
 

@@ -384,7 +384,7 @@ https://precice.org/docs/configuration/xml-reference/
 适配器覆盖 CalculiX / OpenFOAM / SU2 / code_aster / deal.II / FEniCS / Dune / DuMuX / Nutils / gismo
 https://precice.org/docs/adapters/overview/
 另:**mosaik**(Python 场景 API,声明式拓扑图 + "Tiered Time" 多时间尺度)https://mosaik.readthedocs.io/en/latest/ ;
-**OpenSim**(组件+连接器+Presolve)https://github.com/opensim-org/opensim-core
+**OpenSim**(组件+连接器;⚠️ `Presolve` 在当前 opensim-core 已不存在,等价位置是 `Component::finalizeConnections`)https://github.com/opensim-org/opensim-core
 
 **退化/损伤作为内部状态变量(数值上就是"带历史的标量")**
 - 内部变量理论本体:Bammann 1984 https://doi.org/10.1016/0020-7225(84)90105-8 ;
