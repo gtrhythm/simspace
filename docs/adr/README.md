@@ -43,3 +43,4 @@
 | [0011](./0011-vocabulary-library-linker.md) | 词汇/库/链接器三分 + 分区共仿真 | Accepted | 2026-10-20 |
 | [0012](./0012-primitives-and-laws.md) | 基元层(状态/作用/账本)与定律层;退化的处理 | Accepted | 2026-10-20 |
 | [0013](./0013-open-state-and-laws.md) | 开放状态通道 + 律是一等公民(空间的第一性原理) | Accepted | 2026-10-20 |
+| [0014](./0014-reproducibility-vs-evidence.md) | 可复现性 vs 证据:证书必须带不确定性 | Accepted | 2026-10-20 |

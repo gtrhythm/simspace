@@ -105,7 +105,7 @@
 | `mani-skill/ManiSkill` | 3.4k | GPU 并行操作基准 |
 | `mujocolab/mjlab` | 3.2k | Isaac Lab API + MuJoCo-Warp |
 | `google-deepmind/mujoco_warp` | 1.6k | MuJoCo 的 GPU 版 |
-| Genesis 生态(`genesis-nyx` ⭐141、`genesis_docker` ⭐53) | — | 统一多引擎的"元引擎" |
+| Genesis 生态(`genesis-nyx` ⭐141、`genesis_docker` ⭐53) | — | ⚠️ 网上流传的"统一 43+ 物理引擎"**在现行文档里查不到**(现为 8 个求解器类)⇒ 该说法【已过时/存疑】 |
 | `severian42/Proteus-The-Genesis-LLM` | ⭐25 | ★ **"LLM + Genesis"实验平台** —— 与我们的定位最接近的公开尝试之一 |
 
 ### 2.4 Modelica 协会的"配套件"—— 四个与我们几乎一一对应的标准/实践
@@ -126,7 +126,60 @@
 
 ## 3. 四路调研结论
 
-(待 agent 报告汇总;每条带 URL。)
+(调研线 D 见下;A/B/C 待补。)
+### 3.4 面向 Agent 的仿真 + 证据(调研线 D)
+
+**核心结论**:**没有任何系统做到"Agent 反复提问物理工程问题 → 每次回答都带可复核证据(数值+阈值+裕度+见证点+假设+归因)"**。
+引擎层已经"够好"且被 NVIDIA / DeepMind / Genesis 占满;缺的是**跨引擎统一的"证据语义层"** ——
+把求解器诊断量(接触力、残差、关节力矩)提升为**带容差声明、可复算、可溯源**的判定对象。
+
+**三个最接近的公开尝试**
+| 项目 | 形态 | 距离 |
+|---|---|---|
+| `robowright` (github.com/JeremiahM37/robowright,0★,pre-alpha) | ★ Playwright 式的机器人测试:`expect(scene["cube"]).to_be_at_rest()`,断言自动重试直到物理追上;失败留下**可拖拽 trace + bit-for-bit replay**;自动生成回归测试;后端 MuJoCo/PyBullet/Drake/Genesis/Isaac Sim | **几乎就是我们 A0 做的事**(断言 + 回归 + trace),但对象是机器人,没有自然语言问句层、没有阈值/裕度/归因 |
+| `newton-cli` (github.com/Terry-cyx/newton-cli,0★,pre-alpha) | agent-native CLI:**JSON recipe 即模型**(可 diff/版本化),`--json` 输出带 schema,确定性退出码 | **我们的 CLI + JSON 输出契约**的同类物,方向精准 |
+| `PowerAgentBench-SS` (arXiv 2606.18789) | 明确定义 agent 接口 / tool contract / **evidence log**,指标含 "evidence-backed recall" | 稳态电力潮流/DC 热 N-2;是 benchmark 不是服务,无物理见证点、无假设账本 |
+
+**引擎侧的可插拔性(实测)**
+| 系统 | 能否让用户写自己的求解器 | 数据模型 | 备注 |
+|---|---|---|---|
+| **Newton**(NVIDIA/Warp) | ★ **可以**:继承 `SolverBase` 自写 Warp kernel | USD + ModelBuilder | ★ 最接近"证据":**Solver Observables**(`contact_f`/`body_qdd`/`body_parent_f`/`qfrc_actuator`)—— 接触/约束级的逐步诊断,天然可映射成我们的 witness point |
+| MuJoCo / MJX | 引擎插件(actuator/sensor/passive force/SDF,C 写),**但不能替换积分器** | **MJCF XML → 编译成 `mjModel`**(真声明式 IR) | MJX-Warp **不支持自动微分**且"暂无计划" |
+| Genesis | 求解器集**固定**(Rigid/MPM/FEM/PBD/SPH/SF/Tool/Kinematic)+ Coupler(IPC/SAP);扩展点=external module/Recorder/Sensor/viewer plugin,**没有用户自写求解器** | Python 两阶段 describe→build,**无可序列化场景 IR** | 交互调试能查看**接触点/坐标系**(最原始的"见证点") |
+| Isaac Sim / Isaac Lab 3.0 | PhysX 闭源,无用户求解器 | USD Physics/PhysX schemas(声明式)+ Kit 扩展 | Isaac Lab 3.0 已多后端(Newton/OVRTX/OVPhysX/Isaac Sim) |
+| Warp | 本身就是"用户写 kernel" | 无(编程框架) | |
+| Brax | 四 pipeline 可换 | MJCF | ⚠️ **已弃用为物理引擎**(0.13 起只维护 `brax/training`) |
+
+**★ 最关键的一条实测(直接冲击我们的设计)**
+> arXiv 2610.00008:同一场景重放 1000 次产生 **584 个不同的 audit-chain 哈希**;作者的对策是**把接触物理关掉(mocap)**才得到字节级一致。
+> ⇒ **高保真接触与字节级可复现当前互斥。**
+
+这条同时解释了我们 A0 的一个既有决定(基线用"结论一致 + 数值容差"而不是"逐位一致"),
+并且意味着:**证书不能只给点值,必须带不确定性/容差声明** —— 否则"可复核"在高保真档不成立。
+(已落成 `docs/adr/0014-reproducibility-vs-evidence.md`。)
+
+**可微 ≠ 可复核**:Genesis 官方文档自述部分接触路径无梯度、SAP coupler 不传梯度、
+`requires_grad` 下禁用 hibernation、长时域梯度 "vanish or explode";
+浮点非结合性 + kernel 选择导致跨机器不可复现(arXiv 2506.09501 / 2609.25624 / 2609.17380)。
+⇒ **可微后端与"证据化证书"当前不兼容**(梯度最多当"提示",不能当"证据")。
+
+**仿真器自身的可信度(少有人做)**
+- `IcFuzz`(arXiv 2608.06088):首个 Isaac Sim fuzzing,LLM 语义阶段分割 + 多级变异 + 多臂 bandit,4 个月挖 11 个 bug
+- 变形测试:arXiv 2602.22579(VLA 机器人)、arXiv 2608.07533(MetaSpace)
+- ★ **差分测试(拿两个物理引擎互相对拍)—— 未查到专门工作**【空白】(检索到的差分测试集中在 FPGA/EDA/海洋模型)
+- 标准:ASME V&V 20-2009(CFD/传热)、V&V 10(固体力学)、V&V 40(核工业风险框架)、VVUQ 1-2022(术语)、VVUQ 50(模型生命周期)、VVUQ 60(计算物理仿真软件选型问卷)
+- 综述:https://en.wikipedia.org/wiki/Verification_and_validation_of_computer_simulation_models
+
+**与"证书"沾边的邻近工作(可借鉴)**
+- 仿真 + 断言 + 形式验证互证:arXiv 2208.05273
+- ★ **由仿真轨迹生成屏障证书(barrier certificate)**:arXiv 1804.03973
+- 仿真实验的 provenance 模式复用:arXiv 2109.06776
+- WorldSolver(arXiv 2610.08720):Execution Checks / Visual Fidelity / Physical Plausibility 三维评分
+- Symbolic Intermediaries(arXiv 2505.17607):把仿真数值轨迹转成符号表达式供 LLM 批判
+- Agent-MD(arXiv 2608.07637):显式状态记录 + provenance-aware 续跑
+- STEP AP242(ISO 10303-242):含 "Design to Manufacturing simulation" 数据交换、Kinematics、Requirements,
+  **但没有"验证证据/证书"实体类**【推断】—— 说明连标准都没把"证据"当一等公民
+
 
 ---
 
