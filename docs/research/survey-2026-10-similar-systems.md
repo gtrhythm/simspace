@@ -155,6 +155,8 @@
 
 ## 3. 四路调研结论
 
+四条线全部完成:A 多保真与证据化(§3.6)、C 可扩展物理语言(§3.5)、D Agent 用仿真(§3.4)、B 求解器 ABI 与共仿真(§3.7)。
+
 ### 3.6 多保真选档 + 证据化(调研线 A)
 
 **核心结论**:**goal-oriented 谱系与我们概念同源**(都以"为某个输出选模型"为中心),
@@ -337,6 +339,75 @@ https://docs.blender.org/api/current/
 
 
 ---
+
+### 3.7 求解器 ABI 与分区共仿真(调研线 B)
+
+**核心结论:缺的不只是一个 API 约定,而是一层独立、可移植的「耦合清单(coupling manifest)」。**
+FMI 明确声明耦合算法不在其范围内;OSI/HLA 都不解决数值耦合;只有 preCICE 的 XML 事实上做到了,
+但它绑定自己的运行时与进程模型,**不与模型文档同体**。
+
+**FMI 3.0 的关键"非目标"(逐条有据)**
+| 我们要的能力 | FMI 3.0 的实际情况 |
+|---|---|
+| 耦合拓扑 | ★ 原文:**"The co-simulation algorithm itself is not part of the FMI standard."** 耦合图是**导入器的私有配置** ⇒ 不可移植、不可版本化、不可由模型作者书写 |
+| 宏步/耦合方案 | 只有通信点 `t_i` 与通信步 `h_i`;**没有** explicit/sequential/implicit、Jacobi/GS、subiteration 上限、松弛因子、收敛判据的标准字段 |
+| 能力清单 | ★ **粒度错位**:FMI 的 capability flags 是 **API 特性级**(`canGetAndSetFMUState`/`providesDirectionalDerivatives`/`canHandleVariableCommunicationStepSize`/`mightReturnEarlyFromDoStep`/`hasEventMode`…),**不描述"此后端能表达哪些关系与 DOF 剖面"** ⇒ master 无法在运行前做拓扑合法性检查或自动降级 |
+| 超时/取消 | ★ **CS 无取消 API**(FMI 2.0 的 `fmi2CancelStep` 已删);抢占回调只在 SE 且只在**单个 FMU 内部** |
+| 确定性/随机种子 | ★ 规范**无 seed 字段、无"是否 bit-reproducible"声明** |
+| 结构化错误 | 只有 status 枚举 + `fmi3LogMessage` 文本日志 ⇒ master 无法知道"是哪个分区、哪个交换量、哪种不收敛(残差多大/迭代几次)" |
+| 进程/部署 | FMI 3.0 **删除了异步模式**,明说应交由实现者用独立进程/线程替代 ⇒ 子进程/远程/超算批处理**完全不在标准内** |
+| 分区 | 有 model partition + Clock,但 Clock 优先级**只在一个 FMU 内有效**,跨 FMU 排序由导入者负责;**不含端口/交换量/宏步/松弛语义** |
+
+**OSI(ASAM OSI,V3.8.0)与 HLA(IEEE 1516)**:OSI 定"消息内容"(自动驾驶感知:ground truth/sensor data/traffic command),
+HLA 定"时间受管的分布式联邦基础设施"(federation/RTI/时间管理)—— **都不定义端口交换语义、耦合方案、收敛/松弛**。
+⇒ **OSI 与 FMI 互补而非竞争**;HLA 是"联邦"而非"耦合"。
+https://opensimulationinterface.github.io/osi-antora-generator/asamosi/latest/specification/index.html ;https://standards.ieee.org/ieee/1516/6229/
+
+**分区耦合的数值做法(可直接引用的判据)**
+- 权威综述:Degroote et al., *Partitioned Simulation of Fluid-Structure Interaction*, Arch. Comput. Methods Eng. 2013 — https://doi.org/10.1007/s11831-013-9085-5
+- Jacobi vs Gauss-Seidel 强耦合:Matthies & Steindorf 2003 — https://doi.org/10.1016/S0045-7949(02)00409-1
+- 定点迭代 + 动态松弛:Küttler & Wall 2008 — https://doi.org/10.1007/s00466-008-0255-5
+- ★ **稳定性判据**:Lorentzon & Revstedt, *On stability and relaxation techniques for partitioned FSI*, Eng. Rep. 4(10) e12514 (2022,开放获取) — https://doi.org/10.1002/eng2.12514
+  原文要点:稳定性主要由 **mass ratio(附加质量比)** 与一个依赖**附加质量算子特征值**的结构因子决定;
+  不稳定源于结构低频柔性模态 ⇒ 需 Dirichlet–Neumann 交换 + BGS + 松弛
+- 宏步/微步多时间步:Brun et al., FEAD 2014 — https://doi.org/10.1016/j.finel.2014.04.005
+- 多速率协同仿真分类:Hafner, SIAM J. Sci. Comput. 2022 — https://doi.org/10.11128/fbs.39
+
+**★ preCICE = 事实标准(不是标准)**。它的 XML 就是完整的声明式耦合描述:
+`<coupling-scheme:serial-explicit|parallel-explicit|serial-implicit|parallel-implicit|multi>`、
+`<participants>`、`<exchange data mesh from to>`(**交换量绑定在"边"上**)、
+`<time-window-size>`(=宏步)、`<max-time-windows>`、`<max-iterations>`、
+`<relative-convergence-measure>`、`<acceleration:constant|aitken|IQN-ILS|IQN-IMVJ>`、
+`<m2n:sockets|mpi>`(进程/跨机,甚至 exchange-directory);`multi` 明确**禁止两个隐式方案组合**、循环依赖会死锁。
+https://precice.org/docs/configuration/basics/coupling/ ;https://precice.org/docs/configuration/basics/acceleration/ ;
+https://precice.org/docs/configuration/xml-reference/
+适配器覆盖 CalculiX / OpenFOAM / SU2 / code_aster / deal.II / FEniCS / Dune / DuMuX / Nutils / gismo
+https://precice.org/docs/adapters/overview/
+另:**mosaik**(Python 场景 API,声明式拓扑图 + "Tiered Time" 多时间尺度)https://mosaik.readthedocs.io/en/latest/ ;
+**OpenSim**(组件+连接器+Presolve)https://github.com/opensim-org/opensim-core
+
+**退化/损伤作为内部状态变量(数值上就是"带历史的标量")**
+- 内部变量理论本体:Bammann 1984 https://doi.org/10.1016/0020-7225(84)90105-8 ;
+  Krieg, Swearengen & Jones 1987 https://doi.org/10.1007/978-94-009-3439-9_5 ;
+  Rosakis et al. JMPS 2000(塑性功分配)https://doi.org/10.1016/S0022-5096(99)00048-4
+- ★ **慢动力学 + 内部变量**(最贴近"快慢两尺度"):Benjamin, Favrie, Lombard & Chiavassa 2017,
+  *Nonlinear waves in solids with slow dynamics: an internal-variable model* — https://doi.org/10.1098/rspa.2017.0024
+- 速率/温度历史依赖的内部状态:McDowell 1998 — https://doi.org/10.21236/ada358500
+- 损伤力学:Chaboche 1988/1993/1995 https://doi.org/10.1115/1.3173662 ;
+  Ladevèze 1995 https://doi.org/10.1007/bf00356486 ;
+  疲劳作为内部变量(CDM):Davila, Camanho & Rose 2005 https://doi.org/10.1177/0021998305046452
+- Miner 疲劳法则 1945 https://doi.org/10.1115/1.4009458 ;Archard 磨损定律 1953 https://doi.org/10.1063/1.1721448
+- 两尺度(宏观快/微观慢)耦合的数值策略:Redeker, Magnus & Eck, JCP 2013 https://doi.org/10.1016/j.jcp.2012.12.025 ;
+  preCICE "Micro Manager"(跨尺度 adaptivity + 两级并行)https://precice.org/docs/tooling/micro-manager/adaptivity/
+
+★ **关键判断(有强证据支撑)**:文献里"慢损伤分区 × 快结构分区"的耦合**全部是逐框架手写**
+(FE² 式两尺度迭代 / preCICE Micro Manager / CDM 疲劳后处理);
+**没有任何标准把"带历史的内部状态变量"提升为一等可交换对象** ——
+在 FMI 里,损伤变量只是 FMU 内部的连续状态,跨分区只能当普通 output 变量传,语义要自己约定。
+⇒ **这正是 ADR-0012/0013 想要的"开放状态通道"在工业界没有先例 ⇒ 是真空白,也是真机会。**
+
+**商业工具**:多求解器循环迭代 + 收敛控制确实有(Siemens Simcenter / SIMULIA Abaqus),
+但**耦合拓扑、宏步、松弛因子通常藏在 GUI/工作流配置里,不在用户的模型文档中** ⇒ 没有可移植的声明式规范。
 
 ## 4. 为什么至今没有一个"完美实现"(综合判断)
 
