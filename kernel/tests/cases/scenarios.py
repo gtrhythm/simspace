@@ -86,7 +86,7 @@ SCENARIOS: List[Dict[str, Any]] = [
         "engine": "planar",
         "tol": TOL_DYNAMIC,
         "note": "对照组:同一机械臂,**不覆盖**默认自动标定增益 → 力矩触顶 25 N·m + 跟踪发散;"
-                "这是**预期失败**的基线(见 DESIGN.md §12.6)",
+                "这是**预期失败**的基线(见 docs/DESIGN.md §12.6)",
         "expect": {
             "reach_ok": {
                 "verdict": "FAIL",

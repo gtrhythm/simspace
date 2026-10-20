@@ -23,15 +23,15 @@ Agent 用自然语言描述需求 → 拆解成"模型文档 + 谓词查询" →
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 DESIGN.md;
-  v1 提案 ARCHITECTURE_v1.md(**重点 §5 结构视图**);基线 BASELINE.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 docs/DESIGN.md;
+  v1 提案 docs/ARCHITECTURE_v1.md(**重点 §5 结构视图**);基线 docs/BASELINE.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
 - 改内核后先跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli selftest (必须全绿)
 
 ## 前置状态
-- A0 回归基线 + selftest;BASELINE.md。
+- A0 回归基线 + selftest(**43 个用例**:6 场景快照 + 22 负例 + 5 条工程结论 + 证书 + 单位量纲);docs/BASELINE.md 是行为契约(含已知缺口表);证书已有 `saturation[]`。
 - A1 RuleSet(space.rules;规则参与实现选择;energy_drift/momentum_drift)。
 - A2 Containment(装配树 rigid|compliant|free;局部坐标栈;展开为下层关系;等式性测试;puppet_leg 可跑)。
 - A3 Fragment(可实例化零件库 lib/;接口契约;诊断指向库参数;库重建等价性测试)。
@@ -91,8 +91,8 @@ Agent 用自然语言描述需求 → 拆解成"模型文档 + 谓词查询" →
 让 Agent 知道有哪些可用视图、代价、适用条件。
 
 ### 8. 文档
-ARCHITECTURE_v1.md §5 标注"已实现"并写清与提案的差异(尤其等效规则的边界);
-DESIGN.md 追加:"保真度的两个正交维度(结构视图 × 实现档位)"。
+docs/ARCHITECTURE_v1.md §5 标注"已实现"并写清与提案的差异(尤其等效规则的边界);
+docs/DESIGN.md 追加:"保真度的两个正交维度(结构视图 × 实现档位)"。
 
 ## 验收标准
 1. python3 -m simspace.cli selftest 全绿
@@ -101,8 +101,7 @@ DESIGN.md 追加:"保真度的两个正交维度(结构视图 × 实现档位)"�
 4. 视图与实现的选择理由在 plan 里分开呈现
 5. 旧模型结果与基线快照逐位一致
 6. 容器内 selftest 全绿;supervisorctl status 全 RUNNING
-7. 不要 git commit
-
+7. 文档四件套已更新;已提交到分支 session/a4-views 并打 tag v0.5.0
 ## 交付说明
 总结:结构视图落地了什么、等效规则怎么定的、误差怎么声明、
 以及"下一个 session(A5 并行)要注意什么"。

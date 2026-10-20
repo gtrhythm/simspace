@@ -23,18 +23,18 @@
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 DESIGN.md;
-  v1 提案 ARCHITECTURE_v1.md(重点 §4 并行);基线 BASELINE.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 docs/DESIGN.md;
+  v1 提案 docs/ARCHITECTURE_v1.md(重点 §4 并行);基线 docs/BASELINE.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
 - 改内核后先跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli selftest (必须全绿)
 
 ## 前置状态
-- A0 回归基线 + selftest;BASELINE.md。
+- A0 回归基线 + selftest(**43 个用例**:6 场景快照 + 22 负例 + 5 条工程结论 + 证书 + 单位量纲);docs/BASELINE.md 是行为契约(含已知缺口表);证书已有 `saturation[]`。
 - A1 RuleSet;A2 Containment(装配树);A3 Fragment(零件库);A4 结构视图(聚合/展开)。
 - **你的任何改动都必须让 selftest 继续全绿**;若并行导致数值差异(收敛方式变了),
-  必须在 BASELINE.md 里把基线从"逐位一致"调整为"容差一致",并说明原因。
+  必须在 docs/BASELINE.md 里把基线从"逐位一致"调整为"容差一致",并说明原因。
 
 ## 不可违反的不变量
 1. 新增场景不允许新增"关系类型"。
@@ -64,7 +64,7 @@
 
 ### 3. 一致性验证(关键)
 - 同一场景单线程 vs 多线程,结果必须在容差内一致(残差随迭代次数收敛)
-- 回归基线从"逐位一致"放宽到"容差一致"时,要在 BASELINE.md 写明并给出容差依据
+- 回归基线从"逐位一致"放宽到"容差一致"时,要在 docs/BASELINE.md 写明并给出容差依据
 - 构造一个**确实可并行**的用例(多个互不耦合的子机构),验证加速比
 
 ### 4. 基准
@@ -77,8 +77,8 @@
 - 记录下"要支持 1000 场景批跑,当前 IR 还差什么"的清单(给 RL 轨道用)
 
 ### 6. 文档
-ARCHITECTURE_v1.md §4 标注"已实现"并写实测加速比与适用规模;
-DESIGN.md 追加:"为什么并行友好来自'局部接口'这个设计决定"。
+docs/ARCHITECTURE_v1.md §4 标注"已实现"并写实测加速比与适用规模;
+docs/DESIGN.md 追加:"为什么并行友好来自'局部接口'这个设计决定"。
 
 ## 验收标准
 1. python3 -m simspace.cli selftest 全绿(数值差异在声明容差内)
@@ -87,8 +87,7 @@ DESIGN.md 追加:"为什么并行友好来自'局部接口'这个设计决定"�
 4. 有一个真实加速的可并行用例 + 基准数据(加速比、适用规模)
 5. 颜色数与冲突图可从 plan 里看到
 6. 容器内 selftest 全绿;supervisorctl status 全 RUNNING
-7. 不要 git commit
-
+7. 文档四件套已更新;已提交到分支 session/a5-parallel 并打 tag v0.6.0
 ## 交付说明
 总结:并行做到什么程度、加速比与适用规模、一致性怎么保证、
 以及"下一阶段(RL 批量 + GPU)还差什么"。

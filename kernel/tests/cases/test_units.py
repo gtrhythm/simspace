@@ -1,4 +1,4 @@
-"""单位/量纲系统回归(DESIGN.md §4 的 L2 前提:量纲错误必须毫秒级失败)。"""
+"""单位/量纲系统回归(docs/DESIGN.md §4 的 L2 前提:量纲错误必须毫秒级失败)。"""
 from __future__ import annotations
 
 import os

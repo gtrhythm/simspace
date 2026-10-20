@@ -1,4 +1,4 @@
-"""把 DESIGN.md §12.3 的五条工程结论锁成可执行断言。
+"""把 docs/DESIGN.md §12.3 的五条工程结论锁成可执行断言。
 
 1. "够不够得着"是几何问题 → 运动学档 vs 动力学档要能分开选
 2. 实现选择必须做"动态性传播"
@@ -121,7 +121,7 @@ def t_block_solve(t: Ctx):
     t.ok(max_w <= 50.0, f"角速度发散: max|omega| = {max_w:.3f} rad/s", "场景=robot_arm_dynamic")
 
     # 对照:不覆盖增益的对照组(Default 增益过硬)必须表现为"发散",
-    # 这正是 robot_arm_dynamic_saturated 两个谓词 FAIL 的根因(见 DESIGN.md §12.6)。
+    # 这正是 robot_arm_dynamic_saturated 两个谓词 FAIL 的根因(见 docs/DESIGN.md §12.6)。
     _m2, _p2, low2 = _lower(load_scenario("robot_arm_dynamic_saturated"))
     sim2 = simulate_planar(low2.spec, 4.0, 0.002, 6)
     res2, maxw2 = _chain_health(low2, sim2["frames"])

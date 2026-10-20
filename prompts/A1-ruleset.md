@@ -21,7 +21,7 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录(当前容器同路径可见)。
 - 项目根 /data/wyc/for_docker/simspace;内核在 kernel/simspace/*.py(约 4600 行);
-  示例在 examples/*.json;设计文档 DESIGN.md 与 ARCHITECTURE_v1.md;基线 BASELINE.md。
+  示例在 examples/*.json;设计文档 docs/DESIGN.md 与 docs/ARCHITECTURE_v1.md;基线 docs/BASELINE.md。
 - 内核源码热挂载进 simspace 容器,改完立即生效;但 **API 需重启才生效**:
   docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
@@ -30,14 +30,21 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
 - Python 只依赖 numpy,不要引入重依赖。
 
 ## 必读
-先读 DESIGN.md(尤其 §0 不变量、§4 分层验证、§12 工程结论)与 ARCHITECTURE_v1.md §3 规则集。
-特别注意 DESIGN.md §12.3 的五条工程结论(运动学档 vs 动力学档、动态性传播、块求解、
+先读 docs/DESIGN.md(尤其 §0 不变量、§4 分层验证、§12 工程结论)与 docs/ARCHITECTURE_v1.md §3 规则集。
+特别注意 docs/DESIGN.md §12.3 的五条工程结论(运动学档 vs 动力学档、动态性传播、块求解、
 增益自动标定、最终态 vs 过程极值)——回归基线必须锁住这些行为。
+再读 docs/README.md(文档累积规约)与 docs/ROADMAP.md(上一轮做到哪、悬而未决的问题)。
 
-## 前置状态(A0 已交付)
-- 已有回归基线:python3 -m simspace.cli selftest,含 5 个场景的快照 + 10+ 个负例(错误码↔层)。
-- BASELINE.md 记录了当前行为与已知非 bug 结论。
-- **你的任何改动都必须让 selftest 继续全绿**;若基线需要变更,先在 BASELINE.md 里写明理由再改。
+## 前置状态(A0 已交付,v0.1.0)
+- 已有回归基线:`python3 -m simspace.cli selftest`,**43 个用例**
+  (6 个场景快照 + 22 个负例(错误码↔层)+ 5 条工程结论 + 证书三要素 + 单位量纲),本地与容器均全绿。
+- 快照在 `kernel/tests/baseline/*.json`;docs/BASELINE.md 记录了当前行为、已知非 bug 结论与**已知缺口表**。
+- `robot_arm_dynamic` 的 2 个 FAIL **已判定为参数问题**并重整定增益(现在 2/2 PASS);
+  原参数保留为 `examples/robot_arm_dynamic_saturated.json` 作为**预期失败基线**——不要当 bug 修掉。
+- 证书已有 `saturation[]`(触顶诊断,即使 PASS 也必须保留)。
+- **你的任何改动都必须让 selftest 继续全绿**;若基线需要变更,先在 docs/BASELINE.md 里写明理由再改。
+- 本工程是**独立 git 仓库**:从 `main` 切分支 `session/a1-ruleset`,完成时提交并打 tag `v0.2.0`。
+  提交前必须本地 + 容器内 selftest 全绿。
 
 ## 不可违反的不变量
 1. 新增场景不允许新增"关系类型";只允许 Entity 属性组合 / Relation 的 Implementation / Fragment。
@@ -52,7 +59,7 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
 ## 任务清单
 
 ### 1. IR:space.rules 段
-在模型文档的 space 段里加入 rules(RuleSet),字段(草案见 ARCHITECTURE_v1.md §3.2):
+在模型文档的 space 段里加入 rules(RuleSet),字段(草案见 docs/ARCHITECTURE_v1.md §3.2):
   id, dims, time{scale,reversible,step_policy}, laws{friction,contact,integrator,...},
   conservation{momentum,energy}, randomization(先只留 null 占位)
 - 量的表达:枚举用字符串 id;带量纲的参数用现有 Quantity 语法("120 N/m"、"-9.80665 m/s^2")
@@ -103,8 +110,11 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
 让 Agent 能自己发现有哪些可用的规则/法则(与关系类型同一层级)。
 
 ### 9. 文档
-在 ARCHITECTURE_v1.md 的 §3 上标注"已实现",并写清实现与提案的差异(如果有)。
-DESIGN.md 追加一小节:规则集如何与"目标导向保真度选择"协同。
+在 docs/ARCHITECTURE_v1.md 的 §3 上标注"已实现",并写清实现与提案的差异(如果有)。
+docs/DESIGN.md 追加一小节:规则集如何与"目标导向保真度选择"协同。
+docs/BASELINE.md:把新场景/新负例写进基线表(并重生成快照)。
+docs/ROADMAP.md:把 A1 标为完成、写清产出与下一跳。
+docs/adr/:本轮若有任何架构决策(例如"规则如何与实现选择交互"),写一篇 `NNNN-*.md`。
 
 ## 验收标准
 1. python3 -m simspace.cli selftest 全绿(原有基线 + 新增规则集用例)
@@ -113,7 +123,7 @@ DESIGN.md 追加一小节:规则集如何与"目标导向保真度选择"协同�
 4. 负例:未知法则 id、量纲错、friction=none 冲突 三类都能被 L2 抓到且错误码正确
 5. /api/v1/schema 里能看到法则清单
 6. 容器内 selftest 全绿;docker exec simspace supervisorctl status 全 RUNNING
-7. 不要 git commit
+7. 文档四件套已更新(docs/README.md §2.1);已提交到分支 `session/a1-ruleset` 并打 tag `v0.2.0`
 
 ## 交付说明
 完成后总结:RuleSet 落地了哪些法则、哪些提案做了简化及原因、

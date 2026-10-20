@@ -1,6 +1,6 @@
 # D1 — 文档一致性审校 + 开源版图续查(并行,纯文档)
 
-> 轨道:**并行**。严格边界:只写 `docs/` 与 `DESIGN.md` / `ARCHITECTURE_v1.md` 的**追加小节**。
+> 轨道:**并行**。严格边界:只写 `docs/` 与 `docs/DESIGN.md` / `docs/ARCHITECTURE_v1.md` 的**追加小节**。
 > 不改内核、不改既有章节(避免与 A 主链冲突)。
 
 ---
@@ -13,35 +13,35 @@
 
 ## 你的任务(D1:文档一致性审校 + 开源版图续查)
 两件事:
-(1) 审校:现有文档(DESIGN.md / ARCHITECTURE_v1.md / README.md / BASELINE.md)与**代码实际行为**
+(1) 审校:现有文档(docs/DESIGN.md / docs/ARCHITECTURE_v1.md / README.md / docs/BASELINE.md)与**代码实际行为**
     是否一致 —— 文档漂移是这类项目最大的隐性成本。
-(2) 续查:DESIGN.md §9 的开源版图是本 session 早期做的,需要更新 —— 特别是
+(2) 续查:docs/DESIGN.md §9 的开源版图是本 session 早期做的,需要更新 —— 特别是
     "有没有现成项目已经做了我们想做的事"这个问题,需要给出**当前(2026)可查证的答案**。
 
 ## 环境
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;设计 DESIGN.md;v1 提案 ARCHITECTURE_v1.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;设计 docs/DESIGN.md;v1 提案 docs/ARCHITECTURE_v1.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 宿主机有代理(经 clash):curl -x http://127.0.0.1:17890 可访问外网;容器内可用
   http://host.docker.internal:17890。**查资料需要用代理,直连不通。**
 - 查资料优先用 GitHub API / arXiv API / 项目文档,不要凭记忆写结论。
 
 ## 严格边界
-- 只允许:新增 docs/ 下的文件;在 DESIGN.md / ARCHITECTURE_v1.md **末尾追加**小节
-- 禁止改:内核全部文件、examples/、README.md 的既有内容、BASELINE.md
-- 不要 git commit
+- 只允许:新增 docs/ 下的文件;在 docs/DESIGN.md / docs/ARCHITECTURE_v1.md **末尾追加**小节
+- 禁止改:内核全部文件、examples/、README.md 的既有内容、docs/BASELINE.md
+- Git:本工程是独立仓库;从 `main` 切分支 `session/<名字>`,完成时提交并打里程碑 tag;不 force push、不改历史(规约见 prompts/README.md §2.5)
 
 ## 任务清单
 
 ### 1. 文档—代码一致性审校
 逐条核对文档里的**可验证断言**,列出"文档说 X,代码实际是 Y"的清单:
-- DESIGN.md §4 的分层验证表:各层实际检查了什么?错误码对得上吗?
-- DESIGN.md §8 的端口/服务清单:与 supervisord-simspace.conf、Dockerfile、manage.sh 是否一致?
-- DESIGN.md §12 的五条工程结论:是否仍然成立(特别是"块求解""增益自动标定"这两条
+- docs/DESIGN.md §4 的分层验证表:各层实际检查了什么?错误码对得上吗?
+- docs/DESIGN.md §8 的端口/服务清单:与 supervisord-simspace.conf、Dockerfile、manage.sh 是否一致?
+- docs/DESIGN.md §12 的五条工程结论:是否仍然成立(特别是"块求解""增益自动标定"这两条
   涉及具体公式,要看 lower.py / engine.py 的现状)
-- ARCHITECTURE_v1.md §7 的实现顺序表:哪些已实现(对照 git/文件时间与代码)?
+- docs/ARCHITECTURE_v1.md §7 的实现顺序表:哪些已实现(对照 git/文件时间与代码)?
 - README.md 的端口与命令:实际能跑通吗?
 产出 docs/audit-2026-xx.md:一张 "断言 / 文档说法 / 代码事实 / 建议修正" 的表。
 
@@ -61,7 +61,7 @@
 以及"物理法则可替换"这两件我们最在意的事)。
 
 ### 3. 结论页
-把结论写成 docs/landscape.md,并在 DESIGN.md §9 末尾追加一小节指向它。
+把结论写成 docs/landscape.md,并在 docs/DESIGN.md §9 末尾追加一小节指向它。
 必须诚实:如果发现某个开源项目已经覆盖了我们 80% 的设想,明确写出来并给出应对建议
 (是换栈、是协作、还是仍有独特之处)。
 
@@ -75,10 +75,9 @@ RuleSet / 实现晶格 / 保真度 / 视图 / 证书 / 见证点 / 归因 / 结�
 2. docs/landscape.md 覆盖上面 7 类,每类 ≥ 2 个具体候选(仓库/论文 + 链接 + 借鉴点 + 差异)
 3. 必须明确回答"有没有现成项目覆盖了我们 80% 的设想"这个问题
 4. docs/glossary.md 覆盖 ≥ 15 个术语,每个有定义 + 例子
-5. 未改任何被禁止的文件;DESIGN.md/ARCHITECTURE_v1.md 只在末尾追加
+5. 未改任何被禁止的文件;docs/DESIGN.md/docs/ARCHITECTURE_v1.md 只在末尾追加
 6. 所有链接实际抓取验证过(不能是编的)
-7. 不要 git commit
-
+7. 文档四件套已更新;已提交到分支 session/d1-audit 并打 tag
 ## 交付说明
 总结:文档漂移清单(最需要修的 5 条)、开源版图的核心结论、
 以及"这件事对我们路线的影响是什么"。

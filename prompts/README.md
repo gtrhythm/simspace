@@ -9,14 +9,15 @@
 
 ```
                     ┌──────────────── 并行轨道(全程可跑) ────────────────┐
-                    │  B1 RL适配层   B2 基准回归   C1 降阶理论   D1 文档审校 │
+                    │  B1 RL适配层  B2 基准回归  B3 求解器ABI  C1 降阶理论  │
+                    │                          D1 文档审校                 │
                     └───────────────┬──────────────┬──────────┬──────────┘
                                     │              │          │
   串行主链 A:   A0 基线固化 ─► A1 RuleSet ─► A2 Containment ─► A3 Fragment
-                                     │                          │
-                                     └──────┬───────────────────┘
-                                            ▼
-                              A4 结构视图 ─► A5 并行L-1 ─► 终局(RL/批量)
+                                      │                          │
+                                      └──────┬───────────────────┘
+                                             ▼
+                               A4 结构视图 ─► A5 并行L-1 ─► 终局(RL/批量)
 ```
 
 **为什么 A 必须串行**:A1–A5 都会改 `ir.py / verify.py / lower.py / engine.py`,
@@ -25,6 +26,7 @@
 **B/C/D 为什么能并行**:它们要么只写新文件,要么只写文档,与 A 的改动面不重叠。
 - B1 禁止改 `ir.py / registry.py / lower.py / engine.py`(只允许新增 `task.py / observe.py / domrand.py` 与 `api.py` 新增端点)
 - B2 只写 `tests/ bench/`
+- B3 只写新文件与 `docs/`(求解器 ABI 是**契约**,不碰既有内核语义)
 - C1/D1 只写文档
 
 ---
@@ -49,7 +51,10 @@
 - 只有 `/data/wyc/for_docker` 是宿主机目录(当前容器同路径可见),其余路径属于容器。
 - 项目根:`/data/wyc/for_docker/simspace`
   - 内核:`kernel/simspace/*.py`(约 4600 行) — **热挂载进 simspace 容器,改完立即生效**
-  - 示例:`examples/*.json` · 设计:`DESIGN.md` · v1 提案:`ARCHITECTURE_v1.md`
+  - 示例:`examples/*.json`
+  - **两组文档目录**:`prompts/`(本目录,给 session 的提示词)与 `docs/`(全局设计文档,唯一真源)
+    - `docs/DESIGN.md` · `docs/ARCHITECTURE_v1.md` · `docs/BASELINE.md` · `docs/ROADMAP.md` · `docs/adr/`
+    - 项目根的 `DESIGN.md` / `ARCHITECTURE_v1.md` / `BASELINE.md` 是指向 `docs/` 的**符号链接**
   - 容器管理:`manage.sh {build|up|down|remap|status|logs}`
 - 本地快跑:`cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json`
 - 容器内跑(权威):`docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"`
@@ -85,22 +90,42 @@
 | `api.py` | 181 | HTTP 接口 |
 | `cli.py` | 103 | 命令行 |
 
-### 2.4 已知问题(交给 A0)
+### 2.4 已知问题与前置状态
 
-- **已修(本次交付时)**:上一轮给 `plan_document` 加 dt 参数时引入了一个 `NameError`,
-  导致 `POST /api/v1/plan` 返回 500。已修复并验证(CLI 与 API 两侧均正常)。
-  教训:**改内核后必须同时验证 CLI 与 API 两条路径**,且记得
-  `docker exec simspace supervisorctl restart simspace-api`(热挂载只对新进程生效)。
+**A0 已交付(2026-10-20,v0.1.0)**:
+- 回归基线:`kernel/tests/` 43 个用例(6 场景快照 + 22 负例 + 5 条工程结论 + 证书 + 单位量纲),
+  `python3 -m simspace.cli selftest` 本地/容器均全绿;基线快照在 `kernel/tests/baseline/*.json`。
+- `robot_arm_dynamic` 的 2 个 FAIL **已判定为参数问题**(默认增益按两连杆 ixx 并联等效惯量标定,
+  过硬 → 甩动发散),按链上等效惯量重整定增益后 **2/2 PASS**;原参数保留为
+  `examples/robot_arm_dynamic_saturated.json` 作为**预期失败基线**(不要当 bug 修掉)。
+- 证书新增 `saturation[]`:执行器/传动"触顶"诊断,即使谓词通过也必须保留。
+- 已知缺口清单见 `docs/BASELINE.md` §4(就是 bug 台账)。
 
-- `robot_arm_dynamic` 目前 2 个 FAIL(跟踪残差 0.017 m + 力矩触顶 25 N·m)。这是**真实物理结果**还是参数没调好,A0 要判定并处理。
+**仍待处理**:
 - `puppet_leg_draft.json` 当前**不可运行**(缺 containment/uses/rules 三段扩展)。
-- 引擎的电机增益由 `lower.py` 按等效惯量自动标定;若你在 A1–A5 改了关节拓扑,记得复核标定公式。
+- 引擎的电机增益由 `lower.py` 按等效惯量自动标定;若你改了关节拓扑,记得复核标定公式
+  (当前 `I` 取两连杆 ixx 的并联值,对链式机构偏小约两个数量级 —— 见 `docs/ROADMAP.md` Q3)。
 
 ### 2.5 交付要求(所有 session)
 
-- 产物落到 `/data/wyc/for_docker/simspace/` 内,并在 `DESIGN.md` 或 `ARCHITECTURE_v1.md` 追加一节记录**这次改了什么、为什么**。
-- 每个 session 结束前必须跑通:本地 `plan`/`run` + 容器内 `run` + `docker exec simspace supervisorctl status` 全 RUNNING。
-- **不要 git commit**(除非明确要求)。
+**代码与产物**
+- 产物落到 `/data/wyc/for_docker/simspace/` 内。
+- 每个 session 结束前必须跑通:本地 `selftest` + 容器内 `selftest` 全绿,
+  以及 `docker exec simspace supervisorctl status` 全 RUNNING。
+
+**文档(每个 session 都要做,见 `docs/README.md` §2.1)**
+1. 更新 `docs/ROADMAP.md`:状态、产出、下一跳。
+2. 有架构决策就写一篇 `docs/adr/NNNN-*.md`(编号递增,正文不可变;不要改旧 ADR)。
+3. 改了语义 → `docs/DESIGN.md` 追加小节;改了行为 → `docs/BASELINE.md` 更新并写理由;
+   落地了提案项 → `docs/ARCHITECTURE_v1.md` 缺口表标注"已实现 + 差异"。
+
+**Git(本工程是独立仓库)**
+- 分支:每个 session 一条 `session/<轨道>-<名字>`(从 `main` 切出);
+  `main` 永远保持"每个 session 都绿"。
+- 提交:一个 session 一次提交,信息写清**改了什么 + 为什么**;不 force push、不改历史。
+- 标签:session 结束打里程碑 tag(`v0.1.0`=A0 → `v0.2.0`=A1 → …)。
+- 不提交 `artifacts/` `workspace/` `__pycache__/` `dl/*.deb`。
+- 若报 `dubious ownership`:`git config --global --add safe.directory /data/wyc/for_docker/simspace`。
 
 ---
 
@@ -117,6 +142,7 @@
 | `FINAL-rl-batch.md` | 可选终局 | 规整化 + 批量 + GPU 评估 + 与 RL 适配层对接 | — |
 | `B1-rl-interface.md` | 并行 | RL 适配层:观测/动作/Task/域随机化(只写新文件) | 独立 |
 | `B2-bench.md` | 并行 | 性能基准与回归套件(只写 tests/ bench/) | 独立 |
+| `B3-solver-abi.md` | 并行 | 求解器 ABI + 场景数据契约 + 外部后端样例(只写新文件) | 独立 |
 | `C1-reduction.md` | 并行 | 降阶误差界与聚合等效规则(纯调研文档) | 独立 |
 | `D1-audit.md` | 并行 | 文档一致性审校 + 开源版图续查(纯文档) | 独立 |
 

@@ -24,8 +24,8 @@ RL 训练要的是:几千个环境实例并行、每步亚毫秒、梯度最好�
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 DESIGN.md;
-  v1 提案 ARCHITECTURE_v1.md(重点 §4.5 L-3、§6.3 RL 需要补什么);基线 BASELINE.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 docs/DESIGN.md;
+  v1 提案 docs/ARCHITECTURE_v1.md(重点 §4.5 L-3、§6.3 RL 需要补什么);基线 docs/BASELINE.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
@@ -37,7 +37,7 @@ RL 训练要的是:几千个环境实例并行、每步亚毫秒、梯度最好�
   并说明它与"IR 可张量化"约束的契合度)。
 
 ## 前置状态
-- A0 回归基线 + selftest(BASELINE.md 是所有改动的行为契约)
+- A0 回归基线 + selftest(**43 个用例**:6 场景快照 + 22 负例 + 5 条工程结论 + 证书 + 单位量纲);docs/BASELINE.md 是行为契约(含已知缺口表);证书已有 `saturation[]`。
 - A1 RuleSet;A2 Containment;A3 Fragment;A4 结构视图;A5 并行 L-1(冲突图+着色 Jacobi)
 - B1 RL 适配层(Task / Observation / Action / 域随机化 / 批量接口骨架)
 - B2 性能基准与预算文件(bench/budgets.json)
@@ -90,7 +90,7 @@ RL 训练要的是:几千个环境实例并行、每步亚毫秒、梯度最好�
 - 产出一个可离线读取的数据集示例(供真的接 RL 框架时用)
 
 ### 6. 诚实的能力声明
-在 README 与 DESIGN.md 里写清:
+在 README 与 docs/DESIGN.md 里写清:
 - 现在能做什么(GPU 批量到什么程度、吞吐多少)
 - 还差什么(哪些场景不能批量、为什么)
 - 哪条路是"现在做便宜、以后做很贵"的(尤其:IR 的可张量化约束、state 布局、约束求解的向量化形态)
@@ -103,8 +103,7 @@ RL 训练要的是:几千个环境实例并行、每步亚毫秒、梯度最好�
 5. 可微性结论明确(能/不能/如何绕过),不是模糊表述
 6. 端到端闭环能产出数据集,并能离线读回
 7. 容器内 selftest 全绿;supervisorctl status 全 RUNNING
-8. 不要 git commit
-
+8. 文档四件套已更新;已提交到分支 session/final-rl-batch 并打 tag
 ## 交付说明
 总结:批量与 GPU 做到什么程度、吞吐数字、可微性结论、
 "哪三条约束是现在不写进 IR 就将来极贵的"。

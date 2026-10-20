@@ -3,7 +3,7 @@
 容器化的仿真运行时:Agent 用自然语言描述需求 → 拆解成模型文档 + 谓词查询 →
 调度器按问题选择保真度 → 降级到求解器 → 返回**带证据的判定证书** → Agent 据此迭代。
 
-设计文档见 [`DESIGN.md`](./DESIGN.md)(含"为什么这么设计"与开源版图)。
+设计文档见 [`docs/DESIGN.md`](./docs/DESIGN.md)(含"为什么这么设计"与开源版图)。
 
 ---
 
@@ -147,14 +147,24 @@ docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli
 
 - runner 是**纯标准库**实现(不引 pytest),用例在 `kernel/tests/`,基线快照在 `kernel/tests/baseline/*.json`。
 - 场景基线、22 个负例(错误码 ↔ 层)、5 条工程结论、证书三要素、单位量纲都在里面。
-- 场景的预期结果表、负例清单、已知"非 bug"结论与后续 session 的注意事项见 **[`BASELINE.md`](./BASELINE.md)**。
+- 场景的预期结果表、负例清单、已知"非 bug"结论与后续 session 的注意事项见 **[`docs/BASELINE.md`](./docs/BASELINE.md)**。
 
 ## 5. 目录
 
 ```
 simspace/
-├── DESIGN.md              总体设计(含开源版图与工程结论)
-├── BASELINE.md            回归基线:预期结果表 / 负例清单 / 已知缺口
+├── prompts/                  第一组:给 Session 的提示词(执行任务用)
+│   ├── README.md             依赖图 + 公共约定(环境/不变量/交付要求)
+│   ├── A0-baseline.md … A5-parallel.md   串行主链
+│   └── B1/B2/B3/C1/D1/FINAL…            并行轨道
+├── docs/                     第二组:全局设计文档(唯一真源,持续累积)
+│   ├── README.md             索引 + 累积规约 + Git 规约
+│   ├── DESIGN.md             总体设计(为什么这么设计 + 工程结论)
+│   ├── ARCHITECTURE_v1.md    v1 架构提案 + 缺口表(逐项标注已实现/差异)
+│   ├── BASELINE.md           行为契约:场景预期结果 / 负例清单 / 已知缺口
+│   ├── ROADMAP.md            状态看板(每 session 必更)
+│   └── adr/                  架构决策记录(一条一篇,编号递增,不可变)
+├── DESIGN.md / ARCHITECTURE_v1.md / BASELINE.md   → 指向 docs/ 的符号链接
 ├── Dockerfile
 ├── supervisord-simspace.conf
 ├── simspace-entrypoint.sh

@@ -22,7 +22,7 @@
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;设计 DESIGN.md;基线 BASELINE.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;设计 docs/DESIGN.md;基线 docs/BASELINE.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
@@ -33,7 +33,7 @@
 - 只允许新增/修改:kernel/tests/、kernel/bench/、docs/bench.md
 - 禁止改:ir.py registry.py lower.py engine.py verify.py units.py select.py probes.py certificate.py run.py api.py cli.py
 - 发现内核 bug:写成测试用例并标 xfail,在"发现的问题"章节报告,**不要顺手修**
-- 不要 git commit
+- Git:本工程是独立仓库;从 `main` 切分支 `session/<名字>`,完成时提交并打里程碑 tag;不 force push、不改历史(规约见 prompts/README.md §2.5)
 
 ## 任务清单
 
@@ -82,8 +82,7 @@ kernel/bench/harness.py:
 6. 未改任何被禁止的文件(git diff 可验证)
 7. python3 -m simspace.cli selftest 仍全绿
 8. 列出"发现的问题"(不改,只报)
-9. 不要 git commit
-
+9. 文档四件套已更新;已提交到分支 session/b2-bench 并打 tag
 ## 交付说明
 总结:当前瓶颈在哪、失败早停省了多少、预算怎么定、
 以及"给 A5 并行与未来 GPU 批量化的优化优先级建议"。

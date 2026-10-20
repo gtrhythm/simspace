@@ -17,14 +17,14 @@
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;设计 DESIGN.md;
-  v1 提案 ARCHITECTURE_v1.md(**重点 §5.2 聚合 / §11 开放问题**)。
+  内核 kernel/simspace/*.py;示例 examples/*.json;设计 docs/DESIGN.md;
+  v1 提案 docs/ARCHITECTURE_v1.md(**重点 §5.2 聚合 / §11 开放问题**)。
 - Python 只依赖 numpy。可跑实验脚本,但**不要改内核**。
 
 ## 严格边界
 - 只允许新增:docs/research/ 下的文档与实验脚本
 - 禁止改任何内核文件与 examples
-- 不要 git commit
+- Git:本工程是独立仓库;从 `main` 切分支 `session/<名字>`,完成时提交并打里程碑 tag;不 force push、不改历史(规约见 prompts/README.md §2.5)
 
 ## 调研问题
 
@@ -73,8 +73,7 @@ docs/research/
 4. 04 号参考文献必须具体到可查(论文标题+作者+年份 / 项目仓库),并说明"我们借鉴什么、我们不同在哪"
 5. experiments/ 的脚本能独立运行并给出数值对照
 6. 未改任何内核文件(git diff 可验证)
-7. 不要 git commit
-
+7. 文档四件套已更新;已提交到分支 session/c1-reduction 并打 tag
 ## 交付说明
 总结:哪些误差能给严格界、哪些只能声明、等效推导规范要点、
 以及"给 A4/A5 的具体建议"。

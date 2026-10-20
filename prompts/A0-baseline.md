@@ -20,7 +20,7 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录(当前容器同路径可见)。
 - 项目根 /data/wyc/for_docker/simspace;内核在 kernel/simspace/*.py(约 4600 行);
-  示例在 examples/*.json;设计文档 DESIGN.md 与 ARCHITECTURE_v1.md。
+  示例在 examples/*.json;设计文档 docs/DESIGN.md 与 docs/ARCHITECTURE_v1.md。
 - 内核源码热挂载进 simspace 容器,改完立即生效;但 **API 需重启才生效**:
   docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
@@ -29,8 +29,8 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
 - Python:本地 3.10+numpy1.21;容器内 3.11+numpy。只依赖 numpy,不要引入重依赖。
 
 ## 必读
-先读 DESIGN.md(尤其 §0 不变量、§4 分层验证、§12 工程结论)与 ARCHITECTURE_v1.md §0 缺口表。
-特别注意 DESIGN.md §12.3 的五条工程结论(运动学档 vs 动力学档、动态性传播、块求解、
+先读 docs/DESIGN.md(尤其 §0 不变量、§4 分层验证、§12 工程结论)与 docs/ARCHITECTURE_v1.md §0 缺口表。
+特别注意 docs/DESIGN.md §12.3 的五条工程结论(运动学档 vs 动力学档、动态性传播、块求解、
 增益自动标定、最终态 vs 过程极值)——回归基线必须锁住这些行为。
 
 ## 任务清单
@@ -72,7 +72,7 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
 - 若为真实结论(力矩上限确实不够):**不要靠改断言阈值蒙混过关**。改为:
   (a) 保留一个"预期失败"的基线用例(标注 reason);
   (b) 另建一个能通过的变体示例(例如提高 max_torque 或缩短负载臂),证明"改物理参数能救回来";
-  (c) 在 DESIGN.md 里写清这组对照说明了什么。
+  (c) 在 docs/DESIGN.md 里写清这组对照说明了什么。
 - 若为参数问题:调整示例的物理参数(增益/转矩上限/时限)使其通过,并在提交说明里写清改了什么、为什么。
 两种情况都要在 summary.md / 证书里保留"触顶"这一类诊断信息(不要把饱和信息抹掉)。
 
@@ -81,7 +81,7 @@ python3 -m simspace.cli selftest        # 跑全部回归,输出汇总
 支持 --filter <pattern>;退出码 0=全过。
 在容器内也能跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli selftest"
 
-### 6. 产出一份 BASELINE.md(放在项目根)
+### 6. 产出一份 docs/BASELINE.md(放在项目根)
 内容:当前 5 个场景的预期结果表(谓词/结论/关键数值)、负例清单(错误码↔层)、
 已知非 bug 结论(如动力学档的跟踪残差)、以及**后续 session 改代码时应该跑什么**的说明。
 
@@ -92,9 +92,8 @@ python3 -m simspace.cli selftest        # 跑全部回归,输出汇总
 4. 10 个以上负例命中预期层与错误码
 5. git status 里**没有**对 ir.py/registry.py/lower.py/engine.py/verify.py 的语义性改动
    (只允许修 bug,且必须在说明里逐条列出)
-6. BASELINE.md 完成
-7. 不要 git commit
-
+6. docs/BASELINE.md 完成
+7. 文档四件套已更新;已提交到分支 session/a0-baseline 并打 tag v0.1.0
 ## 交付说明
 完成后用一段话总结:基线覆盖了什么、robot_arm_dynamic 的判定结论、
 以及"下一个 session(A1)需要注意哪些基线约束"。

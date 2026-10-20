@@ -24,14 +24,14 @@ Agent 用自然语言描述需求 → 拆解成"模型文档 + 谓词查询" →
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录(当前容器同路径可见)。
 - 项目根 /data/wyc/for_docker/simspace;内核 kernel/simspace/*.py;示例 examples/*.json;
-  设计 DESIGN.md;v1 提案 ARCHITECTURE_v1.md(**重点 §1 层次与装配**);基线 BASELINE.md。
+  设计 docs/DESIGN.md;v1 提案 docs/ARCHITECTURE_v1.md(**重点 §1 层次与装配**);基线 docs/BASELINE.md。
 - 内核热挂载进容器,改完即生效;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑(权威): docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
 - 改内核后先跑回归: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli selftest (必须全绿)
 
 ## 前置状态
-- A0:已有回归基线与 selftest(5 场景快照 + 10+ 负例),BASELINE.md 记录当前行为。
+- A0 回归基线 + selftest(**43 个用例**:6 场景快照 + 22 负例 + 5 条工程结论 + 证书 + 单位量纲);docs/BASELINE.md 是行为契约(含已知缺口表);证书已有 `saturation[]`。
 - A1:已落地 RuleSet(space.rules:常量/法则/守恒策略),规则参与实现选择,
   并新增 energy_drift / momentum_drift 可观测量。
 - **你的任何改动都必须让 selftest 继续全绿**。
@@ -101,7 +101,7 @@ compliant 附着在引擎里表现为"跟随父体 + 有限刚度 + 可选间隙
 让 Agent 知道 attach 三种语义分别意味着什么、参数是什么。
 
 ### 9. 文档
-ARCHITECTURE_v1.md §1 标注"已实现"并写清差异;DESIGN.md 追加一节:
+docs/ARCHITECTURE_v1.md §1 标注"已实现"并写清差异;docs/DESIGN.md 追加一节:
 "层次装配如何与保真度阶梯协同"(为 A4 铺路:Containment 树 = 可聚合单元)。
 
 ## 验收标准
@@ -111,8 +111,7 @@ ARCHITECTURE_v1.md §1 标注"已实现"并写清差异;DESIGN.md 追加一节:
 4. 负例:环、缺父、attach 与 dof 不匹配、compliant 参数量纲错 —— 命中预期层与错误码
 5. 旧模型(无 containment)结果与基线快照逐位一致
 6. 容器内 selftest 全绿;supervisorctl status 全 RUNNING
-7. 不要 git commit
-
+7. 文档四件套已更新;已提交到分支 session/a2-containment 并打 tag v0.3.0
 ## 交付说明
 总结:Containment 落地了什么、柔性跟随做了真实现还是近似(以及为什么)、
 以及"下一个 session(A3 Fragment)要注意什么"。

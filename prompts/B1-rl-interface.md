@@ -24,8 +24,8 @@
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 DESIGN.md;
-  v1 提案 ARCHITECTURE_v1.md(**重点 §6 RL 关系**);基线 BASELINE.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;库 lib/;设计 docs/DESIGN.md;
+  v1 提案 docs/ARCHITECTURE_v1.md(**重点 §6 RL 关系**);基线 docs/BASELINE.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
@@ -37,7 +37,7 @@
 - **禁止改** ir.py / registry.py / lower.py / engine.py / verify.py / units.py / select.py / probes.py / certificate.py
   —— 这些由串行主链 A1–A5 独占,并行改必然冲突
 - 若你发现必须改核心才能做,不要改:写进"阻塞项"章节,交给主链 session 处理
-- 不要 git commit
+- Git:本工程是独立仓库;从 `main` 切分支 `session/<名字>`,完成时提交并打里程碑 tag;不 force push、不改历史(规约见 prompts/README.md §2.5)
 
 ## 任务清单
 
@@ -75,7 +75,7 @@
 - examples/rl_task_demo.json:一个带 Task 的场景(例如 reach + 保持时间 + 能量惩罚)
 - docs/rl_adapter.md:怎么把 SimSpace 接到 RL 框架(伪代码即可,不必真接)
   必须写清:当前离"GPU 批跑"还差什么(与 A5 的清单合并)
-- 在 DESIGN.md 追加:"RL 适配层的边界:我们不做什么(不做策略网络/不做训练器)"
+- 在 docs/DESIGN.md 追加:"RL 适配层的边界:我们不做什么(不做策略网络/不做训练器)"
 
 ## 验收标准
 1. 新增端点可用:curl 能拿到 obs_schema、task 奖励分解、batch 统计
@@ -84,8 +84,7 @@
 4. 未改动任何被禁止的文件(git diff 可验证)
 5. python3 -m simspace.cli selftest 仍然全绿
 6. 输出一份"阻塞项"清单(必须改核心才能完成的部分),交给主链
-7. 不要 git commit
-
+7. 文档四件套已更新;已提交到分支 session/b1-rl-interface 并打 tag
 ## 交付说明
 总结:RL 适配层覆盖了什么、随机化的可审计性怎么保证、
 阻塞项清单、以及"接真 RL 框架还差什么"。

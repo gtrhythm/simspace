@@ -21,15 +21,15 @@ Agent 用自然语言描述需求 → 拆解成"模型文档 + 谓词查询" →
 - 容器里执行,真正的命令在宿主机:
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
-  内核 kernel/simspace/*.py;示例 examples/*.json;设计 DESIGN.md;
-  v1 提案 ARCHITECTURE_v1.md(重点 §2 零件库);基线 BASELINE.md。
+  内核 kernel/simspace/*.py;示例 examples/*.json;设计 docs/DESIGN.md;
+  v1 提案 docs/ARCHITECTURE_v1.md(重点 §2 零件库);基线 docs/BASELINE.md。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json
 - 容器内跑: docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"
 - 改内核后先跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli selftest (必须全绿)
 
 ## 前置状态
-- A0 回归基线 + selftest。
+- A0 回归基线 + selftest(**43 个用例**:6 场景快照 + 22 负例 + 5 条工程结论 + 证书 + 单位量纲);docs/BASELINE.md 是行为契约(含已知缺口表);证书已有 `saturation[]`。
 - A1 RuleSet(space.rules;规则参与实现选择;energy_drift/momentum_drift)。
 - A2 Containment(装配树:parent/child/attach(rigid|compliant|free)/transform;
   展开为下层关系;局部坐标栈;等式性测试;puppet_leg 样例可跑)。
@@ -90,7 +90,7 @@ L3:展开后的组合是否物理可行(例如两个刚体用 compliant 附着�
 断言与手写模型的仿真结果在容差内一致 —— 这是"库不是黑盒"的判据。
 
 ### 8. 文档
-ARCHITECTURE_v1.md §2 标注"已实现";DESIGN.md 追加:
+docs/ARCHITECTURE_v1.md §2 标注"已实现";docs/DESIGN.md 追加:
 "零件库与'新增场景不加类型'不变量如何共存"+"库条目粒度判据(必须可拆开看)"。
 
 ## 验收标准
@@ -102,8 +102,7 @@ ARCHITECTURE_v1.md §2 标注"已实现";DESIGN.md 追加:
 5. /api/v1/schema 与 /api/v1/fragments 能列出库内容
 6. 旧模型结果与基线快照逐位一致
 7. 容器内 selftest 全绿;supervisorctl status 全 RUNNING
-8. 不要 git commit
-
+8. 文档四件套已更新;已提交到分支 session/a3-fragment 并打 tag v0.4.0
 ## 交付说明
 总结:Fragment 机制落地了什么、库的粒度怎么定、诊断如何指向库参数、
 以及"下一个 session(A4 结构视图)要注意什么"。
