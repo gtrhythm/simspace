@@ -1,0 +1,102 @@
+{
+  "schema": "simspace/baseline@1",
+  "scenario": "robot_arm",
+  "model": "examples/robot_arm.json",
+  "note": "机械臂可达性:运动学档(纯 IK),不跑动力学积分",
+  "engine_expected": "kinematic",
+  "plan": {
+    "ok": true,
+    "level_reached": "L3",
+    "engine": "kinematic",
+    "elapsed_ms_limit": 5000.0,
+    "selections": {
+      "mount": {
+        "impl": "fixed",
+        "tier": 0
+      },
+      "j1": {
+        "impl": "analytic_constraint",
+        "tier": 0
+      },
+      "j2": {
+        "impl": "analytic_constraint",
+        "tier": 0
+      },
+      "j3": {
+        "impl": "analytic_constraint",
+        "tier": 0
+      },
+      "m1": {
+        "impl": "ideal_source",
+        "tier": 0
+      },
+      "m2": {
+        "impl": "ideal_source",
+        "tier": 0
+      }
+    },
+    "unsatisfied": []
+  },
+  "run": {
+    "status": "ok",
+    "summary": "2 passed, 0 failed, 0 unknown",
+    "dt": 0.002,
+    "horizon": 0.5,
+    "steps": 1,
+    "elapsed_ms_limit": 60000.0,
+    "predicates": {
+      "reach_ok": {
+        "verdict": "PASS",
+        "value": 0.0009061484971674424,
+        "threshold": 0.01,
+        "margin": 0.9093851502832558,
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "has_witness": true,
+        "has_attribution": false,
+        "has_assumptions": true,
+        "reason": ""
+      },
+      "joint_ok": {
+        "verdict": "PASS",
+        "value": 0.9748560710749978,
+        "threshold": 0.0,
+        "margin": 974856071074.9978,
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "has_witness": true,
+        "has_attribution": false,
+        "has_assumptions": true,
+        "reason": ""
+      }
+    },
+    "observables": {
+      "applied_torque": {
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "value": 0.0
+      },
+      "joint_margin": {
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "value": 0.9748560710749978
+      },
+      "max_torque_used": {
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "value": 0.0
+      },
+      "reach_error": {
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "value": 0.0009061484971674424
+      },
+      "t_reach": {
+        "abs_tol": 1e-09,
+        "rel_tol": 1e-06,
+        "value": 0.0
+      }
+    },
+    "saturation": []
+  }
+}

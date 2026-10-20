@@ -1,0 +1,278 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "robot_arm_dynamic",
+    "desc": "同一机械臂的**动力学**判定:跟踪误差与关节力矩是否超限。位置环增益按**链上等效惯量**重整定(kp1=30/kd1=18/ki1=30, kp2=4/kd2=3/ki2=6),替代默认的 0.2I/dt² 自动标定值(该值按两连杆 ixx 并联等效惯量计算,过硬 → 甩动+发散)。结果:跟踪残差 4.1 mm < 10 mm,峰值力矩 14.0 N·m < 25 N·m ⇒ 两个谓词 PASS;注意 m2 仍在自身 12 N·m 上限处触顶(证书里的 saturation 字段保留了这一信息)。对照场景:robot_arm_dynamic_saturated(不覆盖增益 ⇒ 2 FAIL)。详见 DESIGN.md §12.6。"
+  },
+  "space": {
+    "gravity": [
+      0.0,
+      -9.80665,
+      0.0
+    ],
+    "frame": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "materials": {
+    "aluminium": {
+      "props": {
+        "density": "2700 kg/m^3",
+        "young": "7.0e10 Pa"
+      }
+    }
+  },
+  "entities": [
+    {
+      "id": "base",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "color": "#3d4450",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.08,
+          0.08
+        ]
+      },
+      "properties": {
+        "mass": "5 kg",
+        "ixx": "0.01 kg*m^2"
+      },
+      "state": {
+        "x": "0 m",
+        "y": "0 m",
+        "theta": "0 deg"
+      }
+    },
+    {
+      "id": "link1",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "color": "#4f9cff",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.3,
+          0.03
+        ]
+      },
+      "properties": {
+        "mass": "1.5 kg",
+        "ixx": "0.004 kg*m^2"
+      },
+      "state": {
+        "x": "0.15 m",
+        "y": "0 m",
+        "theta": "0 deg"
+      }
+    },
+    {
+      "id": "link2",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "color": "#6fb3ff",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.25,
+          0.03
+        ]
+      },
+      "properties": {
+        "mass": "1.0 kg",
+        "ixx": "0.002 kg*m^2"
+      },
+      "state": {
+        "x": "0.425 m",
+        "y": "0 m",
+        "theta": "0 deg"
+      }
+    },
+    {
+      "id": "gripper",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "color": "#f0a35e",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.06,
+          0.06
+        ]
+      },
+      "properties": {
+        "mass": "0.4 kg",
+        "ixx": "0.0008 kg*m^2"
+      },
+      "state": {
+        "x": "0.55 m",
+        "y": "0 m",
+        "theta": "0 deg"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": [
+        "base"
+      ],
+      "params": {
+        "joint_type": "0"
+      },
+      "attrs": {
+        "point": [
+          0.0,
+          0.0
+        ],
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "j1",
+      "type": "rigid_joint",
+      "between": [
+        "base",
+        "link1"
+      ],
+      "params": {
+        "joint_type": "0",
+        "limit_lo": "-170 deg",
+        "limit_hi": "170 deg"
+      },
+      "attrs": {
+        "ra": [
+          0.0,
+          0.0
+        ],
+        "rb": [
+          -0.15,
+          0.0
+        ],
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "j2",
+      "type": "rigid_joint",
+      "between": [
+        "link1",
+        "link2"
+      ],
+      "params": {
+        "joint_type": "0",
+        "limit_lo": "-135 deg",
+        "limit_hi": "135 deg"
+      },
+      "attrs": {
+        "ra": [
+          0.15,
+          0.0
+        ],
+        "rb": [
+          -0.125,
+          0.0
+        ],
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "j3",
+      "type": "rigid_joint",
+      "between": [
+        "link2",
+        "gripper"
+      ],
+      "params": {
+        "joint_type": "2"
+      },
+      "attrs": {
+        "ra": [
+          0.125,
+          0.0
+        ],
+        "rb": [
+          0.0,
+          0.0
+        ],
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "m1",
+      "type": "actuation",
+      "between": [
+        "base"
+      ],
+      "params": {
+        "max_torque": "25 N*m",
+        "control_law": "0"
+      },
+      "attrs": {
+        "joint": "j1",
+        "max_speed": 4.0,
+        "ki_max": 80.0,
+        "kp": 30.0,
+        "kd": 18.0,
+        "ki": 30.0
+      }
+    },
+    {
+      "id": "m2",
+      "type": "actuation",
+      "between": [
+        "link1"
+      ],
+      "params": {
+        "max_torque": "12 N*m",
+        "control_law": "0"
+      },
+      "attrs": {
+        "joint": "j2",
+        "max_speed": 4.0,
+        "ki_max": 80.0,
+        "kp": 4.0,
+        "kd": 3.0,
+        "ki": 6.0
+      }
+    }
+  ],
+  "query": {
+    "id": "arm_reach",
+    "horizon": 4.0,
+    "reach": {
+      "entity": "gripper",
+      "target": [
+        0.3,
+        0.3
+      ],
+      "tolerance": 0.01
+    },
+    "predicates": [
+      {
+        "id": "reach_ok",
+        "expr": "reach_error < 0.01",
+        "desc": "动力学跟踪后是否到达目标"
+      },
+      {
+        "id": "torque_ok",
+        "expr": "applied_torque < 25",
+        "desc": "关节力矩在能力范围内"
+      }
+    ]
+  }
+}

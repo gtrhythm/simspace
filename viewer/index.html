@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SimSpace · 仿真运行时</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">◈</span> SimSpace<span class="sub">面向 Agent 调度的多保真仿真运行时</span></div>
+  <div class="hdr-right">
+    <span id="engineBadge" class="badge">—</span>
+    <span id="costBadge" class="badge dim">—</span>
+  </div>
+</header>
+
+<main>
+  <!-- 左栏:模型 -->
+  <section class="pane left">
+    <div class="row">
+      <label>场景示例</label>
+      <select id="exampleSel"></select>
+    </div>
+    <div class="row buttons">
+      <button id="btnPlan" class="btn">静态检查 (plan)</button>
+      <button id="btnRun" class="btn primary">运行仿真 (run)</button>
+    </div>
+    <div class="row">
+      <label>模型文档 (JSON)</label>
+      <textarea id="editor" spellcheck="false"></textarea>
+    </div>
+    <div id="planBox" class="box hidden">
+      <h3>分层验证 / 实现选择</h3>
+      <div id="planOut" class="mono small"></div>
+    </div>
+  </section>
+
+  <!-- 中栏:可视化 -->
+  <section class="pane mid">
+    <div class="canvas-wrap">
+      <canvas id="scene"></canvas>
+      <div class="canvas-ctl">
+        <button id="btnPlay" class="btn tiny">▶ 播放</button>
+        <input id="scrub" type="range" min="0" max="100" value="100" />
+        <span id="tLabel" class="mono small">t = 0.000 s</span>
+      </div>
+    </div>
+    <div class="canvas-wrap short">
+      <canvas id="curves"></canvas>
+      <div id="curveLegend" class="legend mono small"></div>
+    </div>
+  </section>
+
+  <!-- 右栏:证书与诊断 -->
+  <section class="pane right">
+    <h3>判定证书</h3>
+    <div id="certBox" class="box"><div class="dim">尚未运行</div></div>
+    <h3>诊断 / 证据</h3>
+    <div id="diagBox" class="box"><div class="dim">—</div></div>
+    <h3>产物</h3>
+    <div id="artBox" class="box"><div class="dim">—</div></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>

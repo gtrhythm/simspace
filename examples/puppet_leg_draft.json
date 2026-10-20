@@ -1,0 +1,204 @@
+{
+  "schema": "simspace/model@1",
+  "_note": "这是用户提出的'机械骨架 + 布偶外皮'腿部模型的 v1 草案。当前 v0.1 IR 只能解析其中的 space/entities/relations/query 四段;containment / uses / space.rules 三段是 v1 需要的扩展(见 ARCHITECTURE_v1.md §1/§2/§3)。本文件用于验证'扩展后表达能力够不够',当前不能直接运行。",
+
+  "meta": {
+    "id": "puppet_leg",
+    "desc": "玩偶外皮包裹的机械腿:布套(柔性)套在机械骨架上,内部是电机+减速齿轮组"
+  },
+
+  "space": {
+    "gravity": [0.0, 0.0, -9.80665],
+    "frame": {"origin": [0, 0, 0], "up": [0, 0, 1]},
+    "floor": 0.0,
+
+    "rules": {
+      "_ext": "v1 扩展:RuleSet。现在只有 gravity 一个向量。",
+      "id": "earthlike",
+      "dims": 3,
+      "time": {"scale": 1.0, "reversible": false, "step_policy": "fixed"},
+      "laws": {
+        "friction": "coulomb",
+        "contact": "penalty",
+        "integrator": "semi_implicit_euler"
+      },
+      "conservation": {"momentum": "enforce", "energy": "monitor"}
+    }
+  },
+
+  "materials": {
+    "cotton_shell": {
+      "props": {"density": "80 kg/m^3", "young": "2.0e6 Pa", "friction": "0.42"}
+    },
+    "alu_frame": {
+      "props": {"density": "2700 kg/m^3", "young": "7.0e10 Pa", "friction": "0.3"}
+    },
+    "steel_gear": {
+      "props": {"density": "7850 kg/m^3", "young": "2.1e11 Pa", "friction": "0.15"}
+    }
+  },
+
+  "containment": [
+    {
+      "_ext": "v1 扩展:装配树。attach=rigid 表示局部变换恒定(完全绑定)。",
+      "id": "leg_in_pelvis",
+      "parent": "pelvis",
+      "child": "hip_housing",
+      "attach": "rigid",
+      "transform": {"origin": [0.0, -0.09, 0.0], "rotation": [0, 0, 0]}
+    },
+    {
+      "_ext": "attach=compliant 是'布偶外皮'的关键:外皮以有限刚度跟随机械骨架。",
+      "id": "shell_on_frame",
+      "parent": "hip_housing",
+      "child": "leg_shell",
+      "attach": "compliant",
+      "transform": {"origin": [0.0, 0.0, 0.0], "rotation": [0, 0, 0]},
+      "params": {"gap": "3 mm", "stiffness": "120 N/m", "damping": "4 N*s/m"}
+    },
+    {
+      "id": "motor_in_housing",
+      "parent": "hip_housing",
+      "child": "hip_motor",
+      "attach": "rigid",
+      "transform": {"origin": [0.03, 0.0, 0.0], "rotation": [0, 0, 0]}
+    },
+    {
+      "id": "gearbox_in_motor",
+      "parent": "hip_motor",
+      "child": "knee_gear",
+      "attach": "rigid",
+      "transform": {"origin": [0.035, 0.0, 0.0], "rotation": [0, 0, 0]}
+    }
+  ],
+
+  "entities": [
+    {
+      "id": "pelvis",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "alu_frame",
+      "color": "#3d4450",
+      "geometry": {"type": "box", "size": [0.18, 0.12]},
+      "properties": {"mass": "4.0 kg", "ixx": "0.03 kg*m^2"},
+      "state": {"x": "0 m", "y": "0 m", "theta": "0 deg"}
+    },
+    {
+      "id": "hip_housing",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "alu_frame",
+      "color": "#4f9cff",
+      "geometry": {"type": "box", "size": [0.08, 0.09]},
+      "properties": {"mass": "1.2 kg", "ixx": "0.004 kg*m^2"},
+      "state": {"x": "0 m", "y": "-0.09 m", "theta": "0 deg"}
+    },
+    {
+      "id": "hip_motor",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "alu_frame",
+      "color": "#6fb3ff",
+      "geometry": {"type": "box", "size": [0.05, 0.05]},
+      "properties": {"mass": "0.6 kg", "ixx": "0.0015 kg*m^2"},
+      "state": {"x": "0.03 m", "y": "-0.09 m", "theta": "0 deg"}
+    },
+    {
+      "id": "knee_gear",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "steel_gear",
+      "color": "#f0a35e",
+      "geometry": {"type": "circle", "radius": "0.035 m"},
+      "properties": {"mass": "0.25 kg", "ixx": "0.0002 kg*m^2", "teeth": "18"},
+      "state": {"x": "0.065 m", "y": "-0.09 m", "theta": "0 deg"}
+    },
+    {
+      "id": "leg_shell",
+      "kind": "deformable",
+      "dof": "pointwise",
+      "material": "cotton_shell",
+      "color": "#e8d44d",
+      "geometry": {"type": "grid", "nx": 10, "ny": 16, "size": [0.12, 0.30]},
+      "properties": {"mass": "0.25 kg"},
+      "state": {"x": "0 m", "y": "-0.24 m"}
+    }
+  ],
+
+  "relations": [
+    {
+      "id": "hip_to_pelvis",
+      "type": "rigid_joint",
+      "between": ["pelvis", "hip_housing"],
+      "params": {"joint_type": "0", "limit_lo": "-60 deg", "limit_hi": "60 deg"},
+      "attrs": {"ra": [0.0, -0.09], "rb": [0.0, 0.0]}
+    },
+    {
+      "id": "motor_to_housing",
+      "type": "rigid_joint",
+      "between": ["hip_housing", "hip_motor"],
+      "params": {"joint_type": "0"},
+      "attrs": {"ra": [0.03, 0.0], "rb": [-0.025, 0.0]}
+    },
+    {
+      "id": "gear_reduction",
+      "type": "transmission",
+      "between": ["hip_motor", "knee_gear"],
+      "params": {"ratio": "-0.2", "efficiency": "0.9", "max_torque": "18 N*m", "backlash": "0.01 rad"},
+      "attrs": {"load_torque": "0.5 N*m"}
+    },
+    {
+      "id": "drive_hip",
+      "type": "actuation",
+      "between": ["hip_housing"],
+      "params": {"max_torque": "18 N*m", "control_law": "0"},
+      "attrs": {"joint": "hip_to_pelvis", "max_speed": "2.0 rad/s"}
+    },
+    {
+      "_ext": "compliant 包含在 v1 中会展开成一条 elastic 关系;当前用弹性关系近似。",
+      "id": "shell_attachment",
+      "type": "elastic",
+      "between": ["hip_housing", "leg_shell"],
+      "params": {"stiffness": "120 N/m", "damping": "4 N*s/m", "rest_length": "0.02 m"}
+    },
+    {
+      "id": "foot_contact",
+      "type": "contact",
+      "between": ["leg_shell", "ground"],
+      "params": {"friction": "0.42"}
+    }
+  ],
+
+  "uses": [
+    {
+      "_ext": "v1 扩展:零件库实例化。当前无 Fragment 机制。",
+      "fragment": "lib.gear_stage@v2",
+      "as": "knee_gear",
+      "params": {"z": 18, "module_mm": 2.0, "ratio": -0.2},
+      "variant": "lumped"
+    }
+  ],
+
+  "query": {
+    "id": "leg_can_stand",
+    "horizon": 3.0,
+    "predicates": [
+      {
+        "id": "stands",
+        "expr": "com_height > 0.45",
+        "desc": "重心高度足够,能站起来"
+      },
+      {
+        "id": "no_slip",
+        "expr": "slip_margin > 0.2",
+        "desc": "脚底与地面不滑"
+      },
+      {
+        "id": "shell_intact",
+        "expr": "shell_strain < 0.25",
+        "desc": "布套未被拉坏"
+      }
+    ],
+    "reach": {"entity": "leg_shell", "target": [0.0, -0.30], "tolerance": 0.02}
+  }
+}
