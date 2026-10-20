@@ -1,0 +1,237 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "gear_pair",
+    "desc": "词表已为'风/水'预留了 fluid_coupling(端口 drag_force/lift_force);本例验证:类型系统接受它、但库里没有 continuum 流体 ⇒ 降级为静态判定,不参与动力学积分"
+  },
+  "space": {
+    "gravity": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "frame": {
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        0,
+        1
+      ]
+    }
+  },
+  "materials": {
+    "steel": {
+      "props": {
+        "density": "7850 kg/m^3",
+        "young": "2.1e11 Pa",
+        "friction": "0.15"
+      }
+    },
+    "air": {
+      "density": "1.2 kg/m^3"
+    }
+  },
+  "entities": [
+    {
+      "id": "gearA",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "color": "#4f9cff",
+      "geometry": {
+        "type": "circle",
+        "radius": "0.05 m"
+      },
+      "properties": {
+        "mass": "1.2 kg",
+        "ixx": "0.001 kg*m^2",
+        "teeth": "20"
+      },
+      "state": {
+        "x": "0 m",
+        "y": "0 m",
+        "theta": "0 deg",
+        "omega": "0 rad/s"
+      }
+    },
+    {
+      "id": "gearB",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "color": "#f0a35e",
+      "geometry": {
+        "type": "circle",
+        "radius": "0.1 m"
+      },
+      "properties": {
+        "mass": "2.4 kg",
+        "ixx": "0.004 kg*m^2",
+        "teeth": "40"
+      },
+      "state": {
+        "x": "0.16 m",
+        "y": "0 m",
+        "theta": "0 deg",
+        "omega": "0 rad/s"
+      }
+    },
+    {
+      "id": "air",
+      "kind": "fluid",
+      "dof": "continuum",
+      "geometry": {
+        "type": "box",
+        "size": [
+          5,
+          5,
+          5
+        ]
+      },
+      "material": "air",
+      "properties": {
+        "density": "1.2 kg/m^3"
+      }
+    },
+    {
+      "id": "hull",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "geometry": {
+        "type": "box",
+        "size": [
+          0.3,
+          0.2,
+          0.2
+        ]
+      },
+      "material": "steel",
+      "properties": {
+        "mass": "3 kg",
+        "ixx": "0.02 kg*m^2"
+      },
+      "state": {
+        "x": "0 m",
+        "y": "0 m"
+      }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mountA",
+      "type": "support",
+      "between": [
+        "gearA"
+      ],
+      "params": {
+        "joint_type": "1"
+      },
+      "attrs": {
+        "point": [
+          0.0,
+          0.0
+        ],
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "mountB",
+      "type": "support",
+      "between": [
+        "gearB"
+      ],
+      "params": {
+        "joint_type": "1"
+      },
+      "attrs": {
+        "point": [
+          0.16,
+          0.0
+        ],
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "gearAB",
+      "type": "transmission",
+      "between": [
+        "gearA",
+        "gearB"
+      ],
+      "params": {
+        "ratio": "-0.5",
+        "efficiency": "0.98",
+        "max_torque": "40 N*m",
+        "backlash": "0.002 rad"
+      },
+      "attrs": {
+        "load_torque": "2 N*m",
+        "max_speed": 4.0
+      }
+    },
+    {
+      "id": "motorA",
+      "type": "actuation",
+      "between": [
+        "gearA"
+      ],
+      "params": {
+        "max_torque": "6 N*m",
+        "control_law": "1",
+        "target": "20 rad/s"
+      },
+      "attrs": {
+        "max_speed": 30.0
+      }
+    },
+    {
+      "id": "hull_air",
+      "type": "fluid_coupling",
+      "between": [
+        "hull",
+        "air"
+      ],
+      "params": {
+        "drag_coefficient": "0.5",
+        "reference_area": "0.06 m^2"
+      },
+      "impl_pref": [
+        "resolved_cfd"
+      ]
+    }
+  ],
+  "query": {
+    "id": "gear_check",
+    "horizon": 3.0,
+    "predicates": [
+      {
+        "id": "ratio_ok",
+        "expr": "ratio_error < 0.02",
+        "depends_on": [
+          "gearAB"
+        ],
+        "desc": "传动比误差"
+      },
+      {
+        "id": "no_jam",
+        "expr": "jam < 0.5",
+        "depends_on": [
+          "gearAB"
+        ],
+        "desc": "无卡死"
+      },
+      {
+        "id": "torque_ok",
+        "expr": "torque_out < 40",
+        "depends_on": [
+          "gearAB"
+        ],
+        "desc": "传递转矩在上限内"
+      }
+    ]
+  }
+}

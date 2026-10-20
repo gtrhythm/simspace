@@ -33,7 +33,7 @@ python3 kernel/tests/run_tests.py
 - 想刷新基线(确认是"有意改动"而不是回归):
   `python3 -m simspace.cli selftest --update-baseline`,然后**必须**在提交说明里写清改了什么。
 
-本地实测:43 个用例 ≈ 92 s;容器内 ≈ 65 s(容器更快)。
+本地实测:48 个用例 ≈ 86 s;容器内 ≈ 58 s(容器更快)。
 本地与容器的数值**逐位一致**(numpy 1.21 vs 2.2 不影响这些计算)。
 
 ---
@@ -224,7 +224,7 @@ Agent 只有拿到"触顶"这一条,才知道该改参数而不是改机构。
 
 ```bash
 cd /data/wyc/for_docker/simspace/kernel
-python3 -m simspace.cli selftest                      # 全部 43 个用例
+python3 -m simspace.cli selftest                      # 全部 48 个用例
 python3 -m simspace.cli selftest --filter scenario    # 只跑 6 个场景基线
 python3 -m simspace.cli selftest --filter negative    # 只跑 22 个负例
 python3 -m simspace.cli selftest --filter conclusion  # 只跑 5 条工程结论
@@ -266,7 +266,7 @@ docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli
 | `kernel/simspace/run.py` | 把 `saturation` 挂到每张证书;`summary.md` 加"执行器/传动饱和"章节 | 证据链的第二处出口 |
 | `kernel/simspace/cli.py` | 新增 `selftest` 子命令;run 输出里打印饱和诊断 | 回归入口 + 触顶信息可见 |
 | `kernel/simspace/tests/__init__.py` | 新增:把 `kernel/tests/` 挂进包搜索路径 | 让 `python -m simspace.tests.run_tests` 可用 |
-| `kernel/tests/**` | 新增:runner + 43 个用例 + 6 份基线快照 | 回归基线本体 |
+| `kernel/tests/**` | 新增:runner + 48 个用例 + 6 份基线快照 | 回归基线本体 |
 | `examples/robot_arm_dynamic.json` | 覆盖位置环增益(见 §5.2) | 把"参数问题"改成可通过 |
 | `examples/robot_arm_dynamic_saturated.json` | 新增:原参数对照组 | 保留"预期失败"基线 |
 
@@ -279,6 +279,7 @@ docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli
 | 工程结论 | 5 | `conclusion_*` |
 | 证书/产物 | 5 | `certificate_*` / `artifacts_*` |
 | 单位量纲 | 5 | `units_*` |
+| 选档行为 | 5 | `selection_*` |
 
 ---
 
@@ -300,7 +301,7 @@ simspace/
     └── tests/
         ├── run_tests.py         runner(纯标准库)
         ├── harness.py           断言与工具
-        ├── cases/               43 个用例
+        ├── cases/               48 个用例
         │   ├── test_scenarios.py    场景基线比对
         │   ├── test_negative.py     22 个负例
         │   ├── test_conclusions.py  5 条工程结论

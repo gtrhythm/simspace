@@ -186,7 +186,8 @@ def _certificates(model: Model, p, pr, sim) -> List[Certificate]:
         value = obs.get(primary)
         threshold = a.terms[0].threshold if a.terms else None
         c = Certificate(predicate=pred.id, verdict=UNKNOWN, expr=pred.expr,
-                        fidelity=fidelity, assumptions=_assumptions(model, pred),
+                        fidelity=fidelity,
+                        assumptions=_assumptions(model, pred, pr.get("unsupported")),
                         saturation=saturation)
         if not a.ok:
             c.verdict = ERROR
@@ -232,7 +233,7 @@ def _certificates(model: Model, p, pr, sim) -> List[Certificate]:
     return certs
 
 
-def _assumptions(model: Model, pred) -> List[str]:
+def _assumptions(model: Model, pred, unsupported: Optional[List[Dict[str, Any]]] = None) -> List[str]:
     out = [f"engine_builtin:{model.query.raw.get('min_fidelity', 0)}+"]
     for rid in pred.depends_on:
         rel = model.relation(rid)
@@ -246,6 +247,11 @@ def _assumptions(model: Model, pred) -> List[str]:
             eff = rel.p("efficiency")
             if eff:
                 out.append(f"eta={eff.value:g}")
+    # 被选中但**没有进入动力学场景**的关系必须写进假设:
+    # 否则只读证书的 Agent 会以为"风在吹"(它其实没吹)—— 证据黑洞。
+    for u in unsupported or []:
+        out.append(f"relation_not_dynamics:{u.get('relation')}"
+                   f"({u.get('type')}/{u.get('impl')})")
     out.append("quasistatic_init")
     return out
 

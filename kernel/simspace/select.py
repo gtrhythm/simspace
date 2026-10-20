@@ -184,14 +184,6 @@ def build_plan(model: Model) -> Plan:
                                              missing_provides=[])
             continue
 
-        # 显式偏好优先
-        if rel.impl_pref:
-            preferred = [i for i in cands if i.id in rel.impl_pref]
-            order = {v: k for k, v in enumerate(rel.impl_pref)}
-            preferred.sort(key=lambda i: order.get(i.id, 999))
-            if preferred:
-                cands = preferred + [c for c in cands if c not in preferred]
-
         # 该关系上被谓词需要的可观测量
         needed: Set[str] = set()
         for p in model.query.predicates:
@@ -199,7 +191,11 @@ def build_plan(model: Model) -> Plan:
                 needed.update(_metrics_of(p))
 
         floor = model.query.min_fidelity
-        cands = sorted(cands, key=lambda i: (i.tier, i.cost))
+        # 显式偏好优先:偏好只决定"在满足硬性要求的候选里先试谁",
+        # **不绕过**硬性要求(tier 下限 / 可观测量覆盖)——
+        # 若偏好的实现满足不了,仍回落到最便宜的可用实现。
+        pref_rank: Dict[str, int] = {v: k for k, v in enumerate(rel.impl_pref)} if rel.impl_pref else {}
+        cands = sorted(cands, key=lambda i: (pref_rank.get(i.id, len(pref_rank)), i.tier, i.cost))
 
         chosen = None
         for i in cands:

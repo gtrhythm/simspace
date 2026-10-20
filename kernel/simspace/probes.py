@@ -289,7 +289,9 @@ def compute(model: Model, lowered, sim: Dict[str, Any]) -> Dict[str, Any]:
         obs[f"{e.id}_com_y"] = sum(ys) / len(ys)
 
     return {"observables": obs, "traces": traces, "witness": witness, "context": ctx,
-            "saturation": saturation}
+            "saturation": saturation,
+            # 选中了但没被降级的关系(词表有、库里没有)——必须能进证书的假设
+            "unsupported": list(getattr(lowered, "unsupported", []) or [])}
 
 
 def _saturation(low, frames: List[Dict[str, Any]]) -> List[Dict[str, Any]]:

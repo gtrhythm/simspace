@@ -1,0 +1,163 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "V5_paper_only",
+    "desc": "纸面示例:A3 零件库 / A2 装配树 / A1 法则集 / A7 内部状态通道 —— 这些段今天尚不存在,仅用于展示分层如何组合"
+  },
+  "space": {
+    "gravity": [
+      0,
+      -9.80665,
+      0
+    ],
+    "rules": {
+      "id": "lowgrav",
+      "dims": 2,
+      "time": {
+        "scale": 1.0,
+        "reversible": true,
+        "step_policy": "fixed"
+      },
+      "laws": {
+        "friction": "coulomb",
+        "contact": "penalty",
+        "integrator": "semi_implicit_euler"
+      },
+      "conservation": {
+        "momentum": "enforce",
+        "energy": "monitor"
+      }
+    }
+  },
+  "library": [
+    {
+      "id": "lib.spur_gear",
+      "version": "1.2.0",
+      "provides": {
+        "relations": [
+          "transmission"
+        ]
+      },
+      "params": {
+        "ratio": {
+          "dim": "1",
+          "min": -10,
+          "max": 10
+        }
+      },
+      "body": {
+        "entities": [
+          {
+            "id": "gearA",
+            "kind": "link",
+            "dof": "lumped_rigid",
+            "geometry": {
+              "type": "disk",
+              "size": [
+                0.05,
+                0.01
+              ]
+            },
+            "material": "steel",
+            "properties": {
+              "mass": "0.2 kg",
+              "ixx": "2.5e-5 kg*m^2"
+            },
+            "channels": [
+              {
+                "name": "wear",
+                "unit": "1",
+                "init": "0",
+                "domain": [
+                  0,
+                  1
+                ],
+                "evolves_by": "law:archard_wear",
+                "affects": {
+                  "radius_scale": "1 - wear"
+                }
+              }
+            ]
+          },
+          {
+            "id": "gearB",
+            "kind": "link",
+            "dof": "lumped_rigid",
+            "geometry": {
+              "type": "disk",
+              "size": [
+                0.05,
+                0.01
+              ]
+            },
+            "material": "steel",
+            "properties": {
+              "mass": "0.2 kg",
+              "ixx": "2.5e-5 kg*m^2"
+            }
+          }
+        ],
+        "relations": [
+          {
+            "id": "gearAB",
+            "type": "transmission",
+            "between": [
+              "gearA",
+              "gearB"
+            ],
+            "params": {
+              "ratio": "-0.5",
+              "efficiency": "0.98"
+            }
+          }
+        ]
+      },
+      "provenance": {
+        "source": "internal",
+        "verified_by": [
+          "scenario:gear_pair"
+        ]
+      }
+    }
+  ],
+  "uses": [
+    {
+      "fragment": "lib.spur_gear@1.2.0",
+      "as": "knee_gear",
+      "params": {
+        "ratio": "-0.5"
+      },
+      "bind": {
+        "gearA": "shaft_in",
+        "gearB": "shaft_out"
+      }
+    }
+  ],
+  "containment": [
+    {
+      "id": "knee_on_chassis",
+      "parent": "chassis",
+      "child": "knee_gear/gearA",
+      "attach": "rigid",
+      "transform": {
+        "origin": [
+          0.1,
+          0,
+          0
+        ],
+        "rotation": "0 deg"
+      }
+    }
+  ],
+  "query": {
+    "predicates": [
+      {
+        "id": "assembly_ok",
+        "expr": "wear < 0.01 and max_joint_margin > 0",
+        "depends_on": [
+          "knee_on_chassis"
+        ]
+      }
+    ]
+  }
+}
