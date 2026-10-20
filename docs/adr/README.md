@@ -42,3 +42,4 @@
 | [0010](./0010-standalone-git-repo.md) | 工程独立成 git 仓库 + 分支/标签规约 | Accepted | 2026-10-20 |
 | [0011](./0011-vocabulary-library-linker.md) | 词汇/库/链接器三分 + 分区共仿真 | Accepted | 2026-10-20 |
 | [0012](./0012-primitives-and-laws.md) | 基元层(状态/作用/账本)与定律层;退化的处理 | Accepted | 2026-10-20 |
+| [0013](./0013-open-state-and-laws.md) | 开放状态通道 + 律是一等公民(空间的第一性原理) | Accepted | 2026-10-20 |
