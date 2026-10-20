@@ -1,7 +1,9 @@
 # SimSpace — 面向 Agent 调度的多保真仿真运行时
 
-> 状态:设计讨论稿 v0.1
+> 状态:**v1 目标设计**(第二部分 §13–§24 + 附录)+ **M0 现状快照**(第一部分 §0–§12)
 > 取代:上一版"模块目录"式设计(`mecha.gear.spur_pair` / `boat.hull` / `robot.arm`)
+> 配套阅读:**为什么这么定** → `docs/adr/`;**外部证据与可执行工单** → `docs/research/`;
+> **今天的行为契约** → `docs/BASELINE.md`;**进度与下一步** → `docs/ROADMAP.md`
 
 ---
 
@@ -45,6 +47,19 @@
 按此不变量,齿轮→机器人→小船→抓布,Relation 类型总数应稳定在 **30 个量级**,而场景数无上限。
 
 ---
+
+### 这份文档怎么读(按角色的读法)
+
+| 你是 | 读这些 | 大约 |
+|---|---|---|
+| **新 Session / 新人** | §0(为什么这么设计)→ §1(空间定义)→ §13(概念总表)→ §14(IR 规范)→ §19(证据)→ §20(扩展) | 40 分钟 |
+| **要改内核** | §14(IR)→ §15(验证层,改检查只能在这三层里)→ §16(选档)→ §17(场景契约/ABI)→ §22(架构) | 1 小时 |
+| **要做"加风/水/闪电"这类事** | §13.4(四问判据)→ §20(扩展机制)→ §24(缺口台账) | 30 分钟 |
+| **要评估"别人做过了吗"** | §23(对标矩阵 + 该抄的/不做的)→ `docs/research/survey-*.md` | 40 分钟 |
+| **只想知道现在能干什么** | §12(现状)→ `docs/BASELINE.md`(预期结果与已知缺口) | 15 分钟 |
+
+> §12 的编号被 `docs/adr/` 多处引用(§12.3 五条工程结论、§12.6 robot_arm_dynamic 判定、§12.7/§12.8 扩展性形式化),
+> **保留不变**;§13 起为 v1 目标设计。
 
 ## 1. 仿真空间的定义
 
@@ -547,3 +562,957 @@ Agent 只有拿到"触顶"这一条,才知道该**改参数**而不是改机构�
 **硬边界**:拓扑变化(断裂)不是 z 能表达的 → 结构视图;连续体场自由度要么降阶要么换 FEM 后端;
 用户律不保证守恒稳定 → 只能监测(账本 drift)+ 假设声明。
 **底线**:律的签名必须显式完整,否则"毫秒级失败"会退化成"数值上才发现"。
+
+---
+
+# 第二部分:v1 目标设计(§13–§24)
+
+> §0–§12 是**设计沿革 + M0 现状快照**(其中 §12.3 五条工程结论、§12.6 robot_arm_dynamic 判定、§12.7/§12.8 扩展性形式化被多处引用,编号保持不变)。
+> 以下 §13–§24 是**面向下一阶段的完整设计规范**:每条结论背后的"为什么"与备选见 `docs/adr/`,
+> 外部证据见 `docs/research/`,行为契约见 `docs/BASELINE.md`。
+
+## 13. 概念总表:两个正交轴,三层词汇
+
+### 13.1 三分:词汇 / 库 / 链接器
+
+C 能"加一个函数不动语言",靠的是**原型(声明)与实现(定义)分离**。SimSpace 的对应物:
+
+| 层 | 对应物 | 内容 | 稳定性 | 新物理加在哪 |
+|---|---|---|---|---|
+| **词汇(类型)** | `RelationType` + `PortSpec` | 端口(力/力矩/速度/电流/热流)、量纲、守恒声明、参数域 | **尽量不动**(不变量 1) | 几乎没有 |
+| **库(实现)** | `Impl` / `LAW` | 某关系在某档位上的具体算法;可插拔、可外接 | **持续增长** | **风 / 水 / 闪电 / 磨损在这里** |
+| **链接器(ABI + 耦合)** | 场景契约 + 求解器 ABI + 耦合清单 | 外部代码如何接入、如何逐步交换 | 稳定,当前缺失 | **外部求解器在这里** |
+
+> 现状(2026-10):**词汇已到位**(11 个关系类型,含为风/水/闪电预留的 `fluid_coupling`/`electrical_link`),
+> **库不可插拔**(`Impl.solver` 字段声明了却从未被读取),**链接器缺失**。
+
+### 13.2 基元层与定律层:第一性原理的骨架
+
+物理里已有这个骨架(经典热力学/本构结构)。它是"能表达所有状态"的最小完备形式:
+
+| 记号 | 名称 | 内容 | 今天 |
+|---|---|---|---|
+| **K** | 运动学状态 | 位置/速度/姿态(按 DOF 剖面分组) | ✓ 引擎只积分 x,y,θ,vx,vy,ω |
+| **z** | **内部状态变量** | 任意、声明单位、随实体携带(磨损深度 D、硬度 H、温度、剩余寿命) | ✗ **没有** |
+| **E** | **状态演化律** | ż = E(z, 观测, 参数) —— 用户可写的函数 | ✗ 硬编码 |
+| **C** | **本构/耦合律** | 力/约束 ← (z_A, z_B, 观测) —— 可读**关系两端**的状态 | ~ 雏形(实现硬编码) |
+| **B** | 平衡/作用 + 账本 | 力施加与守恒账本 | ✓ 声明层有(`conservation`),观测量层在补 |
+
+两条用户直觉的落位:
+- "硬度 × 硬度 → 摩擦" = **本构律读关系两端的 z**;
+- "碰撞后哪一层变了" = **子实体的 z 被演化律改写**(层次 = Containment/Fragment)。
+
+⇒ **磨损不是特例,它是这套骨架的第一个非平凡实例。**
+
+### 13.3 两个正交轴
+
+| 轴 | 取值 | 谁定 | 不变量 |
+|---|---|---|---|
+| **耦合语义** | 11 个关系类型(端口 + 量纲 + 守恒) | 词汇层,稳定 | 新增场景**不得**新增关系类型(ADR-0002) |
+| **执行形态** | builtin / in-process / 子进程 / 远程批处理 | 链接层,可插拔 | 同一语义可有多处实现 |
+
+⇒ "加风/水/闪电"动的是**执行形态**;只有当现有端口语义**确实**不足以表达某种耦合时,才动**耦合语义**。
+
+### 13.4 新现象准入判据(四问)
+
+任何要进这个空间的物理现象,必须能回答:
+
+1. **耦合语义**:什么量在流动/被约束?→ 能否落到已有关系类型的端口上?
+   *答不出才允许讨论新关系类型(并要论证)。*
+2. **求解形态**:一次性 / 逐步 / 整段?→ 决定在 lowering 期展开,还是运行期参与。
+3. **资源位置**:算力在哪?→ builtin / in-process / 子进程 / 远程批处理。
+4. **证据形态**:可观测量 + 见证点 + 假设?→ 决定能否出可复核证书。
+
+> 用四问检验:风 → `fluid_coupling.drag_force` ✓;水 → 同上 ✓;
+> 闪电(电气)→ `electrical_link.current` ✓;闪电(机械)→ `actuation.applied_force` ✓
+> ⇒ **都不需要新关系类型**,需要的是实现(库条目)与一个外部场施力语义。
+
+## 14. 模型 IR 规范(v1)
+
+### 14.1 顶层段一览
+
+现状 5 段 → 目标 9 段。**新段全部可选**;不带新段的模型行为与今天**逐位一致**。
+
+| 段 | 状态 | 职责 | 引入于 |
+|---|---|---|---|
+| `schema` | 已有 | 文档版本(`simspace/model@1`) | M0 |
+| `space` | 已有 | 重力、时长、默认 dt 等**常量** | M0 |
+| `space.rules` | 目标 | **法则集**:常量 + 法则 + 守恒策略(可替换) | A1 |
+| `materials` | 已有 | 材料库(密度/弹性/摩擦等),按名引用 | M0 |
+| `entities` | 已有(+`channels`) | 实体:几何 + 材料 + DOF 剖面 + 状态 + **内部状态通道** | M0 / A7 |
+| `relations` | 已有 | 类型化连接:端口、参数域 | M0 |
+| `library` + `uses` | 目标 | **零件库**(Fragment)与实例化,带命名空间前缀 | A3 |
+| `containment` | 目标 | **装配树**(第二种边:包含/附着) | A2 |
+| `partitions` + `coupling` | 目标 | **执行拓扑 + 耦合清单**(跨分区共仿真) | A6 |
+| `defaults` + `class` | 目标 | 参数模板 + "用户替换某个实现" | A3/A4 |
+| `query` | 已有 | 谓词集:要回答什么 | M0 |
+
+### 14.2 `space` 与 `space.rules`
+
+```jsonc
+// space:常量(不随问题改变)
+"space": { "gravity": [0, -9.80665, 0], "horizon": 4.0, "dt": 0.002 }
+
+// space.rules:法则集(可替换;不带则 = earthlike,行为与今天完全一致)
+"space": {
+  "gravity": [0, -9.80665, 0],          // 兼容字段:映射为 rules.gravity
+  "rules": {
+    "id": "earthlike",                   // 与内容不符只给警告,不硬报错
+    "dims": 2,                           // 2 | 3(声明与校验,暂不做 2.5D 物理)
+    "time": { "scale": 1.0, "reversible": true, "step_policy": "fixed" },
+    "laws": {
+      "friction":    "coulomb",          // coulomb | none | viscous
+      "contact":     "penalty",          // penalty | speculative
+      "integrator":  "semi_implicit_euler" // semi_implicit_euler | explicit_euler
+    },
+    "conservation": { "momentum": "enforce", "energy": "monitor" } // enforce|monitor|violate
+  }
+}
+```
+未提供 `rules` 时行为必须与今天**完全一致**(兼容性底线)。
+
+### 14.3 `entities` 与内部状态通道(A7)
+
+```jsonc
+"entities": [{
+  "id": "tower_leg",
+  "kind": "link",                      // body | link | deformable | fluid | thermal | electrical
+  "dof": "lumped_rigid",               // pointwise | continuum | lumped_rigid | lumped_scalar | graph | neuron
+  "geometry": { "type": "box", "size": [0.2, 0.2, 4.0] },
+  "material": "steel",
+  "properties": { "mass": "1200 kg", "ixx": "320 kg*m^2" },
+  "state": { "x": "0 m", "y": "2 m", "theta": "0 deg" },
+  "channels": [                        // ★ 内部(材料)状态通道:磨损/疲劳/温度…
+    { "name": "damage",  "unit": "1",   "init": "0", "domain": [0, 1],
+      "evolves_by": "law:damage_accumulation", "affects": { "stiffness_scale": "1 - damage" } },
+    { "name": "fatigue", "unit": "1",   "init": "0", "domain": [0, 1] }
+  ]
+}]
+```
+- `channels` 是**开放的**:任何物理量都能声明,不必改引擎。
+- `affects` 声明"这个通道如何调制有效属性"——**有效属性 = 内部状态的函数**;
+  实现上不让 scene 变成可变对象,而是每个宏步**重新 lowering**(IR 是真源,scene 是派生物)。
+- 缺通道时的策略由**律自己声明**:`neutral` / `error` / `skip`(见 §20.3)。
+
+### 14.4 `relations` 与端口契约
+
+```jsonc
+"relations": [{
+  "id": "gearAB",
+  "type": "transmission",              // 11 个注册类型之一
+  "between": ["gearA", "gearB"],
+  "params": { "ratio": "-0.5", "efficiency": "0.98", "max_torque": "40 N*m" },
+  "impl_pref": ["mesh_tooth"],         // 可选:偏好实现(不选则由调度器选)
+  "port": {                            // 可选:端口细化(物理量 + 方向 + 配对规则)
+    "transmitted_torque": { "quantity": "torque", "direction": "out", "matching": "by_quantity" }
+  }
+}]
+```
+端口三要素(借鉴 FMI `terminalKind`/`matchingRule`/Modelica `quantity`):
+- `quantity`:**物理量**(torque/force/velocity/current/heat_flow)——比"量纲"更细:
+  两个端口量纲相同但物理量不同(如"力"与"张力")**不应配对**;
+- `direction`:`in` / `out`;
+- `matching`:配对规则(默认按 quantity + direction)。
+
+### 14.5 `library` + `uses`:零件库与实例化(A3)
+
+```jsonc
+"library": [{
+  "id": "lib.spur_gear",
+  "version": "1.2.0",
+  "provides": { "relations": ["transmission"], "entities": ["link"] },
+  "requires": { "materials": ["steel"] },
+  "params": { "ratio": "-0.5", "teeth": 20 },
+  "body": { "entities": [...], "relations": [...] },
+  "provenance": { "source": "internal", "verified_by": ["scenario:gear_pair"] }
+}],
+"uses": [{
+  "fragment": "lib.spur_gear@1.2.0",
+  "as": "knee_gear",                  // 实例名前缀 ⇒ 命名空间
+  "params": { "ratio": "-0.5" },
+  "bind": { "gearA": "shaft_in", "gearB": "shaft_out" }   // 端口绑定
+}]
+```
+- 命名空间:`as` 前缀 ⇒ 同一片段可实例化多次而不冲突(α-重命名);
+- 来源可查:`provenance` 使失败归因能指到"哪个实例的哪个参数"(来源追踪)。
+
+### 14.6 `containment`:装配树(A2)
+
+```jsonc
+"containment": [{
+  "id": "leg1_on_body",
+  "parent": "chassis",
+  "child": "leg1",
+  "attach": "rigid",                  // rigid | compliant | free
+  "transform": { "origin": [0.1, 0.0, 0.0], "rotation": "0 deg" },
+  "params": { "stiffness": "2.4e5 N/m", "damping": "900 N*s/m" }   // compliant 才有
+}]
+```
+**它是第二种边,不是关系类型**:表达组合与位姿,表达不了物理作用,因此**不参与实现晶格选择**。
+与 `entity.state` 的绝对坐标冲突时:以 containment 为准,并给 L2 警告 `CONTAINMENT_OVERRIDES_STATE`。
+
+### 14.7 `partitions` + `coupling`:执行拓扑与耦合清单(A6)
+
+```jsonc
+"partitions": [
+  { "id": "structure", "solver": "builtin:planar", "entities": ["tower_leg", "ground"] },
+  { "id": "discharge", "solver": "remote:lpda",   "entities": ["cloud", "air"] }
+],
+"coupling": {
+  "scheme": "sequential-explicit",    // serial-explicit | parallel-explicit | serial-implicit | parallel-implicit | multi
+  "macro_step": "0.02 s",
+  "exchanges": [{
+    "from": "discharge", "to": "structure",
+    "relation": "em_force",           // ★ 跨分区 relation 即耦合边
+    "port": "force", "unit": "N", "direction": "out",
+    "relaxation": 0.5
+  }],
+  "convergence": { "relative": "1e-3", "absolute": "1e-6" },
+  "max_iter": 20,
+  "acceleration": "constant",         // constant | aitken | IQN-ILS | IQN-IMVJ
+  "determinism": { "seed": 42, "reproducible": "same-version" }
+}
+```
+词汇**照抄 preCICE**(事实标准),不自造;交换量**复用关系端口**,不引入新量纲语义。
+
+### 14.8 `query`:谓词集
+
+```jsonc
+"query": {
+  "predicates": [{
+    "id": "assembly_ok",
+    "expr": "max_joint_margin > 0 and contact_force_max < 40 N",
+    "depends_on": ["leg1_on_body"],
+    "window": { "mode": "all", "tolerance": "1e-3" }   // all | final | window
+  }],
+  "reach": { "target": [0.3, 0.3], "tolerance": "0.01 m" }
+}
+```
+- 算子:`< <= == != >= >`、布尔 `and`(不支持 `or`/量词 ⇒ 见 §24 已知缺口);
+- `window`:**取法由查询决定** —— 全程最差(`all`,现状)/ 稳态(`final`,缺口)/ 指定窗口;
+- 谓词即"合同"(contract):运行时验证领域已有成熟范式(见 §19.1)。
+
+### 14.9 `defaults` + `class`:替换实现而不新增类型(A3/A4)
+
+```jsonc
+"defaults": { "gear": { "ratio": "-0.5", "efficiency": "0.98" } },
+"class": { "id": "high_fidelity_gear", "overrides": { "gear": { "ratio": "-0.5" } },
+            "impl_pref": { "gearAB": ["mesh_tooth"] } }
+```
+对应 Modelica `replaceable/redeclare` × MJCF `childclass`:**用户替换某个实现,而不是新增关系类型** ⇒ 不变量 1 依然成立。
+
+### 14.10 版本与兼容
+
+- `schema: "simspace/model@1"`;新增段**向后兼容**(旧文档缺段 = 默认值);
+- 未知顶层段 → **L1 报错**(不静默忽略;否则拼装写错会给出"看起来正常"的错误结论);
+- 场景产物(证书)带 `schema` 版本,便于未来演进。
+
+## 15. 分层验证规范
+
+### 15.1 三层的职责与边界
+
+| 层 | 名称 | 查什么 | 典型耗时 | 失败后果 |
+|---|---|---|---|---|
+| **L1** | 结构 | ID 唯一、引用可解析、元数、谓词依赖、未知段/未知类型 | µs | 模型写错,不改语义 |
+| **L2** | 接口与量纲 | 端口配对、**量纲一致性**、参数域、枚举合法 | ms | 接口接错/单位错 |
+| **L3** | 静态物理可行性 | 质量/惯量正定、关节限位、传动比与齿数自洽、初值在约束流形 | ms | 物理不成立 |
+
+**某层出现致命错误即停止下探**(`level_reached` 记录最后跑到的层)。
+
+### 15.2 诊断对象结构
+
+```jsonc
+{ "level": "L2", "code": "DIM_MISMATCH", "path": "$.relations[gearAB].params.max_torque",
+  "message": "参数 max_torque 的量纲是 kg,期望 m^2*kg/s^2",
+  "expected": "m^2*kg/s^2", "actual": "kg",
+  "hint": "写成 '40 N*m'", "severity": "error", "tokens": {"param": "max_torque"} }
+```
+- `code` **稳定且可枚举**(对外契约,不许改语义);
+- `path` 是 JSON 路径(Agent 可直接定位);
+- `expected/actual/hint` 使错误**可行动**;
+- `severity` 与 `level` **正交**(层=查在哪,severity=有多严重;冲突检测用 warning)。
+
+### 15.3 错误码表(节选,全表见附录 A)
+
+| 层 | 码 | 触发 |
+|---|---|---|
+| L1 | `UNKNOWN_RELATION_TYPE` `DANGLING_REFERENCE` `DANGLING_PREDICATE_REF` `BAD_ARITY` `UNKNOWN_ENTITY_KIND` `DUPLICATE_PREDICATE` `UNKNOWN_IMPLEMENTATION` `MISSING_QUERY` `SELF_CONNECTION` `UNKNOWN_MATERIAL` `IR_PARSE_ERROR` `UNKNOWN_TOP_LEVEL_SECTION`(新) |
+| L2 | `MISSING_PARAM` `DIM_MISMATCH` `PARAM_OUT_OF_RANGE` `ENTITY_KIND_MISMATCH` `PORT_QUANTITY_MISMATCH`(新) `PORT_DIRECTION_CONFLICT`(新) `UNKNOWN_LAW`(A1) `LAW_CHANNEL_MISSING`(A7) `FLAW_CONFLICT`(A1,警告) |
+| L3 | `RATIO_TEETH_INCONSISTENT` `INIT_RATIO_INCONSISTENT` `NONPOSITIVE_MASS` `BAD_LIMITS` `BAD_EFFICIENCY` `BAD_RATIO` `DOFBALANCE_MISMATCH`(新,见 §24) |
+
+### 15.4 用户律的检查(与内置关系同等对待)
+
+律的**签名**声明:`reads` / `writes` / `params`(量纲 + 域 + 默认)/ `needs`(所需通道)/ `requires`(前提)/ `open_world`。
+检查落点:
+- 参数越界 → **L2 `PARAM_OUT_OF_RANGE`**;量纲不符 → **L2 `DIM_MISMATCH`**;
+- 前提不成立(如 `D ∈ [0,1]` 而初值 −1)→ **L3**;
+- 缺少所需通道 → 按 `open_world` 策略:`error` → L2 `LAW_CHANNEL_MISSING`;`skip` → 该关系不生效;`neutral` → 取默认值。
+
+## 16. 保真度与"档位"
+
+### 16.1 选择算法
+
+```
+谓词 → 解析出所需可观测量集合 M
+     → 在实现晶格里筛出 provides ⊇ M 的实现
+     → 按 (代价, tier) 选最便宜者
+     → 若某关系无候选 ⇒ 判 UNKNOWN,并说明"升到哪一档/需要什么后端"
+```
+
+### 16.2 动态性传播
+
+同一运动链(共享实体即相邻)上只要有一个关系选了动力学实现,**整链**都要动力学档。
+理由要写进 `plan.selections[].reason`,可被审;组合树(A2)落地后推广到整装图。
+
+### 16.3 现行档位
+
+| 档 | 引擎 | 用于 | 典型耗时 |
+|---|---|---|---|
+| t0 运动学 | `kinematic` | 可达性、限位 | 5 ms |
+| t1 解析/静态 | `analytic_ratio` / `lumped_circuit` | 速比、电路 | 1 ms |
+| t2 动力学 | `planar`(XPBD) | 刚体/齿轮/接触/执行器 | 0.1–6 s |
+| t2' 柔性 | `pbd` / `mixed` | 质点布料 + 抓取 | 20–40 s |
+
+### 16.4 诚实说明:**"保真度"目前没有标尺**
+
+调研结论(FEF 2002:社区内不存在公认的 fidelity 定义与测量方法)⇒ 自动选档缺少可比较的误差函数,
+**只能拿代价做代理**。因此:
+- 内部一律称 **档位(tier)**,不称"保真度"(避免读者默认它有误差含义);
+- **换档必须伴随"档间差异"的显式度量**:同一场景在两档各跑一次,记录关键量的差,
+  作为证书的 `tier_delta` ⇒ 结论在换档后仍可比较;
+- 不承诺严格后验误差界(误差界依赖可微性,而**换档恰恰破坏可微性**)。
+
+### 16.5 四种判定状态
+
+| 状态 | 含义 | 何时 |
+|---|---|---|
+| `PASS` / `FAIL` | 结论明确 | 判定量与其不确定带不重叠 |
+| `INDETERMINATE` | 落在不确定带内 | 判定量与阈值之差 < 不确定度(ADR-0014) |
+| `UNKNOWN` | 当前档位/实现不足以判定 | 缺可观测量、缺后端能力、律不适用 |
+
+## 17. 场景契约与求解器 ABI
+
+### 17.1 场景(scene)数据契约
+
+`lower()` 产出的 scene 是**求解器的唯一输入**,必须是:
+- **规整结构(SoA 倾向)**:同类字段连续排列、每条记录定长、索引显式 —— 为 GPU 批量化留路;
+- **可复现**:IR → scene 的映射是纯函数(同一 IR + 同一选项 ⇒ 同一 scene);
+- **版本化**:`scene_schema@1`,字段增删只允许向后兼容。
+
+批量维约定(为将来"一次跑 N 个场景实例"预留):所有可批量字段在最外层多一个实例维,
+随机数种子按实例派生,场景散列(IR 哈希)按实例记录。
+
+> ⚠️ **有意偏离 FMI**:FMI 的设计原则明确写 "Hide data structure"(**刻意不规定**数据布局以求可移植)。
+> 我们为了 GPU 批量化**必须**定 SoA + 批量维。偏离只发生在**布局层**,接口仍是显式签名与显式字段
+> ⇒ 换后端/换语言仍然可行,批量与 GPU 才拿得到。
+
+### 17.2 对外单位交换格式
+
+内部用 7 维量纲向量;**对外交换**对齐 FMI 3.0.2 §2.4.3 `BaseUnit`:
+七个 SI 基本量指数(kg,m,s,A,K,mol,cd)+ rad 指数 + 可选 factor/offset + `relativeQuantity` 标记。
+理由:将来外接后端(FMUs、第三方库)时不必再做单位翻译层。
+
+### 17.3 能力清单(capability manifest):两级
+
+| 级别 | 声明什么 | 用途 |
+|---|---|---|
+| **关系级**(`Impl.capabilities`) | 该实现能表达哪些关系/端口组合、要求哪些 DOF 剖面、是否动态、代价与 tier | 调度器**选实现**时用 |
+| **后端级**(`BACKEND_MANIFESTS`) | 该后端能跑哪些关系/实现/剖面、批处理能力、确定性、错误与超时语义 | **运行前**做拓扑合法性检查 |
+
+> ★ **这是我们能比 FMI 做得更好的地方**:FMI 的 capability flags 是 **API 特性级**
+> (`canGetAndSetFMUState`/`providesDirectionalDerivatives`/`mightReturnEarlyFromDoStep`…),
+> **不描述"此后端能表达哪些关系与 DOF 剖面"** ⇒ master 无法在运行前做拓扑合法性检查或自动降级,
+> 只能运行时试错。我们的两级清单让"选不出可用实现"变成**毫秒级的精确错误**。
+
+### 17.4 ABI 契约(求解器接口)
+
+| 项 | 约定 |
+|---|---|
+| 输入 | scene(schema v1)+ 选项(dt / horizon / record_every / 目标可观测量 / 种子) |
+| 输出 | frames(规整)+ observables + 诊断(饱和/能量漂移)+ **结构化错误** |
+| 错误 | `{code, message, path, phase, residual, iterations}`;**后端崩溃 ≠ 拒绝表达**,两者可区分 |
+| 超时/取消 | deadline 到 ⇒ 结构化错误 `TIMEOUT`;取消是独立信号(不是"算错了") |
+| 确定性 | 后端**必须声明** `deterministic`/`stochastic` 与种子策略;否则证书不成立 |
+| 失败点 | 宏步边界失败 ⇒ 返回"已完成到 t"+"错误"(语义对齐 FMI 的 `lastSuccessfulTime` + Early Return) |
+
+### 17.5 四种后端形态
+
+| 形态 | 何时用 | 代价 |
+|---|---|---|
+| `builtin` | 默认;同进程 Python | 慢但可调试 |
+| `inproc` | 同进程原生扩展(Rust/C++/pybind) | 需 ABI 稳定;调试较难 |
+| `subproc` | 子进程 + JSON(跨语言/跨机) | 序列化开销;崩溃隔离 |
+| `offline` | 远程批处理(超算) | **不能逐步交换** ⇒ 只能宏步显式耦合;见 §18.7 |
+
+### 17.6 分工:**我们不做物理引擎**
+
+调研结论明确:CAE / FEM / GPU 生态在**物理规模**上远强于我们(§23 覆盖矩阵第 11 行)。
+⇒ 我们的护城河在**判定与证据**层(§19);物理求解器是**可外接的后端**。
+这使 B3(场景契约 + ABI + 能力清单)成为**必选项而非可选项**。
+
+## 18. 分区共仿真与多速率
+
+### 18.1 为什么需要它
+
+两个需求共用同一套机制:
+- "把某段计算放到空间外,逐步送回" —— 例如外部的放电求解器;
+- "退化(磨损/疲劳)与快力学耦合" —— 退化是**慢分区**(宏步),力学是**快分区**(微步)。
+
+### 18.2 跨分区 relation = 耦合边
+
+- 分区内部的关系照常在各自 scene 里求解;
+- **跨分区的 relation 不进任何分区的 scene**,而是变成一条 exchange 声明;
+- 交换量**直接复用该 relation 自己的端口**(force/torque/velocity/current),**不引入新量纲语义**。
+
+### 18.3 时间栅格与宏步
+
+- 所有分区共享同一时间栅格;每分区声明自己的 `rate`(时间尺度比)与 `substeps`;
+- 交换发生在**宏步边界**,宏步是 dt 的整数倍(L2 校验);
+- 不同步长的分区之间用"保持/插值"对齐,并在 `assumptions` 里声明。
+
+### 18.4 收敛、加速与松弛
+
+| 机制 | 语义 | 对应 preCICE |
+|---|---|---|
+| `scheme` | `serial-explicit` / `parallel-explicit` / `serial-implicit` / `parallel-implicit` / `multi` | 同名 |
+| `max_iter` | 耦合迭代上限 | `max-iterations` |
+| `convergence` | 相对/绝对收敛判据 | `relative-convergence-measure` |
+| `acceleration` | `constant` / `aitken` / `IQN-ILS` / `IQN-IMVJ` | 同名 |
+| `relaxation` | 松弛因子(显式耦合的稳定性主要靠它) | `relaxation` |
+| 失败回传 | 收敛失败 ⇒ 结构化错误 + **残差与迭代次数** | (我们补的:preCICE 只报失败) |
+
+约束:两个隐式方案不得组合;耦合图不得有循环依赖(否则死锁)—— L2 检查。
+
+### 18.5 稳定性(可引用的判据)
+
+显式宏步耦合的稳定裕度主要由**附加质量比(mass ratio)**与依赖**附加质量算子特征值**的结构因子决定;
+不稳定通常源于结构的低频柔性模态 ⇒ 工程手段是 **Dirichlet–Neumann 交换 + BGS + 松弛**。
+参考:Lorentzon & Revstedt 2022(开放获取)、Degroote et al. 2013(综述)。
+
+⇒ 我们的 `coupling` 段应当**暴露** `mass_ratio` 之类的量或至少让用户能填松弛因子,
+并在证书里记录"本次耦合的收敛判据与最终残差"。
+
+### 18.6 退化(慢分区)的处理
+
+1. 内部状态通道(§14.3)承载损伤/疲劳等**带历史的量**;
+2. 退化律按**宏步**积分(不进 XPBD 内环);
+3. 有效属性 = f(内部状态);每个宏步后**重新 lowering**(IR 是真源,scene 是派生物)⇒ 不变量 4 不破;
+4. 累计损伤/剩余寿命进可观测量;"本结论假定 D=0"这类前提进 `assumptions`;
+5. **边界**:覆盖连续退化;**不覆盖拓扑变化**(断裂/坍塌)—— 那属结构视图与降阶理论。
+
+### 18.7 超算批处理(`offline`)
+
+调研显示:FMI **删除了异步模式**,进程/远程/批处理**完全不在标准内**;跨机共仿真的事实标准是 DCP。
+⇒ 我们的 `offline` 形态定位为**受限/实验性**:
+- 只能是**宏步显式耦合**(批处理没有逐步交互能力);
+- 物理上要求耦合项比主结构"慢"(否则显式宏步发散)—— 这是真实的物理要求,不是工程妥协;
+- 作业提交/回填语义需要新造(FMI 无、DCP 无)。
+
+## 19. 证据与证书
+
+### 19.1 证书字段表(对齐 NASA-STD-7009B 的"结果评估因子")
+
+| 我们的字段 | 含义 | 7009B 对应 |
+|---|---|---|
+| `verdict` | `PASS`/`FAIL`/`INDETERMINATE`/`UNKNOWN` | acceptance criteria |
+| `value` / `threshold` / `margin` | 数值契约 | acceptance criteria |
+| `accuracy` / `uncertainty` | 该量的不确定度(重放散布/求解器容差) | **Uncertainty Characterization** |
+| `witness` | 见证点:哪个时刻、哪个对象、哪个量 | **Results Robustness** |
+| `trace` | 因果链(事件 → 关系 → 参数 → 数值) | Results Robustness(扩展) |
+| `assumptions` | 前提账本(见 §19.3) | **Input Pedigree** |
+| `attribution` | 归因到具体关系/参数 | **Technical Review** |
+| `provenance` | 引擎/求解器/配置/步长/种子/场景 IR 哈希 | **Data Pedigree** + Repeatability |
+| `saturation` | 执行器/传动触顶 | (我们独有) |
+
+### 19.2 判定状态与不确定带
+
+- 判定量与其不确定带**不重叠** ⇒ `PASS`/`FAIL`;
+- **重叠** ⇒ `INDETERMINATE`,必须"升保真度或缩小容差",**不得报 PASS**;
+- 缺可观测量 / 缺后端能力 / 律不适用 ⇒ `UNKNOWN`,并写明"缺什么、升到哪一档能判定"。
+
+### 19.3 `assumptions` = 模型变更账本
+
+不只是字符串列表,而是四类结构化条目(借鉴 robowright 的 model-change 分类):
+
+| kind | 含义 | 例 |
+|---|---|---|
+| `model_change` | 我们对模型做的改动 | `motor_gain_autotune`: m1 kp=142.857 (I=0.00286 kg·m²,两端 ixx 并联等效) |
+| `solver_setting` | 求解设置 | dt=0.002 s、record_every、迭代次数、种子 |
+| `physical_assumption` | 建模前提 | 准静态初始化、不可拉伸、μ 恒定 |
+| `source_fact` | 来自用户/规格书的事实 | 厂商给的额定转矩 |
+
+每条带 `what` / `detail` / `source` / `confidence: fact|guess`。
+**关键动作**:`lower()` 的自动增益标定必须**留痕** —— 否则 Agent 拿到 PASS,
+却不知道这个 PASS 是在一组我们自己知道偏硬的增益下得到的(证据黑洞)。
+
+### 19.4 见证点 → 因果链
+
+- `witness`:**哪个时刻、哪个对象、哪个量**(最小可用);
+- `trace`:**因果链**(升级版)—— 事件 → 关系 → 参数 → 数值 → 阈值 → 差距。
+  例:归因从"因为 μ 不够"升级为
+  **"jaw_L↔cloth 法向力 2.1 N,摩擦容量 0.735 N < 需求 3.0 N"**。
+
+### 19.5 可观测量分层(且可扩展)
+
+| 层 | 例子 | 谁产出 |
+|---|---|---|
+| 结果级 | `ratio_error` `joint_margin` `applied_torque` `reach_error` | `probes.py`(当前硬编码) |
+| 接触/约束级 | 每个接触点的法向力/切向力、父级反力 | 借鉴 Newton 的 Solver Observables |
+| 状态级 | 内部通道值(损伤、疲劳) | A7 |
+
+★ **可扩展性是硬需求**:Agent 要写"装配是否成功"这类判据,就得能引用**新的可观测量**
+(装配间隙、有效接触点数、同轴度)⇒ 后端在能力清单里声明"我能产出哪些可观测量",
+用户律可注册新的 ⇒ 判据的原料与判据本身一样可插拔。
+
+### 19.6 可复现性的现实
+
+实测(arXiv 2610.00008):同一场景重放 1000 次产生 **584 个不同的审计链哈希**;
+作者靠**关掉接触物理(mocap)**才拿到字节级一致 ⇒ **高保真接触与字节级可复现当前互斥**。
+
+⇒ 我们的选择:
+- 基线判定用"**结论一致 + 数值容差**"(不是逐位一致);
+- 证书必须带 `accuracy`/`uncertainty` 与 `provenance`;
+- **重放稳定性进回归基线**(同一场景重复跑 N 次,散布必须落在声明的不确定度内)——
+  这把"数值发散"从人工发现变成自动检测;
+- 可微后端(梯度)只能当**提示**,不能当**证据**。
+
+### 19.7 归因的层级
+
+| 层 | 归因到 | 例 |
+|---|---|---|
+| 1 | 判定量 | "速比 0.123 ≠ 声明 −0.5" |
+| 2 | 关系/接触 | "gearAB 打滑" |
+| 3 | 参数 | "efficiency=0.98 不足以弥补 40% 滑动" |
+| 4 | 模型变更 | "该结论依赖被覆盖的增益(见 assumptions)" |
+
+## 20. 扩展机制
+
+### 20.1 三个注册表
+
+| 注册表 | 装什么 | 关键字段 |
+|---|---|---|
+| 关系实现 | 某关系的具体算法 | `id` `tier` `cost` `provides` `dof_support` `capabilities` `solver` |
+| 法则(LAW) | 状态演化律/本构律 | `id` `kind` `reads` `writes` `params` `needs` `requires` `open_world` `body` |
+| 零件(LIBRARY) | 可复用片段 | `id` `version` `provides` `requires` `params` `body` `provenance` |
+
+### 20.2 律的形状:照抄 MLIR 三件套
+
+MLIR 的做法是"扩展不改核心"的行业范式:
+**原型(ODS/Attribute)→ 约束(Constraints)→ 诊断(Diagnostic)**,扩展发生在**编译期**,而不是"运行时把新公式塞进解释器"。
+
+⇒ 我们的律:
+```
+律 = 声明式签名(reads/writes/params/needs/requires/open_world) + 验证器 + 体
+```
+- **验证器**在 L2/L3 跑(量纲、参数域、前提、通道存在性);
+- **体**可以是 in-process 可调用体,或按 §17.4 的 ABI 外接;
+- **体不得读全局状态**(与不变量 3 一致;Modelica 用 `purity` 做同样的事);
+- **体不得是任意回调**(参数只能是组件引用/常量/数组尺寸 —— Modelica external functions 的同款限制)。
+
+### 20.3 开放世界三态
+
+律自己声明"所需通道缺失时怎么办":
+- `neutral`:取声明的默认值(视为"无此属性"),律照常适用;
+- `error`:缺失即 L2 报错(要求显式);
+- `skip`:只在**双方都声明**该通道的关系上生效(类似 join 条件)。
+⇒ 开放世界被**显式化**,而不是靠全局约定。
+
+### 20.4 零件库 = 模式目录
+
+零件库文档应当写成**模式目录**(Alexander《A Pattern Language》/ GoF / Tidwell《Interaction Patterns》的做法),
+每个零件写清:
+**意图(解决什么问题) / 形态(提供什么) / 代价 / 与其它模式的关系 / 什么时候不要用它**。
+这既是给人看的,也是 Agent 需要的(它要按意图选零件)。
+
+## 21. Agent 接口与闭环
+
+### 21.1 定位:建模工具链,不是问答服务
+
+```
+Agent 写模型(代码) ──► 编译器(分层静态验证) ──► 测试(回归基线) ──► CI(确定性退出码)
+        ▲                                                        │
+        │                                                        ▼
+        └────────── 迭代 ◄── 物理(求解器) ◄── 判定 API(证书) ◄──┘
+```
+**判定函数 = 模型文档里的谓词**。系统不猜 Agent 的意图,而是把 Agent 写的判据**求值并给出证据**。
+因此"自然语言问句 → 判定"这一层**不是我们的核心**;核心是"声明式判据 → 可复核结论"。
+
+### 21.2 CLI 的机器可读契约
+
+- `--json` 输出**稳定信封**:`{"schema":"simspace/run@1","run_id":...,"status":...,"certificates":[...],"artifacts":{...}}`;
+- **确定性退出码**:`0` 全通过 / `1` 有 FAIL / `2` 模型非法 / `3` 判定不确定 / `4` 求解器失败;
+- **稳定错误码**(与 §15.3 同一套);
+- 所有错误也要在 `--json` 里结构化返回(不只给日志文本)。
+
+### 21.3 谓词即合同
+
+把判定当"合同"(端口 + 阈值)、把证书当"monitor 的裁决" —— 运行时验证领域已有成熟范式
+(ModelPlex、层次合同验证、monitor-based runtime verification、合同状态机)。
+好处:判定语义、失效条件、监控点都有公认词汇,不必自造。
+
+### 21.4 迭代闭环与"档间差异"
+
+Agent 迭代时最关心"我这次改动是进步还是退步"⇒ 证书要能**跨运行比较**:
+- 同一场景的新旧两次运行,关键量的差(档间差异 `tier_delta`);
+- 容差与不确定度一起给出,避免把噪声当进步。
+
+### 21.5 人在环路
+
+人仍然可以:看证书(而不是看轨迹猜)、看 `trace`、调参数、锁定某个档位不改。
+**可复核**是给人的;"可自动判定"是给 Agent 的 —— 两者共用同一份证书。
+
+## 22. 内核架构与运行时
+
+### 22.1 模块地图
+
+| 文件 | 行数 | 职责 |
+|---|---|---|
+| `ir.py` | 260 | 模型文档 dataclass + 严格加载(IRError 带 JSON 路径) |
+| `units.py` | 237 | 量纲/单位解析(`parse_unit`/`parse_quantity`) |
+| `registry.py` | 401 | 关系类型表(端口/参数/守恒/实现晶格)+ 实体类型 + DOF 剖面 |
+| `verify.py` | 489 | L1/L2/L3 校验(Diagnostic 带 level/code/path/expected/actual/hint) |
+| `select.py` | 250 | 目标导向实现选择 + 动态性传播 |
+| `lower.py` | 523 | IR → 引擎程序(IR→scene 的可复现映射) |
+| `engine.py` | 1096 | 内置求解器:planar(XPBD)/pbd/mixed/kinematic |
+| `probes.py` | 399 | 可观测量 + 见证点 + **饱和(触顶)**提取 |
+| `certificate.py` | 287 | 断言引擎 + 证书 + 规则式归因 |
+| `run.py` | 436 | plan/run 编排 + 产物落盘(CSV/JSON/SVG/MD) |
+| `api.py` | 182 | HTTP 接口 |
+| `cli.py` | 130 | 命令行(含 `selftest`) |
+| `tests/` | ~1400 | 回归基线(43 用例 + 6 份快照) |
+
+### 22.2 数据流
+
+```
+model.json ──▶ ir.load_model ──▶ verify(L1→L2→L3) ──▶ select(实现+档位)
+                                                              │
+                    lower(IR→scene) ◀────────────────────────┘
+                          │
+                          ▼
+                    engine.simulate_*(scene) ──▶ frames
+                                                      │
+                     probes.compute ──▶ observables/witness/saturation
+                                      │
+                     certificate.assert ──▶ certificates(+归因)
+                                      │
+                          artifacts(CSV/JSON/SVG/MD) + summary.md
+```
+
+### 22.3 性能:现状与三条杠杆
+
+实测(本机 / 容器):`robot_arm`(运动学)**5 ms**;`gear_pair` 40–70 ms;
+`robot_arm_dynamic` 3.7–6 s;`robot_pick_cloth` 22–37 s(6 s horizon,3000 步)。
+热路径问题:**引擎主体是纯 Python**(numpy 只用在 2×2 块求解上,且在"每约束×每迭代"里创建数组,开销反而更大)。
+
+三条杠杆(按性价比):
+1. **分层早停**:便宜档先答、边界才升级(运动学 vs 动力学已差 1000×);
+2. **数据面向量化/JIT**(逐步 jit + vmap),顺带获得批处理;
+3. **场景批处理**(SoA + 批量维 + 批量维上的 vmap)—— Agent 一次要跑几十个变体。
+
+### 22.4 并行路线
+
+- **L-1 步内实体组并行**(冲突图着色 + Jacobi + 欠松弛):对当前规模(4 刚体 + 144 质点)并行度低,收益有限;
+- **L-3 场景实例批处理**:**对 Agent 最有价值**(一次多变体);
+- 稳定性问题与 §18.5 同族。
+
+### 22.5 容器形态
+
+Docker + supervisord:API(8900)、noVNC、x11vnc、kiosk(自动开 viewer)、RustDesk(可配置)。
+内核**热挂载**,改完立即生效;**API 需重启**才加载新代码(`supervisorctl restart simspace-api`)。
+
+## 23. 与外部系统的关系(对标)
+
+### 23.1 覆盖矩阵(摘要)
+
+| 能力 | Modelica+FMI | CAE 商业 | FEM | GPU 物理 | RL 栈 | robowright | **SimSpace** |
+|---|---|---|---|---|---|---|---|
+| 声明式 IR | ✓ | ◐ | ◐ | ◐ | ◐ | ◐ | ✓ |
+| **量纲当类型** | ✓(仅元数据) | ◐ | ◐ | ✗ | ✗ | ✗ | ✓ **差异化** |
+| 分层静态验证 | ◐ | ◐ | ◐ | ✗ | ✗ | ◐ | ✓ |
+| **目标导向选档** | ✗ | ◐人工 | ✗ | ✗ | ✗ | ✗ | ✓ **空白** |
+| **证据化判定** | ✗ | ✗ | ✗ | ◐ | ◐ | ◐✓ | ✓ **空白** |
+| **用户可定义判定函数** | ◐ | ✗ | ✗ | ✗ | ✗ | ◐ | ✓ **空白** |
+| 零件库 | ✓✓ | ✓✓ | ◐ | ◐ | ◐ | ◐ | ✓ |
+| 可插拔后端 + 能力清单 | ✓✓ | ◐ | ◐ | ◐ | ◐ | ◐✓ | ✓ |
+| 分区共仿真 | ✓✓ | ✓✓ | ✓✓ | ✗ | ✗ | ✗ | ✓ |
+| 开放状态 + 用户律 | ◐ | ◐ | ✓✓ UMAT | ✗ | ✗ | ✗ | ✓ |
+| 批量/超算吞吐 | ◐ | ✓✓ | ✓✓ | ✓✓ | ✓✓ | ✗ | ⚠ **不自己做** |
+
+### 23.2 该抄的(有先例、可对齐)
+
+| 机制 | 抄谁 | 落到哪 |
+|---|---|---|
+| 宏步 + 失败点回传 | FMI CS(`lastSuccessfulTime`、Early Return) | §17.4 |
+| 分区 + 外部调度 + 时钟 | FMI SE(Scheduled Execution)、Clocks | §18 |
+| 跨机共仿真 | **DCP**(DCPLib:master/slave + UDP/TCP) | §17.5、§18.7 |
+| 耦合词汇与收敛加速 | **preCICE** XML | §14.7、§18.4 |
+| 后端能力清单(关系级) | FMI capability flags(但按**关系/剖面**粒度,比 FMI 强) | §17.3 |
+| 端口物理量与配对 | FMI `terminalKind`/`matchingRule`、Modelica `quantity` | §14.4 |
+| 库范式与零件形态 | Modelica package(一包一目录)、Drasil 溯源图 | §14.5、§20.4 |
+| 静态分析查什么 | OpenModelica(平衡性、索引约简、结构奇异性) | §15、§24 |
+| 预期失败用例 | Modelica-Compliance `TestCase(shouldPass=false)` | 基线负例格式 |
+| 断言 + trace + replay | robowright | §19.4、产物 |
+| agent 原生 CLI 契约 | newton-cli(`--json` + 确定性退出码) | §21.2 |
+| 接触级诊断 | Newton Solver Observables | §19.5 |
+| 证书字段与论证结构 | NASA-STD-7009B、GSN | §19.1 |
+| 扩展不改核心的形状 | MLIR dialect(原型→约束→诊断) | §20.2 |
+| 禁全局状态的形式化 | Modelica `purity` | 不变量 3 的背书 |
+
+### 23.3 不做的(以及为什么)
+
+| 不做 | 理由 |
+|---|---|
+| 自研 GPU/超算物理引擎 | 生态碾压我们(§23.1 第 11 行);我们做**调度者** |
+| 自创耦合格式 | 能对齐 preCICE/FMI/DCP 就不自造(私有词汇的代价:外部接不上) |
+| "通用力"式基元 | 会同时毁掉静态检查与证据区分度(ADR-0012) |
+| 承诺严格后验误差界 | 换档即破坏可微性 ⇒ 不可兑现(§16.4) |
+| 以"完备/图灵完备"为目标 | 不可证伪;应坚持"形式封闭 + 内容开放" |
+| 关系类型表无限增长 | 不变量 1:11 个类型 + 30 量级预算;场景靠组合而非新类型 |
+
+### 23.4 有意偏离
+
+| 偏离 | 理由 |
+|---|---|
+| **定死 scene 布局(SoA + 批量维)**,而非 FMI 的 "Hide data structure" | 批量化/GPU 是硬需求;偏离只在布局层,接口仍显式 |
+| **量纲进语言类型系统**(Modelica 没有、FMI 只在元数据) | 真差异化 |
+| **能力清单按关系/剖面粒度**(FMI 只到 API 特性级) | 让"选不出可用实现"变成毫秒级精确错误 |
+| **证书带不确定度与 provenance**(FMI/CAE 无) | 高保真下"可复核"必须显式承载不确定性 |
+
+## 24. 已知缺口与风险(台账)
+
+| # | 缺口 | 影响 | 台账 |
+|---|---|---|---|
+| G1 | `joint_margin_final`(稳态裕度)未实现 | 区分不了"瞬态越限"与"稳态越限" | `docs/BASELINE.md` §4 |
+| G2 | 增益 auto-tune 用"两连杆 ixx 并联等效惯量",对链式机构偏小约两个数量级 | 默认增益过硬 → 甩动发散;当前靠用户覆盖绕开 | DESIGN §12.3 第 4 条 |
+| G3 | 内部状态通道与用户律未实现(A7) | 磨损/疲劳类现象无处安放 | ADR-0012/0013 |
+| G4 | 可观测量硬编码 | Agent 写不出新判据 | ADR-0015 |
+| G5 | 证书无不确定度、无 provenance | 高保真下"可复核"名不副实 | ADR-0014 |
+| G6 | 自由文本诊断(部分)与自由文本 `assumptions` | Agent 难以程序化消费 | ADR-0015 / design-delta 增量 3、11 |
+| G7 | 谓词只支持合取,无析取/存在量词 | "存在一组参数使装配成功"表达不了 | ADR-0015(Q14) |
+| G8 | 无"自由度平衡/可解性"静态检查 | 装不上的装配只能等仿真跑飞 | §15、§24(design-delta) |
+| G9 | 未知顶层段被静默忽略 | 拼装写错会给出"看起来正常"的错误结论 | §14.10 |
+| G10 | "保真度"无标尺,只有 tier/代价代理 | 跨档结论的可比性缺支撑 | ADR-0016(Q15) |
+| G11 | `fmi-cross-check` 已归档 ⇒ 跨实现一致长期难做 | 我们的"多后端一致"要自建 | 调研 §3.7 |
+| G12 | 拓扑变化(断裂/坍塌)不属内部状态 | 需结构视图 + 降阶理论 | ADR-0012 |
+
+> 台账维护规约:修掉一条就在 `docs/BASELINE.md` §4 划掉,并在对应 ADR 的"后果"段补一行。
+
+---
+
+# 附录
+
+## 附录 A. 错误码全表(与负例用例的对应)
+
+| 层 | 错误码 | 触发方式 | 负例用例 |
+|---|---|---|---|
+| L1 | `UNKNOWN_RELATION_TYPE` | 关系类型不在注册表 | `negative_L1_unknown_relation_type` |
+| L1 | `DANGLING_REFERENCE` | 关系引用不存在的实体 | `negative_L1_dangling_reference` |
+| L1 | `DANGLING_PREDICATE_REF` | 谓词 `depends_on` 指向不存在的关系 | `negative_L1_dangling_predicate_ref` |
+| L1 | `BAD_ARITY` | 参与实体数不符 | `negative_L1_bad_arity` |
+| L1 | `UNKNOWN_ENTITY_KIND` | 实体 kind 未注册 | `negative_L1_unknown_entity_kind` |
+| L1 | `DUPLICATE_PREDICATE` | 谓词 id 重复 | `negative_L1_duplicate_predicate` |
+| L1 | `UNKNOWN_IMPLEMENTATION` | `impl_pref` 指向未注册实现 | `negative_L1_unknown_implementation` |
+| L1 | `MISSING_QUERY` | 缺 `query` 段 | `negative_L1_missing_query` |
+| L1 | `SELF_CONNECTION` | 关系两端同一实体 | `negative_L1_self_connection` |
+| L1 | `UNKNOWN_MATERIAL` | 引用未定义材料 | `negative_L1_unknown_material` |
+| L1 | `IR_PARSE_ERROR` | 文档缺 `schema` / 不可解析 | `negative_L1_ir_parse_error` |
+| L2 | `MISSING_PARAM` | 必填参数缺失 | `negative_L2_missing_param` |
+| L2 | `DIM_MISMATCH` | 量纲不符 | `negative_L2_dim_mismatch` |
+| L2 | `PARAM_OUT_OF_RANGE` | 参数越界 | `negative_L2_param_out_of_range` |
+| L2 | `ENTITY_KIND_MISMATCH` | 实体类型不被关系接受 | `negative_L2_entity_kind_mismatch` |
+| L3 | `RATIO_TEETH_INCONSISTENT` | 齿数与传动比矛盾 | `negative_L3_ratio_teeth_inconsistent` |
+| L3 | `INIT_RATIO_INCONSISTENT` | 初速与传动比矛盾 | `negative_L3_init_ratio_inconsistent` |
+| L3 | `NONPOSITIVE_MASS` | 质量非正 | `negative_L3_nonpositive_mass` |
+| L3 | `BAD_LIMITS` | 限位反了 | `negative_L3_bad_limits` |
+| L3 | `BAD_EFFICIENCY` | 效率越界(≤0) | `negative_L3_bad_efficiency` |
+| L3 | `BAD_RATIO` | 传动比为 0 | `negative_L3_bad_ratio` |
+
+> 22 个负例全部断言:**错误码 + 层 + 可操作路径/期望值**,且 `plan` 与 `run` 两条路径都必须拒绝。
+
+## 附录 B. 量纲与单位
+
+### B.1 七维量纲向量
+
+`(kg, m, s, A, K, mol, cd)` 的指数;示例:力 `(1,1,-2,0,0,0,0)`、力矩 `(2,1,-2,0,0,0,0)`、
+速度 `(0,1,-1,0,0,0,0)`、无量纲 `(0,0,0,0,0,0,0)`。
+
+### B.2 对外交换格式(对齐 FMI 3.0.2 §2.4.3 `BaseUnit`)
+
+```jsonc
+{ "baseUnit": { "kg": 1, "m": 1, "s": -2 },   // 七个 SI 基本量的指数
+  "rad": 0,                                    // 角度指数
+  "factor": 1.0, "offset": 0.0,                // 可选
+  "relativeQuantity": false }                 // 相对量(比例/角度)标记
+```
+
+### B.3 常用单位换算(系统内置)
+
+| 单位 | SI 值 |
+|---|---|
+| `mm` / `cm` / `km` | 1e-3 / 1e-2 / 1e3 m |
+| `g` | 1e-3 kg |
+| `ms` / `min` / `h` | 1e-3 / 60 / 3600 s |
+| `kPa` / `MPa` | 1e3 / 1e6 Pa |
+| `deg` | π/180 rad |
+| `rpm` | 1/60 Hz |
+
+## 附录 C. 关系类型与实现晶格(现行 11 个)
+
+端口的 `kind` 就是**物理量**(force / torque / motion / signal / power)—— 比"量纲"更细,
+是将来做端口配对检查的依据(见 §14.4)。
+
+| 类型 | 端口(kind) | 必填参数 | 守恒声明 | 实现(tier, cost) |
+|---|---|---|---|---|
+| `rigid_joint` | reaction_force(force) · reaction_torque(torque) · relative_angle(motion) · relative_velocity(velocity) | — | 等效单自由度,只传递运动学约束,不凭空产生能量 | `analytic_constraint`(0,0.01) · `penalty_joint`(2,1.0) |
+| `contact` | normal_force · tangential_force · friction_capacity(force) · penetration · slip(motion) | — | 非穿透;库仑锥 \|Ft\| ≤ μ·Fn | `aabb_test`(0,0.001) · `analytic_friction`(1,0.05) · `penalty_contact`(2,3.0) |
+| `transmission` | torque_in/out(torque) · speed_in/out(velocity) · ratio_error · jam(signal) | `ratio` | P_out ≤ η·P_in;瞬时转矩平衡 | `analytic_ratio`(0,0.001) · `mesh_tooth`(2,5.0) |
+| `elastic` | force(force) · extension(motion) | `stiffness` | 弹性势能守恒 | `linear_spring`(1,0.5) · `nonlinear_spring`(2,1.5) |
+| `actuation` | applied_torque(torque) · applied_force(force) · target(signal) | — | 功率 = 力矩×角速度;无源执行器必须显式供能 | `ideal_source`(0,0.01) · `motor_dynamic`(2,1.0) |
+| `sensor` | value(signal) | — | — | `ideal`(0,0.001) · `noisy`(1,0.1) |
+| `support` | reaction(force) | — | 固定端不移动 | `fixed`(0,0.001) |
+| `grasp` | grasp_force(force) · grasp_slip(motion) | — | 抓取不产生能量;滑脱时动量由接触/摩擦耗散 | `latch_grasp`(1,0.2) · `compliant_grasp`(2,1.0) |
+| `thermal_link` | heat_flow(power) | — | 热流守恒 | `lumped_thermal`(0,0.01) |
+| `electrical_link` | current · voltage(signal) | — | 电流守恒(KCL) | `lumped_circuit`(0,0.01) |
+| `fluid_coupling` | drag_force · lift_force(force) | — | 流体对刚体的作用力矩平衡(不凭空造能量) | `linear_drag`(1,0.5) · `resolved_cfd`(3,100.0) |
+
+**其中 4 个尚未被 `lower()` 降级**(`sensor` / `thermal_link` / `electrical_link` / `fluid_coupling`):
+它们只有注册表条目与静态判定,还没有动力学实现 ⇒ 风电、闪电、传感反馈**在词汇表里已就位、在库里还没有**。
+
+### C.1 实体类型与 DOF 剖面
+
+| 实体 kind | 允许的 DOF 剖面 | 说明 |
+|---|---|---|
+| `body` | lumped_rigid | 一般刚体 |
+| `link` | lumped_rigid | 连杆(与 body 同剖面,语义不同) |
+| `deformable` | pointwise, continuum | 柔性体(布料/软体) |
+| `fluid` | continuum | 流体 |
+| `thermal` | lumped_scalar | 热网络节点 |
+| `electrical` | lumped_scalar, graph | 电路节点/网络 |
+
+DOF 剖面全集:`pointwise` · `continuum` · `lumped_rigid` · `lumped_scalar` · `graph` · `neuron`。
+**目前只有 `lumped_rigid`(且是 2D 三自由度)与 `pointwise` 有执行器。**
+
+## 附录 D. 完整示例
+
+### D.1 模型文档(`examples/robot_arm_dynamic.json`,节选)
+
+```jsonc
+{
+  "schema": "simspace/model@1",
+  "meta": { "id": "robot_arm_dynamic", "desc": "机械臂的动力学档:跟踪误差与关节力矩是否超限" },
+  "space": { "gravity": [0, -9.80665, 0] },
+  "materials": { "steel": { "density": "7850 kg/m^3" } },
+  "entities": [
+    { "id": "base",  "kind": "body", "dof": "lumped_rigid",
+      "geometry": { "type": "box", "size": [0.2, 0.2, 0.1] },
+      "material": "steel", "properties": { "mass": "5 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m" } },
+    { "id": "link1", "kind": "link", "dof": "lumped_rigid", "...": "..." }
+  ],
+  "relations": [
+    { "id": "j1", "type": "rigid_joint", "between": ["base", "link1"],
+      "params": { "joint_type": 0, "limit_lo": "-170 deg", "limit_hi": "170 deg" } },
+    { "id": "m1", "type": "actuation", "between": ["base", "link1"],
+      "params": { "max_torque": "25 N*m", "max_speed": "4 rad/s" },
+      "attrs": { "joint": "j1", "kp": 30.0, "kd": 18.0, "ki": 30.0, "ki_max": 80.0 } }
+  ],
+  "query": {
+    "predicates": [
+      { "id": "reach_ok", "expr": "reach_error < 0.01", "depends_on": ["j1", "j2", "m1", "m2"] },
+      { "id": "torque_ok", "expr": "applied_torque < 25", "depends_on": ["m1", "m2"] }
+    ],
+    "reach": { "target": [0.3, 0.3], "tolerance": "0.01 m" }
+  }
+}
+```
+
+### D.2 证书输出(`plan`+`run` 之后)
+
+```jsonc
+{
+  "schema": "simspace/run@1", "run_id": "…", "status": "ok",
+  "summary": "2 passed, 0 failed, 0 unknown",
+  "certificates": [{
+    "predicate": "reach_ok", "verdict": "PASS",
+    "expr": "reach_error < 0.01", "value": 0.004135810530868224,
+    "threshold": 0.01, "margin": 0.5864189469131755, "unit": "m",
+    "fidelity": { "j1": "penalty_joint", "j2": "penalty_joint", "m1": "motor_dynamic", "m2": "motor_dynamic" },
+    "assumptions": [ { "kind": "model_change", "what": "motor_gain_autotune",
+                       "detail": "m1: kp=30 kd=18 ki=30(用户覆盖)", "source": "example:attrs", "confidence": "fact" } ],
+    "witness": { "t": 2.664, "entity": "gripper", "value": 0.004135810530868224 },
+    "evidence": { "curves": ["observables.csv"], "frames": ["trajectory.json"], "scene": ["scene.svg"] },
+    "attribution": [],
+    "saturation": [
+      { "kind": "actuator", "id": "m1", "peak_torque": 13.961658751480236, "limit": 25.0,
+        "duty": 0.5584663500592094, "saturated": false, "frames_at_limit": 0 },
+      { "kind": "actuator", "id": "m2", "peak_torque": 12.0, "limit": 12.0,
+        "duty": 1.0, "saturated": true, "frames_at_limit": 164 }
+    ]
+  }]
+}
+```
+
+> 注意 `m2` **饱和=true**:谓词通过,但执行器贴着上限跑 —— 这条信息必须留在证书里(ADR-0008)。
+
+## 附录 E. 术语表
+
+| 术语 | 一句话 |
+|---|---|
+| IR | 模型文档(稳定契约,JSON) |
+| 档位(tier) | 实现的保真度档:0 解析/运动学 → 3 场求解。**我们不用"保真度"这个词**(无标尺) |
+| 场景(scene) | lowering 的产物:交给求解器的规整程序 |
+| 可观测量(observable) | 从仿真里抽出的量(结果级/接触级/状态级) |
+| 谓词(predicate) | 对可观测量的一阶断言;**判定函数就是它** |
+| 证书(certificate) | 一次判定的完整证据:结论+数值+阈值+裕度+见证点+假设+归因+饱和 |
+| 见证点(witness) | 失败发生的时刻与对象 |
+| 假设(assumptions) | 结论成立的前提(结构化账本,四类) |
+| 归因(attribution) | 为什么失败:指到关系/参数/模型变更 |
+| 饱和(saturation) | 执行器/传动"触顶"信息,与判定解耦 |
+| 内部状态变量(z) | 实体携带的、带历史的非几何量(损伤/疲劳/温度) |
+| 律(law) | 用户可写的状态演化/本构函数(带签名与报错) |
+| 零件/片段(Fragment) | 可实例化的可复用组件(带接口契约与来源) |
+| 耦合清单(coupling manifest) | 声明式描述分区拓扑、交换量、宏步与收敛方案 |
+| 能力清单(capability manifest) | 后端声明"我能表达什么/产出什么/是否确定" |
+
+## 附录 F. 文档地图与累积规约
+
+```
+simspace/
+├── docs/                ← 全局设计文档(唯一真源)
+│   ├── DESIGN.md        ← 本文件:总体设计(为什么 + 是什么 + 怎么组织)
+│   ├── ARCHITECTURE_v1.md  ← v1 提案与缺口表(逐项标注已实现/差异)
+│   ├── BASELINE.md      ← 行为契约:场景预期结果/负例清单/已知缺口台账
+│   ├── ROADMAP.md       ← 状态看板(每 session 必更)
+│   ├── adr/             ← 决策记录:一条决策一篇,编号递增,正文不可变
+│   ├── research/        ← 调研与设计增量(外部证据 + 可执行工单)
+│   └── (bench.md / rl_adapter.md / research/ 等:各轨道预留)
+├── prompts/             ← 给 Session 的提示词(一次性消费)
+├── kernel/simspace/     ← 内核
+├── kernel/tests/        ← 回归基线(43 用例 + 6 份快照)
+├── examples/            ← 6 个场景
+└── viewer/              ← 浏览器可视化
+```
+
+**每个 session 必做四件事**(详见 `docs/README.md` §2.1):
+①更新 `ROADMAP.md` ②有决策就写一篇 ADR ③按"改了什么 → 更新哪篇"的路由表同步正文 ④提交并打 tag。
+
+## 附录 G. 决策索引(ADR 一览)
+
+| # | 标题 | 一句话 |
+|---|---|---|
+| 0001 | 三层验证是唯一的"编译期"通道 | L1 结构 / L2 接口量纲 / L3 静态物理,某层致命即停 |
+| 0002 | 不变量:加场景不加关系类型 | 关系类型总数应稳定在 30 量级,场景数无上限 |
+| 0003 | 证书三要素 | 见证点 / 证据 / 归因必须齐备 |
+| 0004 | 目标导向实现选择 + 动态性传播 | 按谓词选最便宜实现;整链同步升档 |
+| 0005 | 可达性用运动学档 | "够不够得着"是几何问题,别用动力学档回答 |
+| 0006 | 块求解 + 增益按惯量标定 | 链式约束用块求解;增益自动标定(已知偏差见 G2) |
+| 0007 | 回归基线必须钉住"预期失败" | 分不清"我改坏的"还是"本来就这样" |
+| 0008 | 饱和诊断不得抹除 | 贴着上限跑 ≠ 裕度充足 |
+| 0009 | 文档分两组 | `prompts/` 一次性,`docs/` 长期真源 |
+| 0010 | 独立 git 仓库 | 分支 + 里程碑 tag + 禁止改历史 |
+| 0011 | 词汇/库/链接器三分 + 分区共仿真 | 新物理加在库,外部求解器加在链接器 |
+| 0012 | 基元层与定律层;退化的处理 | S1 状态(含内部通道)/ S2 作用 / S3 账本;磨损=慢分区 |
+| 0013 | 开放状态通道 + 律是一等公民 | 形式封闭 + 内容开放;用户律带签名与报错 |
+| 0014 | 可复现性 vs 证据 | 证书必须带不确定度;重放稳定性进回归 |
+| 0015 | 判定函数是一等公民 | 谓词即判定函数;可观测量也必须可扩展 |
+| 0016 | 证书对齐标准;承认保真度无标尺 | 对齐 NASA-STD-7009B / GSN;内部改称"档位" |

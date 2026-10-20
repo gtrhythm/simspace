@@ -29,7 +29,7 @@ simspace/
 
 | 文档 | 讲什么 | 谁维护 | 更新时机 |
 |---|---|---|---|
-| [`docs/DESIGN.md`](./DESIGN.md) | 总体设计:IR 分层、验证分层、保真度阶梯、证书、Agent 闭环、工程结论 | A 主链 | 语义/机制有变时**追加**小节 |
+| [`docs/DESIGN.md`](./DESIGN.md) | **主设计文档**(1500 行):第一部分 §0–§12 = 设计沿革 + M0 现状快照;第二部分 §13–§24 = **v1 目标设计**(概念总表 / IR 规范 / 验证规范 / 档位 / 场景契约与 ABI / 分区共仿真 / 证据与证书 / 扩展机制 / Agent 接口 / 内核架构 / 对标 / 缺口台账)+ 附录 A–G | A 主链 | 语义/机制有变时改对应章节;新决策写 ADR |
 | [`docs/ARCHITECTURE_v1.md`](./ARCHITECTURE_v1.md) | v1 架构提案与**缺口表**(Containment/Fragment/RuleSet/并行/RL) | A 主链 | 每落地一项,在缺口表标注"已实现 + 差异" |
 | [`docs/BASELINE.md`](./BASELINE.md) | **行为契约**:场景预期结果、负例清单、已知非 bug 结论与缺口 | A 主链 | 行为变了就更新,并说明理由 |
 | [`ROADMAP.md`](./ROADMAP.md) | 状态看板:每条轨道的进度、产出、下一跳 | 每个 session | **每个 session 结束前必更** |
