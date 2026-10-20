@@ -3,13 +3,14 @@
 #
 #   ./manage.sh build     重新构建镜像
 #   ./manage.sh up        启动/重建容器(工作目录绑定到宿主机目录 + 软链接)
+#                         容器内可见: /opt/simspace/{kernel,viewer,examples,prompts,docs}
 #   ./manage.sh down      停止容器
 #   ./manage.sh remap     容器重建后重新确认软链接
 #   ./manage.sh status    查看状态
 #   ./manage.sh logs      查看日志
 #
 # 目录约定(宿主机):
-#   /data/wyc/for_docker/simspace/            源码(kernel/viewer/examples/Dockerfile)
+#   /data/wyc/for_docker/simspace/            源码(kernel/viewer/examples/prompts/docs/Dockerfile)
 #   /data/wyc/for_docker/simspace_runtime/    simspace 容器的工作目录(容器内 /workspace)
 #   /data/wyc/for_docker/simspace_workspace   软链接 -> simspace_runtime
 set -e
@@ -22,7 +23,9 @@ NAME=simspace
 PORTS="-p 22240:22 -p 5940:5900 -p 6090:6080 -p 8900:8900 -p 8888:8888"
 EXTRA_MOUNTS="-v $SRC/kernel:/opt/simspace/kernel \
               -v $SRC/viewer:/opt/simspace/viewer \
-              -v $SRC/examples:/opt/simspace/examples"
+              -v $SRC/examples:/opt/simspace/examples \
+              -v $SRC/prompts:/opt/simspace/prompts \
+              -v $SRC/docs:/opt/simspace/docs"
 
 sudo_() { echo wangyuchen | sudo -S "$@" >/dev/null 2>&1; }
 

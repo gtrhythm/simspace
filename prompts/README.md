@@ -52,6 +52,9 @@
   `sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'`
 - 只有 `/data/wyc/for_docker` 是宿主机目录(当前容器同路径可见),其余路径属于容器。
 - 项目根:`/data/wyc/for_docker/simspace`
+  - **同一份文件在两处都能读到**:宿主/工作容器路径 `/data/wyc/for_docker/simspace/…`;
+    simspace 容器内路径 `/opt/simspace/{kernel,examples,viewer,prompts,docs}`
+    (内核热挂载;`prompts/` 与 `docs/` 也已挂载 ⇒ 在 simspace 容器里开的 session 能直接读提示词与设计文档)
   - 内核:`kernel/simspace/*.py`(约 4600 行) — **热挂载进 simspace 容器,改完立即生效**
   - 示例:`examples/*.json`
   - **两组文档目录**:`prompts/`(本目录,给 session 的提示词)与 `docs/`(全局设计文档,唯一真源)

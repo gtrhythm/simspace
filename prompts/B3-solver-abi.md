@@ -30,6 +30,7 @@ Agent 用自然语言描述需求 → 系统拆解成"模型文档 + 谓词查�
 - 只有 /data/wyc/for_docker 是宿主机目录(当前容器同路径可见)。
 - 项目根 /data/wyc/for_docker/simspace;内核 kernel/simspace/*.py;示例 examples/*.json;
   设计文档在 docs/ 下(DESIGN.md / ARCHITECTURE_v1.md / BASELINE.md / ROADMAP.md / adr/)。
+- **两处都能读到同一份文件**:宿主/工作容器路径 `/data/wyc/for_docker/simspace/…`;simspace 容器内路径 `/opt/simspace/{kernel,examples,viewer,prompts,docs}`(内核热挂载,提示词与设计文档也已挂载)。
 - 内核热挂载进 simspace 容器,改完即生效;API 需重启:
   docker exec simspace supervisorctl restart simspace-api
 - 本地快跑: cd /data/wyc/for_docker/simspace/kernel && python3 -m simspace.cli plan|run ../examples/xxx.json

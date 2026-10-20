@@ -19,6 +19,7 @@
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
   内核 kernel/simspace/*.py;示例 examples/*.json;设计 docs/DESIGN.md;
   v1 提案 docs/ARCHITECTURE_v1.md(**重点 §5.2 聚合 / §11 开放问题**)。
+- **两处都能读到同一份文件**:宿主/工作容器路径 `/data/wyc/for_docker/simspace/…`;simspace 容器内路径 `/opt/simspace/{kernel,examples,viewer,prompts,docs}`(内核热挂载,提示词与设计文档也已挂载)。
 - Python 只依赖 numpy。可跑实验脚本,但**不要改内核**。
 
 ## 严格边界

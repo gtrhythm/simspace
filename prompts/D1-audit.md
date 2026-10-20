@@ -23,6 +23,7 @@
   sshpass -p 'wangyuchen' ssh -o StrictHostKeyChecking=no -p 8587 wyc@10.254.50.65 '<cmd>'
 - 只有 /data/wyc/for_docker 是宿主机目录。项目根 /data/wyc/for_docker/simspace;
   内核 kernel/simspace/*.py;示例 examples/*.json;设计 docs/DESIGN.md;v1 提案 docs/ARCHITECTURE_v1.md。
+- **两处都能读到同一份文件**:宿主/工作容器路径 `/data/wyc/for_docker/simspace/…`;simspace 容器内路径 `/opt/simspace/{kernel,examples,viewer,prompts,docs}`(内核热挂载,提示词与设计文档也已挂载)。
 - 内核热挂载进容器;API 需重启: docker exec simspace supervisorctl restart simspace-api
 - 宿主机有代理(经 clash):curl -x http://127.0.0.1:17890 可访问外网;容器内可用
   http://host.docker.internal:17890。**查资料需要用代理,直连不通。**
