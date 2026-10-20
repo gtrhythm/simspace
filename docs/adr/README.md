@@ -40,3 +40,5 @@
 | [0008](./0008-saturation-diagnostic.md) | 饱和(触顶)诊断不得抹除 | Accepted | 2026-10-20 |
 | [0009](./0009-docs-and-prompts-split.md) | 文档分两组:prompts/ 与 docs/ | Accepted | 2026-10-20 |
 | [0010](./0010-standalone-git-repo.md) | 工程独立成 git 仓库 + 分支/标签规约 | Accepted | 2026-10-20 |
+| [0011](./0011-vocabulary-library-linker.md) | 词汇/库/链接器三分 + 分区共仿真 | Accepted | 2026-10-20 |
+| [0012](./0012-primitives-and-laws.md) | 基元层(状态/作用/账本)与定律层;退化的处理 | Accepted | 2026-10-20 |

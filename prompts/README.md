@@ -17,7 +17,7 @@
                                       │                          │
                                       └──────┬───────────────────┘
                                              ▼
-                               A4 结构视图 ─► A5 并行L-1 ─► 终局(RL/批量)
+                               A4 结构视图 ─► A5 并行L-1 ─► A6 分区共仿真 ─► 终局(RL/批量)
 ```
 
 **为什么 A 必须串行**:A1–A5 都会改 `ir.py / verify.py / lower.py / engine.py`,
@@ -27,6 +27,7 @@
 - B1 禁止改 `ir.py / registry.py / lower.py / engine.py`(只允许新增 `task.py / observe.py / domrand.py` 与 `api.py` 新增端点)
 - B2 只写 `tests/ bench/`
 - B3 只写新文件与 `docs/`(求解器 ABI 是**契约**,不碰既有内核语义)
+- A6 依赖 B3(ABI)与 A5(并行/稳定性),因此留在主链串行
 - C1/D1 只写文档
 
 ---
@@ -138,7 +139,8 @@
 | `A2-containment.md` | 串行 | Containment:装配树(rigid/compliant/free)+ 局部坐标栈 | `A3-fragment.md` |
 | `A3-fragment.md` | 串行 | Fragment:可实例化零件库 + 接口契约 | `A4-views.md` |
 | `A4-views.md` | 串行 | 结构视图:聚合/展开(保真度的结构维度) | `A5-parallel.md` |
-| `A5-parallel.md` | 串行 | 并行 L-1:冲突图 + 着色 Jacobi | `FINAL-rl-batch.md` / `C1-reduction.md` |
+| `A5-parallel.md` | 串行 | 并行 L-1:冲突图 + 着色 Jacobi | `A6-co-simulation.md` |
+| `A6-co-simulation.md` | 串行 | 分区共仿真:外部求解器逐步把结果送回空间(需先有 B3 的 ABI) | `FINAL-rl-batch.md` |
 | `FINAL-rl-batch.md` | 可选终局 | 规整化 + 批量 + GPU 评估 + 与 RL 适配层对接 | — |
 | `B1-rl-interface.md` | 并行 | RL 适配层:观测/动作/Task/域随机化(只写新文件) | 独立 |
 | `B2-bench.md` | 并行 | 性能基准与回归套件(只写 tests/ bench/) | 独立 |
