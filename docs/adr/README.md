@@ -44,3 +44,5 @@
 | [0012](./0012-primitives-and-laws.md) | 基元层(状态/作用/账本)与定律层;退化的处理 | Accepted | 2026-10-20 |
 | [0013](./0013-open-state-and-laws.md) | 开放状态通道 + 律是一等公民(空间的第一性原理) | Accepted | 2026-10-20 |
 | [0014](./0014-reproducibility-vs-evidence.md) | 可复现性 vs 证据:证书必须带不确定性 | Accepted | 2026-10-20 |
+| [0015](./0015-judgment-function-first-class.md) | 判定函数是一等公民(Agent 全程 coding + 自验) | Accepted | 2026-10-20 |
+| [0016](./0016-certificate-alignment.md) | 证书对齐 NASA-STD-7009B + GSN + 运行时合同;承认保真度无标尺 | Accepted | 2026-10-20 |

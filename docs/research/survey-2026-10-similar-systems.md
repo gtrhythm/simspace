@@ -122,11 +122,166 @@
 
 (其余调研结论待补入 §3 以下各节。)
 
+
+### 2.5 覆盖矩阵:SimSpace 想要的 11 项能力 × 各生态
+
+图例:✓ 成熟 / ◐ 部分或形态不同 / ✗ 缺 / — 不适用
+
+| 能力 | Modelica + FMI | CAE 商业(Ansys/Simulia) | FEM 多物理(LS-DYNA/Abaqus) | GPU 物理(mujoco/Isaac/Newton/Genesis) | RL 栈(MJX/Brax) | robowright | newton-cli | **SimSpace(目标)** |
+|---|---|---|---|---|---|---|---|---|
+| 1 声明式 IR(可 diff/版本化) | ✓ | ◐ | ◐ | ◐(MJCF/USD;Genesis 无) | ◐ | ◐ | ✓ JSON recipe | ✓ |
+| 2 量纲当类型(7 维) | ✓ | ◐ | ◐ | ✗ | ✗ | ✗ | ✗ | ✓ |
+| 3 分层静态验证(ms 级) | ◐ 编译期静态分析 | ◐ | ◐ | ✗ | ✗ | ◐ | ◐ | ✓ L1/L2/L3 |
+| 4 **目标导向保真度选择** | ✗ | ◐ ROM(人工选) | ✗ | ✗ | ✗ | ✗ | ✗ | ✓ **目标** |
+| 5 **证据化判定**(数值/阈值/裕度/witness/假设/归因) | ✗ | ✗ | ✗ | ◐ Newton observables | ◐ reward | ◐✓ trace+replay | ◐ schema 输出 | ✓ **目标** |
+| 6 **用户/Agent 可定义的判定函数** | ◐ assert/方程 | ✗ | ✗ | ✗ | ✗ | ◐ expect() | ◗ | ✓ **目标** |
+| 7 零件库 + 接口契约 | ✓✓ 最强 | ✓✓ | ◐ | ◐ 资产 | ◐ | ◐ | ◗ | ✓ 目标 |
+| 8 可插拔求解器后端 + 能力清单 | ✓✓ FMI | ◐ | ◐ | ◐ 引擎内 | ◐ | ◐✓ 多后端 | ◐ | ✓ 目标 |
+| 9 分区共仿真(宏步/跨机) | ✓✓ CS/SE/DCP | ✓✓ | ✓✓ | ✗ | ✗ | ✗ | ✗ | ✓ 目标 |
+| 10 开放状态通道 + 用户律 | ◐ 方程可写 | ◐ 材料库 | ✓✓ **UMAT/VUMAT 用户材料模型** | ✗ | ✗ | ✗ | ✗ | ✓ 目标 |
+| 11 批量/超算吞吐 | ◐ | ✓✓ | ✓✓ | ✓✓ | ✓✓ | ✗ | ✗ | ⚠ **不该自己做** |
+
+**读这张表的三个结论**:
+1. **分块覆盖,整体未被覆盖** —— 每一行都有成熟实现,但**没有任何一行同一列的组合是完整的**;
+   尤其 4/5/6 三行(目标导向选档 + 证据化判定 + 用户可定义判定函数)**在所有列里都是空白**。
+2. **"用户写本构律"最成熟的先例不在 DSL 里,而在 FEM**:
+   UMAT/VUMAT(用户材料模型)+ Modelica 的方程/external function。
+   ⇒ ADR-0013 的"律是一等公民"不是新发明,是**把 FEM 的成熟做法搬进声明式 IR**,并补上"律的静态检查与报错"。
+3. **"可插拔后端 + 能力清单"已有两个成熟先例**(FMI、robowright 的多后端),
+   而"证据语义层"**无人做** ⇒ 我们的差异化不在物理,在**判定与证据**;
+   ⇒ 因此**自己写物理引擎是最不该自己做的部分**(第 11 行我们最弱、别人最强)⇒ B3(ABI)+ 外接后端是**必选项**。
+
 ---
 
 ## 3. 四路调研结论
 
-(调研线 D 见下;A/B/C 待补。)
+### 3.6 多保真选档 + 证据化(调研线 A)
+
+**核心结论**:**goal-oriented 谱系与我们概念同源**(都以"为某个输出选模型"为中心),
+但只做到了**空间/网格层级**的自适应换模(atomistic↔continuum),**没有**"多保真档 + 自动调度 + 判定证书"三者合一的成熟系统。
+多保真 UQ 社区有"自动选档"(但选的是统计代理或 MC 采样层级);证据化侧有 NASA/SOTIF/GSN 三套**人工**制度;**三者互不集成**。
+
+**goal-oriented 谱系**(与我们最同源,粒度不同)
+- Oden & Prudhomme 2001,goal-oriented 误差估计与自适应 FEM:https://doi.org/10.1016/S0898-1221(00)00317-5
+- Vemaganti & Oden 2001,局部建模误差 + goal-oriented 自适应建模:https://doi.org/10.1016/S0045-7825(01)00217-1
+- ★ Bauman, Oden, Prudhomme 2009,**Goals algorithm**(自动决定哪里用原子模型、哪里用连续模型):https://doi.org/10.1016/j.cma.2008.10.014
+- Oden, Prudhomme, Bauman, Chamoin 2009,跨尺度误差控制总纲:https://doi.org/10.1093/acprof:oso/9780199233854.003.0010
+- Janon, Nodet, Prieur 2015,goal-oriented 降阶误差估计:https://doi.org/10.1007/s10915-015-0127-z
+- Bui-Thanh, Willcox, Ghattas 2007,goal-oriented model-constrained reduction:https://doi.org/10.1016/j.jcp.2006.10.026
+- Willcox 2013《Goal-Oriented Inference》综述:https://doi.org/10.1137/130913110
+- ⚠️ 本次四路检索**未能确认**"Hagedorn"署名的 goal-oriented 论文,也未确认常被引的
+  *Model-aware model reduction*(Zaki–Qiu–Willcox 2015)记录 ⇒ 引用前需自行核对。
+
+**多保真 UQ**
+- Peherstorfer, Willcox, Gunzburger 2016,**Optimal Model Management**(为每个样本选保真层以最小成本):https://doi.org/10.1137/15M1046472
+- Kennedy & O'Hagan 2001(把模型形式误差正规化为 **model discrepancy δ(x)**,是我们"假设/归因"最接近的数学对象):https://doi.org/10.1111/1467-9868.00294
+- Dvurecenska et al. 2018,输出"**模型可接受的概率**"的验证度量(最像我们的"判定+置信"):https://doi.org/10.1098/rsos.180687
+- 综述:Peherstorfer/Willcox/Gunzburger 2018 SIAM Review https://doi.org/10.1137/16M1082469;Fernández-Godino 2023 https://doi.org/10.3934/acse.2023015;MFBO 综述 2025 https://doi.org/10.2514/1.J063812
+
+**证据化侧(全部是"制度",不是"运行时自动判决")**
+- ★ **NASA-STD-7009B**(2024-03-05)《Standard for Models and Simulations》:
+  "establishment, recording, and maintenance of M&S processes and products to enforce **transparency, repeatability, and traceability**";
+  能力评估因子(Data Pedigree / Verification / Validation / Technical Review / Process Management)
+  与**结果评估因子**(Use / Input Pedigree / **Uncertainty Characterization** / **Results Robustness** / Technical Review / Use Process Management)分级
+  → https://standards.nasa.gov/standard/NASA/NASA-STD-7009
+- ★ **GSN / SCSC 保证案例**:verdict + 证据 + 假设 的结构化论证 —— **是我们证书结构最接近的既有标准**(安全工程领域 20+ 年):
+  https://scsc.uk/gsn ;元模型 https://doi.org/10.1016/j.jss.2019.05.013
+- **SOTIF ISO 21448:2022**:https://www.evs.ee/en/iso-21448-2022 (预期功能不足 + 触发条件 + 场景论证 + 残余风险)
+- ★ **运行时验证 = 假设 → 见证点 → 判定** 的成熟机制:
+  ModelPlex(CPS 模型对物理系统的运行时校验)https://doi.org/10.1007/s10703-016-0241-z ;
+  层次合同验证 https://doi.org/10.1109/SEFM.2008.28 ;
+  monitor-based runtime contract https://doi.org/10.1109/SIES.2014.7087332 ;
+  合同状态机(端口契约)https://doi.org/10.1145/3644033.3644381
+  ⇒ **"谓词即合同 + monitor 判违约"是我们最该引用的学术先例**
+- **Provenance**:OPM / W3C PROV https://openprovenance.org/ ;科学仿真中的 provenance https://doi.org/10.1007/11890850_5 ;Kepler https://doi.org/10.1007/978-3-642-02279-1_21
+- **模型文档**(不是判定证书):Model Cards https://doi.org/10.1145/3287560.3287596
+
+**★ 两条对我们最有杀伤力的结构性发现**
+1. **"保真度"本身没有公认定义与度量**(FEF 2002:社区内不存在公认的 fidelity 定义与测量方法,
+   https://doi.org/10.1109/SIMSYM.2001.922122)⇒ 自动选档缺少可比较的误差函数,只能拿**代价**做代理。
+   **我们管它叫"保真度",实际用的是 tier/代价** ⇒ 这是一个需要正视的命名与度量问题(ROADMAP Q15)。
+2. **严格误差界与"换模"互斥**:goal-oriented 的后验误差界依赖伴随/可微性,
+   而**换保真档会破坏可微性** ⇒ 最需要界的时候界不可用,只剩概率/区间型置信。
+   ⇒ 我们的"换档"必须伴随**档间差异的显式度量**,否则证书里的数值在换档后不可比(ROADMAP Q15)。
+
+### 3.5 可扩展物理语言与库范式(调研线 C)
+
+**直接回答"离『用户自定义状态变量 + 演化律 + 静态检查 + 结构化报错』最近的是谁"**:
+**没有单一工作同时具备四要素**,现有世界是拼图:
+
+| 要素 | 最强实现 | 缺什么 |
+|---|---|---|
+| 端口/关系类型化 + 守恒 | **FMI 3.0.2** 的 `Terminal`/`terminalKind`/`matchingRule`(直接引用 Modelica 连接器类型) | 只管边界,不管内部律 |
+| 7 维量纲 | **FMI 3.0.2 §2.4.3**:`BaseUnit` = 七个 SI 指数(kg,m,s,A,K,mol,cd)+ rad + factor/offset | 只在 FMU **元数据**层,不进语言类型系统 |
+| 用户可写新状态/新律 | **Modelica 3.7**(新 `model`+`der(x)`+新 `function`);**NASA 的 rule-based 路线(Loci)** | Modelica 的 unit 只是字符串、参数域只有运行期 `assert`;Loci 是代码合成器不是运行时 |
+| 编译期结构化诊断 | **MLIR**(dialect verifier + Diagnostic Infrastructure) | 编译器领域,非物理 DSL |
+
+**Modelica(规范最新为 3.7 / 2026-05-19,master 3.8-dev,无 4.x;https://specification.modelica.org/)**
+- **package = 零件库**:规范明写"a standard mapping of package names to storage places" ⇒ **一零件一文件**;
+  `protected` 做信息隐藏。https://github.com/modelica/ModelicaSpecification/blob/master/chapters/packages.tex
+- **换自己的组件 = `replaceable` / `redeclare`**:https://github.com/modelica/ModelicaSpecification/blob/master/chapters/inheritance.tex
+- **external functions = "用户接外部代码"的先例**:`external "C"` / `external "FORTRAN 77"`;
+  关键限制:**参数只能是 component references / 标量常量表达式 / 数组的 size** ⇒ 无闭包、无任意回调
+  ⇒ 与我们的不变量 5 一致。https://github.com/modelica/ModelicaSpecification/blob/master/chapters/functions.tex
+- ★ **"不能读全局状态"有行业级形式化**:函数默认 `pure`,`impure` 须显式标注,
+  且"impure 函数调用出现在方程组中是错误" ⇒ 我们不变量 3 的外部佐证
+- ★ **量纲:Modelica 语言层没有量纲代数**:`unit` 只是**字符串属性**;无量纲检查、无量纲代数;
+  只有 `quantity` 属性用于连接集上的物理量约束 ⇒ **我们的 7 维量纲类型系统是真差异化**
+  (FMI 也只把它放在元数据层)
+- ★ **编译期只查三样**:①平衡性("A tool shall verify the locally balanced property")
+  ②索引约简(DAE→微分代数)③结构奇异性。
+  **不查量纲、不查参数域**(`min/max` 默认 ±最大浮点,只有运行期 `assert(cond,"自由文本")`),
+  **报错是自由文本字符串,无结构化诊断** ⇒ 我们的 L2/L3 结构化诊断是差异化
+  https://github.com/modelica/ModelicaSpecification/blob/master/chapters/classes.tex
+
+**FMI 3.0.2 的量纲格式**:"Unit definition consists of the exponents of the seven SI base units kg,m,s,A,K,mol,cd,
+the exponent of rad, and optionally a factor and an offset" ⇒ **我们的对外交换格式应对齐它**
+https://fmi-standard.org/docs/3.0.2/
+
+**Drasil(McGill)**:从稳定知识库生成全部软件制品,目标是"reduce knowledge duplication and improve traceability";
+知识条目 = 概念(Physics/Math/Thermodynamics/SolidMechanics…),另有 `TraceabilityGraph`/`TraceabilityMatrix`
+⇒ 可借鉴"**每个零件/律带来源与溯源图**"。https://jacquescarette.github.io/Drasil/ ;
+Szymczak/Smith/Carette 2016 https://doi.org/10.1145/2897676.2897680
+(⚠️ "surrogacy" 一词本次未能在可访问页面中核实,标注存疑)
+
+**Assimilator / Airbus 案例**:Fritzson 组《An Aeronautic Case Study for Requirement Formalization and
+Automated Model Composition in Modelica》:"Building complex systems from models that have been developed
+separately **without modifying existing code**… automating dynamic system model composition" ⇒ 我们的 Fragment 组合
+https://ep.liu.se/en/conference-article.aspx?series=ecp&issue=118&Article_No=99 (DOI 10.3384/ecp15118911)
+
+**MIT Phys / Cairn / MicroModelica**:本次容器内 ACM DL / dblp / sics.se 等多处 403,
+**未能逐字核实**(标注存疑);但其"物理类型带量纲 + 嵌入式反应式"的思路值得后续单独查证。
+
+**"扩展不改核心"的编译器范式(最关键参照)**
+| 手段 | 机制 | URL |
+|---|---|---|
+| LLVM pass plugin | 外部 CMake 插件导出 `llvm::PassPluginLibraryInfo`,核心用 `HANDLE_EXTENSION` 注册点装载 | https://llvm.org/docs/WritingAnLLVMNewPMPass.html |
+| ★ **MLIR dialect** | "Dialects are the mechanism by which to engage with and extend the MLIR ecosystem";ODS 定义 op/attr/type + **Constraints(静态约束)+ verifier + canonicalization**;另有 "Extensible dialect"(运行时注册 op) | https://mlir.llvm.org/docs/DefiningDialects/ |
+| ★ **MLIR Diagnostic Infrastructure** | 结构化错误(等级/位置/notes)—— 正是我们要的那层 | https://mlir.llvm.org/docs/Diagnostics/ |
+| Rust trait / Haskell typeclass / Julia multiple dispatch / TS declaration merging | 抽象行为 + 编译期实例求解 / 方法表运行时可扩展 / 合并声明扩展类型层 | rust-lang / onlinereport / docs.julialang.org / typescriptlang |
+
+**共性【推断】**:(a) 核心暴露**稳定的扩展点/注册表**;(b) 静态检查**下沉到新增层**(trait bound、typeclass 实例、dialect verifier);
+(c) 错误由**新增层**产出(MLIR diagnostic)⇒ 可结构化;(d) 关键:**扩展是编译期,不是"运行时把新公式塞进解释器"**。
+
+**反例(封闭扩展点的代价)**:Box2D 的形状是**固定工厂函数集合**、碰撞过滤是位掩码
+(`categoryBits/maskBits`,**弱类型**,非声明式关系类型);Bullet 靠 C++ 子类化 `btCollisionShape`。
+⇒ 我们的关系类型必须是**声明式 + 类型化**,不能退化成位掩码或工厂函数。
+https://box2d.org/documentation/ ;https://pybullet.org/
+
+**"用户可扩展且带类型"的最好成熟例子:Blender 几何节点** —— 类型化 socket
+(`NodeTreeInterfaceSocketBool/Int/Float/String/Vector/Color/Geometry/Menu`)+
+`GeometryNodeSimulationInput/Output`(用户自定义模拟域)+ Python API 注册新节点组。
+https://docs.blender.org/api/current/
+
+**NASA 的 rule-based / knowledge-based 路线(与我们"用户写律"最同源的一支)**
+- NASA STI:*Rule-based simulation models*(Nieten & Seraphine)—— NASA 官方把"规则化建模"当作与"过程式建模"对立的范式:
+  http://hdl.handle.net/2060/19910011381 (元数据 https://openalex.org/W780951866)
+- ★ **Loci**(Luke & George 2005):*Loci: a rule-based framework for parallel multi-disciplinary simulation synthesis*,
+  J. Functional Programming 15(3):477–502 —— "borrows heavily from rule-based systems for relational database models",
+  **用户写"规则"描述实体/关系,框架合成并行 CFD 代码**:https://doi.org/10.1017/S0956796805005514
+- 【推断】Loci/规则化路线的卡点:产出是**生成代码**不是运行时;规则语言有"实体-属性"类型但
+  **无量纲、无参数域、无前提证明**;规则与"连接语义/守恒"的对应是隐式的。
+  ⇒ 它是我们"关系=原型 + 律可插拔"最接近的**思想来源**,但工程形态是生成器而非声明式运行时。
 ### 3.4 面向 Agent 的仿真 + 证据(调研线 D)
 
 **核心结论**:**没有任何系统做到"Agent 反复提问物理工程问题 → 每次回答都带可复核证据(数值+阈值+裕度+见证点+假设+归因)"**。
