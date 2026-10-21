@@ -50,3 +50,6 @@
 | [0015](./0015-judgment-function-first-class.md) | 判定函数是一等公民(Agent 全程 coding + 自验) | Accepted | 2026-10-20 |
 | [0016](./0016-certificate-alignment.md) | 证书对齐 NASA-STD-7009B + GSN + 运行时合同;承认保真度无标尺 | Accepted | 2026-10-20 |
 | [0029](./0029-ir-field-naming-arbitration.md) | IR 顶层段的字段级裁决(两份规格并存时的唯一真源) | Accepted | 2026-10-20 |
+| [0030](./0030-decidable-evidence-closure.md) | "图灵完备"的替身 = 可判定证据闭包(DEC)六判据 | **Superseded by 0031** | 2026-10-21 |
+| [0031](./0031-turing-complete-substrate.md) | 模型 = 程序:重做成图灵完备;信任从"语言封闭"换成"证据分档" | Accepted | 2026-10-21 |
+| [0032](./0032-case-battery-verdict.md) | 对 ADR-0031 的压测裁决:架构保留,补 11 条规格(证据/声明/粒度/失败) | Accepted | 2026-10-21 |

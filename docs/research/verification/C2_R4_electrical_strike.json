@@ -1,0 +1,65 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r4_electrical_strike",
+    "desc": "C2 案例:闪电的电气侧(电源 → 线路 → 击穿间隙)。electrical_link 与 lumped_circuit 都在注册表里,但没有引擎路径 ⇒ 电流/电压不可观测 ⇒ 谓词 UNKNOWN。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "entities": [
+    {
+      "id": "source",
+      "kind": "electrical",
+      "dof": "lumped_scalar",
+      "geometry": { "type": "none" },
+      "properties": { "voltage": "40000 V" }
+    },
+    {
+      "id": "line",
+      "kind": "electrical",
+      "dof": "lumped_scalar",
+      "geometry": { "type": "none" },
+      "properties": { "length": "120 m" }
+    },
+    {
+      "id": "gap",
+      "kind": "electrical",
+      "dof": "lumped_scalar",
+      "geometry": { "type": "none" },
+      "properties": { "breakdown": "30000 V" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "feed",
+      "type": "electrical_link",
+      "between": ["source", "line"],
+      "params": { "resistance": "0.05 Ohm" }
+    },
+    {
+      "id": "arc",
+      "type": "electrical_link",
+      "between": ["line", "gap"],
+      "params": { "resistance": "2 Ohm", "inductance": "0.001 V/A/s" }
+    }
+  ],
+  "query": {
+    "id": "strike_check",
+    "horizon": 0.02,
+    "predicates": [
+      {
+        "id": "current_ok",
+        "expr": "current < 200",
+        "depends_on": ["feed"],
+        "desc": "回路上电流不超过 200 A"
+      },
+      {
+        "id": "voltage_ok",
+        "expr": "voltage < 30000",
+        "depends_on": ["arc"],
+        "desc": "击穿间隙两端电压不超过 30000 V"
+      }
+    ]
+  }
+}

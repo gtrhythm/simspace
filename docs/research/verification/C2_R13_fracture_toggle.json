@@ -1,0 +1,78 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r13_fracture_toggle",
+    "desc": "C2 案例(反例探针 P-C):拓扑变化(断裂)。两个刚体之间的支撑杆在 t=0.4 s 因载荷超限而断裂 ⇒ **关系集合本身在运行期改变**。今天的 IR 里关系是静态列表,没有'关系何时生效/失效'的语义;作者写的 attrs.fracture_at 会被静默忽略(见 C2_R15_ablations.py 的 A/B 对照)。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "aluminium": { "props": { "density": "2700 kg/m^3", "young": "7.0e10 Pa" } },
+    "steel": { "props": { "density": "7850 kg/m^3", "young": "2.1e11 Pa" } }
+  },
+  "entities": [
+    {
+      "id": "anchor",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.1, 0.1, 0.1] },
+      "properties": { "mass": "8 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "strut",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.4, 0.03, 0.03] },
+      "properties": { "mass": "0.5 kg", "ixx": "0.0004 kg*m^2" },
+      "state": { "x": "0.2 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "payload",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.2, 0.2, 0.2] },
+      "properties": { "mass": "25 kg", "ixx": "0.05 kg*m^2" },
+      "state": { "x": "0.4 m", "y": "0 m", "theta": "0 deg" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount_anchor",
+      "type": "support",
+      "between": ["anchor"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "strut_anchor",
+      "type": "rigid_joint",
+      "between": ["anchor", "strut"],
+      "params": { "joint_type": "2", "limit_lo": "-180 deg", "limit_hi": "180 deg" },
+      "attrs": { "ra": [0.0, 0.0], "rb": [-0.2, 0.0], "fracture_at": "0.4 s", "fracture_load": "120 N" }
+    },
+    {
+      "id": "strut_payload",
+      "type": "rigid_joint",
+      "between": ["strut", "payload"],
+      "params": { "joint_type": "2" },
+      "attrs": { "ra": [0.2, 0.0], "rb": [0.0, 0.0], "fracture_at": "0.4 s", "fracture_load": "120 N" }
+    }
+  ],
+  "query": {
+    "id": "fracture_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "strut_intact",
+        "expr": "joint_margin > 0",
+        "depends_on": ["strut_anchor"],
+        "desc": "支撑杆在全程保持完整"
+      }
+    ]
+  }
+}

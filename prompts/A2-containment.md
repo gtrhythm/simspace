@@ -53,7 +53,7 @@ Agent 用自然语言描述需求 → 拆解成"模型文档 + 谓词查询" →
 ### 1. IR:containment 段
 新增顶层 "containment": [ {id, parent, child, attach, transform, params} ]
 - attach ∈ rigid | compliant | free
-- transform: {origin:[x,y](或3维), rotation: 角度(rad/deg)或四元数} —— 量纲按现有规则
+- transform: {origin:`[x,y]`(或 3 维), rotation: 角度(rad/deg)或四元数} —— 量纲按现有规则
 - params: 与 attach 相关(rigid 无;compliant 有 stiffness/damping/gap;free 无)
 - 旧的 entity.state 里写的绝对坐标,与 containment 导出的位姿**冲突时**:
   以 containment 为准,并给 L2 警告 CONTAINMENT_OVERRIDES_STATE(不要静默)

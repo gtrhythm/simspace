@@ -1,0 +1,60 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r14b_disjunction",
+    "desc": "C2 案例(反例探针 P-D 之二):判定语言不支持析取。写 'or' 的本意是让系统**大声**失败,但实际发生的是:run.py 在拼 ERROR 证书时引用了未导入的常量 ERROR ⇒ NameError ⇒ 进程带着 Python traceback 崩溃,连结构化错误都没有。这是 C6(可判定性)的破口:一个用户笔误应当产生 'verdict=ERROR + 退出码',今天产生的是崩溃。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "steel": { "props": { "density": "7850 kg/m^3" } },
+    "cotton": { "props": { "density": "200 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "gripper",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.06, 0.06, 0.06] },
+      "properties": { "mass": "0.5 kg", "ixx": "0.0009 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "cloth",
+      "kind": "deformable",
+      "dof": "pointwise",
+      "material": "cotton",
+      "geometry": { "type": "grid", "nx": 6, "ny": 6, "size": [0.12, 0.12] },
+      "properties": { "mass": "0.15 kg" },
+      "state": { "x": "0 m", "y": "0 m" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["gripper"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "clamp",
+      "type": "grasp",
+      "between": ["gripper", "cloth"],
+      "params": { "threshold": "0.5 N", "friction": "0.4", "hold_force": "0.6 N" }
+    }
+  ],
+  "query": {
+    "id": "feasibility_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "feasible_either",
+        "expr": "grasp_hold > 0.5 or grasp_hold < 0.1",
+        "desc": "想写析取 —— 判定语言不支持"
+      }
+    ]
+  }
+}

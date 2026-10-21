@@ -1,0 +1,62 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r5_sensor_feedback",
+    "desc": "C2 案例:传感-反馈闭环的读端。sensor 类型与 ideal/noisy 实现都在注册表里,但没有引擎路径 ⇒ 读端断开 ⇒ 谓词 UNKNOWN(这正是 ADR-0013 §5 说的 '读端是断的')。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "entities": [
+    {
+      "id": "plate",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "geometry": { "type": "box", "size": [0.3, 0.3, 0.01] },
+      "properties": { "mass": "1.2 kg", "ixx": "0.001 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "heater",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "geometry": { "type": "box", "size": [0.1, 0.1, 0.05] },
+      "properties": { "mass": "0.4 kg", "ixx": "0.0002 kg*m^2" },
+      "state": { "x": "0.2 m", "y": "0 m", "theta": "0 deg" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["plate"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "thermistor",
+      "type": "sensor",
+      "between": ["plate"],
+      "params": { "rate": "100 Hz", "noise": "0" }
+    },
+    {
+      "id": "heater_drive",
+      "type": "actuation",
+      "between": ["heater", "plate"],
+      "params": { "max_torque": "50 N*m", "control_law": "0" },
+      "attrs": { "max_speed": 2.0 }
+    }
+  ],
+  "query": {
+    "id": "ctrl_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "sense_ok",
+        "expr": "value > 0.5",
+        "depends_on": ["thermistor"],
+        "desc": "传感器读数可用(闭环的读端)"
+      }
+    ]
+  }
+}

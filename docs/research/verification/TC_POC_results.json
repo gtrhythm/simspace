@@ -1,0 +1,314 @@
+[
+  {
+    "label": "① 普通模型(认证子集内)",
+    "schema": "simspace/tc-certificate@1",
+    "model": "simple_model.py",
+    "verification_regime": "certified",
+    "regime_detail": {
+      "program": "certified",
+      "spec": "certified",
+      "program_reasons": [],
+      "spec_reasons": []
+    },
+    "program": {
+      "path": "simple_model.py",
+      "sha256": "2bc30b6fe63a3b97e48a2431ce1b1f6c201c60af05fbbd272e304033ee2f26ea",
+      "python": "3.10.12"
+    },
+    "provenance": {
+      "spec_sha256": "3b3375ef17fcf7cc72fb3f701e5b2c32e51b17be23e2fc111f77ab65e40c645e",
+      "seed": 20261021,
+      "wall_ms": 2.85,
+      "engine": "tc-poc"
+    },
+    "budget": {
+      "fuel_limit": 5000000,
+      "fuel_used": 10,
+      "deadline_s": 10.0,
+      "max_depth": 200,
+      "max_depth_seen": 1
+    },
+    "spec_stats": {
+      "entities": 3,
+      "relations": 0,
+      "types": 0,
+      "behaviors": 0,
+      "observers": 0
+    },
+    "fatal": null,
+    "diagnostics": [],
+    "certificates": [
+      {
+        "predicate": "drop_ok",
+        "verdict": "PASS",
+        "expr": "max_drop < 6.0",
+        "value": 4.903325,
+        "threshold": 6.0,
+        "margin": 0.18277916666666671
+      },
+      {
+        "predicate": "light_ok",
+        "verdict": "FAIL",
+        "expr": "max_drop < 4.0",
+        "value": 4.903325,
+        "threshold": 4.0,
+        "margin": -0.22583124999999993
+      }
+    ],
+    "summary": "1 passed, 1 failed, 0 unknown",
+    "notes": []
+  },
+  {
+    "label": "② 程序生成 5 万实体",
+    "schema": "simspace/tc-certificate@1",
+    "model": "big_model.py",
+    "verification_regime": "certified",
+    "regime_detail": {
+      "program": "certified",
+      "spec": "certified",
+      "program_reasons": [],
+      "spec_reasons": []
+    },
+    "program": {
+      "path": "big_model.py",
+      "sha256": "1d4776b8e882445ff125272022ccb44da11c823e6cc36dcbe765deea51dcd727",
+      "python": "3.10.12"
+    },
+    "provenance": {
+      "spec_sha256": "2f5c1a02a2cf43db11bd477514be51963cfe09eb7f868863f521e6c5fac25b77",
+      "seed": 20261021,
+      "wall_ms": 958.966,
+      "engine": "tc-poc"
+    },
+    "budget": {
+      "fuel_limit": 5000000,
+      "fuel_used": 100010,
+      "deadline_s": 10.0,
+      "max_depth": 200,
+      "max_depth_seen": 1
+    },
+    "spec_stats": {
+      "entities": 50000,
+      "relations": 0,
+      "types": 0,
+      "behaviors": 0,
+      "observers": 0
+    },
+    "fatal": null,
+    "diagnostics": [],
+    "certificates": [
+      {
+        "predicate": "scale_ok",
+        "verdict": "PASS",
+        "expr": "entity_count > 1000",
+        "value": 50000.0,
+        "threshold": 1000.0,
+        "margin": 49.0
+      },
+      {
+        "predicate": "drop_ok",
+        "verdict": "PASS",
+        "expr": "max_drop < 6.0",
+        "value": 4.903325000000002,
+        "threshold": 6.0,
+        "margin": 0.18277916666666627
+      }
+    ],
+    "summary": "2 passed, 0 failed, 0 unknown",
+    "notes": []
+  },
+  {
+    "label": "③ 程序新增类型 + 自定义观测量",
+    "schema": "simspace/tc-certificate@1",
+    "model": "new_type_model.py",
+    "verification_regime": "certified",
+    "regime_detail": {
+      "program": "certified",
+      "spec": "certified",
+      "program_reasons": [],
+      "spec_reasons": []
+    },
+    "program": {
+      "path": "new_type_model.py",
+      "sha256": "d6bc7cca0df267571f6f5dbc7a3aa22f1ea29efbead759fc94b46b57535de7e6",
+      "python": "3.10.12"
+    },
+    "provenance": {
+      "spec_sha256": "b9368a61bdd146ade67926421f5492a9a97d2203194c2198e72a8eabd751bda8",
+      "seed": 20261021,
+      "wall_ms": 2.854,
+      "engine": "tc-poc"
+    },
+    "budget": {
+      "fuel_limit": 5000000,
+      "fuel_used": 32,
+      "deadline_s": 10.0,
+      "max_depth": 200,
+      "max_depth_seen": 1
+    },
+    "spec_stats": {
+      "entities": 2,
+      "relations": 1,
+      "types": 1,
+      "behaviors": 1,
+      "observers": 1
+    },
+    "fatal": null,
+    "diagnostics": [],
+    "certificates": [
+      {
+        "predicate": "recovery_ok",
+        "verdict": "PASS",
+        "expr": "permeation.species_flux > 1e-4",
+        "value": 0.000144,
+        "threshold": 0.0001,
+        "margin": 0.43999999999999995
+      },
+      {
+        "predicate": "total_ok",
+        "verdict": "PASS",
+        "expr": "obs.total_flux > 1e-4",
+        "value": 0.000288,
+        "threshold": 0.0001,
+        "margin": 1.8800000000000001
+      }
+    ],
+    "summary": "2 passed, 0 failed, 0 unknown",
+    "notes": []
+  },
+  {
+    "label": "④ 不终止的程序",
+    "schema": "simspace/tc-certificate@1",
+    "model": "nonterm_model.py",
+    "verification_regime": "failed",
+    "regime_detail": {
+      "program": "unchecked",
+      "spec": "n/a",
+      "program_reasons": [
+        "第 20 行:while 循环的终止性无法静态证明"
+      ],
+      "spec_reasons": []
+    },
+    "program": {
+      "path": "nonterm_model.py",
+      "sha256": "907f8118bf094ccfbb901e4091ff8592703ef3f02e47d219b3ba88b344323882",
+      "python": "3.10.12"
+    },
+    "provenance": {
+      "spec_sha256": null,
+      "seed": 20261021,
+      "wall_ms": 1775.376,
+      "engine": "tc-poc"
+    },
+    "budget": {
+      "fuel_limit": 400000,
+      "fuel_used": 400000,
+      "deadline_s": 5.0,
+      "max_depth": 200,
+      "max_depth_seen": 1
+    },
+    "spec_stats": {
+      "entities": 0,
+      "relations": 0,
+      "types": 0,
+      "behaviors": 0,
+      "observers": 0
+    },
+    "fatal": {
+      "code": "FUEL_EXHAUSTED",
+      "message": "模型程序在 build:22 处耗尽燃料",
+      "witness": {
+        "file": "nonterm_model.py",
+        "line": 22,
+        "function": "build",
+        "fuel_used": 400000,
+        "max_depth_seen": 1
+      }
+    },
+    "diagnostics": [
+      {
+        "level": "L1",
+        "code": "OUTSIDE_CHECKED_SUBSET",
+        "path": "$",
+        "fatal": false,
+        "message": "模型程序不在认证子集内:只做运行时检查",
+        "reasons": [
+          "第 20 行:while 循环的终止性无法静态证明"
+        ]
+      }
+    ],
+    "certificates": [],
+    "summary": "0 passed, 0 failed, 0 unknown",
+    "notes": []
+  },
+  {
+    "label": "⑤ 量纲错误(产物检查)",
+    "schema": "simspace/tc-certificate@1",
+    "model": "dim_error_model.py",
+    "verification_regime": "failed",
+    "regime_detail": {
+      "program": "certified",
+      "spec": "failed",
+      "program_reasons": [],
+      "spec_reasons": [
+        "参数 area 量纲错误"
+      ]
+    },
+    "program": {
+      "path": "dim_error_model.py",
+      "sha256": "8b13b46b71a54d0f7fb995c04a97376766f6f0783705596c9fc5c21f839592ed",
+      "python": "3.10.12"
+    },
+    "provenance": {
+      "spec_sha256": "4a4bbdfbf2476ed8c58a8799c1925be85e992714a0ec4261df9999d00746b804",
+      "seed": 20261021,
+      "wall_ms": 2.0,
+      "engine": "tc-poc"
+    },
+    "budget": {
+      "fuel_limit": 5000000,
+      "fuel_used": 20,
+      "deadline_s": 10.0,
+      "max_depth": 200,
+      "max_depth_seen": 1
+    },
+    "spec_stats": {
+      "entities": 2,
+      "relations": 1,
+      "types": 1,
+      "behaviors": 1,
+      "observers": 0
+    },
+    "fatal": {
+      "code": "SPEC_CHECK_FAILED",
+      "message": "参数 area 量纲错误",
+      "witness": {
+        "file": "dim_error_model.py",
+        "diagnostics": [
+          "DIM_MISMATCH"
+        ]
+      }
+    },
+    "diagnostics": [
+      {
+        "level": "L2",
+        "code": "DIM_MISMATCH",
+        "path": "$.relations[permeation].params.area",
+        "message": "参数 area 量纲错误",
+        "fatal": true,
+        "expected": "m^2",
+        "actual": "kg"
+      }
+    ],
+    "certificates": [
+      {
+        "predicate": "recovery_ok",
+        "verdict": "UNKNOWN",
+        "expr": "permeation.species_flux > 1e-4",
+        "reason": "模型程序未成功执行(SPEC_CHECK_FAILED),无法判定该谓词"
+      }
+    ],
+    "summary": "0 passed, 0 failed, 1 unknown",
+    "notes": []
+  }
+]

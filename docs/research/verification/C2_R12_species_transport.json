@@ -1,0 +1,76 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r12_species_transport",
+    "desc": "C2 案例(反例探针 P-B):物质/组分输运。透析 / 化学反应器里流动的量是**摩尔流率**(mol/s),现有 11 个关系类型里没有任何端口能承载它:force/torque/velocity/current/heat_flow 都不是 mol/s。借用 electrical_link 会被量纲检查挡住(而且同量纲不同义正是不变量 2 要防的)。⇒ 要表达这类现象必须**新增关系类型**,这是 ADR-0002 不变量的边界,必须显式承认而不是假装'组合就够了'。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "materials": {
+    "water": { "props": { "density": "1000 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "feed_tank",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "water",
+      "geometry": { "type": "box", "size": [0.5, 0.5, 0.5] },
+      "properties": { "mass": "100 kg", "ixx": "1 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m" }
+    },
+    {
+      "id": "membrane",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "water",
+      "geometry": { "type": "box", "size": [0.02, 0.5, 0.5] },
+      "properties": { "mass": "0.5 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0.3 m", "y": "0 m" }
+    },
+    {
+      "id": "permeate_tank",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "water",
+      "geometry": { "type": "box", "size": [0.5, 0.5, 0.5] },
+      "properties": { "mass": "100 kg", "ixx": "1 kg*m^2" },
+      "state": { "x": "0.6 m", "y": "0 m" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount_feed",
+      "type": "support",
+      "between": ["feed_tank"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "mount_perm",
+      "type": "support",
+      "between": ["permeate_tank"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.6, 0.0] }
+    },
+    {
+      "id": "permeation",
+      "type": "mass_flow",
+      "between": ["feed_tank", "permeate_tank"],
+      "params": { "species_flux": "0.01 mol/s", "permeability": "3.2e-12 m^2/s" }
+    }
+  ],
+  "query": {
+    "id": "dialysis_check",
+    "horizon": 3600.0,
+    "predicates": [
+      {
+        "id": "recovery_ok",
+        "expr": "species_flux > 0.005",
+        "depends_on": ["permeation"],
+        "desc": "盐分回收率达标"
+      }
+    ]
+  }
+}

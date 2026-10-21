@@ -1,0 +1,60 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r14_exists_question",
+    "desc": "C2 案例(反例探针 P-D):'存在性判定'。真实问题是 '**是否存在**一组夹持预紧力与摩擦系数,使夹爪既不滑脱、又不超出力矩上限?'。今天的判定语言只有合取 + 标量比较 ⇒ (1) 写 'or' 会被解析器**大声**拒绝(verdict=ERROR,这是对的);(2) 写合取则会**安静地**在**当前参数**上求值,证书里没有任何字段说明 '这是在给定参数下求值的',也没有 provenance 记录被求值的参数 ⇒ 读者会把 '在这一点可行' 误读成 '存在可行点'。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "steel": { "props": { "density": "7850 kg/m^3" } },
+    "cotton": { "props": { "density": "200 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "gripper",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.06, 0.06, 0.06] },
+      "properties": { "mass": "0.5 kg", "ixx": "0.0009 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "cloth",
+      "kind": "deformable",
+      "dof": "pointwise",
+      "material": "cotton",
+      "geometry": { "type": "grid", "nx": 6, "ny": 6, "size": [0.12, 0.12] },
+      "properties": { "mass": "0.15 kg" },
+      "state": { "x": "0 m", "y": "0 m" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["gripper"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "clamp",
+      "type": "grasp",
+      "between": ["gripper", "cloth"],
+      "params": { "threshold": "0.5 N", "friction": "0.4", "hold_force": "0.6 N" }
+    }
+  ],
+  "query": {
+    "id": "feasibility_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "feasible_now",
+        "expr": "grasp_hold > 0.5",
+        "desc": "在**当前**参数下:夹住了(注意:这不等于 '存在一组参数可行')"
+      }
+    ]
+  }
+}

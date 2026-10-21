@@ -1,0 +1,68 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r2_buoyancy",
+    "desc": "C2 案例:浮箱的浮力 + 附加质量。added_mass 是词表里已声明的参数,但库里没有任何实现读它 ⇒ 参数是惰性的;升力/附加质量都没有可观测量 ⇒ 谓词应判 UNKNOWN。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, -9.80665]
+  },
+  "materials": {
+    "steel": {
+      "props": { "density": "7850 kg/m^3" }
+    },
+    "seawater": {
+      "props": { "density": "1025 kg/m^3" }
+    }
+  },
+  "entities": [
+    {
+      "id": "hull",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [4.0, 2.0, 2.0] },
+      "properties": { "mass": "800 kg", "ixx": "60 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "sea",
+      "kind": "fluid",
+      "dof": "continuum",
+      "material": "seawater",
+      "geometry": { "type": "box", "size": [200, 200, 200] },
+      "properties": { "density": "1025 kg/m^3" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "buoy",
+      "type": "fluid_coupling",
+      "between": ["hull", "sea"],
+      "params": {
+        "drag_coefficient": "0.9",
+        "reference_area": "8 m^2",
+        "added_mass": "250 kg"
+      },
+      "impl_pref": ["resolved_cfd"]
+    }
+  ],
+  "query": {
+    "id": "buoy_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "buoy_ok",
+        "expr": "lift_force > 0",
+        "depends_on": ["buoy"],
+        "desc": "浮箱受到向上的净浮力"
+      },
+      {
+        "id": "added_mass_ok",
+        "expr": "added_mass < 100",
+        "depends_on": ["buoy"],
+        "desc": "附加质量小于 100 kg(附加质量本身必须可观测才能判定)"
+      }
+    ]
+  }
+}

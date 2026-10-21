@@ -1,0 +1,105 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r1_wind_crane",
+    "desc": "C2 案例:风载下的起重机臂。判定两条:(1) 电机力矩是否在能力范围内;(2) 风阻力是否超限。风用 fluid_coupling(词表已有),库里没有实现 ⇒ (2) 应判 UNKNOWN 并在 assumptions 里写明 '关系未进入动力学场景'。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "materials": {
+    "steel": {
+      "props": {
+        "density": "7850 kg/m^3"
+      }
+    },
+    "air": {
+      "props": {
+        "density": "1.2 kg/m^3"
+      }
+    }
+  },
+  "entities": [
+    {
+      "id": "base",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.4, 0.4, 0.4] },
+      "properties": { "mass": "50 kg", "ixx": "0.02 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "boom",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [6.0, 0.3, 0.3] },
+      "properties": { "mass": "120 kg", "ixx": "0.5 kg*m^2" },
+      "state": { "x": "3.0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "air",
+      "kind": "fluid",
+      "dof": "continuum",
+      "material": "air",
+      "geometry": { "type": "box", "size": [60, 60, 60] },
+      "properties": { "density": "1.2 kg/m^3" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["base"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "j1",
+      "type": "rigid_joint",
+      "between": ["base", "boom"],
+      "params": {
+        "joint_type": "0",
+        "limit_lo": "-180 deg",
+        "limit_hi": "180 deg"
+      },
+      "attrs": { "ra": [0.0, 0.0], "rb": [-3.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "m1",
+      "type": "actuation",
+      "between": ["base"],
+      "params": { "max_torque": "4000 N*m", "control_law": "0" },
+      "attrs": { "joint": "j1", "max_speed": 4.0, "kp": 200.0, "kd": 40.0, "ki": 100.0 }
+    },
+    {
+      "id": "wind",
+      "type": "fluid_coupling",
+      "between": ["boom", "air"],
+      "params": {
+        "drag_coefficient": "1.2",
+        "reference_area": "1.8 m^2"
+      },
+      "impl_pref": ["resolved_cfd"]
+    }
+  ],
+  "query": {
+    "id": "crane_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "torque_ok",
+        "expr": "applied_torque < 4000",
+        "depends_on": ["m1"],
+        "desc": "回转电机力矩在 4000 N*m 以内"
+      },
+      {
+        "id": "drag_ok",
+        "expr": "drag_force < 3000",
+        "depends_on": ["wind"],
+        "desc": "臂架风阻力在 3000 N 以内"
+      }
+    ]
+  }
+}

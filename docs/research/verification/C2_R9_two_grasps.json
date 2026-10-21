@@ -1,0 +1,126 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r9_two_grasps",
+    "desc": "C2 案例(反例探针 P-E):两条抓取关系 + **同一指标的两种写法给出两种答案**。cloth 在夹爪处(应被夹住),cloth2 在 1.5 m 外(绝不该被夹住)。引擎的 grasp 状态是**场景级单一量**(frame['grasp']),probes.py 把同一个值发给每一条 grasp 关系。谓词 hold_cloth2_scoped 不写 depends_on ⇒ 选档器不检查覆盖 ⇒ 报出 1.0 ⇒ PASS(而 cloth2 从未被抓住);同一条关系加上 depends_on 之后(hold_cloth2_typed)反而判 UNKNOWN。⇒ '写得更精确' 得到的信息反而更少,且两次都不给出门槛值的来源。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "aluminium": { "props": { "density": "2700 kg/m^3" } },
+    "cotton": { "props": { "density": "200 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "base",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.08, 0.08, 0.08] },
+      "properties": { "mass": "5 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "link1",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.16, 0.03, 0.03] },
+      "properties": { "mass": "0.8 kg", "ixx": "0.004 kg*m^2" },
+      "state": { "x": "0.08 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "gripper",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "geometry": { "type": "box", "size": [0.05, 0.05, 0.05] },
+      "properties": { "mass": "0.3 kg", "ixx": "0.0008 kg*m^2" },
+      "state": { "x": "0.30 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "cloth",
+      "kind": "deformable",
+      "dof": "pointwise",
+      "material": "cotton",
+      "geometry": { "type": "grid", "nx": 8, "ny": 8, "size": [0.12, 0.12] },
+      "properties": { "mass": "0.15 kg" },
+      "state": { "x": "0.30 m", "y": "0 m" }
+    },
+    {
+      "id": "cloth2",
+      "kind": "deformable",
+      "dof": "pointwise",
+      "material": "cotton",
+      "geometry": { "type": "grid", "nx": 4, "ny": 4, "size": [0.08, 0.08] },
+      "properties": { "mass": "0.05 kg" },
+      "state": { "x": "1.5 m", "y": "1.5 m" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["base"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "j1",
+      "type": "rigid_joint",
+      "between": ["base", "link1"],
+      "params": { "joint_type": "0", "limit_lo": "-170 deg", "limit_hi": "170 deg" },
+      "attrs": { "ra": [0.0, 0.0], "rb": [-0.08, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "j2",
+      "type": "rigid_joint",
+      "between": ["link1", "gripper"],
+      "params": { "joint_type": "2" },
+      "attrs": { "ra": [0.22, 0.0], "rb": [0.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "m1",
+      "type": "actuation",
+      "between": ["base"],
+      "params": { "max_torque": "12 N*m", "control_law": "0" },
+      "attrs": { "joint": "j1", "max_speed": 3.0, "ki_max": 80.0, "kp": 30.0, "kd": 18.0, "ki": 30.0 }
+    },
+    {
+      "id": "grasp_cloth",
+      "type": "grasp",
+      "between": ["gripper", "cloth"],
+      "params": { "threshold": "0.5 N", "friction": "0.4", "hold_force": "0.6 N" },
+      "attrs": { "max_speed": 4.0 }
+    },
+    {
+      "id": "grasp_cloth2",
+      "type": "grasp",
+      "between": ["gripper", "cloth2"],
+      "params": { "threshold": "0.5 N", "friction": "0.4", "hold_force": "0.6 N" },
+      "attrs": { "max_speed": 4.0 }
+    }
+  ],
+  "query": {
+    "id": "grasp_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "hold_cloth",
+        "expr": "grasp_cloth_hold > 0.5",
+        "desc": "cloth 确实被夹住(应当成立)"
+      },
+      {
+        "id": "hold_cloth2_scoped",
+        "expr": "grasp_cloth2_hold > 0.5",
+        "desc": "cloth2 在 1.5 m 外,**绝不该**被夹住 —— 但这一条不写 depends_on"
+      },
+      {
+        "id": "hold_cloth2_typed",
+        "expr": "grasp_cloth2_hold > 0.5",
+        "depends_on": ["grasp_cloth2"],
+        "desc": "同一条谓词加上 depends_on 之后"
+      }
+    ]
+  }
+}

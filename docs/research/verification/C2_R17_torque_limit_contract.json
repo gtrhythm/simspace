@@ -1,0 +1,68 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r17_torque_limit_contract",
+    "desc": "C2 案例:实现晶格契约的一个**一字之差**的破口。registry.py 里 actuation/ideal_source 写的是 provides=(\"torque_limit\") —— 少一个逗号 ⇒ provides 是**字符串**而不是元组 ⇒ 选档器做覆盖判断时 set(provides) 得到的是 11 个**字符**,而不是一个名字 {'torque_limit'} ⇒ 这个实现**永远**无法被认定能产出 torque_limit。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "aluminium": { "props": { "density": "2700 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "base",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.08, 0.08, 0.08] },
+      "properties": { "mass": "5 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "link1",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.3, 0.03, 0.03] },
+      "properties": { "mass": "1.5 kg", "ixx": "0.004 kg*m^2" },
+      "state": { "x": "0.15 m", "y": "0 m", "theta": "0 deg" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["base"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "j1",
+      "type": "rigid_joint",
+      "between": ["base", "link1"],
+      "params": { "joint_type": "0", "limit_lo": "-170 deg", "limit_hi": "170 deg" },
+      "attrs": { "ra": [0.0, 0.0], "rb": [-0.15, 0.0] }
+    },
+    {
+      "id": "m1",
+      "type": "actuation",
+      "between": ["base"],
+      "params": { "max_torque": "25 N*m", "control_law": "0" },
+      "attrs": { "joint": "j1", "max_speed": 4.0, "kp": 30.0, "kd": 18.0, "ki": 30.0 }
+    }
+  ],
+  "query": {
+    "id": "limit_check",
+    "horizon": 2.0,
+    "predicates": [
+      {
+        "id": "limit_ok",
+        "expr": "torque_limit < 10",
+        "depends_on": ["m1"],
+        "desc": "执行器能力上限在 10 N*m 以内(ideal_source 明确声明 provides torque_limit)"
+      }
+    ]
+  }
+}

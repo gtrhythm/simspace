@@ -1,0 +1,137 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r6_wear_law_ignored",
+    "desc": "C2 案例:磨损(慢变量)。作者按 ADR-0013 写下 entities[].channels(wear)+ 顶层 laws(wear_accumulation)+ space.rules + library/uses + containment,问 '磨损深度是否超过 0.01'。今天:(a) 顶层段 space.rules/laws/library/uses/containment 不在 IR 里,却**不被 L1 拒绝**(G9);(b) entities[].channels 不被解析;(c) wear 不是可观测量 ⇒ 谓词 UNKNOWN。⇒ 作者写的整套意图被静默丢弃,且没有任何一条诊断说 '你的 laws 段不存在'。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0],
+    "rules": {
+      "id": "earthlike",
+      "dims": 2,
+      "time": { "scale": 1.0, "reversible": true, "step_policy": "fixed" },
+      "laws": {
+        "friction": "coulomb",
+        "contact": "penalty",
+        "integrator": "semi_implicit_euler"
+      },
+      "conservation": { "momentum": "enforce", "energy": "monitor" }
+    }
+  },
+  "laws": [
+    {
+      "id": "wear_accumulation",
+      "kind": "evolution",
+      "reads": ["normal_force", "slip"],
+      "writes": ["wear"],
+      "params": {
+        "rate": { "dim": "1", "min": 0.0, "max": 1.0, "default": 0.0 }
+      },
+      "needs": ["wear"],
+      "requires": "wear in [0,1]",
+      "open_world": "neutral"
+    }
+  ],
+  "library": [
+    {
+      "id": "lib.brake_shoe",
+      "version": "1.0.0",
+      "provides": { "relations": ["contact"] },
+      "params": { "friction": { "dim": "1", "min": 0.0, "max": 5.0 } }
+    }
+  ],
+  "uses": [
+    {
+      "fragment": "lib.brake_shoe@1.0.0",
+      "as": "shoe",
+      "params": { "friction": "0.6" }
+    }
+  ],
+  "containment": [
+    {
+      "id": "shoe_on_wheel",
+      "parent": "wheel",
+      "child": "shoe",
+      "attach": "rigid",
+      "transform": { "origin": [0.1, 0.0, 0.0], "rotation": "0 deg" }
+    }
+  ],
+  "materials": {
+    "steel": { "props": { "density": "7850 kg/m^3", "young": "2.1e11 Pa" } },
+    "cast_iron": { "props": { "density": "7200 kg/m^3", "young": "1.1e11 Pa" } }
+  },
+  "entities": [
+    {
+      "id": "shoe",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "cast_iron",
+      "geometry": { "type": "box", "size": [0.12, 0.06, 0.02] },
+      "properties": { "mass": "2.4 kg", "ixx": "0.0008 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" },
+      "channels": [
+        {
+          "name": "wear",
+          "unit": "1",
+          "init": "0",
+          "domain": [0.0, 1.0],
+          "rate": "slow",
+          "evolves_by": "law:wear_accumulation",
+          "affects": { "friction_scale": "1 - wear" }
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "circle", "radius": "0.15 m" },
+      "properties": { "mass": "6.0 kg", "ixx": "0.014 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "ground",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [2.0, 2.0, 0.05] },
+      "properties": { "mass": "100 kg", "ixx": "1.0 kg*m^2" },
+      "state": { "x": "0 m", "y": "-0.1 m", "theta": "0 deg" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount_wheel",
+      "type": "support",
+      "between": ["wheel"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "mount_shoe",
+      "type": "support",
+      "between": ["shoe"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "rub",
+      "type": "contact",
+      "between": ["shoe", "ground"],
+      "params": { "friction": "0.6", "restitution": "0.0" }
+    }
+  ],
+  "query": {
+    "id": "wear_check",
+    "horizon": 2.0,
+    "predicates": [
+      {
+        "id": "wear_ok",
+        "expr": "wear < 0.01",
+        "depends_on": ["rub"],
+        "desc": "磨损深度仍小于 0.01"
+      }
+    ]
+  }
+}

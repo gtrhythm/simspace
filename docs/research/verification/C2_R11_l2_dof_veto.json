@@ -1,0 +1,59 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r11_l2_dof_veto",
+    "desc": "C2 案例(反例探针 P-A):L2 的自由度检查是**否决式**而不是**筛选式**。同一对实体(hull: lumped_rigid, air: continuum),只要不写 impl_pref,L2 就因为 'linear_drag 不支持 continuum' 而拒绝整份模型 —— 尽管 resolved_cfd(tier=3)完全支持,选档器本来能选对。⇒ 词表+库都够用,却被验证层挡在门外。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "materials": {
+    "steel": { "props": { "density": "7850 kg/m^3" } },
+    "air": { "props": { "density": "1.2 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "hull",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.3, 0.2, 0.2] },
+      "properties": { "mass": "3 kg", "ixx": "0.02 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m" }
+    },
+    {
+      "id": "air",
+      "kind": "fluid",
+      "dof": "continuum",
+      "material": "air",
+      "geometry": { "type": "box", "size": [5, 5, 5] },
+      "properties": { "density": "1.2 kg/m^3" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["hull"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0] }
+    },
+    {
+      "id": "hull_air",
+      "type": "fluid_coupling",
+      "between": ["hull", "air"],
+      "params": { "drag_coefficient": "0.5", "reference_area": "0.06 m^2" }
+    }
+  ],
+  "query": {
+    "id": "q",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "drag_ok",
+        "expr": "drag_force < 100",
+        "depends_on": ["hull_air"]
+      }
+    ]
+  }
+}

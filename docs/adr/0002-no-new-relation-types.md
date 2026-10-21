@@ -1,6 +1,6 @@
 # 0002. 不变量:加场景不加关系类型
 
-- 状态:Accepted
+- 状态:Superseded by 0031
 - 日期:2026-10-20
 - 相关:docs/DESIGN.md §0, docs/ARCHITECTURE_v1.md §1/§2, ADR-0001
 

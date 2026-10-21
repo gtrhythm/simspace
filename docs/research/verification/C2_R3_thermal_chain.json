@@ -1,0 +1,68 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r3_thermal_chain",
+    "desc": "C2 案例:热传导链(热源 → 板 → 汇)。thermal_link 已在词表里,lumped_thermal 在实现晶格里,但没有任何引擎路径消费它 ⇒ 温度不可观测 ⇒ 谓词 UNKNOWN,且证书必须写明该关系未进入动力学场景。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "entities": [
+    {
+      "id": "heater",
+      "kind": "thermal",
+      "dof": "lumped_scalar",
+      "geometry": { "type": "none" },
+      "properties": { "capacity": "200 J/K", "power": "1500 W" },
+      "state": { "temperature": "20 K" }
+    },
+    {
+      "id": "plate",
+      "kind": "thermal",
+      "dof": "lumped_scalar",
+      "geometry": { "type": "none" },
+      "properties": { "capacity": "800 J/K" },
+      "state": { "temperature": "20 K" }
+    },
+    {
+      "id": "sink",
+      "kind": "thermal",
+      "dof": "lumped_scalar",
+      "geometry": { "type": "none" },
+      "properties": { "capacity": "400 J/K" },
+      "state": { "temperature": "20 K" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "cond_heater_plate",
+      "type": "thermal_link",
+      "between": ["heater", "plate"],
+      "params": { "conductance": "25 W/K" }
+    },
+    {
+      "id": "cond_plate_sink",
+      "type": "thermal_link",
+      "between": ["plate", "sink"],
+      "params": { "conductance": "10 W/K" }
+    }
+  ],
+  "query": {
+    "id": "thermal_check",
+    "horizon": 60.0,
+    "predicates": [
+      {
+        "id": "temp_ok",
+        "expr": "temperature < 80",
+        "depends_on": ["cond_heater_plate"],
+        "desc": "板温不超过 80 K"
+      },
+      {
+        "id": "flux_ok",
+        "expr": "heat_flow < 2000",
+        "depends_on": ["cond_heater_plate"],
+        "desc": "导热热流不超过 2000 W"
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r8_speed_out_contract",
+    "desc": "C2 案例(反例探针 P-F):'实现晶格的 provides 契约'与'探针层实际产出的可观测量'不一致。mesh_tooth 声明 provides speed_out,选档器因此认为 '满足谓词所需可观测量 [speed_out] 的最低成本实现' 就是它;但 probes.py 从不产出 speed_out ⇒ run 阶段判 UNKNOWN。⇒ plan 说 '能判',run 说 '判不了',两层自相矛盾。"
+  },
+  "space": {
+    "gravity": [0.0, 0.0, 0.0]
+  },
+  "materials": {
+    "steel": { "props": { "density": "7850 kg/m^3", "young": "2.1e11 Pa", "friction": "0.15" } }
+  },
+  "entities": [
+    {
+      "id": "gearA",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "circle", "radius": "0.05 m" },
+      "properties": { "mass": "1.2 kg", "ixx": "0.001 kg*m^2", "teeth": "20" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg", "omega": "0 rad/s" }
+    },
+    {
+      "id": "gearB",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "circle", "radius": "0.1 m" },
+      "properties": { "mass": "2.4 kg", "ixx": "0.004 kg*m^2", "teeth": "40" },
+      "state": { "x": "0.16 m", "y": "0 m", "theta": "0 deg", "omega": "0 rad/s" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mountA",
+      "type": "support",
+      "between": ["gearA"],
+      "params": { "joint_type": "1" },
+      "attrs": { "point": [0.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "mountB",
+      "type": "support",
+      "between": ["gearB"],
+      "params": { "joint_type": "1" },
+      "attrs": { "point": [0.16, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "gearAB",
+      "type": "transmission",
+      "between": ["gearA", "gearB"],
+      "params": {
+        "ratio": "-0.5",
+        "efficiency": "0.98",
+        "max_torque": "40 N*m",
+        "backlash": "0.002 rad"
+      },
+      "attrs": { "load_torque": "2 N*m", "max_speed": 4.0 }
+    },
+    {
+      "id": "motorA",
+      "type": "actuation",
+      "between": ["gearA"],
+      "params": { "max_torque": "6 N*m", "control_law": "1", "target": "20 rad/s" },
+      "attrs": { "max_speed": 30.0 }
+    }
+  ],
+  "query": {
+    "id": "gear_check",
+    "horizon": 3.0,
+    "predicates": [
+      {
+        "id": "ratio_ok",
+        "expr": "ratio_error < 0.02",
+        "depends_on": ["gearAB"],
+        "desc": "传动比误差"
+      },
+      {
+        "id": "speed_ok",
+        "expr": "speed_out > 0",
+        "depends_on": ["gearAB"],
+        "desc": "输出轴转速为正(mesh_tooth 声称 provides speed_out)"
+      }
+    ]
+  }
+}

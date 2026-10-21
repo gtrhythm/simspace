@@ -1,0 +1,129 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r10_window_ignored",
+    "desc": "C2 案例(反例探针 P-G):谓词的 '取窗口(window)' 语义被静默忽略。谓词 joint_ok_final 明确声明 window.mode = 'final'(只看终态裕度),但内核只实现 '全程最小' ⇒ 报出来的 joint_margin 是全程最小值,不是终态值。⇒ 作者声明的判定语义与实际求值的语义不同,而证书里没有任何字段说明这一点。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "aluminium": { "props": { "density": "2700 kg/m^3", "young": "7.0e10 Pa" } }
+  },
+  "entities": [
+    {
+      "id": "base",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.08, 0.08, 0.08] },
+      "properties": { "mass": "5 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "link1",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.3, 0.03, 0.03] },
+      "properties": { "mass": "1.5 kg", "ixx": "0.004 kg*m^2" },
+      "state": { "x": "0.15 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "link2",
+      "kind": "link",
+      "dof": "lumped_rigid",
+      "material": "aluminium",
+      "geometry": { "type": "box", "size": [0.25, 0.03, 0.03] },
+      "properties": { "mass": "1.0 kg", "ixx": "0.002 kg*m^2" },
+      "state": { "x": "0.425 m", "y": "0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "gripper",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "geometry": { "type": "box", "size": [0.06, 0.06, 0.06] },
+      "properties": { "mass": "0.4 kg", "ixx": "0.0008 kg*m^2" },
+      "state": { "x": "0.55 m", "y": "0 m", "theta": "0 deg" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["base"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "j1",
+      "type": "rigid_joint",
+      "between": ["base", "link1"],
+      "params": { "joint_type": "0", "limit_lo": "-170 deg", "limit_hi": "170 deg" },
+      "attrs": { "ra": [0.0, 0.0], "rb": [-0.15, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "j2",
+      "type": "rigid_joint",
+      "between": ["link1", "link2"],
+      "params": { "joint_type": "0", "limit_lo": "-135 deg", "limit_hi": "135 deg" },
+      "attrs": { "ra": [0.15, 0.0], "rb": [-0.125, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "j3",
+      "type": "rigid_joint",
+      "between": ["link2", "gripper"],
+      "params": { "joint_type": "2" },
+      "attrs": { "ra": [0.125, 0.0], "rb": [0.0, 0.0], "max_speed": 4.0 }
+    },
+    {
+      "id": "m1",
+      "type": "actuation",
+      "between": ["base"],
+      "params": { "max_torque": "25 N*m", "control_law": "0" },
+      "attrs": { "joint": "j1", "max_speed": 4.0, "ki_max": 80.0, "kp": 30.0, "kd": 18.0, "ki": 30.0 }
+    },
+    {
+      "id": "m2",
+      "type": "actuation",
+      "between": ["link1"],
+      "params": { "max_torque": "12 N*m", "control_law": "0" },
+      "attrs": { "joint": "j2", "max_speed": 4.0, "ki_max": 80.0, "kp": 4.0, "kd": 3.0, "ki": 6.0 }
+    }
+  ],
+  "query": {
+    "id": "arm_reach",
+    "horizon": 4.0,
+    "reach": {
+      "entity": "gripper",
+      "target": [0.3, 0.3],
+      "tolerance": 0.01
+    },
+    "predicates": [
+      {
+        "id": "reach_ok",
+        "expr": "reach_error < 0.01",
+        "desc": "动力学跟踪后是否到达目标"
+      },
+      {
+        "id": "torque_ok",
+        "expr": "applied_torque < 25",
+        "desc": "关节力矩在能力范围内(这条把整条链逼到动力学档,让裕度随时间变化)"
+      },
+      {
+        "id": "joint_ok_final",
+        "expr": "joint_margin > 0",
+        "depends_on": ["j2"],
+        "window": { "mode": "final", "tolerance": "1e-3" },
+        "desc": "**只看终态**的关节裕度(声明了 window.mode=final)"
+      },
+      {
+        "id": "joint_ok_all",
+        "expr": "joint_margin > 0",
+        "depends_on": ["j2"],
+        "window": { "mode": "all" },
+        "desc": "全程最小关节裕度(对照组)"
+      }
+    ]
+  }
+}

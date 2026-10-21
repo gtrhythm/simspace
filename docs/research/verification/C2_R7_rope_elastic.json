@@ -1,0 +1,59 @@
+{
+  "schema": "simspace/model@1",
+  "meta": {
+    "id": "c2_r7_rope_elastic",
+    "desc": "C2 案例:柔性绳。词表里有 elastic(刚度/阻尼/原长),但它的两个实现(linear_spring / nonlinear_spring)的 dof_support 都只有 lumped_rigid ⇒ 质点绳(pointwise)没有任何可用实现 ⇒ L2 直接拒绝。这是 C1(表达闭包)在**库层**的失败,不是词汇层的失败。"
+  },
+  "space": {
+    "gravity": [0.0, -9.80665, 0.0]
+  },
+  "materials": {
+    "steel": { "props": { "density": "7850 kg/m^3" } }
+  },
+  "entities": [
+    {
+      "id": "anchor",
+      "kind": "body",
+      "dof": "lumped_rigid",
+      "material": "steel",
+      "geometry": { "type": "box", "size": [0.08, 0.08, 0.08] },
+      "properties": { "mass": "12 kg", "ixx": "0.01 kg*m^2" },
+      "state": { "x": "0 m", "y": "1.0 m", "theta": "0 deg" }
+    },
+    {
+      "id": "rope",
+      "kind": "deformable",
+      "dof": "pointwise",
+      "geometry": { "type": "grid", "nx": 8, "ny": 1, "size": [0.8, 0.02] },
+      "properties": { "mass": "0.24 kg" },
+      "state": { "x": "0 m", "y": "0.6 m" }
+    }
+  ],
+  "relations": [
+    {
+      "id": "mount",
+      "type": "support",
+      "between": ["anchor"],
+      "params": { "joint_type": "0" },
+      "attrs": { "point": [0.0, 1.0] }
+    },
+    {
+      "id": "cord",
+      "type": "elastic",
+      "between": ["anchor", "rope"],
+      "params": { "stiffness": "5000 N/m", "damping": "20 N*s/m", "rest_length": "0.8 m" }
+    }
+  ],
+  "query": {
+    "id": "rope_check",
+    "horizon": 1.0,
+    "predicates": [
+      {
+        "id": "tension_ok",
+        "expr": "force < 500",
+        "depends_on": ["cord"],
+        "desc": "绳索张力不超过 500 N"
+      }
+    ]
+  }
+}
