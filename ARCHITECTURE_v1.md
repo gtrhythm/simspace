@@ -1,1 +1,0 @@
-docs/ARCHITECTURE_v1.md

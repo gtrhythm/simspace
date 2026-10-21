@@ -2,13 +2,13 @@
 
 > 📦 **归档件(2026-10-21)。** 本提示词已消费完毕、结论已被取代 ⇒ 移入 `prompts/archive/`。
 > 归档理由见 [`README.md`](./README.md)。
-> ⚠️ **本轨道已被 [ADR-0031](../../docs/adr/0031-turing-complete-substrate.md) 取代,勿再按本提示词投喂。**
+> ⚠️ **本轨道已被 [ADR-0031](../../docs/archive/design-2026-10/adr/0031-turing-complete-substrate.md) 取代,勿再按本提示词投喂。**
 > 原因:本提示词的前提是"**给图灵完备找一个可判定的替身**" —— 那是**错的问题**。
 > 正确的问题(2026-10-21 定案)是"**把当前方案整个推翻,重做一个真的图灵完备的方案**",
-> 见 [`docs/research/turing-complete/`](../../docs/research/turing-complete/) 与 ADR-0031。
+> 见 [`docs/research/turing-complete/`](../../docs/archive/design-2026-10/research/turing-complete/) 与 ADR-0031。
 > ⇒ **DEC 六判据作废**;但本轨道的**产物仍然有效并已转成新基座的验收清单**:
 > **27 个案例 · 9 个缺陷(C2-B1…B9)· 5 个体检指标(M1…M5)**,见
-> [`docs/research/expressiveness/`](../../docs/research/expressiveness/)。
+> [`docs/research/expressiveness/`](../../docs/archive/design-2026-10/research/expressiveness/)。
 > 新一轮压测请用 [`design/turing-complete-design.md`](../design/turing-complete-design.md)
 > (它已按"审 ADR-0031"的口径修订,含 I 组 5 条补充案例)。
 

@@ -1,10 +1,10 @@
 # TC 验证手册:图灵完备基座的可跑原型 + 语言边界实测
 
 > 本目录的 `TC_*` 是 **C2′ 图灵完备重设计**(2026-10-21)的可跑证据。
-> 配套:[`../turing-complete/README.md`](../turing-complete/README.md)(一页纸)·
-> [`../turing-complete/substrate.md`](../turing-complete/substrate.md)(语言分层)·
-> [`../turing-complete/evidence.md`](../turing-complete/evidence.md)(证据)
-> 决策:[`../../adr/0031-turing-complete-substrate.md`](../../adr/0031-turing-complete-substrate.md)
+> 配套:[`../turing-complete/README.md`](../archive/design-2026-10/research/turing-complete/README.md)(一页纸)·
+> [`../turing-complete/substrate.md`](../archive/design-2026-10/research/turing-complete/substrate.md)(语言分层)·
+> [`../turing-complete/evidence.md`](../archive/design-2026-10/research/turing-complete/evidence.md)(证据)
+> 决策:[`../../adr/0031-turing-complete-substrate.md`](../archive/design-2026-10/adr/0031-turing-complete-substrate.md)
 >
 > **注意**:原型**没有改动内核**(`kernel/simspace/*` 一字未改),它是一个**独立的微型运行时**,
 > 用来证明新基座的**机制**可行;**不**证明物理精度。
@@ -127,7 +127,7 @@ python3 ../docs/research/verification/TC_BENCH_boundary.py
        639        19.19 µs/step → 负担得起  97 次,但需要 639 次 ⇒ 不够 ⇒ 必须编译/转译
 ```
 
-**由此得出的三条结论**(详见 [`../turing-complete/substrate.md`](../turing-complete/substrate.md) §1.2):
+**由此得出的三条结论**(详见 [`../turing-complete/substrate.md`](../archive/design-2026-10/research/turing-complete/substrate.md) §1.2):
 1. **核心不能用 CPython** —— 但理由是"这笔钱与用户模型无关":当前内核比实时慢 60–1000 倍,
    批处理有 6–92× 余量,原生还能再快一个量级;
 2. **扩展语言应保留 Python** —— 卡住我们的是"Python 进不了快路径",而且**顺序不能反**:
@@ -153,5 +153,5 @@ python3 ../docs/research/verification/TC_BENCH_boundary.py
 
 - 上一版 C2 的可跑样例(`C2_R1…R18`、`C2_R15_ablations.py`、`C2_R16_provides_audit.py`)
   见 [`C2_README.md`](./C2_README.md);它们的 9 个缺陷是本设计的**验收清单**
-  (见 [`../turing-complete/evidence.md`](../turing-complete/evidence.md) §4)。
+  (见 [`../turing-complete/evidence.md`](../archive/design-2026-10/research/turing-complete/evidence.md) §4)。
 - 本目录的 `TC_*` 与 `C2_*` **互不干扰**:前者验证"新基座可行",后者验证"旧设计的问题清单"。

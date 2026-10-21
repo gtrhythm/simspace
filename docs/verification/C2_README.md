@@ -1,9 +1,9 @@
 # C2 验证手册:表达力论证的可跑样例
 
 > 本目录的 `C2_*` 文件是 **C2 表达力论证**(2026-10-21)的可跑证据。
-> 配套文档:[`../expressiveness/cases.md`](../expressiveness/cases.md)(27 个案例)·
-> [`../expressiveness/criterion.md`](../expressiveness/criterion.md)(六条判据)·
-> [`../expressiveness/gap-roadmap.md`](../expressiveness/gap-roadmap.md)(缺口与轨道)
+> 配套文档:[`../expressiveness/cases.md`](../archive/design-2026-10/research/expressiveness/cases.md)(27 个案例)·
+> [`../expressiveness/criterion.md`](../archive/design-2026-10/research/expressiveness/criterion.md)(六条判据)·
+> [`../expressiveness/gap-roadmap.md`](../archive/design-2026-10/research/expressiveness/gap-roadmap.md)(缺口与轨道)
 >
 > **用法**:每个样例一条命令,一分钟内出结果;**"应看到"** 那一栏是 2026-10-21 的**实测输出**。
 > 全部样例在 `docs/research/verification/`,不污染 `examples/`(场景基线)。

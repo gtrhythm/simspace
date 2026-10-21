@@ -117,7 +117,7 @@ C1–C6 全部满足这一条:每条都配一个**反例探针**,探针一旦命
 > **部分成立** = 找得到反例,但反例被限制在可枚举的边界内;
 > **不成立** = 存在直接证伪它的案例。
 >
-> 案例编号见 [`cases.md`](../expressiveness/cases.md)。缺陷编号(C2-B1…B9)见 [`../verification/C2_README.md`](../verification/C2_README.md)。
+> 案例编号见 [`cases.md`](../expressiveness/cases.md)。缺陷编号(C2-B1…B9)见 [`../verification/C2_README.md`](../../../../verification/C2_README.md)。
 
 | # | 判据 | 含义 | 反例探针(怎样才算它不成立) | 当前评级 | 依据(案例/缺陷) |
 |---|---|---|---|---|---|

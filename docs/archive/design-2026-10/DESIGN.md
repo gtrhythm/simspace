@@ -1557,7 +1557,7 @@ simspace/
 > [`cases.md`](./research/expressiveness/cases.md)(27 个案例)·
 > [`gap-roadmap.md`](./research/expressiveness/gap-roadmap.md)(缺口 → 轨道)·
 > [`README.md`](./research/expressiveness/README.md)(一页纸)
-> 可跑证据:[`docs/research/verification/C2_README.md`](./research/verification/C2_README.md)
+> 可跑证据:[`docs/research/verification/C2_README.md`](../../verification/C2_README.md)
 > 决策:[ADR-0030](./adr/0030-decidable-evidence-closure.md)(**已被 ADR-0031 取代**)
 
 ## 25. 表达力判据与案例集摘要
@@ -1644,7 +1644,7 @@ P0(契约热修 ≈1.5 人日) → A1 → A7a(通道+律) → B3(并行启动) �
 > [`substrate.md`](./research/turing-complete/substrate.md)(语言分层与运行时)·
 > [`evidence.md`](./research/turing-complete/evidence.md)(证据分档)·
 > [`migration.md`](./research/turing-complete/migration.md)(推翻/保留/重排)
-> 可跑原型与实测:[`docs/research/verification/TC_README.md`](./research/verification/TC_README.md)
+> 可跑原型与实测:[`docs/research/verification/TC_README.md`](../../verification/TC_README.md)
 > **前置**:§25 的 27 个案例与 9 个缺陷(验收清单,见 §26.3)
 
 ## 26. 新的基座:模型 = 程序,Spec = 声明核心,证据 = 制度分档
@@ -1733,9 +1733,9 @@ TC ⇒ 静态验证不再完备 ⇒ 旧设计的"毫秒级失败"只在**一个�
 ### 26.6 可跑证据
 
 - 原型运行时 + 五个模型样例(证明:程序生成 5 万实体 / 程序新增类型与观测量 / 不终止程序被预算截断并留见证点 / 量纲错误被产物检查拦住)
-  ⇒ [`research/verification/TC_POC_run.py`](./research/verification/TC_POC_run.py)
-- 语言边界实测 ⇒ [`research/verification/TC_BENCH_boundary.py`](./research/verification/TC_BENCH_boundary.py)
-- 使用说明 ⇒ [`research/verification/TC_README.md`](./research/verification/TC_README.md)
+  ⇒ [`research/verification/TC_POC_run.py`](../../verification/TC_POC_run.py)
+- 语言边界实测 ⇒ [`research/verification/TC_BENCH_boundary.py`](../../verification/TC_BENCH_boundary.py)
+- 使用说明 ⇒ [`research/verification/TC_README.md`](../../verification/TC_README.md)
 
 ---
 
@@ -1744,7 +1744,7 @@ TC ⇒ 静态验证不再完备 ⇒ 旧设计的"毫秒级失败"只在**一个�
 > **本节不推翻 §26,只把它补成规格。**
 > 决策:[ADR-0032](./adr/0032-case-battery-verdict.md)· 纪要(唯一真源):
 > [`research/design-discussion/turing-design-notes.md`](./research/design-discussion/turing-design-notes.md)
-> 提示词:[`prompts/design/turing-complete-design.md`](../prompts/design/turing-complete-design.md)
+> 提示词:[`prompts/design/turing-complete-design.md`](../../../prompts/design/turing-complete-design.md)
 
 ## 27.1 裁决结果
 

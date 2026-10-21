@@ -1,7 +1,7 @@
 # C2 — 案例集:26+ 个物理/仿真处境,逐条穿过四关(表达·判定·证据·扩展)
 
 > 判据见 [`criterion.md`](./criterion.md)· 缺口与轨道见 [`gap-roadmap.md`](./gap-roadmap.md)
-> 可跑证据与实测输出:[`../verification/C2_README.md`](../verification/C2_README.md)
+> 可跑证据与实测输出:[`../verification/C2_README.md`](../../../../verification/C2_README.md)
 >
 > **每个"今天能跑"的案例都真跑过**,命令与"应看到"输出逐字给出;跑不通的**如实标"不能"**并写清卡在哪一层。
 > 日期:2026-10-21

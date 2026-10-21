@@ -1,7 +1,7 @@
 # 设计讨论纪要(Design Discussion Notes)
 
 > 这里放**设计推演**的纪要。提示词:
-> [`../../../prompts/design/turing-complete-design.md`](../../../prompts/design/turing-complete-design.md)
+> [`../../../prompts/design/turing-complete-design.md`](../../../../../prompts/design/turing-complete-design.md)
 > (一个 session 做完一次完整推演)。
 >
 > **这不是实现进度。** 这里记的是"这个系统**应该**长什么样"的推演过程。

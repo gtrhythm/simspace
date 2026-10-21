@@ -22,7 +22,7 @@
 | [`criterion.md`](./criterion.md) | 替身定义(为什么不用图灵完备)、DEC 比 TC 多/少要求什么、六条判据 + 反例探针 + 当前评级、**哪些能靠案例证明 / 哪些只能靠维护**、5 个体检指标 |
 | [`cases.md`](./cases.md) | 27 个案例(统一模板:处境/表达/判定/证据/今天能跑吗/逼出了什么设计/证伪了哪条判据)+ 案例↔判据反查表 |
 | [`gap-roadmap.md`](./gap-roadmap.md) | 缺口台账(合并 G1–G12)+ 轨道顺序建议(附案例计数) |
-| [`../verification/C2_README.md`](../verification/C2_README.md) | 全部可跑样例的命令与**实测输出**;缺陷清单(C2-B1…B9) |
+| [`../verification/C2_README.md`](../../../../verification/C2_README.md) | 全部可跑样例的命令与**实测输出**;缺陷清单(C2-B1…B9) |
 | [`../adr/0030-*.md`](../../adr/0030-decidable-evidence-closure.md) | ADR:判据定案 |
 | `docs/DESIGN.md` §25 | 摘要 + 指向本目录 |
 

@@ -5,7 +5,7 @@
 > ⇒ 本目录是重设计;上一版的 [DEC 六判据](../expressiveness/criterion.md) **作废**,
 > 但它的 **27 个案例与 9 个缺陷** 全部保留,并成为新设计的**验收清单**(见 [`evidence.md`](./evidence.md) §4)。
 >
-> 决策:[ADR-0031](../../adr/0031-turing-complete-substrate.md)· 可跑原型:[`../verification/TC_README.md`](../verification/TC_README.md)
+> 决策:[ADR-0031](../../adr/0031-turing-complete-substrate.md)· 可跑原型:[`../verification/TC_README.md`](../../../../verification/TC_README.md)
 
 ---
 
