@@ -8,6 +8,7 @@
 > | [`CASES.md`](./CASES.md) | **案例**:43 条主案例 + 27 条辅案例 + 9 条缺陷探针 + 5 条体检指标,附验收口径 | ✅ 真源 |
 > | [`verification/`](./verification/) | 案例的**可跑证据**(C2_* 样例与审计脚本、TC_* 原型与实测) | 证据 |
 > | [`ROADMAP.md`](./ROADMAP.md) | 状态看板:轨道、优先级、待决策 | 看板 |
+| [`design/`](./design/) | **当前设计**(第 1 轮设计讨论的产出):纪要 · 决策表 · 案例矩阵 · 术语表 | 设计真源 |
 > | [`archive/`](./archive/) | **上一轮的全部设计**(已归档,可查、可用、可删) | 历史 |
 >
 > **设计的真源位置**:下一轮由 [`../prompts/design/turing-complete-design.md`](../prompts/design/turing-complete-design.md)
@@ -47,7 +48,8 @@ simspace/
 |---|---|
 | **输入** | `docs/REQUIREMENTS.md` + `docs/CASES.md`(**不读归档**) |
 | **过程** | P0 需求对齐 → P1 设计 → **P2 逐条压 43 条主案例** → P3 扩展 → P4 收口 |
-| **输出** | `docs/design/`(草图 + 决策表 + 前提处置表 + 术语表)+ 一条 ADR |
+| **输出** | `docs/design/`(纪要 + 决策表 + 案例矩阵 + 术语表)+ 一条 ADR |
+| **状态** | ✅ **第 1 轮已完成**(2026-10-21):43 案例(9 原样通过 / 32 改设计后通过 / 2 明确不支持)→ [ADR-0033](./adr/0033-evidence-first-runtime.md);需求修订 R8–R17 已进 `REQUIREMENTS.md` §10 |
 
 ## 规约(仍然有效)
 
