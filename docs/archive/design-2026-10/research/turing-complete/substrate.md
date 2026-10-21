@@ -81,7 +81,7 @@
 - 这条链把"认证子集"从**一个静态保证**变成**一个性能机制**:落在子集里的程序,
   既能被静态判定(证据),又能被批量执行(性能)—— **同一个资格,两样收益**。
 - PoC 的 `analyze_checked_subset()` 已经是一个可运行的玩具版
-  (见 [`../verification/TC_POC_runtime.py`](../../../../verification/TC_POC_runtime.py));
+  (见 `docs/verification/TC_POC_runtime.py`(已删除,见 `git show v0.1.5:docs/verification/TC_POC_runtime.py`));
   真实实现需要:终止性分析、效果系统、维度类型推导、别名/逃逸分析。
 - **v1 目标**:转译到 numpy(已能拿到 6–92×);**v2**:转译到原生 SIMD 内核。
 

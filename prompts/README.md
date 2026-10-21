@@ -22,11 +22,11 @@
 | 6 | **ADR 正文不可变**:要推翻就写新 ADR,并把旧的"状态"改成 `Superseded by NNNN` |
 | 7 | **文档路由**:需求变更 ⇒ 改 `docs/REQUIREMENTS.md`;案例变更 ⇒ 改 `docs/CASES.md`;设计产出 ⇒ 新建 `docs/design/`;**既有文档末尾追加,不改既有章节** |
 | 8 | **提交**:一条分支 `session/<名字>`、一次提交、里程碑 tag;不改历史、不 force push |
-| 9 | **验收**:`python3 -m simspace.cli selftest` 全绿(若内核还在);文档链接 0 断链 |
+| 9 | **验收**:文档链接 0 断链;若本轮有实现改动,则 `selftest` 必须全绿 |
 
-## 环境(若实现仍存在)
+## 环境
 
-- 项目根:`/data/wyc/for_docker/simspace`;容器内:`/opt/simspace/{kernel,examples,viewer,prompts,docs}`(热挂载);
-- 本地快跑:`cd kernel && python3 -m simspace.cli plan|run ../examples/xxx.json`;
-- 容器内(权威):`docker exec simspace bash -lc "cd /opt/simspace/kernel && python -m simspace.cli run /opt/simspace/examples/xxx.json --out /workspace/artifacts"`;
+- 项目根:`/data/wyc/for_docker/simspace`;容器内:`/opt/simspace/{viewer,prompts,docs}`(后两者热挂载);
+- ⚠ **内核已删除**(旧实现随重做清空),容器里**没有可跑的仿真服务**;
+  下一轮设计若需要可跑证据,需先有实现 —— 或用宿主机 python 直接跑脚本;
 - 查外部资料:宿主机有代理(经 clash)—— 容器内用 `http://host.docker.internal:17890`;优先 GitHub API / arXiv API / 官方文档。

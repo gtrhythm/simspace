@@ -39,19 +39,23 @@ simspace/
 ├── prompts/
 │   ├── design/           ← 唯一的活提示词:设计讨论
 │   └── archive/          ← 已消费的工作提示词
-├── kernel/ examples/ viewer/   ← 实现(待确认后删除;已在 git)
+├── viewer/                     ← 容器前端资产(保留)
 ├── Dockerfile · manage.sh · start-*.sh
 └── docs/adr/ → 见 docs/archive/design-2026-10/adr/
 ```
 
-## 跑(实现还在的时候)
+## 容器(保留,可用)
 
 ```bash
 cd /data/wyc/for_docker/simspace
 ./manage.sh build && ./manage.sh up && ./manage.sh status
-cd kernel && python3 -m simspace.cli selftest        # 回归基线(60 用例)
-cd kernel && python3 -m simspace.cli run ../examples/robot_pick_cloth.json
+./manage.sh logs
 ```
+
+> ⚠ **仿真 API(8900)暂未启用**:旧内核已删除,`supervisord` 里的 `simspace-api` 程序已关掉
+> (`autostart=false`)。桌面 / noVNC / RustDesk 不受影响。
+> 运行时重做完成后:在 `supervisord-simspace.conf` 里把 `autostart` 改回 `true`,
+> 并在 `manage.sh` 的 `EXTRA_MOUNTS` 里把 `kernel/`、`examples/` 两条挂载加回来。
 
 ## 下一轮:设计讨论
 

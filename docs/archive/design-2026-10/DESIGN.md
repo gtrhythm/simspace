@@ -1733,8 +1733,8 @@ TC ⇒ 静态验证不再完备 ⇒ 旧设计的"毫秒级失败"只在**一个�
 ### 26.6 可跑证据
 
 - 原型运行时 + 五个模型样例(证明:程序生成 5 万实体 / 程序新增类型与观测量 / 不终止程序被预算截断并留见证点 / 量纲错误被产物检查拦住)
-  ⇒ [`research/verification/TC_POC_run.py`](../../verification/TC_POC_run.py)
-- 语言边界实测 ⇒ [`research/verification/TC_BENCH_boundary.py`](../../verification/TC_BENCH_boundary.py)
+  ⇒ `docs/verification/TC_POC_run.py`(已删除,见 `git show v0.1.5:docs/verification/TC_POC_run.py`)
+- 语言边界实测 ⇒ `docs/verification/TC_BENCH_boundary.py`(已删除,见 `git show v0.1.5:docs/verification/TC_BENCH_boundary.py`)
 - 使用说明 ⇒ [`research/verification/TC_README.md`](../../verification/TC_README.md)
 
 ---

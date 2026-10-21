@@ -40,10 +40,13 @@ RUN pip install --no-cache-dir \
         'pillow==10.4.0' \
         'matplotlib==3.9.4'
 
-# ---------------------------------------------------------------- SimSpace 内核
-COPY kernel/ /opt/simspace/kernel/
+# ---------------------------------------------------------------- SimSpace 运行时
+# ⚠ 2026-10-21:旧实现(kernel/ 与 examples/)已删除 —— 运行时正在按新的需求与案例重做。
+#   这里只保留**占位目录**(保住 PYTHONPATH 与 SIMSPACE_EXAMPLES 两个环境变量),
+#   避免将来 `docker build` 因 COPY 源不存在而失败。
+#   viewer/ 仍是容器前端资产,继续 COPY。
 COPY viewer/ /opt/simspace/viewer/
-COPY examples/ /opt/simspace/examples/
+RUN mkdir -p /opt/simspace/kernel /opt/simspace/examples
 
 ENV PYTHONPATH=/opt/simspace/kernel
 ENV SIMSPACE_ARTIFACTS=/workspace/artifacts

@@ -37,7 +37,7 @@ simspace/
 ├── prompts/
 │   ├── design/              ← 设计讨论提示词(唯一的活提示词)
 │   └── archive/             ← 一次性工作提示词(已归档)
-├── kernel/ examples/ viewer/   ← 实现(可删;已在 git)
+├── viewer/                     ← 容器前端资产(保留)
 └── ...
 ```
 

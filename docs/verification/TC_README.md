@@ -1,5 +1,10 @@
 # TC 验证手册:图灵完备基座的可跑原型 + 语言边界实测
 
+> 📦 **原型代码已于 2026-10-21 删除**(`TC_POC_runtime.py` / `TC_POC_run.py` /
+> `TC_BENCH_boundary.py` / `TC_POC_models/`)。本文件**保留为实测记录**
+> (2026-10-21 的输出即下方"应看到"的内容),不再是可运行手册。
+> 运行时重做后若要复现这些数字,按本文件的描述重建即可。
+
 > 本目录的 `TC_*` 是 **C2′ 图灵完备重设计**(2026-10-21)的可跑证据。
 > 配套:[`../turing-complete/README.md`](../archive/design-2026-10/research/turing-complete/README.md)(一页纸)·
 > [`../turing-complete/substrate.md`](../archive/design-2026-10/research/turing-complete/substrate.md)(语言分层)·
