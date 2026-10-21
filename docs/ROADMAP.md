@@ -14,7 +14,8 @@
 | **实现** | ⛔ **已删除**(2026-10-21)。旧内核(`kernel/`,6689 行 + 60 用例)、`examples/`、TC 原型全部清空;**全在 git(`v0.1.5`/`v0.1.6`),随时可恢复**。容器与配置保留 |
 | **设计** | ✅ **第 1 轮已完成**(2026-10-21):43 案例压测(9 原样通过 / 32 改设计后通过 / 2 明确不支持)→ **ADR-0033**;产出在 `docs/design/`;需求修订 R8–R17 进 `REQUIREMENTS.md` §10 |
 | **回归基线** | ⛔ 随实现一并删除(60 用例 / 6 快照在 `v0.1.5`);恢复实现即恢复基线 |
-| **git** | 分支 `session/design-discussion` · tag `v0.1.4` · 工作区干净 · `main` 未合并 |
+| **git** | 分支 `session/design-discussion` · tag `v0.1.7` · 工作区干净 · `main` 未合并 |
+| **容器** | ✅ 已重建(`manage.sh build && up`,2026-10-21):**桌面 / noVNC / RustDesk / SSH 全部 RUNNING**;`simspace-api` **STOPPED(Not started)**,按设计关闭;`/opt/simspace/{kernel,examples}` 为空占位;`docs/`、`prompts/`、`viewer/` 仍热挂载;`/workspace` → 宿主 `simspace_runtime` |
 
 ## 1. 需求 → 实现覆盖(今天真能跑的)
 
@@ -65,6 +66,7 @@
 | **v0.1.5** | **文档体系重构**:只留 REQUIREMENTS.md + CASES.md;上一轮设计与提示词整体归档 | 2026-10-21 |
 | **v0.1.6** | **删除旧实现**(`kernel/` 6689 行 + `examples/` + TC 原型);容器与配置保留并同步修改(Dockerfile / manage.sh / supervisord / entrypoint) | 2026-10-21 |
 | **v0.1.7** | **设计讨论第 1 轮**:43 案例压测 → **ADR-0033**(模型=程序 · 证据四维 · 契约化扩展 · 判据三形态);`docs/design/` 四件;需求修订 R8–R17 进 `REQUIREMENTS.md` §10 | 2026-10-21 |
+| **v0.1.8** | **环境收尾**:删除仓库内重复的 rustdesk 凭据副本与旧实现运行产物;重建镜像与容器(新 Dockerfile 无内核 COPY、supervisord 关 api、挂载去掉 kernel/examples) | 2026-10-21 |
 
 > ⚠ 上一版本表曾按"C2 = v0.1.1、C2′ = v0.1.2"记账,但**真实 tag 的 v0.1.1–v0.1.3 指向更早的三次落档**
 > ⇒ 已按 `git for-each-ref refs/tags` 校正。
