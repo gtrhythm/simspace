@@ -5,16 +5,17 @@
 
 | 文件 | 是什么 | 状态 |
 |---|---|---|
-| [`space-design.md`](./space-design.md) | ★ **当前**的设计推演:以 [`SPACE.md`](../../docs/SPACE.md)(第一性定义)为出发点 → P0 澄清 → P1 空间骨架 → **P2 场景压测(K 组锚点 + J 组)** → P3 扩展机制 → P4 收口 | ✅ 可投喂 |
-| [`turing-complete-design.md`](./turing-complete-design.md) | 上一轮(第 1 轮)的设计推演:以需求+案例为输入,压 43 案例 | ⛔ **已作废**(ADR-0033 被 0034 取代;勿再投喂) |
+| [`n-group-design.md`](./n-group-design.md) | ★ **下一轮**的设计推演:以 [`../../docs/design/`](../../docs/design/)(现有设计)为**待重新论证的假设** → P0 押注清单 → P1 骨架复核 → **P2 压 N 组五条(锚点)+ 收 7 条未决** → P3 扩展机制 → P4 收口 | ✅ 可投喂 |
+| [`space-design.md`](./space-design.md) | 上一轮:以 [`SPACE.md`](../../docs/SPACE.md)(第一性定义)为出发点 → P0 澄清 → P1 空间骨架 → **P2 场景压测(K 组锚点 + J 组)** → P3 扩展机制 → P4 收口 | ✅ 已完成(产出 `docs/design/` + ADR-0035/0036/0037/0038) |
+| [`turing-complete-design.md`](./turing-complete-design.md) | 更早一轮(第 1 轮)的设计推演:以需求+案例为输入,压 43 案例 | ⛔ **已作废**(ADR-0033 被 0034 取代;勿再投喂) |
 
 ## 输入 / 输出
 
 | | |
 |---|---|
-| **输入** | [`../../docs/REQUIREMENTS.md`](../../docs/REQUIREMENTS.md)(需求)+ [`../../docs/CASES.md`](../../docs/CASES.md)(案例) |
+| **输入** | [`../../docs/REQUIREMENTS.md`](../../docs/REQUIREMENTS.md)(需求)+ [`../../docs/CASES.md`](../../docs/CASES.md)(场景)+ [`../../docs/SPACE.md`](../../docs/SPACE.md)(第一性定义) |
 | **禁止输入** | `../../docs/archive/`(上一轮的设计与论证)—— 不是约束;雷同即说明需求漏了答案 |
-| **产出** | `../../docs/design/`(草图 + 决策表 + 43 条案例矩阵 + 术语表)+ 一条新 ADR(`../../docs/adr/`) |
+| **产出** | `../../docs/design/`(草图 + 决策表 + 案例矩阵 + 术语表)+ 一条新 ADR(`../../docs/adr/`) |
 
 ## 纪律摘要
 
