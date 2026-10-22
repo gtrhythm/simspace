@@ -4,15 +4,17 @@
 >
 > | 文件 | 是什么 | 是不是真源 |
 > |---|---|---|
+> | **[`design/overview.md`](./design/overview.md)** | **设计总览(人话版)**:系统是什么 · 设计思路 · 完成度 · **需要人决策的清单** | ✅ 现行(入口) |
 > | [`REQUIREMENTS.md`](./REQUIREMENTS.md) | **需求**:系统要什么、硬约束、缺陷台账、缺口、外部现实、未决、成功标准 | ✅ 真源 |
 > | [`CASES.md`](./CASES.md) | **案例**:43 条主案例 + 27 条辅案例 + 9 条缺陷探针 + 5 条体检指标,附验收口径 | ✅ 真源 |
 > | [`verification/`](./verification/) | 案例的**可跑证据**(C2_* 样例与审计脚本、TC_* 原型与实测) | 证据 |
 > | [`ROADMAP.md`](./ROADMAP.md) | 状态看板:轨道、优先级、待决策 | 看板 |
-| `design/` | **下一轮设计的产出位置**(现为空) | 未来真源 |
-> | [`archive/`](./archive/) | **上一轮的全部设计**(已归档,可查、可用、可删) | 历史 |
+> | `design/` | **本轮设计的产出**(总览 / 推演 / 决策表 / 场景矩阵 / 术语表 / 自检) | 现行(推论) |
+> | [`adr/`](./adr/README.md) | **决策记录**(一条决策一篇,正文不可变) | 现行(推论) |
+> | `archive/` | **上一轮的全部设计**(已归档,可查、可用、可删) | 历史 |
 >
-> **设计的真源位置**:下一轮由 [`../prompts/design/turing-complete-design.md`](../prompts/design/turing-complete-design.md)
-> 产出,落在 `docs/design/`(新目录)。在那之前,**没有"当前设计"这回事**。
+> **设计的入口**:`docs/design/overview.md`(人话版总览,含**需要人决策的清单**)。
+> 其余设计文档(`design-notes` / `decision-table` / `scenario-matrix` / `glossary`)是它的展开。
 
 ## 为什么不留设计
 
@@ -30,8 +32,12 @@
 ```
 simspace/
 ├── docs/
+│   ├── SPACE.md             ← 第一性定义(系统是什么/不管什么)
 │   ├── REQUIREMENTS.md      ← 需求(真源)
 │   ├── CASES.md             ← 案例(真源)
+│   ├── LESSONS.md           ← 走过的弯路 + 禁议清单
+│   ├── design/              ← 本轮设计的产出(骨架/决策表/场景矩阵/术语表)
+│   ├── adr/                 ← 决策记录(一条决策一篇,正文不可变)
 │   ├── ROADMAP.md           ← 状态看板
 │   ├── verification/        ← 案例的可跑证据
 │   └── archive/             ← 上一轮的设计(全部)
@@ -48,8 +54,8 @@ simspace/
 |---|---|
 | **输入** | `docs/SPACE.md`(第一性定义)+ `docs/CASES.md`(场景)+ `docs/REQUIREMENTS.md` §11(需求口径) |
 | **过程** | P0 澄清空间观 → P1 空间骨架 → **P2 场景压测(K 组锚点 + J 组)** → P3 扩展机制 → P4 收口 |
-| **输出** | `docs/design/` + 一条新 ADR |
-| **状态** | ⏳ **待启动**(上一轮的第 1 轮设计已被 ADR-0034 取代并归档) |
+| **输出** | [`design/`](./design/)(design-notes · decision-table · scenario-matrix · glossary)+ [ADR-0035](./adr/0035-empty-space-runtime.md) |
+| **状态** | ✅ **已完成第 1 轮**(2026-10-22):骨架 + 判定记录四槽 + 14 处修订 + 36 条场景裁决 |
 | **提示词** | [`prompts/design/space-design.md`](../prompts/design/space-design.md) |
 
 ## 规约(仍然有效)

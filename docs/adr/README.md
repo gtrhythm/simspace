@@ -43,5 +43,9 @@
 |---|---|---|---|
 | [0033](./0033-evidence-first-runtime.md) | 模型是程序、证据是四维:面向 Agent 的仿真运行时基座 | **Superseded by 0034** | 2026-10-21 |
 | [0034](./0034-space-and-extensibility.md) | 空间观:系统 = 三维空间 + 时间演化 + 扩展性(取代"模型=程序 / 证据分档"路线) | Accepted | 2026-10-21 |
+| [0035](./0035-empty-space-runtime.md) | 空的空间:成员/函数/判据的运行时骨架,与证据化判定在空间观里的形态(**细化** 0034) | Accepted | 2026-10-22 |
+| [0036](./0036-parallel-management-positioning.md) | 并行管理的定位:环境是对所有行为的同步与编排(**细化** 0035 的未决 U-6) | Accepted | 2026-10-22 |
+| [0037](./0037-atoms-and-aggregation.md) | 原子在系统侧、聚合在调用方侧:逐对象判定与扩展的两个调用时机(**细化** 0035) | Accepted | 2026-10-22 |
+| [0038](./0038-no-locks-no-data-races.md) | 为什么不需要锁:读写集切分已消除空间内竞争(修正 0036 备选段的理由) | Accepted | 2026-10-22 |
 
 > 归档件索引:0001–0032 见 [`../archive/design-2026-10/adr/README.md`](../archive/design-2026-10/adr/README.md)。
