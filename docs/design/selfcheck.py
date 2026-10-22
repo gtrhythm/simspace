@@ -422,6 +422,40 @@ if os.path.exists(an_path):
     check("系统解剖写出扩展 ABI 两个时机", "装载期" in an and "运行期" in an and "扩展 ABI" in an)
     check("系统解剖含大层次总表与限制总表", "大层次总表" in an and "限制总表" in an)
 
+# 11.15 文档地图:存在、登记了设计目录下每一个 .md
+map_path = rel(DOCS, "design", "README.md")
+check("设计文档地图存在", os.path.exists(map_path))
+if os.path.exists(map_path):
+    dmap = read(map_path)
+    design_files = []
+    for root, dirs, files in os.walk(rel(DOCS, "design")):
+        for f in files:
+            if f.endswith(".md"):
+                relp = os.path.relpath(os.path.join(root, f), rel(DOCS, "design"))
+                design_files.append(relp.replace(os.sep, "/"))
+    unregistered = sorted(f for f in design_files if f != "README.md" and f"({f})" not in dmap and f"/{f}" not in dmap)
+    check("文档地图登记了 design/ 下的每个 .md", not unregistered, f"漏登记: {unregistered}")
+    for sec in ("## 1. 按读者选文档", "## 2. 文档地图", "## 3. 事实的唯一真源", "## 4. 四篇", "## 5. 改动规则"):
+        check(f"文档地图含章节『{sec.strip('# ')}』", sec in dmap)
+
+# 11.16 活提示词:存在、有结构;且至少有一个
+pr_dir = rel(os.path.dirname(DOCS), "prompts", "design")
+active = sorted(f for f in os.listdir(pr_dir) if f.endswith(".md") and f != "README.md")
+check("prompts/design/ 里有待投喂的提示词", bool(active), f"实得 {active}")
+for f in active:
+    body = read(rel(pr_dir, f))
+    for sec in ("【0. 输入与铁律】", "【6. 完成判据】", "【7. 不要做】"):
+        check(f"提示词 {f} 含{sec}", sec in body)
+
+# 11.17 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移)
+_n = len(results) + 1  # 加上本项自己
+_ov = read(rel(DOCS, "design", "overview.md"))
+check(
+    f"overview.md 记录的自检项数与实际一致({_n})",
+    f"**{_n}/{_n} 通过**" in _ov,
+    f"overview.md 里应出现 **{_n}/{_n} 通过**",
+)
+
 # ---------- 汇总 ----------
 w = max(len(n) for n, _, _ in results)
 fails = 0

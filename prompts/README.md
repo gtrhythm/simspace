@@ -1,13 +1,15 @@
 # prompts —— 只剩"还没投喂"的提示词
 
-> **当前:`prompts/design/` 里没有待投喂的提示词**(上一轮的都已消费并归档)。
-> 下一轮(O 组)的提示词**待写**;写完放在 [`design/`](./design/README.md)。
+> **当前:`prompts/design/` 里有一个待投喂的提示词**:
+> [`design/implementation-m1.md`](./design/implementation-m1.md) —— **第一次实现(M1 竖切)**。
+> 上一轮的两个设计提示词都已消费并归档到 [`archive/`](./archive/README.md);
+> 再往后的 O 组(检查层 / 量纲 / 承诺对账 / 过拟合可见性)提示词**待写**。
 
 ## 目录
 
 | 目录 | 是什么 |
 |---|---|
-| [`design/`](./design/README.md) | **活提示词**:还没投喂的设计讨论提示词(当前为空) |
+| [`design/`](./design/README.md) | **活提示词**:还没投喂的提示词(当前 = **实现提示词 M1**) |
 | [`archive/`](./archive/README.md) | **已消费**的提示词:投喂过、使命结束 |
 
 ## 公共约定(下一轮 session 仍然适用)

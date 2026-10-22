@@ -25,7 +25,7 @@
 | [`REQUIREMENTS.md`](./REQUIREMENTS.md) | **需求**:要满足什么 | ✅ 真源(§1–§9 旧轨 · §11 空间观 · §12 第一轮 · §13 第二轮) |
 | [`CASES.md`](./CASES.md) | **场景清单**:A–I 43 条 + 辅案例 27 条 + 9 探针 + 5 指标 + J/K/M/N 组 | ✅ 真源 |
 | [`LESSONS.md`](./LESSONS.md) | 走过的弯路 + **禁议清单**(§6 的 8 个议题不许重开) | ✅ 真源 |
-| [`design/`](./design/) | **现行设计**:第一轮四件 + [`round2/`](./design/round2/)(第二轮) + 三篇人话文档 | ✅ 推论(现行) |
+| [`design/`](./design/) | **现行设计**:第一轮四件 + [`round2/`](./design/round2/)(第二轮) + 人话/施工文档(总览 · 手册 · 路线 · 规格 · 解剖)—— 入口见 [`design/README.md`](./design/README.md) | ✅ 推论(现行) |
 | [`adr/`](./adr/README.md) | **决策记录**(一条决策一篇,编号递增,正文不可变) | ✅ 推论(现行) |
 | [`ROADMAP.md`](./ROADMAP.md) | 状态看板:版本、待决策、变更记录 | ✅ 看板 |
 | [`archive/design-2026-10/`](./archive/design-2026-10/) | **上一轮(被取代的框架)的全部**:设计、调研、ADR、**旧内核的实测证据** | 🗄 归档(可整体删,见 ROADMAP D-1) |
@@ -43,7 +43,7 @@ simspace/
 │   ├── REQUIREMENTS.md      ← 需求(真源)
 │   ├── CASES.md             ← 案例(真源)
 │   ├── LESSONS.md           ← 走过的弯路 + 禁议清单
-│   ├── design/              ← 现行设计
+│   ├── design/              ← 现行设计(入口:design/README.md)
 │   │   ├── overview.md      ←   设计总览(人话)
 │   │   ├── handbook.md      ←   人话手册(场景怎么跑/支持什么/还没讨论什么)
 │   │   ├── implementation-plan.md ← 施工路线(能不能开工/第一刀/证伪清单)
@@ -105,7 +105,8 @@ SPACE.md(第一性)  ──┬──▶ REQUIREMENTS.md(要什么)  ──┐
 | **过程** | **M0 规格 → M1 竖切 → M2 批量 → M3 并行 → M4 复核 → M5 跨机**(见 [`design/implementation-plan.md`](./design/implementation-plan.md)) |
 | **产出** | 可跑的内核 + 新回归基线 + 每次里程碑回填"实测 vs 设计承诺" |
 | **状态** | ✅ **设计已定(两轮)· 实现未开始** —— 旧内核 2026-10-21 已删,新内核从零写 |
-| **下一轮提示词** | 待写(O 组:检查层 / 量纲 / 承诺对账 / 过拟合可见性)—— 放 [`../prompts/design/`](../prompts/design/README.md) |
+| **当前提示词** | ★ [`../prompts/design/implementation-m1.md`](../prompts/design/implementation-m1.md) —— **实现 M1 竖切**(T0 三个决定 → T1 主链 → T2 竖切场景 → T3 证伪测试 → T4 收口) |
+| **再往后的提示词** | 待写(O 组:检查层 / 量纲 / 承诺对账 / 过拟合可见性)—— 放 [`../prompts/design/`](../prompts/design/README.md) |
 
 ---
 
