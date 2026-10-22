@@ -141,7 +141,7 @@ for tag in ("J-12", "J-14", "D-5"):
 req = read(rel(DOCS, "REQUIREMENTS.md"))
 sec12 = req.split("# 附录 §12", 1)[1] if "# 附录 §12" in req else ""
 sp12 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec12)})
-check("本轮 SP 编号连续(18–32)", sp12 == list(range(18, 33)), f"实得 {sp12}")
+check("本轮 SP 编号连续(18–33)", sp12 == list(range(18, 34)), f"实得 {sp12}")
 check("明确不支持三条入需求(SP-N1…N3)", all(f"SP-N{i}" in req for i in (1, 2, 3)))
 
 # ---------- 8. ADR 编号与索引 ----------
@@ -174,6 +174,14 @@ check("文档间相对链接无断裂", not broken, "; ".join(broken[:5]))
 # ---------- 10. 场景清单含 M 组 ----------
 cases_md = read(rel(DOCS, "CASES.md"))
 check("CASES.md 含 M 组(用户新给场景)", "## 8. M 组" in cases_md and "M-1" in cases_md and "M-2" in cases_md)
+check("CASES.md 含 N 组(覆盖空白场景,真条目)", "## 9. N 组" in cases_md and all(f"N-{i}" in cases_md for i in range(1, 6)))
+rename_ctx = re.compile(r"自造|占位|已撤|更正|旧称|不可变|以 CASES|不再使用|撤掉")
+lingering = []
+for p in ("design/overview.md", "design/design-notes.md", "ROADMAP.md"):
+    for line in read(rel(DOCS, p)).splitlines():
+        if "L 组" in line and not rename_ctx.search(line):
+            lingering.append(f"{p}: {line.strip()[:50]}")
+check("自造占位名『L 组』已从现行文档撤掉(仅保留在改名说明里)", not lingering, "; ".join(lingering))
 
 # ---------- 汇总 ----------
 w = max(len(n) for n, _, _ in results)
