@@ -1,9 +1,9 @@
 # 设计纪要:面向 Agent 的多保真仿真运行时(新一轮)
 
 > **一轮 = 一个 session = 一次完整推演。** 本文件是 P0→P4 的完整产出。
-> 输入:[`../REQUIREMENTS.md`](../REQUIREMENTS.md)(需求)+ [`../CASES.md`](../CASES.md)(案例)—— **不读 `../archive/`**。
+> 输入:[`../REQUIREMENTS.md`](../../../REQUIREMENTS.md)(需求)+ [`../CASES.md`](../../../CASES.md)(案例)—— **不读 `../archive/`**。
 > 配套:[`case-matrix.md`](./case-matrix.md)(43 案例四行矩阵)· [`decision-table.md`](./decision-table.md)(S1–S12)· [`glossary.md`](./glossary.md)(术语表)
-> 决策:[ADR-0033](../adr/0033-evidence-first-runtime.md)
+> 决策:[ADR-0033](../../../adr/0033-evidence-first-runtime.md)
 
 ---
 
@@ -291,7 +291,7 @@ Agent 写一段"上限为图灵完备"的程序,程序在**预算**内产出一�
 **下一步**(只能是这两个):
 
 1. **再压一批更难的案例**:① 弹塑性耦合的返回映射 + 局部收敛判据;② 网格生成器自身的可验证性(生成的网格能不能被检查?);③ 非局部接触的可微性;④ 拓扑变化下的批次复现;⑤ 代理模型的误差随工况变化;⑥ 两个都 PASS 但物理上互斥的判据;⑦ **片段化产物的装配级错误**(N-1 的具体反例);
-2. **写成 ADR** —— 已完成:[ADR-0033](../adr/0033-evidence-first-runtime.md)。
+2. **写成 ADR** —— 已完成:[ADR-0033](../../../adr/0033-evidence-first-runtime.md)。
 
 > **顺序仍然刻意**:N-1…N-6 未解之前,不谈"生态开放""第三方库市场" —— 因为信任分级与对账都还没有可执行定义。
 

@@ -12,7 +12,8 @@
 |---|---|
 | **文档体系** | ✅ 重构完成:`docs/` 只留**需求 + 案例**;上一轮设计(全文 + 22 条 ADR + 5 篇研究 + 15 份工作提示词)全部归档 |
 | **实现** | ⛔ **已删除**(2026-10-21)。旧内核(`kernel/`,6689 行 + 60 用例)、`examples/`、TC 原型全部清空;**全在 git(`v0.1.5`/`v0.1.6`),随时可恢复**。容器与配置保留 |
-| **设计** | ✅ **第 1 轮已完成**(2026-10-21):43 案例压测(9 原样通过 / 32 改设计后通过 / 2 明确不支持)→ **ADR-0033**;产出在 `docs/design/`;需求修订 R8–R17 进 `REQUIREMENTS.md` §10 |
+| **第一性定义** | ★ **空间观已确立**(2026-10-21):系统 = **三维空间 + 时间演化 + 扩展性**;只管五件事;材料/精度/相互作用全部外置 ⇒ [`docs/SPACE.md`](./SPACE.md);[ADR-0034](./adr/0034-space-and-extensibility.md) |
+| **设计** | ⏳ **待启动**:第 1 轮结论(ADR-0033)已被 0034 取代并归档;下一轮以空间观为出发点 |
 | **回归基线** | ⛔ 随实现一并删除(60 用例 / 6 快照在 `v0.1.5`);恢复实现即恢复基线 |
 | **git** | 分支 `session/design-discussion` · tag `v0.1.7` · 工作区干净 · `main` 未合并 |
 | **容器** | ✅ 已重建(`manage.sh build && up`,2026-10-21):**桌面 / noVNC / RustDesk / SSH 全部 RUNNING**;`simspace-api` **STOPPED(Not started)**,按设计关闭;`/opt/simspace/{kernel,examples}` 为空占位;`docs/`、`prompts/`、`viewer/` 仍热挂载;`/workspace` → 宿主 `simspace_runtime` |
@@ -67,6 +68,7 @@
 | **v0.1.6** | **删除旧实现**(`kernel/` 6689 行 + `examples/` + TC 原型);容器与配置保留并同步修改(Dockerfile / manage.sh / supervisord / entrypoint) | 2026-10-21 |
 | **v0.1.7** | **设计讨论第 1 轮**:43 案例压测 → **ADR-0033**(模型=程序 · 证据四维 · 契约化扩展 · 判据三形态);`docs/design/` 四件;需求修订 R8–R17 进 `REQUIREMENTS.md` §10 | 2026-10-21 |
 | **v0.1.8** | **环境收尾**:删除仓库内重复的 rustdesk 凭据副本与旧实现运行产物;重建镜像与容器(新 Dockerfile 无内核 COPY、supervisord 关 api、挂载去掉 kernel/examples) | 2026-10-21 |
+| **v0.1.9** | **空间观确立**:第一性定义 `docs/SPACE.md` + 弯路与禁议清单 `docs/LESSONS.md` + 需求口径 §11(SP-1…SP-17)+ 场景 J/K 组 + **ADR-0034**(取代 ADR-0033,第 1 轮设计归档);新提示词 `prompts/design/space-design.md` | 2026-10-21 |
 
 > ⚠ 上一版本表曾按"C2 = v0.1.1、C2′ = v0.1.2"记账,但**真实 tag 的 v0.1.1–v0.1.3 指向更早的三次落档**
 > ⇒ 已按 `git for-each-ref refs/tags` 校正。

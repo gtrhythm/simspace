@@ -1,6 +1,6 @@
 # 术语表
 
-> 规约:**沿用** [`../REQUIREMENTS.md`](../REQUIREMENTS.md) 与 [`../CASES.md`](../CASES.md) 的用词;
+> 规约:**沿用** [`../REQUIREMENTS.md`](../../../REQUIREMENTS.md) 与 [`../CASES.md`](../../../CASES.md) 的用词;
 > 新术语在既有词汇上加,不另立一套。标注:🆕 新增 · ✏️ 修订。
 
 | 术语 | 一句话 | 为什么需要它 | 备注 |

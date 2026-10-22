@@ -19,7 +19,8 @@
 | `design-2026-10/research/design-discussion/` | 上一轮设计推演纪要(43 案例) | 归档(对应 ADR-0032) |
 | `design-2026-10/research/design-delta/` | 28 条设计增量规格 | 归档 |
 | `design-2026-10/research/expressiveness/` | C2 表达力论证(判据/27 案例/缺口台账) | 归档(**案例与缺陷清单已提取进 `docs/CASES.md` / `REQUIREMENTS.md`**) |
-| `design-2026-10/research/survey-*.md` | 外部系统对标调研 | 归档(**外部现实约束已提取进 `REQUIREMENTS.md` §6**) |
+| `design-2026-10/research/survey-*.md` | 外部系统对标调研 | 归档(**外部现实约束已提取进 `REQUIREMENTS.md` §6**;**外部系统的场景已提取进 `CASES.md` J 组**) |
+| `design-2026-10/design-round1/` | **第 1 轮设计讨论的结论**(纪要 · 决策表 · 43 案例矩阵 · 术语表) | 归档 ⛔ **已被 ADR-0034 取代:不要再沿用,不要再重做**;详见 [`../LESSONS.md`](../LESSONS.md) |
 | `design-2026-10/research/archive/` | 更早的作废件(DEC 六判据原文) | 归档 |
 | `design-2026-10/prompts/` | 一次性工作提示词(A0–A6 / B1–B3 / C1 / C2 / D1 / FINAL) | 归档(对应实现工作) |
 

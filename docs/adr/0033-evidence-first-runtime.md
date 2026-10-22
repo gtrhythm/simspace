@@ -1,10 +1,10 @@
 # 0033. 模型是程序、证据是四维:面向 Agent 的仿真运行时基座
 
-- 状态:Accepted
+- 状态:Superseded by 0034
 - 日期:2026-10-21
 - 相关:**取代** ADR-0031/0032 的架构部分(那两份连同其研究文档已在 `docs/archive/design-2026-10/` 归档);
   引用 `docs/REQUIREMENTS.md`(需求)与 `docs/CASES.md`(案例)为唯一真源
-- 纪要(唯一真源):[`docs/design/design-notes.md`](../design/design-notes.md)· 案例矩阵 [`docs/design/case-matrix.md`](../design/case-matrix.md)· 决策表 [`docs/design/decision-table.md`](../design/decision-table.md)· 术语表 [`docs/design/glossary.md`](../design/glossary.md)
+- 纪要(唯一真源):[`docs/design/design-notes.md`](../archive/design-2026-10/design-round1/design-notes.md)· 案例矩阵 [`docs/design/case-matrix.md`](../archive/design-2026-10/design-round1/case-matrix.md)· 决策表 [`docs/design/decision-table.md`](../archive/design-2026-10/design-round1/decision-table.md)· 术语表 [`docs/design/glossary.md`](../archive/design-2026-10/design-round1/glossary.md)
 
 ## 背景
 
