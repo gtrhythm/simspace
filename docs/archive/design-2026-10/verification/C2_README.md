@@ -1,9 +1,15 @@
 # C2 验证手册:表达力论证的可跑样例
 
+> 🗄 **归档说明(2026-10-22)**:本目录已从 `docs/verification/` 归档到这里。
+> **模型格式是旧框架的**(`simspace/model@1`:`materials` / `entities` / `kind`),与现行设计(顶层五段:成员 / 函数 / 属性 / 判据 / 设置)**不兼容** ⇒ **不能当新内核的回归基线**,也不能直接喂给新内核。
+> 下面的相对路径(如 `docs/research/verification/`)是**历史路径,已失效**。
+> 新基线怎么建:见 [`../../../design/implementation-plan.md`](../../../design/implementation-plan.md) §6。
+> 本目录的价值:① 记录了当时的实测输出("当年错成什么样")② 是 9 条缺陷 / 5 条体检指标 / 27 条辅案例的出处。
+
 > 本目录的 `C2_*` 文件是 **C2 表达力论证**(2026-10-21)的可跑证据。
-> 配套文档:[`../expressiveness/cases.md`](../archive/design-2026-10/research/expressiveness/cases.md)(27 个案例)·
-> [`../expressiveness/criterion.md`](../archive/design-2026-10/research/expressiveness/criterion.md)(六条判据)·
-> [`../expressiveness/gap-roadmap.md`](../archive/design-2026-10/research/expressiveness/gap-roadmap.md)(缺口与轨道)
+> 配套文档:[`../expressiveness/cases.md`](../research/expressiveness/cases.md)(27 个案例)·
+> [`../expressiveness/criterion.md`](../research/expressiveness/criterion.md)(六条判据)·
+> [`../expressiveness/gap-roadmap.md`](../research/expressiveness/gap-roadmap.md)(缺口与轨道)
 >
 > **用法**:每个样例一条命令,一分钟内出结果;**"应看到"** 那一栏是 2026-10-21 的**实测输出**。
 > 全部样例在 `docs/research/verification/`,不污染 `examples/`(场景基线)。

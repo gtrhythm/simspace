@@ -1,11 +1,11 @@
 # 案例(唯一真源)
 
 > **这份文档只给处境与验收口径,不给答案。** 答案是下一轮设计讨论的产出。
-> 需求在 [`REQUIREMENTS.md`](./REQUIREMENTS.md);可跑的证据在 [`verification/`](./verification/)。
+> 需求在 [`REQUIREMENTS.md`](./REQUIREMENTS.md);可跑的证据(旧内核的实测输出)已归档在 [`archive/design-2026-10/verification/`](./archive/design-2026-10/verification/);**新内核的基线尚未建立**(见 [`design/implementation-plan.md`](./design/implementation-plan.md) §6)。
 >
 > **案例来源**:
 > - **主案例组(A–I,43 条)**:上一轮压测用的电池(归档 `docs/archive/design-2026-10/research/design-discussion/`),本轮**重新作为设计输入**;
-> - **辅案例集(27 条)**:C2 表达力论证的物理处境(归档 `.../research/expressiveness/cases.md`),其中 14 条**曾真跑过**(旧内核已删,证据保留在 `verification/C2_*`);
+> - **辅案例集(27 条)**:C2 表达力论证的物理处境(归档 `.../research/expressiveness/cases.md`),其中 14 条**曾真跑过**(旧内核已删,证据保留在 `archive/design-2026-10/verification/C2_*`);
 > - **缺陷探针(9 条)**与**体检指标(5 条)**:C2 的实测结论(归档 `.../research/expressiveness/`),是**验收清单**,不是案例。
 
 ## 0. 协议(下一轮设计讨论必须遵守)
@@ -119,7 +119,7 @@
 ## 2. 辅案例集(C2 的 27 条物理处境)
 
 > 完整描述(处境/表达/判定/证据/当时能跑吗/逼出了什么)在归档
-> `docs/archive/design-2026-10/research/expressiveness/cases.md`;可跑证据在 `verification/C2_*`。
+> `docs/archive/design-2026-10/research/expressiveness/cases.md`;可跑证据在 `archive/design-2026-10/verification/C2_*`。
 > 下表是**索引**,用于下一轮设计逐条核对。
 
 | # | 标题 | 曾真跑? | 逼出了什么 |
@@ -152,7 +152,7 @@
 | 26 | 【探针 G】组合闭包(两级串联) | ✅(实测缺陷) | 链式约束不收敛 + 口径矛盾(N15/N14) |
 | 27 | 证书的可复核性与机器可读契约 | ✅(实测缺陷) | 无出处 + 退出码歧义(C2-B6/C2-B8) |
 
-> 表中 ✅ = 当时真跑过并留下了实测输出(旧内核已于 2026-10-21 删除,证据保留在 `verification/C2_*`)。
+> 表中 ✅ = 当时真跑过并留下了实测输出(旧内核已于 2026-10-21 删除,证据保留在 `archive/design-2026-10/verification/C2_*`)。
 > **14 条曾真跑过 / 13 条当时跑不了**;跑不了的原因就是需求清单本身(§5 缺口台账)。
 
 ---
@@ -175,7 +175,7 @@
 
 ## 5. 下一轮的使用方式
 
-1. 设计讨论按 [`../prompts/design/turing-complete-design.md`](../prompts/design/turing-complete-design.md) 执行;
+1. 设计讨论按 [`../prompts/archive/turing-complete-design.md`](../prompts/archive/turing-complete-design.md) 执行;
 2. 输入 = 本文件 + [`REQUIREMENTS.md`](./REQUIREMENTS.md);**不读归档里的设计**(那是上一轮的结论,不是约束);
 3. 每条主案例产出四行(§0);辅案例作为交叉核对;
 4. 缺陷探针与体检指标作为**收口判据**:每个缺陷要么有消灭机制 + 验收方式,要么被明确标为"已知边界 + 代价";

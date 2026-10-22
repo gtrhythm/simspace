@@ -1,33 +1,40 @@
-# docs —— 只保留"需求"与"案例"
+# docs —— 文档地图与归档决定
 
-> **这一版文档体系的规则很简单:`docs/` 里只有两份真源,其余全是推论或归档。**
->
-> | 文件 | 是什么 | 是不是真源 |
-> |---|---|---|
-> | **[`design/overview.md`](./design/overview.md)** | **设计总览(人话版)**:系统是什么 · 设计思路 · 完成度 · **需要人决策的清单** | ✅ 现行(入口) |
-> | [`REQUIREMENTS.md`](./REQUIREMENTS.md) | **需求**:系统要什么、硬约束、缺陷台账、缺口、外部现实、未决、成功标准 | ✅ 真源 |
-> | [`CASES.md`](./CASES.md) | **案例**:43 条主案例 + 27 条辅案例 + 9 条缺陷探针 + 5 条体检指标,附验收口径 | ✅ 真源 |
-> | [`verification/`](./verification/) | 案例的**可跑证据**(C2_* 样例与审计脚本、TC_* 原型与实测) | 证据 |
-> | [`ROADMAP.md`](./ROADMAP.md) | 状态看板:轨道、优先级、待决策 | 看板 |
-> | `design/` | **本轮设计的产出**(总览 / 推演 / 决策表 / 场景矩阵 / 术语表 / 自检) | 现行(推论) |
-> | [`adr/`](./adr/README.md) | **决策记录**(一条决策一篇,正文不可变) | 现行(推论) |
-> | `archive/` | **上一轮的全部设计**(已归档,可查、可用、可删) | 历史 |
->
-> **设计的入口**:`docs/design/overview.md`(人话版总览,含**需要人决策的清单**)。
-> 其余设计文档(`design-notes` / `decision-table` / `scenario-matrix` / `glossary`)是它的展开。
+> **一句话**:`docs/` 里只有**两份真源** + **现行设计** + **决策记录**;其余全是历史归档。
+> 2026-10-22 做过一次**整合**(把已消费的提示词与旧框架的实测证据移进归档),见 §3。
 
-## 为什么不留设计
+---
 
-上一轮把"架构 + 论证 + 决策"全部堆在一个仓库里,结果是:
+## 1. 入口(先看这两篇)
 
-- **设计成了约束**:后来的每个问题都在"修补上一版",而不是在回答需求;
-- **同一件事有两份真源**:设计文档、ADR、研究文档各说各的,只能靠人去对齐;
-- **"这是现状还是设计"分不清**:引用现状时忘了标注,结论就被当成了定论。
+| 文档 | 什么时候看 |
+|---|---|
+| **[`design/overview.md`](./design/overview.md)** | **设计总览(人话版)**:系统是什么 · 设计思路 · 完成度 · **需要人决策的清单** |
+| **[`design/handbook.md`](./design/handbook.md)** | **人话手册**:整体设计 · **每个场景怎么跑** · 支持什么 / 不支持什么(为什么)· **哪些还没讨论** |
+| **[`design/implementation-plan.md`](./design/implementation-plan.md)** | **施工路线**:能不能开始实现 · 第一刀切哪 · **10 条必须被证伪的设计承诺** |
+| **[`design/implementation-spec.md`](./design/implementation-spec.md)** | **可施工规格(M0)**:预期实现的效果 → 系统分层与模块 → **六类的字段** → **16 个核心算法**(步骤/不变量/复杂度/失败模式)→ 16 条实现期不变量 → 性能热点 |
+| **[`design/system-anatomy.md`](./design/system-anatomy.md)** | **系统解剖**:空间容器怎么表示 · 有什么范围与限制 → 五段定义的字段 → 接口(三个动作 + 扩展 ABI)→ 状态/时间/并行/证据各层怎么存 → 大层次总表 + 限制总表 |
 
-⇒ 这一版把设计**一次性归档**,需求与案例**提升为唯一真源**。
-归档件仍在 git 里(可 `git show`/`git log` 查),但**不参与**下一轮推演。
+---
 
-## 目录
+## 2. 目录与状态
+
+| 路径 | 是什么 | 状态 |
+|---|---|---|
+| [`SPACE.md`](./SPACE.md) | **第一性定义**:系统是什么、不管什么 | ✅ 真源(§1–§10 不可变;§11/§12 是追加的落地形态) |
+| [`REQUIREMENTS.md`](./REQUIREMENTS.md) | **需求**:要满足什么 | ✅ 真源(§1–§9 旧轨 · §11 空间观 · §12 第一轮 · §13 第二轮) |
+| [`CASES.md`](./CASES.md) | **场景清单**:A–I 43 条 + 辅案例 27 条 + 9 探针 + 5 指标 + J/K/M/N 组 | ✅ 真源 |
+| [`LESSONS.md`](./LESSONS.md) | 走过的弯路 + **禁议清单**(§6 的 8 个议题不许重开) | ✅ 真源 |
+| [`design/`](./design/) | **现行设计**:第一轮四件 + [`round2/`](./design/round2/)(第二轮) + 三篇人话文档 | ✅ 推论(现行) |
+| [`adr/`](./adr/README.md) | **决策记录**(一条决策一篇,编号递增,正文不可变) | ✅ 推论(现行) |
+| [`ROADMAP.md`](./ROADMAP.md) | 状态看板:版本、待决策、变更记录 | ✅ 看板 |
+| [`archive/design-2026-10/`](./archive/design-2026-10/) | **上一轮(被取代的框架)的全部**:设计、调研、ADR、**旧内核的实测证据** | 🗄 归档(可整体删,见 ROADMAP D-1) |
+| `verification/`(旧) | → 已并入 `archive/design-2026-10/verification/` | 🗄 归档 |
+
+> **新内核的回归基线目录尚未建立** —— 旧证据的模型格式(`simspace/model@1`)与新设计(五段定义)不兼容,不能直接复用。
+> 怎么重建见 [`design/implementation-plan.md`](./design/implementation-plan.md) §6。
+
+### 目录树
 
 ```
 simspace/
@@ -36,29 +43,73 @@ simspace/
 │   ├── REQUIREMENTS.md      ← 需求(真源)
 │   ├── CASES.md             ← 案例(真源)
 │   ├── LESSONS.md           ← 走过的弯路 + 禁议清单
-│   ├── design/              ← 本轮设计的产出(骨架/决策表/场景矩阵/术语表)
-│   ├── adr/                 ← 决策记录(一条决策一篇,正文不可变)
+│   ├── design/              ← 现行设计
+│   │   ├── overview.md      ←   设计总览(人话)
+│   │   ├── handbook.md      ←   人话手册(场景怎么跑/支持什么/还没讨论什么)
+│   │   ├── implementation-plan.md ← 施工路线(能不能开工/第一刀/证伪清单)
+│   │   ├── implementation-spec.md ← 可施工规格(M0):效果/结构/数据结构/核心算法
+│   │   ├── system-anatomy.md  ← 系统解剖:空间怎么表示/范围/限制 + 各层接口与细节
+│   │   ├── design-notes.md · decision-table.md · scenario-matrix.md · glossary.md   ← 第 1 轮
+│   │   ├── round2/          ←   第 2 轮(N 组压测)
+│   │   └── selfcheck.py     ←   内部一致性自动核对(86 项)
+│   ├── adr/                 ← 决策记录(0033…0039,正文不可变)
 │   ├── ROADMAP.md           ← 状态看板
-│   ├── verification/        ← 案例的可跑证据
-│   └── archive/             ← 上一轮的设计(全部)
+│   └── archive/             ← 上一轮(被取代的框架)的全部
+│       └── design-2026-10/  ←   设计 / 调研 / ADR / 旧实测证据
 ├── prompts/
-│   ├── design/              ← 设计讨论提示词(唯一的活提示词)
-│   └── archive/             ← 一次性工作提示词(已归档)
+│   ├── design/              ← 活提示词(当前为空;下一轮 O 组待写)
+│   └── archive/             ← 已消费的提示词
 ├── viewer/                     ← 容器前端资产(保留)
 └── ...
 ```
 
-## 下一轮设计讨论的输入与输出
+---
+
+## 3. 归档决定(2026-10-22,一次整合)
+
+> 判据:**还在被现行文档引用 / 还在演进 ⇒ 保留**;**使命结束 ⇒ 归档**(归档件全在 git 里,确认无用后可整体删)。
+
+| 对象 | 决定 | 理由 |
+|---|---|---|
+| `docs/verification/`(C2_* / TC_* / V* 旧实测证据) | **归档** → `docs/archive/design-2026-10/verification/` | 属于**旧框架**的证据:模型格式(`simspace/model@1`)与新设计不兼容,不能当新内核的基线;留在顶层会让人误以为是当前的可跑证据。它的价值(9 缺陷 / 5 指标 / 27 案例的出处)已写进 `CASES.md` 与 `REQUIREMENTS.md` |
+| `prompts/design/space-design.md`、`n-group-design.md` | **归档** → `prompts/archive/` | 投喂过、使命结束;`prompts/design/` 只留"还没投喂的" |
+| `prompts/design/turing-complete-design.md` | **归档** → `prompts/archive/` | 旧框架的提示词,**已作废**(ADR-0033 被 0034 取代)—— 留着会有人照旧投喂已知错误方向 |
+| `docs/archive/design-2026-10/`(旧设计 / 调研 / ADR) | **保留在归档位** | 决策的上下文比结论更值钱;ROADMAP D-1 决定"先保留,确认无用后 `git rm -r`" |
+| `docs/design/`(第 1 轮四件) | **保留在原位** | ⚠ **不能移动**:ADR-0035/0036/0037 的正文里直接链到 `docs/design/*.md`,而 **ADR 正文不可变** ⇒ 移动会制造断链 |
+| `docs/design/round2/`(第 2 轮四件) | **保留** | 现行设计的一部分(ADR-0039 的推导过程) |
+| `docs/design/overview.md` / `handbook.md` / `implementation-plan.md` | **保留** | 三个不同读者的入口:设计总览 / 场景手册 / 施工路线 |
+| `docs/design/selfcheck.py` | **保留并扩展** | "每条声明都要被自动核对"这条纪律的载体(86 项) |
+| `docs/adr/0038` 正文 | **不动** | 已被 ADR-0039 取代的那一行**只改状态行**,正文保持原样(仓库规约) |
+
+---
+
+## 4. 真源与推论的关系
+
+```
+SPACE.md(第一性)  ──┬──▶ REQUIREMENTS.md(要什么)  ──┐
+                    └──▶ CASES.md(场景)          ──┴──▶ design/(怎么设计) ──▶ adr/(定下来的决策)
+                                                              │
+                                                              └──▶ implementation-plan.md(怎么施工)
+```
+
+- **真源 = SPACE + REQUIREMENTS + CASES**;`design/` 与 `adr/` 是**推论**,可以随时被新 ADR 取代(取代时只改旧 ADR 的状态行);
+- **归档件不是约束** —— 它们是上下文(引用即可,不要继承结论)。
+
+---
+
+## 5. 下一轮的输入与产出(现在是实现)
 
 | | 内容 |
 |---|---|
-| **输入** | `docs/SPACE.md`(第一性定义)+ `docs/CASES.md`(场景)+ `docs/REQUIREMENTS.md` §11(需求口径) |
-| **过程** | P0 澄清空间观 → P1 空间骨架 → **P2 场景压测(K 组锚点 + J 组)** → P3 扩展机制 → P4 收口 |
-| **输出** | [`design/`](./design/)(design-notes · decision-table · scenario-matrix · glossary)+ [ADR-0035](./adr/0035-empty-space-runtime.md) |
-| **状态** | ✅ **已完成第 1 轮**(2026-10-22):骨架 + 判定记录四槽 + 14 处修订 + 36 条场景裁决 |
-| **提示词** | [`prompts/design/space-design.md`](../prompts/design/space-design.md) |
+| **输入** | `docs/SPACE.md` + `docs/CASES.md` + `docs/REQUIREMENTS.md` §11–§13 + `docs/design/`(现行设计) |
+| **过程** | **M0 规格 → M1 竖切 → M2 批量 → M3 并行 → M4 复核 → M5 跨机**(见 [`design/implementation-plan.md`](./design/implementation-plan.md)) |
+| **产出** | 可跑的内核 + 新回归基线 + 每次里程碑回填"实测 vs 设计承诺" |
+| **状态** | ✅ **设计已定(两轮)· 实现未开始** —— 旧内核 2026-10-21 已删,新内核从零写 |
+| **下一轮提示词** | 待写(O 组:检查层 / 量纲 / 承诺对账 / 过拟合可见性)—— 放 [`../prompts/design/`](../prompts/design/README.md) |
 
-## 规约(仍然有效)
+---
+
+## 6. 规约(仍然有效)
 
 | # | 规约 | 来源 |
 |---|---|---|
@@ -68,3 +119,4 @@ simspace/
 | 4 | **文档与提示词分组**:`docs/` 长期真源,`prompts/` 一次性 | ADR-0009 |
 | 5 | **工程独立成 git 仓库**:分支 + 里程碑 tag,不改历史,不 force push | ADR-0010 |
 | 6 | **回归基线必须钉住"预期失败"**;每 session 结束必须 `selftest` 全绿 | ADR-0007 |
+| 7 | **设计文档的声明要有自动核对**(`python3 docs/design/selfcheck.py`) | LESSONS §6 |

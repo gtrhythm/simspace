@@ -1,6 +1,6 @@
 # 0038. 为什么不需要锁:读写集切分已经消除了空间内的竞争(修正 ADR-0036 备选段的理由)
 
-- 状态:Accepted
+- 状态:Superseded by 0039(取代范围**只有** §3 表中"多个扩展共享外部资源 ⇒ 系统不管"那一行 —— 改由 **排他资源声明**承担;本 ADR 的主结论"锁没有对象 / 栅栏已有 / 空间内无竞争"**一条都没变**。正文按仓库规约不可变,修正见 [ADR-0039](./0039-n-group-pressure.md))
 - 日期:2026-10-22
 - 相关:**细化** ADR-0036(不取代它;其正文不可变)· [`docs/SPACE.md`](../SPACE.md) §2.4 · [`docs/REQUIREMENTS.md`](../REQUIREMENTS.md) §12 SP-6 / SP-32 · [`docs/design/decision-table.md`](../design/decision-table.md) S8 · [`docs/design/overview.md`](../design/overview.md) 14.1 A-5
 - 纪要:用户在设计讨论中提出的反问 —— "如果基于时间步的话,那并发和演化是共存的,为什么说纳入并发原语与第一性定义不符"
