@@ -457,21 +457,21 @@ if os.path.exists(_m1_path):
     check("M1 实现文档含 10 条承诺的可验/不可验交代", "证伪测试" in _m1 and "本轮验不了" in _m1)
     check("M1 实现文档写明与设计是否一致", "与设计不一致的地方" in _m1 and "ADR-0040" in _m1)
 
-_kernel = os.path.join(os.path.dirname(DOCS), "kernel")
-check("内核实现目录存在", os.path.isdir(_kernel))
-if os.path.isdir(_kernel):
-    _mods = sorted(f for f in os.listdir(_kernel) if f.endswith(".py"))
-    for _need in ("loader.py", "graph.py", "state.py", "runtime.py", "records.py", "criteria.py", "contact.py"):
-        check(f"内核模块 {_need} 在位", _need in _mods, f"实得 {_mods}")
-    check("内核没有引入第三方依赖", not any(f.endswith(".py") and "import numpy" in read(os.path.join(_kernel, f)) for f in _mods))
+# ⚠ 2026-10-23(M2-C 纯 Rust 化):Python 内核与 Python 测试**已删除** ⇒ 这里检查它们**不在**。
+_repo = os.path.dirname(DOCS)
+for _gone in ("kernel", "tests"):
+    check(f"Python 目录 {_gone}/ 已退役(不该存在)",
+          not os.path.isdir(os.path.join(_repo, _gone)))
 
-_tests = os.path.join(os.path.dirname(DOCS), "tests")
-check("测试目录存在", os.path.isdir(_tests))
-if os.path.isdir(_tests):
-    _tf = sorted(f for f in os.listdir(_tests) if f.startswith("test_") and f.endswith(".py"))
-    check("测试文件覆盖六个主链模块", len(_tf) >= 6, f"实得 {_tf}")
-    check("有证伪测试文件", "test_falsify.py" in _tf, f"实得 {_tf}")
-    check("有 M-1 竖切验收文件", "test_m1.py" in _tf, f"实得 {_tf}")
+# 实现树里**不许再有 Python**(docs/ 下的归档与本自检脚本除外 —— 它们是文档,不是实现)。
+_py_left = []
+for _dir, _subdirs, _files in os.walk(_repo):
+    _subdirs[:] = [d for d in _subdirs
+                   if d not in (".git", "target", "docs", "dl", "viewer", "__pycache__")]
+    for _f in _files:
+        if _f.endswith(".py"):
+            _py_left.append(os.path.relpath(os.path.join(_dir, _f), _repo))
+check("实现树里没有 Python 实现", not _py_left, f"实得 {_py_left}")
 
 # ---------- 13. M1-R(Rust 内核竖切)在位 ----------
 _repo = os.path.dirname(DOCS)
@@ -479,14 +479,17 @@ _repo = os.path.dirname(DOCS)
 _conf = os.path.join(_repo, "conformance")
 check("语言中立验收套件目录存在", os.path.isdir(_conf))
 if os.path.isdir(_conf):
-    for _need in ("README.md", "envelope.md", "fixtures.md", "run.py", "tools/traceability.md"):
+    for _need in ("README.md", "envelope.md", "fixtures.md", "tools/traceability.md"):
         check(f"验收套件 {_need} 在位", os.path.exists(os.path.join(_conf, _need)))
+    check("验收套件有快照目录", os.path.isdir(os.path.join(_conf, "snapshots")))
     _cases = [f for f in os.listdir(os.path.join(_conf, "cases")) if f.endswith(".json")]
     check("验收套件有用例集(≥ 70 个)", len(_cases) >= 70, f"实得 {len(_cases)}")
-    for _need in ("adapters/python_ref.py", "adapters/rust_kernel.py", "fixtures_py.py"):
-        check(f"验收套件 {_need} 在位", os.path.exists(os.path.join(_conf, _need)))
+    for _gone in ("run.py", "fixtures_py.py", "adapters", "tools/gen_cases.py"):
+        check(f"Python 产物 {_gone} 已退役(不该存在)",
+              not os.path.exists(os.path.join(_conf, _gone)))
     _trace = read(os.path.join(_conf, "tools", "traceability.md"))
-    check("对照表覆盖 114 条单元测试", "114" in _trace and "合计" in _trace)
+    check("对照表覆盖迁移前的 135 条单元测试", "135" in _trace and "合计" in _trace)
+    check("对照表登记了 Rust 单元测试", "Rust 单元测试" in _trace and "已移植到 Rust 单元测试" in _trace)
     _abi_words = []
     _hdr = os.path.join(_repo, "kernel-rs", "include", "simspace_ext.h")
     if os.path.exists(_hdr):
@@ -550,16 +553,11 @@ if os.path.isdir(_conf):
           "装载期参数覆盖" in _env and "只进出处" not in _env)
     check("信封契约写明 ledger 探针", "ledger" in _env and "批量台账" in _env)
     check("信封契约写明 hot_loop 探针", "hot_loop" in _env and "只量子步循环" in _env)
-    _runpy = read(os.path.join(_conf, "run.py"))
+    _runner = read(os.path.join(_repo, "kernel-rs", "src", "bin", "conformance", "matcher.rs"))
     check("跑测器有『错误明细逐字段钉住』的常设检查",
-          "check_error_detail" in _runpy and "ERROR_FIELDS" in _runpy)
+          "check_error_detail" in _runner and "ERROR_FIELDS" in _runner)
 
-_kernel2 = os.path.join(os.path.dirname(DOCS), "kernel")
-if os.path.isdir(_kernel2):
-    _loader = read(os.path.join(_kernel2, "loader.py"))
-    check("Python 内核有装载期覆盖", "apply_overrides" in _loader and "OVERRIDE_BAD_KEY" in _loader)
-    _envpy = read(os.path.join(_kernel2, "envelope.py"))
-    check("Python 内核有批量台账探针", "ledger" in _envpy and "_run_batch" in _envpy)
+# ⚠ M2-C:Python 内核已退役 ⇒ 只查 Rust 侧(下面两条)。
 _rs2 = os.path.join(os.path.dirname(DOCS), "kernel-rs")
 if os.path.isdir(_rs2):
     _rloader = read(os.path.join(_rs2, "src", "loader.rs"))
@@ -582,6 +580,31 @@ if os.path.exists(_cleanup_path):
           "验证能力的变化" in _cleanup and "独立第二意见" in _cleanup)
     check("清理计划有闸门与回填清单",
           "闸门" in _cleanup and "文档回填清单" in _cleanup)
+
+# ---------- 15b. M2-C 已落成:快照齐 · 无 Python 内核 · 跑测器在 Rust ----------
+_conf2 = os.path.join(_repo, "conformance")
+_rs3 = os.path.join(_repo, "kernel-rs")
+if os.path.isdir(_conf2):
+    _cases2 = sorted(f for f in os.listdir(os.path.join(_conf2, "cases")) if f.endswith(".json"))
+    _snaps = sorted(f for f in os.listdir(os.path.join(_conf2, "snapshots")) if f.endswith(".json")) \
+        if os.path.isdir(os.path.join(_conf2, "snapshots")) else []
+    check("快照齐(与用例一一对应)", len(_snaps) == len(_cases2) and len(_snaps) > 0,
+          f"实得 用例 {len(_cases2)} 个 / 快照 {len(_snaps)} 个")
+    _missing = [c for c in _cases2 if not os.path.exists(os.path.join(_conf2, "snapshots", c))]
+    check("每个用例都有快照", not _missing, f"缺: {_missing[:5]}")
+    _env2 = read(os.path.join(_conf2, "envelope.md"))
+    check("信封契约登记了快照层", "快照层" in _env2 and "VOLATILE_PATHS" in _env2)
+if os.path.isdir(_rs3):
+    _runner2 = os.path.join(_rs3, "src", "bin", "conformance.rs")
+    _gen2 = os.path.join(_rs3, "src", "bin", "gen_cases.rs")
+    check("跑测器在 Rust", os.path.exists(_runner2))
+    check("用例生成器在 Rust", os.path.exists(_gen2))
+    if os.path.exists(_runner2):
+        _rt = read(_runner2)
+        check("旧命令(--adapter / --diff)明确报错『已移除』",
+              "已移除" in _rt and "--adapter" in _rt and "--diff" in _rt)
+    _scen = os.path.join(_rs3, "src", "scenario.rs")
+    check("M-1 定义构造器在 Rust", os.path.exists(_scen))
 
 # ---------- 16. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
 # (放在最后:它数的是**全部**检查项)

@@ -1,20 +1,21 @@
 # 信封契约(envelope)—— 内核对外的 JSON 契约
 
-> **一句话**:内核对外**只有这一个 JSON 契约**。Rust 内核与 Python 参考实现**必须产出同一个信封**;
-> 差分对拍就是逐字段比这个信封。
+> **一句话**:内核对外**只有这一个 JSON 契约**。**任何实现都必须产出同一个信封**;
+> 套件逐字段比它,**快照层**把整个信封钉成金标。
 > 依据:[ADR-0040](../../docs/adr/0040-rust-core-and-extension-boundary.md) §4 ·
-> [`implementation-spec.md`](../../docs/design/implementation-spec.md) §3.8(产物格式固定)· §4 A-16。
+> [`implementation-spec.md`](../../docs/design/implementation-spec.md) §3.8(产物格式固定)· §4 A-16 ·
+> [`cleanup-rust-only.md`](../../docs/design/cleanup-rust-only.md)(M2-C 纯 Rust 化)。
+
+> ⚠ **2026-10-23(M2-C)**:Python 参考实现与**差分对拍**一起退役 ⇒
+> "两套实现必须产出同一个信封"这条现在由**快照层**接管(§6):信封的**完整内容**被逐字段钉住。
 
 ---
 
 ## §1 CLI
 
 ```bash
-# Rust 内核
+# Rust 内核(唯一的实现)
 simspace-kernel --request <file.json> --envelope
-
-# Python 参考实现(同一套参数)
-python3 -m kernel --request <file.json> --envelope
 ```
 
 | 参数 | 语义 |
@@ -259,7 +260,7 @@ python3 -m kernel --request <file.json> --envelope
 
 ---
 
-## §5 数值与哈希口径(两边必须逐位相同)
+## §5 数值与哈希口径(必须逐位相同)
 
 ### 5.1 数值
 
@@ -271,13 +272,13 @@ python3 -m kernel --request <file.json> --envelope
 | 位姿 | 3 分量位置 + 4 分量四元数 |
 | JSON 里的整数 | JSON 整数(无小数点);Python 侧 `int` / Rust 侧 `i64` |
 
-**两套实现做同样的 IEEE-754 运算 ⇒ 结果逐位相同**。差一个 ulp = 语义漂移。
+**做同样的 IEEE-754 运算 ⇒ 结果逐位相同**。差一个 ulp = 语义漂移。
 
 ### 5.2 哈希口径(出处)
 
 `hash` 与 `params_hash` = **SHA-256**(十六进制小写)of **规范化 JSON**(canonical JSON):
 
-规范化规则(**两边逐字实现**):
+规范化规则(**逐字实现**):
 
 1. 对象键**按码点升序**排序(UTF-8 字节序 == 码点序);
 2. 分隔符**不带空格**:`{"a":1,"b":[1,2]}`;
@@ -298,3 +299,23 @@ python3 -m kernel --request <file.json> --envelope
 > (带空格),跨语言不可比 ⇒ 两边**同时**改成上面的规范化口径。
 > 语义没变(G-2"换参数 ⇒ 出处必不同"照样成立),只是把"怎么算"钉成了跨语言可比的规格。
 > 记在 [`../../docs/design/implementation-r1.md`](../../docs/design/implementation-r1.md) §4。
+
+
+---
+
+## §6 快照层(M2-C 新增 —— 逐字段的金标)
+
+| 项 | 是什么 |
+|---|---|
+| 文件 | `conformance/snapshots/<用例 id>.json` = 该用例的**完整信封** |
+| 形态 | **规范化**(`Raw` 片段展开)· **键按码点升序** · 漂亮打印(2 空格)⇒ 同一份内容永远写出同一个文件 |
+| 比什么 | **整个信封**逐字段比(不是只比期望写到的那些键)⇒ **补上子集匹配留下的洞** |
+| 豁免 | **易变量**:`VOLATILE_PATHS` = `$.summary.budget_used.wall_seconds` · `$.probes.performance` · `$.probes.hot_loop` · `$.probes.ledger.budget_used.*.wall_seconds` —— 语义无关(墙钟耗时) |
+| 缺快照 | 用例**判失败**(不许静默放过) |
+| 重写 | `conformance --update-snapshots`(**显式**)⇒ **必须人工评审**(快照会把 bug 一起冻进去) |
+
+> **为什么需要它**:验收套件的期望语言是**子集匹配** ⇒ 信封里**没被期望覆盖**的字段
+> 悄悄变了**不会红**。差分对拍退役(M2-C)之后没有第二套实现可比 ⇒ 快照层就是那道网。
+>
+> ⚠ 快照**不是"正确答案"** —— 它是"**当前行为的记录**" ⇒ 评审时要看:
+> 错误信封的七个字段 · 台账的结构(没有总判断字段)· 性能探针的数值合理 · 没有 `NaN`/`Infinity` 文本。

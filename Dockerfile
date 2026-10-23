@@ -43,8 +43,8 @@ RUN pip install --no-cache-dir \
 # ---------------------------------------------------------------- Rust 工具链
 # M1-R 的 T0 决定之一:**rustup + 版本钉死 + 单阶段构建**。
 #   内核**零第三方依赖** ⇒ cargo 不需要拉 crates ⇒ 构建可重复(可离线)。
-#   镜像里 Rust 与 Python **同住** ⇒ `python3 -m kernel` 与 Rust 内核都能跑,
-#   且产出**同一个信封**(差分对拍在容器里也是 77/77)。
+#   镜像里 Rust 是**唯一的内核**(M2-C 纯 Rust 化)⇒ `simspace-kernel` 与
+#   `conformance` 跑测器都在容器里跑,产出**同一个信封**。
 ENV RUSTUP_HOME=/root/.rustup
 ENV CARGO_HOME=/root/.cargo
 ENV PATH=/root/.cargo/bin:${PATH}
@@ -60,20 +60,18 @@ COPY kernel-rs/rust-toolchain.toml /opt/simspace/rust-toolchain.toml
 RUN cargo --version && rustc --version
 
 # ---------------------------------------------------------------- SimSpace 运行时
-# ⚠ 2026-10-22:**M1-R 已落地**:①**语言中立的验收套件**(conformance/:信封契约 +
-#   夹具扩展库规格 + 77 个用例 + 跑测器 + 两个适配器);②**Rust 内核**(kernel-rs/:
-#   零第三方依赖 + 稳定 C ABI + SoA + BVH);③Python 版 kernel/ 保留为**语义参考实现**
-#   (差分对拍的一边,不退役)。
-# ⚠ 2026-10-22:**M1 竖切的内核已落地**(kernel/ 14 个模块,纯标准库)。
-#   运行时按新的需求与案例重做:批量(M2)/并行(M3)/复核(M4)/跨机(M5)尚未做;
+# ⚠ 2026-10-23(**M2-C 纯 Rust 化**):①**语言中立的验收套件**(conformance/:信封契约 +
+#   夹具扩展库规格 + 100 个用例 + **快照层**);②**Rust 内核**(kernel-rs/:
+#   零第三方依赖 + 稳定 C ABI + SoA + BVH);③**跑测器与用例生成器也在 kernel-rs 里**
+#   (Rust)⇒ 仓库里**没有 Python 实现**,内核与工具链**零第三方依赖**。
+#   运行时按新的需求与案例重做:批量(M2 已做)/并行(M3)/复核(M4)/跨机(M5)尚未做;
 #   **故意没有 HTTP 服务**(`simspace.api` 不存在)—— 界面与 API 不在本轮范围。
-#   kernel/ 由 manage.sh 挂载进来(见 manage.sh 的 EXTRA_MOUNTS);
-#   这里保留占位目录,保证 PYTHONPATH 与 SIMSPACE_EXAMPLES 两个环境变量成立。
+#   kernel-rs/ 与 conformance/ 由 manage.sh 挂载进来(见 manage.sh 的 EXTRA_MOUNTS);
+#   这里保留占位目录,保证 SIMSPACE_EXAMPLES 环境变量成立。
 #   viewer/ 仍是容器前端资产,继续 COPY。
 COPY viewer/ /opt/simspace/viewer/
-RUN mkdir -p /opt/simspace/kernel /opt/simspace/examples
+RUN mkdir -p /opt/simspace/examples
 
-ENV PYTHONPATH=/opt/simspace/kernel
 ENV SIMSPACE_ARTIFACTS=/workspace/artifacts
 ENV SIMSPACE_EXAMPLES=/opt/simspace/examples
 ENV SIMSPACE_VIEWER=/opt/simspace/viewer

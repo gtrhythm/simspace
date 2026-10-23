@@ -21,10 +21,6 @@ use simspace_kernel::scenario::{self, Options};
 
 // ---- 小工具 -------------------------------------------------------------------
 
-fn s(text: &str) -> Json {
-    Json::from_str(text)
-}
-
 fn i(value: i64) -> Json {
     Json::from_i64(value)
 }

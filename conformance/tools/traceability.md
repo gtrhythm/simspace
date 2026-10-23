@@ -1,27 +1,35 @@
-# 114 条 Python 单元测试 → 验收套件用例 的**逐条对照表**
+# 单元测试 → 验收套件用例 的**逐条对照表**
 
 > **为什么要这张表**:单元测试是**白盒**的(它能直接摸内核的私有结构),
-
 > 验收套件是**黑盒**的(只看得见信封)。两层都要留 —— 单元测试守着实现细节,
-
 > 套件守着**语义**。这张表证明**没有一条单元测试的意图被漏掉**。
-
 >
-
-> 生成时间:M2(2026-10-23,批量台账那一轮);用例集:`conformance/cases/*.json`(97 条)。
-
->
-
-> **白盒(记录形状)** = 该测试直接检查 Python `JudgementRecord` 的私有形状
-
-> (第五槽写不进去 / 少一个槽被拒)。这类**不可能做成黑盒用例** ——
-
-> Rust 侧由 `JudgementRecord` 的**字段数**在编译期保证(见 `kernel-rs/src/records.rs`),
-
-> 套件里由 `record_slots` 断言覆盖(恰好四个槽名)。
-
+> 生成时间:M2(2026-10-23,批量台账那一轮);用例集:`conformance/cases/*.json`。
+> **2026-10-23(M2-C 纯 Rust 化)**:Python 单元测试与 Python 参考实现**一起删掉了** ⇒
+> ①§2 的 135 条 Python 测试**留档**(它们各自的意图由哪条用例接住,没有丢);
+> ②**7 条白盒已移植到 Rust 单元测试**(见 §2.1)⇒ 白盒层**没有空**;
+> ③新增 §1.1(Rust 单元测试 → 用例)。
 
 ## §1 汇总
+
+### §1.1 现在的白盒层(Rust 单元测试 —— `cargo test`)
+
+| 位置 | 条数 | 全部有对应用例 |
+|---|---|---|
+| `kernel-rs/src/records.rs`(`tests`) | **2** | ✅ 白盒自身即是断言(见 §2.1) |
+| `kernel-rs/src/loader.rs`(`tests`) | **3** | ✅ 白盒自身即是断言(见 §2.1) |
+| `kernel-rs/src/json.rs`(`tests`) | **6** | 纯函数边界用例(读 JSON · 转义 · 排序 · 规范化) |
+| `kernel-rs/src/canonical.rs`(`tests`) | **4** | 纯函数边界用例(键排序 · 浮点文本 · 哈希稳定) |
+| `kernel-rs/src/units.rs`(`tests`) | **6** | 纯函数边界用例(量纲相容 · 换算 · 前缀) |
+| `kernel-rs/src/predicates.rs`(`tests`) | **6** | 纯函数边界用例(读集 · 布尔≠数字 · 分组) |
+| `kernel-rs/src/sha256.rs`(`tests`) | **1** | 已知向量 |
+| `kernel-rs/src/bin/conformance/`(`regex`) | **6** | 跑测器自带的最小正则引擎 |
+| **合计** | **34** | |
+
+> ⚠ **差分对拍已退役**(M2-C):Python 参考实现删掉了 ⇒ **没有第二套实现**了。
+> 这张表里的 **135 条 Python 测试**是**迁移前**的对照(留档,不许当现状读)。
+
+### §1.2 迁移前(Python 135 条 → 用例)
 
 | 单元测试文件 | 条数 | 全部有对应用例 |
 |---|---|---|
@@ -35,13 +43,32 @@
 | `tests/test_m2.py` | 21 | ✅ |
 | `tests/test_state.py` | 9 | ✅ |
 | `tests/test_step.py` | 15 | ✅ |
-| **合计** | **135** | **128 条有对应用例 + 7 条白盒**(4 条记录形状 —— Rust 侧**编译期**保证 + 2 条覆盖键切分 + 1 条台账分流 —— 意图由套件覆盖,要移植成 Rust 单元测试) |
+| **合计** | **135** | **128 条有对应用例 + 7 条白盒**(4 条记录形状 —— Rust 侧**编译期**保证 + 2 条覆盖键切分 + 1 条台账分流 —— **已于 M2-C 移植成 Rust 单元测试**,见 §2.1) |
 
 > **另有一条用例不是从单元测试来的**:`app-bay-isolation-rotation`
 > (**应用场景**:仓储货位断电轮转)—— 它验的是"**换场景只需换定义 JSON**"
-> ⇒ 内核不是 M-1 专用;它没有对应的 Python 单元测试(它是**跨实现**的黑盒断言)。
+> ⇒ 内核不是 M-1 专用;它没有对应的单元测试(它是**跨实现**的黑盒断言)。
 
-## §2 逐条对照
+## §2 逐条对照(迁移前留档 —— Python 135 条)
+
+> ⚠ 下面这张表记录的是**迁移前**的对应关系:每条 Python 单元测试的意图由哪条**验收用例**接住。
+> 文件本身已随 Python 实现一起删掉(历史在 git 里)⇒ 这张表是**留档**,不是现状。
+
+### §2.1 白盒 7 条 → 已移植到 Rust 单元测试
+
+| Python 白盒测试 | 意图 | 现在的落点 |
+|---|---|---|
+| `tests/test_criteria.py::test_record_has_exactly_four_slots` | 判定记录**恰好四槽** | ✅ `kernel-rs/src/records.rs::tests::record_has_exactly_four_slots`(Rust 侧字段数本是编译期保证 ⇒ 钉成可执行断言) |
+| `tests/test_criteria.py::test_fifth_slot_cannot_be_written` | 写不进第五个槽 | ✅ 同上(Rust 的 `JudgementRecord` 只有四个字段 ⇒ 编译期就写不进去) |
+| `tests/test_criteria.py::test_fifth_slot_in_a_dict_is_rejected` | 从字典装配时塞不进第五个槽 | ✅ 同上 + 套件 `m1-20-faces-20-records` 的 `record_slots` 断言 |
+| `tests/test_criteria.py::test_missing_slot_is_rejected` | 少一个槽要被拒 | ✅ 同上 |
+| `tests/test_falsify.py::test_no_fifth_slot` | 承诺 4:四槽固定 | ✅ 同上 |
+| `tests/test_m2.py::test_colon_is_taken_at_the_first_occurrence` | 覆盖键切分:`:` 取**第一个** | ✅ `kernel-rs/src/loader.rs::tests::colon_is_taken_at_the_first_occurrence` |
+| `tests/test_m2.py::test_at_is_taken_at_the_last_occurrence` | 覆盖键切分:`@` 取**最后一个** | ✅ `kernel-rs/src/loader.rs::tests::at_is_taken_at_the_last_occurrence` |
+| `tests/test_m2.py::test_unknown_conclusion_goes_to_unjudged` | "判不了"落进 `unjudged`、不进 `rows` | ✅ `kernel-rs/src/records.rs::tests::unknown_conclusion_goes_to_unjudged` |
+
+> 顺带补了一条:`kernel-rs/src/loader.rs::tests::malformed_key_is_rejected`
+> (键缺量名或归属模式 ⇒ 结构化错误)—— 与上面的切分口径同族。
 
 
 ### `tests/test_cli.py`
@@ -80,9 +107,9 @@
 | `test_unknown_target_is_a_structured_error` | `unknown-target-structured-error` |
 | `test_witness_has_all_fields` | `m1-20-faces-20-records` |
 | `test_conclusion_must_be_tri_state` | `runtime-bad-criterion-conclusion` |
-| `test_fifth_slot_cannot_be_written` | `白盒(记录形状)` |
-| `test_fifth_slot_in_a_dict_is_rejected` | `白盒(记录形状)` |
-| `test_missing_slot_is_rejected` | `白盒(记录形状)` |
+| `test_fifth_slot_cannot_be_written` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
+| `test_fifth_slot_in_a_dict_is_rejected` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
+| `test_missing_slot_is_rejected` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
 | `test_record_has_exactly_four_slots` | `m1-20-faces-20-records` |
 
 ### `tests/test_falsify.py`
@@ -100,7 +127,7 @@
 | `test_extension_cannot_read_undeclared_quantity` | `runtime-capability-undeclared-read` |
 | `test_one_object_one_record` | `m1-20-faces-20-records` |
 | `test_records_are_not_sampled` | `m1-20-faces-20-records` |
-| `test_no_fifth_slot` | `白盒(记录形状)` |
+| `test_no_fifth_slot` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
 | `test_criterion_error_is_error` | `runtime-criterion-error-not-process-failure` |
 | `test_extension_crash_is_crash` | `runtime-extension-crash` |
 | `test_four_exit_codes_are_distinguishable` | `m1-20-faces-20-records` / `m1-bad-face-only-one-record` / `m1-budget-exhausted-unknown` / `load-unknown-top-level-section` |
@@ -208,8 +235,8 @@
 | 单元测试 | 对应用例 |
 |---|---|
 | `test_key_is_split_into_name_mode_and_target` | `m2-override-changes-conclusion` |
-| `test_colon_is_taken_at_the_first_occurrence` | 白盒(键的切分口径 —— 套件看不见) |
-| `test_at_is_taken_at_the_last_occurrence` | 白盒(键的切分口径 —— 套件看不见) |
+| `test_colon_is_taken_at_the_first_occurrence` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
+| `test_at_is_taken_at_the_last_occurrence` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
 | `test_malformed_key_is_rejected` | `m2-override-bad-key` |
 | `test_override_changes_the_value_the_run_reads` | `m2-override-changes-conclusion` / `m2-top-level-params-override` |
 | `test_override_does_not_change_the_read_write_sets` | `m2-override-changes-conclusion` |
@@ -227,7 +254,7 @@
 | `test_variant_id_must_be_explicit` | `m2-variant-id-required` |
 | `test_duplicate_variant_id_is_rejected` | `m2-duplicate-variant-id` |
 | `test_single_variant_matches_the_single_run` | `m2-single-variant-no-override` |
-| `test_unknown_conclusion_goes_to_unjudged` | 白盒(台账构造器的分流 —— 意图由套件覆盖) |
+| `test_unknown_conclusion_goes_to_unjudged` | ✅ 已移植到 Rust 单元测试(见 §2.1) |
 
 ## §3 16 条不变量 → 用例
 

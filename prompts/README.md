@@ -1,22 +1,23 @@
 # prompts —— 只剩"还没投喂"的提示词
 
-> **当前:`prompts/design/` 里有一个待投喂的提示词**:
+> **当前:`prompts/design/` 里没有待投喂的提示词** —— 刚消费掉的那份是
 > [`design/cleanup-rust-only.md`](./design/cleanup-rust-only.md) ——
-> **纯 Rust 化**:把仓库里最后一点 Python 去掉(内核 · 测试 · 夹具 · 适配器 · **跑测器** · **生成器**)
+> **纯 Rust 化**(2026-10-23 消费完):把仓库里最后一点 Python 去掉(内核 · 测试 · 夹具 · 适配器 · **跑测器** · **生成器**)
 > ⇒ **一个 `.py` 都不留**。⚠ **先补网,再删实现**:删掉差分对拍之前,
 > 必须先把**逐字段快照 + Rust 白盒测试 + Rust 生成器**补上。
-> 施工图:[`../docs/design/cleanup-rust-only.md`](../docs/design/cleanup-rust-only.md)。
-> 刚消费掉的那份:[`design/implementation-m2-batch.md`](./design/implementation-m2-batch.md) ——
+> 施工图与产出:[`../docs/design/cleanup-rust-only.md`](../docs/design/cleanup-rust-only.md)。
+> 再上一份:[`design/implementation-m2-batch.md`](./design/implementation-m2-batch.md) ——
 > **实现 M2(批量台账)**:参数覆盖在**装载期**做(原来只进出处、不改定义)
 > ⇒ 一批变体各跑各的 ⇒ 出一份**批量台账**
 > ((变体 × 作用对象) → 记录引用 + 未判到项 + 预算消耗);
 > **台账是索引,不是总判断** —— "存在/不存在"归调用方在台账上组装。
 > 产出在 [`../docs/design/implementation-m2.md`](../docs/design/implementation-m2.md)。
-> 上一轮的 [`design/implementation-r1-rust.md`](./design/implementation-r1-rust.md)(M1-R)已消费
-> —— 产出是**正式内核(Rust)** + **语言中立验收套件(81 个用例)** + **差分对拍逐字段一致**;
+> 更上一轮的 [`design/implementation-r1-rust.md`](./design/implementation-r1-rust.md)(M1-R)已消费
+> —— 产出是**正式内核(Rust)** + **语言中立验收套件(81 个用例)** + **差分对拍逐字段一致**
+> (⚠ **差分对拍已于 2026-10-23 退役**);
 > 再往后的 O 组(检查层 / 量纲 / 承诺对账 / 过拟合可见性)提示词**待写**。
 >
-> ⚠ **M1-R 已经做完了**(2026-10-22):Rust 内核 + 81 个用例的验收套件 + 差分对拍 81/81 +
+> ⚠ **M1-R 已经做完了**(2026-10-22):Rust 内核 + 81 个用例的验收套件 + 差分对拍 81/81(⚠ **差分对拍 2026-10-23 起已退役**)+
 > 热路径重做(每成员每步 ≈ 38 µs ⇒ ≈ 7–13 µs)+ 三个应用场景用例。
 > **续做的交接单**:[`handoff-m1r-rust.md`](./handoff-m1r-rust.md)
 > (现状 · 已定的约定 · 还差什么 · 怎么验证 · 不要做什么);
@@ -26,7 +27,7 @@
 
 | 目录 | 是什么 |
 |---|---|
-| [`design/`](./design/README.md) | **活提示词**:还没投喂的提示词(当前 = **实现提示词 M2 / 批量台账**) |
+| [`design/`](./design/README.md) | **活提示词**:还没投喂的提示词(当前 = **没有待投喂的**;最近消费掉的是 **纯 Rust 化 / M2-C**) |
 | [`archive/`](./archive/README.md) | **已消费**的提示词:投喂过、使命结束 |
 
 ## 公共约定(下一轮 session 仍然适用)
@@ -45,10 +46,11 @@
 
 ## 环境
 
-- 项目根:`/data/wyc/for_docker/simspace`;容器内:`/opt/simspace/{viewer,prompts,docs,kernel}`(除 viewer 外热挂载);
-- ✅ **正式内核 = Rust**(`kernel-rs/`,M1-R 已落地:套件 81/81 + 差分对拍 81/81);
-  Python 版(`kernel/`)保留为**语义参考实现**(差分对拍的一边,不退役);**仍然没有 HTTP 服务**(按设计关闭);
-  ⇒ **现在的下一步 = M2 批量**,路线见 [`../docs/design/implementation-plan.md`](../docs/design/implementation-plan.md);
+- 项目根:`/data/wyc/for_docker/simspace`;容器内:`/opt/simspace/{viewer,prompts,docs,kernel-rs,conformance}`(除 viewer 外热挂载);
+- ✅ **正式内核 = Rust**(`kernel-rs/`;M2-C 之后**仓库里只剩 Rust** —— 内核 · 验收套件 · 跑测器 · 用例生成器全是 Rust);
+  ⚠ **Python 版(`kernel/`)已于 2026-10-23 删除** ⇒ **差分对拍随之退役**(没有第二套实现了)⇒ 它的位置由**快照层**接管:
+  套件 **100 个用例** + 快照 **100 个** + **Rust 单元测试 35 条**;**仍然没有 HTTP 服务**(按设计关闭);
+  ⇒ **现在的下一步 = M3 切分器**,路线见 [`../docs/design/implementation-plan.md`](../docs/design/implementation-plan.md);
   M1-R 的续做交接单见 [`handoff-m1r-rust.md`](./handoff-m1r-rust.md);
 - 宿主机现成工具链:`gcc/g++ 11.4`、`python3 3.10`、**`rustc/cargo 1.99.1`**(rustup 装的,`~/.cargo/bin`;
   走 TUNA 镜像,直连 static.rust-lang.org 会超时);版本**钉死**在 `kernel-rs/rust-toolchain.toml`;

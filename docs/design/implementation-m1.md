@@ -35,9 +35,9 @@ python3 -m kernel --steps 3 --max-steps 1   # 预算耗尽 ⇒ 截断、结论"�
 
 | 目录 | 装什么 |
 |---|---|
-| [`../../kernel/`](../../kernel/) | 内核实现(14 个模块,纯标准库) |
-| [`../../tests/`](../../tests/) | 证伪测试(8 个文件 + 公共件 + 运行器) |
-| [`../../kernel/scenario.py`](../../kernel/scenario.py) | M-1 竖切场景的定义 + 外部扩展 |
+| [`../../kernel/`](../../kernel-rs/)(M2-C 后:Python 版已删,现在是 Rust 内核) | 内核实现(14 个模块,纯标准库) |
+| [`../../tests/`](../../kernel-rs/)(M2-C 后:Python 版已删,现在是 Rust 单元测试) | 证伪测试(8 个文件 + 公共件 + 运行器) |
+| [`../../kernel/scenario.py`](../../kernel-rs/src/scenario.rs)(M2-C 后搬到 Rust) | M-1 竖切场景的定义 + 外部扩展 |
 
 ---
 

@@ -23,7 +23,7 @@
 | **批量台账探针 `ledger`**(行 / 未判到项 / 预算消耗 / 记录) | `kernel/records.py` · `kernel-rs/src/records.rs` | ✅ |
 | **验收套件**:81 → **100 个用例**(M2 新增 20 个) | [`conformance/`](../../conformance/) | ✅ 对 Python 参考实现 **100/100** |
 | **差分对拍** | `python3 conformance/run.py --diff python_ref rust_kernel` | ✅ **100/100 完全一致** |
-| **单元测试**:114 → **135 条**(M2 新增 21 条) | [`tests/`](../../tests/) | ✅ 全绿 |
+| **单元测试**:114 → **135 条**(M2 新增 21 条) | [`tests/`](../../kernel-rs/)(M2-C 后只剩 Rust 单元测试)| ✅ 全绿 |
 | **常设检查**:有错误信封的用例 ⇒ **整个 `error` 对象逐字段钉住** | `conformance/run.py` · `conformance/tools/gen_cases.py` | ✅(补上上一轮的盲区) |
 | **只量子步循环的性能探针 `hot_loop`**(固定开销与算法成本分开报) | `kernel/envelope.py` · `kernel-rs/src/envelope.rs` | ✅ |
 
@@ -444,3 +444,16 @@ python3 tests/run_tests.py
 # 6) 一键自检(以上全做 + 文档一致性)
 python3 docs/design/selfcheck.py
 ```
+
+---
+
+## §12 M2-C 之后(2026-10-23)
+
+- **差分对拍已退役**:Python 语义参考实现(`kernel/`)随 M2-C **删掉了** ⇒ **没有第二套实现**了 —— 少了一个能发现"你也这样算错了"的第二意见,**这是真的损失**。
+- **它的位置由快照层接管**:`conformance/snapshots/` **100 个快照** = 每个用例的**完整信封**(逐字段的金标 + **人工评审**;易变量豁免)。
+- ⚠ **本文件里的 100/100 差分数字是当时的实测**:那一轮两套实现还在;**现在没有差分了** —— 这里的数字只作**当时**的记录。
+- **产品语义没变**:内核产出的信封与清理前逐字段相同(跳过易变量后 0 差异)。
+- **现在怎么跑**:`cargo build --release --manifest-path kernel-rs/Cargo.toml` ⇒ `./kernel-rs/target/release/conformance`(套件 + 快照比对)· `cargo test`(Rust 单元测试 35 条)。
+  ⚠ §11 的命令是**当时**的(`python3 conformance/run.py …` 已被 Rust 跑测器取代;旧参数 `--adapter` / `--diff` 现在**明确报错"已移除"**)。
+- 本轮的设计说明与取舍见 [`./cleanup-rust-only.md`](./cleanup-rust-only.md)。
+- ⚠ **正文一个字未改**:文中仍按**当时**的样子写着 `kernel/` · `tests/` · `conformance/run.py` · `conformance/adapters/` · `conformance/tools/gen_cases.py` ⇒ 那些文件**已随 M2-C 删除**(历史在 git 里)。

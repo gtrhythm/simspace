@@ -1,24 +1,25 @@
-# 验收套件(语言中立)—— M1-R 的"尺子"
+# 验收套件(语言中立)—— 唯一的尺子
 
 > **一句话**:用例 = **场景 JSON + 期望**;内核以 `--request/--envelope` 暴露**同一个信封**;
-> **任何实现(Rust 内核 / Python 语义参考实现 / 将来的别的)都必须过同一套件**。
+> **任何实现(现在的 Rust 内核 · 将来的别的)都必须过同一套件**。
 > 依据:[ADR-0040](../../docs/adr/0040-rust-core-and-extension-boundary.md) §4/§5 ·
 > [`docs/design/implementation-spec.md`](../../docs/design/implementation-spec.md)(16 算法 · 16 不变量)·
-> [`docs/design/implementation-m1.md`](../../docs/design/implementation-m1.md)(Python 参考实现的实测账)。
+> [`docs/design/cleanup-rust-only.md`](../../docs/design/cleanup-rust-only.md)(M2-C 纯 Rust 化)。
 
 ---
 
-## §1 为什么先做这个(顺序不能倒)
-
-Rust 版是**重写**。重写没有尺子 = 边写边改语义(上一轮设计失败的老毛病)。
-⇒ **先中立化,再写 Rust**。
+## §1 三层基线(现在的样子)
 
 | 层 | 是什么 | 谁维护 | 什么时候退役 |
 |---|---|---|---|
-| **验收套件(本目录)** | 黑盒 · 语言中立 · **权威层** | 两边都过 | 长期 |
-| **Python 参考实现(`kernel/`)** | 白盒 · **语义参考实现** | 只做差分对拍的一边 | Rust 版过套件后退役 |
+| **验收套件(本目录)** | 黑盒 · 语言中立 · **权威层** | 唯一的实现也必须过 | 长期 |
+| **快照层**(`snapshots/`) | 逐字段的**金标** —— 把套件没覆盖的字段也钉住 | 改语义时**显式**重写 + **人工评审** | 长期 |
+| **Rust 单元测试**(`kernel-rs/`) | 白盒(7 条) + 纯函数边界用例 | `cargo test` | 长期 |
 
-> ⚠ **不许删 Python 版**(提示词 §7)。它是差分对拍的一边。
+> ⚠ **差分对拍已退役**(M2-C,2026-10-23):Python 语义参考实现删掉了 ⇒ **没有第二套实现**了。
+> 这是**真的损失** —— 少了一个能发现"你也这样算错了"的第二意见。
+> 补偿手段 = 快照层 + 人工评审 + 期望逐字段钉死(含错误明细)。
+> ⇒ **语义变更的流程变了**:改期望 + 改快照 + **在提交里写清理由**。
 
 ---
 
@@ -28,11 +29,14 @@ Rust 版是**重写**。重写没有尺子 = 边写边改语义(上一轮设计�
 |---|---|
 | [`envelope.md`](./envelope.md) | **信封契约**:请求格式 · 信封格式 · 探针 · 数值与哈希口径 |
 | [`fixtures.md`](./fixtures.md) | **夹具扩展库规格**:`conf-v1` 的 id / 版本 / 语义 / **精确数值**(规格的一部分,不是测试的私货) |
-| [`cases/*.json`](./cases/) | **用例集**:场景 + 期望 |
-| [`run.py`](./run.py) | **跑测器**:加载用例 → 调适配器 → 逐条比对 → 报告 |
-| [`adapters/`](./adapters/) | **适配器**:怎么把请求交给某个实现(Python 参考实现 / Rust 二进制) |
-| [`tools/gen_cases.py`](./tools/gen_cases.py) | 用例生成器(**开发工具**;生成后的 JSON 是冻结产物) |
-| [`tools/traceability.md`](./tools/traceability.md) | **114 条 Python 单元测试 → 用例** 的逐条对照表 |
+| [`cases/*.json`](./cases/) | **用例集**:场景 + 期望(100 个) |
+| [`snapshots/*.json`](./snapshots/) | **快照层**:每个用例的**完整信封**(逐字段的金标) |
+| [`../kernel-rs/src/bin/conformance.rs`](../kernel-rs/src/bin/conformance.rs) | **跑测器**(Rust):加载用例 → 跑内核 → 逐条比对 → 报快照差异 → 报告 |
+| [`../kernel-rs/src/bin/gen_cases.rs`](../kernel-rs/src/bin/gen_cases.rs) | 用例生成器(**开发工具**;生成后的 JSON 是冻结产物) |
+| [`tools/traceability.md`](./tools/traceability.md) | **白盒/单元测试 → 用例** 的逐条对照表 |
+
+> 跑测器与生成器**也在 `kernel-rs` 这个 crate 里** —— 理由:内核**零第三方依赖**(ADR-0040),
+> 工具链跟着同一条纪律走 ⇒ 仓库里**没有一个第三方依赖**,也没有一个 Python 实现。
 
 ---
 
@@ -41,25 +45,34 @@ Rust 版是**重写**。重写没有尺子 = 边写边改语义(上一轮设计�
 ```bash
 cd simspace
 
-# 对 Python 参考实现跑(自证:它现在就是尺子)
-python3 conformance/run.py --adapter python_ref
-
-# 对 Rust 内核跑
+# 编内核(跑测器调的是这个二进制)
 cargo build --release --manifest-path kernel-rs/Cargo.toml
-python3 conformance/run.py --adapter rust_kernel
 
-# 差分对拍:同一场景,两套实现逐字段比对(不一致 = 语义漂移)
-python3 conformance/run.py --diff python_ref rust_kernel
+# 跑全套件(默认就是 Rust 内核 —— 没有"选适配器"这一步了)
+./kernel-rs/target/release/conformance
 
 # 只跑一个用例 / 看细节
-python3 conformance/run.py --adapter python_ref --case m1-20-faces
-python3 conformance/run.py --adapter python_ref --verbose
+./kernel-rs/target/release/conformance --case m1-20-faces
+./kernel-rs/target/release/conformance --verbose
+
+# 机读报告
+./kernel-rs/target/release/conformance --json
+
+# 只列用例
+./kernel-rs/target/release/conformance --list
+
+# 改了语义 ⇒ 显式重写快照(**然后必须人工评审**)
+./kernel-rs/target/release/conformance --update-snapshots
 ```
 
 | 退出码 | 含义 |
 |---|---|
 | 0 | 全绿 |
-| 1 | 有用例没过(**或**差分对拍发现漂移) |
+| 1 | 有用例没过(**或**与快照不一致) |
+| 2 | 命令行用错了(例如已被移除的 `--adapter` / `--diff`) |
+
+> ⚠ **旧的 `--adapter` / `--diff` 已移除**(只剩一套实现)⇒ 旧命令**明确报错**"已移除",
+> 不是静默消失(见 [`../../docs/design/cleanup-rust-only.md`](../../docs/design/cleanup-rust-only.md) 铁律 6)。
 
 ---
 
@@ -73,7 +86,7 @@ python3 conformance/run.py --adapter python_ref --verbose
     "acceptance": ["M-1/1"],
     "promise": [3, 7],
     "invariant": [6, 7, 8],
-    "unit_tests": ["tests/test_m1.py::M1VerticalSliceTest::test_twenty_faces_give_exactly_twenty_records"]
+    "unit_tests": ["kernel-rs/src/records.rs::tests::record_has_exactly_four_slots"]
   },
   "request": { "...": "见 envelope.md §2" },
   "expect": { "...": "见下面 §5" }
@@ -83,7 +96,9 @@ python3 conformance/run.py --adapter python_ref --verbose
 * `covers.acceptance` —— T2 的六条验收口径编号;
 * `covers.promise` —— `implementation-plan.md` §5 的 10 条承诺编号;
 * `covers.invariant` —— `implementation-spec.md` §5 的 16 条不变量编号;
-* `covers.unit_tests` —— 对应的 Python 单元测试(逐条对照表见 `tools/traceability.md`)。
+* `covers.unit_tests` —— 对应的 Rust 单元测试(逐条对照表见 `tools/traceability.md`)。
+
+> ⚠ **用例文件不许手改** —— 用生成器重新生成:`cargo run --release --manifest-path kernel-rs/Cargo.toml --bin gen_cases`。
 
 ---
 
@@ -111,14 +126,28 @@ python3 conformance/run.py --adapter python_ref --verbose
 | `{"$matches": "regex"}` | 字符串正则匹配 |
 | `{"$any_of": [...]}` | 实际值 ∈ 列表 |
 
-> **为什么数字逐位比**:两套实现做的是同样的 IEEE-754 运算 ⇒ 结果必须逐位相同;
-> 差一个 ulp 就是**语义漂移**,必须查清(提示词 T3:差分对拍"比跑通值钱得多")。
+> **为什么数字逐位比**:做的是同样的 IEEE-754 运算 ⇒ 结果必须逐位相同;
+> 差一个 ulp 就是**语义漂移**,必须查清。
+>
+> ⚠ **子集匹配有个洞**:信封里**没被期望覆盖**的字段变了不会红 ⇒ **快照层**堵这个洞(见 §5.1)。
+
+### §5.1 快照层(逐字段的金标)
+
+| 项 | 是什么 |
+|---|---|
+| 文件 | `conformance/snapshots/<用例 id>.json` = 该用例的**完整信封**(规范化 · 键按码点升序 · 漂亮打印) |
+| 比什么 | **整个信封**逐字段比 —— 不是只比期望写到的那些键 |
+| 豁免 | **易变量**(`VOLATILE_PATHS`:墙钟耗时 · 性能探针 · 台账里的 `wall_seconds`)—— 语义无关 |
+| 缺快照 | 用例**判失败**(不许静默放过) |
+| 重写 | `--update-snapshots`(**显式**;改语义时人工跑一次)⇒ **必须人工评审** |
+
+> ⚠ **快照会把当前的 bug 也冻进去** ⇒ 写完**必须人工评审**(分类/位置/原因/建议/细节都要看)。
 
 ---
 
 ## §6 覆盖矩阵
 
-> 分组口径 = **用例生成器**(`tools/gen_cases.py`)的段落;数字**逐个对得上**,合计 100。
+> 分组口径 = **用例生成器**(`../kernel-rs/src/bin/gen_cases.rs`)的段落;数字**逐个对得上**,合计 100。
 
 | 组 | 用例数 | 覆盖 |
 |---|---|---|
@@ -129,7 +158,7 @@ python3 conformance/run.py --adapter python_ref --verbose
 | 产物与摘要 | **6** | 出处(换参数必不同 / 同参数必相同)· 判定不改状态 · 未求值判据 · 未知目标 · 对照表补齐 |
 | **应用场景**(非 M-1 专用) | **3** | 仓储货位断电轮转(作用域冻结 + 一步延迟)· 三脚架三腿落地(**复用 M-1 行为库**,拓扑从匹配换成星形)· 一条腿没坐实 ⇒ **只有那 1 条**不成立 |
 | 归属键对不上 | **1** | 成员对作用域里写成员级量 ⇒ 结构化错误(**明细也逐字一致**) |
-| 性能 | **2** | 每成员每步的纳秒预算 + 10⁴/10⁶ 成员推算(**Rust 强制**;Python 参考实现只报数)· **只量子步循环**的探针(固定开销与算法成本分开报) |
+| 性能 | **2** | 每成员每步的纳秒预算 + 10⁴/10⁶ 成员推算 · **只量子步循环**的探针(固定开销与算法成本分开报) |
 | **M2:批量与参数覆盖** | **17** | 装载期覆盖(生效 · 进出处 · 属性仍然只读 · 四类装载期报错)· 批量台账(行数 · 未判到单列 · **不给总判断** · 逐行可复核)· 变体 id 必填 |
 | **合计** | **100** | |
 
@@ -148,12 +177,14 @@ python3 conformance/run.py --adapter python_ref --verbose
 
 ## §8 纪律
 
-1. **用例与语言无关** —— 用例里只有 JSON;跑测器只有 Python;适配器只有"怎么把请求交给某个实现"。
-2. **夹具扩展库是规格的一部分** —— `conf-v1` 的语义与**精确数值**写在 [`fixtures.md`](./fixtures.md);两边各实现一份。
+1. **用例与语言无关** —— 用例里只有 JSON;**内核**是 Rust;跑测器也是 Rust(工具链跟着内核同一条纪律走)。
+2. **夹具扩展库是规格的一部分** —— `conf-v1` 的语义与**精确数值**写在 [`fixtures.md`](./fixtures.md);
+   实现(`kernel-rs/src/fixtures.rs`)**照规格写**,规格要改 ⇒ 规格先改。
 3. **每条结论配一个能证伪它的用例** —— 写法是"**若 X 不成立则测试失败**",不是"跑通即过"。
-4. **不许在 Rust 版里顺手改语义** —— 发现参考实现有 bug ⇒ 记下来,先与规格对齐,再改(两边一起改,并在 `implementation-r1.md` 记一笔)。
+4. **不许顺手改语义** —— 发现问题 ⇒ 记下来,先与规格对齐,再改(改期望 + 改快照 + **在提交里写清理由**)。
 5. **性能不放水** —— 预算写死在 ADR-0040;达不到就**报差距**,不改目标
    (跑测器把差距**单列一节**(`GAP`)报告,不把用例判成通过了事)。
+6. **快照要人工评审** —— 快照会把 bug 一起冻进去 ⇒ `--update-snapshots` 之后**必须看**。
 
 ---
 
@@ -161,19 +192,20 @@ python3 conformance/run.py --adapter python_ref --verbose
 
 | 检查 | 结果 |
 |---|---|
-| 套件对 **Python 参考实现** | ✅ **100/100** |
 | 套件对 **Rust 内核**(`kernel-rs/`) | ✅ **100/100**(外加一条**性能差距**单独报告) |
-| **差分对拍**(逐字段比信封) | ✅ **100/100 完全一致** |
-| Python 单元测试(`tests/`) | ✅ 135/135 |
+| **快照比对**(逐字段比整个信封) | ✅ **100/100 一致** |
+| Rust 单元测试(`cargo test`) | ✅ **35 条**(lib 29 + 跑测器 6) |
 | 设计自检(`docs/design/selfcheck.py`) | ✅ 见 `docs/design/overview.md` |
+| ~~套件对 Python 参考实现~~ | ⛔ **已退役**(M2-C):Python 实现删掉了 |
+| ~~差分对拍~~ | ⛔ **已退役**(M2-C):只剩一套实现 ⇒ 没有第二意见了 |
 
-> **本轮(M2)新加的一条常设检查**:用例的信封里**有错误** ⇒ 期望里必须**整个 `error` 对象
+> **常设检查**:用例的信封里**有错误** ⇒ 期望里必须**整个 `error` 对象
 > 逐字段**都被钉住(分类/码/位置/原因/见证点/建议/细节),而且**严格相等**。
 > (上一轮的盲区:只断言 `error.code` ⇒ 明细改了也没人发现。)
 
 **性能差距**(目标 ≤ 200 ns/成员/步,ADR-0040):Rust 实测 ≈ **6.3–9.4 µs/成员/步**
-(100–10 000 成员;小场景对机器噪声敏感 —— 同一份代码重复实测的抖动区间是 **6.8–12.9 µs**;
-比 Python 参考实现快 ≈ **50–92×**),**还差约 35–65×** —— 差距照实记录,
+(100–10 000 成员;小场景对机器噪声敏感 —— 同一份代码重复实测的抖动区间是 **6.8–12.9 µs**),
+**还差约 35–65×** —— 差距照实记录,
 分析、规模扫描与下一步见 [`../docs/design/implementation-r1.md`](../docs/design/implementation-r1.md) §6
 与 [`../docs/design/implementation-m2.md`](../docs/design/implementation-m2.md) §6。
 

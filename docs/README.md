@@ -31,8 +31,9 @@
 | [`archive/design-2026-10/`](./archive/design-2026-10/) | **上一轮(被取代的框架)的全部**:设计、调研、ADR、**旧内核的实测证据** | 🗄 归档(可整体删,见 ROADMAP D-1) |
 | `verification/`(旧) | → 已并入 `archive/design-2026-10/verification/` | 🗄 归档 |
 
-> **新内核的回归基线目录尚未建立** —— 旧证据的模型格式(`simspace/model@1`)与新设计(五段定义)不兼容,不能直接复用。
-> 怎么重建见 [`design/implementation-plan.md`](./design/implementation-plan.md) §6。
+> **回归基线已就位(2026-10-23,M2-C 纯 Rust 化)** —— **三层基线**:①**语言中立的验收套件** `conformance/cases/` **100 个用例**(黑盒的权威层)②**快照层** `conformance/snapshots/` **100 个快照**(逐字段的金标 + 人工评审)③**Rust 单元测试 35 条** `kernel-rs/`(白盒)。
+> ⚠ **差分对拍已退役**:Python 参考实现删掉了 ⇒ **没有第二套实现**了 ⇒ 语义变更必须走"**改期望 + 改快照 + 写理由**"的流程。
+> 怎么跑见 [`design/implementation-plan.md`](./design/implementation-plan.md) §9。
 
 ### 目录树
 
@@ -57,7 +58,7 @@ simspace/
 │   └── archive/             ← 上一轮(被取代的框架)的全部
 │       └── design-2026-10/  ←   设计 / 调研 / ADR / 旧实测证据
 ├── prompts/
-│   ├── design/              ← 活提示词(当前为空;下一轮 O 组待写)
+│   ├── design/              ← 活提示词(纯 Rust 化那份已消费;下一轮 M3 并行待写)
 │   └── archive/             ← 已消费的提示词
 ├── viewer/                     ← 容器前端资产(保留)
 └── ...
@@ -102,10 +103,10 @@ SPACE.md(第一性)  ──┬──▶ REQUIREMENTS.md(要什么)  ──┐
 | | 内容 |
 |---|---|
 | **输入** | `docs/SPACE.md` + `docs/CASES.md` + `docs/REQUIREMENTS.md` §11–§13 + `docs/design/`(现行设计) |
-| **过程** | **M0 规格 → M1 竖切 → M2 批量 → M3 并行 → M4 复核 → M5 跨机**(见 [`design/implementation-plan.md`](./design/implementation-plan.md)) |
+| **过程** | **M0 规格 → M1 竖切 → M2 批量 →(M2-C 纯 Rust 化)→ M3 并行 → M4 复核 → M5 跨机**(见 [`design/implementation-plan.md`](./design/implementation-plan.md)) |
 | **产出** | 可跑的内核 + 新回归基线 + 每次里程碑回填"实测 vs 设计承诺" |
-| **状态** | ✅ **设计已定(两轮)· M1-R(Rust 内核竖切)与 M2(批量台账)都已落成** —— 语义全部保留(四槽格式 · 16 条不变量 · 能力式供给 · 逐对象判定 · **参数覆盖在装载期** · **批量台账是索引不是总判断**);正式内核 = **Rust**([ADR-0040](./adr/0040-rust-core-and-extension-boundary.md)),Python 版**保留**为语义参考实现(差分对拍的一边);下一步 **M3 切分器** |
-| **当前提示词** | ★ [`../prompts/design/implementation-m2-batch.md`](../prompts/design/implementation-m2-batch.md) —— **实现 M2(批量台账)**:参数覆盖在**装载期**生成新定义 ⇒ 一批变体各跑各的 ⇒ 批量台账((变体 × 作用对象) → 记录引用 + 未判到项 + 预算消耗;**是索引,不是总判断**) |
+| **状态** | ✅ **设计已定(两轮)· M1-R(Rust 内核竖切)· M2(批量台账)· M2-C(纯 Rust 化)都已落成** —— 语义全部保留(四槽格式 · 16 条不变量 · 能力式供给 · 逐对象判定 · **参数覆盖在装载期** · **批量台账是索引不是总判断**);正式内核 = **Rust**([ADR-0040](./adr/0040-rust-core-and-extension-boundary.md));**仓库里只剩 Rust**(Python 参考实现与**差分对拍已退役** —— 见 [`design/cleanup-rust-only.md`](./design/cleanup-rust-only.md))⇒ 差分对拍的位置由**快照层**接管;下一步 **M3 切分器** |
+| **当前提示词** | ★ **当前没有待投喂的提示词** —— 刚消费掉的那份是 [`../prompts/design/cleanup-rust-only.md`](../prompts/design/cleanup-rust-only.md)(**纯 Rust 化**:内核 · 验收套件 · 跑测器 · 生成器全是 Rust),产出在 [`design/cleanup-rust-only.md`](./design/cleanup-rust-only.md);**下一轮(M3 并行)的提示词待写** |
 | **再往后的提示词** | 待写(M2 之后是 **M3 并行/切分** / M4 复核 / M5 跨机)· 更远:O 组(检查层 / 量纲 / 承诺对账 / 过拟合可见性)—— 放 [`../prompts/design/`](../prompts/design/README.md) |
 
 ---

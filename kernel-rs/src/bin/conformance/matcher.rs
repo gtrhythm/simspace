@@ -217,10 +217,6 @@ pub fn type_name(value: &Json) -> &'static str {
     }
 }
 
-fn is_number(value: &Json) -> bool {
-    matches!(value, Json::Int(_) | Json::Num(_))
-}
-
 /// 数值口径(Python 里 `bool` 也是 `int` ⇒ `$gte`/`$lte` 对布尔按数看)。
 fn as_number(value: &Json) -> Option<f64> {
     match value {

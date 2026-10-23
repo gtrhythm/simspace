@@ -117,9 +117,9 @@
 | **用例集** | [`conformance/cases/*.json`](../../conformance/cases/) | 81 个用例;每个 = 场景 + 期望 + **覆盖标注** |
 | **信封契约** | [`conformance/envelope.md`](../../conformance/envelope.md) | 请求格式 · 信封格式 · 探针 · **数值与哈希口径** |
 | **夹具扩展库规格** | [`conformance/fixtures.md`](../../conformance/fixtures.md) | `conf-v1` 的 id / 版本 / 语义 / **精确数值** —— **是规格的一部分** |
-| **跑测器** | [`conformance/run.py`](../../conformance/run.py) | 期望匹配器 · 差分对拍 · 性能差距单独报告 |
-| **适配器** | [`conformance/adapters/`](../../conformance/adapters/) | `python_ref`(进程内)· `rust_kernel`(子进程) |
-| **用例生成器** | [`conformance/tools/gen_cases.py`](../../conformance/tools/gen_cases.py) | 开发工具;**生成后的 JSON 是冻结产物** |
+| **跑测器** | [`conformance/run.py`](../../kernel-rs/src/bin/conformance.rs)(M2-C 后搬到 Rust)| 期望匹配器 · 差分对拍 · 性能差距单独报告 |
+| **适配器** | [`conformance/adapters/`](../../docs/design/cleanup-rust-only.md)(M2-C 后已退役)| `python_ref`(进程内)· `rust_kernel`(子进程) |
+| **用例生成器** | [`conformance/tools/gen_cases.py`](../../kernel-rs/src/bin/gen_cases.rs)(M2-C 后搬到 Rust)| 开发工具;**生成后的 JSON 是冻结产物** |
 
 ### 3.1 为什么"夹具扩展库"是规格的一部分
 
@@ -508,3 +508,16 @@ python3 tests/run_tests.py
 # 6) 一键自检(以上全做 + 文档一致性)
 python3 selfcheck.py
 ```
+
+---
+
+## §11 M2-C 之后(2026-10-23)
+
+- **差分对拍已退役**:Python 语义参考实现(`kernel/`)随 M2-C **删掉了** ⇒ **没有第二套实现**了 —— 少了一个能发现"你也这样算错了"的第二意见,**这是真的损失**。
+- **它的位置由快照层接管**:`conformance/snapshots/` 逐个用例存**完整信封**,跑测器**逐字段**比(易变量豁免),改语义时 `--update-snapshots` 显式重写 + **人工评审**。
+- ⚠ **本文件里的 81/81 差分数字是当时的实测**:那一轮两套实现还在;**现在没有差分了** —— 这里的数字只作**当时**的记录。
+- **产品语义没变**:内核产出的信封与清理前逐字段相同(跳过易变量后 0 差异)。
+- **现在怎么跑**:`cargo build --release --manifest-path kernel-rs/Cargo.toml` ⇒ `./kernel-rs/target/release/conformance`(套件 + 快照比对)· `cargo test`(Rust 单元测试 35 条)。
+  ⚠ §10 的命令是**当时**的(`python3 conformance/run.py …` 已被 Rust 跑测器取代;旧参数 `--adapter` / `--diff` 现在**明确报错"已移除"**)。
+- 本轮的设计说明与取舍见 [`./cleanup-rust-only.md`](./cleanup-rust-only.md)。
+- ⚠ **正文一个字未改**:文中仍按**当时**的样子写着 `kernel/` · `tests/` · `conformance/run.py` · `conformance/adapters/` · `conformance/tools/gen_cases.py` ⇒ 那些文件**已随 M2-C 删除**(历史在 git 里)。

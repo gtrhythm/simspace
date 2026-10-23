@@ -12,6 +12,7 @@
 | **想搞懂这系统** | [`overview.md`](./overview.md)(总览)→ [`handbook.md`](./handbook.md)(场景手册) |
 | **想知道"我的场景能不能做"** | [`handbook.md`](./handbook.md)§4 场景总表 → §5 硬代价 → §6 不支持 → §8 没讨论的 |
 | **要动手写内核** | [`implementation-plan.md`](./implementation-plan.md)(路线与判据)→ [`implementation-spec.md`](./implementation-spec.md)(效果+算法)→ [`system-anatomy.md`](./system-anatomy.md)(表示+接口+限制)→ [`../adr/`](../adr/README.md) |
+| **想知道"为什么仓库里没有 Python 了"** | [`cleanup-rust-only.md`](./cleanup-rust-only.md)(为什么删 · 怎么删 · 闸门是什么 · **差分对拍退役**的取舍)→ [`conformance/README.md`](../../conformance/README.md)(现在的三层基线) |
 | **要复核一条结论** | [`handbook.md`](./handbook.md)§9 风险表 → [`round2/scenario-matrix.md`](./round2/scenario-matrix.md)(逐条四行) |
 | **要追溯"为什么这么定"** | [`round2/design-notes.md`](./round2/design-notes.md)(P0→P4)· [`round2/decision-table.md`](./round2/decision-table.md)(S15–S21)· [`../adr/`](../adr/README.md) |
 
@@ -25,9 +26,9 @@
 | [`implementation-spec.md`](./implementation-spec.md) | **可施工规格(M0)**:预期实现的效果 → 分层与模块 → 六类的字段 → **16 个核心算法**(步骤/不变量/复杂度/失败模式)→ 16 条不变量 → 性能热点 → 可追溯表 | 实现者 | 现行 |
 | [`system-anatomy.md`](./system-anatomy.md) | **系统解剖**:Space/Run 分离 → 空间容器的表示/范围/四条硬限制 → 五段定义的字段 → 接口(三个动作 + 扩展 ABI)→ 状态/时间/并行/证据各层怎么存 → 大层次总表 + 限制总表 | 实现者 | 现行 |
 | [`implementation-m1.md`](./implementation-m1.md) | **M1 竖切的实现说明**:T0 三个决定(语言/数值与单位/状态布局)→ T1.1–T1.9 落在哪个模块 → T2 六条验收口径 → T3 十条承诺的可验/不可验 → 16 条不变量自查 → 与设计是否一致 | 实现者 / 复核者 | 现行 |
-| [`implementation-r1.md`](./implementation-r1.md) | **M1-R(Rust 内核竖切)的实现说明**:T0 三个落地决定(工具链进容器 / C ABI 的形状 / 数值与状态布局)→ **语言中立验收套件**怎么中立化 → Rust 内核的模块与关键选择 → **差分对拍 81/81** → **性能实测与差距**(不放水)→ 与 ADR-0040 的逐条对齐 → 没做的部分 | 实现者 / 复核者 | 现行 |
-| [`implementation-m2.md`](./implementation-m2.md) | **M2(批量台账)的实现说明**:T0 三个落地决定(覆盖怎么写 / 台账长什么样 / 变体要不要一起跑)+ 第四个(增量装载)→ **装载期参数覆盖**(只改属性值 ⇒ 新 Space ⇒ 依赖图共享)→ **批量运行 + 批量台账**(索引不是总判断 · 未判到 ≠ 不成立)→ 100 个用例 · 135 条单元测试 → **差分对拍 100/100** → **性能实测**(整步 / 只量子步 / 每变体成本)→ 16 条不变量逐条 | 实现者 / 复核者 | 现行 |
-| [`cleanup-rust-only.md`](./cleanup-rust-only.md) | **纯 Rust 化:清理计划**(D1 跑测器也改 Rust · D2 提交后直接删):删掉 Python 前**必须先做的三件事**(快照层替代差分对拍 · 白盒移植到 Rust · 生成器移植到 Rust)→ **九步执行**(每步一道闸门;分 M2-C1「加网」/ M2-C2「删实现」两个里程碑)→ 删完之后**验证能力的变化**(诚实表)→ 明确不做 → 风险与对策 → 文档回填清单 | 实现者 / 复核者 | 现行 |
+| [`implementation-r1.md`](./implementation-r1.md) | **M1-R(Rust 内核竖切)的实现说明**:T0 三个落地决定(工具链进容器 / C ABI 的形状 / 数值与状态布局)→ **语言中立验收套件**怎么中立化 → Rust 内核的模块与关键选择 → **差分对拍 81/81**(⚠ **差分对拍已于 2026-10-23 退役**;文末 §11 有交代)→ **性能实测与差距**(不放水)→ 与 ADR-0040 的逐条对齐 → 没做的部分 | 实现者 / 复核者 | 现行 |
+| [`implementation-m2.md`](./implementation-m2.md) | **M2(批量台账)的实现说明**:T0 三个落地决定(覆盖怎么写 / 台账长什么样 / 变体要不要一起跑)+ 第四个(增量装载)→ **装载期参数覆盖**(只改属性值 ⇒ 新 Space ⇒ 依赖图共享)→ **批量运行 + 批量台账**(索引不是总判断 · 未判到 ≠ 不成立)→ 100 个用例 · 135 条单元测试(白盒;⚠ **已随 Python 实现删除** ⇒ 现为 **Rust 单元测试 35 条**)→ **差分对拍 100/100**(⚠ **差分对拍已于 2026-10-23 退役**;文末 §12 有交代)→ **性能实测**(整步 / 只量子步 / 每变体成本)→ 16 条不变量逐条 | 实现者 / 复核者 | 现行 |
+| [`cleanup-rust-only.md`](./cleanup-rust-only.md) | **纯 Rust 化(M2-C)的设计说明**:为什么删 Python · 怎么删(删之前**必须先做的三件事**:快照层替代差分对拍 · 白盒移植到 Rust · 生成器移植到 Rust)→ **九步执行**(每步一道闸门;分 M2-C1「加网」/ M2-C2「删实现」两个里程碑)→ 删完之后**验证能力的变化**(诚实表)→ 明确不做 → 风险与对策 → 文档回填清单 | 实现者 / 复核者 | 现行 |
 | [`design-notes.md`](./design-notes.md) | **第 1 轮**的设计推演过程(P0→P4) | 追溯者 | 现行 |
 | [`decision-table.md`](./decision-table.md) | **第 1 轮**的骨架答案 S1–S14 + 修订 A1–A16(**§2.2 已追加 A17–A23**) | 追溯者 / 实现者 | 现行 |
 | [`scenario-matrix.md`](./scenario-matrix.md) | **第 1 轮** 38 条场景的四行裁决 | 追溯者 | 现行 |
