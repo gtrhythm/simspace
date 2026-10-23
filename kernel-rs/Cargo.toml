@@ -1,0 +1,20 @@
+[package]
+name = "simspace-kernel"
+version = "0.1.0-m1r"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace 内核(Rust)—— M1-R 竖切:语义参考实现的 Rust 重写"
+license = "MIT"
+
+# 内核**零第三方依赖**(ADR-0040:不用 numpy/torch/pydantic 之类做内核依赖)。
+[dependencies]
+
+[[bin]]
+name = "simspace-kernel"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"

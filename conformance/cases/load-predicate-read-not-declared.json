@@ -1,0 +1,195 @@
+{
+  "id": "load-predicate-read-not-declared",
+  "title": "谓词读了没声明的量 ⇒ 装载期报错",
+  "covers": {
+    "invariant": [
+      3
+    ],
+    "unit_tests": [
+      "tests/test_step.py::StepTest::test_predicate_cannot_read_undeclared_quantity"
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "setter",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "secret",
+                "mode": "member"
+              },
+              "value": 1
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "slot_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    }
+  },
+  "expect": {
+    "status": "invalid",
+    "exit_code": 2,
+    "error": {
+      "category": "definition",
+      "code": "PREDICATE_READ_NOT_DECLARED",
+      "location": "functions/setter/scope/predicate",
+      "reason": "作用域谓词读了没声明的量:secret@member",
+      "witness": null,
+      "suggestion": "谓词读的量必须写进函数的读集",
+      "detail": {
+        "quantity": "secret@member"
+      }
+    }
+  }
+}

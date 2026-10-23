@@ -1,0 +1,1038 @@
+{
+  "id": "m2-override-bad-key",
+  "title": "覆盖键写错(缺归属模式) ⇒ 装载期报错(不许自造语法)",
+  "covers": {
+    "invariant": [
+      15
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "plate_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "flange",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.1,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_01",
+                  "bolt_01"
+                ],
+                "id": "face_01"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "bolt_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "bolt"
+          ],
+          "bounds": {
+            "center": [
+              0.1,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "plate_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "flange",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_02",
+                  "bolt_02"
+                ],
+                "id": "face_02"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "bolt_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "bolt"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "plate_03",
+          "pose": {
+            "position": [
+              0.30000000000000004,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "flange",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.30000000000000004,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "plate_03",
+                  "bolt_03"
+                ],
+                "id": "face_03"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "bolt_03",
+          "pose": {
+            "position": [
+              0.30000000000000004,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "bolt"
+          ],
+          "bounds": {
+            "center": [
+              0.30000000000000004,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "asm.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "seat_shift",
+          "impl": {
+            "id": "asm.seat_shift",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "stiffness",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "preload",
+          "impl": {
+            "id": "asm.preload",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "nominal_gap",
+              "mode": "pair"
+            },
+            {
+              "name": "stiffness",
+              "mode": "member"
+            },
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.01,
+            "reason": "预紧需要更细的子步"
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "contact_eval",
+          "impl": {
+            "id": "asm.contact_eval",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_limit",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "contact_state",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_area",
+              "mode": "pair"
+            },
+            {
+              "name": "normal_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "friction",
+          "impl": {
+            "id": "asm.friction",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "contact_state",
+              "mode": "pair"
+            },
+            {
+              "name": "target_friction",
+              "mode": "pair"
+            },
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "friction_coeff",
+              "mode": "pair"
+            },
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "plate_01",
+              "bolt_01"
+            ],
+            "id": "face_01"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "plate_01",
+              "bolt_01"
+            ],
+            "id": "face_01"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "plate_01",
+              "bolt_01"
+            ],
+            "id": "face_01"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "plate_01",
+              "bolt_01"
+            ],
+            "id": "face_01"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "plate_01",
+              "bolt_01"
+            ],
+            "id": "face_01"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "plate_02",
+              "bolt_02"
+            ],
+            "id": "face_02"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "plate_02",
+              "bolt_02"
+            ],
+            "id": "face_02"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "plate_02",
+              "bolt_02"
+            ],
+            "id": "face_02"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "plate_02",
+              "bolt_02"
+            ],
+            "id": "face_02"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "plate_02",
+              "bolt_02"
+            ],
+            "id": "face_02"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "plate_03",
+              "bolt_03"
+            ],
+            "id": "face_03"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "plate_03",
+              "bolt_03"
+            ],
+            "id": "face_03"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "plate_03",
+              "bolt_03"
+            ],
+            "id": "face_03"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "plate_03",
+              "bolt_03"
+            ],
+            "id": "face_03"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "plate_03",
+              "bolt_03"
+            ],
+            "id": "face_03"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "asm.cad",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "gap_within_tolerance",
+          "impl": {
+            "id": "asm.gap_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.0005,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "assembly_frame",
+          "units": {
+            "length": "m",
+            "time": "s",
+            "mass": "kg"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:装配检查"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261022,
+        "parallel": {
+          "units": 1
+        },
+        "contact": {
+          "impl": {
+            "id": "asm.contact",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_limit",
+              "mode": "pair"
+            }
+          ]
+        }
+      }
+    },
+    "steps": 1,
+    "params": {
+      "nominal_gap:face_01": 0.002
+    }
+  },
+  "expect": {
+    "status": "invalid",
+    "exit_code": 2,
+    "error": {
+      "category": "definition",
+      "code": "OVERRIDE_BAD_KEY",
+      "location": "<request>/params",
+      "reason": "覆盖键必须写成 <量名>@<归属模式>:<作用对象标识>:nominal_gap:face_01",
+      "witness": null,
+      "suggestion": "例:nominal_gap@pair:face_03",
+      "detail": {
+        "key": "nominal_gap:face_01"
+      }
+    }
+  }
+}

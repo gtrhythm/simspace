@@ -1,0 +1,194 @@
+{
+  "id": "runtime-undeclared-dimension-marked",
+  "title": "程序内的裸数字 ⇒ 证据里标成『未声明量纲』(SP-28 的另一半)",
+  "covers": {
+    "promise": [
+      10
+    ],
+    "unit_tests": [
+      "tests/test_falsify.py::Promise10DimensionTest::test_bare_number_inside_the_program_is_marked"
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": null,
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": null,
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "setter",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "slot_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "slot_ok",
+      "targets": [
+        "m0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "records_count": 1,
+    "records": [
+      {
+        "key": "m0",
+        "witness": {
+          "dimension": "未声明量纲"
+        }
+      }
+    ]
+  }
+}

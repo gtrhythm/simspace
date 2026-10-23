@@ -1,0 +1,387 @@
+{
+  "id": "app-bay-isolation-rotation",
+  "title": "**应用场景**:仓储货位的断电轮换 —— 内核不是 M-1 专用;同时把 A-4/A-19 顶出来(作用域**步内冻结** + 拓扑变化**一步延迟**)",
+  "covers": {
+    "promise": [
+      3,
+      6
+    ],
+    "invariant": [
+      7,
+      8,
+      10
+    ],
+    "acceptance": [
+      "M-1/6"
+    ]
+  },
+  "request": {
+    "space_id": "bay-rotation",
+    "definition": {
+      "members": [
+        {
+          "id": "bay_01",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "connected": {
+              "dim": null,
+              "value": 1
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          },
+          "groups": [
+            "bay"
+          ]
+        },
+        {
+          "id": "bay_02",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "connected": {
+              "dim": null,
+              "value": 1
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          },
+          "groups": [
+            "bay"
+          ]
+        },
+        {
+          "id": "bay_03",
+          "pose": {
+            "position": [
+              2.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "connected": {
+              "dim": null,
+              "value": 1
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          },
+          "groups": [
+            "bay"
+          ]
+        },
+        {
+          "id": "bay_04",
+          "pose": {
+            "position": [
+              3.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "connected": {
+              "dim": null,
+              "value": 1
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          },
+          "groups": [
+            "bay"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "beat",
+          "impl": {
+            "id": "conf.toggle",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always"
+        },
+        {
+          "id": "claim",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "connected",
+                "mode": "member"
+              },
+              "value": 0
+            }
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "bay_01"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "bay_isolated",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0,
+              "dim": null
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.5,
+            "reason": "检修节拍"
+          },
+          {
+            "from": 1.0,
+            "to": 2.0,
+            "max_step": 0.5,
+            "reason": "检修节拍"
+          },
+          {
+            "from": 2.0,
+            "to": 3.0,
+            "max_step": 0.5,
+            "reason": "检修节拍"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 3,
+    "judge": {
+      "criterion": "bay_isolated",
+      "targets": [
+        "bay_01",
+        "bay_02",
+        "bay_03",
+        "bay_04"
+      ]
+    },
+    "probes": [
+      "state_records",
+      "snapshots"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "time": 1.5,
+    "step": 3,
+    "records_count": 4,
+    "record_slots": [
+      "conclusion",
+      "dependency",
+      "uncovered",
+      "witness"
+    ],
+    "conclusion_counts": {
+      "成立": 4,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "execution_order_functions": [
+      "beat",
+      "claim"
+    ],
+    "event_kinds": [
+      "step_begin",
+      "scope_enter",
+      "step_end",
+      "scope_exit",
+      "step_begin",
+      "scope_enter",
+      "scope_enter",
+      "step_end",
+      "scope_exit",
+      "scope_exit",
+      "step_begin",
+      "scope_enter",
+      "step_end",
+      "scope_exit",
+      "judgement",
+      "judgement",
+      "judgement",
+      "judgement"
+    ],
+    "snapshots_count": 3,
+    "records": [
+      {
+        "key": "bay_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "connected",
+          "mode": "member",
+          "value": 0.0,
+          "threshold": 0.0,
+          "margin": 0.0,
+          "margin_saturated": false,
+          "time": 1.5
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "id": "state-records-addressable-per-quantity",
+  "title": "分片记录**按量可寻址**(逐量交换 / 对账的前提)",
+  "covers": {
+    "promise": [
+      8
+    ],
+    "unit_tests": [
+      "tests/test_state.py::StateStoreTest::test_records_are_addressable_per_quantity",
+      "tests/test_falsify.py::Promise8CommPointTest::test_state_is_addressable_per_quantity"
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "setter",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "slot_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "probes": [
+      "state_records"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "probes": {
+      "state_records": [
+        {
+          "key": "slot@m0",
+          "name": "slot",
+          "mode": "member",
+          "owner": "m0",
+          "owner_kind": "member",
+          "target_id": "m0",
+          "value": 1.0,
+          "dim": "m",
+          "writer": null,
+          "keep": null
+        }
+      ]
+    }
+  }
+}

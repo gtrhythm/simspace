@@ -1,0 +1,190 @@
+{
+  "id": "runtime-write-to-wrong-owner",
+  "title": "成员对作用域里写**成员级**量 ⇒ 归属键对不上 ⇒ 结构化错误(不是崩溃、不是静默;**错误明细也必须逐字一致**)",
+  "covers": {
+    "invariant": [
+      15
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "pair_slot": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "m0",
+                  "m1"
+                ],
+                "id": "p_x"
+              }
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "pair_writer",
+          "impl": {
+            "id": "conf.setter_zero",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "pair_slot",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always"
+        },
+        {
+          "id": "wrong_owner",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1
+  },
+  "expect": {
+    "exit_code": 2,
+    "status": "invalid",
+    "failure_codes": [
+      "QUANTITY_NOT_OWNED"
+    ],
+    "failure_categories": [
+      "definition"
+    ]
+  }
+}

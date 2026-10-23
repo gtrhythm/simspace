@@ -1,0 +1,4 @@
+# 工具链版本**钉死** ⇒ 构建可重复(ADR-0040 §2:内核零第三方依赖,构建不依赖网络)。
+[toolchain]
+channel = "1.99.1"
+profile = "minimal"

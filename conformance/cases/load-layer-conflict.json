@@ -1,0 +1,260 @@
+{
+  "id": "load-layer-conflict",
+  "title": "同层两个行为读写集相交 ⇒ 装载期报错(层内不相交是不变量)",
+  "covers": {
+    "promise": [
+      1
+    ],
+    "invariant": [
+      3
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "x": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "y": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "z": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "x": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "y": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "z": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "fw",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "x",
+              "mode": "member"
+            }
+          ]
+        },
+        {
+          "id": "f1",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "x",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "y",
+              "mode": "member"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "x",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "z",
+              "mode": "member"
+            }
+          ]
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "slot_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "y",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    }
+  },
+  "expect": {
+    "status": "invalid",
+    "exit_code": 2,
+    "error": {
+      "category": "definition",
+      "code": "LAYER_CONFLICT",
+      "location": "functions/f1",
+      "reason": "同层的两个行为读写集相交:f1 与 f2 共有 x@member",
+      "witness": null,
+      "suggestion": null,
+      "detail": {
+        "pair": [
+          "f1",
+          "f2"
+        ],
+        "quantities": [
+          "x@member"
+        ]
+      }
+    }
+  }
+}

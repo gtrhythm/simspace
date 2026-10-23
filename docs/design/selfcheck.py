@@ -447,7 +447,144 @@ for f in active:
     for sec in ("【0. 输入与铁律】", "【6. 完成判据】", "【7. 不要做】"):
         check(f"提示词 {f} 含{sec}", sec in body)
 
-# 11.17 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移)
+# ---------- 12. M1 实现:文档与实现都在位 ----------
+_m1_path = rel(DOCS, "design", "implementation-m1.md")
+check("M1 实现文档存在", os.path.exists(_m1_path))
+if os.path.exists(_m1_path):
+    _m1 = read(_m1_path)
+    check("M1 实现文档含 T0 三个决定", all(k in _m1 for k in ("T0", "语言与目录布局", "数值与单位表示", "状态存储布局")))
+    check("M1 实现文档含 16 条不变量自查表", "16 条不变量的逐条自查" in _m1 and "怎么守住的" in _m1)
+    check("M1 实现文档含 10 条承诺的可验/不可验交代", "证伪测试" in _m1 and "本轮验不了" in _m1)
+    check("M1 实现文档写明与设计是否一致", "与设计不一致的地方" in _m1 and "ADR-0040" in _m1)
+
+_kernel = os.path.join(os.path.dirname(DOCS), "kernel")
+check("内核实现目录存在", os.path.isdir(_kernel))
+if os.path.isdir(_kernel):
+    _mods = sorted(f for f in os.listdir(_kernel) if f.endswith(".py"))
+    for _need in ("loader.py", "graph.py", "state.py", "runtime.py", "records.py", "criteria.py", "contact.py"):
+        check(f"内核模块 {_need} 在位", _need in _mods, f"实得 {_mods}")
+    check("内核没有引入第三方依赖", not any(f.endswith(".py") and "import numpy" in read(os.path.join(_kernel, f)) for f in _mods))
+
+_tests = os.path.join(os.path.dirname(DOCS), "tests")
+check("测试目录存在", os.path.isdir(_tests))
+if os.path.isdir(_tests):
+    _tf = sorted(f for f in os.listdir(_tests) if f.startswith("test_") and f.endswith(".py"))
+    check("测试文件覆盖六个主链模块", len(_tf) >= 6, f"实得 {_tf}")
+    check("有证伪测试文件", "test_falsify.py" in _tf, f"实得 {_tf}")
+    check("有 M-1 竖切验收文件", "test_m1.py" in _tf, f"实得 {_tf}")
+
+# ---------- 13. M1-R(Rust 内核竖切)在位 ----------
+_repo = os.path.dirname(DOCS)
+
+_conf = os.path.join(_repo, "conformance")
+check("语言中立验收套件目录存在", os.path.isdir(_conf))
+if os.path.isdir(_conf):
+    for _need in ("README.md", "envelope.md", "fixtures.md", "run.py", "tools/traceability.md"):
+        check(f"验收套件 {_need} 在位", os.path.exists(os.path.join(_conf, _need)))
+    _cases = [f for f in os.listdir(os.path.join(_conf, "cases")) if f.endswith(".json")]
+    check("验收套件有用例集(≥ 70 个)", len(_cases) >= 70, f"实得 {len(_cases)}")
+    for _need in ("adapters/python_ref.py", "adapters/rust_kernel.py", "fixtures_py.py"):
+        check(f"验收套件 {_need} 在位", os.path.exists(os.path.join(_conf, _need)))
+    _trace = read(os.path.join(_conf, "tools", "traceability.md"))
+    check("对照表覆盖 114 条单元测试", "114" in _trace and "合计" in _trace)
+    _abi_words = []
+    _hdr = os.path.join(_repo, "kernel-rs", "include", "simspace_ext.h")
+    if os.path.exists(_hdr):
+        _hdr_text = read(_hdr)
+        for _w in ("lock", "mutex", "acquire", "release", "wait("):
+            if _w in _hdr_text.lower():
+                _abi_words.append(_w)
+    check("C ABI 头里没有锁/获取/释放", not _abi_words, f"出现: {_abi_words}")
+
+_rs = os.path.join(_repo, "kernel-rs")
+check("Rust 内核目录存在", os.path.isdir(_rs))
+if os.path.isdir(_rs):
+    check("Rust 内核有 Cargo.toml", os.path.exists(os.path.join(_rs, "Cargo.toml")))
+    check("Rust 内核有稳定 C ABI 头", os.path.exists(os.path.join(_rs, "include", "simspace_ext.h")))
+    _src = os.path.join(_rs, "src")
+    if os.path.isdir(_src):
+        _mods = sorted(f for f in os.listdir(_src) if f.endswith(".rs"))
+        for _need in ("main.rs", "loader.rs", "graph.rs", "state.rs", "runtime.rs",
+                      "criteria.rs", "contact.rs", "records.rs", "ext.rs", "fixtures.rs"):
+            check(f"Rust 内核模块 {_need} 在位", _need in _mods, f"实得 {_mods}")
+        _cargo = read(os.path.join(_rs, "Cargo.toml"))
+        _dep = _cargo.split("[dependencies]", 1)
+        _dep_body = _dep[1].split("[", 1)[0].strip() if len(_dep) > 1 else ""
+        check("Rust 内核没有第三方依赖(依赖段为空)", bool(_dep) and not _dep_body,
+              f"依赖段: {_dep_body!r}")
+    _r1 = os.path.join(DOCS, "design", "implementation-r1.md")
+    check("M1-R 实现文档存在", os.path.exists(_r1))
+    if os.path.exists(_r1):
+        _r1_text = read(_r1)
+        check("M1-R 文档含 T0 三个落地决定",
+              all(k in _r1_text for k in ("工具链怎么进容器", "C ABI 的形状", "数值与状态布局")))
+        check("M1-R 文档写明性能差距(不放水)", "性能差距" in _r1_text and "未达标" in _r1_text)
+        # 差分对拍的**规模不写死** —— 跟着套件走(用例数会变;写死就会漂)。
+        # 查的是"文档里登记了一次**自洽的**差分对拍结果"。
+        _m = re.search(r"差分对拍 python_ref ↔ rust_kernel:(\d+)/(\d+) 一致", _r1_text)
+        check("M1-R 文档登记了差分对拍结果", bool(_m) and _m.group(1) == _m.group(2),
+              "应有一行 '差分对拍 python_ref ↔ rust_kernel:N/N 一致'")
+
+# ---------- 14. M2(批量台账)在位 ----------
+_m2_path = rel(DOCS, "design", "implementation-m2.md")
+check("M2 实现文档存在", os.path.exists(_m2_path))
+if os.path.exists(_m2_path):
+    _m2 = read(_m2_path)
+    check("M2 文档含 T0 三个落地决定",
+          all(k in _m2 for k in ("决定一:参数覆盖", "决定二:批量台账", "决定三:变体之间")))
+    check("M2 文档写明台账是索引不是总判断", "台账是索引,不是总判断" in _m2)
+    check("M2 文档写明未判到 ≠ 不成立", "未判到 ≠ 不成立" in _m2)
+    check("M2 文档写明性能差距(不放水)", "性能实测" in _m2 and "不放水" in _m2)
+    check("M2 文档写明 I-11/I-12/I-13 为什么未覆盖",
+          all(k in _m2 for k in ("I-11", "I-12", "I-13")) and "未覆盖" in _m2)
+    _m2m = re.search(r"差分对拍 python_ref ↔ rust_kernel:(\d+)/(\d+) 一致", _m2)
+    check("M2 文档登记了差分对拍结果", bool(_m2m) and _m2m.group(1) == _m2m.group(2),
+          "应有一行 '差分对拍 python_ref ↔ rust_kernel:N/N 一致'")
+
+if os.path.isdir(_conf):
+    check("验收套件有用例集(≥ 85 个)", len(_cases) >= 85, f"实得 {len(_cases)}")
+    check("验收套件有批量台账用例", any("m2-" in name for name in _cases),
+          "至少要有一个 m2-* 用例")
+    _env = read(os.path.join(_conf, "envelope.md"))
+    check("信封契约写明 params 是装载期覆盖",
+          "装载期参数覆盖" in _env and "只进出处" not in _env)
+    check("信封契约写明 ledger 探针", "ledger" in _env and "批量台账" in _env)
+    check("信封契约写明 hot_loop 探针", "hot_loop" in _env and "只量子步循环" in _env)
+    _runpy = read(os.path.join(_conf, "run.py"))
+    check("跑测器有『错误明细逐字段钉住』的常设检查",
+          "check_error_detail" in _runpy and "ERROR_FIELDS" in _runpy)
+
+_kernel2 = os.path.join(os.path.dirname(DOCS), "kernel")
+if os.path.isdir(_kernel2):
+    _loader = read(os.path.join(_kernel2, "loader.py"))
+    check("Python 内核有装载期覆盖", "apply_overrides" in _loader and "OVERRIDE_BAD_KEY" in _loader)
+    _envpy = read(os.path.join(_kernel2, "envelope.py"))
+    check("Python 内核有批量台账探针", "ledger" in _envpy and "_run_batch" in _envpy)
+_rs2 = os.path.join(os.path.dirname(DOCS), "kernel-rs")
+if os.path.isdir(_rs2):
+    _rloader = read(os.path.join(_rs2, "src", "loader.rs"))
+    check("Rust 内核有装载期覆盖", "apply_overrides" in _rloader and "OVERRIDE_BAD_KEY" in _rloader)
+    _rdefs = read(os.path.join(_rs2, "src", "definitions.rs"))
+    check("Rust 内核的依赖图是共享的(Arc)", "Arc<crate::graph::DependencyGraph>" in _rdefs)
+    _renv = read(os.path.join(_rs2, "src", "envelope.rs"))
+    check("Rust 内核有批量台账探针", "ledger" in _renv and "run_batch" in _renv)
+
+# ---------- 15. M2-C(纯 Rust 化清理计划)在位 ----------
+_cleanup_path = rel(DOCS, "design", "cleanup-rust-only.md")
+check("M2-C 清理计划文档存在", os.path.exists(_cleanup_path))
+if os.path.exists(_cleanup_path):
+    _cleanup = read(_cleanup_path)
+    check("清理计划写明『先补能力,再删实现』",
+          "先补能力,再删实现" in _cleanup and "顺序不能反" in _cleanup)
+    check("清理计划写明删之前必须做的三件事",
+          all(k in _cleanup for k in ("快照层", "白盒", "生成器")))
+    check("清理计划写明删之后的验证能力变化",
+          "验证能力的变化" in _cleanup and "独立第二意见" in _cleanup)
+    check("清理计划有闸门与回填清单",
+          "闸门" in _cleanup and "文档回填清单" in _cleanup)
+
+# ---------- 16. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
+# (放在最后:它数的是**全部**检查项)
 _n = len(results) + 1  # 加上本项自己
 _ov = read(rel(DOCS, "design", "overview.md"))
 check(

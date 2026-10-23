@@ -104,9 +104,9 @@ SPACE.md(第一性)  ──┬──▶ REQUIREMENTS.md(要什么)  ──┐
 | **输入** | `docs/SPACE.md` + `docs/CASES.md` + `docs/REQUIREMENTS.md` §11–§13 + `docs/design/`(现行设计) |
 | **过程** | **M0 规格 → M1 竖切 → M2 批量 → M3 并行 → M4 复核 → M5 跨机**(见 [`design/implementation-plan.md`](./design/implementation-plan.md)) |
 | **产出** | 可跑的内核 + 新回归基线 + 每次里程碑回填"实测 vs 设计承诺" |
-| **状态** | ✅ **设计已定(两轮)· 实现未开始** —— 旧内核 2026-10-21 已删,新内核从零写 |
-| **当前提示词** | ★ [`../prompts/design/implementation-m1.md`](../prompts/design/implementation-m1.md) —— **实现 M1 竖切**(T0 三个决定 → T1 主链 → T2 竖切场景 → T3 证伪测试 → T4 收口) |
-| **再往后的提示词** | 待写(O 组:检查层 / 量纲 / 承诺对账 / 过拟合可见性)—— 放 [`../prompts/design/`](../prompts/design/README.md) |
+| **状态** | ✅ **设计已定(两轮)· M1-R(Rust 内核竖切)与 M2(批量台账)都已落成** —— 语义全部保留(四槽格式 · 16 条不变量 · 能力式供给 · 逐对象判定 · **参数覆盖在装载期** · **批量台账是索引不是总判断**);正式内核 = **Rust**([ADR-0040](./adr/0040-rust-core-and-extension-boundary.md)),Python 版**保留**为语义参考实现(差分对拍的一边);下一步 **M3 切分器** |
+| **当前提示词** | ★ [`../prompts/design/implementation-m2-batch.md`](../prompts/design/implementation-m2-batch.md) —— **实现 M2(批量台账)**:参数覆盖在**装载期**生成新定义 ⇒ 一批变体各跑各的 ⇒ 批量台账((变体 × 作用对象) → 记录引用 + 未判到项 + 预算消耗;**是索引,不是总判断**) |
+| **再往后的提示词** | 待写(M2 之后是 **M3 并行/切分** / M4 复核 / M5 跨机)· 更远:O 组(检查层 / 量纲 / 承诺对账 / 过拟合可见性)—— 放 [`../prompts/design/`](../prompts/design/README.md) |
 
 ---
 

@@ -1,0 +1,967 @@
+{
+  "id": "app-tripod-legs-on-ground",
+  "title": "**应用场景**:三脚架三条腿落地 —— **复用 M-1 的行为库**(`asm.*` 一行没改),只换**定义 JSON**;拓扑从 M-1 的**匹配**换成**星形**(地面被三条腿共用)",
+  "covers": {
+    "promise": [
+      3
+    ],
+    "invariant": [
+      7,
+      8
+    ],
+    "acceptance": [
+      "M-1/1",
+      "M-1/2"
+    ]
+  },
+  "request": {
+    "space_id": "tripod",
+    "definition": {
+      "members": [
+        {
+          "id": "ground",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "ground",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "radius": 0.05
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "leg_01",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "leg"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.0
+            ],
+            "radius": 0.05
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_01",
+                  "ground"
+                ],
+                "id": "foot_01"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "leg_02",
+          "pose": {
+            "position": [
+              0.4,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "leg"
+          ],
+          "bounds": {
+            "center": [
+              0.4,
+              0.0,
+              0.0
+            ],
+            "radius": 0.05
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_02",
+                  "ground"
+                ],
+                "id": "foot_02"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "leg_03",
+          "pose": {
+            "position": [
+              0.6000000000000001,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "leg"
+          ],
+          "bounds": {
+            "center": [
+              0.6000000000000001,
+              0.0,
+              0.0
+            ],
+            "radius": 0.05
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "leg_03",
+                  "ground"
+                ],
+                "id": "foot_03"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "tripod.cad",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "seat_shift",
+          "impl": {
+            "id": "asm.seat_shift",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "stiffness",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "preload",
+          "impl": {
+            "id": "asm.preload",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "nominal_gap",
+              "mode": "pair"
+            },
+            {
+              "name": "stiffness",
+              "mode": "member"
+            },
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "contact_eval",
+          "impl": {
+            "id": "asm.contact_eval",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_limit",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "contact_state",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_area",
+              "mode": "pair"
+            },
+            {
+              "name": "normal_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "friction",
+          "impl": {
+            "id": "asm.friction",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "contact_state",
+              "mode": "pair"
+            },
+            {
+              "name": "target_friction",
+              "mode": "pair"
+            },
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "friction_coeff",
+              "mode": "pair"
+            },
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "leg_01",
+              "ground"
+            ],
+            "id": "foot_01"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "leg_01",
+              "ground"
+            ],
+            "id": "foot_01"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "leg_01",
+              "ground"
+            ],
+            "id": "foot_01"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "leg_01",
+              "ground"
+            ],
+            "id": "foot_01"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "leg_01",
+              "ground"
+            ],
+            "id": "foot_01"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "leg_02",
+              "ground"
+            ],
+            "id": "foot_02"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "leg_02",
+              "ground"
+            ],
+            "id": "foot_02"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "leg_02",
+              "ground"
+            ],
+            "id": "foot_02"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "leg_02",
+              "ground"
+            ],
+            "id": "foot_02"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "leg_02",
+              "ground"
+            ],
+            "id": "foot_02"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "leg_03",
+              "ground"
+            ],
+            "id": "foot_03"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "leg_03",
+              "ground"
+            ],
+            "id": "foot_03"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "leg_03",
+              "ground"
+            ],
+            "id": "foot_03"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "leg_03",
+              "ground"
+            ],
+            "id": "foot_03"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "leg_03",
+              "ground"
+            ],
+            "id": "foot_03"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "tripod.cad",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "foot_settled",
+          "impl": {
+            "id": "asm.gap_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0005,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "tripod_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "foot_settled",
+      "targets": [
+        "foot_01",
+        "foot_02",
+        "foot_03"
+      ]
+    },
+    "probes": [
+      "state_records"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 3,
+    "record_slots": [
+      "conclusion",
+      "dependency",
+      "uncovered",
+      "witness"
+    ],
+    "conclusion_counts": {
+      "成立": 3,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "execution_order_functions": [
+      "seat_shift",
+      "preload",
+      "contact_eval",
+      "friction"
+    ],
+    "records": [
+      {
+        "key": "foot_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "gap",
+          "mode": "pair",
+          "value": 1e-07,
+          "threshold": 0.0005,
+          "margin": 0.0004999000000000001,
+          "margin_saturated": false,
+          "time": 0.1
+        }
+      },
+      {
+        "key": "foot_03",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "gap",
+          "mode": "pair",
+          "value": 1e-07,
+          "threshold": 0.0005,
+          "margin": 0.0004999000000000001,
+          "margin_saturated": false,
+          "time": 0.1
+        }
+      }
+    ]
+  }
+}
