@@ -10,27 +10,12 @@
 //!
 //! 依据:ADR-0040(内核 = Rust;扩展边界 = 稳定 C ABI)·
 //! [`../../conformance/envelope.md`](../../conformance/envelope.md)(信封契约)。
-
-mod canonical;
-mod contact;
-mod criteria;
-mod definitions;
-mod envelope;
-mod errors;
-mod ext;
-mod fixtures;
-mod graph;
-mod json;
-mod loader;
-mod predicates;
-mod records;
-mod runtime;
-mod sha256;
-mod state;
-mod text;
-mod units;
+//!
+//! ⚠ 本文件是**薄壳**:只做参数解析 + 调 [`simspace_kernel::envelope::run_request`] + 退出码。
 
 use std::process::ExitCode;
+
+use simspace_kernel::{envelope, ext, json};
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
