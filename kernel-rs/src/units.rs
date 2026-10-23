@@ -319,3 +319,67 @@ impl Value {
         }
     }
 }
+
+// ---- 单元测试(纯函数的边界用例) ----------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn dimensionless_is_the_empty_expression() {
+        let dim = Dimension::parse("1").expect("1 是无量纲");
+        assert_eq!(dim.exponents().len(), 0);
+        assert_eq!(dim.scale(), 1.0);
+        assert_eq!(dim.text(), "1");
+        assert!(dim.compatible_with(&Dimension::dimensionless()));
+    }
+
+    #[test]
+    fn prefixes_scale_the_unit() {
+        let mm = Dimension::parse("mm").expect("mm 是长度");
+        let m = Dimension::parse("m").expect("m 是长度");
+        assert!(mm.compatible_with(&m), "mm 与 m 相容");
+        assert!((mm.scale() - 1e-3).abs() < 1e-15);
+        // 换算:1 mm = 0.001 m
+        let converted = mm.convert(1.0, &m).expect("相容 ⇒ 可换算");
+        assert!((converted - 1e-3).abs() < 1e-15);
+        let back = m.convert(converted, &mm).expect("相容 ⇒ 可换算");
+        assert!((back - 1.0).abs() < 1e-12);
+    }
+
+    #[test]
+    fn derived_units_have_the_right_dimension() {
+        let newton = Dimension::parse("N").expect("N 是力");
+        let explicit = Dimension::parse("kg*m/s^2").expect("显式表达式能解析");
+        let metre = Dimension::parse("m").expect("m 是长度");
+        let second = Dimension::parse("s").expect("s 是时间");
+        assert!(newton.compatible_with(&explicit), "N 与 kg*m/s^2 同量纲");
+        assert!(!newton.compatible_with(&metre));
+        assert!(!newton.compatible_with(&second));
+    }
+
+    #[test]
+    fn incompatible_dimensions_are_refused() {
+        let metre = Dimension::parse("m").expect("m 是长度");
+        let second = Dimension::parse("s").expect("s 是时间");
+        let err = metre.convert(1.0, &second).expect_err("量纲不相容");
+        assert!(err.contains("不相容"), "错误要说清:{}", err);
+    }
+
+    #[test]
+    fn undeclared_dimension_is_marked() {
+        assert_eq!(dimension_text(None), UNDECLARED_DIMENSION);
+        assert_eq!(
+            dimension_text(Some(&Dimension::parse("m").expect("m 是长度"))),
+            "m"
+        );
+    }
+
+    #[test]
+    fn parse_dimension_distinguishes_absent_from_empty() {
+        assert!(parse_dimension(None).expect("None 不是错").is_none());
+        assert!(parse_dimension(Some("  ")).expect("空串不是错").is_none());
+        assert!(parse_dimension(Some("m")).expect("m 能解析").is_some());
+    }
+}

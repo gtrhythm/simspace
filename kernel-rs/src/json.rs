@@ -557,3 +557,60 @@ pub fn sorted_items(items: &[(String, Json)]) -> BTreeMap<&str, &Json> {
     }
     map
 }
+
+// ---- 单元测试(纯函数的边界用例) ----------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_and_keeps_key_order() {
+        let value = parse(r#"{"b":1,"a":2}"#).expect("合法 JSON");
+        let items = value.as_obj().expect("是对象");
+        assert_eq!(items[0].0, "b");
+        assert_eq!(items[1].0, "a");
+    }
+
+    #[test]
+    fn rejects_trailing_content() {
+        assert!(parse("{} {}").is_err());
+        assert!(parse("{\"a\":}").is_err());
+        assert!(parse("[1,]").is_err());
+    }
+
+    #[test]
+    fn integers_and_floats_are_distinct_but_comparable() {
+        let value = parse("{\"i\":1,\"f\":1.0}").expect("合法 JSON");
+        assert_eq!(value.get("i"), Some(&Json::Int(1)));
+        assert_eq!(value.get("f"), Some(&Json::Num(1.0)));
+        assert_eq!(value.get("i").unwrap().as_f64(), Some(1.0));
+    }
+
+    #[test]
+    fn escapes_round_trip() {
+        let value = parse(r#"{"s":"行\n\"制\"😀"}"#).expect("合法 JSON");
+        let text = value.get("s").and_then(|v| v.as_str()).expect("是字符串");
+        assert_eq!(text, "行\n\"制\"😀");
+        let rendered = to_string(&value);
+        assert_eq!(parse(&rendered).expect("再解析"), value);
+    }
+
+    #[test]
+    fn pretty_sorted_is_stable_whatever_the_key_order() {
+        let left = parse(r#"{"b":1,"a":{"d":2,"c":3}}"#).expect("合法 JSON");
+        let right = parse(r#"{"a":{"c":3,"d":2},"b":1}"#).expect("合法 JSON");
+        assert_eq!(
+            to_string_pretty_sorted(&left),
+            to_string_pretty_sorted(&right)
+        );
+    }
+
+    #[test]
+    fn normalize_expands_pre_rendered_fragments() {
+        let value = Json::Arr(vec![Json::raw("{\"x\":1}".to_string())]);
+        let normalized = normalize(&value);
+        let items = normalized.as_arr().expect("是数组");
+        assert_eq!(items[0].get("x"), Some(&Json::Int(1)));
+    }
+}

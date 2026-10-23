@@ -76,3 +76,46 @@ fn write_string(text: &str, out: &mut String) {
     }
     out.push('"');
 }
+
+// ---- 单元测试(纯函数的边界用例) ----------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn keys_are_sorted_by_code_point() {
+        let value = crate::jobj! {
+            "b" => Json::from_i64(1),
+            "a" => Json::from_i64(2),
+        };
+        assert_eq!(canonical_json(&value), "{\"a\":2,\"b\":1}");
+    }
+
+    #[test]
+    fn floats_are_written_as_fixed_point_strings() {
+        let value = Json::Num(0.5);
+        assert_eq!(canonical_json(&value), "\"0.50000000000000000\"");
+    }
+
+    #[test]
+    fn hash_is_stable_and_key_order_independent() {
+        let left = crate::jobj! {
+            "a" => Json::from_i64(1),
+            "b" => Json::from_i64(2),
+        };
+        let right = crate::jobj! {
+            "b" => Json::from_i64(2),
+            "a" => Json::from_i64(1),
+        };
+        assert_eq!(canonical_hash(&left), canonical_hash(&right));
+        assert_eq!(canonical_hash(&left).len(), 64);
+    }
+
+    #[test]
+    fn different_content_gives_different_hash() {
+        let left = crate::jobj! { "a" => Json::from_i64(1) };
+        let right = crate::jobj! { "a" => Json::from_i64(2) };
+        assert_ne!(canonical_hash(&left), canonical_hash(&right));
+    }
+}

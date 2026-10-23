@@ -2487,3 +2487,47 @@ pub fn extension_status_error(
         _ => definition_error("BAD_EXTENSION_RESULT", location, reason),
     }
 }
+
+// ---- 单元测试(白盒) ----------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 白盒 3(原 Python `test_colon_is_taken_at_the_first_occurrence`):
+    /// 作用对象标识里带冒号**不许被截断** ⇒ `:` 取第一个。
+    #[test]
+    fn colon_is_taken_at_the_first_occurrence() {
+        let (name, mode, target) =
+            parse_override_key("gap@member:urn:face:03", "<request>/params").expect("键是合法的");
+        assert_eq!(name, "gap");
+        assert_eq!(mode, Mode::Member);
+        assert_eq!(target, "urn:face:03");
+    }
+
+    /// 白盒 4(原 Python `test_at_is_taken_at_the_last_occurrence`):
+    /// 量名里带 `@`**不许被截断** ⇒ `@` 取最后一个。
+    #[test]
+    fn at_is_taken_at_the_last_occurrence() {
+        let (name, mode, target) =
+            parse_override_key("we@ird@pair:face_01", "<request>/params").expect("键是合法的");
+        assert_eq!(name, "we@ird");
+        assert_eq!(mode, Mode::Pair);
+        assert_eq!(target, "face_01");
+    }
+
+    /// 键缺了量名或归属模式 ⇒ 结构化错误(不是静默放过)。
+    #[test]
+    fn malformed_key_is_rejected() {
+        for key in [
+            "nominal_gap",
+            "nominal_gap:face_01",
+            "@pair:face_01",
+            "gap@weird:face_01",
+        ] {
+            let err = parse_override_key(key, "<request>/params")
+                .expect_err("坏键必须被拒");
+            assert_eq!(err.code, "OVERRIDE_BAD_KEY", "键 {}", key);
+        }
+    }
+}

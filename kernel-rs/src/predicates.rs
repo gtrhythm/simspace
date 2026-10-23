@@ -233,3 +233,84 @@ fn json_equal(left: &Json, right: &Json) -> bool {
         _ => false,
     }
 }
+
+// ---- 单元测试(纯函数的边界用例) ----------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn names() -> NameTable {
+        NameTable::default()
+    }
+
+    #[test]
+    fn always_reads_nothing() {
+        let mut table = names();
+        let pred = compile(&crate::jobj! { "op" => Json::from_str("always") }, &mut table)
+            .expect("always 能编译");
+        assert!(pred.read_set().is_empty());
+    }
+
+    #[test]
+    fn comparison_reads_exactly_one_quantity() {
+        let mut table = names();
+        let expr = crate::jobj! {
+            "op" => Json::from_str("eq"),
+            "read" => crate::jobj! {
+                "name" => Json::from_str("slot"),
+                "mode" => Json::from_str("member"),
+            },
+            "value" => Json::from_i64(1),
+        };
+        let pred = compile(&expr, &mut table).expect("eq 能编译");
+        let reads = pred.read_set();
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].mode, Mode::Member);
+    }
+
+    #[test]
+    fn unknown_operator_is_refused() {
+        let mut table = names();
+        let expr = crate::jobj! { "op" => Json::from_str("wat") };
+        assert!(compile(&expr, &mut table).is_err());
+    }
+
+    #[test]
+    fn comparison_without_read_is_refused() {
+        let mut table = names();
+        let expr = crate::jobj! {
+            "op" => Json::from_str("eq"),
+            "value" => Json::from_i64(1),
+        };
+        assert!(compile(&expr, &mut table).is_err());
+    }
+
+    #[test]
+    fn and_or_need_non_empty_args() {
+        let mut table = names();
+        let expr = crate::jobj! {
+            "op" => Json::from_str("and"),
+            "args" => Json::Arr(Vec::new()),
+        };
+        assert!(compile(&expr, &mut table).is_err());
+    }
+
+    #[test]
+    fn booleans_are_not_numbers() {
+        // `True == 1` 是 Python 的陷阱:布尔与数字**分开**。
+        assert!(!json_equal(&Json::Bool(true), &Json::Int(1)));
+        assert!(!json_equal(&Json::Int(1), &Json::Bool(true)));
+        assert!(json_equal(&Json::Bool(true), &Json::Bool(true)));
+        assert!(json_equal(&Json::Int(1), &Json::Num(1.0)));
+    }
+
+    #[test]
+    fn in_group_matches_the_membership() {
+        let pred = Pred::InGroup("bay".to_string());
+        let groups = vec!["bay".to_string(), "plate".to_string()];
+        assert!(evaluate(&pred, &mut |_| Ok(Json::Null), &groups).expect("求值成功"));
+        let other = vec!["leg".to_string()];
+        assert!(!evaluate(&pred, &mut |_| Ok(Json::Null), &other).expect("求值成功"));
+    }
+}

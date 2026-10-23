@@ -437,3 +437,65 @@ pub fn build_summary(
         "next_hint" => Json::from_str(&hints.join(" | ")),
     }
 }
+
+// ---- 单元测试(白盒) ----------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 白盒 1(原 Python `test_no_fifth_slot` · `test_fifth_slot_cannot_be_written` ·
+    /// `test_fifth_slot_in_a_dict_is_rejected` · `test_missing_slot_is_rejected`):
+    /// **恰好四槽**。
+    ///
+    /// Rust 侧"写第五个槽"本来就是**编译期**做不到(`JudgementRecord` 只有四个字段)
+    /// ⇒ 这条把它**钉成可执行的断言**。
+    #[test]
+    fn record_has_exactly_four_slots() {
+        let record = JudgementRecord::new(CONC_HELD, Json::obj(), Json::obj(), Json::obj());
+        let slots = record.to_slots();
+        let keys: Vec<&str> = slots
+            .as_obj()
+            .expect("槽是对象")
+            .iter()
+            .map(|(key, _)| key.as_str())
+            .collect();
+        assert_eq!(keys, vec!["conclusion", "witness", "dependency", "uncovered"]);
+        let mut sorted = keys.clone();
+        sorted.sort();
+        assert_eq!(
+            sorted,
+            vec!["conclusion", "dependency", "uncovered", "witness"]
+        );
+        assert_eq!(slots.as_obj().expect("槽是对象").len(), 4);
+    }
+
+    /// 白盒 2(原 Python `test_unknown_conclusion_goes_to_unjudged`):
+    /// "判不了"落进 `unjudged`、**不进** `rows`。
+    #[test]
+    fn unknown_conclusion_goes_to_unjudged() {
+        let variant = jobj! {
+            "id" => Json::from_str("v"),
+            "status" => Json::from_str("budget"),
+            "records" => Json::Arr(vec![jobj! {
+                "conclusion" => Json::from_str(CONC_UNKNOWN),
+                "witness" => jobj! { "target" => Json::from_str("t1") },
+            }]),
+            "unjudged_targets" => Json::Arr(Vec::new()),
+            "budget_used" => Json::obj(),
+        };
+        let ledger = build_ledger("c", &[variant]);
+        let rows = ledger.get("rows").and_then(|v| v.as_arr()).expect("台账有 rows");
+        assert!(rows.is_empty(), "判不了不许进 rows");
+        let unjudged = ledger
+            .get("unjudged")
+            .and_then(|v| v.as_arr())
+            .expect("台账有 unjudged");
+        assert_eq!(unjudged.len(), 1);
+        assert!(
+            unjudged[0].get("conclusion").is_none(),
+            "未判到项不许带 conclusion"
+        );
+    }
+}
+
