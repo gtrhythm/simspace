@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "OVERRIDE_NOT_ATTRIBUTE",
+    "detail": {
+      "quantity": "gap@pair"
+    },
+    "location": "<request>/params",
+    "reason": "覆盖只能改属性值:gap@pair 是成员变量",
+    "suggestion": "参数是属性;运行期要变的量必须是成员变量(有唯一写者)",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

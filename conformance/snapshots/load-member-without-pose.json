@@ -1,0 +1,23 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "MISSING_FIELD",
+    "detail": null,
+    "location": "members[0]/pose",
+    "reason": "成员必须有位姿(即使只是采样点)",
+    "suggestion": "位姿是必填的(anatomy §2.4 第 3 条)",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

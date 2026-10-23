@@ -1,0 +1,23 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "MISSING_FIELD",
+    "detail": null,
+    "location": "settings/record_policy",
+    "reason": "缺少记录策略:U-4 未决,**不许写默认值**",
+    "suggestion": "显式给出 {\"mode\": \"full|delta|sampled|key_events\", \"block_size\": N}",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

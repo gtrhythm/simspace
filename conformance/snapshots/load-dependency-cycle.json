@@ -1,0 +1,29 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "DEPENDENCY_CYCLE",
+    "detail": {
+      "cycle": [
+        "cycle_a",
+        "cycle_b",
+        "cycle_a"
+      ]
+    },
+    "location": "functions/cycle_b",
+    "reason": "读写集成环:cycle_a → cycle_b → cycle_a",
+    "suggestion": "环是语义错误:拆掉其中一个依赖,或把两个函数合成一个",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

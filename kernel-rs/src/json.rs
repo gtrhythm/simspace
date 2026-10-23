@@ -381,6 +381,63 @@ pub fn to_string_pretty(value: &Json) -> String {
     out
 }
 
+/// **键按码点升序**的漂亮打印(快照层用 —— 同一份内容永远写出同一个文件)。
+pub fn to_string_pretty_sorted(value: &Json) -> String {
+    let mut out = String::new();
+    write_value_sorted(value, &mut out, Some(2), 0);
+    out
+}
+
+fn write_value_sorted(value: &Json, out: &mut String, indent: Option<usize>, depth: usize) {
+    match value {
+        Json::Obj(items) => {
+            if items.is_empty() {
+                out.push_str("{}");
+                return;
+            }
+            let mut sorted: Vec<&(String, Json)> = items.iter().collect();
+            sorted.sort_by(|a, b| a.0.cmp(&b.0));
+            out.push('{');
+            for (index, (key, item)) in sorted.iter().enumerate() {
+                if index > 0 {
+                    out.push(',');
+                }
+                write_newline_indent(out, indent, depth + 1);
+                write_string(key, out);
+                out.push(':');
+                if indent.is_some() {
+                    out.push(' ');
+                }
+                write_value_sorted(item, out, indent, depth + 1);
+            }
+            write_newline_indent(out, indent, depth);
+            out.push('}');
+        }
+        other => write_value(other, out, indent, depth),
+    }
+}
+
+/// 规范化:把**预渲染**的 `Raw` 片段换成真正的树。
+///
+/// 快照层要用:内核信封里有 `Json::Raw`(分片记录的热路径),而快照文件是**解析后**
+/// 的普通树 ⇒ 两边必须先归一到同一种形态才能逐字段比。
+pub fn normalize(value: &Json) -> Json {
+    match value {
+        Json::Raw(text) => match parse(text) {
+            Ok(parsed) => normalize(&parsed),
+            Err(_) => value.clone(),
+        },
+        Json::Arr(items) => Json::Arr(items.iter().map(normalize).collect()),
+        Json::Obj(items) => Json::Obj(
+            items
+                .iter()
+                .map(|(key, item)| (key.clone(), normalize(item)))
+                .collect(),
+        ),
+        other => other.clone(),
+    }
+}
+
 fn write_value(value: &Json, out: &mut String, indent: Option<usize>, depth: usize) {
     match value {
         Json::Null => out.push_str("null"),

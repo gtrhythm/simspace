@@ -1,0 +1,26 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "OVERRIDE_BAD_VALUE",
+    "detail": {
+      "quantity": "nominal_gap@pair",
+      "target": "face_01"
+    },
+    "location": "<request>/params",
+    "reason": "覆盖值与属性 nominal_gap@pair 现在的类型不相容",
+    "suggestion": null,
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "PREDICATE_READ_NOT_DECLARED",
+    "detail": {
+      "quantity": "secret@member"
+    },
+    "location": "functions/setter/scope/predicate",
+    "reason": "作用域谓词读了没声明的量:secret@member",
+    "suggestion": "谓词读的量必须写进函数的读集",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

@@ -27,7 +27,8 @@ use std::process::Command;
 use matcher::{build_view, check_error_detail, diff, match_expect};
 use simspace_kernel::json::{self, Json};
 
-const USAGE: &str = "用法:conformance [--case <串>] [--verbose|-v] [--json] [--list]";
+const USAGE: &str = "用法:conformance [--case <串>] [--verbose|-v] [--json] [--list]\n\
+                     \x20                [--snapshots <目录>] [--update-snapshots]";
 
 /// 内核二进制的名字(与 `[[bin]] name = "simspace-kernel"` 对齐)。
 const KERNEL_BIN: &str = "simspace-kernel";
@@ -38,6 +39,8 @@ fn main() -> std::process::ExitCode {
     let mut verbose = false;
     let mut as_json = false;
     let mut list_only = false;
+    let mut snapshots_dir: Option<PathBuf> = None;
+    let mut update_snapshots = false;
 
     let mut index = 0;
     while index < args.len() {
@@ -53,6 +56,15 @@ fn main() -> std::process::ExitCode {
             "--verbose" | "-v" => verbose = true,
             "--json" => as_json = true,
             "--list" => list_only = true,
+            "--snapshots" => {
+                index += 1;
+                if index >= args.len() {
+                    eprintln!("--snapshots 需要一个目录路径");
+                    return std::process::ExitCode::from(2);
+                }
+                snapshots_dir = Some(PathBuf::from(args[index].clone()));
+            }
+            "--update-snapshots" => update_snapshots = true,
             "--adapter" => {
                 index += 1;
                 let name = args.get(index).cloned().unwrap_or_default();
@@ -96,10 +108,21 @@ fn main() -> std::process::ExitCode {
         return std::process::ExitCode::from(1);
     }
 
+    let snapshots_dir = snapshots_dir
+        .unwrap_or_else(|| root.join("conformance").join("snapshots"));
+
     let mut results: Vec<Outcome> = Vec::new();
     for case in &cases {
         let mut outcome = run_case(case, &binary);
         outcome.gaps = check_budgets(case, &outcome.envelope);
+        if update_snapshots {
+            match write_snapshot(&snapshots_dir, &case.id, &outcome.envelope) {
+                Ok(()) => {}
+                Err(err) => outcome.problems.push(format!("快照写不出去:{}", err)),
+            }
+        } else {
+            outcome.problems.extend(compare_snapshot(&snapshots_dir, &case.id, &outcome.envelope));
+        }
         results.push(outcome);
     }
 
@@ -142,6 +165,15 @@ fn main() -> std::process::ExitCode {
             results.len() - failed.len(),
             results.len()
         );
+        if update_snapshots {
+            println!(
+                "快照已更新 {} 个 → {}",
+                results.len(),
+                snapshots_dir.display()
+            );
+        } else {
+            println!("快照比对:{} 个(逐字段;易变量豁免)", results.len());
+        }
         if !gapped.is_empty() {
             println!();
             println!("⚠ **性能差距**(目标写死在 ADR-0040,不放水):");
@@ -407,6 +439,60 @@ fn run_kernel(binary: &Path, request: &Json) -> Result<Json, String> {
         }
     }
     Ok(envelope)
+}
+
+// ---- 快照层(逐字段的金标) ----------------------------------------------------
+
+/// 快照文件路径:`<目录>/<用例 id>.json`。
+fn snapshot_path(snapshots_dir: &Path, case_id: &str) -> PathBuf {
+    snapshots_dir.join(format!("{}.json", case_id))
+}
+
+/// 写快照:该用例的**完整信封**(规范化 · 键按码点升序 · 漂亮打印)。
+///
+/// ⚠ 快照是"金标",不是"正确答案" —— 它会把**当前的 bug** 也冻进去
+/// ⇒ 写完必须**人工评审**。
+fn write_snapshot(snapshots_dir: &Path, case_id: &str, envelope: &Json) -> Result<(), String> {
+    std::fs::create_dir_all(snapshots_dir)
+        .map_err(|err| format!("建不了快照目录 {}:{}", snapshots_dir.display(), err))?;
+    let normalized = json::normalize(envelope);
+    let mut text = json::to_string_pretty_sorted(&normalized);
+    text.push('\n');
+    let path = snapshot_path(snapshots_dir, case_id);
+    std::fs::write(&path, text).map_err(|err| format!("写不了快照 {}:{}", path.display(), err))
+}
+
+/// 比快照:**逐字段**相等(易变量豁免 —— 与差分对拍同一套 `VOLATILE_PATHS`)。
+fn compare_snapshot(snapshots_dir: &Path, case_id: &str, envelope: &Json) -> Vec<String> {
+    let path = snapshot_path(snapshots_dir, case_id);
+    let text = match std::fs::read_to_string(&path) {
+        Ok(text) => text,
+        Err(err) => {
+            return vec![format!(
+                "快照缺失或读不到:{}:{}",
+                path.display(),
+                err
+            )]
+        }
+    };
+    let snapshot = match json::parse(&text) {
+        Ok(value) => value,
+        Err(err) => return vec![format!("快照不是合法 JSON:{}:{}", path.display(), err)],
+    };
+    let normalized = json::normalize(envelope);
+    let drift = diff(&snapshot, &normalized);
+    if drift.is_empty() {
+        return Vec::new();
+    }
+    let head: Vec<String> = drift.iter().take(5).cloned().collect();
+    let mut problems = vec![format!(
+        "与快照不一致(信封变了):{}",
+        head.join("; ")
+    )];
+    if drift.len() > 5 {
+        problems.push(format!("(还有 {} 处差异)", drift.len() - 5));
+    }
+    problems
 }
 
 /// 性能预算:**写死在 ADR-0040**,达不到就报差距(不放水)。

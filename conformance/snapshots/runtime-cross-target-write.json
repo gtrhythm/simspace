@@ -1,0 +1,124 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "targets": [
+          "m0",
+          "m1"
+        ]
+      }
+    },
+    {
+      "kind": "failure",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "target": "m0",
+        "category": "definition",
+        "code": "CROSS_TARGET_WRITE",
+        "reason": "扩展写了不属于本次作用对象的量:m_other"
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "count": 2
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {
+    "definition_id": "space",
+    "extensions": [
+      {
+        "id": "conf.cross_target_write",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "ccfe616bc0a1d892c89bc367ff3a2795701a5957aaeea67860502d5d81ba6938",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "space",
+    "step_sequence": []
+  },
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.000221
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {},
+    "degradations": [],
+    "failure_classes": {
+      "definition/CROSS_TARGET_WRITE": 1
+    },
+    "failures": [
+      {
+        "category": "definition",
+        "code": "CROSS_TARGET_WRITE",
+        "location": "function/setter",
+        "reason": "扩展写了不属于本次作用对象的量:m_other",
+        "witness": null,
+        "suggestion": null,
+        "detail": {
+          "bound": "m0",
+          "written": "m_other"
+        }
+      }
+    ],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "invalid",
+    "uncovered_count": 0
+  },
+  "time": 0.0
+}

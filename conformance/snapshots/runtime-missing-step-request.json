@@ -1,0 +1,74 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "NO_STEP_REQUEST",
+    "detail": null,
+    "location": "run/advance",
+    "reason": "时刻 0.0 没有覆盖它的步长请求",
+    "suggestion": "设置段里给 step_requests,或调用 advance(dt)",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {
+    "definition_id": "space",
+    "extensions": [
+      {
+        "id": "conf.setter",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "72ef865f190e82057818e4c8c952ce5a2c254b6ba533d5b51b802c23a98ec5fe",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "space",
+    "step_sequence": []
+  },
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.000031
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {},
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.0
+}

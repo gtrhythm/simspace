@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "UNDECLARED_READ",
+    "detail": {
+      "quantity": "not_declared@member"
+    },
+    "location": "functions/seat_shift/reads",
+    "reason": "读集里有没声明的量:not_declared@member",
+    "suggestion": "读也要声明(写侧对账的另一半)",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

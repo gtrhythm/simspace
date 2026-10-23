@@ -1,0 +1,28 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "UNKNOWN_ENV_ASSUMPTION",
+    "detail": {
+      "declared": [
+        "inertial"
+      ],
+      "env": "not_declared"
+    },
+    "location": "members[0]/env_accept",
+    "reason": "成员接受了未声明的环境假设:not_declared",
+    "suggestion": null,
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "ATTRIBUTE_WRITE",
+    "detail": {
+      "quantity": "nominal_gap@pair"
+    },
+    "location": "functions/attr_writer/writes",
+    "reason": "属性只读,不能写:nominal_gap@pair",
+    "suggestion": null,
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

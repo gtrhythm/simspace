@@ -1,0 +1,27 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "DIMENSION_MISMATCH",
+    "detail": {
+      "quantity": "gap@pair",
+      "quantity_dim": "m",
+      "threshold": "N"
+    },
+    "location": "criteria/gap_within_tolerance/params/threshold",
+    "reason": "量纲不匹配:阈值 N 与 gap@pair(m) 不相容",
+    "suggestion": "量纲只在定义层检查:请把单位改成相容的",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

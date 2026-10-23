@@ -1,0 +1,23 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "MISSING_FIELD",
+    "detail": null,
+    "location": "settings/budget",
+    "reason": "缺少预算:必须显式给出上限(步数/时长/调用次数)",
+    "suggestion": "预算不许有默认值",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

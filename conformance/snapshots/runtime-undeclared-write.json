@@ -1,0 +1,125 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "targets": [
+          "m0",
+          "m1"
+        ]
+      }
+    },
+    {
+      "kind": "failure",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "target": "m0",
+        "category": "definition",
+        "code": "UNDECLARED_WRITE",
+        "reason": "写了没声明的量:label@member"
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "count": 2
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {
+    "definition_id": "space",
+    "extensions": [
+      {
+        "id": "conf.undeclared_write",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "a6fc4fae5ac271fdf1a9a30d26a982ee58661a324312e20015c18be4fa79d799",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "space",
+    "step_sequence": []
+  },
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.000212
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {},
+    "degradations": [],
+    "failure_classes": {
+      "definition/UNDECLARED_WRITE": 1
+    },
+    "failures": [
+      {
+        "category": "definition",
+        "code": "UNDECLARED_WRITE",
+        "location": "function/setter",
+        "reason": "写了没声明的量:label@member",
+        "witness": null,
+        "suggestion": null,
+        "detail": {
+          "undeclared": [
+            "label@member"
+          ]
+        }
+      }
+    ],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "invalid",
+    "uncovered_count": 0
+  },
+  "time": 0.0
+}

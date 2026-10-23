@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "OVERRIDE_UNKNOWN_QUANTITY",
+    "detail": {
+      "quantity": "no_such_quantity@pair"
+    },
+    "location": "<request>/params",
+    "reason": "没有这个量:no_such_quantity@pair",
+    "suggestion": null,
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

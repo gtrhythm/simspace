@@ -1,0 +1,31 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "LAYER_CONFLICT",
+    "detail": {
+      "pair": [
+        "f1",
+        "f2"
+      ],
+      "quantities": [
+        "x@member"
+      ]
+    },
+    "location": "functions/f1",
+    "reason": "同层的两个行为读写集相交:f1 与 f2 共有 x@member",
+    "suggestion": null,
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

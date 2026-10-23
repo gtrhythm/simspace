@@ -1,0 +1,29 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "DUPLICATE_WRITER",
+    "detail": {
+      "quantity": "seat_shift@member",
+      "writers": [
+        "seat_shift",
+        "seat_shift2"
+      ]
+    },
+    "location": "functions/seat_shift2",
+    "reason": "量 seat_shift@member 有两个写者:seat_shift 与 seat_shift2",
+    "suggestion": "成员变量写者唯一;要合并贡献请加一个汇合函数",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

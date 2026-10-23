@@ -1,0 +1,23 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "MISSING_FIELD",
+    "detail": null,
+    "location": "settings/read_ledger",
+    "reason": "缺少读账阈值:U-5 未决,**不许写默认值**",
+    "suggestion": "显式给出 {\"max_entries\": N}",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

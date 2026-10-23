@@ -1,0 +1,23 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "MISSING_TARGET_ID",
+    "detail": null,
+    "location": "attributes[0]",
+    "reason": "成员对的归属键必须带一个**外部给定**的标识(A20)",
+    "suggestion": "作用对象标识由外部给定且在批量内稳定;系统不现造",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

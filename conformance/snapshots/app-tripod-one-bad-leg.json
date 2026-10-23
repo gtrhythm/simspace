@@ -1,0 +1,433 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "contact_eval",
+        "targets": [
+          "foot_01",
+          "foot_02",
+          "foot_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "friction",
+        "targets": [
+          "foot_01",
+          "foot_02",
+          "foot_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "preload",
+        "targets": [
+          "foot_01",
+          "foot_02",
+          "foot_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "seat_shift",
+        "targets": [
+          "ground",
+          "leg_01",
+          "leg_02",
+          "leg_03"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "contact_eval",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "friction",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "preload",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "seat_shift",
+        "count": 4
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "foot_settled",
+        "target": "foot_01",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "foot_settled",
+        "target": "foot_02",
+        "conclusion": "不成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "foot_settled",
+        "target": "foot_03",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "seat_shift",
+      "target": "ground"
+    },
+    {
+      "function": "seat_shift",
+      "target": "leg_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "leg_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "leg_03"
+    },
+    {
+      "function": "preload",
+      "target": "foot_01"
+    },
+    {
+      "function": "preload",
+      "target": "foot_02"
+    },
+    {
+      "function": "preload",
+      "target": "foot_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "foot_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "foot_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "foot_03"
+    },
+    {
+      "function": "friction",
+      "target": "foot_01"
+    },
+    {
+      "function": "friction",
+      "target": "foot_02"
+    },
+    {
+      "function": "friction",
+      "target": "foot_03"
+    }
+  ],
+  "exit_code": 1,
+  "probes": {},
+  "provenance": {
+    "definition_id": "tripod",
+    "extensions": [
+      {
+        "id": "asm.seat_shift",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.preload",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.contact_eval",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.friction",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.gap_criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "180e7692f1c8226cd5a41dfbb630cc19a10d781bfaa65b4d7bd75697d5e8193e",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "tripod",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "foot_01",
+        "quantity": "gap",
+        "mode": "pair",
+        "value": 0.0000001,
+        "threshold": 0.0005,
+        "margin": 0.0004999000000000001,
+        "margin_saturated": false,
+        "dimension": "m"
+      },
+      "dependency": {
+        "definition": "foot_settled",
+        "parameters": {
+          "threshold": {
+            "value": 0.0005,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "asm.gap_criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "gap@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.0000001
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "不成立",
+      "witness": {
+        "time": 0.1,
+        "target": "foot_02",
+        "quantity": "gap",
+        "mode": "pair",
+        "value": 0.0020001,
+        "threshold": 0.0005,
+        "margin": -0.0015000999999999999,
+        "margin_saturated": false,
+        "dimension": "m"
+      },
+      "dependency": {
+        "definition": "foot_settled",
+        "parameters": {
+          "threshold": {
+            "value": 0.0005,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "asm.gap_criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "gap@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.0020001
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "foot_03",
+        "quantity": "gap",
+        "mode": "pair",
+        "value": 0.0000001,
+        "threshold": 0.0005,
+        "margin": 0.0004999000000000001,
+        "margin_saturated": false,
+        "dimension": "m"
+      },
+      "dependency": {
+        "definition": "foot_settled",
+        "parameters": {
+          "threshold": {
+            "value": 0.0005,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "asm.gap_criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "gap@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.0000001
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "tripod",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 13,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.000624
+    },
+    "conclusion_counts": {
+      "不成立": 1,
+      "判不了": 0,
+      "成立": 2
+    },
+    "conclusion_counts_by_criterion": {
+      "foot_settled": {
+        "不成立": 1,
+        "判不了": 0,
+        "成立": 2
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "有 1 条不成立:按见证点定位到具体作用对象",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.1
+}

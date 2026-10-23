@@ -1,0 +1,34 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "UNKNOWN_TOP_LEVEL_SECTION",
+    "detail": {
+      "allowed": [
+        "members",
+        "functions",
+        "attributes",
+        "criteria",
+        "settings"
+      ],
+      "unknown": [
+        "unknown_section"
+      ]
+    },
+    "location": "<root>",
+    "reason": "未知的顶层段:unknown_section",
+    "suggestion": "顶层只有五段:members, functions, attributes, criteria, settings;段内字段开放",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

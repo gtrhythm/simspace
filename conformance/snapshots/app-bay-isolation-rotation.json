@@ -1,0 +1,922 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.5,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "beat",
+        "targets": [
+          "bay_01",
+          "bay_02",
+          "bay_03",
+          "bay_04"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.5,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.5
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.5,
+      "step": 1,
+      "payload": {
+        "function": "beat",
+        "count": 4
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.5,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.5,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.5,
+      "step": 1,
+      "payload": {
+        "function": "beat",
+        "targets": [
+          "bay_01",
+          "bay_02",
+          "bay_03",
+          "bay_04"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.5,
+      "step": 1,
+      "payload": {
+        "function": "claim",
+        "targets": [
+          "bay_01",
+          "bay_02",
+          "bay_03",
+          "bay_04"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 1.0,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.5
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 1.0,
+      "step": 2,
+      "payload": {
+        "function": "beat",
+        "count": 4
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 1.0,
+      "step": 2,
+      "payload": {
+        "function": "claim",
+        "count": 4
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 1.0,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.5,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 1.0,
+      "step": 2,
+      "payload": {
+        "function": "beat",
+        "targets": [
+          "bay_01",
+          "bay_02",
+          "bay_03",
+          "bay_04"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 1.5,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.5
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 1.5,
+      "step": 3,
+      "payload": {
+        "function": "beat",
+        "count": 4
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 1.5,
+      "step": 3,
+      "payload": {
+        "criterion": "bay_isolated",
+        "target": "bay_01",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 1.5,
+      "step": 3,
+      "payload": {
+        "criterion": "bay_isolated",
+        "target": "bay_02",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 1.5,
+      "step": 3,
+      "payload": {
+        "criterion": "bay_isolated",
+        "target": "bay_03",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 1.5,
+      "step": 3,
+      "payload": {
+        "criterion": "bay_isolated",
+        "target": "bay_04",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "beat",
+      "target": "bay_01"
+    },
+    {
+      "function": "beat",
+      "target": "bay_02"
+    },
+    {
+      "function": "beat",
+      "target": "bay_03"
+    },
+    {
+      "function": "beat",
+      "target": "bay_04"
+    },
+    {
+      "function": "beat",
+      "target": "bay_01"
+    },
+    {
+      "function": "beat",
+      "target": "bay_02"
+    },
+    {
+      "function": "beat",
+      "target": "bay_03"
+    },
+    {
+      "function": "beat",
+      "target": "bay_04"
+    },
+    {
+      "function": "claim",
+      "target": "bay_01"
+    },
+    {
+      "function": "claim",
+      "target": "bay_02"
+    },
+    {
+      "function": "claim",
+      "target": "bay_03"
+    },
+    {
+      "function": "claim",
+      "target": "bay_04"
+    },
+    {
+      "function": "beat",
+      "target": "bay_01"
+    },
+    {
+      "function": "beat",
+      "target": "bay_02"
+    },
+    {
+      "function": "beat",
+      "target": "bay_03"
+    },
+    {
+      "function": "beat",
+      "target": "bay_04"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {
+    "snapshots": [
+      {
+        "time": 0.5,
+        "step": 1,
+        "mode": "full",
+        "blocks": [
+          [
+            {
+              "owner": "bay_01",
+              "owner_kind": "member",
+              "target_id": "bay_01",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_01",
+              "owner_kind": "member",
+              "target_id": "bay_01",
+              "name": "slot",
+              "mode": "member",
+              "value": 0.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_02",
+              "owner_kind": "member",
+              "target_id": "bay_02",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_02",
+              "owner_kind": "member",
+              "target_id": "bay_02",
+              "name": "slot",
+              "mode": "member",
+              "value": 0.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_03",
+              "owner_kind": "member",
+              "target_id": "bay_03",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_03",
+              "owner_kind": "member",
+              "target_id": "bay_03",
+              "name": "slot",
+              "mode": "member",
+              "value": 0.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_04",
+              "owner_kind": "member",
+              "target_id": "bay_04",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_04",
+              "owner_kind": "member",
+              "target_id": "bay_04",
+              "name": "slot",
+              "mode": "member",
+              "value": 0.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            }
+          ]
+        ]
+      },
+      {
+        "time": 1.0,
+        "step": 2,
+        "mode": "full",
+        "blocks": [
+          [
+            {
+              "owner": "bay_01",
+              "owner_kind": "member",
+              "target_id": "bay_01",
+              "name": "connected",
+              "mode": "member",
+              "value": 1.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_01",
+              "owner_kind": "member",
+              "target_id": "bay_01",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_02",
+              "owner_kind": "member",
+              "target_id": "bay_02",
+              "name": "connected",
+              "mode": "member",
+              "value": 1.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_02",
+              "owner_kind": "member",
+              "target_id": "bay_02",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_03",
+              "owner_kind": "member",
+              "target_id": "bay_03",
+              "name": "connected",
+              "mode": "member",
+              "value": 1.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_03",
+              "owner_kind": "member",
+              "target_id": "bay_03",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_04",
+              "owner_kind": "member",
+              "target_id": "bay_04",
+              "name": "connected",
+              "mode": "member",
+              "value": 1.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_04",
+              "owner_kind": "member",
+              "target_id": "bay_04",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            }
+          ]
+        ]
+      },
+      {
+        "time": 1.5,
+        "step": 3,
+        "mode": "full",
+        "blocks": [
+          [
+            {
+              "owner": "bay_01",
+              "owner_kind": "member",
+              "target_id": "bay_01",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_01",
+              "owner_kind": "member",
+              "target_id": "bay_01",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_02",
+              "owner_kind": "member",
+              "target_id": "bay_02",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_02",
+              "owner_kind": "member",
+              "target_id": "bay_02",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_03",
+              "owner_kind": "member",
+              "target_id": "bay_03",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_03",
+              "owner_kind": "member",
+              "target_id": "bay_03",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_04",
+              "owner_kind": "member",
+              "target_id": "bay_04",
+              "name": "connected",
+              "mode": "member",
+              "value": 0.0,
+              "dim": null,
+              "writer": null,
+              "keep": null
+            },
+            {
+              "owner": "bay_04",
+              "owner_kind": "member",
+              "target_id": "bay_04",
+              "name": "slot",
+              "mode": "member",
+              "value": 1.0,
+              "dim": "m",
+              "writer": null,
+              "keep": null
+            }
+          ]
+        ]
+      }
+    ],
+    "state_records": [
+      {
+        "owner": "bay_01",
+        "owner_kind": "member",
+        "target_id": "bay_01",
+        "name": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_01",
+        "owner_kind": "member",
+        "target_id": "bay_01",
+        "name": "slot",
+        "mode": "member",
+        "value": 1.0,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_02",
+        "owner_kind": "member",
+        "target_id": "bay_02",
+        "name": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_02",
+        "owner_kind": "member",
+        "target_id": "bay_02",
+        "name": "slot",
+        "mode": "member",
+        "value": 1.0,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_03",
+        "owner_kind": "member",
+        "target_id": "bay_03",
+        "name": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_03",
+        "owner_kind": "member",
+        "target_id": "bay_03",
+        "name": "slot",
+        "mode": "member",
+        "value": 1.0,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_04",
+        "owner_kind": "member",
+        "target_id": "bay_04",
+        "name": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bay_04",
+        "owner_kind": "member",
+        "target_id": "bay_04",
+        "name": "slot",
+        "mode": "member",
+        "value": 1.0,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      }
+    ]
+  },
+  "provenance": {
+    "definition_id": "bay-rotation",
+    "extensions": [
+      {
+        "id": "conf.toggle",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.setter",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "a2eeae3ad856199af5c59e248ac5d31f10ce180ab8624a03163a8ad536f78add",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "bay-rotation",
+    "step_sequence": [
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 1.5,
+        "target": "bay_01",
+        "quantity": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "threshold": 0.0,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "bay_isolated",
+        "parameters": {
+          "threshold": {
+            "value": 0.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "connected@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 1.5,
+                "value": 0.0
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 1.5,
+        "target": "bay_02",
+        "quantity": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "threshold": 0.0,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "bay_isolated",
+        "parameters": {
+          "threshold": {
+            "value": 0.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "connected@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 1.5,
+                "value": 0.0
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 1.5,
+        "target": "bay_03",
+        "quantity": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "threshold": 0.0,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "bay_isolated",
+        "parameters": {
+          "threshold": {
+            "value": 0.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "connected@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 1.5,
+                "value": 0.0
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 1.5,
+        "target": "bay_04",
+        "quantity": "connected",
+        "mode": "member",
+        "value": 0.0,
+        "threshold": 0.0,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "bay_isolated",
+        "parameters": {
+          "threshold": {
+            "value": 0.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "connected@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 1.5,
+                "value": 0.0
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "bay-rotation",
+  "status": "normal",
+  "step": 3,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 16,
+      "steps": 3,
+      "time": 1.5,
+      "wall_seconds": 0.001085
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 4
+    },
+    "conclusion_counts_by_criterion": {
+      "bay_isolated": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 4
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 1.5
+}

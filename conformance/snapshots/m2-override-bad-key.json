@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "OVERRIDE_BAD_KEY",
+    "detail": {
+      "key": "nominal_gap:face_01"
+    },
+    "location": "<request>/params",
+    "reason": "覆盖键必须写成 <量名>@<归属模式>:<作用对象标识>:nominal_gap:face_01",
+    "suggestion": "例:nominal_gap@pair:face_03",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

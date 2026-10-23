@@ -1,0 +1,196 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "pair_writer",
+        "targets": [
+          "face_x"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "targets": [
+          "m0",
+          "m1"
+        ]
+      }
+    },
+    {
+      "kind": "contact_established",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "target": "face_x"
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "pair_writer",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "setter",
+        "count": 2
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "pair_writer",
+      "target": "face_x"
+    },
+    {
+      "function": "setter",
+      "target": "m0"
+    },
+    {
+      "function": "setter",
+      "target": "m1"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {
+    "contacts": {
+      "candidates": 1,
+      "established": [],
+      "lost": [],
+      "pairs": [
+        {
+          "pair": [
+            "m0",
+            "m1"
+          ],
+          "target_id": "face_x",
+          "point": {
+            "kind": "face",
+            "value": 0.0
+          },
+          "unresolved": false
+        }
+      ],
+      "state_digest_after": "de5bc72d8e14a15a5a0c942ae4d33e31e725cc69571ac15fc8675c77a46b090a",
+      "state_digest_before": "de5bc72d8e14a15a5a0c942ae4d33e31e725cc69571ac15fc8675c77a46b090a",
+      "target_ids": [
+        "face_x"
+      ],
+      "unresolved": [],
+      "witnesses": [
+        {
+          "pair": [
+            "m0",
+            "m1"
+          ],
+          "target_id": "face_x",
+          "point": {
+            "kind": "face",
+            "value": 0.0
+          },
+          "unresolved": false
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "definition_id": "space",
+    "extensions": [
+      {
+        "id": "conf.setter",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.setter_zero",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.pair_contact",
+        "version": "1.0"
+      }
+    ],
+    "hash": "ba61fc7ccc245a87d6822117b519730d1fc68aa4e69e8ce09829af4d068e02c8",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "space",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [],
+  "space_id": "space",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 3,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.000474
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {},
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.1
+}

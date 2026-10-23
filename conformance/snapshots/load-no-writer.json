@@ -1,0 +1,25 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "NO_WRITER",
+    "detail": {
+      "quantity": "orphan@member"
+    },
+    "location": "members/orphan",
+    "reason": "成员变量 orphan@member 没有写者",
+    "suggestion": "成员变量必须有唯一写者;不变的量请声明成属性",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

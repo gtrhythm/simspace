@@ -1,0 +1,655 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "truncation",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "reason": "步数预算耗尽(上限 0)",
+        "code": "BUDGET_STEPS"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "criterion": "gap_within_tolerance",
+        "target": "face_01",
+        "conclusion": "判不了"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "criterion": "gap_within_tolerance",
+        "target": "face_02",
+        "conclusion": "判不了"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "criterion": "gap_within_tolerance",
+        "target": "face_03",
+        "conclusion": "判不了"
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 3,
+  "probes": {
+    "ledger": {
+      "budget_used": {
+        "v_base": {
+          "extension_calls": 0,
+          "steps": 0,
+          "time": 0.0,
+          "wall_seconds": 0.000163
+        },
+        "v_loose": {
+          "extension_calls": 0,
+          "steps": 0,
+          "time": 0.0,
+          "wall_seconds": 0.000125
+        }
+      },
+      "records": {
+        "v_base": [
+          {
+            "conclusion": "判不了",
+            "witness": {
+              "time": 0.0,
+              "target": "face_01",
+              "quantity": "(未判定)",
+              "mode": "",
+              "value": null,
+              "threshold": null,
+              "margin": null,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "gap_within_tolerance",
+              "parameters": {
+                "threshold": {
+                  "value": 0.0005,
+                  "dim": "m"
+                }
+              },
+              "extension": {
+                "id": "asm.gap_criterion",
+                "version": "1.0"
+              },
+              "window": {}
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [],
+              "unsatisfied_step_requests": [
+                "运行被截断(预算耗尽):系统没能把这次判定跑完"
+              ],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "判不了",
+            "witness": {
+              "time": 0.0,
+              "target": "face_02",
+              "quantity": "(未判定)",
+              "mode": "",
+              "value": null,
+              "threshold": null,
+              "margin": null,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "gap_within_tolerance",
+              "parameters": {
+                "threshold": {
+                  "value": 0.0005,
+                  "dim": "m"
+                }
+              },
+              "extension": {
+                "id": "asm.gap_criterion",
+                "version": "1.0"
+              },
+              "window": {}
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [],
+              "unsatisfied_step_requests": [
+                "运行被截断(预算耗尽):系统没能把这次判定跑完"
+              ],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "判不了",
+            "witness": {
+              "time": 0.0,
+              "target": "face_03",
+              "quantity": "(未判定)",
+              "mode": "",
+              "value": null,
+              "threshold": null,
+              "margin": null,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "gap_within_tolerance",
+              "parameters": {
+                "threshold": {
+                  "value": 0.0005,
+                  "dim": "m"
+                }
+              },
+              "extension": {
+                "id": "asm.gap_criterion",
+                "version": "1.0"
+              },
+              "window": {}
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [],
+              "unsatisfied_step_requests": [
+                "运行被截断(预算耗尽):系统没能把这次判定跑完"
+              ],
+              "unresolved_contact_events": []
+            }
+          }
+        ],
+        "v_loose": [
+          {
+            "conclusion": "判不了",
+            "witness": {
+              "time": 0.0,
+              "target": "face_01",
+              "quantity": "(未判定)",
+              "mode": "",
+              "value": null,
+              "threshold": null,
+              "margin": null,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "gap_within_tolerance",
+              "parameters": {
+                "threshold": {
+                  "value": 0.0005,
+                  "dim": "m"
+                }
+              },
+              "extension": {
+                "id": "asm.gap_criterion",
+                "version": "1.0"
+              },
+              "window": {}
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [],
+              "unsatisfied_step_requests": [
+                "运行被截断(预算耗尽):系统没能把这次判定跑完"
+              ],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "判不了",
+            "witness": {
+              "time": 0.0,
+              "target": "face_02",
+              "quantity": "(未判定)",
+              "mode": "",
+              "value": null,
+              "threshold": null,
+              "margin": null,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "gap_within_tolerance",
+              "parameters": {
+                "threshold": {
+                  "value": 0.0005,
+                  "dim": "m"
+                }
+              },
+              "extension": {
+                "id": "asm.gap_criterion",
+                "version": "1.0"
+              },
+              "window": {}
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [],
+              "unsatisfied_step_requests": [
+                "运行被截断(预算耗尽):系统没能把这次判定跑完"
+              ],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "判不了",
+            "witness": {
+              "time": 0.0,
+              "target": "face_03",
+              "quantity": "(未判定)",
+              "mode": "",
+              "value": null,
+              "threshold": null,
+              "margin": null,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "gap_within_tolerance",
+              "parameters": {
+                "threshold": {
+                  "value": 0.0005,
+                  "dim": "m"
+                }
+              },
+              "extension": {
+                "id": "asm.gap_criterion",
+                "version": "1.0"
+              },
+              "window": {}
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [],
+              "unsatisfied_step_requests": [
+                "运行被截断(预算耗尽):系统没能把这次判定跑完"
+              ],
+              "unresolved_contact_events": []
+            }
+          }
+        ]
+      },
+      "rows": [],
+      "unjudged": [
+        {
+          "variant": "v_base",
+          "target": "face_01",
+          "criterion": "gap_within_tolerance",
+          "reason": "运行被截断(预算耗尽):系统没能把这次判定跑完",
+          "record_ref": {
+            "variant": "v_base",
+            "index": 0
+          }
+        },
+        {
+          "variant": "v_base",
+          "target": "face_02",
+          "criterion": "gap_within_tolerance",
+          "reason": "运行被截断(预算耗尽):系统没能把这次判定跑完",
+          "record_ref": {
+            "variant": "v_base",
+            "index": 1
+          }
+        },
+        {
+          "variant": "v_base",
+          "target": "face_03",
+          "criterion": "gap_within_tolerance",
+          "reason": "运行被截断(预算耗尽):系统没能把这次判定跑完",
+          "record_ref": {
+            "variant": "v_base",
+            "index": 2
+          }
+        },
+        {
+          "variant": "v_loose",
+          "target": "face_01",
+          "criterion": "gap_within_tolerance",
+          "reason": "运行被截断(预算耗尽):系统没能把这次判定跑完",
+          "record_ref": {
+            "variant": "v_loose",
+            "index": 0
+          }
+        },
+        {
+          "variant": "v_loose",
+          "target": "face_02",
+          "criterion": "gap_within_tolerance",
+          "reason": "运行被截断(预算耗尽):系统没能把这次判定跑完",
+          "record_ref": {
+            "variant": "v_loose",
+            "index": 1
+          }
+        },
+        {
+          "variant": "v_loose",
+          "target": "face_03",
+          "criterion": "gap_within_tolerance",
+          "reason": "运行被截断(预算耗尽):系统没能把这次判定跑完",
+          "record_ref": {
+            "variant": "v_loose",
+            "index": 2
+          }
+        }
+      ],
+      "variants": [
+        {
+          "id": "v_base",
+          "params": {},
+          "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "hash": "bc481d6015e805f877b9738eb5de327a4e2a4261949605bb3979e19ba9821cf1",
+          "status": "budget",
+          "exit_code": 3,
+          "target_count": 3,
+          "judged_count": 0,
+          "unjudged_count": 3
+        },
+        {
+          "id": "v_loose",
+          "params": {
+            "nominal_gap@pair:face_01": 0.002
+          },
+          "params_hash": "ac8f0a39c494763761aeb7cb1c83bbafd20a79484b86edf10f4e6708d5f50cd2",
+          "hash": "55e52e38ed940663718a1b4ba0fb25db6cdfd597d3989411b27e7b7e1f2407d1",
+          "status": "budget",
+          "exit_code": 3,
+          "target_count": 3,
+          "judged_count": 0,
+          "unjudged_count": 3
+        }
+      ]
+    },
+    "variant_hashes": {
+      "distinct_hashes": 2,
+      "distinct_params_hashes": 2,
+      "hashes": [
+        "bc481d6015e805f877b9738eb5de327a4e2a4261949605bb3979e19ba9821cf1",
+        "55e52e38ed940663718a1b4ba0fb25db6cdfd597d3989411b27e7b7e1f2407d1"
+      ],
+      "params_hashes": [
+        "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "ac8f0a39c494763761aeb7cb1c83bbafd20a79484b86edf10f4e6708d5f50cd2"
+      ]
+    }
+  },
+  "provenance": {
+    "definition_id": "space",
+    "extensions": [
+      {
+        "id": "asm.seat_shift",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.preload",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.contact_eval",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.friction",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.gap_criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.contact",
+        "version": "1.0"
+      }
+    ],
+    "hash": "bc481d6015e805f877b9738eb5de327a4e2a4261949605bb3979e19ba9821cf1",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261022,
+    "space_id": "space",
+    "step_sequence": []
+  },
+  "records": [
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.0,
+        "target": "face_01",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "gap_within_tolerance",
+        "parameters": {
+          "threshold": {
+            "value": 0.0005,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "asm.gap_criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [
+          "运行被截断(预算耗尽):系统没能把这次判定跑完"
+        ],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.0,
+        "target": "face_02",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "gap_within_tolerance",
+        "parameters": {
+          "threshold": {
+            "value": 0.0005,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "asm.gap_criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [
+          "运行被截断(预算耗尽):系统没能把这次判定跑完"
+        ],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.0,
+        "target": "face_03",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "gap_within_tolerance",
+        "parameters": {
+          "threshold": {
+            "value": 0.0005,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "asm.gap_criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [
+          "运行被截断(预算耗尽):系统没能把这次判定跑完"
+        ],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "space",
+  "status": "budget",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 0,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.001876
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 3,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {
+      "gap_within_tolerance": {
+        "不成立": 0,
+        "判不了": 3,
+        "成立": 0
+      }
+    },
+    "degradations": [],
+    "failure_classes": {
+      "resource/BUDGET_STEPS": 1
+    },
+    "failures": [
+      {
+        "category": "resource",
+        "code": "BUDGET_STEPS",
+        "location": "run/step=0",
+        "reason": "步数预算耗尽(上限 0)",
+        "witness": {
+          "step": 0,
+          "limit": 0
+        },
+        "suggestion": null,
+        "detail": null
+      }
+    ],
+    "next_hint": "预算耗尽:本次结论为『判不了』;要拿到结论请放宽预算或减少步长请求 | 有 3 条判不了:先看第四槽的未覆盖声明",
+    "status": "budget",
+    "uncovered_count": 3
+  },
+  "time": 0.0
+}
