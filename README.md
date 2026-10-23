@@ -52,18 +52,18 @@ cd /data/wyc/for_docker/simspace
 ./manage.sh logs
 ```
 
-> ⚠ **仿真 API(8900)暂未启用**:旧内核已删除,`supervisord` 里的 `simspace-api` 程序已关掉
+> ⚠ **仿真 API(8900)暂未启用**:`supervisord` 里的 `simspace-api` 程序已关掉
 > (`autostart=false`)。桌面 / noVNC / RustDesk / SSH 不受影响(**已重建验证**:
 > 全部 RUNNING,noVNC 6080 HTTP 200)。
-> 运行时重做完成后:在 `supervisord-simspace.conf` 里把 `autostart` 改回 `true`,
-> 并在 `manage.sh` 的 `EXTRA_MOUNTS` 里把 `kernel/`、`examples/` 两条挂载加回来。
+> 运行时重做完成后:在 `supervisord-simspace.conf` 里把 `autostart` 改回 `true`。
 
 ### 当前容器形态
 
 | 项 | 状态 |
 |---|---|
 | 挂载 | `docs/`、`prompts/`、`viewer/` → `/opt/simspace/*`;`simspace_runtime/` → `/workspace` |
-| `/opt/simspace/{kernel,examples}` | 空占位目录(旧实现已删) |
+| `/opt/simspace/examples` | 空占位目录(旧实现已删) |
+| `/opt/simspace/{kernel-rs,conformance}` | **Rust 内核** + **验收套件**(用例 · 快照)—— 热挂载,容器里现场 `cargo build --release` 就能跑 |
 | 服务 | novnc / rustdesk / x11vnc / xfce / xvfb / sshd / kiosk = RUNNING;**simspace-api = STOPPED(设计如此)** |
 | 访问 | noVNC `http://<host>:6090/vnc.html` · SSH `ssh -p 22240 root@<host>` · RustDesk ID 见 `simspace_runtime/scratch/rustdesk_id.txt` |
 

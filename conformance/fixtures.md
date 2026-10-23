@@ -200,7 +200,9 @@
 
 | 实现 | 在哪 | 义务 |
 |---|---|---|
-| **Python 参考实现** | [`../conformance/fixtures_py.py`](./fixtures_py.py) | 按本规格实现 `conf-v1` 的**全部**夹具 |
-| **Rust 内核** | [`../kernel-rs/src/fixtures.rs`](../kernel-rs/src/fixtures.rs) | 同上;且**只能**通过 C ABI 进入内核 |
+| **Rust 内核** | [`../kernel-rs/src/fixtures.rs`](../kernel-rs/src/fixtures.rs) | 按本规格实现 `conf-v1` 的**全部**夹具;且**只能**通过 C ABI 进入内核 |
 
-**验收**:两边的 `conf-v1` 产出**逐字段相同**的信封(差分对拍)⇒ 语义一致。
+> ⚠ **2026-10-23(M2-C 纯 Rust 化)**:Python 参考实现(`fixtures_py.py`)与**差分对拍**一起退役
+> ⇒ 这份规格现在只有**一份**实现;一致性靠**快照层**(逐字段比对)守住。
+
+**验收**:Rust 侧的 `conf-v1` 产出与快照层逐字段一致 ⇒ 语义没跑偏。
