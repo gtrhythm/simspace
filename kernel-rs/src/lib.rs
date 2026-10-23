@@ -24,6 +24,7 @@ pub mod loader;
 pub mod predicates;
 pub mod records;
 pub mod runtime;
+pub mod scenario;
 pub mod sha256;
 pub mod state;
 pub mod text;
