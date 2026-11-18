@@ -88,10 +88,48 @@
 | `part_id` | 视觉件标识 | 唯一;重复 ⇒ FAIL |
 | `member_id` | 挂在哪个成员上 | 必须存在于空间定义;未知 ⇒ FAIL |
 | `role` | 角色 | 见 §3.2;`decorative` ⇒ 不进物理结论 |
+| `kind` | `own` / `assembly` | **`own`** = 该成员自己的本体;**`assembly`** = 装配件。同一成员**不得兼有两者**(几何重叠 ⇒ FAIL) |
 | `size` | 三轴尺寸(米) | `null` ⇒ 继承成员的 `geom_size_x/y/z` |
-| `offset` | 相对成员位姿的偏移(米) | 位置 = 成员 `pose.position` + `offset` |
+| `offset` | 相对成员位姿的偏移(米) | 口径由 `anchor` 决定(见下) |
+| `anchor` | `center`(默认)/ `base` | `center`:`offset` 是**件中心**相对成员原点的偏移;`base`:`offset` 是**件底面**相对成员 `z=0` 平面的偏移(件底坐在该平面上)—— 成员本体件一律用 `base` |
 | `color` | RGB 0–1 | **确定性**:同一 `part_id` 永远是同一颜色(缺省按 role 取固定色) |
 | `source` | 出处 | 尺寸来源可追 |
+
+### 2.3.1 成员级声明(`members` 段)
+
+```jsonc
+"members": [
+  { "member_id": "frame",     "own_part": false, "note": "本体由 bed/column_*/x_beam/z_mast 覆盖,不单独画" },
+  { "member_id": "workpiece", "own_part": true,  "note": "没有对应装配件,本体自己画" }
+]
+```
+
+| 规则 | 为什么 |
+|---|---|
+| `own_part=false` ⇒ 该成员**不得**有 `kind:"own"` 的件 | 否则"整块机架盒"与"拼装机架"同时画 ⇒ 几何重叠(实测缺陷) |
+| `own_part=true` ⇒ 该成员**必须**有一条 `kind:"own"` 的件,且**不得**有 `assembly` 件 | 同上 |
+| 每个成员都要在 `members` 段里出现 | 声明与实际条目必须一致(审计判据⑪) |
+
+### 2.3.2 变体段(`variants` 段)—— 视觉产物是"空间 × 变体"的函数
+
+```jsonc
+"variants": {
+  "visual-large-500": {
+    "note": "500/500/500 mm 档的装配件级几何;基准档的值在 parts 里",
+    "parts": {
+      "bed":         { "size": [0.62, 0.62, 0.02], "offset": [0.31, 0.31, 0.0] },
+      "column_left": { "size": [0.04, 0.62, 0.73], "offset": [0.02, 0.31, 0.02] }
+    }
+  }
+}
+```
+
+| 层 | 谁覆盖 | 口径 |
+|---|---|---|
+| **成员属性层** | 变体文件(`"geom_size_x@member:axis_x": 0.5`) | 框架已有的**装载期属性覆盖**;只改属性值 |
+| **装配件层** | 映射表的 `variants` 段 | 装配件级 size/offset 随档位变;**每个 part_id 在某变体里要么给 size,要么明确沿用基准** —— 不许默默不变(审计判据⑫报 WARN) |
+
+> **应用顺序**(渲染器必须按此并在清单里写明):**先**应用 `variants` 段的装配件级覆盖 → **再**应用属性覆盖(几何属性)→ 最后按 `anchor` 由 offset 定中心。
 
 ---
 
@@ -166,6 +204,9 @@
 | ⑤ | **加成员 / 加几何属性不改变任何判定结论** | 改前改后信封逐字段相同(见 `app-binding` 的对比) |
 | ⑥ | 视觉产物由**定义**生成 | `visual_model` 的输出清单与 `visual_audit` 的输入是同一对文件 |
 | ⑦ | 内核语义未变 | `cargo test --release` 38 条 + 验收套件 **131/131** |
+| ⑧ | **装配件级几何随变体一致** | 大件档下 `bed` = 620×620、`frame` 不再画本体件(own_part=false)⇒ 图上无"整块机架 + 拼装机架"重叠 |
+| ⑨ | 几何与物理行程一致 | `visual_audit` 判据⑨:基准档三轴 ✓;不一致报 WARN + 数值差 |
+| ⑩ | 成员本体件坐在台面上 | `anchor:"base"` ⇒ 底面在 z=0(不穿到台面以下) |
 
 ---
 
