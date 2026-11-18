@@ -2228,7 +2228,7 @@
           },
         "geom_size_x":           {
             "dim": "m",
-            "value": 0.3,
+            "value": 0.24,
             "source": {
               "id": "simspace.machine_layout",
               "version": "1.0"
@@ -2236,7 +2236,7 @@
           },
         "geom_size_y":           {
             "dim": "m",
-            "value": 0.2,
+            "value": 0.16,
             "source": {
               "id": "simspace.machine_layout",
               "version": "1.0"
@@ -2252,7 +2252,7 @@
           },
         "geom_note":           {
             "dim": null,
-            "value": "板材:板厚 3 mm(thickness=0.003 m),平面 300 × 200 mm 为占位(目录 workholding 类未选型);平面尺寸只影响画出来的大小,不改物理;与行程无关。",
+            "value": "板材:板厚 3 mm(thickness=0.003 m)= 物理量;平面取床身内净空 240 × 160 mm(床身 320 mm 减去两根 40 mm 立柱),避免板材与立柱几何重叠;只影响画出来的大小,不改物理。基准档值;500 mm 档由 variants/visual-large-500.json 的 geom_size_x@member:workpiece / geom_size_y@member:workpiece 覆盖为 540 × 360 mm。",
             "source": {
               "id": "simspace.machine_layout",
               "version": "1.0"

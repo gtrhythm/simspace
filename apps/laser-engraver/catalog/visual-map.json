@@ -1,6 +1,6 @@
 {
   "map_version": "1.0",
-  "note": "成员 ↔ 装配件映射表：视觉件靠它挂到物理成员上；role 决定它能不能进物理结论。约定：(1) size 单位米(length)，null 表示继承成员的 geom_size_x/y/z；(2) offset = 装配件中心相对该成员位姿原点的偏移(米)；(3) color 是 RGB 0–1，确定性取值(取自 machine_model.rs 的既有配色，不随机)；(4) 几何数值来自 machine_layout.rs 选型算式的条目标 source=simspace.machine_layout，目录/估算的条目标 source=laser-engraver.parts；(5) decorative 件必须显式标注(本表当前 0 条)；(6) 成员的本体件用 part_id=成员 id 表示；camera 与 projector 的本体件即同名装配件，故不重复列出。★ **几何是「空间定义 × 变体」的函数**：本表的 size/offset 是**基准变体**(small-200：行程 200/200/100 mm；machine_dim 选型 ⇒ 导轨 500 mm、丝杠 500 mm、立柱 330 mm、横梁 400 mm、床身 320×320 mm)下算出来的值；随行程变化的成员几何由**装载期的属性覆盖**跟随变体(variants/visual-large-500.json 里带 geom_size_*@member:* 覆盖项(单独一个文件:运行时定义尚无 geom_* 属性时,几何覆盖并进 large-500.json 会触发装载期 OVERRIDE_UNKNOWN_QUANTITY))，成员本体件(size=null)因而自动跟随；**装配件级的尺寸/位置随行程变化的那些(床身/立柱/导轨/丝杠/横梁)在别的行程档需要同比例改写**——当前 schema 没有 per-variant 字段，已记为缺口(下一轮：给本表加 variants 段或改由定义生成)。",
+  "note": "成员 ↔ 装配件映射表：视觉件靠它挂到物理成员上；role 决定它能不能进物理结论。约定：(1) size 单位米(length)，null 表示继承成员的 geom_size_x/y/z；(2) offset 的含义由每条的 anchor 决定(见 anchor_convention)；(3) color 是 RGB 0–1，确定性取值(取自 machine_model.rs 的既有配色，不随机)；(4) 几何数值来自 machine_layout.rs 选型算式的条目标 source=simspace.machine_layout，目录/估算的条目标 source=laser-engraver.parts；(5) decorative 件必须显式标注(本表当前 0 条)；(6) kind=own 的件是**成员本体**(没有独立装配件的成员自己画)，kind=assembly 的件是**装配件**；(7) members 段声明每个成员要不要单独画本体：own_part=false 的成员不得有 kind=own 的件(否则与装配件几何重叠)，own_part=true 的成员必须有一条 kind=own 的件、且该成员不得有 kind=assembly 的件。★ **几何是「空间定义 × 变体」的函数**：parts 段是**基准变体**(small-200：行程 200/200/100 mm；machine_dim 选型 ⇒ 导轨 500 mm、丝杠 500 mm、立柱 330 mm、横梁 400 mm、床身 320×320 mm)的值；variants 段给出**装配件级**的其它档位覆盖(成员级覆盖在 apps/laser-engraver/variants/*.json 里，走装载期的属性覆盖)；variants 段里每个 part_id 都必须出现(要么给 size，要么明确写 size: null = 沿用成员/基准)，不允许默默不变。",
   "roles": {
     "structure": "承载结构",
     "motion": "运动件",
@@ -8,222 +8,285 @@
     "target": "靶标/工件",
     "decorative": "只画,不进物理结论"
   },
+  "anchor_convention": {
+    "center": "offset = 件中心相对成员原点的偏移(默认)",
+    "base": "offset = 件底面相对成员 z=0 平面的偏移(件底面落在该平面上)"
+  },
+  "members": [
+    {
+      "member_id": "frame",
+      "own_part": false,
+      "note": "本体由 bed/column_left/column_right/x_beam/z_mast 覆盖,不单独画(单独画会与这五件几何重叠)"
+    },
+    {
+      "member_id": "axis_x",
+      "own_part": false,
+      "note": "本体由 x_rail_a/x_rail_b/x_screw 覆盖,不单独画"
+    },
+    {
+      "member_id": "axis_y",
+      "own_part": false,
+      "note": "本体由 y_rail_left/y_rail_right/y_screw 覆盖,不单独画"
+    },
+    {
+      "member_id": "axis_z",
+      "own_part": false,
+      "note": "★ 无独立装配件：Z 运动体现在头的 z_carriage 上，机架的 z_mast 是它的承载面；单独画 Z 行程体量会与 z_mast 重叠 ⇒ 不画(成员的体量仍在 geom_size_* 属性里)"
+    },
+    {
+      "member_id": "axis_a",
+      "own_part": false,
+      "note": "本体由 rotary_table 覆盖(第 4 轴 = 旋转台),不单独画"
+    },
+    {
+      "member_id": "head",
+      "own_part": false,
+      "note": "本体由 z_carriage/laser_head 覆盖,不单独画"
+    },
+    {
+      "member_id": "camera",
+      "own_part": false,
+      "note": "本体即装配件 camera(装在头上),不重复画"
+    },
+    {
+      "member_id": "projector",
+      "own_part": false,
+      "note": "本体即装配件 projector(固定在机架后侧),不重复画"
+    },
+    {
+      "member_id": "cal_target",
+      "own_part": true,
+      "note": "没有对应装配件,本体自己画(靶标板贴在床身顶面、避开中央旋转台)"
+    },
+    {
+      "member_id": "workpiece",
+      "own_part": true,
+      "note": "没有对应装配件,本体自己画(板材坐在中央旋转台上)"
+    }
+  ],
   "parts": [
     {
       "part_id": "bed",
       "member_id": "frame",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.32, 0.32, 0.02],
-      "offset": [0.16, 0.16, 0.01],
+      "offset": [0.16, 0.16, 0.0],
       "color": [0.42, 0.45, 0.48],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "column_left",
       "member_id": "frame",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.04, 0.32, 0.33],
-      "offset": [0.02, 0.16, 0.185],
+      "offset": [0.02, 0.16, 0.02],
       "color": [0.4353, 0.5608, 0.6588],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "column_right",
       "member_id": "frame",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.04, 0.32, 0.33],
-      "offset": [0.3, 0.16, 0.185],
+      "offset": [0.3, 0.16, 0.02],
       "color": [0.4353, 0.5608, 0.6588],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "y_rail_left",
       "member_id": "axis_y",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.03, 0.5, 0.03],
-      "offset": [0.055, 0.25, 0.245],
+      "offset": [0.055, 0.25, 0.23],
       "color": [0.1216, 0.4667, 0.7059],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "y_rail_right",
       "member_id": "axis_y",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.03, 0.5, 0.03],
-      "offset": [0.265, 0.25, 0.245],
+      "offset": [0.265, 0.25, 0.23],
       "color": [0.1216, 0.4667, 0.7059],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "y_screw",
       "member_id": "axis_y",
+      "kind": "assembly",
       "role": "motion",
+      "anchor": "base",
       "size": [0.03, 0.5, 0.008],
-      "offset": [0.265, 0.25, 0.269],
+      "offset": [0.265, 0.25, 0.265],
       "color": [0.1725, 0.6275, 0.1725],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "x_beam",
       "member_id": "frame",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.24, 0.04, 0.03],
-      "offset": [0.16, 0.16, 0.245],
+      "offset": [0.16, 0.16, 0.23],
       "color": [0.1216, 0.4667, 0.7059],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "x_rail_a",
       "member_id": "axis_x",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.24, 0.03, 0.03],
-      "offset": [0.16, 0.14, 0.275],
+      "offset": [0.16, 0.14, 0.26],
       "color": [0.1216, 0.4667, 0.7059],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "x_rail_b",
       "member_id": "axis_x",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.24, 0.03, 0.03],
-      "offset": [0.16, 0.18, 0.275],
+      "offset": [0.16, 0.18, 0.26],
       "color": [0.1216, 0.4667, 0.7059],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "x_screw",
       "member_id": "axis_x",
+      "kind": "assembly",
       "role": "motion",
+      "anchor": "base",
       "size": [0.24, 0.008, 0.008],
-      "offset": [0.16, 0.16, 0.194],
+      "offset": [0.16, 0.16, 0.19],
       "color": [0.1725, 0.6275, 0.1725],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "z_mast",
       "member_id": "frame",
+      "kind": "assembly",
       "role": "structure",
+      "anchor": "base",
       "size": [0.04, 0.12, 0.21],
-      "offset": [0.16, 0.16, 0.405],
+      "offset": [0.16, 0.16, 0.3],
       "color": [0.5412, 0.5412, 0.5412],
       "source": {"id": "simspace.machine_layout", "version": "1.0"}
     },
     {
       "part_id": "z_carriage",
       "member_id": "head",
+      "kind": "assembly",
       "role": "motion",
+      "anchor": "base",
       "size": [0.1, 0.04, 0.28],
-      "offset": [0.16, 0.16, 0.37],
+      "offset": [0.16, 0.16, 0.23],
       "color": [0.5412, 0.5412, 0.5412],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
     },
     {
       "part_id": "laser_head",
       "member_id": "head",
+      "kind": "assembly",
       "role": "motion",
+      "anchor": "base",
       "size": [0.09, 0.09, 0.15],
-      "offset": [0.16, 0.16, 0.225],
+      "offset": [0.16, 0.16, 0.15],
       "color": [0.8392, 0.1529, 0.1569],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
     },
     {
       "part_id": "camera",
       "member_id": "camera",
+      "kind": "assembly",
       "role": "sensing",
+      "anchor": "base",
       "size": [0.04, 0.06, 0.06],
-      "offset": [0.23, 0.16, 0.2],
+      "offset": [0.23, 0.16, 0.17],
       "color": [1.0, 0.498, 0.0549],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
     },
     {
       "part_id": "projector",
       "member_id": "projector",
+      "kind": "assembly",
       "role": "sensing",
+      "anchor": "base",
       "size": [0.05, 0.05, 0.1],
-      "offset": [0.16, 0.255, 0.08],
+      "offset": [0.16, 0.255, 0.03],
       "color": [0.5804, 0.4039, 0.7412],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
     },
     {
       "part_id": "rotary_table",
       "member_id": "axis_a",
+      "kind": "assembly",
       "role": "motion",
+      "anchor": "base",
       "size": [0.15, 0.15, 0.03],
-      "offset": [0.16, 0.16, 0.035],
+      "offset": [0.16, 0.16, 0.02],
       "color": [1.0, 0.498, 0.0549],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
     },
     {
       "part_id": "cal_target",
       "member_id": "cal_target",
+      "kind": "own",
       "role": "target",
-      "size": [0.05, 0.05, 0.005],
-      "offset": [0.16, 0.16, 0.0225],
+      "anchor": "base",
+      "size": null,
+      "offset": [0.065, 0.28, 0.02],
       "color": [0.2, 0.6, 0.55],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
     },
     {
       "part_id": "workpiece",
       "member_id": "workpiece",
+      "kind": "own",
       "role": "target",
-      "size": [0.3, 0.2, 0.003],
-      "offset": [0.16, 0.16, 0.0215],
+      "anchor": "base",
+      "size": null,
+      "offset": [0.16, 0.16, 0.05],
       "color": [0.78, 0.65, 0.42],
       "source": {"id": "laser-engraver.parts", "version": "1.0"}
-    },
-    {
-      "part_id": "axis_x",
-      "member_id": "axis_x",
-      "role": "motion",
-      "size": null,
-      "offset": [0.16, 0.16, 0.275],
-      "color": [0.1216, 0.4667, 0.7059],
-      "source": {"id": "simspace.machine_layout", "version": "1.0"}
-    },
-    {
-      "part_id": "axis_y",
-      "member_id": "axis_y",
-      "role": "motion",
-      "size": null,
-      "offset": [0.16, 0.25, 0.245],
-      "color": [0.1216, 0.4667, 0.7059],
-      "source": {"id": "simspace.machine_layout", "version": "1.0"}
-    },
-    {
-      "part_id": "axis_z",
-      "member_id": "axis_z",
-      "role": "structure",
-      "size": null,
-      "offset": [0.16, 0.16, 0.405],
-      "color": [0.5412, 0.5412, 0.5412],
-      "source": {"id": "simspace.machine_layout", "version": "1.0"}
-    },
-    {
-      "part_id": "axis_a",
-      "member_id": "axis_a",
-      "role": "motion",
-      "size": null,
-      "offset": [0.16, 0.16, 0.035],
-      "color": [1.0, 0.498, 0.0549],
-      "source": {"id": "laser-engraver.parts", "version": "1.0"}
-    },
-    {
-      "part_id": "frame",
-      "member_id": "frame",
-      "role": "structure",
-      "size": null,
-      "offset": [0.16, 0.16, 0.01],
-      "color": [0.4353, 0.5608, 0.6588],
-      "source": {"id": "simspace.machine_layout", "version": "1.0"}
-    },
-    {
-      "part_id": "head",
-      "member_id": "head",
-      "role": "motion",
-      "size": null,
-      "offset": [0.16, 0.16, 0.225],
-      "color": [0.8392, 0.1529, 0.1569],
-      "source": {"id": "laser-engraver.parts", "version": "1.0"}
     }
-  ]
+  ],
+  "variants": {
+    "visual-large-500": {
+      "note": "500/500/500 mm 档的**装配件级**几何;基准档的值在 parts 里。装配算式:cargo run --release --bin machine_dim -- --travel-x 0.5 --travel-y 0.5 --travel-z 0.5 ⇒ 导轨 800 mm、丝杠 700 mm、立柱 730 mm、床身 620×620 mm、头高 150 mm、型材 40 mm。成员级的几何覆盖在 apps/laser-engraver/variants/visual-large-500.json(装载期属性覆盖)。",
+      "parts": {
+        "bed": {"size": [0.62, 0.62, 0.02], "offset": [0.31, 0.31, 0.0]},
+        "column_left": {"size": [0.04, 0.62, 0.73], "offset": [0.02, 0.31, 0.02]},
+        "column_right": {"size": [0.04, 0.62, 0.73], "offset": [0.6, 0.31, 0.02]},
+        "y_rail_left": {"size": [0.03, 0.8, 0.03], "offset": [0.055, 0.4, 0.63]},
+        "y_rail_right": {"size": [0.03, 0.8, 0.03], "offset": [0.565, 0.4, 0.63]},
+        "y_screw": {"size": [0.03, 0.8, 0.008], "offset": [0.565, 0.4, 0.665]},
+        "x_beam": {"size": [0.54, 0.04, 0.03], "offset": [0.31, 0.31, 0.63]},
+        "x_rail_a": {"size": [0.54, 0.03, 0.03], "offset": [0.31, 0.29, 0.66]},
+        "x_rail_b": {"size": [0.54, 0.03, 0.03], "offset": [0.31, 0.33, 0.66]},
+        "x_screw": {"size": [0.54, 0.008, 0.008], "offset": [0.31, 0.31, 0.59]},
+        "z_mast": {"size": [0.04, 0.12, 0.61], "offset": [0.31, 0.31, 0.3]},
+        "z_carriage": {"size": [0.1, 0.04, 0.28], "offset": [0.31, 0.31, 0.63]},
+        "laser_head": {"size": [0.09, 0.09, 0.15], "offset": [0.31, 0.31, 0.15]},
+        "camera": {"size": [0.04, 0.06, 0.06], "offset": [0.38, 0.31, 0.17]},
+        "projector": {"size": [0.05, 0.05, 0.1], "offset": [0.31, 0.555, 0.43]},
+        "rotary_table": {"size": [0.15, 0.15, 0.03], "offset": [0.31, 0.31, 0.02]},
+        "cal_target": {"size": null, "offset": [0.065, 0.55, 0.02]},
+        "workpiece": {"size": null, "offset": [0.31, 0.31, 0.05]}
+      }
+    }
+  }
 }

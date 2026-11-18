@@ -102,3 +102,54 @@ OUT=apps/laser-engraver/media
 | **三维装配动画**(模型在运动) | 需要 CAD 渲染(本机没有 FreeCAD/OpenSCAD)⇒ 见 [T-5](../TODO.md) | 用静态 STL/OBJ + 本目录的等轴预览 |
 | **刀路的三维可视化** | 同上 | SVG 里可加俯视刀路(数据是现成的) |
 | **帧里的文字标注** | 没写点阵字体 | 文字版看 SVG;mp4 的颜色对照上面的表 |
+
+---
+
+# 由**定义**生成的视觉模型(`visual-model.*`)—— 与 `machine-model.*` 的区别
+
+> **一句话**:`machine-model.*` 是**手写参考实现**(内核 [`machine_model.rs`](../../../kernel-rs/src/bin/machine_model.rs),
+> 尺寸从 `machine_layout.rs` 取,但几何与配色写死在代码里);`visual-model.*` 是**从空间定义 + 映射表生成**的
+> —— 尺寸、位置、颜色、件的角色都写在
+> [`space/le-engraver.json`](../space/le-engraver.json) 与 [`catalog/visual-map.json`](../catalog/visual-map.json) 里。
+> ⇒ **视觉不再是"另一份几何"**:改定义 ⇒ 图跟着变;改变体 ⇒ 图也跟着变。
+
+```bash
+cd /opt/simspace
+cargo build --release --manifest-path kernel-rs/Cargo.toml
+OUT=apps/laser-engraver/media
+# 基准档(200/200/100 mm 的那台机)
+./kernel-rs/target/release/visual_model --out $OUT \
+  --space apps/laser-engraver/space/le-engraver.json \
+  --map  apps/laser-engraver/catalog/visual-map.json
+# 大件档(500/500/500 mm):几何 = 空间定义 × 变体
+./kernel-rs/target/release/visual_model --out $OUT \
+  --space apps/laser-engraver/space/le-engraver.json \
+  --map  apps/laser-engraver/catalog/visual-map.json \
+  --variant apps/laser-engraver/variants/visual-large-500.json
+```
+
+| 产物 | 路径 | 说明 |
+|---|---|---|
+| **定义生成的 STL** | [`visual-model.stl`](./visual-model.stl) | 基准档;三角网格,任何 CAD/切片软件能开 |
+| **定义生成的 OBJ** | [`visual-model.obj`](./visual-model.obj) | 同上,文本格式(可 diff) |
+| **定义生成的等轴 SVG** | [`visual-model.svg`](./visual-model.svg) | 线框预览;带每件的尺寸/锚点说明 |
+| **大件档 STL** | [`visual-model-visual-large-500.stl`](./visual-model-visual-large-500.stl) | 500 mm 档(床身 620×620、导轨 800、丝杠 700) |
+| **大件档 OBJ** | [`visual-model-visual-large-500.obj`](./visual-model-visual-large-500.obj) | 同上 |
+| **大件档等轴 SVG** | [`visual-model-visual-large-500.svg`](./visual-model-visual-large-500.svg) | 同上 |
+
+## 三条要记住的规矩
+
+| 规矩 | 为什么 |
+|---|---|
+| **几何是「空间定义 × 变体」的函数** | 成员级几何随 `variants/*.json` 的属性覆盖变;装配件级几何随 `visual-map.json` 的 `variants` 段变 ⇒ 两个档的图与各自的行程一致 |
+| **锚点(anchor)**:装配件的 `offset` 默认是**底面**相对成员 z=0 平面的偏移(`anchor: "base"`),不是中心 | 之前按中心算 ⇒ 床身从 z=−10 mm 起(穿到台面以下) |
+| **本体件不重复画**(`kind: "own"` vs `"assembly"`) | 成员本体与装配件重叠 ⇒ 画出来自相矛盾;映射表的 `members` 段声明每个成员要不要单独画本体 |
+
+## 诚实边界
+
+| 它**不是** | 为什么 |
+|---|---|
+| STEP / 工程图 | 本机没有 CAD 内核(ADR-0031/0034:几何全部外置)⇒ 只承诺"外形" |
+| 零件级装配(孔位/倒角/螺纹/配合) | 只画主要体块 |
+| 运动的 3D 动画 | 模型是静态的;运动仿真在框架里(见上面的误差曲线视频) |
+| 渲染级材质/光照 | 只有单色块;颜色是**确定性取值**(同一 part_id 永远是同一颜色),不是外观真源 |
