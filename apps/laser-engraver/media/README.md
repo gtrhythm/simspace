@@ -153,3 +153,21 @@ OUT=apps/laser-engraver/media
 | 零件级装配(孔位/倒角/螺纹/配合) | 只画主要体块 |
 | 运动的 3D 动画 | 模型是静态的;运动仿真在框架里(见上面的误差曲线视频) |
 | 渲染级材质/光照 | 只有单色块;颜色是**确定性取值**(同一 part_id 永远是同一颜色),不是外观真源 |
+
+## 预览图(PNG)
+
+| 产物 | 说明 |
+|---|---|
+| [`visual-model.png`](./visual-model.png) | 基准档(200/200/100 mm)的**光栅预览** |
+| [`visual-model-visual-large-500.png`](./visual-model-visual-large-500.png) | 大件档(500 mm)的光栅预览 |
+
+- **重建命令**(仓库根目录):
+  ```bash
+  ./kernel-rs/target/release/visual_model --variant apps/laser-engraver/variants/visual-large-500.json
+  python3 apps/laser-engraver/tools/preview_stl.py \
+      apps/laser-engraver/media/visual-model.stl \
+      apps/laser-engraver/media/visual-model.png
+  ```
+- ⚠ **PNG 只是预览,不是权威产物**:权威产物是 STL / OBJ / SVG(由 `visual_model` 生成);
+  PNG 由 `tools/preview_stl.py`(等轴测 + 画家算法,颜色取自 OBJ 的 `o` 行注释)光栅化而来,
+  **存在画家算法的遮挡误差**,不可用于测量或判定。
