@@ -1,4 +1,4 @@
-//! **由定义生成视觉**:空间定义 + 视觉映射表 ⇒ 三维示意装配(STL / OBJ / SVG)。
+//! **由定义生成视觉**:空间定义(+ 变体属性覆盖)+ 视觉映射表 ⇒ 三维示意装配(STL / OBJ / SVG)。
 //!
 //! ★ **为什么要有这条通路**:"算出来的机器"(物理侧:功能粒度的成员)与
 //!   "看起来的机器"(视觉侧:装配粒度的装配件)此前是两套手工几何
@@ -16,14 +16,16 @@
 //!
 //! | 项 | 规则 |
 //! |---|---|
-//! | 形状 | 目前只用长方体(盒) |
+//! | 形状 | 目前只用长方体(盒);成员声明了别的形状 ⇒ **按盒近似并显式记在清单里**(不是沉默) |
 //! | 尺寸 | 映射表条目的 `size`(米)优先;`size: null` ⇒ 继承成员的 `geom_size_x/y/z`(米) |
-//! | 位置 | 成员的 `pose.position` + 映射表条目的 `offset`(= 盒的最小角) |
+//! | 位置 | 成员的 `pose.position` + 映射表条目的 `offset`;**offset = 装配件中心相对成员位姿原点的偏移**(映射表 note 的约定)⇒ 盒的最小角 = 中心 − 尺寸/2 |
 //! | 颜色 | 映射表条目的 `color`(RGB 0–1);缺省 ⇒ 按 `role` 取**确定性**默认色(不许随机) |
+//! | 变体 | `--variant <文件>`:按框架口径(`<量名>@<归属模式>:<成员id>`)覆盖**属性值**,再算几何;输出文件名带变体标识,**不覆盖**基准产物 |
 //!
 //! 用法:
 //! ```text
 //! visual_model [--space <空间定义.json>] [--map <visual-map.json>] [--out <输出目录>]
+//!              [--variant <变体.json>] ...
 //! ```
 //! 默认:`apps/laser-engraver/space/le-engraver.json` ·
 //! `apps/laser-engraver/catalog/visual-map.json` · `apps/laser-engraver/media`。
@@ -43,10 +45,14 @@ const ROLE_COLORS: &[(&str, [f64; 3])] = &[
     ("decorative", [0.42, 0.42, 0.44]),// 装饰件:中性灰(明确区别于物理件)
 ];
 
-/// 一个属性(带量纲)。
+/// 形状词汇表(几何形状是外部枚举 —— REQUIREMENTS §14 U9 未决)。
+const KNOWN_SHAPES: &[&str] = &["box", "cuboid", "rect", "cylinder", "cyl", "sphere", "ball"];
+
+/// 一个属性(带量纲 + 出处)。
 struct Attr {
     dim: Option<String>,
     value: Json,
+    source: Option<Json>,
 }
 
 /// 空间定义里的一个成员。
@@ -62,22 +68,45 @@ impl Member {
     }
 }
 
+/// 变体里的一条属性覆盖。
+#[derive(Clone)]
+struct OverrideItem {
+    key: String,
+    name: String,
+    mode: String,
+    target: String,
+    value: Json,
+}
+
+/// 覆盖落地的情况。
+struct Applied {
+    item: OverrideItem,
+    status: &'static str,
+    detail: String,
+}
+
 /// 生成出来的一个装配件(盒)。
 struct Part {
     part_id: String,
     member_id: String,
     role: String,
     size: [f64; 3],
-    position: [f64; 3],
+    center: [f64; 3],
+    min_corner: [f64; 3],
     color: [f64; 3],
     size_source: String,
     color_source: String,
+    shape_note: Option<String>,
 }
 
 impl Part {
     /// 盒的 8 个角(下标 0–3 = z0 面,4–7 = z1 面)。
     fn corners(&self) -> [[f64; 3]; 8] {
-        let (x, y, z) = (self.position[0], self.position[1], self.position[2]);
+        let (x, y, z) = (
+            self.min_corner[0],
+            self.min_corner[1],
+            self.min_corner[2],
+        );
         let (sx, sy, sz) = (self.size[0], self.size[1], self.size[2]);
         [
             [x, y, z],
@@ -184,10 +213,15 @@ fn collect_members(space: &Json) -> Result<Vec<Member>, String> {
                     .and_then(|d| d.as_str())
                     .map(|d| d.to_string());
                 let value = spec.get("value").cloned().unwrap_or(Json::Null);
-                attrs.push((name.clone(), Attr { dim, value }));
+                let source = spec.get("source").cloned();
+                attrs.push((name.clone(), Attr { dim, value, source }));
             }
         }
-        out.push(Member { id, position, attrs });
+        out.push(Member {
+            id,
+            position,
+            attrs,
+        });
     }
     Ok(out)
 }
@@ -273,6 +307,102 @@ fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
     Ok(out)
 }
 
+/// 解析变体文件(属性覆盖)。
+///
+/// ★ 键的拆法**照抄框架口径**(`kernel-rs/src/loader.rs::parse_override_key`):
+///   `:` 取**第一个**(作用对象标识可能带 `:`);`@` 取**最后一个**(量名可能带 `@`);
+///   归属模式只有 `member` / `pair`。
+fn parse_variant(path: &Path) -> Result<Vec<OverrideItem>, String> {
+    let value = read_json(path, "变体")?;
+    let items = value
+        .get("overrides")
+        .and_then(|v| v.as_obj())
+        .or_else(|| value.as_obj())
+        .ok_or_else(|| format!("变体文件 {} 不是一个对象", path.display()))?;
+    let mut out = Vec::new();
+    for (key, item) in items {
+        if key.starts_with('_') {
+            continue; // 说明性字段(如 `_note`)
+        }
+        let (spec, target) = key.split_once(':').ok_or_else(|| {
+            format!("变体文件 {}:键 {key} 不合法(要写成 <量名>@<归属模式>:<作用对象标识>)", path.display())
+        })?;
+        let (name, mode) = spec.rsplit_once('@').ok_or_else(|| {
+            format!("变体文件 {}:键 {key} 不合法(要写成 <量名>@<归属模式>:<作用对象标识>)", path.display())
+        })?;
+        if mode != "member" && mode != "pair" {
+            return Err(format!(
+                "变体文件 {}:键 {key} 的归属模式只有 member / pair",
+                path.display()
+            ));
+        }
+        out.push(OverrideItem {
+            key: key.clone(),
+            name: name.to_string(),
+            mode: mode.to_string(),
+            target: target.to_string(),
+            value: item.clone(),
+        });
+    }
+    Ok(out)
+}
+
+/// 把覆盖落到成员属性上(只改**属性值**,不动别的 —— 与框架"装载期只改属性值"一致)。
+fn apply_overrides(members: &mut [Member], items: &[OverrideItem]) -> Vec<Applied> {
+    let mut applied = Vec::new();
+    for item in items {
+        if item.mode != "member" {
+            applied.push(Applied {
+                item: item.clone(),
+                status: "跳过",
+                detail: "成对(pair)属性,与几何无关".to_string(),
+            });
+            continue;
+        }
+        let member = match members.iter_mut().find(|m| m.id == item.target) {
+            Some(member) => member,
+            None => {
+                applied.push(Applied {
+                    item: item.clone(),
+                    status: "未落地",
+                    detail: format!("没有成员 {}", item.target),
+                });
+                continue;
+            }
+        };
+        let slot = match member.attrs.iter_mut().find(|(key, _)| key == &item.name) {
+            Some(slot) => slot,
+            None => {
+                applied.push(Applied {
+                    item: item.clone(),
+                    status: "未落地",
+                    detail: format!("成员 {} 没有属性 {}", item.target, item.name),
+                });
+                continue;
+            }
+        };
+        // 类型相容(框架口径):现在是数字 ⇒ 新值也必须是数字;现在是文本 ⇒ 新值必须是文本。
+        let old_is_text = matches!(slot.1.value, Json::Str(_));
+        let new_is_text = matches!(item.value, Json::Str(_));
+        if old_is_text != new_is_text {
+            applied.push(Applied {
+                item: item.clone(),
+                status: "未落地",
+                detail: "类型不兼容(框架装载期会拒绝)".to_string(),
+            });
+            continue;
+        }
+        let before = json::to_string(&slot.1.value);
+        slot.1.value = item.value.clone();
+        applied.push(Applied {
+            item: item.clone(),
+            status: "已应用",
+            detail: format!("{} = {before} → {}", item.name, json::to_string(&item.value)),
+        });
+    }
+    applied
+}
+
 /// `role` → 默认色(确定性)。
 fn role_color(role: &str) -> ([f64; 3], bool) {
     for (name, rgb) in ROLE_COLORS {
@@ -284,7 +414,7 @@ fn role_color(role: &str) -> ([f64; 3], bool) {
 }
 
 /// 从成员里取几何尺寸(继承路径):`geom_size_x/y/z`,量纲必须是 "m",值必须 > 0。
-fn inherit_size(member: &Member, part_id: &str) -> Result<[f64; 3], String> {
+fn inherit_size(member: &Member, part_id: &str) -> Result<([f64; 3], String), String> {
     let mut out = [0.0_f64; 3];
     for (index, name) in ["geom_size_x", "geom_size_y", "geom_size_z"].iter().enumerate() {
         let attr = member.attr(name).ok_or_else(|| {
@@ -319,17 +449,24 @@ fn inherit_size(member: &Member, part_id: &str) -> Result<[f64; 3], String> {
         }
         out[index] = value;
     }
-    Ok(out)
+    // 顺便把出处带出来(清单里能看到"这个数从哪来")。
+    let source = member
+        .attr("geom_size_x")
+        .and_then(|attr| attr.source.as_ref())
+        .map(|source| {
+            let id = source.get("id").and_then(|v| v.as_str()).unwrap_or("?");
+            let version = source.get("version").and_then(|v| v.as_str()).unwrap_or("?");
+            format!("成员 geom_size_*(出处 {id}@{version})")
+        })
+        .unwrap_or_else(|| "成员 geom_size_*".to_string());
+    Ok((out, source))
 }
 
 /// 把映射表 + 空间定义解析成一组装配件(纯函数 ⇒ 可被"跑两遍比颜色"那种检查复用)。
-fn resolve_parts(
-    members: &[Member],
-    entries: &[MapEntry],
-) -> Result<Vec<Part>, String> {
+fn resolve_parts(members: &[Member], entries: &[MapEntry]) -> Result<Vec<Part>, String> {
     let mut out = Vec::with_capacity(entries.len());
     for entry in entries {
-        let member = match entry.member_id.as_deref() {
+        let member: Option<&Member> = match entry.member_id.as_deref() {
             Some(id) => Some(
                 members
                     .iter()
@@ -347,11 +484,10 @@ fn resolve_parts(
                 }
             }
         };
-        let member: Option<&Member> = member;
         let (size, size_source) = match entry.size {
             Some(size) => (size, "映射表 size".to_string()),
             None => match member {
-                Some(member) => (inherit_size(member, &entry.part_id)?, "成员 geom_size_*".to_string()),
+                Some(member) => inherit_size(member, &entry.part_id)?,
                 None => {
                     return Err(format!(
                         "条目 {}:role=decorative 且没给 size ⇒ 没有尺寸可画",
@@ -365,27 +501,51 @@ fn resolve_parts(
             None => {
                 let (rgb, known) = role_color(&entry.role);
                 let note = if known { "" } else { "(未知 role ⇒ 中性灰)" };
-                (
-                    rgb,
-                    format!("role={} 的默认色{note}", entry.role),
-                )
+                (rgb, format!("role={} 的默认色{note}", entry.role))
             }
         };
+        // ★ offset = 装配件**中心**相对成员位姿原点的偏移(映射表 note 的约定)。
         let base = member.map(|m| m.position).unwrap_or([0.0, 0.0, 0.0]);
-        let position = [
+        let center = [
             base[0] + entry.offset[0],
             base[1] + entry.offset[1],
             base[2] + entry.offset[2],
         ];
+        let min_corner = [
+            center[0] - size[0] / 2.0,
+            center[1] - size[1] / 2.0,
+            center[2] - size[2] / 2.0,
+        ];
+        // 形状:渲染器只出盒;成员声明了别的形状 ⇒ 近似并**显式记一笔**。
+        let shape_note = member.and_then(|m| {
+            m.attr("geom_shape").and_then(|attr| {
+                let shape = attr.value.as_str().unwrap_or("").to_lowercase();
+                if shape.is_empty() || shape == "box" || shape == "cuboid" || shape == "rect" {
+                    None
+                } else if KNOWN_SHAPES.contains(&shape.as_str()) {
+                    Some(format!(
+                        "成员 {} 的 geom_shape={shape} ⇒ 渲染按**盒近似**(近似已声明)",
+                        m.id
+                    ))
+                } else {
+                    Some(format!(
+                        "成员 {} 的 geom_shape={shape}(不在词汇表里)⇒ 渲染按**盒近似**",
+                        m.id
+                    ))
+                }
+            })
+        });
         out.push(Part {
             part_id: entry.part_id.clone(),
             member_id: entry.member_id.clone().unwrap_or_else(|| "(装饰件)".to_string()),
             role: entry.role.clone(),
             size,
-            position,
+            center,
+            min_corner,
             color,
             size_source,
             color_source,
+            shape_note,
         });
     }
     Ok(out)
@@ -438,16 +598,16 @@ fn write_obj(path: &Path, parts: &[Part]) -> std::io::Result<usize> {
     let mut faces = 0usize;
     for part in parts {
         out.push_str(&format!(
-            "o {} # member={} role={} size={:.6}x{:.6}x{:.6} pos={:.6},{:.6},{:.6} color={:.3},{:.3},{:.3}\n",
+            "o {} # member={} role={} size={:.6}x{:.6}x{:.6} center={:.6},{:.6},{:.6} color={:.3},{:.3},{:.3}\n",
             part.part_id,
             part.member_id,
             part.role,
             part.size[0],
             part.size[1],
             part.size[2],
-            part.position[0],
-            part.position[1],
-            part.position[2],
+            part.center[0],
+            part.center[1],
+            part.center[2],
             part.color[0],
             part.color[1],
             part.color[2]
@@ -479,7 +639,8 @@ fn write_iso_svg(path: &Path, parts: &[Part], subtitle: &str) -> std::io::Result
     const CANVAS_H: f64 = 950.0;
     let cos30 = 0.866_025_4_f64;
     let sin30 = 0.5_f64;
-    let project = |x: f64, y: f64, z: f64| -> (f64, f64) { ((x - y) * cos30, (x + y) * sin30 - z) };
+    let project =
+        |x: f64, y: f64, z: f64| -> (f64, f64) { ((x - y) * cos30, (x + y) * sin30 - z) };
     let mut min_x = f64::INFINITY;
     let mut max_x = f64::NEG_INFINITY;
     let mut min_y = f64::INFINITY;
@@ -554,17 +715,20 @@ fn write_iso_svg(path: &Path, parts: &[Part], subtitle: &str) -> std::io::Result
 }
 
 fn rgb_hex(color: [f64; 3]) -> String {
-    let channel = |value: f64| -> u8 {
-        let scaled = (value.clamp(0.0, 1.0) * 255.0).round() as u8;
-        scaled
-    };
-    format!("#{:02x}{:02x}{:02x}", channel(color[0]), channel(color[1]), channel(color[2]))
+    let channel = |value: f64| -> u8 { (value.clamp(0.0, 1.0) * 255.0).round() as u8 };
+    format!(
+        "#{:02x}{:02x}{:02x}",
+        channel(color[0]),
+        channel(color[1]),
+        channel(color[2])
+    )
 }
 
 fn main() -> std::process::ExitCode {
     let mut space_path = PathBuf::from("apps/laser-engraver/space/le-engraver.json");
     let mut map_path = PathBuf::from("apps/laser-engraver/catalog/visual-map.json");
     let mut out_dir = PathBuf::from("apps/laser-engraver/media");
+    let mut variant_paths: Vec<PathBuf> = Vec::new();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut index = 0;
     while index < args.len() {
@@ -581,10 +745,14 @@ fn main() -> std::process::ExitCode {
                 index += 1;
                 out_dir = PathBuf::from(args.get(index).cloned().unwrap_or_default());
             }
+            "--variant" => {
+                index += 1;
+                variant_paths.push(PathBuf::from(args.get(index).cloned().unwrap_or_default()));
+            }
             other => {
                 eprintln!("不认识的参数:{other}");
                 eprintln!(
-                    "用法:visual_model [--space <空间定义.json>] [--map <visual-map.json>] [--out <输出目录>]"
+                    "用法:visual_model [--space <空间定义.json>] [--map <visual-map.json>] [--out <输出目录>] [--variant <变体.json>]"
                 );
                 return std::process::ExitCode::from(2);
             }
@@ -606,7 +774,7 @@ fn main() -> std::process::ExitCode {
             return std::process::ExitCode::from(2);
         }
     };
-    let members = match collect_members(&space) {
+    let mut members = match collect_members(&space) {
         Ok(list) => list,
         Err(err) => {
             eprintln!("⛔ 空间定义有问题:{err}");
@@ -620,6 +788,27 @@ fn main() -> std::process::ExitCode {
             return std::process::ExitCode::from(1);
         }
     };
+
+    // ---- 变体(属性覆盖):先落地,再算几何 ----
+    let mut applied: Vec<Applied> = Vec::new();
+    let mut tags: Vec<String> = Vec::new();
+    for path in &variant_paths {
+        let items = match parse_variant(path) {
+            Ok(list) => list,
+            Err(err) => {
+                eprintln!("⛔ {err}");
+                return std::process::ExitCode::from(2);
+            }
+        };
+        let stem = path
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .unwrap_or("variant")
+            .to_string();
+        tags.push(stem);
+        applied.extend(apply_overrides(&mut members, &items));
+    }
+
     let parts = match resolve_parts(&members, &entries) {
         Ok(list) => list,
         Err(err) => {
@@ -641,39 +830,67 @@ fn main() -> std::process::ExitCode {
         .get("map_version")
         .and_then(|v| v.as_str())
         .unwrap_or("(未写 map_version)");
+    let tag = if tags.is_empty() {
+        String::new()
+    } else {
+        format!("-{}", tags.join("-"))
+    };
     println!("# 视觉模型清单(由定义生成)");
     println!("> 空间定义:{}", space_path.display());
     println!("> 映射表:{} (map_version={map_version})", map_path.display());
+    if tags.is_empty() {
+        println!("> 变体:无(基准)");
+    } else {
+        println!("> 变体:{}", tags.join(" + "));
+    }
     println!("> 成员 {} 个 · 装配件 {} 个 · 单位:米", members.len(), parts.len());
+    if !applied.is_empty() {
+        println!();
+        println!("## 用了哪些覆盖项(装载期属性覆盖:只改属性值)");
+        println!("| 键 | 状态 | 说明 |");
+        println!("|---|---|---|");
+        for item in &applied {
+            println!(
+                "| `{}` | {} | {} |",
+                item.item.key, item.status, item.detail
+            );
+        }
+    }
     println!();
-    println!("| part_id | member_id | role | 尺寸 x×y×z (mm) | 位置 x,y,z (mm) | 尺寸来源 | 颜色来源 | 面数 |");
-    println!("|---|---|---|---|---|---|---|---|");
+    println!("| part_id | member_id | role | 尺寸 x×y×z (mm) | 中心 x,y,z (mm) | 最小角 x,y,z (mm) | 尺寸来源 | 颜色来源 | 面数 |");
+    println!("|---|---|---|---|---|---|---|---|---|");
     let mut total_faces = 0usize;
     for part in &parts {
         let faces = part.triangles().len();
         total_faces += faces;
         println!(
-            "| `{}` | `{}` | {} | {:.1} × {:.1} × {:.1} | {:.1}, {:.1}, {:.1} | {} | {} | {faces} |",
+            "| `{}` | `{}` | {} | {:.1} × {:.1} × {:.1} | {:.1}, {:.1}, {:.1} | {:.1}, {:.1}, {:.1} | {} | {} | {faces} |",
             part.part_id,
             part.member_id,
             part.role,
             part.size[0] * 1000.0,
             part.size[1] * 1000.0,
             part.size[2] * 1000.0,
-            part.position[0] * 1000.0,
-            part.position[1] * 1000.0,
-            part.position[2] * 1000.0,
+            part.center[0] * 1000.0,
+            part.center[1] * 1000.0,
+            part.center[2] * 1000.0,
+            part.min_corner[0] * 1000.0,
+            part.min_corner[1] * 1000.0,
+            part.min_corner[2] * 1000.0,
             part.size_source,
             part.color_source,
         );
+        if let Some(note) = &part.shape_note {
+            println!("| ↳ {} | | | | | | | | |", note.replace('|', "/"));
+        }
     }
     println!();
     println!("总面数(三角):{total_faces}");
 
-    // ---- 写产物 ----
-    let stl_path = out_dir.join("visual-model.stl");
-    let obj_path = out_dir.join("visual-model.obj");
-    let svg_path = out_dir.join("visual-model.svg");
+    // ---- 写产物(文件名带变体标识 ⇒ 不覆盖基准产物) ----
+    let stl_path = out_dir.join(format!("visual-model{tag}.stl"));
+    let obj_path = out_dir.join(format!("visual-model{tag}.obj"));
+    let svg_path = out_dir.join(format!("visual-model{tag}.svg"));
     match write_stl(&stl_path, &parts) {
         Ok(tris) => println!("STL:{}({tris} 个三角面)", stl_path.display()),
         Err(err) => {
@@ -688,15 +905,28 @@ fn main() -> std::process::ExitCode {
             return std::process::ExitCode::from(2);
         }
     }
+    let approximations: Vec<String> = parts
+        .iter()
+        .filter_map(|p| p.shape_note.clone())
+        .collect();
     let subtitle = format!(
-        "由定义生成的示意装配(等轴测) · 装配件 {} 个 · map_version={map_version} · 单位:米",
-        parts.len()
+        "由定义生成的示意装配(等轴测) · 装配件 {} 个 · map_version={map_version} · 变体:{}{} · 单位:米",
+        parts.len(),
+        if tags.is_empty() { "基准".to_string() } else { tags.join(" + ") },
+        if approximations.is_empty() {
+            String::new()
+        } else {
+            format!(" · 近似:{}", approximations.join(" / "))
+        }
     );
     match write_iso_svg(&svg_path, &parts, &subtitle) {
         Ok((width, height)) => {
             // ★ 出图后先量尺寸(ROADMAP 记的坑)。
             let ratio = width as f64 / height as f64;
-            println!("SVG:{}({width}×{height} px,长宽比 {ratio:.2}:1)", svg_path.display());
+            println!(
+                "SVG:{}({width}×{height} px,长宽比 {ratio:.2}:1)",
+                svg_path.display()
+            );
             if ratio > 200.0 || (1.0 / ratio) > 200.0 {
                 eprintln!("⛔ SVG 长宽比 {ratio:.2}:1 > 200:1 ⇒ 这种图会把模型接口卡死,别提交");
                 return std::process::ExitCode::from(1);

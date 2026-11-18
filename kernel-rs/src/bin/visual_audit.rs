@@ -31,6 +31,35 @@ use std::path::{Path, PathBuf};
 
 use simspace_kernel::json::{self, Json};
 
+/// 成对(pair)级属性 —— 空间定义的顶层 `attributes` 段。
+#[derive(Clone)]
+struct PairAttr {
+    owner_id: String,
+    name: String,
+    value: Json,
+    source: Option<Json>,
+}
+
+/// 变体里的一条属性覆盖。
+#[derive(Clone)]
+struct OverrideItem {
+    key: String,
+    name: String,
+    mode: String,
+    target: String,
+    value: Json,
+}
+
+/// 覆盖落地的情况。
+struct Applied {
+    item: OverrideItem,
+    status: &'static str,
+    detail: String,
+}
+
+/// 形状词汇表(几何形状是外部枚举 —— REQUIREMENTS §14 U9 未决,这里只认常见几个)。
+const KNOWN_SHAPES: &[&str] = &["box", "cuboid", "rect", "cylinder", "cyl", "sphere", "ball"];
+
 /// ① ④ ⑤ 用的映射表条目。
 #[derive(Clone)]
 struct MapEntry {
@@ -56,6 +85,8 @@ struct Member {
 struct Attr {
     dim: Option<String>,
     value: Json,
+    /// 出处(框架硬约束 SOURCE_MISMATCH:同名量在不同成员上的 source 必须一致)。
+    source: Option<Json>,
 }
 
 impl Member {
@@ -126,6 +157,7 @@ fn collect_members(space: &Json) -> Result<Vec<Member>, String> {
                     Attr {
                         dim: spec.get("dim").and_then(|d| d.as_str()).map(|d| d.to_string()),
                         value: spec.get("value").cloned().unwrap_or(Json::Null),
+                        source: spec.get("source").cloned(),
                     },
                 ));
             }
@@ -146,6 +178,157 @@ fn collect_members(space: &Json) -> Result<Vec<Member>, String> {
         });
     }
     Ok(out)
+}
+
+/// 抽出顶层 `attributes`(成对属性)。
+fn collect_pair_attrs(space: &Json) -> Vec<PairAttr> {
+    let mut out = Vec::new();
+    if let Some(list) = space.get("attributes").and_then(|a| a.as_arr()) {
+        for item in list {
+            let name = item.get("name").and_then(|v| v.as_str()).unwrap_or("").to_string();
+            let owner_id = item
+                .get("owner")
+                .and_then(|o| o.get("id"))
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            out.push(PairAttr {
+                owner_id,
+                name,
+                value: item.get("value").cloned().unwrap_or(Json::Null),
+                source: item.get("source").cloned(),
+            });
+        }
+    }
+    out
+}
+
+/// 解析变体文件(属性覆盖)。
+///
+/// ★ 键的拆法**照抄框架口径**(`kernel-rs/src/loader.rs::parse_override_key`):
+///   `:` 取**第一个**;`@` 取**最后一个**;归属模式只有 `member` / `pair`。
+fn parse_variant(path: &Path) -> Result<Vec<OverrideItem>, String> {
+    let value = read_json(path, "变体")?;
+    let items = value
+        .get("overrides")
+        .and_then(|v| v.as_obj())
+        .or_else(|| value.as_obj())
+        .ok_or_else(|| format!("变体文件 {} 不是一个对象", path.display()))?;
+    let mut out = Vec::new();
+    for (key, item) in items {
+        if key.starts_with('_') {
+            continue; // 说明性字段(如 `_note`)
+        }
+        let (spec, target) = key.split_once(':').ok_or_else(|| {
+            format!(
+                "变体文件 {}:键 {key} 不合法(要写成 <量名>@<归属模式>:<作用对象标识>)",
+                path.display()
+            )
+        })?;
+        let (name, mode) = spec.rsplit_once('@').ok_or_else(|| {
+            format!(
+                "变体文件 {}:键 {key} 不合法(要写成 <量名>@<归属模式>:<作用对象标识>)",
+                path.display()
+            )
+        })?;
+        if mode != "member" && mode != "pair" {
+            return Err(format!(
+                "变体文件 {}:键 {key} 的归属模式只有 member / pair",
+                path.display()
+            ));
+        }
+        out.push(OverrideItem {
+            key: key.clone(),
+            name: name.to_string(),
+            mode: mode.to_string(),
+            target: target.to_string(),
+            value: item.clone(),
+        });
+    }
+    Ok(out)
+}
+
+/// 把覆盖落到属性上(只改**属性值** —— 与框架"装载期只改属性值"一致)。
+fn apply_overrides(
+    members: &mut [Member],
+    pairs: &mut [PairAttr],
+    items: &[OverrideItem],
+) -> Vec<Applied> {
+    let mut applied = Vec::new();
+    for item in items {
+        if item.mode == "pair" {
+            match pairs
+                .iter_mut()
+                .find(|p| p.owner_id == item.target && p.name == item.name)
+            {
+                Some(slot) => {
+                    let old_is_text = matches!(slot.value, Json::Str(_));
+                    let new_is_text = matches!(item.value, Json::Str(_));
+                    if old_is_text != new_is_text {
+                        applied.push(Applied {
+                            item: item.clone(),
+                            status: "未落地",
+                            detail: "类型不兼容(框架装载期会拒绝)".to_string(),
+                        });
+                        continue;
+                    }
+                    let before = json::to_string(&slot.value);
+                    slot.value = item.value.clone();
+                    applied.push(Applied {
+                        item: item.clone(),
+                        status: "已应用",
+                        detail: format!("{} = {before} → {}", item.name, json::to_string(&item.value)),
+                    });
+                }
+                None => applied.push(Applied {
+                    item: item.clone(),
+                    status: "未落地",
+                    detail: format!("没有成对 {} 的属性 {}", item.target, item.name),
+                }),
+            }
+            continue;
+        }
+        let member = match members.iter_mut().find(|m| m.id == item.target) {
+            Some(member) => member,
+            None => {
+                applied.push(Applied {
+                    item: item.clone(),
+                    status: "未落地",
+                    detail: format!("没有成员 {}", item.target),
+                });
+                continue;
+            }
+        };
+        let slot = match member.attrs.iter_mut().find(|(key, _)| key == &item.name) {
+            Some(slot) => slot,
+            None => {
+                applied.push(Applied {
+                    item: item.clone(),
+                    status: "未落地",
+                    detail: format!("成员 {} 没有属性 {}", item.target, item.name),
+                });
+                continue;
+            }
+        };
+        let old_is_text = matches!(slot.1.value, Json::Str(_));
+        let new_is_text = matches!(item.value, Json::Str(_));
+        if old_is_text != new_is_text {
+            applied.push(Applied {
+                item: item.clone(),
+                status: "未落地",
+                detail: "类型不兼容(框架装载期会拒绝)".to_string(),
+            });
+            continue;
+        }
+        let before = json::to_string(&slot.1.value);
+        slot.1.value = item.value.clone();
+        applied.push(Applied {
+            item: item.clone(),
+            status: "已应用",
+            detail: format!("{} = {before} → {}", item.name, json::to_string(&item.value)),
+        });
+    }
+    applied
 }
 
 fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
@@ -258,34 +441,46 @@ fn scan_read_attributes(src_dir: &Path) -> Result<Vec<String>, String> {
                 path.display()
             )
         })?;
-        let bytes = text.as_bytes();
+        // ★ 按**字符边界**扫(不能用字节切片 —— 源码里有中文,按字节切会 panic:
+        //   "start byte index is not a char boundary")。
+        let chars: Vec<(usize, char)> = text.char_indices().collect();
         let mut index = 0usize;
-        while index < bytes.len() {
-            if bytes[index] == b'"' {
-                let start = index + 1;
-                let mut end = start;
-                while end < bytes.len() && bytes[end] != b'"' {
-                    if bytes[end] == b'\\' {
-                        end += 1;
-                    }
-                    end += 1;
+        while index < chars.len() {
+            if chars[index].1 != '"' {
+                index += 1;
+                continue;
+            }
+            // 找这个字面量的结束引号
+            let mut end = index + 1;
+            let mut literal = String::new();
+            let mut closed = false;
+            while end < chars.len() {
+                let ch = chars[end].1;
+                if ch == '\\' && end + 1 < chars.len() {
+                    literal.push(chars[end + 1].1);
+                    end += 2;
+                    continue;
                 }
-                if end >= bytes.len() {
+                if ch == '"' {
+                    closed = true;
                     break;
                 }
-                let literal = &text[start..end];
-                // 看这个字面量前面是不是 `read_slot(` / `find_read(`
-                let head_start = start.saturating_sub(40);
-                let head = &text[head_start..start];
-                if head.contains("read_slot(") || head.contains("find_read(") {
-                    if !literal.is_empty() && !names.iter().any(|n| n == literal) {
-                        names.push(literal.to_string());
-                    }
-                }
-                index = end + 1;
-            } else {
-                index += 1;
+                literal.push(ch);
+                end += 1;
             }
+            if !closed {
+                break;
+            }
+            // 看这个字面量前面是不是 `read_slot(` / `find_read(`
+            let head_start = index.saturating_sub(40);
+            let head: String = chars[head_start..index].iter().map(|(_, c)| *c).collect();
+            if (head.contains("read_slot(") || head.contains("find_read("))
+                && !literal.is_empty()
+                && !names.iter().any(|n| n == &literal)
+            {
+                names.push(literal);
+            }
+            index = end + 1;
         }
     }
     names.sort();
@@ -296,6 +491,7 @@ fn main() -> std::process::ExitCode {
     let mut space_path = PathBuf::from("apps/laser-engraver/space/le-engraver.json");
     let mut map_path = PathBuf::from("apps/laser-engraver/catalog/visual-map.json");
     let mut src_dir = PathBuf::from("kernel-rs/src");
+    let mut variant_paths: Vec<PathBuf> = Vec::new();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut index = 0;
     while index < args.len() {
@@ -312,10 +508,14 @@ fn main() -> std::process::ExitCode {
                 index += 1;
                 src_dir = PathBuf::from(args.get(index).cloned().unwrap_or_default());
             }
+            "--variant" => {
+                index += 1;
+                variant_paths.push(PathBuf::from(args.get(index).cloned().unwrap_or_default()));
+            }
             other => {
                 eprintln!("不认识的参数:{other}");
                 eprintln!(
-                    "用法:visual_audit [--space <空间定义.json>] [--map <visual-map.json>] [--src <内核源码目录>]"
+                    "用法:visual_audit [--space <空间定义.json>] [--map <visual-map.json>] [--src <内核源码目录>] [--variant <变体.json>]"
                 );
                 return std::process::ExitCode::from(2);
             }
@@ -337,13 +537,33 @@ fn main() -> std::process::ExitCode {
             return std::process::ExitCode::from(2);
         }
     };
-    let members = match collect_members(&space) {
+    let mut members = match collect_members(&space) {
         Ok(list) => list,
         Err(err) => {
             eprintln!("⛔ 空间定义有问题:{err}");
             return std::process::ExitCode::from(2);
         }
     };
+    let mut pairs = collect_pair_attrs(&space);
+    // ---- 变体(属性覆盖):先落地,再机检(几何/行程都要看覆盖后的值) ----
+    let mut applied: Vec<Applied> = Vec::new();
+    let mut variant_tags: Vec<String> = Vec::new();
+    for path in &variant_paths {
+        let items = match parse_variant(path) {
+            Ok(list) => list,
+            Err(err) => {
+                eprintln!("⛔ {err}");
+                return std::process::ExitCode::from(2);
+            }
+        };
+        variant_tags.push(
+            path.file_stem()
+                .and_then(|s| s.to_str())
+                .unwrap_or("variant")
+                .to_string(),
+        );
+        applied.extend(apply_overrides(&mut members, &mut pairs, &items));
+    }
     let entries = match collect_map_entries(&map) {
         Ok(list) => list,
         Err(err) => {
@@ -490,6 +710,7 @@ fn main() -> std::process::ExitCode {
     // ---- ③ 参与渲染的成员:几何属性齐全 + 量纲 + 值 > 0 ----
     {
         let mut evidence = Vec::new();
+        let mut approximations: Vec<String> = Vec::new();
         let mut pass = true;
         for entry in &entries {
             let id = match entry.member_id.as_deref() {
@@ -524,10 +745,26 @@ fn main() -> std::process::ExitCode {
                     let shape = attr.value.as_str().unwrap_or("").to_lowercase();
                     if shape.is_empty() {
                         problems.push("geom_shape 是空的".to_string());
-                    } else if shape != "box" && shape != "cuboid" && shape != "rect" {
+                    } else if !KNOWN_SHAPES.contains(&shape.as_str()) {
                         problems.push(format!(
-                            "geom_shape = {shape:?}(目前只支持 box/cuboid)"
+                            "geom_shape = {shape:?}(不在形状词汇表里:{KNOWN_SHAPES:?})"
                         ));
+                    } else if shape != "box" && shape != "cuboid" && shape != "rect" {
+                        // 形状已知但渲染器只出盒 ⇒ **近似必须显式**(不是沉默)。
+                        approximations.push(format!(
+                            "成员 `{id}` 的 geom_shape = {shape}(渲染按盒近似)"
+                        ));
+                        if attr.dim.is_some() {
+                            problems.push(format!(
+                                "geom_shape 的 dim = {:?}(形状应当无量纲 ⇒ dim 必须是 null)",
+                                attr.dim
+                            ));
+                        } else {
+                            evidence.push(format!(
+                                "`{}` → 成员 `{id}`:geom_shape={shape}(无量纲;渲染按盒近似)",
+                                entry.part_id
+                            ));
+                        }
                     } else if attr.dim.is_some() {
                         problems.push(format!(
                             "geom_shape 的 dim = {:?}(形状应当无量纲 ⇒ dim 必须是 null)",
@@ -576,6 +813,14 @@ fn main() -> std::process::ExitCode {
                     problems.join(";")
                 ));
             }
+        }
+        for line in &approximations {
+            evidence.push(format!("⚠ {line}"));
+        }
+        if !approximations.is_empty() {
+            evidence.push(format!(
+                "注:近似已显式声明(渲染器只出长方体);渲染清单与 SVG 脚注里也会写明 ⇒ 不算沉默"
+            ));
         }
         checks.push(Check {
             id: "③",
@@ -793,11 +1038,175 @@ fn main() -> std::process::ExitCode {
         });
     }
 
+    // ---- ⑧ 出处一致性(SOURCE_MISMATCH 口径:同名量在全体所有者上的 source 必须一致) ----
+    {
+        let mut evidence = Vec::new();
+        let mut pass = true;
+        // (量名, 归属模式) → 出处
+        let mut sources: BTreeMap<(String, String), Vec<(String, Json)>> = BTreeMap::new();
+        for member in &members {
+            for (name, attr) in &member.attrs {
+                if let Some(source) = &attr.source {
+                    sources
+                        .entry((name.clone(), "member".to_string()))
+                        .or_default()
+                        .push((format!("成员 {}", member.id), source.clone()));
+                }
+            }
+        }
+        for pair in &pairs {
+            if let Some(source) = &pair.source {
+                sources
+                    .entry((pair.name.clone(), "pair".to_string()))
+                    .or_default()
+                    .push((format!("成对 {}", pair.owner_id), source.clone()));
+            }
+        }
+        let mut checked = 0usize;
+        for ((name, mode), owners) in &sources {
+            if owners.len() < 2 {
+                continue;
+            }
+            checked += 1;
+            let first = &owners[0].1;
+            let same = owners.iter().all(|(_, source)| source == first);
+            let where_ = owners
+                .iter()
+                .map(|(who, source)| format!("{who}={}", json::to_string(source)))
+                .collect::<Vec<String>>()
+                .join(" · ");
+            if same {
+                evidence.push(format!(
+                    "`{name}`({mode}):{} 个所有者出处一致 ✓ {where_}",
+                    owners.len()
+                ));
+            } else {
+                pass = false;
+                evidence.push(format!(
+                    "⛔ `{name}`({mode})被声明了**两个来源** ⇒ 框架装载期会报 SOURCE_MISMATCH:{where_}"
+                ));
+            }
+        }
+        evidence.push(format!(
+            "口径:框架硬约束 SOURCE_MISMATCH —— 同一个(量名,归属模式)在全体所有者上的 source 必须一致;             一致 ⇒ PASS(不要把它判成 FAIL)"
+        ));
+        evidence.push(format!("共核对 {checked} 个被多处声明的量"));
+        checks.push(Check {
+            id: "⑧",
+            title: "出处一致性:同名量在全体所有者上的 source 必须一致".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑨ 几何体量 vs 物理行程(不一致要报出来,不能静默) ----
+    {
+        let mut evidence = Vec::new();
+        let mut pass = true;
+        let mut warnings = 0usize;
+        // 轴成员 → 该轴方向上的几何体量
+        let axis_extent: &[(&str, &str)] = &[
+            ("axis_x", "geom_size_x"),
+            ("axis_y", "geom_size_y"),
+            ("axis_z", "geom_size_z"),
+        ];
+        for (member_id, size_name) in axis_extent {
+            let member = match members.iter().find(|m| m.id == *member_id) {
+                Some(member) => member,
+                None => continue,
+            };
+            let travel = member
+                .attr("travel")
+                .and_then(|a| number(&a.value))
+                .unwrap_or(f64::NAN);
+            let extent = member
+                .attr(size_name)
+                .and_then(|a| number(&a.value))
+                .unwrap_or(f64::NAN);
+            if !travel.is_finite() || !extent.is_finite() {
+                evidence.push(format!(
+                    "⚠ 成员 `{member_id}`:读不到 travel / {size_name} ⇒ 无法核对"
+                ));
+                warnings += 1;
+                continue;
+            }
+            let diff = extent - travel;
+            if diff < -1e-9 {
+                pass = false;
+                evidence.push(format!(
+                    "⛔ 成员 `{member_id}`:几何体量 {size_name} = {:.1} mm **小于**物理行程 travel = {:.1} mm                      ⇒ 物理上不可能(几何体装不下行程)",
+                    extent * 1000.0,
+                    travel * 1000.0
+                ));
+            } else if diff.abs() > 1e-6 {
+                warnings += 1;
+                evidence.push(format!(
+                    "⚠ 成员 `{member_id}`:几何体量 {size_name} = {:.1} mm 与物理行程 travel = {:.1} mm                      **量级不一致**(差 {:+.1} mm)⇒ 视觉与物理描述的可能不是同一台机器",
+                    extent * 1000.0,
+                    travel * 1000.0,
+                    diff * 1000.0
+                ));
+            } else {
+                evidence.push(format!(
+                    "成员 `{member_id}`:几何体量 {size_name} = {:.1} mm = 物理行程 travel = {:.1} mm ✓",
+                    extent * 1000.0,
+                    travel * 1000.0
+                ));
+            }
+        }
+        evidence.push(format!(
+            "口径:几何体量来自 machine_layout(3D 装配机),travel 来自 laser-engraver.parts(物理机);             不一致 ⇒ 报 WARN 并给出数值差(不静默放过),但**不判 FAIL**(除非几何体量小于行程 —— 物理上不可能)"
+        ));
+        evidence.push(format!("共 {warnings} 处量级不一致"));
+        checks.push(Check {
+            id: "⑨",
+            title: "几何体量与物理行程是否一致(不一致 ⇒ WARN + 数值差)".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑩ 变体覆盖是否真的落地(不许静默无效) ----
+    if !applied.is_empty() {
+        let mut evidence = Vec::new();
+        let mut pass = true;
+        for item in &applied {
+            match item.status {
+                "已应用" => evidence.push(format!("✓ `{}`:{}", item.item.key, item.detail)),
+                "跳过" => evidence.push(format!(
+                    "- `{}`:{} ⇒ 与几何无关(成对属性)",
+                    item.item.key, item.detail
+                )),
+                _ => {
+                    pass = false;
+                    evidence.push(format!("⛔ `{}`:{}", item.item.key, item.detail));
+                }
+            }
+        }
+        evidence.push(format!(
+            "口径:覆盖只改**属性值**(框架口径:装载期生成新的具体定义);覆盖没落地 ⇒ 静默无效 ⇒ 判 FAIL"
+        ));
+        checks.push(Check {
+            id: "⑩",
+            title: "变体覆盖真的落到属性上了".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
     // ---- 输出 ----
     println!("# 视觉通路机检(空间定义 + 视觉映射表)");
     println!("> 空间定义:{}", space_path.display());
     println!("> 映射表:{}", map_path.display());
     println!("> 成员 {} 个 · 映射条目 {} 个", members.len(), entries.len());
+    println!(
+        "> 变体:{}",
+        if variant_tags.is_empty() {
+            "无(基准)".to_string()
+        } else {
+            variant_tags.join(" + ")
+        }
+    );
     println!();
     for check in &checks {
         println!(
