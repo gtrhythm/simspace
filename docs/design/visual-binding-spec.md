@@ -250,3 +250,46 @@
 > ⚠ **这三条的价值不在于"修好了",而在于"它们现在被看见了"。**
 > 这正是本框架的立场:绑定层一上,**两个真源立刻现形** —— 而在绑定之前,
 > 它只是两份各自看着都对的产物。
+
+---
+
+## 10. 单一真源(2026-11-18 第二轮:G7 收口)
+
+> **触发**:上一轮 §9 的 G7 —— 空间定义与运行时定义两份,只靠人肉同步。
+> **实测基线(先量后改)**:两份定义摊平后 261 项,**值冲突 0 项**,56 项只在空间定义有(即本轮新增的
+> `geom_*` 与 `camera`)⇒ **物理侧从未漂移**,风险是"明天会漂"。
+
+### 10.1 改了什么
+
+| 层 | 改前 | 改后 |
+|---|---|---|
+| **导出链路** | `laser_export` 用 `laser::laser_engraver_definition()` **现场构造**定义 | `laser_export --space <路径>` **读空间定义**(默认 `apps/laser-engraver/space/le-engraver.json`);读进来先过 `loader::load_space` + `apply_overrides` 预检 ⇒ **覆盖目标不存在在导出阶段就报**,不再等内核 |
+| **CLI 快捷开关** | 改 `LaserOptions` 再重建整份定义 | 改成**属性覆盖**(与变体同一套机制:`<量名>@<归属模式>:<对象>`):`--travel-x/y/z` ⇒ `travel@member:axis_*`;`--power` ⇒ `laser_power@member:head`;`--belt` ⇒ `motion@member:axis_x/y/z`;`--no-projector` ⇒ `proj_installed@member:projector`;`--cal-interval` ⇒ `cal_interval@pair:head_*` |
+| **`--definition`** | "用这个文件当定义源" | "把**最终定义**(空间定义 + CLI 覆盖)写成可读 JSON" |
+| **`laser.rs` 的构造器** | 事实上的真源 | 降级为**参考实现**(供 `gen_cases` / `le_video` / `parts_audit` / `machine_dim` 用)⇒ 仍需与空间定义一致,由 `definition_check` 判据⑥守着 |
+| **落盘产物** | 11 个 `run/out/*.request.json` 带着旧数字 | 全部重新生成 ⇒ 与当前定义一致(0.363 / 3e5 / 1.9e6) |
+
+### 10.2 等价性证据(改动的安全性)
+
+| 比对 | 结果 |
+|---|---|
+| 改前/改后两份请求的信封 | **0 行差异**(仅 `summary.budget_used.wall_seconds` 墙钟)⇒ records / events / probes / execution_order / status 全同 |
+| 两份定义的量值 | **0 项值冲突**;56 项只在空间定义有(`geom_*` + `camera`);0 项只在旧的有 |
+| `run.sh` 全场景 | 三态计数与改前**逐场景一致** |
+| `OVERRIDE_UNKNOWN_QUANTITY` | 改前:几何覆盖会让整条流水线 invalid;改后:**成功**(成立 4 / 不成立 0 / 退出码 0) |
+
+### 10.3 机器看守:`definition_check`(新增二进制)
+
+| 判据 | 守什么 |
+|---|---|
+| ① | 空间定义本身可装载(定位到成员/量) |
+| ② | **覆盖目标存在性预检**:每个变体的每个覆盖键,量名/归属模式/作用对象都必须存在 —— 这正是上一轮事故的机器化 |
+| ③a | 导出链路(空间定义 + 变体)可装载 ⇒ 失败判 **FAIL** |
+| ③b | 参考实现链路(`laser.rs` + 变体)可装载 ⇒ **WARN**(它还没长出 `geom_*`,而导出链路已不走它) |
+| ④ | **陈旧产物检测**:`run/out/*.request.json` 与当前定义逐字段比对(值冲突 ⇒ FAIL;只在一边有 ⇒ WARN) |
+| ⑤ | 成员完整性:每个成员有 `part_role`;函数读集里的量都存在;pair 两端点都在 |
+| ⑥ | 定义一致性对照:参考实现 vs 空间定义(**值冲突 ⇒ FAIL**;只在空间定义有 ⇒ INFO) |
+| ⑦ | 导出链路自证:`laser_export` 生成的请求 == 空间定义 + 变体覆盖 |
+
+> **纪律**:今天判据④是 FAIL 的 ⇒ **修因**(重新生成产物)而不是**降级判据**;判据③被拆成
+> ③a/③b,是因为**架构变了**(参考实现不再是链路),不是因为它红了。
