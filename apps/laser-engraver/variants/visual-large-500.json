@@ -1,0 +1,10 @@
+{
+  "_note": "视觉几何档:500×500×500 mm 机型的**几何覆盖**(只改属性值,不改物理)。几何是「空间定义 × 变体」的函数:空间定义里的 geom_* 是基准变体(small-200:行程 200/200/100 mm ⇒ 床身 320×320 mm、立柱 330 mm、横梁 400 mm)的值;本文件把它们覆盖到 500 mm 档(装配算式 machine_dim --travel-x 0.5 --travel-y 0.5 --travel-z 0.5 ⇒ 床身 620×620 mm、立柱高 730 mm、导轨 800 mm、丝杠 700 mm)。",
+  "_note_why_separate": "为什么单独一个文件(而不是并进 large-500.json):内核的装载期对**未知量的属性覆盖**直接报 OVERRIDE_UNKNOWN_QUANTITY ⇒ 几何覆盖只有在**运行时定义里已经带 geom_* 属性**时才允许;而目前运行时定义由 kernel-rs/src/laser.rs 生成(尚无 geom_* 属性)⇒ 把 geom 覆盖并进 large-500.json 会让 apps/laser-engraver/run/run.sh large / travel 全部变成 invalid。本文件不参与物理运行,故不影响任何判定结论;等运行时定义补上 geom_* 之后,可并回 large-500.json。",
+  "geom_size_x@member:axis_x": 0.5,
+  "geom_size_y@member:axis_y": 0.5,
+  "geom_size_z@member:axis_z": 0.5,
+  "geom_size_x@member:frame": 0.62,
+  "geom_size_y@member:frame": 0.62,
+  "geom_size_z@member:frame": 0.75
+}
