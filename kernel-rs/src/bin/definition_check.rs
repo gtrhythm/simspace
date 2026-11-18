@@ -14,10 +14,12 @@
 //! |---|---|
 //! | ① | 空间定义本身可装载(`loader::load_space`) |
 //! | ② | 覆盖目标存在性预检(变体里每条覆盖的量/归属模式/作用对象都必须存在) |
-//! | ③ | 变体叠加后可装载(逐个变体 + run.sh 用的叠加组合) |
+//! | ③a | **导出链路**:空间定义 + 变体 ⇒ 可装载(这是真正的链路) |
+//! | ③b | **参考实现链路**:`laser::laser_engraver_definition` + 变体 ⇒ 可装载(WARN:参考实现不是导出链路) |
 //! | ④ | 陈旧产物检测(`run/out/*.request.json` 的 `definition` vs 当前空间定义) |
 //! | ⑤ | 成员完整性(每个成员有 `part_role`;函数读集里的量存在;pair 的两端点存在) |
 //! | ⑥ | 定义一致性对照(`laser::laser_engraver_definition` vs 空间定义) |
+//! | ⑦ | **导出链路自证**:`laser_export` 生成的请求里的 `definition` == 空间定义 + 该变体的覆盖 |
 //!
 //! 用法(★ **CWD = 仓库根**,与 `visual_audit` 同一口径):
 //! ```text
@@ -46,6 +48,8 @@ struct Check {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Level {
     Pass,
+    /// 事实性提示(预期内的差异,不是缺陷)。
+    Info,
     Warn,
     Fail,
 }
@@ -54,6 +58,7 @@ impl Level {
     fn label(self) -> &'static str {
         match self {
             Level::Pass => "PASS",
+            Level::Info => "INFO",
             Level::Warn => "WARN",
             Level::Fail => "FAIL",
         }
@@ -62,6 +67,7 @@ impl Level {
         match (self, other) {
             (Level::Fail, _) | (_, Level::Fail) => Level::Fail,
             (Level::Warn, _) | (_, Level::Warn) => Level::Warn,
+            (Level::Info, _) | (_, Level::Info) => Level::Info,
             _ => Level::Pass,
         }
     }
@@ -510,6 +516,58 @@ fn parse_run_combos(run_sh: &Path, variants_dir: &Path) -> Result<Vec<(String, V
     Ok(out)
 }
 
+/// 把请求里的 `params`(键形如 `<量名>@<归属模式>:<对象>`)转成覆盖项。
+fn params_to_items(params: &[(String, Json)], where_: &str) -> Vec<OverrideItem> {
+    let mut out = Vec::new();
+    for (key, value) in params {
+        let (spec, target) = match key.split_once(':') {
+            Some((spec, target)) => (spec, target),
+            None => continue,
+        };
+        let (name, mode) = match spec.rsplit_once('@') {
+            Some((name, mode)) => (name, mode),
+            None => continue,
+        };
+        out.push(OverrideItem {
+            key: key.clone(),
+            name: name.to_string(),
+            mode: mode.to_string(),
+            target: target.to_string(),
+            value: value.clone(),
+        });
+    }
+    let _ = where_;
+    out
+}
+
+/// 把一组覆盖套到**模型**上(覆盖只改属性值 ⇒ 只改 attrs 里的值)。
+fn apply_items_to_model(model: &mut DefModel, items: &[OverrideItem]) {
+    for item in items {
+        if item.mode == "pair" {
+            if let Some(pair) = model.pairs.get_mut(&item.target) {
+                pair.attrs.insert(item.name.clone(), item.value.clone());
+            }
+            continue;
+        }
+        if let Some(member) = model.members.get_mut(&item.target) {
+            member.attrs.insert(item.name.clone(), item.value.clone());
+        }
+    }
+}
+
+/// 临时文件路径(在系统临时目录 ⇒ **不落在仓库里**)。
+fn temp_path(tag: &str) -> PathBuf {
+    let safe: String = tag
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' })
+        .collect();
+    std::env::temp_dir().join(format!(
+        "simspace-definition-check-{}-{}.json",
+        std::process::id(),
+        safe
+    ))
+}
+
 // ---------------------------------------------------------------- main
 
 fn main() -> std::process::ExitCode {
@@ -517,6 +575,7 @@ fn main() -> std::process::ExitCode {
     let mut variants_dir = PathBuf::from("apps/laser-engraver/variants");
     let mut out_dir = PathBuf::from("apps/laser-engraver/run/out");
     let mut run_sh = PathBuf::from("apps/laser-engraver/run/run.sh");
+    let mut export_bin_path = PathBuf::from("kernel-rs/target/release/laser_export");
     let mut extra_variants: Vec<PathBuf> = Vec::new();
     let args: Vec<String> = std::env::args().skip(1).collect();
     let mut index = 0;
@@ -538,6 +597,10 @@ fn main() -> std::process::ExitCode {
                 index += 1;
                 run_sh = PathBuf::from(args.get(index).cloned().unwrap_or_default());
             }
+            "--export-bin" => {
+                index += 1;
+                export_bin_path = PathBuf::from(args.get(index).cloned().unwrap_or_default());
+            }
             "--extra-variant" => {
                 index += 1;
                 extra_variants.push(PathBuf::from(args.get(index).cloned().unwrap_or_default()));
@@ -546,7 +609,8 @@ fn main() -> std::process::ExitCode {
                 eprintln!("不认识的参数:{other}");
                 eprintln!(
                     "用法:definition_check [--space <空间定义.json>] [--variants <变体目录>] \
-                     [--out <落盘产物目录>] [--run <run.sh>] [--extra-variant <变体.json>]…"
+                     [--out <落盘产物目录>] [--run <run.sh>] [--export-bin <laser_export>] \
+                     [--extra-variant <变体.json>]…"
                 );
                 return std::process::ExitCode::from(2);
             }
@@ -763,25 +827,17 @@ fn main() -> std::process::ExitCode {
         });
     }
 
-    // ---- ③ 变体叠加后可装载 ----
+    // ---- ③a 导出链路:空间定义 + 变体 ⇒ 可装载 ----
+    //   ★ 这才是**真正的链路**:`laser_export --space <空间定义> --variant <变体>`
+    //     读的就是空间定义 ⇒ 变体装不上 ⇒ 导出阶段就 invalid ⇒ 判 FAIL。
     {
         let mut evidence = Vec::new();
         let mut level = Level::Pass;
-        // ★ **两条装载路径**:
-        //   (a) 空间定义(apps/…/space/le-engraver.json)—— 唯一真源;
-        //   (b) **生成器运行时定义**(laser::laser_engraver_definition)—— run.sh 实际喂给内核的那份。
-        //   ⇒ 变体在 (a) 上能装、在 (b) 上装不上 ⇒ 一旦被并进 run.sh 就让整条流水线 invalid
-        //     (上一轮真撞过:把 geom_size_* 并进 large-500.json)。
-        let generator_json = laser::laser_engraver_definition(&laser::LaserOptions::default());
-        let generator_space = match loader::load_space(&generator_json, &registry, "laser-engraver") {
-            Ok(space) => Some(space),
-            Err(err) => {
-                level = level.worse(Level::Fail);
-                evidence.push(format!("⛔ 生成器运行时定义装载失败:{err}"));
-                None
-            }
-        };
-        // 3a:逐个变体
+        evidence.push(format!(
+            "口径:空间定义({})= **唯一真源**;导出链路 = `laser_export --space <空间定义> --variant <变体>` ⇒ 这里装不上就是导出阶段 invalid ⇒ 判 FAIL",
+            space_path.display()
+        ));
+        // 逐个变体
         for file in &variant_files {
             for (set_name, items) in &file.sets {
                 let where_ = format!("{} [{}]", file.path.display(), set_name);
@@ -794,14 +850,14 @@ fn main() -> std::process::ExitCode {
                     Err(err) => {
                         level = level.worse(Level::Fail);
                         evidence.push(format!(
-                            "⛔ 变体 `{set_name}`({}) 叠加后**装载失败**:{err}",
+                            "⛔ 变体 `{set_name}`({}) 叠加后**装载失败** ⇒ 导出阶段就 invalid:{err}",
                             file.path.display()
                         ));
                     }
                 }
             }
         }
-        // 3b:run.sh 实际用的叠加组合
+        // run.sh 实际用的叠加组合
         match parse_run_combos(&run_sh, &variants_dir) {
             Ok(combos) => {
                 for (label, paths) in combos {
@@ -831,7 +887,7 @@ fn main() -> std::process::ExitCode {
                         Err(err) => {
                             level = level.worse(Level::Fail);
                             evidence.push(format!(
-                                "⛔ run.sh 组合 `{label}` 叠加后**装载失败**:{err}"
+                                "⛔ run.sh 组合 `{label}` 叠加后**装载失败** ⇒ 这一条场景会 invalid:{err}"
                             ));
                         }
                     }
@@ -842,80 +898,63 @@ fn main() -> std::process::ExitCode {
                 evidence.push(format!("⛔ {err}"));
             }
         }
-        // 3c:run.sh 的叠加组合在**生成器运行时定义**上也必须能装(run.sh 真正走的那条路)
-        if let Some(generator_space) = generator_space.as_ref() {
-            match parse_run_combos(&run_sh, &variants_dir) {
-                Ok(combos) => {
-                    for (label, paths) in combos {
-                        let mut merged: Vec<OverrideItem> = Vec::new();
-                        for path in &paths {
-                            if let Ok(file) = parse_variant(path) {
-                                for (_, items) in &file.sets {
-                                    merged.extend(items.iter().cloned());
-                                }
-                            }
-                        }
-                        let where_ = format!("run.sh 组合 `{label}`(生成器运行时定义)");
+        checks.push(Check {
+            id: "③a",
+            title: "导出链路:空间定义 + 变体 ⇒ 可装载(失败判 FAIL)".to_string(),
+            level,
+            evidence,
+        });
+    }
+
+    // ---- ③b 参考实现链路:laser::laser_engraver_definition + 变体 ⇒ 可装载 ----
+    //   ★ 参考实现**不是**导出链路:它供 gen_cases / le_video / parts_audit / machine_dim 用。
+    //     它尚未长出 geom_* / camera ⇒ 几何类覆盖在它上面会失败 —— 这是**预期**,不是导出链路故障 ⇒ 判 WARN。
+    {
+        let mut evidence = Vec::new();
+        let mut level = Level::Pass;
+        evidence.push(String::from(
+            "口径:参考实现(`laser::laser_engraver_definition`)供 gen_cases / le_video / parts_audit / machine_dim 使用;\
+             **导出链路已不走它**(导出只认空间定义)⇒ 它装不上**不是**导出链路故障 ⇒ 这里只判 WARN。\
+             它尚未长出 geom_*/camera ⇒ 几何类覆盖在它上面会失败,这是预期",
+        ));
+        let reference_json = laser::laser_engraver_definition(&laser::LaserOptions::default());
+        match loader::load_space(&reference_json, &registry, "laser-engraver") {
+            Ok(reference_space) => {
+                for file in &variant_files {
+                    for (set_name, items) in &file.sets {
+                        let where_ = format!(
+                            "{} [{}](参考实现)",
+                            file.path.display(),
+                            set_name
+                        );
                         match loader::apply_overrides(
-                            generator_space,
-                            &overrides_to_json(&merged),
+                            &reference_space,
+                            &overrides_to_json(items),
                             &where_,
                         ) {
                             Ok(_) => evidence.push(format!(
-                                "✓ run.sh 组合 `{label}`:在**生成器运行时定义**上也可装载 ✓"
+                                "✓ 变体 `{set_name}`({}):在参考实现上也可装载 ✓",
+                                file.path.display()
                             )),
                             Err(err) => {
-                                level = level.worse(Level::Fail);
+                                level = level.worse(Level::Warn);
                                 evidence.push(format!(
-                                    "⛔ run.sh 组合 `{label}`:在**生成器运行时定义**上装载失败 ⇒ run.sh 这一条会 invalid:{err}"
+                                    "⚠ 变体 `{set_name}`({})在**参考实现**上装载失败(参考实现不是导出链路 ⇒ 这里只判 WARN;                                     几何类覆盖失败是预期内(参考实现还没有 geom_*/camera);真源链路是否失败看 ③a):{err}",
+                                    file.path.display()
                                 ));
                             }
                         }
                     }
                 }
-                Err(err) => {
-                    level = level.worse(Level::Fail);
-                    evidence.push(format!("⛔ {err}"));
-                }
             }
-            // 3d:单个变体文件在生成器运行时定义上装不上 ⇒ 若被并进 run.sh 就会 invalid
-            //     (没被 run.sh 用到的只报 WARN —— 不阻断)
-            let combo_paths: BTreeSet<PathBuf> = match parse_run_combos(&run_sh, &variants_dir) {
-                Ok(combos) => combos
-                    .into_iter()
-                    .flat_map(|(_, paths)| paths.into_iter())
-                    .collect(),
-                Err(_) => BTreeSet::new(),
-            };
-            for file in &variant_files {
-                for (set_name, items) in &file.sets {
-                    let where_ = format!("{} [{}](生成器运行时定义)", file.path.display(), set_name);
-                    if let Err(err) = loader::apply_overrides(
-                        generator_space,
-                        &overrides_to_json(items),
-                        &where_,
-                    ) {
-                        let used = combo_paths.contains(&file.path);
-                        if used {
-                            level = level.worse(Level::Fail);
-                            evidence.push(format!(
-                                "⛔ 变体 `{set_name}`({})在**生成器运行时定义**上装载失败(且它被 run.sh 用到):{err}",
-                                file.path.display()
-                            ));
-                        } else {
-                            level = level.worse(Level::Warn);
-                            evidence.push(format!(
-                                "⚠ 变体 `{set_name}`({})在**生成器运行时定义**上装载失败(它**没被 run.sh 用到** ⇒ 不阻断;若并进 run.sh 会 invalid):{err}",
-                                file.path.display()
-                            ));
-                        }
-                    }
-                }
+            Err(err) => {
+                level = level.worse(Level::Warn);
+                evidence.push(format!("⚠ 参考实现装载失败(参考实现是导出链路的旁路,不影响导出):{err}"));
             }
         }
         checks.push(Check {
-            id: "③",
-            title: "变体叠加后可装载(逐个变体 + run.sh 用的叠加组合;空间定义 + 生成器运行时定义两条路)".to_string(),
+            id: "③b",
+            title: "参考实现链路:laser::laser_engraver_definition + 变体 ⇒ 可装载(失败判 WARN,不是导出链路故障)".to_string(),
             level,
             evidence,
         });
@@ -998,8 +1037,7 @@ fn main() -> std::process::ExitCode {
             }
         }
         evidence.push(format!(
-            "口径:请求文件里的 `definition` 是**生成器现场构造的未参数化定义** ⇒ 与当前空间定义逐字段比;\
-             值冲突 ⇒ FAIL(旧产物会误导复核);只在旧产物里有的量 / 只在当前定义里有的量 ⇒ WARN(还没重新生成)"
+            "口径:请求文件里的 `definition` = 导出时的空间定义(未参数化;变体覆盖另放在 `params` 里)             ⇒ 与当前空间定义逐字段比;值冲突 ⇒ FAIL(旧产物会误导复核);             只在旧产物里有的量 / 只在当前定义里有的量 ⇒ WARN(还没重新生成)"
         ));
         evidence.push(format!(
             "共比对 {files_checked} 个请求文件 · {fields_checked} 个成员/成员对 · 值冲突 {conflict_total} 项 · 只在一侧 {warn_total} 项"
@@ -1115,29 +1153,31 @@ fn main() -> std::process::ExitCode {
         });
     }
 
-    // ---- ⑥ 定义一致性对照(生成器 vs 空间定义) ----
+    // ---- ⑥ 定义一致性对照(参考实现 vs 空间定义) ----
     {
         let mut evidence = Vec::new();
         let mut level = Level::Pass;
-        let generator = laser::laser_engraver_definition(&laser::LaserOptions::default());
-        let generator_model = match collect_model(&generator) {
+        let reference = laser::laser_engraver_definition(&laser::LaserOptions::default());
+        let reference_model = match collect_model(&reference) {
             Ok(model) => model,
             Err(err) => {
                 level = level.worse(Level::Fail);
-                evidence.push(format!("⛔ 生成器定义有问题:{err}"));
+                evidence.push(format!("⛔ 参考实现定义有问题:{err}"));
                 DefModel::default()
             }
         };
-        if !generator_model.members.is_empty() {
-            let diff = compare_models(&generator_model, &space_model);
+        if !reference_model.members.is_empty() {
+            let diff = compare_models(&reference_model, &space_model);
             for line in &diff.conflicts {
                 level = level.worse(Level::Fail);
                 evidence.push(format!("⛔ {line}"));
             }
             if !diff.only_new.is_empty() {
-                level = level.worse(Level::Warn);
+                // ★ 只在空间定义里有的量 ⇒ **INFO**(预期内:几何 geom_* / camera 等视觉层量,
+                //   参考实现还没长出来;导出链路以空间定义为真源 ⇒ 不是缺陷)。
+                level = level.worse(Level::Info);
                 evidence.push(format!(
-                    "⚠ 只在**空间定义**里有的量({} 项)—— 预期内(几何 geom_*/相机等视觉层量,生成器还没有)",
+                    "ℹ 只在**空间定义**里有的量({} 项)—— 预期内(几何 geom_*/相机等视觉层量,参考实现还没有)⇒ INFO,不是缺陷",
                     diff.only_new.len()
                 ));
                 for line in &diff.only_new {
@@ -1145,9 +1185,10 @@ fn main() -> std::process::ExitCode {
                 }
             }
             if !diff.only_old.is_empty() {
+                // ★ 只在参考实现里有的量 ⇒ 真源可能**漏了** ⇒ 报 WARN(不是 INFO)。
                 level = level.worse(Level::Warn);
                 evidence.push(format!(
-                    "⚠ 只在**生成器**里有的量({} 项)",
+                    "⚠ 只在**参考实现**里有的量({} 项)—— 真源(空间定义)可能漏了这些量 ⇒ 报出来",
                     diff.only_old.len()
                 ));
                 for line in &diff.only_old {
@@ -1155,13 +1196,231 @@ fn main() -> std::process::ExitCode {
                 }
             }
             evidence.push(format!(
-                "口径:两边都有但值不同 ⇒ FAIL(真漂移);只在空间定义有 ⇒ WARN(预期内);共 {} 个量只在空间定义里",
-                diff.only_new.len()
+                "口径:两边都有但值不同 ⇒ FAIL(真漂移);只在空间定义有 ⇒ INFO(预期内);只在参考实现有 ⇒ WARN(真源可能漏了);\
+                 共 {} 项值冲突 · {} 项只在空间定义里 · {} 项只在参考实现里",
+                diff.conflicts.len(),
+                diff.only_new.len(),
+                diff.only_old.len()
             ));
         }
         checks.push(Check {
             id: "⑥",
             title: "定义一致性对照(laser::laser_engraver_definition vs 空间定义)".to_string(),
+            level,
+            evidence,
+        });
+    }
+
+    // ---- ⑦ 导出链路自证:laser_export 生成的请求 == 空间定义 + 该变体的覆盖 ----
+    {
+        let mut evidence = Vec::new();
+        let mut level = Level::Pass;
+        let export_bin = export_bin_path.clone();
+        if !export_bin.exists() {
+            level = level.worse(Level::Warn);
+            evidence.push(format!(
+                "⚠ 找不到导出工具 {} ⇒ 这一条没法自证;先编:cargo build --release --manifest-path kernel-rs/Cargo.toml",
+                export_bin.display()
+            ));
+        } else {
+            evidence.push(format!("导出工具:{}", export_bin.display()));
+            for file in &variant_files {
+                for (set_name, items) in &file.sets {
+                    // 期望 = 空间定义 + 该变体的覆盖(覆盖只改属性值)
+                    let mut expected = space_model.clone();
+                    apply_items_to_model(&mut expected, items);
+                    // 导出工具只吃**对象**形式的变体文件 ⇒ 批量文件(power-scan.json)按元素拆开
+                    let tmp_variant = temp_path(&format!("variant-{}", set_name));
+                    let tmp_request = temp_path(&format!("request-{}", set_name));
+                    if let Err(err) = std::fs::write(
+                        &tmp_variant,
+                        json::to_string_pretty(&overrides_to_json(items)),
+                    ) {
+                        level = level.worse(Level::Fail);
+                        evidence.push(format!(
+                            "⛔ 变体 `{set_name}`:写不了临时变体文件 {}:{err}",
+                            tmp_variant.display()
+                        ));
+                        continue;
+                    }
+                    let output = std::process::Command::new(&export_bin)
+                        .arg("--space")
+                        .arg(&space_path)
+                        .arg("--variant")
+                        .arg(&tmp_variant)
+                        .arg("--out")
+                        .arg(&tmp_request)
+                        .arg("--steps")
+                        .arg("30")
+                        .output();
+                    let output = match output {
+                        Ok(output) => output,
+                        Err(err) => {
+                            level = level.worse(Level::Fail);
+                            evidence.push(format!(
+                                "⛔ 变体 `{set_name}`:跑不动导出工具 {}:{err}",
+                                export_bin.display()
+                            ));
+                            let _ = std::fs::remove_file(&tmp_variant);
+                            continue;
+                        }
+                    };
+                    if !output.status.success() {
+                        level = level.worse(Level::Fail);
+                        evidence.push(format!(
+                            "⛔ 变体 `{set_name}`:导出工具**失败**(退出码 {:?})⇒ 导出链路就断了:{}",
+                            output.status.code(),
+                            String::from_utf8_lossy(&output.stderr).trim()
+                        ));
+                        let _ = std::fs::remove_file(&tmp_variant);
+                        let _ = std::fs::remove_file(&tmp_request);
+                        continue;
+                    }
+                    let request = match read_json(&tmp_request, "临时请求") {
+                        Ok(value) => value,
+                        Err(err) => {
+                            level = level.worse(Level::Fail);
+                            evidence.push(format!("⛔ 变体 `{set_name}`:{err}"));
+                            let _ = std::fs::remove_file(&tmp_variant);
+                            let _ = std::fs::remove_file(&tmp_request);
+                            continue;
+                        }
+                    };
+                    let produced_base = match request.get("definition") {
+                        Some(definition) => match collect_model(definition) {
+                            Ok(model) => model,
+                            Err(err) => {
+                                level = level.worse(Level::Fail);
+                                evidence.push(format!(
+                                    "⛔ 变体 `{set_name}`:请求里的 definition 有问题:{err}"
+                                ));
+                                let _ = std::fs::remove_file(&tmp_variant);
+                                let _ = std::fs::remove_file(&tmp_request);
+                                continue;
+                            }
+                        },
+                        None => {
+                            level = level.worse(Level::Fail);
+                            evidence.push(format!("⛔ 变体 `{set_name}`:请求里没有 `definition`"));
+                            let _ = std::fs::remove_file(&tmp_variant);
+                            let _ = std::fs::remove_file(&tmp_request);
+                            continue;
+                        }
+                    };
+                    // ⑦-1:导出工具**不许改动定义本身**(CLI 覆盖除外;我们这里不传 CLI 覆盖)
+                    let base_diff = compare_models(&space_model, &produced_base);
+                    if base_diff.conflicts.is_empty()
+                        && base_diff.only_old.is_empty()
+                        && base_diff.only_new.is_empty()
+                    {
+                        evidence.push(format!(
+                            "✓ 变体 `{set_name}`:请求里的 `definition` 与空间定义**逐字段一致**(导出工具没偷偷改定义)✓"
+                        ));
+                    } else {
+                        level = level.worse(Level::Fail);
+                        evidence.push(format!(
+                            "⛔ 变体 `{set_name}`:请求里的 `definition` 与空间定义**不一致** ⇒ 导出工具改动了定义"
+                        ));
+                        for line in base_diff
+                            .conflicts
+                            .iter()
+                            .chain(base_diff.only_old.iter())
+                            .chain(base_diff.only_new.iter())
+                            .take(20)
+                        {
+                            evidence.push(format!("    ⛔ {line}"));
+                        }
+                    }
+                    // ⑦-2:请求里的 `params` 必须正好是本变体的覆盖(一个不多一个不少)
+                    let request_params = request
+                        .get("params")
+                        .and_then(|p| p.as_obj())
+                        .cloned()
+                        .unwrap_or_default();
+                    let mut params_problems: Vec<String> = Vec::new();
+                    for item in items {
+                        match request_params.iter().find(|(key, _)| *key == item.key) {
+                            Some((_, value)) => {
+                                if !values_equal(value, &item.value) {
+                                    params_problems.push(format!(
+                                        "`{}`:变体里 {} · 请求里 {}",
+                                        item.key,
+                                        value_text(&item.value),
+                                        value_text(value)
+                                    ));
+                                }
+                            }
+                            None => params_problems.push(format!("`{}`:请求里**丢了**这条覆盖", item.key)),
+                        }
+                    }
+                    for (key, value) in &request_params {
+                        if !items.iter().any(|item| item.key == *key) {
+                            params_problems.push(format!(
+                                "`{key}`:请求里**多出**一条覆盖(值 {})",
+                                value_text(value)
+                            ));
+                        }
+                    }
+                    if params_problems.is_empty() {
+                        evidence.push(format!(
+                            "✓ 变体 `{set_name}`:请求里的 `params` 与变体的 {} 条覆盖**一一对应** ✓",
+                            items.len()
+                        ));
+                    } else {
+                        level = level.worse(Level::Fail);
+                        evidence.push(format!(
+                            "⛔ 变体 `{set_name}`:请求里的 `params` 与变体对不上:"
+                        ));
+                        for line in params_problems.iter().take(20) {
+                            evidence.push(format!("    ⛔ {line}"));
+                        }
+                    }
+                    // ⑦-3:生效值(定义 + params)必须等于「空间定义 + 该变体的覆盖」
+                    let mut produced_effective = produced_base.clone();
+                    apply_items_to_model(
+                        &mut produced_effective,
+                        &params_to_items(&request_params, "请求 params"),
+                    );
+                    let diff = compare_models(&expected, &produced_effective);
+                    if diff.conflicts.is_empty()
+                        && diff.only_old.is_empty()
+                        && diff.only_new.is_empty()
+                    {
+                        evidence.push(format!(
+                            "✓ 变体 `{set_name}`:生效值(定义 + params)与「空间定义 + 该变体的覆盖」**逐字段一致** ✓"
+                        ));
+                    } else {
+                        level = level.worse(Level::Fail);
+                        evidence.push(format!(
+                            "⛔ 变体 `{set_name}`:生效值(定义 + params)与「空间定义 + 该变体的覆盖」**不一致**"
+                        ));
+                        for line in diff
+                            .conflicts
+                            .iter()
+                            .chain(diff.only_old.iter())
+                            .chain(diff.only_new.iter())
+                            .take(20)
+                        {
+                            evidence.push(format!("    ⛔ {line}"));
+                        }
+                        let extra = diff.conflicts.len() + diff.only_old.len() + diff.only_new.len();
+                        if extra > 60 {
+                            evidence.push(format!("    (共 {extra} 项差异,上面只列了前 60 项)"));
+                        }
+                    }
+                    let _ = std::fs::remove_file(&tmp_variant);
+                    let _ = std::fs::remove_file(&tmp_request);
+                }
+            }
+            evidence.push(String::from(
+                "口径:① 请求里的 `definition` 必须与空间定义逐字段一致(导出工具不改定义);\
+                 ② 请求里的 `params` 必须与变体的覆盖一一对应;\
+                 ③ 生效值(定义 + params)必须等于「空间定义 + 该变体的覆盖」⇒ 任一不成立 ⇒ FAIL",
+            ));
+        }
+        checks.push(Check {
+            id: "⑦",
+            title: "导出链路自证(laser_export 生成的请求 == 空间定义 + 该变体的覆盖)".to_string(),
             level,
             evidence,
         });
@@ -1195,32 +1454,27 @@ fn main() -> std::process::ExitCode {
             check.title,
             match check.level {
                 Level::Pass => "PASS",
+                Level::Info => "INFO",
                 Level::Warn => "WARN",
                 Level::Fail => "**FAIL**",
             }
         );
     }
     println!();
-    let failed: Vec<&Check> = checks
-        .iter()
-        .filter(|c| c.level == Level::Fail)
-        .collect();
-    let warned: Vec<&Check> = checks
-        .iter()
-        .filter(|c| c.level == Level::Warn)
-        .collect();
+    let count = |level: Level| checks.iter().filter(|c| c.level == level).count();
+    let failed = count(Level::Fail);
+    let warned = count(Level::Warn);
+    let infos = count(Level::Info);
+    let passed = count(Level::Pass);
     println!(
-        "结论:{} —— 通过 {} / 有告警 {} / 不通过 {}",
-        if failed.is_empty() {
-            "无不通过"
-        } else {
-            "有不通过"
-        },
-        checks.len() - failed.len() - warned.len(),
-        warned.len(),
-        failed.len()
+        "结论:{} —— 通过 {} / INFO {} / 告警 {} / 不通过 {}",
+        if failed == 0 { "无不通过" } else { "有不通过" },
+        passed,
+        infos,
+        warned,
+        failed
     );
-    if failed.is_empty() {
+    if failed == 0 {
         std::process::ExitCode::SUCCESS
     } else {
         std::process::ExitCode::from(1)
