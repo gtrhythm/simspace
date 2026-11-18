@@ -97,6 +97,10 @@ struct Part {
     size_source: String,
     color_source: String,
     shape_note: Option<String>,
+    kind: String,
+    anchor: String,
+    /// 盒底面 z(米)—— anchor=base 时它坐在成员 z=0 平面上。
+    bottom_z: f64,
 }
 
 impl Part {
@@ -231,9 +235,37 @@ struct MapEntry {
     part_id: String,
     member_id: Option<String>,
     role: String,
+    /// `own`(该成员自己的本体)/ `assembly`(装配件)。
+    kind: String,
+    /// `center`(offset = 件中心)/ `base`(offset = 件底面)。
+    anchor: String,
     size: Option<[f64; 3]>,
     offset: [f64; 3],
     color: Option<[f64; 3]>,
+}
+
+/// 映射表 `members` 段的成员级声明。
+struct MemberDecl {
+    member_id: String,
+    own_part: bool,
+    note: String,
+}
+
+/// 映射表 `variants` 段里某个变体对某个件的装配件级覆盖。
+struct PartOverride {
+    part_id: String,
+    /// `size` 键**出现过**吗?(出现过但为 null ⇒ 沿用成员 geom_size_*;没出现 ⇒ 沿用基准段的值)
+    size_given: bool,
+    size: Option<[f64; 3]>,
+    offset_given: bool,
+    offset: Option<[f64; 3]>,
+    anchor: Option<String>,
+}
+
+/// 映射表 `variants` 段的一个变体。
+struct VariantSpec {
+    id: String,
+    parts: Vec<PartOverride>,
 }
 
 fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
@@ -257,6 +289,33 @@ fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
             .and_then(|v| v.as_str())
             .unwrap_or("structure")
             .to_string();
+        // ★ kind:own = 成员自己的本体;assembly = 装配件(同一成员不得兼有)。
+        let kind = match entry.get("kind").and_then(|v| v.as_str()) {
+            Some(text) => text.to_string(),
+            None => {
+                // 没写 kind ⇒ 按"part_id 与 member_id 同名即本体件"推定(清单里会标出来)。
+                if member_id.as_deref() == Some(part_id.as_str()) {
+                    "own".to_string()
+                } else {
+                    "assembly".to_string()
+                }
+            }
+        };
+        if kind != "own" && kind != "assembly" {
+            return Err(format!(
+                "条目 {part_id} 的 kind = {kind:?}(只能是 own / assembly)"
+            ));
+        }
+        // ★ anchor:center(默认,offset = 件中心)/ base(offset = 件底面)。
+        let anchor = match entry.get("anchor").and_then(|v| v.as_str()) {
+            Some(text) => text.to_string(),
+            None => "center".to_string(),
+        };
+        if anchor != "center" && anchor != "base" {
+            return Err(format!(
+                "条目 {part_id} 的 anchor = {anchor:?}(只能是 center / base)"
+            ));
+        }
         let size = match entry.get("size") {
             None | Some(Json::Null) => None,
             Some(Json::Arr(list)) => {
@@ -299,12 +358,92 @@ fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
             part_id,
             member_id,
             role,
+            kind,
+            anchor,
             size,
             offset,
             color,
         });
     }
     Ok(out)
+}
+
+/// 映射表 `members` 段(成员级声明)。
+fn collect_member_decls(map: &Json) -> Vec<MemberDecl> {
+    let mut out = Vec::new();
+    if let Some(list) = map.get("members").and_then(|m| m.as_arr()) {
+        for item in list {
+            let member_id = item
+                .get("member_id")
+                .and_then(|v| v.as_str())
+                .unwrap_or("")
+                .to_string();
+            let own_part = item
+                .get("own_part")
+                .and_then(|v| v.as_bool())
+                .unwrap_or(false);
+            out.push(MemberDecl {
+                member_id,
+                own_part,
+                note: item
+                    .get("note")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string(),
+            });
+        }
+    }
+    out
+}
+
+/// 映射表 `variants` 段(装配件级覆盖)。
+fn collect_variants(map: &Json) -> Vec<VariantSpec> {
+    let mut out = Vec::new();
+    if let Some(items) = map.get("variants").and_then(|v| v.as_obj()) {
+        for (id, spec) in items {
+            let mut parts = Vec::new();
+            if let Some(list) = spec.get("parts").and_then(|p| p.as_obj()) {
+                for (part_id, over) in list {
+                    let size = match over.get("size") {
+                        None | Some(Json::Null) => None,
+                        Some(Json::Arr(list)) => {
+                            let mut dims = [0.0_f64; 3];
+                            for (index, slot) in dims.iter_mut().enumerate() {
+                                *slot = list.get(index).and_then(number).unwrap_or(0.0);
+                            }
+                            Some(dims)
+                        }
+                        Some(_) => None,
+                    };
+                    let mut offset = None;
+                    if let Some(Json::Arr(list)) = over.get("offset") {
+                        let mut dims = [0.0_f64; 3];
+                        for (index, slot) in dims.iter_mut().enumerate() {
+                            *slot = list.get(index).and_then(number).unwrap_or(0.0);
+                        }
+                        offset = Some(dims);
+                    }
+                    let anchor = over
+                        .get("anchor")
+                        .and_then(|v| v.as_str())
+                        .map(|s| s.to_string());
+                    parts.push(PartOverride {
+                        part_id: part_id.clone(),
+                        size_given: over.get("size").is_some(),
+                        size,
+                        offset_given: over.get("offset").is_some(),
+                        offset,
+                        anchor,
+                    });
+                }
+            }
+            out.push(VariantSpec {
+                id: id.clone(),
+                parts,
+            });
+        }
+    }
+    out
 }
 
 /// 解析变体文件(属性覆盖)。
@@ -462,9 +601,87 @@ fn inherit_size(member: &Member, part_id: &str) -> Result<([f64; 3], String), St
     Ok((out, source))
 }
 
+/// 应用 `variants` 段的**装配件级覆盖**(变体 id 来自变体文件名)。
+///
+/// ★ 应用顺序(规格 §2.3.2):**先**装配件级覆盖 → **再**属性覆盖 → **最后**按 anchor 定中心。
+fn apply_part_overrides(
+    entries: &mut [MapEntry],
+    variant_id: &str,
+    variants: &[VariantSpec],
+) -> (Vec<String>, Vec<String>) {
+    let mut notes = Vec::new();
+    let mut warnings = Vec::new();
+    let spec = match variants.iter().find(|v| v.id == variant_id) {
+        Some(spec) => spec,
+        None => {
+            warnings.push(format!(
+                "映射表的 variants 段里没有变体 {variant_id} ⇒ 装配件级未覆盖(只应用了属性覆盖)"
+            ));
+            return (notes, warnings);
+        }
+    };
+    for over in &spec.parts {
+        let entry = match entries.iter_mut().find(|e| e.part_id == over.part_id) {
+            Some(entry) => entry,
+            None => {
+                warnings.push(format!(
+                    "变体 {variant_id} 覆盖了不存在的 part_id {} ⇒ 忽略",
+                    over.part_id
+                ));
+                continue;
+            }
+        };
+        if over.size_given {
+            let before = entry.size;
+            entry.size = over.size;
+            notes.push(format!(
+                "装配件级覆盖 `{}`:size {} → {}",
+                over.part_id,
+                match before {
+                    Some(size) => format!("{size:?}"),
+                    None => "继承成员 geom_size_*".to_string(),
+                },
+                match over.size {
+                    Some(size) => format!("{size:?}"),
+                    None => "继承成员 geom_size_*(显式 null)".to_string(),
+                }
+            ));
+        } else {
+            warnings.push(format!(
+                "变体 {variant_id} 的 `{}` 没给 size ⇒ 沿用基准段的尺寸(可见,不许静默)",
+                over.part_id
+            ));
+        }
+        if over.offset_given {
+            let before = entry.offset;
+            entry.offset = over.offset.unwrap_or([0.0, 0.0, 0.0]);
+            notes.push(format!(
+                "装配件级覆盖 `{}`:offset {:?} → {:?}",
+                over.part_id,
+                format!("{before:?}"),
+                format!("{:?}", entry.offset)
+            ));
+        }
+        if let Some(anchor) = &over.anchor {
+            let before = entry.anchor.clone();
+            entry.anchor = anchor.clone();
+            notes.push(format!(
+                "装配件级覆盖 `{}`:anchor {before} → {anchor}",
+                over.part_id
+            ));
+        }
+    }
+    (notes, warnings)
+}
+
 /// 把映射表 + 空间定义解析成一组装配件(纯函数 ⇒ 可被"跑两遍比颜色"那种检查复用)。
-fn resolve_parts(members: &[Member], entries: &[MapEntry]) -> Result<Vec<Part>, String> {
+fn resolve_parts(
+    members: &[Member],
+    entries: &[MapEntry],
+    decls: &[MemberDecl],
+) -> Result<(Vec<Part>, Vec<String>), String> {
     let mut out = Vec::with_capacity(entries.len());
+    let mut skipped: Vec<String> = Vec::new();
     for entry in entries {
         let member: Option<&Member> = match entry.member_id.as_deref() {
             Some(id) => Some(
@@ -484,6 +701,36 @@ fn resolve_parts(members: &[Member], entries: &[MapEntry]) -> Result<Vec<Part>, 
                 }
             }
         };
+        // ★ kind=own 的件由 members 段的 own_part 决定画不画。
+        let mut skip = false;
+        if entry.kind == "own" {
+            match member.and_then(|m| decls.iter().find(|d| d.member_id == m.id)) {
+                Some(decl) if !decl.own_part => {
+                    skip = true;
+                    skipped.push(format!(
+                        "`{}`(成员 {}):own_part=false ⇒ 不画本体件(避免与装配件几何重叠){}",
+                        entry.part_id,
+                        decl.member_id,
+                        if decl.note.trim().is_empty() {
+                            String::new()
+                        } else {
+                            format!(" · 声明理由:{}", decl.note)
+                        }
+                    ));
+                }
+                Some(_) => {}
+                None => {
+                    skipped.push(format!(
+                        "`{}`:成员 {} 没有在 members 段声明 own_part ⇒ 按默认 true 画(声明缺失,机检会报)",
+                        entry.part_id,
+                        member.map(|m| m.id.as_str()).unwrap_or("?")
+                    ));
+                }
+            }
+        }
+        if skip {
+            continue;
+        }
         let (size, size_source) = match entry.size {
             Some(size) => (size, "映射表 size".to_string()),
             None => match member {
@@ -504,13 +751,30 @@ fn resolve_parts(members: &[Member], entries: &[MapEntry]) -> Result<Vec<Part>, 
                 (rgb, format!("role={} 的默认色{note}", entry.role))
             }
         };
-        // ★ offset = 装配件**中心**相对成员位姿原点的偏移(映射表 note 的约定)。
+        // ★ anchor 定中心:
+        //   center ⇒ 中心 = 成员位姿 + offset;
+        //   base   ⇒ 底面落在 成员位姿.z + offset.z,中心 z = 底面 + size_z/2(x/y 仍是中心偏移)。
         let base = member.map(|m| m.position).unwrap_or([0.0, 0.0, 0.0]);
-        let center = [
-            base[0] + entry.offset[0],
-            base[1] + entry.offset[1],
-            base[2] + entry.offset[2],
-        ];
+        let (center, bottom_z) = if entry.anchor == "base" {
+            let bottom = base[2] + entry.offset[2];
+            (
+                [
+                    base[0] + entry.offset[0],
+                    base[1] + entry.offset[1],
+                    bottom + size[2] / 2.0,
+                ],
+                bottom,
+            )
+        } else {
+            (
+                [
+                    base[0] + entry.offset[0],
+                    base[1] + entry.offset[1],
+                    base[2] + entry.offset[2],
+                ],
+                base[2] + entry.offset[2] - size[2] / 2.0,
+            )
+        };
         let min_corner = [
             center[0] - size[0] / 2.0,
             center[1] - size[1] / 2.0,
@@ -546,9 +810,12 @@ fn resolve_parts(members: &[Member], entries: &[MapEntry]) -> Result<Vec<Part>, 
             size_source,
             color_source,
             shape_note,
+            kind: entry.kind.clone(),
+            anchor: entry.anchor.clone(),
+            bottom_z,
         });
     }
-    Ok(out)
+    Ok((out, skipped))
 }
 
 /// 写二进制 STL(★ 法线必须是 f32 —— 写成 f64 文件格式就非法了)。
@@ -781,16 +1048,20 @@ fn main() -> std::process::ExitCode {
             return std::process::ExitCode::from(1);
         }
     };
-    let entries = match collect_map_entries(&map) {
+    let mut entries = match collect_map_entries(&map) {
         Ok(list) => list,
         Err(err) => {
             eprintln!("⛔ 映射表有问题:{err}");
-            return std::process::ExitCode::from(1);
+            return std::process::ExitCode::from(2);
         }
     };
+    let decls = collect_member_decls(&map);
+    let variants = collect_variants(&map);
 
-    // ---- 变体(属性覆盖):先落地,再算几何 ----
+    // ---- 变体:★ 应用顺序 = 装配件级覆盖 → 属性覆盖 → anchor 定中心 ----
     let mut applied: Vec<Applied> = Vec::new();
+    let mut part_notes: Vec<String> = Vec::new();
+    let mut warnings: Vec<String> = Vec::new();
     let mut tags: Vec<String> = Vec::new();
     for path in &variant_paths {
         let items = match parse_variant(path) {
@@ -805,11 +1076,17 @@ fn main() -> std::process::ExitCode {
             .and_then(|s| s.to_str())
             .unwrap_or("variant")
             .to_string();
-        tags.push(stem);
+        tags.push(stem.clone());
+        // ① 装配件级覆盖(映射表 variants 段;变体 id = 文件名)
+        let (notes, warns) = apply_part_overrides(&mut entries, &stem, &variants);
+        part_notes.extend(notes);
+        warnings.extend(warns);
+        // ② 属性覆盖(变体文件里的 `量@模式:对象`)
         applied.extend(apply_overrides(&mut members, &items));
     }
 
-    let parts = match resolve_parts(&members, &entries) {
+    // ③ anchor 定中心(在 resolve_parts 里做)
+    let (parts, skipped) = match resolve_parts(&members, &entries, &decls) {
         Ok(list) => list,
         Err(err) => {
             eprintln!("⛔ 解析失败:{err}");
@@ -844,6 +1121,28 @@ fn main() -> std::process::ExitCode {
         println!("> 变体:{}", tags.join(" + "));
     }
     println!("> 成员 {} 个 · 装配件 {} 个 · 单位:米", members.len(), parts.len());
+    println!("> 应用顺序:variants 段装配件级覆盖 → 属性覆盖(几何属性)→ anchor 定中心");
+    if !part_notes.is_empty() {
+        println!();
+        println!("## 装配件级覆盖(映射表 variants 段)");
+        for line in &part_notes {
+            println!("- {line}");
+        }
+    }
+    if !skipped.is_empty() {
+        println!();
+        println!("## 按 own_part 声明跳过的件");
+        for line in &skipped {
+            println!("- {line}");
+        }
+    }
+    if !warnings.is_empty() {
+        println!();
+        println!("## ⚠ 提示");
+        for line in &warnings {
+            println!("- {line}");
+        }
+    }
     if !applied.is_empty() {
         println!();
         println!("## 用了哪些覆盖项(装载期属性覆盖:只改属性值)");
@@ -857,31 +1156,31 @@ fn main() -> std::process::ExitCode {
         }
     }
     println!();
-    println!("| part_id | member_id | role | 尺寸 x×y×z (mm) | 中心 x,y,z (mm) | 最小角 x,y,z (mm) | 尺寸来源 | 颜色来源 | 面数 |");
-    println!("|---|---|---|---|---|---|---|---|---|");
+    println!("| part_id | member_id | role | kind | anchor | 尺寸 x×y×z (mm) | 中心 x,y,z (mm) | 底面 z (mm) | 尺寸来源 | 颜色来源 | 面数 |");
+    println!("|---|---|---|---|---|---|---|---|---|---|---|");
     let mut total_faces = 0usize;
     for part in &parts {
         let faces = part.triangles().len();
         total_faces += faces;
         println!(
-            "| `{}` | `{}` | {} | {:.1} × {:.1} × {:.1} | {:.1}, {:.1}, {:.1} | {:.1}, {:.1}, {:.1} | {} | {} | {faces} |",
+            "| `{}` | `{}` | {} | {} | {} | {:.1} × {:.1} × {:.1} | {:.1}, {:.1}, {:.1} | {:.1} | {} | {} | {faces} |",
             part.part_id,
             part.member_id,
             part.role,
+            part.kind,
+            part.anchor,
             part.size[0] * 1000.0,
             part.size[1] * 1000.0,
             part.size[2] * 1000.0,
             part.center[0] * 1000.0,
             part.center[1] * 1000.0,
             part.center[2] * 1000.0,
-            part.min_corner[0] * 1000.0,
-            part.min_corner[1] * 1000.0,
-            part.min_corner[2] * 1000.0,
+            part.bottom_z * 1000.0,
             part.size_source,
             part.color_source,
         );
         if let Some(note) = &part.shape_note {
-            println!("| ↳ {} | | | | | | | | |", note.replace('|', "/"));
+            println!("| ↳ {} | | | | | | | | | | |", note.replace('|', "/"));
         }
     }
     println!();

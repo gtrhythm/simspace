@@ -66,9 +66,41 @@ struct MapEntry {
     part_id: String,
     member_id: Option<String>,
     role: String,
+    /// `own`(成员自己的本体)/ `assembly`(装配件)。
+    kind: String,
+    /// `center`(offset = 件中心)/ `base`(offset = 件底面)。
+    anchor: String,
     size: Option<[f64; 3]>,
     offset: [f64; 3],
     color: Option<[f64; 3]>,
+}
+
+/// 映射表 `members` 段的成员级声明。
+#[derive(Clone)]
+struct MemberDecl {
+    member_id: String,
+    own_part: bool,
+    note: String,
+}
+
+/// `variants` 段里某个变体对某个件的装配件级覆盖。
+#[derive(Clone)]
+struct PartOverride {
+    part_id: String,
+    /// `size` 键**出现过**吗?(出现过但为 null ⇒ 沿用成员 geom_size_*;没出现 ⇒ 沿用基准段的值)
+    size_given: bool,
+    size: Option<[f64; 3]>,
+    offset_given: bool,
+    offset: Option<[f64; 3]>,
+    anchor: Option<String>,
+}
+
+/// `variants` 段的一个变体。
+#[derive(Clone)]
+struct VariantSpec {
+    id: String,
+    note: String,
+    parts: Vec<PartOverride>,
 }
 
 /// 空间定义里的成员。
@@ -197,6 +229,88 @@ fn collect_pair_attrs(space: &Json) -> Vec<PairAttr> {
                 name,
                 value: item.get("value").cloned().unwrap_or(Json::Null),
                 source: item.get("source").cloned(),
+            });
+        }
+    }
+    out
+}
+
+/// 映射表 `members` 段(成员级声明)。
+fn collect_member_decls(map: &Json) -> Vec<MemberDecl> {
+    let mut out = Vec::new();
+    if let Some(list) = map.get("members").and_then(|m| m.as_arr()) {
+        for item in list {
+            out.push(MemberDecl {
+                member_id: item
+                    .get("member_id")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string(),
+                own_part: item
+                    .get("own_part")
+                    .and_then(|v| v.as_bool())
+                    .unwrap_or(false),
+                note: item
+                    .get("note")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string(),
+            });
+        }
+    }
+    out
+}
+
+/// 映射表 `variants` 段(装配件级覆盖)。
+fn collect_variants(map: &Json) -> Vec<VariantSpec> {
+    let mut out = Vec::new();
+    if let Some(items) = map.get("variants").and_then(|v| v.as_obj()) {
+        for (id, spec) in items {
+            let mut parts = Vec::new();
+            if let Some(list) = spec.get("parts").and_then(|p| p.as_obj()) {
+                for (part_id, over) in list {
+                    let size_given = over.get("size").is_some();
+                    let size = match over.get("size") {
+                        None | Some(Json::Null) => None,
+                        Some(Json::Arr(list)) => {
+                            let mut dims = [0.0_f64; 3];
+                            for (index, slot) in dims.iter_mut().enumerate() {
+                                *slot = list.get(index).and_then(number).unwrap_or(0.0);
+                            }
+                            Some(dims)
+                        }
+                        Some(_) => None,
+                    };
+                    let offset_given = over.get("offset").is_some();
+                    let mut offset = None;
+                    if let Some(Json::Arr(list)) = over.get("offset") {
+                        let mut dims = [0.0_f64; 3];
+                        for (index, slot) in dims.iter_mut().enumerate() {
+                            *slot = list.get(index).and_then(number).unwrap_or(0.0);
+                        }
+                        offset = Some(dims);
+                    }
+                    parts.push(PartOverride {
+                        part_id: part_id.clone(),
+                        size_given,
+                        size,
+                        offset_given,
+                        offset,
+                        anchor: over
+                            .get("anchor")
+                            .and_then(|v| v.as_str())
+                            .map(|s| s.to_string()),
+                    });
+                }
+            }
+            out.push(VariantSpec {
+                id: id.clone(),
+                note: spec
+                    .get("note")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("")
+                    .to_string(),
+                parts,
             });
         }
     }
@@ -352,6 +466,32 @@ fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
             .and_then(|v| v.as_str())
             .unwrap_or("structure")
             .to_string();
+        // ★ kind:own = 成员自己的本体;assembly = 装配件(同一成员不得兼有)。
+        let kind = match entry.get("kind").and_then(|v| v.as_str()) {
+            Some(text) => text.to_string(),
+            None => {
+                if member_id.as_deref() == Some(part_id.as_str()) {
+                    "own".to_string()
+                } else {
+                    "assembly".to_string()
+                }
+            }
+        };
+        if kind != "own" && kind != "assembly" {
+            return Err(format!(
+                "条目 {part_id} 的 kind = {kind:?}(只能是 own / assembly)"
+            ));
+        }
+        // ★ anchor:center(默认,offset = 件中心)/ base(offset = 件底面)。
+        let anchor = match entry.get("anchor").and_then(|v| v.as_str()) {
+            Some(text) => text.to_string(),
+            None => "center".to_string(),
+        };
+        if anchor != "center" && anchor != "base" {
+            return Err(format!(
+                "条目 {part_id} 的 anchor = {anchor:?}(只能是 center / base)"
+            ));
+        }
         let size = match entry.get("size") {
             None | Some(Json::Null) => None,
             Some(Json::Arr(list)) => {
@@ -388,6 +528,8 @@ fn collect_map_entries(map: &Json) -> Result<Vec<MapEntry>, String> {
             part_id,
             member_id,
             role,
+            kind,
+            anchor,
             size,
             offset,
             color,
@@ -564,13 +706,41 @@ fn main() -> std::process::ExitCode {
         );
         applied.extend(apply_overrides(&mut members, &mut pairs, &items));
     }
-    let entries = match collect_map_entries(&map) {
+    let mut entries = match collect_map_entries(&map) {
         Ok(list) => list,
         Err(err) => {
             eprintln!("⛔ 映射表有问题:{err}");
             return std::process::ExitCode::from(2);
         }
     };
+    let decls = collect_member_decls(&map);
+    let variants = collect_variants(&map);
+    // 装配件级覆盖:被选中的变体先落到条目上(顺序:装配件级 → 属性覆盖 → anchor)。
+    let mut part_notes: Vec<String> = Vec::new();
+    for tag in &variant_tags {
+        if let Some(spec) = variants.iter().find(|v| &v.id == tag) {
+            for over in &spec.parts {
+                if let Some(entry) = entries.iter_mut().find(|e| e.part_id == over.part_id) {
+                    if over.size_given {
+                        entry.size = over.size;
+                    }
+                    if over.offset_given {
+                        entry.offset = over.offset.unwrap_or([0.0, 0.0, 0.0]);
+                    }
+                    if let Some(anchor) = &over.anchor {
+                        entry.anchor = anchor.clone();
+                    }
+                    part_notes.push(format!(
+                        "变体 {tag} 覆盖 `{}`:size={:?} offset={:?} anchor={}",
+                        over.part_id,
+                        over.size.map(|s| format!("{s:?}")),
+                        over.offset.map(|s| format!("{s:?}")),
+                        entry.anchor
+                    ));
+                }
+            }
+        }
+    }
 
     let mut checks: Vec<Check> = Vec::new();
 
@@ -669,11 +839,30 @@ fn main() -> std::process::ExitCode {
                 .filter(|e| e.member_id.as_deref() == Some(member.id.as_str()))
                 .collect();
             if hits.is_empty() {
-                pass = false;
-                evidence.push(format!(
-                    "⛔ 成员 `{}`(part_role={})在映射表里**没有条目**(漏画)",
-                    member.id, member.part_role
-                ));
+                // 无视觉件的成员必须**显式声明**并写明理由(不许静默不画)。
+                let declared = decls.iter().find(|d| d.member_id == member.id);
+                match declared {
+                    Some(decl) if !decl.own_part && !decl.note.trim().is_empty() => {
+                        evidence.push(format!(
+                            "成员 `{}`:无视觉件,但 members 段显式声明了 own_part=false 并写明理由({})⇒ 允许",
+                            member.id, decl.note
+                        ));
+                    }
+                    Some(decl) => {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ 成员 `{}`:无视觉件,却声明 own_part={}(own_part=true 必须有本体件;own_part=false 必须写理由)",
+                            member.id, decl.own_part
+                        ));
+                    }
+                    None => {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ 成员 `{}`(part_role={})在映射表里**没有条目**,也没在 members 段声明(不许静默不画)",
+                            member.id, member.part_role
+                        ));
+                    }
+                }
             } else {
                 let ids: Vec<String> = hits.iter().map(|e| format!("`{}`", e.part_id)).collect();
                 evidence.push(format!(
@@ -1189,6 +1378,268 @@ fn main() -> std::process::ExitCode {
         checks.push(Check {
             id: "⑩",
             title: "变体覆盖真的落到属性上了".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑪ own_part 规则:同一成员不得兼有 own 与 assembly;声明必须与实际条目一致 ----
+    {
+        let mut evidence: Vec<String> = Vec::new();
+        let mut pass = true;
+        if decls.is_empty() {
+            pass = false;
+            evidence.push(String::from("⛔ 映射表没有 `members` 段(每个成员都要声明 own_part)"));
+        }
+        // 声明里出现但空间定义里没有的成员
+        for decl in &decls {
+            if !members.iter().any(|m| m.id == decl.member_id) {
+                pass = false;
+                evidence.push(format!(
+                    "⛔ members 段声明了成员 `{}`,但空间定义里没有它",
+                    decl.member_id
+                ));
+            }
+        }
+        // 每个成员都要在 members 段里出现
+        for member in &members {
+            if !decls.iter().any(|d| d.member_id == member.id) {
+                pass = false;
+                evidence.push(format!(
+                    "⛔ 成员 `{}` 没有在 members 段里声明 own_part(每个成员都要声明)",
+                    member.id
+                ));
+            }
+        }
+        for member in &members {
+            let own: Vec<&MapEntry> = entries
+                .iter()
+                .filter(|e| e.member_id.as_deref() == Some(member.id.as_str()) && e.kind == "own")
+                .collect();
+            let assembly: Vec<&MapEntry> = entries
+                .iter()
+                .filter(|e| {
+                    e.member_id.as_deref() == Some(member.id.as_str()) && e.kind == "assembly"
+                })
+                .collect();
+            let decl = decls.iter().find(|d| d.member_id == member.id);
+            // 同一成员不得兼有 own 与 assembly(几何重叠)
+            if !own.is_empty() && !assembly.is_empty() {
+                pass = false;
+                evidence.push(format!(
+                    "⛔ 成员 `{}` 既有 kind=own 的件({})又有 kind=assembly 的件({})⇒ 几何重叠",
+                    member.id,
+                    own.iter().map(|e| e.part_id.as_str()).collect::<Vec<&str>>().join("/"),
+                    assembly
+                        .iter()
+                        .map(|e| e.part_id.as_str())
+                        .collect::<Vec<&str>>()
+                        .join("/")
+                ));
+            }
+            match decl {
+                Some(decl) if decl.own_part => {
+                    if own.len() != 1 {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ 成员 `{}` 声明 own_part=true,但有 {} 条 kind=own 的件(必须恰好一条)",
+                            member.id,
+                            own.len()
+                        ));
+                    } else if !assembly.is_empty() {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ 成员 `{}` 声明 own_part=true,却有 kind=assembly 的件(几何重叠)",
+                            member.id
+                        ));
+                    } else {
+                        evidence.push(format!(
+                            "成员 `{}`:own_part=true ⇒ 本体件 `{}` 单独画 ✓",
+                            member.id, own[0].part_id
+                        ));
+                    }
+                }
+                Some(decl) => {
+                    if !own.is_empty() {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ 成员 `{}` 声明 own_part=false,却有 kind=own 的件({})⇒ 不许画(会与装配件重叠)",
+                            member.id,
+                            own.iter().map(|e| e.part_id.as_str()).collect::<Vec<&str>>().join("/")
+                        ));
+                    } else {
+                        evidence.push(format!(
+                            "成员 `{}`:own_part=false ⇒ 不画本体件(装配件 {} 件{}{})",
+                            member.id,
+                            assembly.len(),
+                            if decl.note.trim().is_empty() {
+                                String::new()
+                            } else {
+                                format!(" · 理由:{}", decl.note)
+                            },
+                            if assembly.is_empty() {
+                                ",无视觉件(已写明理由)"
+                            } else {
+                                ""
+                            }
+                        ));
+                    }
+                }
+                None => {}
+            }
+        }
+        checks.push(Check {
+            id: "⑪",
+            title: "own_part 规则:同一成员不得兼有 own 与 assembly;声明必须与实际条目一致".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑫ 变体段:part_id 必须存在;没给 size ⇒ 报 WARN(不许静默) ----
+    {
+        let mut evidence: Vec<String> = Vec::new();
+        let mut pass = true;
+        if variants.is_empty() {
+            evidence.push(String::from("映射表没有 `variants` 段(装配件级几何不随档位变 ⇒ 已知缺口:大件档视觉件与成员几何对不上)"));
+        }
+        for variant in &variants {
+            evidence.push(format!(
+                "变体 `{}`:{} 个件的装配件级覆盖{}",
+                variant.id,
+                variant.parts.len(),
+                if variant.note.is_empty() {
+                    String::new()
+                } else {
+                    format!("({})", variant.note)
+                }
+            ));
+            for over in &variant.parts {
+                match entries.iter().find(|e| e.part_id == over.part_id) {
+                    None => {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ 变体 `{}` 覆盖了不存在的 part_id `{}`",
+                            variant.id, over.part_id
+                        ));
+                    }
+                    Some(entry) => {
+                        if !over.size_given {
+                            evidence.push(format!(
+                                "⚠ 变体 `{}` 的 `{}` **没给 size** ⇒ 该件在变体下沿用基准尺寸({:?})",
+                                variant.id,
+                                over.part_id,
+                                entry.size.map(|s| format!("{s:?}"))
+                            ));
+                        } else if over.size.is_none() {
+                            evidence.push(format!(
+                                "变体 `{}` 的 `{}`:size 显式为 null ⇒ 沿用成员 geom_size_* ✓",
+                                variant.id, over.part_id
+                            ));
+                        } else {
+                            evidence.push(format!(
+                                "变体 `{}` 的 `{}`:size = {:?} ✓",
+                                variant.id, over.part_id, over.size
+                            ));
+                        }
+                    }
+                }
+            }
+            // 反向:parts 段里的件是否都在变体里出现过
+            for entry in &entries {
+                if !variant.parts.iter().any(|o| o.part_id == entry.part_id) {
+                    evidence.push(format!(
+                        "⚠ 变体 `{}` 里**没有**件 `{}` ⇒ 该件在变体下沿用基准段的值",
+                        variant.id, entry.part_id
+                    ));
+                }
+            }
+        }
+        checks.push(Check {
+            id: "⑫",
+            title: "变体段:part_id 必须存在;没给 size ⇒ 报 WARN(不许静默)".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑬ 变体段与 members/anchor 的口径一致性 ----
+    {
+        let mut evidence: Vec<String> = Vec::new();
+        let mut pass = true;
+        evidence.push(
+            String::from("口径:变体里的 offset 与基准段**同一套 anchor 语义**(anchor=base ⇒ offset 是件底面偏移;             anchor=center ⇒ 件中心偏移);变体若换 anchor ⇒ 偏移数值的含义就变了 ⇒ 必须报出来"),
+        );
+        for variant in &variants {
+            for over in &variant.parts {
+                let entry = match entries.iter().find(|e| e.part_id == over.part_id) {
+                    Some(entry) => entry,
+                    None => continue, // ⑫ 已报
+                };
+                let effective = over.anchor.clone().unwrap_or_else(|| entry.anchor.clone());
+                if effective != "center" && effective != "base" {
+                    pass = false;
+                    evidence.push(format!(
+                        "⛔ 变体 `{}` 的 `{}`:anchor = {effective:?}(只能是 center / base)",
+                        variant.id, over.part_id
+                    ));
+                    continue;
+                }
+                let base_anchor = entry.anchor.clone();
+                if let Some(anchor) = &over.anchor {
+                    if *anchor != base_anchor {
+                        evidence.push(format!(
+                            "⚠ 变体 `{}` 的 `{}`:anchor 从 {base_anchor} 变成 {anchor} ⇒ 同一件两套口径",
+                            variant.id, over.part_id
+                        ));
+                    }
+                }
+                if over.offset_given {
+                    let offset = over.offset.unwrap_or([0.0, 0.0, 0.0]);
+                    if effective == "base" {
+                        evidence.push(format!(
+                            "变体 `{}` 的 `{}`:anchor=base ⇒ offset {:?} 是**底面**相对成员 z=0 平面的偏移(底面 z = {:.1} mm)",
+                            variant.id,
+                            over.part_id,
+                            format!("{offset:?}"),
+                            offset[2] * 1000.0
+                        ));
+                        if offset[2] < 0.0 {
+                            evidence.push(format!(
+                                "⚠ 变体 `{}` 的 `{}`:底面 z = {:.1} mm < 0 ⇒ 穿到成员 z=0 平面以下",
+                                variant.id, over.part_id, offset[2] * 1000.0
+                            ));
+                        }
+                    } else {
+                        evidence.push(format!(
+                            "变体 `{}` 的 `{}`:anchor=center ⇒ offset {:?} 是**中心**相对成员原点的偏移",
+                            variant.id, over.part_id, format!("{offset:?}")
+                        ));
+                    }
+                }
+            }
+        }
+        // 所选变体下的最终生效尺寸(人工核对用)
+        if !variant_tags.is_empty() {
+            evidence.push(String::new());
+            evidence.push(format!(
+                "所选变体 {} 下的生效尺寸(装配件级覆盖 → 属性覆盖 → anchor 定中心):",
+                variant_tags.join(" + ")
+            ));
+            for entry in &entries {
+                let size = match entry.size {
+                    Some(size) => format!("{:.0}×{:.0}×{:.0} mm", size[0]*1000.0, size[1]*1000.0, size[2]*1000.0),
+                    None => "继承成员 geom_size_*".to_string(),
+                };
+                evidence.push(format!(
+                    "  `{}`(kind={} anchor={}):size {size},offset {:?}",
+                    entry.part_id, entry.kind, entry.anchor, format!("{:?}", entry.offset)
+                ));
+            }
+        }
+        checks.push(Check {
+            id: "⑬",
+            title: "变体段与 members/anchor 的口径一致性".to_string(),
             pass,
             evidence,
         });
