@@ -125,7 +125,7 @@ OUT=apps/laser-engraver/media
 ./kernel-rs/target/release/visual_model --out $OUT \
   --space apps/laser-engraver/space/le-engraver.json \
   --map  apps/laser-engraver/catalog/visual-map.json \
-  --variant apps/laser-engraver/variants/visual-large-500.json
+  --variant apps/laser-engraver/variants/large-500.json
 ```
 
 | 产物 | 路径 | 说明 |
@@ -133,9 +133,9 @@ OUT=apps/laser-engraver/media
 | **定义生成的 STL** | [`visual-model.stl`](./visual-model.stl) | 基准档;三角网格,任何 CAD/切片软件能开 |
 | **定义生成的 OBJ** | [`visual-model.obj`](./visual-model.obj) | 同上,文本格式(可 diff) |
 | **定义生成的等轴 SVG** | [`visual-model.svg`](./visual-model.svg) | 线框预览;带每件的尺寸/锚点说明 |
-| **大件档 STL** | [`visual-model-visual-large-500.stl`](./visual-model-visual-large-500.stl) | 500 mm 档(床身 620×620、导轨 800、丝杠 700) |
-| **大件档 OBJ** | [`visual-model-visual-large-500.obj`](./visual-model-visual-large-500.obj) | 同上 |
-| **大件档等轴 SVG** | [`visual-model-visual-large-500.svg`](./visual-model-visual-large-500.svg) | 同上 |
+| **大件档 STL** | [`visual-model-large-500.stl`](./visual-model-large-500.stl) | 500 mm 档(床身 620×620、导轨 800、丝杠 700) |
+| **大件档 OBJ** | [`visual-model-large-500.obj`](./visual-model-large-500.obj) | 同上 |
+| **大件档等轴 SVG** | [`visual-model-large-500.svg`](./visual-model-large-500.svg) | 同上 |
 
 ## 三条要记住的规矩
 
@@ -159,11 +159,11 @@ OUT=apps/laser-engraver/media
 | 产物 | 说明 |
 |---|---|
 | [`visual-model.png`](./visual-model.png) | 基准档(200/200/100 mm)的**光栅预览** |
-| [`visual-model-visual-large-500.png`](./visual-model-visual-large-500.png) | 大件档(500 mm)的光栅预览 |
+| [`visual-model-large-500.png`](./visual-model-large-500.png) | 大件档(500 mm)的光栅预览 |
 
 - **重建命令**(仓库根目录):
   ```bash
-  ./kernel-rs/target/release/visual_model --variant apps/laser-engraver/variants/visual-large-500.json
+  ./kernel-rs/target/release/visual_model --variant apps/laser-engraver/variants/large-500.json
   python3 apps/laser-engraver/tools/preview_stl.py \
       apps/laser-engraver/media/visual-model.stl \
       apps/laser-engraver/media/visual-model.png

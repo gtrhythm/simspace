@@ -9,5 +9,14 @@
   "cal_interval@pair:head_x": 0.05,
   "cal_interval@pair:head_y": 0.05,
   "cal_interval@pair:head_z": 0.05,
-  "cal_interval@pair:head_a": 0.05
+  "cal_interval@pair:head_a": 0.05,
+  "_note_geometry": "几何覆盖:本档(500×500×500 mm)的装配体量 —— 床身 620×620、立柱 750、行程 500(算式 machine_dim --travel-x 0.5 --travel-y 0.5 --travel-z 0.5)。空间定义里的 geom_* 是**基准变体**(small-200)的值,本档在此覆盖 ⇒ 几何 = 空间定义 × 变体。",
+  "geom_size_x@member:axis_x": 0.5,
+  "geom_size_y@member:axis_y": 0.5,
+  "geom_size_z@member:axis_z": 0.5,
+  "geom_size_x@member:frame": 0.62,
+  "geom_size_y@member:frame": 0.62,
+  "geom_size_z@member:frame": 0.75,
+  "geom_size_x@member:workpiece": 0.54,
+  "geom_size_y@member:workpiece": 0.36
 }
