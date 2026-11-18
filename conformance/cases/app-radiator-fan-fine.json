@@ -1,0 +1,672 @@
+{
+  "id": "app-radiator-fan-fine",
+  "title": "**应用场景(主线 B · 细粒度)**:散热器 + 风扇 —— 风扇结构 + **空气流场**(一维平流 ⇒ 风速/温升)+ 抽风力(⇒ 叶片受力)⇒ 判定『**温升**在限值内』",
+  "covers": {
+    "acceptance": [
+      "N-1",
+      "N-2"
+    ],
+    "invariant": [
+      7,
+      8
+    ],
+    "promise": [
+      3
+    ]
+  },
+  "request": {
+    "space_id": "radiator-fan",
+    "definition": {
+      "members": [
+        {
+          "id": "fan_01",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "fan"
+          ],
+          "vars": {
+            "fan_flow": {
+              "dim": "m^3/s",
+              "value": 0.0
+            },
+            "fan_dp": {
+              "dim": "Pa",
+              "value": 0.0
+            },
+            "path_dp": {
+              "dim": "Pa",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            },
+            "path_flow": {
+              "dim": "m^3/s",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            },
+            "v": {
+              "dim": "m/s",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            },
+            "temp_rise": {
+              "dim": "K",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            },
+            "blade_load": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            }
+          },
+          "attrs": {
+            "rpm": {
+              "dim": "s^-1",
+              "value": 30.0,
+              "source": {
+                "id": "radiator.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "fan",
+              "source": {
+                "id": "radiator.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "core_01",
+          "pose": {
+            "position": [
+              0.12,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "core"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "core",
+              "source": {
+                "id": "radiator.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "fan_curve",
+          "impl": {
+            "id": "conf.fan_curve",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "in_group",
+              "group": "fan"
+            }
+          },
+          "reads": [
+            {
+              "name": "rpm",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "fan_flow",
+              "mode": "member"
+            },
+            {
+              "name": "fan_dp",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "channel",
+          "impl": {
+            "id": "conf.channel",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "fan_dp",
+              "mode": "member"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            },
+            {
+              "name": "channel_R",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "path_dp",
+              "mode": "pair"
+            },
+            {
+              "name": "path_flow",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "air_flow",
+          "impl": {
+            "id": "conf.air_flow",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "path_flow",
+              "mode": "pair"
+            },
+            {
+              "name": "v",
+              "mode": "pair"
+            },
+            {
+              "name": "temp_rise",
+              "mode": "pair"
+            },
+            {
+              "name": "air_dt",
+              "mode": "pair"
+            },
+            {
+              "name": "path_length",
+              "mode": "pair"
+            },
+            {
+              "name": "path_area",
+              "mode": "pair"
+            },
+            {
+              "name": "core_heat",
+              "mode": "pair"
+            },
+            {
+              "name": "rho",
+              "mode": "pair"
+            },
+            {
+              "name": "cp",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "v",
+              "mode": "pair"
+            },
+            {
+              "name": "temp_rise",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.01,
+            "reason": "平流需要更细的子步"
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "fan_force",
+          "impl": {
+            "id": "conf.fan_force",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "v",
+              "mode": "pair"
+            },
+            {
+              "name": "cd",
+              "mode": "pair"
+            },
+            {
+              "name": "rho",
+              "mode": "pair"
+            },
+            {
+              "name": "blade_area",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "blade_load",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "channel_R",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "Pa*s/m^3",
+          "value": 60.0,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "path_area",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "m^2",
+          "value": 0.02,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "path_length",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "m",
+          "value": 0.2,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "air_dt",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "s",
+          "value": 0.01,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "core_heat",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "W",
+          "value": 400.0,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "kg/m^3",
+          "value": 1.2,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cp",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "J/(kg*K)",
+          "value": 1005.0,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cd",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": null,
+          "value": 1.2,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "blade_area",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "m^2",
+          "value": 0.05,
+          "source": {
+            "id": "radiator.scenario",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "airflow_ok",
+          "impl": {
+            "id": "conf.min_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "path_flow",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.25,
+              "dim": "m^3/s"
+            }
+          }
+        },
+        {
+          "id": "temp_rise_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "temp_rise",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 2.0,
+              "dim": "K"
+            }
+          }
+        },
+        {
+          "id": "thrust_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "blade_load",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 20.0,
+              "dim": "N"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "radiator_frame",
+          "units": {
+            "length": "m",
+            "time": "s",
+            "mass": "kg"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261024,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 10,
+    "judge": {
+      "criterion": "temp_rise_ok",
+      "targets": "all_pairs"
+    },
+    "probes": [
+      "state_records"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "record_slots": [
+      "conclusion",
+      "dependency",
+      "uncovered",
+      "witness"
+    ],
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "execution_order_functions": [
+      "fan_curve",
+      "channel",
+      "air_flow",
+      "fan_force"
+    ],
+    "records": [
+      {
+        "key": "air_path_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "temp_rise",
+          "mode": "pair",
+          "value": 1.1055831951354314,
+          "threshold": 2.0,
+          "margin": 0.8944168048645686,
+          "margin_saturated": false,
+          "dimension": "K"
+        },
+        "dependency": {
+          "window": {
+            "temp_rise@pair": {
+              "count": 1
+            }
+          }
+        },
+        "uncovered": {
+          "unevaluated_criteria": [
+            "airflow_ok",
+            "thrust_ok"
+          ]
+        }
+      }
+    ],
+    "probes": {
+      "state_records": [
+        {
+          "key": "v@core_01+fan_01",
+          "name": "v",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "air_path_01",
+          "value": 14.91119206169499
+        },
+        {
+          "key": "blade_load@core_01+fan_01",
+          "name": "blade_load",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "air_path_01",
+          "value": 16.008742706454406
+        },
+        {
+          "key": "temp_rise@core_01+fan_01",
+          "name": "temp_rise",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "air_path_01",
+          "value": 1.1055831951354314
+        }
+      ]
+    }
+  }
+}

@@ -350,6 +350,13 @@ impl<'a> Parser<'a> {
         }
         let text: String = self.chars[start..self.pos].iter().collect();
         if text.is_empty() {
+            // 裸的 `NaN` / `Infinity` **不是合法 JSON**(ADR-0041)⇒ 说清楚是哪一种。
+            let rest: String = self.chars[self.pos..].iter().take(8).collect();
+            for token in ["NaN", "Infinity"] {
+                if rest.starts_with(token) {
+                    return Err(format!("JSON 数字{}: {}", ERR_NON_FINITE, token));
+                }
+            }
             return Err("JSON 里没有数字".to_string());
         }
         if !is_float {
@@ -358,12 +365,23 @@ impl<'a> Parser<'a> {
             }
         }
         text.parse::<f64>()
-            .map(Json::Num)
             .map_err(|_| format!("JSON 数字不合法: {:?}", text))
+            .and_then(|number| {
+                // **数值域**(ADR-0041):`1e400` 这类写法会解析成 Inf ⇒ 不许进内核
+                // (非有限值会让整份信封变成非法 JSON)。
+                if number.is_finite() {
+                    Ok(Json::Num(number))
+                } else {
+                    Err(format!("JSON 数字不是有限数: {:?}", text))
+                }
+            })
     }
 }
 
 // ---- 序列化 -----------------------------------------------------------------
+
+/// 解析错误文案里的**非有限值**标记 —— 裸的 `NaN` / `Infinity` 不是合法 JSON(ADR-0041)。
+pub const ERR_NON_FINITE: &str = "不是有限数";
 
 pub fn to_string(value: &Json) -> String {
     let mut out = String::new();
@@ -604,6 +622,16 @@ mod tests {
             to_string_pretty_sorted(&left),
             to_string_pretty_sorted(&right)
         );
+    }
+
+    #[test]
+    fn rejects_non_finite_numbers() {
+        // 数值域(ADR-0041):`1e400` 会被 f64 解析成 Inf ⇒ 必须拒收。
+        assert!(parse("1e400").is_err());
+        assert!(parse("-1e400").is_err());
+        assert!(parse("{\"x\":1e400}").is_err());
+        // 有限的大数照常收。
+        assert!(parse("1e300").is_ok());
     }
 
     #[test]

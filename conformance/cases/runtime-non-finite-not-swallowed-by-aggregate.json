@@ -1,0 +1,218 @@
+{
+  "id": "runtime-non-finite-not-swallowed-by-aggregate",
+  "title": "判据聚合遇到非有限值 ⇒ **判不了**(不是『不成立』);证据里看得出坏的是哪个量",
+  "covers": {
+    "acceptance": [
+      "F-4"
+    ],
+    "invariant": [
+      5,
+      15
+    ]
+  },
+  "request": {
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "slot": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "setter",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "slot",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "limit",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 1.0,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "big",
+          "owner": {
+            "member": "m0"
+          },
+          "dim": "m",
+          "value": 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+          "source": {
+            "id": "conf.src",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "slot_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "big",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "mean",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "conf_frame",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 1,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 2,
+    "judge": {
+      "criterion": "slot_ok",
+      "targets": [
+        "m0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 2,
+    "status": "invalid",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 0,
+      "不成立": 0,
+      "判不了": 1
+    },
+    "failure_codes": [
+      "NON_FINITE_HISTORY"
+    ],
+    "failure_categories": [
+      "definition"
+    ],
+    "records": [
+      {
+        "key": "m0",
+        "conclusion": "判不了",
+        "uncovered": {
+          "unsatisfied_step_requests": {
+            "$contains": [
+              "窗口里有非有限值:big@member@m0 ⇒ 判不了"
+            ]
+          }
+        }
+      }
+    ],
+    "summary": {
+      "failures": [
+        {
+          "category": "definition",
+          "code": "NON_FINITE_HISTORY",
+          "location": "criteria/slot_ok",
+          "reason": "判据的窗口里有非有限值:big@member@m0 聚合结果不是有限数:Infinity",
+          "witness": {
+            "quantity": "big@member",
+            "owner": "m0",
+            "value": "Infinity",
+            "agg": "mean"
+          },
+          "suggestion": "数值故障不是『不成立』:先修好写这个量的扩展,再重判",
+          "detail": {
+            "criterion": "slot_ok",
+            "quantity": "big@member",
+            "owner": "m0",
+            "agg": "mean"
+          }
+        }
+      ]
+    }
+  }
+}

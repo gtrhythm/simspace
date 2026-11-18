@@ -17,7 +17,11 @@ use std::path::{Path, PathBuf};
 
 use simspace_kernel::json::{self, Json};
 use simspace_kernel::jobj;
-use simspace_kernel::scenario::{self, Options};
+use simspace_kernel::laser;
+use simspace_kernel::scenario::{
+    self, FrictionOptions, HybridOptions, MultiRateOptions, Options, RadiatorOptions,
+    ReconnectOptions, TemporalOptions,
+};
 
 // ---- 小工具 -------------------------------------------------------------------
 
@@ -636,6 +640,15 @@ fn error_detail(case_id: &str) -> Option<Json> {
             "suggestion" => Json::Null,
             "detail" => jobj! { "name" => Json::from_str("plate_01") },
         },
+        "load-duplicate-pair-quantity" => jobj! {
+            "category" => Json::from_str("definition"),
+            "code" => Json::from_str("DUPLICATE_QUANTITY"),
+            "location" => Json::from_str("members/m1/vars/pair_slot"),
+            "reason" => Json::from_str("量 pair_slot@pair 在归属键 0+0 上重复声明"),
+            "witness" => Json::Null,
+            "suggestion" => Json::Null,
+            "detail" => Json::Null,
+        },
         "load-duplicate-writer" => jobj! {
             "category" => Json::from_str("definition"),
             "code" => Json::from_str("DUPLICATE_WRITER"),
@@ -723,6 +736,15 @@ fn error_detail(case_id: &str) -> Option<Json> {
             "suggestion" => Json::from_str("作用对象标识由外部给定且在批量内稳定;系统不现造"),
             "detail" => Json::Null,
         },
+        "load-extension-not-registered" => jobj! {
+            "category" => Json::from_str("definition"),
+            "code" => Json::from_str("EXTENSION_NOT_REGISTERED"),
+            "location" => Json::from_str("extension/ext.unregistered@1.0"),
+            "reason" => Json::from_str("扩展 ext.unregistered@1.0 没有注册"),
+            "witness" => Json::Null,
+            "suggestion" => Json::from_str("扩展的发现与装载归调用方"),
+            "detail" => Json::Null,
+        },
         "load-predicate-mode-mismatch" => jobj! {
             "category" => Json::from_str("definition"),
             "code" => Json::from_str("PREDICATE_MODE_MISMATCH"),
@@ -730,6 +752,20 @@ fn error_detail(case_id: &str) -> Option<Json> {
             "reason" => Json::from_str("作用域谓词读了 pair_slot@pair,与作用域类别(member)不符"),
             "witness" => Json::Null,
             "suggestion" => Json::Null,
+            "detail" => jobj! {
+                "quantity" => Json::from_str("pair_slot@pair"),
+                "scope_kind" => Json::from_str("member"),
+            },
+        },
+        "load-function-read-mode-mismatch" => jobj! {
+            "category" => Json::from_str("definition"),
+            "code" => Json::from_str("FUNCTION_READ_MODE_MISMATCH"),
+            "location" => Json::from_str("functions/setter/reads"),
+            "reason" => Json::from_str("member 作用域的函数读了 pair 级的量:pair_slot@pair"),
+            "witness" => Json::Null,
+            "suggestion" => Json::from_str(
+                "member 作用域拿不到 pair 级的量;要读它就把作用域改成 pair,或改读 member 级的量",
+            ),
             "detail" => jobj! {
                 "quantity" => Json::from_str("pair_slot@pair"),
                 "scope_kind" => Json::from_str("member"),

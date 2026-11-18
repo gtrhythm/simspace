@@ -10,16 +10,23 @@
 #   ./manage.sh logs      查看日志
 #   ./manage.sh verify    **完成判据第 8 条**:容器里跑一遍"内核 + 套件 + 快照 + 自检"
 #
-# 目录约定(宿主机):
-#   /data/wyc/for_docker/simspace/            源码(viewer/prompts/docs/kernel-rs/conformance/Dockerfile)
-#   /data/wyc/for_docker/simspace_runtime/    simspace 容器的工作目录(容器内 /workspace)
-#   /data/wyc/for_docker/simspace_workspace   软链接 -> simspace_runtime
+# 目录约定(宿主机, PROJECT_ROOT = simspace-root, 唯一真源 = $PROJECT_ROOT/env.sh):
+#   $PROJECT_ROOT/projects/simspace/     源码(viewer/prompts/docs/kernel-rs/conformance/Dockerfile)
+#   $PROJECT_ROOT/artifacts/simspace/    simspace 容器的工作目录(容器内 /workspace)
 set -e
 
-ROOT=/data/wyc/for_docker
-SRC=$ROOT/simspace
-LIVE=$ROOT/simspace_runtime
-LINK=$ROOT/simspace_workspace
+# ★ 路径来源: 向上查找 env.sh(唯一真源) —— 不硬编码宿主绝对路径
+_self="$(readlink -f "${BASH_SOURCE[0]}")"
+_d="$(dirname "$_self")"
+while [ "$_d" != "/" ] && [ ! -f "$_d/env.sh" ]; do _d="$(dirname "$_d")"; done
+if [ ! -f "$_d/env.sh" ]; then
+  echo "ERROR: 向上找不到 simspace-root/env.sh (从 $_self 起)" >&2
+  exit 1
+fi
+. "$_d/env.sh"
+
+SRC="$PROJECTS_ROOT/simspace"
+LIVE="$ARTIFACTS_ROOT/simspace"
 NAME=simspace
 PORTS="-p 22240:22 -p 5940:5900 -p 6090:6080 -p 8900:8900 -p 8888:8888"
 # ⚠ 2026-10-23(M2-C 纯 Rust 化):Python 内核(kernel/)已删 ⇒ **不再挂**。
@@ -31,15 +38,14 @@ EXTRA_MOUNTS="-v $SRC/viewer:/opt/simspace/viewer \
               -v $SRC/prompts:/opt/simspace/prompts \
               -v $SRC/docs:/opt/simspace/docs \
               -v $SRC/kernel-rs:/opt/simspace/kernel-rs \
-              -v $SRC/conformance:/opt/simspace/conformance"
+              -v $SRC/conformance:/opt/simspace/conformance \
+              -v $PROJECT_ROOT:/simspace-root"
 
 sudo_() { echo wangyuchen | sudo -S "$@" >/dev/null 2>&1; }
 
 ensure_dirs() {
     sudo_ mkdir -p "$LIVE/artifacts" "$LIVE/scratch"
     sudo_ chown -R wyc:wyc "$LIVE"
-    sudo_ ln -sfn simspace_runtime "$LINK"
-    sudo_ chown -h wyc:wyc "$LINK"
 }
 
 case "${1:-status}" in
@@ -68,13 +74,13 @@ down)
     ;;
 remap)
     ensure_dirs
-    echo "软链接: $(readlink -f "$LINK")"
-    ls -la "$LINK"
+    echo "容器工作目录: $(readlink -f "$LIVE")"
+    ls -la "$LIVE"
     ;;
 status)
     docker ps --filter "name=$NAME" --format "{{.Names}} {{.Status}} {{.Ports}}"
-    echo "软链接: $LINK -> $(readlink "$LINK" 2>/dev/null || echo '(缺失)')"
-    echo "容器工作目录内容:"; ls -la "$LINK" 2>/dev/null || true
+    echo "容器工作目录: $LIVE"
+    echo "容器工作目录内容:"; ls -la "$LIVE" 2>/dev/null || true
     ;;
 verify)
     # 完成判据第 8 条:**容器里内核 + 验收套件 + 快照比对 + 单元测试都在且都能跑**

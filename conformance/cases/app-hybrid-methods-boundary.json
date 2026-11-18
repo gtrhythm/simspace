@@ -1,0 +1,343 @@
+{
+  "id": "app-hybrid-methods-boundary",
+  "title": "**应用场景**:混合方法(刚体 + 质点 + 有限元同场)—— 跨剖面耦合在**外部**;外部那部分出错 ⇒ **结构化错误**,不是静默通过",
+  "covers": {
+    "invariant": [
+      5,
+      15
+    ]
+  },
+  "request": {
+    "space_id": "hybrid",
+    "definition": {
+      "members": [
+        {
+          "id": "body_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "rigid_body",
+            "profile"
+          ],
+          "vars": {
+            "rigid_state": {
+              "dim": null,
+              "value": 0.0
+            },
+            "coupled_state": {
+              "dim": null,
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "rigid_body",
+              "source": {
+                "id": "hybrid.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "mass_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "point_mass",
+            "profile"
+          ],
+          "vars": {
+            "mass_state": {
+              "dim": null,
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "point_mass",
+              "source": {
+                "id": "hybrid.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "elem_01_01",
+          "pose": {
+            "position": [
+              0.11,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "fe_element",
+            "profile"
+          ],
+          "vars": {
+            "fe_state": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "elem_01_01",
+                  "elem_01_02"
+                ],
+                "id": "elem_pair_01"
+              }
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "fe_element",
+              "source": {
+                "id": "hybrid.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "elem_01_02",
+          "pose": {
+            "position": [
+              0.12000000000000001,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "fe_element",
+            "profile"
+          ],
+          "vars": {},
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "fe_element",
+              "source": {
+                "id": "hybrid.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "rigid_dynamics",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "in_group",
+              "group": "rigid_body"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "rigid_state",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "mass_dynamics",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "in_group",
+              "group": "point_mass"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "mass_state",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "fe_dynamics",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "fe_state",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "coupling",
+          "impl": {
+            "id": "conf.declared_no_write",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "in_group",
+              "group": "rigid_body"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "coupled_state",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [],
+      "criteria": [
+        {
+          "id": "profile_ran",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "rigid_state",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": null
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "hybrid_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261024,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "profile_ran",
+      "targets": [
+        "body_01"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 2,
+    "status": "invalid",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 0,
+      "不成立": 0,
+      "判不了": 1
+    },
+    "failure_codes": {
+      "$contains": [
+        "WRITE_NOT_PERFORMED"
+      ]
+    },
+    "failure_categories": [
+      "definition"
+    ],
+    "records": [
+      {
+        "key": "body_01",
+        "conclusion": "判不了"
+      }
+    ]
+  }
+}

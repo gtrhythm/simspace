@@ -1,0 +1,26 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "FUNCTION_READ_MODE_MISMATCH",
+    "detail": {
+      "quantity": "pair_slot@pair",
+      "scope_kind": "member"
+    },
+    "location": "functions/setter/reads",
+    "reason": "member 作用域的函数读了 pair 级的量:pair_slot@pair",
+    "suggestion": "member 作用域拿不到 pair 级的量;要读它就把作用域改成 pair,或改读 member 级的量",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

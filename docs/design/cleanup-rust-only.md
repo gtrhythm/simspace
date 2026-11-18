@@ -183,9 +183,9 @@
 | [`./implementation-plan.md`](./implementation-plan.md) | §9 进度表 | 加 M2-C 行 |
 | [`./implementation-r1.md`](./implementation-r1.md) · [`./implementation-m2.md`](./implementation-m2.md) | 差分对拍那几节 | **正文不改**(那是历史记录)⇒ 只在文末加一句"该轮之后差分对拍已退役,见 M2-C" |
 | [`./README.md`](./README.md) | 文档地图 | 登记本文件 |
-| [`../../Dockerfile`](../../Dockerfile) | 注释 · `ENV PYTHONPATH` · 挂载 | 去掉 Python 内核的痕迹;**镜像里的 Python 依赖保留**(FastAPI/uvicorn 是给将来的 API 服务的,与内核无关) |
-| [`../../manage.sh`](../../manage.sh) | `verify` 分支 | 从"差分对拍"改成"跑测器 + `cargo test` + 快照比对" |
-| [`../../simspace-entrypoint.sh`](../../simspace-entrypoint.sh) · [`../../supervisord-simspace.conf`](../../supervisord-simspace.conf) | 启动提示 | 去掉 `python3 -m kernel` 的说法 |
+| `../../Dockerfile` | 注释 · `ENV PYTHONPATH` · 挂载 | 去掉 Python 内核的痕迹;**镜像里的 Python 依赖保留**(FastAPI/uvicorn 是给将来的 API 服务的,与内核无关) |
+| `manage.sh` | `verify` 分支 | 从"差分对拍"改成"跑测器 + `cargo test` + 快照比对" |
+| `simspace-entrypoint.sh` · `supervisord-simspace.conf` | 启动提示 | 去掉 `python3 -m kernel` 的说法 |
 | [`./selfcheck.py`](./selfcheck.py) | 检查项 | 加"M2-C 在位"的几项(快照齐 · 无 Python 内核 · 跑测器在 Rust) |
 
 ---

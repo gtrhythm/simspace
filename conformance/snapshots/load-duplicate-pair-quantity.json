@@ -1,0 +1,23 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "DUPLICATE_QUANTITY",
+    "detail": null,
+    "location": "members/m1/vars/pair_slot",
+    "reason": "量 pair_slot@pair 在归属键 0+0 上重复声明",
+    "suggestion": null,
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

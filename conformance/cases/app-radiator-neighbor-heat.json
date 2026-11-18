@@ -1,0 +1,392 @@
+{
+  "id": "app-radiator-neighbor-heat",
+  "title": "**应用场景(主线 B · 变体三 · 非局部)**:同一台散热器上的三块邻座散热芯 —— 邻居关系在**装载期**落成**声明的关系对** ⇒ 邻座互热 ⇒ **逐对**一条四槽记录 + **逐对**一份累计(关系级历史)",
+  "covers": {
+    "acceptance": [
+      "N-4"
+    ],
+    "invariant": [
+      7,
+      8
+    ],
+    "promise": [
+      3
+    ]
+  },
+  "request": {
+    "space_id": "radiator-neighbor",
+    "definition": {
+      "members": [
+        {
+          "id": "core_01",
+          "pose": {
+            "position": [
+              0.12,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "core"
+          ],
+          "attrs": {
+            "core_temp": {
+              "dim": "K",
+              "value": 340.0,
+              "source": {
+                "id": "radiator_neighbor.scenario",
+                "version": "1.0"
+              }
+            }
+          },
+          "vars": {
+            "cross_heat": {
+              "dim": "W",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "core_01",
+                  "core_02"
+                ],
+                "id": "nbr_01"
+              }
+            },
+            "cross_heat_total": {
+              "dim": "W",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "core_01",
+                  "core_02"
+                ],
+                "id": "nbr_01"
+              }
+            }
+          }
+        },
+        {
+          "id": "core_02",
+          "pose": {
+            "position": [
+              0.24,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "core"
+          ],
+          "attrs": {
+            "core_temp": {
+              "dim": "K",
+              "value": 360.0,
+              "source": {
+                "id": "radiator_neighbor.scenario",
+                "version": "1.0"
+              }
+            }
+          },
+          "vars": {
+            "cross_heat": {
+              "dim": "W",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "core_02",
+                  "core_03"
+                ],
+                "id": "nbr_02"
+              }
+            },
+            "cross_heat_total": {
+              "dim": "W",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "core_02",
+                  "core_03"
+                ],
+                "id": "nbr_02"
+              }
+            }
+          }
+        },
+        {
+          "id": "core_03",
+          "pose": {
+            "position": [
+              0.36,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "core"
+          ],
+          "attrs": {
+            "core_temp": {
+              "dim": "K",
+              "value": 320.0,
+              "source": {
+                "id": "radiator_neighbor.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "cross_heat",
+          "impl": {
+            "id": "conf.cross_heat",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "core_temp",
+              "mode": "member"
+            },
+            {
+              "name": "coupling",
+              "mode": "pair"
+            },
+            {
+              "name": "cross_heat_total",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "cross_heat",
+              "mode": "pair"
+            },
+            {
+              "name": "cross_heat_total",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "coupling",
+          "owner": {
+            "pair": [
+              "core_01",
+              "core_02"
+            ],
+            "id": "nbr_01"
+          },
+          "dim": null,
+          "value": 0.5,
+          "source": {
+            "id": "radiator_neighbor.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "coupling",
+          "owner": {
+            "pair": [
+              "core_02",
+              "core_03"
+            ],
+            "id": "nbr_02"
+          },
+          "dim": null,
+          "value": 0.5,
+          "source": {
+            "id": "radiator_neighbor.scenario",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "cross_heat_within_limit",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "cross_heat",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 25.0,
+              "dim": "W"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "radiator_neighbor_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261025,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 3,
+    "judge": {
+      "criterion": "cross_heat_within_limit",
+      "targets": "all_pairs"
+    },
+    "probes": [
+      "state_records"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 2,
+    "record_slots": [
+      "conclusion",
+      "dependency",
+      "uncovered",
+      "witness"
+    ],
+    "conclusion_counts": {
+      "成立": 2,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "execution_order_functions": [
+      "cross_heat"
+    ],
+    "records": [
+      {
+        "key": "nbr_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "cross_heat",
+          "mode": "pair",
+          "value": 10.0,
+          "threshold": 25.0,
+          "margin": 15.0,
+          "margin_saturated": false,
+          "dimension": "W"
+        },
+        "dependency": {
+          "window": {
+            "cross_heat@pair": {
+              "count": 1
+            }
+          }
+        }
+      },
+      {
+        "key": "nbr_02",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "cross_heat",
+          "mode": "pair",
+          "value": 20.0,
+          "threshold": 25.0,
+          "margin": 5.0,
+          "margin_saturated": false,
+          "dimension": "W"
+        },
+        "dependency": {
+          "window": {
+            "cross_heat@pair": {
+              "count": 1
+            }
+          }
+        }
+      }
+    ],
+    "probes": {
+      "state_records": [
+        {
+          "key": "cross_heat@core_01+core_02",
+          "name": "cross_heat",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "nbr_01",
+          "value": 10.0
+        },
+        {
+          "key": "cross_heat_total@core_01+core_02",
+          "name": "cross_heat_total",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "nbr_01",
+          "value": 30.0
+        },
+        {
+          "key": "cross_heat@core_02+core_03",
+          "name": "cross_heat",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "nbr_02",
+          "value": 20.0
+        },
+        {
+          "key": "cross_heat_total@core_02+core_03",
+          "name": "cross_heat_total",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "nbr_02",
+          "value": 60.0
+        }
+      ]
+    }
+  }
+}

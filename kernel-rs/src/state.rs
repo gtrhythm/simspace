@@ -254,7 +254,12 @@ impl StateStore {
         };
         match self.slots[qid].get(owner) {
             Some(value) => Ok(value),
-            None => Err(key_error(space, key, "量不属于该作用对象")),
+            // ★ **"没声明"与"不拥有"是两件事**:
+            //   未声明 ⇒ 定义错误(写错了);
+            //   不拥有 ⇒ 这个作用对象**没有这个量**(例如成员对里没声明这个属性)
+            //          ⇒ 它**不是这个函数的作用对象** ⇒ 跳过,不是错误。
+            //   (与写路径的 `QUANTITY_NOT_OWNED` 同一个码。)
+            None => Err(not_owned_error(space, key, owner)),
         }
     }
 
@@ -789,6 +794,21 @@ fn key_error(space: &Space, key: &QuantityKey, reason: &str) -> StructuredError 
         &format!("state/{}", space.quantity_text(key)),
         format!("{}: {}", reason, space.quantity_text(key)),
     )
+}
+
+/// **量不归这个作用对象**(量声明了,但这个对象没有它)⇒ 读路径专用错误。
+///
+/// 与写路径的 `QUANTITY_NOT_OWNED` **同一个码** ⇒ 调用方可以用码区分
+/// "没声明"(定义错误)与"不拥有"(不是我的作用对象 ⇒ 跳过)。
+fn not_owned_error(space: &Space, key: &QuantityKey, owner: &OwnerKey) -> StructuredError {
+    definition_error(
+        "QUANTITY_NOT_OWNED",
+        &format!("state/{}", space.quantity_text(key)),
+        format!("量 {} 不属于 {}", space.quantity_text(key), space.owner_text(owner)),
+    )
+    .with_detail(crate::jobj! {
+        "owner" => Json::from_str(&space.owner_text(owner)),
+    })
 }
 
 /// 把一条记录**包成 JSON 数组块**。

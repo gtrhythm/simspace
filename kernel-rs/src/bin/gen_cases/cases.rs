@@ -352,6 +352,45 @@ pub fn build_cases() -> Vec<Json> {
         1,
     ));
 
+    // ★ **跨归属模式读**(ADR-0044 §子类 A):member 作用域的函数读 pair 级的量
+    //   ⇒ 运行期那个槽全是 `NONE` ⇒ `ext::gather` 填 **0.0** ⇒ 扩展拿到**静默的 0**
+    //   ⇒ 判据照样出"成立",**证据是错的**。
+    //   ⇒ 现在在**装载期**就报错(单向规则:pair 作用域读 member 级量 = 两片布局,合法)。
+    let mut definition = minimal_definition(2, 10, 100, "full");
+    if let Some(member) = members_mut(&mut definition).first_mut() {
+        set_in(
+            member,
+            "vars",
+            "pair_slot",
+            jobj! {
+                "dim" => Json::from_str("m"),
+                "value" => f(0.0),
+                "owner" => jobj! {
+                    "pair" => arr(vec![
+                        Json::from_str("m0"),
+                        Json::from_str("m1"),
+                    ]),
+                    "id" => Json::from_str("face_x"),
+                },
+            },
+        );
+    }
+    set_path(
+        &mut definition,
+        &["functions", "0", "reads"],
+        quantities(&[("pair_slot", "pair")]),
+    );
+    cases.push(case(
+        "load-function-read-mode-mismatch",
+        "member 作用域的函数读 pair 级的量 ⇒ 装载期报错(不许静默读成 0)",
+        jobj! { "definition" => definition },
+        load_error("FUNCTION_READ_MODE_MISMATCH"),
+        Some(jobj! {
+            "invariant" => ints(&[3, 4]),
+        }),
+        1,
+    ));
+
     let mut definition = scenario::make_definition(&Options::default());
     set_path(
         &mut definition,
@@ -434,6 +473,32 @@ pub fn build_cases() -> Vec<Json> {
             "unit_tests" => strs(&[
                 "tests/test_loader.py::LoaderTest::test_member_accepting_undeclared_env_assumption_is_rejected",
             ]),
+        }),
+        1,
+    ));
+
+    // ★ 外部扩展**没注册** ⇒ 装载期报错(ADR-0043 的另一面:
+    //   注册表是**运行时**给的 ⇒ 引用一个没注册的扩展**必须**在装载期就报,
+    //   而不是跑到判定期才"判不了")。
+    let mut definition = minimal_definition(2, 10, 100, "full");
+    set_path(
+        &mut definition,
+        &["settings", "load_time"],
+        arr(vec![jobj! {
+            "impl" => jobj! {
+                "id" => Json::from_str("ext.unregistered"),
+                "version" => Json::from_str("1.0"),
+            },
+            "params" => Json::obj(),
+        }]),
+    );
+    cases.push(case(
+        "load-extension-not-registered",
+        "装载期扩展**没注册** ⇒ 装载期报错(而不是跑到运行期才判不了)",
+        jobj! { "definition" => definition },
+        load_error("EXTENSION_NOT_REGISTERED"),
+        Some(jobj! {
+            "invariant" => ints(&[15]),
         }),
         1,
     ));
@@ -2413,7 +2478,42 @@ pub fn build_cases() -> Vec<Json> {
 
     // ===== 归属键对不上(诊断必须逐字一致) =====
 
+    // ★ **成员对作用域写成员级量**的两条路(ADR-0046 决策二):
+    //   ① 两半里有**拥有**这个量的 ⇒ 写到那一半(合法);
+    //   ② 两半都**不拥有** ⇒ 结构化错误 `QUANTITY_NOT_OWNED`(不许静默)。
+    //   ⇒ 这里钉的是第 ② 条:`slot` 由**第三个成员 m2** 拥有,m0/m1 都不拥有它。
     let mut wrong_owner = minimal_definition(2, 10, 100, "full");
+    if let Some(items) = wrong_owner.get("members").and_then(|m| m.as_arr().cloned()) {
+        let mut members = items;
+        for member in members.iter_mut() {
+            if let Some(Json::Obj(vars)) = member.get("vars").cloned() {
+                let mut vars = vars;
+                vars.retain(|(key, _)| key != "slot");
+                member.set("vars", Json::Obj(vars));
+            }
+        }
+        members.push(jobj! {
+            "id" => Json::from_str("m2"),
+            "pose" => jobj! {
+                "position" => arr(vec![f(2.0), f(0.0), f(0.0)]),
+            },
+            "env_accept" => strs(&["inertial"]),
+            "vars" => jobj! {
+                "slot" => jobj! {
+                    "dim" => Json::from_str("m"),
+                    "value" => f(0.0),
+                },
+            },
+            "attrs" => jobj! {
+                "label" => jobj! {
+                    "dim" => Json::Null,
+                    "value" => Json::from_str("x"),
+                    "source" => ident("conf.src"),
+                },
+            },
+        });
+        wrong_owner.set("members", Json::Arr(members));
+    }
     if let Some(member) = members_mut(&mut wrong_owner).first_mut() {
         set_in(
             member,
@@ -2463,7 +2563,7 @@ pub fn build_cases() -> Vec<Json> {
     wrong_owner.set("criteria", arr(Vec::new()));
     cases.push(case(
         "runtime-write-to-wrong-owner",
-        "成员对作用域里写**成员级**量 ⇒ 归属键对不上 ⇒ 结构化错误(不是崩溃、不是静默;**错误明细也必须逐字一致**)",
+        "成员对作用域里写**成员级**量、而这一对的两个成员**都不拥有**它 ⇒ 归属键对不上 ⇒ 结构化错误(不是崩溃、不是静默;**错误明细也必须逐字一致**)",
         jobj! { "definition" => wrong_owner, "steps" => i(1) },
         jobj! {
             "exit_code" => i(2),
@@ -2474,6 +2574,79 @@ pub fn build_cases() -> Vec<Json> {
         Some(jobj! { "invariant" => ints(&[15]) }),
         1,
     ));
+
+    // ① 的对照:两半里**有**人拥有它 ⇒ 写到那一半(ADR-0046 决策二)
+    {
+        let mut definition = minimal_definition(2, 10, 100, "full");
+        // ★ 先把**成员对**建出来(挂一个对级变量)—— 否则 pair 作用域没有任何候选
+        if let Some(member) = members_mut(&mut definition).first_mut() {
+            set_in(
+                member,
+                "vars",
+                "pair_slot",
+                jobj! {
+                    "dim" => Json::from_str("m"),
+                    "value" => f(0.0),
+                    "owner" => jobj! {
+                        "pair" => arr(vec![
+                            Json::from_str("m0"),
+                            Json::from_str("m1"),
+                        ]),
+                        "id" => Json::from_str("p_x"),
+                    },
+                },
+            );
+        }
+        definition.set(
+            "functions",
+            arr(vec![
+                // ★ `pair_slot` 的**唯一写者**(成员变量必须有写者)⇒ 先把它写掉
+                jobj! {
+                    "id" => Json::from_str("pair_writer"),
+                    "impl" => ident("conf.setter_zero"),
+                    "scope" => jobj! {
+                        "kind" => Json::from_str("pair"),
+                        "predicate" => jobj! { "op" => Json::from_str("always") },
+                    },
+                    "reads" => arr(Vec::new()),
+                    "writes" => quantities(&[("pair_slot", "pair")]),
+                    "time_scope" => Json::from_str("always"),
+                },
+                jobj! {
+                    "id" => Json::from_str("pair_member_writer"),
+                    "impl" => ident("conf.setter"),
+                    "scope" => jobj! {
+                        "kind" => Json::from_str("pair"),
+                        "predicate" => jobj! { "op" => Json::from_str("always") },
+                    },
+                    "reads" => arr(Vec::new()),
+                    "writes" => quantities(&[("slot", "member")]),
+                    "time_scope" => Json::from_str("always"),
+                },
+            ]),
+        );
+        cases.push(case(
+            "runtime-write-member-in-pair-scope",
+            "成员对作用域里写**成员级**量、而这一对的成员**拥有**它 ⇒ 写到那一半(两片写回)⇒ 不是错误(ADR-0046 决策二)",
+            jobj! {
+                "definition" => definition,
+                "steps" => i(1),
+                "probes" => strs(&["state_records"]),
+            },
+            jobj! {
+                "exit_code" => i(0),
+                "status" => Json::from_str("normal"),
+                "probes" => jobj! {
+                    "state_records" => arr(vec![
+                        jobj! { "key" => Json::from_str("slot@m0"), "value" => f(1.0) },
+                        jobj! { "key" => Json::from_str("slot@m1"), "value" => f(0.0) },
+                    ]),
+                },
+            },
+            Some(jobj! { "invariant" => ints(&[15]) }),
+            1,
+        ));
+    }
 
     // -- 补齐对照表里缺的四个用例 -------------------------------------------
 
@@ -3085,6 +3258,34 @@ pub fn build_cases() -> Vec<Json> {
         1,
     ));
 
+    let mut definition = minimal_definition(2, 10, 100, "full");
+    for member in members_mut(&mut definition) {
+        set_in(
+            member,
+            "vars",
+            "pair_slot",
+            jobj! {
+                "dim" => Json::from_str("m"),
+                "value" => f(0.0),
+                "owner" => jobj! {
+                    "pair" => arr(vec![
+                        Json::from_str("m0"),
+                        Json::from_str("m1"),
+                    ]),
+                    "id" => Json::from_str("face_x"),
+                },
+            },
+        );
+    }
+    cases.push(case(
+        "load-duplicate-pair-quantity",
+        "同一个成员对上的成员对级量**声明了两次** ⇒ 装载期报错(不静默取一个)",
+        jobj! { "definition" => definition },
+        load_error("DUPLICATE_QUANTITY"),
+        Some(jobj! { "invariant" => ints(&[15]) }),
+        1,
+    ));
+
     cases.push(case(
         "runtime-bad-judge-targets",
         "不认识的 `targets` 口径 ⇒ 结构化错误(两套实现的**错误信封**逐字一致)",
@@ -3100,6 +3301,1653 @@ pub fn build_cases() -> Vec<Json> {
         Some(jobj! { "invariant" => ints(&[15]) }),
         1,
     ));
+
+    // ===== M2-D:演练集(5 个真实场景端到端) =====
+    //
+    // 全部**复用既有行为库**(`asm.*` / `conf.*`)⇒ 框架一行没改。
+    // 配方与结论见 docs/design/expression-matrix.md §4.1。
+
+    // -- 场景一:B-2 带记忆的摩擦(关系级内部状态) -------------------------
+
+    cases.push(case(
+        "app-friction-memory-relation-state",
+        "**应用场景**:带记忆的摩擦 —— 累计滑移是**关系级**状态(归属键 = 成员对);逐副一条记录,状态归属在产物里可见",
+        jobj! {
+            "space_id" => Json::from_str("friction-memory"),
+            "definition" => scenario::friction_memory_definition(&FrictionOptions::default()),
+            "steps" => i(3),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("slip_within_budget"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(3),
+            "record_slots" => strs(&["conclusion", "dependency", "uncovered", "witness"]),
+            "conclusion_counts" => jobj! {
+                "成立" => i(3),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("contact_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("slip"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(3.000000000000001e-05),
+                        "threshold" => f(0.0001),
+                        "margin" => f(7e-05),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("m"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "slip@pair" => jobj! { "count" => i(1) },
+                        },
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "key" => Json::from_str("slip@shoe_01+wheel_01"),
+                        "name" => Json::from_str("slip"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("contact_01"),
+                        "value" => f(3.000000000000001e-05),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "invariant" => ints(&[7, 8]),
+            "promise" => ints(&[3]),
+        }),
+        1,
+    ));
+
+    cases.push(case(
+        "app-friction-memory-sweep",
+        "**应用场景**:带记忆的摩擦 × 参数扫描 —— 换摩擦系数 ⇒ 结论真的变;台账**逐副逐变体**一行一条",
+        jobj! {
+            "space_id" => Json::from_str("friction-memory"),
+            "definition" => scenario::friction_memory_definition(&FrictionOptions::default()),
+            "steps" => i(3),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("mu_not_over_design"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "variants" => arr(vec![
+                jobj! {
+                    "id" => Json::from_str("mu_low"),
+                    "params" => jobj! { "target_friction@pair:contact_01" => f(0.2) },
+                },
+                jobj! {
+                    "id" => Json::from_str("mu_high"),
+                    "params" => jobj! { "target_friction@pair:contact_02" => f(0.5) },
+                },
+            ]),
+            "probes" => strs(&["ledger", "variant_hashes"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(3),
+            "ledger_rows_count" => i(6),
+            "ledger_variants_count" => i(2),
+            "ledger_unjudged_count" => i(0),
+            "ledger_conclusion_counts" => jobj! {
+                "成立" => i(5),
+                "不成立" => i(1),
+            },
+            "ledger_distinct_params_hashes" => i(2),
+            "ledger_distinct_hashes" => i(2),
+            "probes" => jobj! {
+                "variant_hashes" => jobj! {
+                    "distinct_params_hashes" => i(2),
+                    "distinct_hashes" => i(2),
+                },
+            },
+        },
+        Some(jobj! {
+            "invariant" => ints(&[7, 8]),
+            "promise" => ints(&[9]),
+        }),
+        1,
+    ));
+
+    // -- 场景二:E-4 时序判据(取法是定义层的选择) -------------------------
+
+    cases.push(case(
+        "app-temporal-criterion-final",
+        "**应用场景**:时序判据 —— **只看终态**(`window=final`):同一份状态,取法写在判据里,证书回写实际用到的窗口",
+        jobj! {
+            "space_id" => Json::from_str("temporal"),
+            "definition" => scenario::temporal_criterion_definition(&TemporalOptions::default()),
+            "steps" => i(3),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("final_view"),
+                "targets" => strs(&["m0"]),
+            },
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("m0"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("connected"),
+                        "mode" => Json::from_str("member"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "connected@member" => jobj! { "count" => i(1) },
+                        },
+                    },
+                    "uncovered" => jobj! {
+                        "unevaluated_criteria" => strs(&["worst_view"]),
+                    },
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[6, 9]),
+        }),
+        1,
+    ));
+
+    cases.push(case(
+        "app-temporal-criterion-worst",
+        "**应用场景**:时序判据 —— **全程最坏**(`window=full` + `agg=max`):同一份定义、换一个取法 ⇒ 结论**不同**(不是求值器的隐含行为)",
+        jobj! {
+            "space_id" => Json::from_str("temporal"),
+            "definition" => scenario::temporal_criterion_definition(&TemporalOptions::default()),
+            "steps" => i(3),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("worst_view"),
+                "targets" => strs(&["m0"]),
+            },
+        },
+        jobj! {
+            "exit_code" => i(1),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(0),
+                "不成立" => i(1),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("m0"),
+                    "conclusion" => Json::from_str("不成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("connected"),
+                        "mode" => Json::from_str("member"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "connected@member" => jobj! { "count" => i(3) },
+                        },
+                    },
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[6, 9]),
+        }),
+        1,
+    ));
+
+    // -- 场景三:D-3 多速率(靠 step_req + 子步) ----------------------------
+
+    cases.push(case(
+        "app-multirate-step-plan",
+        "**应用场景**:多速率 —— 快过程声明更细的步长需求,内核据此**细分子步**;两套判据各带自己的窗口",
+        jobj! {
+            "space_id" => Json::from_str("multirate"),
+            "definition" => scenario::multirate_definition(&MultiRateOptions::default()),
+            "steps" => i(2),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("fast_window_ok"),
+                "targets" => strs(&["m0"]),
+            },
+            "probes" => strs(&["step_plan"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("m0"),
+                    "conclusion" => Json::from_str("成立"),
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "fast_state@member" => jobj! { "count" => i(1) },
+                        },
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "step_plan" => arr(vec![
+                    jobj! {
+                        "macro_step" => f(0.1),
+                        "substep_size" => f(0.005),
+                        "substeps" => i(20),
+                        "refusals" => arr(Vec::new()),
+                    },
+                    jobj! {
+                        "macro_step" => f(0.1),
+                        "substep_size" => f(0.005),
+                        "substeps" => i(20),
+                        "refusals" => arr(Vec::new()),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "invariant" => ints(&[10]),
+        }),
+        1,
+    ));
+
+    // -- 场景四:N-3 拓扑重连(关系"重新出现") ------------------------------
+
+    cases.push(case(
+        "app-reconnect-relation-reappears",
+        "**应用场景**:拓扑重连 —— 关系**消失之后又重新出现**;重新出现是**运行期事实**,不需要新词汇",
+        jobj! {
+            "space_id" => Json::from_str("reconnect"),
+            "definition" => scenario::reconnect_definition(&ReconnectOptions::default()),
+            "steps" => i(3),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("relation_released"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(2),
+            "conclusion_counts" => jobj! {
+                "成立" => i(2),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "execution_order_functions" => strs(&["grip", "hold"]),
+            "execution_order_length" => i(10),
+            "execution_order" => arr(vec![
+                jobj! {
+                    "function" => Json::from_str("grip"),
+                    "target" => Json::from_str("grip_01"),
+                },
+                jobj! {
+                    "function" => Json::from_str("grip"),
+                    "target" => Json::from_str("grip_02"),
+                },
+                jobj! {
+                    "function" => Json::from_str("hold"),
+                    "target" => Json::from_str("grip_01"),
+                },
+                jobj! {
+                    "function" => Json::from_str("hold"),
+                    "target" => Json::from_str("grip_02"),
+                },
+                // 第 2 步:关系**消失** ⇒ `hold` 不在作用域里(不执行)
+                jobj! {
+                    "function" => Json::from_str("grip"),
+                    "target" => Json::from_str("grip_01"),
+                },
+                jobj! {
+                    "function" => Json::from_str("grip"),
+                    "target" => Json::from_str("grip_02"),
+                },
+                // 第 3 步:关系**重新出现** ⇒ `hold` 又执行了
+                jobj! {
+                    "function" => Json::from_str("grip"),
+                    "target" => Json::from_str("grip_01"),
+                },
+                jobj! {
+                    "function" => Json::from_str("grip"),
+                    "target" => Json::from_str("grip_02"),
+                },
+                jobj! {
+                    "function" => Json::from_str("hold"),
+                    "target" => Json::from_str("grip_01"),
+                },
+                jobj! {
+                    "function" => Json::from_str("hold"),
+                    "target" => Json::from_str("grip_02"),
+                },
+            ]),
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("grip_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("connected"),
+                        "mode" => Json::from_str("pair"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "connected@pair" => jobj! { "count" => i(3) },
+                        },
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "key" => Json::from_str("connected@gripper_01+part_01"),
+                        "name" => Json::from_str("connected"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("grip_01"),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "invariant" => ints(&[7, 10]),
+            "promise" => ints(&[6]),
+        }),
+        1,
+    ));
+
+    // -- 场景五:C-3 混合方法(B 档:框架不越界) ----------------------------
+
+    cases.push(case(
+        "app-hybrid-methods-boundary",
+        "**应用场景**:混合方法(刚体 + 质点 + 有限元同场)—— 跨剖面耦合在**外部**;外部那部分出错 ⇒ **结构化错误**,不是静默通过",
+        jobj! {
+            "space_id" => Json::from_str("hybrid"),
+            "definition" => scenario::hybrid_methods_definition(&HybridOptions::default()),
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("profile_ran"),
+                "targets" => strs(&["body_01"]),
+            },
+        },
+        jobj! {
+            "exit_code" => i(2),
+            "status" => Json::from_str("invalid"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(0),
+                "不成立" => i(0),
+                "判不了" => i(1),
+            },
+            "failure_codes" => jobj! { "$contains" => strs(&["WRITE_NOT_PERFORMED"]) },
+            "failure_categories" => strs(&["definition"]),
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("body_01"),
+                    "conclusion" => Json::from_str("判不了"),
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[5, 15]),
+        }),
+        1,
+    ));
+
+    // ===== M2-E:数值健全性(ADR-0041)· 非局部关系的形态(B-5)============
+
+    // -- 写侧:扩展写 NaN ⇒ 违约 ⇒ 结构化错误 + 那次写不生效 ------------------
+    let mut definition = minimal_definition(2, 10, 100, "full");
+    set_path(
+        &mut definition,
+        &["functions", "0", "impl"],
+        ident("conf.non_finite"),
+    );
+    cases.push(case(
+        "runtime-non-finite-write-rejected",
+        "扩展写 NaN ⇒ **违约**:结构化错误(逐字段钉住)+ 退出码 2 + **那次写不生效**",
+        jobj! {
+            "definition" => definition,
+            "steps" => i(1),
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(2),
+            "status" => Json::from_str("invalid"),
+            "failure_codes" => strs(&["NON_FINITE_VALUE"]),
+            "failure_categories" => strs(&["definition"]),
+            // **整个错误对象**逐字段钉住(分类/码/位置/原因/见证点/建议/细节)
+            "summary" => jobj! {
+                "failures" => arr(vec![jobj! {
+                    "category" => Json::from_str("definition"),
+                    "code" => Json::from_str("NON_FINITE_VALUE"),
+                    "location" => Json::from_str("state/slot@member@m0"),
+                    "reason" => Json::from_str("扩展写了非有限值:slot@member@m0 = NaN"),
+                    "witness" => jobj! {
+                        "function" => Json::from_str("setter"),
+                        "quantity" => Json::from_str("slot@member"),
+                        "owner" => Json::from_str("m0"),
+                        "value" => Json::from_str("NaN"),
+                    },
+                    "suggestion" => Json::from_str(
+                        "扩展自己发现数值坏了就返回非 0 状态,不要把非有限值写出来",
+                    ),
+                    "detail" => jobj! {
+                        "function" => Json::from_str("setter"),
+                        "quantity" => Json::from_str("slot@member"),
+                        "owner" => Json::from_str("m0"),
+                        "value" => Json::from_str("NaN"),
+                    },
+                }]),
+            },
+            // **那次写没生效**:状态里还是初值(不是 NaN,也不是被悄悄换成的 0)
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "owner" => Json::from_str("m0"),
+                        "name" => Json::from_str("slot"),
+                        "value" => f(0.0),
+                    },
+                    jobj! {
+                        "owner" => Json::from_str("m1"),
+                        "name" => Json::from_str("slot"),
+                        "value" => f(0.0),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["F-4"]),
+            "invariant" => ints(&[15]),
+        }),
+        1,
+    ));
+
+    // -- 聚合侧:判据读到非有限值 ⇒ 判不了(不是"不成立") ----------------------
+    let mut definition = minimal_definition(1, 10, 100, "full");
+    // 一个**属性**,值大到 mean 一定溢出(1e308 + 1e308 = Inf)
+    if let Some(items) = definition.as_obj_mut() {
+        for (key, value) in items.iter_mut() {
+            if key == "attributes" {
+                if let Json::Arr(list) = value {
+                    list.push(jobj! {
+                        "name" => Json::from_str("big"),
+                        "owner" => jobj! { "member" => Json::from_str("m0") },
+                        "dim" => Json::from_str("m"),
+                        "value" => f(1e308),
+                        "source" => ident("conf.src"),
+                    });
+                }
+            }
+        }
+    }
+    // 判据读它:窗口取全程、聚合用 mean ⇒ 聚合结果溢出成非有限数
+    set_path(
+        &mut definition,
+        &["criteria", "0", "reads"],
+        quantities(&[("big", "member")]),
+    );
+    set_path(
+        &mut definition,
+        &["criteria", "0", "window"],
+        jobj! { "kind" => Json::from_str("full") },
+    );
+    set_path(&mut definition, &["criteria", "0", "agg"], Json::from_str("mean"));
+    cases.push(case(
+        "runtime-non-finite-not-swallowed-by-aggregate",
+        "判据聚合遇到非有限值 ⇒ **判不了**(不是『不成立』);证据里看得出坏的是哪个量",
+        jobj! {
+            "definition" => definition,
+            "steps" => i(2),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("slot_ok"),
+                "targets" => strs(&["m0"]),
+            },
+        },
+        jobj! {
+            "exit_code" => i(2),
+            "status" => Json::from_str("invalid"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(0),
+                "不成立" => i(0),
+                "判不了" => i(1),
+            },
+            "failure_codes" => strs(&["NON_FINITE_HISTORY"]),
+            "failure_categories" => strs(&["definition"]),
+            "records" => arr(vec![jobj! {
+                "key" => Json::from_str("m0"),
+                "conclusion" => Json::from_str("判不了"),
+                "uncovered" => jobj! {
+                    "unsatisfied_step_requests" => jobj! {
+                        "$contains" => strs(&["窗口里有非有限值:big@member@m0 ⇒ 判不了"]),
+                    },
+                },
+            }]),
+            "summary" => jobj! {
+                "failures" => arr(vec![jobj! {
+                    "category" => Json::from_str("definition"),
+                    "code" => Json::from_str("NON_FINITE_HISTORY"),
+                    "location" => Json::from_str("criteria/slot_ok"),
+                    "reason" => Json::from_str(
+                        "判据的窗口里有非有限值:big@member@m0 聚合结果不是有限数:Infinity",
+                    ),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("big@member"),
+                        "owner" => Json::from_str("m0"),
+                        "value" => Json::from_str("Infinity"),
+                        "agg" => Json::from_str("mean"),
+                    },
+                    "suggestion" => Json::from_str(
+                        "数值故障不是『不成立』:先修好写这个量的扩展,再重判",
+                    ),
+                    "detail" => jobj! {
+                        "criterion" => Json::from_str("slot_ok"),
+                        "quantity" => Json::from_str("big@member"),
+                        "owner" => Json::from_str("m0"),
+                        "agg" => Json::from_str("mean"),
+                    },
+                }]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["F-4"]),
+            "invariant" => ints(&[5, 15]),
+        }),
+        1,
+    ));
+
+    // -- 元用例:信封永远是合法 JSON(不许出现裸 NaN / Infinity) ---------------
+    let mut definition = minimal_definition(1, 10, 100, "full");
+    // 判据的实现换成"会写非有限值"的那个 ⇒ 它的返回值**不是合法 JSON**
+    set_path(
+        &mut definition,
+        &["criteria", "0", "impl"],
+        ident("conf.non_finite_result"),
+    );
+    cases.push(case(
+        "runtime-envelope-is-always-valid-json",
+        "**元用例**:信封永远是合法 JSON —— 判据算出的非有限裕度被拒收(没有裸 `NaN` / `Infinity`)",
+        jobj! {
+            "definition" => definition,
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("slot_ok"),
+                "targets" => strs(&["m0"]),
+            },
+            "probes" => strs(&["state_records", "snapshots"]),
+        },
+        jobj! {
+            "exit_code" => i(2),
+            "status" => Json::from_str("invalid"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(0),
+                "不成立" => i(0),
+                "判不了" => i(1),
+            },
+            "failure_codes" => strs(&["NON_FINITE_RESULT"]),
+            "failure_categories" => strs(&["definition"]),
+            "records" => arr(vec![jobj! {
+                "key" => Json::from_str("m0"),
+                "conclusion" => Json::from_str("判不了"),
+            }]),
+            "summary" => jobj! {
+                "failures" => arr(vec![jobj! {
+                    "category" => Json::from_str("definition"),
+                    "code" => Json::from_str("NON_FINITE_RESULT"),
+                    "location" => Json::from_str("criteria/slot_ok"),
+                    "reason" => Json::from_str(
+                        "判据返回值里有非有限值(不是合法 JSON):JSON 数字不是有限数: NaN",
+                    ),
+                    "witness" => Json::Null,
+                    "suggestion" => Json::from_str(
+                        "判据写错了是『错误』,不是『不成立』;数值坏了就返回非 0 状态",
+                    ),
+                    "detail" => Json::Null,
+                }]),
+            },
+            // 状态与快照里**没有**非有限值(裸字面量会让整份信封读不回来)
+            "probes" => jobj! {
+                "state_records" => arr(vec![jobj! {
+                    "owner" => Json::from_str("m0"),
+                    "name" => Json::from_str("slot"),
+                    "value" => f(1.0),
+                }]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["F-4"]),
+            "invariant" => ints(&[15]),
+        }),
+        1,
+    ));
+
+    // -- 接触:没声明的候选对**不许静默别名**到别的对 ------------------------
+    let mut definition = pair_definition(true);
+    {
+        let members = members_mut(&mut definition);
+        members.push(jobj! {
+            "id" => Json::from_str("m2"),
+            "pose" => jobj! {
+                "position" => arr(vec![f(2.0), f(0.0), f(0.0)]),
+            },
+            "env_accept" => strs(&["inertial"]),
+            "vars" => jobj! {
+                "slot" => jobj! {
+                    "dim" => Json::from_str("m"),
+                    "value" => f(0.0),
+                },
+            },
+            "bounds" => jobj! {
+                "center" => arr(vec![f(0.0), f(0.0), f(0.0)]),
+                "radius" => f(0.1),
+            },
+        });
+    }
+    cases.push(case(
+        "contact-undeclared-pair-candidate-not-aliased",
+        "几何上像候选、但**没声明**的成员对**不进候选**(不许静默别名到别的对)",
+        jobj! {
+            "definition" => definition,
+            "steps" => i(1),
+            "contacts" => b(true),
+            "probes" => strs(&["contacts"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "probes" => jobj! {
+                "contacts" => jobj! {
+                    // 三个几何候选(m0+m1 · m0+m2 · m1+m2)⇒ 只有一个**已声明**
+                    "candidates" => i(1),
+                    "candidates_skipped" => i(2),
+                    "pairs" => jobj! { "$len" => i(1) },
+                    "target_ids" => arr(vec![Json::from_str("face_x")]),
+                },
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["D-2"]),
+            "invariant" => ints(&[15]),
+        }),
+        1,
+    ));
+
+    // ===== 走查手册轮:两个主线场景(拼接装配件 / 散热器 + 风扇) =====
+
+    // -- 主线 A:拼接装配件(逐面:该接触的接触了 · 有受力 · 有摩擦) ----------------
+
+    cases.push(case(
+        "app-assembly-bolted-plates",
+        "**应用场景(主线 A)**:拼接装配件 —— 板 + 栓 ⇒ 就位微移 → 预紧 → 接触 → 摩擦 ⇒ **逐面**看见『该接触的都接触了 + 有受力 + 有摩擦』;**状态归属 = 成员对**",
+        jobj! {
+            "space_id" => Json::from_str("assembly-bolted-plates"),
+            "definition" => scenario::assembly_bolted_plates_definition(),
+            "steps" => i(2),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("gap_within_tolerance"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(20),
+            "record_slots" => strs(&["conclusion", "dependency", "uncovered", "witness"]),
+            "conclusion_counts" => jobj! {
+                "成立" => i(20),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "execution_order_functions" => strs(&[
+                "seat_shift", "preload", "contact_eval", "friction",
+            ]),
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("face_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("gap"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(1e-07),
+                        "threshold" => f(0.0005),
+                        "margin" => f(0.0004999000000000001),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("m"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "gap@pair" => jobj! { "count" => i(1) },
+                        },
+                    },
+                    "uncovered" => jobj! {
+                        "unevaluated_criteria" => strs(&["friction_within_design"]),
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "key" => Json::from_str("contact_state@bolt_01+plate_01"),
+                        "name" => Json::from_str("contact_state"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("face_01"),
+                        "value" => f(1.0),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("normal_force@bolt_01+plate_01"),
+                        "name" => Json::from_str("normal_force"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("face_01"),
+                        "value" => f(0.09999999999999999),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("friction_coeff@bolt_01+plate_01"),
+                        "name" => Json::from_str("friction_coeff"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("face_01"),
+                        "value" => f(0.3),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("slip@bolt_01+plate_01"),
+                        "name" => Json::from_str("slip"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("face_01"),
+                        "value" => f(2.0000000000000005e-05),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("seat_shift@plate_01"),
+                        "name" => Json::from_str("seat_shift"),
+                        "mode" => Json::from_str("member"),
+                        "owner_kind" => Json::from_str("member"),
+                        "value" => f(1e-07),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["M-1"]),
+            "invariant" => ints(&[7, 8]),
+            "promise" => ints(&[3]),
+        }),
+        1,
+    ));
+
+    // -- 主线 B:散热器 + 风扇(粗粒度:风扇当整体 + 风道阻力) ---------------------
+
+    cases.push(case(
+        "app-radiator-fan-lumped",
+        "**应用场景(主线 B · 粗粒度)**:散热器 + 风扇 —— 风扇当**一个成员**(曲线出风量/压升)· 风道当**一对成员**(压降 ⇒ 流量)⇒ 判定『**总风量达标**』(下限判据)",
+        jobj! {
+            "space_id" => Json::from_str("radiator-fan"),
+            "definition" => scenario::radiator_definition(&RadiatorOptions {
+                fine: false,
+                ..RadiatorOptions::default()
+            }),
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("airflow_ok"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "record_slots" => strs(&["conclusion", "dependency", "uncovered", "witness"]),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "execution_order_functions" => strs(&["fan_curve", "channel"]),
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("air_path_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("path_flow"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(0.3),
+                        "threshold" => f(0.25),
+                        "margin" => f(0.04999999999999999),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("m^3/s"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "path_flow@pair" => jobj! { "count" => i(1) },
+                        },
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "key" => Json::from_str("fan_flow@fan_01"),
+                        "name" => Json::from_str("fan_flow"),
+                        "mode" => Json::from_str("member"),
+                        "owner_kind" => Json::from_str("member"),
+                        "value" => f(0.3),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("fan_dp@fan_01"),
+                        "name" => Json::from_str("fan_dp"),
+                        "mode" => Json::from_str("member"),
+                        "owner_kind" => Json::from_str("member"),
+                        "value" => f(18.0),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("path_flow@core_01+fan_01"),
+                        "name" => Json::from_str("path_flow"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("air_path_01"),
+                        "value" => f(0.3),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("path_dp@core_01+fan_01"),
+                        "name" => Json::from_str("path_dp"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("air_path_01"),
+                        "value" => f(18.0),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["N-1"]),
+            "invariant" => ints(&[7, 8]),
+            "promise" => ints(&[3]),
+        }),
+        1,
+    ));
+
+    // -- 主线 B:散热器 + 风扇(细粒度:风扇结构 + 空气流场) -----------------------
+
+    cases.push(case(
+        "app-radiator-fan-fine",
+        "**应用场景(主线 B · 细粒度)**:散热器 + 风扇 —— 风扇结构 + **空气流场**(一维平流 ⇒ 风速/温升)+ 抽风力(⇒ 叶片受力)⇒ 判定『**温升**在限值内』",
+        jobj! {
+            "space_id" => Json::from_str("radiator-fan"),
+            "definition" => scenario::radiator_definition(&RadiatorOptions {
+                fine: true,
+                ..RadiatorOptions::default()
+            }),
+            "steps" => i(10),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("temp_rise_ok"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "record_slots" => strs(&["conclusion", "dependency", "uncovered", "witness"]),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "execution_order_functions" => strs(&[
+                "fan_curve", "channel", "air_flow", "fan_force",
+            ]),
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("air_path_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("temp_rise"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(1.1055831951354314),
+                        "threshold" => f(2.0),
+                        "margin" => f(0.8944168048645686),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("K"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "temp_rise@pair" => jobj! { "count" => i(1) },
+                        },
+                    },
+                    "uncovered" => jobj! {
+                        "unevaluated_criteria" => strs(&["airflow_ok", "thrust_ok"]),
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "key" => Json::from_str("v@core_01+fan_01"),
+                        "name" => Json::from_str("v"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("air_path_01"),
+                        "value" => f(14.91119206169499),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("blade_load@core_01+fan_01"),
+                        "name" => Json::from_str("blade_load"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("air_path_01"),
+                        "value" => f(16.008742706454406),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("temp_rise@core_01+fan_01"),
+                        "name" => Json::from_str("temp_rise"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("air_path_01"),
+                        "value" => f(1.1055831951354314),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["N-1", "N-2"]),
+            "invariant" => ints(&[7, 8]),
+            "promise" => ints(&[3]),
+        }),
+        1,
+    ));
+
+    // -- 主线 B · 变体三:邻座互热(非局部 —— 配方①) ------------------------------
+
+    cases.push(case(
+        "app-radiator-neighbor-heat",
+        "**应用场景(主线 B · 变体三 · 非局部)**:同一台散热器上的三块邻座散热芯 —— 邻居关系在**装载期**落成**声明的关系对** ⇒ 邻座互热 ⇒ **逐对**一条四槽记录 + **逐对**一份累计(关系级历史)",
+        jobj! {
+            "space_id" => Json::from_str("radiator-neighbor"),
+            "definition" => scenario::radiator_neighbor_definition(),
+            "steps" => i(3),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("cross_heat_within_limit"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+            "probes" => strs(&["state_records"]),
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(2),
+            "record_slots" => strs(&["conclusion", "dependency", "uncovered", "witness"]),
+            "conclusion_counts" => jobj! {
+                "成立" => i(2),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "execution_order_functions" => strs(&["cross_heat"]),
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("nbr_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("cross_heat"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(10.0),
+                        "threshold" => f(25.0),
+                        "margin" => f(15.0),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("W"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "cross_heat@pair" => jobj! { "count" => i(1) },
+                        },
+                    },
+                },
+                jobj! {
+                    "key" => Json::from_str("nbr_02"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("cross_heat"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(20.0),
+                        "threshold" => f(25.0),
+                        "margin" => f(5.0),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("W"),
+                    },
+                    "dependency" => jobj! {
+                        "window" => jobj! {
+                            "cross_heat@pair" => jobj! { "count" => i(1) },
+                        },
+                    },
+                },
+            ]),
+            "probes" => jobj! {
+                "state_records" => arr(vec![
+                    jobj! {
+                        "key" => Json::from_str("cross_heat@core_01+core_02"),
+                        "name" => Json::from_str("cross_heat"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("nbr_01"),
+                        "value" => f(10.0),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("cross_heat_total@core_01+core_02"),
+                        "name" => Json::from_str("cross_heat_total"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("nbr_01"),
+                        "value" => f(30.0),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("cross_heat@core_02+core_03"),
+                        "name" => Json::from_str("cross_heat"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("nbr_02"),
+                        "value" => f(20.0),
+                    },
+                    jobj! {
+                        "key" => Json::from_str("cross_heat_total@core_02+core_03"),
+                        "name" => Json::from_str("cross_heat_total"),
+                        "mode" => Json::from_str("pair"),
+                        "owner_kind" => Json::from_str("pair"),
+                        "target_id" => Json::from_str("nbr_02"),
+                        "value" => f(60.0),
+                    },
+                ]),
+            },
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["N-4"]),
+            "invariant" => ints(&[7, 8]),
+            "promise" => ints(&[3]),
+        }),
+        1,
+    ));
+
+    // ===== 声明式公式(X2):材质律作为**函数** =====
+
+    // ★ **三条真材质律**用**声明式公式**承载(ADR-0034 §2"材料…作为里面的函数来存在")。
+    //   见证点与**手算逐位相同**:
+    //   ① 滤材压降 `k·(v/v_ref)^n` = 30 × (0.9/0.6)^1.7 = 59.76905579745004 Pa
+    //   ② 风机自由风量 `φ·u_tip·A` = 0.35 × 12 × 0.01 = 0.041999999999999996 m^3/s
+    //   ③ 区域总压降 = ① + `ζ·½·ρ·v²` = 60.352255797450034 Pa
+    cases.push(case(
+        "app-formula-material-laws",
+        "**声明式公式**承载三条真材质律(滤材压降 · 风机自由风量 · 区域收敛)—— 见证点与手算**逐位相同**",
+        jobj! {
+            "space_id" => Json::from_str("formula-laws"),
+            "definition" => scenario::formula_material_laws_definition(),
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("filter_dp_ok"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("lane_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("filter_dp"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(59.76905579745004),
+                        "threshold" => f(100.0),
+                        "margin" => f(40.23094420254996),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("Pa"),
+                    },
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[4, 15]),
+        }),
+        1,
+    ));
+
+    // ★ **同一个场景、两个实现**:`conf.channel` 与 `conf.formula` 算同一条风道流量律
+    //   ⇒ 两个见证点**逐位一致** ⇒ "材质律写成公式"不多也不少。
+    cases.push(case(
+        "app-formula-channel-equivalent",
+        "同一条风道流量律:通用函数 `conf.channel` 与声明式公式 `conf.formula` 的见证点**逐位一致**",
+        jobj! {
+            "space_id" => Json::from_str("formula-channel"),
+            "definition" => scenario::formula_channel_equivalent_definition(),
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("channel_impl_ok"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("air_path_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("path_flow"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(0.3),
+                        "threshold" => f(1.0),
+                        "margin" => f(0.7),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("m^3/s"),
+                    },
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[4, 15]),
+        }),
+        1,
+    ));
+
+    // ★ **换实现只改 `impl.id` 一行**:见证点随之改变,信封里**看得出用的是哪个实现**。
+    cases.push(case(
+        "app-formula-swap-implementation",
+        "**换实现只改 `impl.id` 一行** ⇒ 见证点随之改变(信封 `provenance.extensions` 看得出用的是哪个实现)",
+        jobj! {
+            "space_id" => Json::from_str("formula-swap"),
+            "definition" => scenario::formula_rounded_material_laws_definition(),
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("filter_dp_ok"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(1),
+                "不成立" => i(0),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("lane_01"),
+                    "conclusion" => Json::from_str("成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("filter_dp"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(59.769),
+                        "threshold" => f(100.0),
+                        "margin" => f(40.231),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("Pa"),
+                    },
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[4, 15]),
+        }),
+        1,
+    ));
+
+    // ★ **文本槽"两片布局"保持位置**(ADR-0044 §子类 B 的正例)
+    //   成员对作用域读成员级**文本**量(`part_role`);**第一半缺席**。
+    //   ⇒ 旧行为:文本缓冲被压缩 ⇒ 第二半的值挪到第一半 ⇒ 扩展读到了**别人的值**
+    //     ⇒ 见证点 `preload_force = 0`(错);
+    //   ⇒ 新行为:缺席位**留在原位** ⇒ 扩展读到"不匹配" ⇒ 认出"板是第二半"
+    //     ⇒ 见证点 `preload_force = 3e6 × 0.001 = 3000`(**对**)。
+    cases.push(case(
+        "app-text-slot-two-slice-position",
+        "文本槽\"两片布局\"**保持位置**:缺席的那一半**不挪位**(扩展不会读到别人的值)",
+        jobj! {
+            "space_id" => Json::from_str("text-slot"),
+            "definition" => scenario::text_slot_two_slice_definition(),
+            "steps" => i(1),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("force_ok"),
+                "targets" => Json::from_str("all_pairs"),
+            },
+        },
+        jobj! {
+            "exit_code" => i(1),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(1),
+            "conclusion_counts" => jobj! {
+                "成立" => i(0),
+                "不成立" => i(1),
+                "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! {
+                    "key" => Json::from_str("p1"),
+                    "conclusion" => Json::from_str("不成立"),
+                    "witness" => jobj! {
+                        "quantity" => Json::from_str("preload_force"),
+                        "mode" => Json::from_str("pair"),
+                        "value" => f(3000.0),
+                        "threshold" => f(2999.0),
+                        "margin" => f(-1.0),
+                        "margin_saturated" => b(false),
+                        "dimension" => Json::from_str("N"),
+                    },
+                },
+            ]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[4, 15]),
+        }),
+        1,
+    ));
+
+
+    // ===== 激光雕刻机(主线 C):行为库 `le-v1` =====
+    //
+    // ★ 这组用例钉住的是**机制**,不是某台机器的某组数字:
+    //   * 把**热时间常数**压到 0.1 s ⇒ 0.6 s 内就出现"机器热透"的稳态
+    //     (真实机器要几十分钟;机制一样,只是把时间轴压缩了)⇒ 用例跑得快、信封小;
+    //   * 阈值一律用**判据里写的那个口径**(0.1 mm / 0.05 mm)。
+    let fast_thermal = |value: f64| -> Json { f(value) };
+    let laser_definition = || -> Json {
+        laser::laser_engraver_definition(&laser::LaserOptions::default())
+    };
+    // 常规覆盖:细机器 + 丝杠 + 快热
+    let base_params = || -> Json {
+        jobj! {
+            "travel@member:axis_x" => f(0.2),
+            "travel@member:axis_y" => f(0.2),
+            "travel@member:axis_z" => f(0.1),
+            "lead@member:axis_x" => f(0.008),
+            "lead@member:axis_y" => f(0.008),
+            "lead@member:axis_z" => f(0.008),
+            "lead@member:axis_a" => f(0.008),
+            "thermal_tau@member:head" => fast_thermal(0.1),
+        }
+    };
+    let axis_targets = || -> Json {
+        strs(&["head_x", "head_y", "head_z", "head_a"])
+    };
+    // ★ **把时间轴压缩**:用例里的步长请求改成 10 ms(默认 2 ms)⇒ 同样的机器时间
+    //   只要 1/5 的步数 ⇒ 信封(事件流 + 记录窗口)小 5 倍。
+    //   ★ 机制不变:步长只影响积分粒度,不影响误差项与闭环逻辑。
+    let coarse_step = |definition: &mut Json| {
+        if let Some(requests) = definition
+            .get("settings")
+            .and_then(|settings| settings.get("step_requests"))
+            .and_then(|requests| requests.as_arr())
+            .cloned()
+        {
+            let mut requests = requests;
+            for request in requests.iter_mut() {
+                request.set("max_step", f(0.01));
+            }
+            if let Some(settings) = definition.get("settings").cloned() {
+                let mut settings = settings;
+                settings.set("step_requests", Json::Arr(requests));
+                definition.set("settings", settings);
+            }
+        }
+    };
+    let laser_definition_coarse = || -> Json {
+        let mut definition = laser_definition();
+        coarse_step(&mut definition);
+        definition
+    };
+
+    // ① 闭环:装了投影头 ⇒ 标定把倾斜偏置扣掉 ⇒ 全程误差 ≤ 0.1 mm
+    cases.push(case(
+        "le-laser-closed-loop",
+        "**激光雕刻机**:闭环标定 + 投影头 ⇒ 全程定位误差 ≤ 0.1 mm(逐轴一条四槽记录)",
+        jobj! {
+            "space_id" => Json::from_str("laser-engraver"),
+            "definition" => laser_definition_coarse(),
+            "steps" => i(150),
+            "params" => base_params(),
+            "judge" => jobj! {
+                "criterion" => Json::from_str("drift_bounded"),
+                "targets" => axis_targets(),
+            },
+        },
+        jobj! {
+            "exit_code" => i(0),
+            "status" => Json::from_str("normal"),
+            "records_count" => i(4),
+            "conclusion_counts" => jobj! {
+                "成立" => i(4), "不成立" => i(0), "判不了" => i(0),
+            },
+            "records" => arr(vec![
+                jobj! { "key" => Json::from_str("head_x"), "conclusion" => Json::from_str("成立") },
+                jobj! { "key" => Json::from_str("head_y"), "conclusion" => Json::from_str("成立") },
+                jobj! { "key" => Json::from_str("head_z"), "conclusion" => Json::from_str("成立") },
+                jobj! { "key" => Json::from_str("head_a"), "conclusion" => Json::from_str("成立") },
+            ]),
+        },
+        Some(jobj! {
+            "acceptance" => strs(&["N-1"]),
+            "invariant" => ints(&[6, 7, 8]),
+        }),
+        1,
+    ));
+
+    // ② 拆掉投影头:机器不知道自己歪了 ⇒ 残差里留一个 θ·h ⇒ 超预算
+    {
+        let mut params = base_params();
+        params.set("proj_installed@member:projector", f(0.0));
+        cases.push(case(
+            "le-laser-without-projector-fails",
+            "**激光雕刻机**:拆掉校正投影头 ⇒ 倾斜偏置扣不掉 ⇒ 全程误差超 0.1 mm(判据“不成立”)",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                "steps" => i(150),
+                "params" => params,
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("drift_bounded"),
+                    "targets" => axis_targets(),
+                },
+            },
+            jobj! {
+                "exit_code" => i(1),
+                "status" => Json::from_str("normal"),
+                "records_count" => i(4),
+                "conclusion_counts" => jobj! {
+                    "成立" => i(0), "不成立" => i(4), "判不了" => i(0),
+                },
+                "records" => arr(vec![
+                    jobj! { "key" => Json::from_str("head_x"), "conclusion" => Json::from_str("不成立") },
+                    jobj! { "key" => Json::from_str("head_y"), "conclusion" => Json::from_str("不成立") },
+                    jobj! { "key" => Json::from_str("head_z"), "conclusion" => Json::from_str("不成立") },
+                    jobj! { "key" => Json::from_str("head_a"), "conclusion" => Json::from_str("不成立") },
+                ]),
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7, 8]),
+            }),
+            1,
+        ));
+    }
+
+    // ③ 大机器开环:不标定 ⇒ 导程误差 + 热漂移累积 ⇒ 超预算
+    {
+        let mut params = base_params();
+        params.set("travel@member:axis_x", f(0.5));
+        params.set("travel@member:axis_y", f(0.5));
+        params.set("travel@member:axis_z", f(0.5));
+        params.set("cal_interval@pair:head_x", f(1000000.0));
+        params.set("cal_interval@pair:head_y", f(1000000.0));
+        params.set("cal_interval@pair:head_z", f(1000000.0));
+        params.set("cal_interval@pair:head_a", f(1000000.0));
+        params.set("cal_temp_delta@pair:head_x", f(0.0));
+        params.set("cal_temp_delta@pair:head_y", f(0.0));
+        params.set("cal_temp_delta@pair:head_z", f(0.0));
+        params.set("cal_temp_delta@pair:head_a", f(0.0));
+        cases.push(case(
+            "le-laser-open-loop-drifts",
+            "**激光雕刻机**:大件(500 mm)+ 开环(不标定)⇒ 累积误差超 0.1 mm(判据“不成立”)",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                // ★ 步数比别的多:热漂移正比于**位置**⇒ 轴得先走到远端,误差才够大
+                "steps" => i(400),
+                "params" => params,
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("drift_bounded"),
+                    "targets" => axis_targets(),
+                },
+            },
+            jobj! {
+                "exit_code" => i(1),
+                "status" => Json::from_str("normal"),
+                "records_count" => i(4),
+                // ★ **Z 轴仍然成立**:它只走 10 mm ⇒ 热漂移正比于位置 ⇒ 走得少漂得少
+                //   ⇒ 这条对比说明"累积误差"是**行程/时间**的函数,不是机器的宿命。
+                "conclusion_counts" => jobj! {
+                    "成立" => i(1), "不成立" => i(3), "判不了" => i(0),
+                },
+                "records" => arr(vec![
+                    jobj! { "key" => Json::from_str("head_x"), "conclusion" => Json::from_str("不成立") },
+                    jobj! { "key" => Json::from_str("head_y"), "conclusion" => Json::from_str("不成立") },
+                    jobj! { "key" => Json::from_str("head_z"), "conclusion" => Json::from_str("成立") },
+                    jobj! { "key" => Json::from_str("head_a"), "conclusion" => Json::from_str("不成立") },
+                ]),
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7, 8]),
+            }),
+            1,
+        ));
+    }
+
+    // ④ 雕刻分辨率:光纤档(光斑 0.05 mm)⇒ ≤ 0.1 mm;355 nm 档(光斑 0.15 mm)⇒ 不成立
+    {
+        cases.push(case(
+            "le-laser-resolution-fiber-0p1mm",
+            "**激光雕刻机**:1064 nm 光纤 + F#4 焦镜(标称光斑 0.05 mm)⇒ 雕刻分辨率 ≤ 0.1 mm",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                "steps" => i(60),
+                "params" => base_params(),
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("resolution_ok"),
+                    "targets" => strs(&["head_work"]),
+                },
+            },
+            jobj! {
+                "exit_code" => i(0),
+                "status" => Json::from_str("normal"),
+                "records_count" => i(1),
+                "conclusion_counts" => jobj! {
+                    "成立" => i(1), "不成立" => i(0), "判不了" => i(0),
+                },
+                "records" => arr(vec![
+                    jobj! { "key" => Json::from_str("head_work"), "conclusion" => Json::from_str("成立") },
+                ]),
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7]),
+            }),
+            1,
+        ));
+    }
+    {
+        let mut params = base_params();
+        params.set("beam_dia@member:head", f(1.5e-4));
+        params.set("wavelength@member:head", f(355e-9));
+        params.set("focal_len@member:head", f(0.08));
+        params.set("laser_power@member:head", f(5.0));
+        params.set("feed_rate@member:head", f(0.15));
+        cases.push(case(
+            "le-laser-resolution-355-cannot",
+            "**激光雕刻机**:355 nm DPSS + f=80 mm(标称光斑 0.15 mm)⇒ 雕刻分辨率进不了 0.1 mm(判据“不成立”)",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                "steps" => i(60),
+                "params" => params,
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("resolution_ok"),
+                    "targets" => strs(&["head_work"]),
+                },
+            },
+            jobj! {
+                "exit_code" => i(1),
+                "status" => Json::from_str("normal"),
+                "records_count" => i(1),
+                "conclusion_counts" => jobj! {
+                    "成立" => i(0), "不成立" => i(1), "判不了" => i(0),
+                },
+                "records" => arr(vec![
+                    jobj! { "key" => Json::from_str("head_work"), "conclusion" => Json::from_str("不成立") },
+                ]),
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7]),
+            }),
+            1,
+        ));
+    }
+
+    // ⑤ 改尺寸:同一份定义,覆盖 travel ⇒ 两台尺寸不同的机器(批量台账)
+    {
+        let mut small = base_params();
+        let mut large = base_params();
+        large.set("travel@member:axis_x", f(0.5));
+        large.set("travel@member:axis_y", f(0.5));
+        large.set("travel@member:axis_z", f(0.5));
+        cases.push(case(
+            "le-laser-travel-override-two-machines",
+            "**激光雕刻机**:同一份定义覆盖 `travel` ⇒ 200 mm 与 500 mm 两台机器(批量台账:两台都成立)",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                "steps" => i(150),
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("drift_bounded"),
+                    "targets" => axis_targets(),
+                },
+                "variants" => arr(vec![
+                    jobj! { "id" => Json::from_str("small-200"), "params" => small },
+                    jobj! { "id" => Json::from_str("large-500"), "params" => large },
+                ]),
+                "probes" => strs(&["ledger"]),
+            },
+            jobj! {
+                "exit_code" => i(0),
+                "status" => Json::from_str("normal"),
+                "ledger_variants_count" => i(2),
+                "ledger_rows_count" => i(8),
+                // ★ 台账的结论计数**只出现非零的键** ⇒ 这里只写"成立"
+                "ledger_conclusion_counts" => jobj! {
+                    "成立" => i(8),
+                },
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7, 8]),
+            }),
+            1,
+        ));
+    }
+
+    // ⑥ 功率扫描:批量台账里逐档给出切缝(功率 → 能量密度 → 切缝)
+    {
+        let mut variants: Vec<Json> = Vec::new();
+        for (id, power) in [("p2", 2.0), ("p5", 5.0), ("p10", 10.0), ("p15", 15.0)] {
+            let mut params = base_params();
+            params.set("laser_power@member:head", f(power));
+            variants.push(jobj! {
+                "id" => Json::from_str(id),
+                "params" => params,
+            });
+        }
+        cases.push(case(
+            "le-laser-power-scan-ledger",
+            "**激光雕刻机**:功率扫描(2/5/10/15 W)⇒ 台账里逐档给出切缝(功率越大切缝越宽)",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                "steps" => i(60),
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("kerf_ok"),
+                    "targets" => strs(&["head_work"]),
+                },
+                "variants" => Json::Arr(variants),
+                "probes" => strs(&["ledger"]),
+            },
+            jobj! {
+                "exit_code" => i(0),
+                "status" => Json::from_str("normal"),
+                "ledger_variants_count" => i(4),
+                "ledger_rows_count" => i(4),
+                "ledger_conclusion_counts" => jobj! {
+                    "成立" => i(4),
+                },
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7]),
+            }),
+            1,
+        ));
+    }
+
+    // ⑦ 旋转轴:A 轴用**同一套**行为函数(框架里没有"旋转"这个特殊类别)
+    {
+        let mut params = base_params();
+        params.set("travel@member:axis_a", f(0.3141592653589793));
+        cases.push(case(
+            "le-laser-rotary-axis-same-behaviour",
+            "**激光雕刻机**:A 轴(旋转工作台)用**同一套**行为函数 ⇒ 切向误差判据同样成立",
+            jobj! {
+                "space_id" => Json::from_str("laser-engraver"),
+                "definition" => laser_definition_coarse(),
+                "steps" => i(150),
+                "params" => params,
+                "judge" => jobj! {
+                    "criterion" => Json::from_str("drift_bounded"),
+                    "targets" => strs(&["head_a"]),
+                },
+            },
+            jobj! {
+                "exit_code" => i(0),
+                "status" => Json::from_str("normal"),
+                "records_count" => i(1),
+                "conclusion_counts" => jobj! {
+                    "成立" => i(1), "不成立" => i(0), "判不了" => i(0),
+                },
+                "records" => arr(vec![
+                    jobj! { "key" => Json::from_str("head_a"), "conclusion" => Json::from_str("成立") },
+                ]),
+            },
+            Some(jobj! {
+                "acceptance" => strs(&["N-1"]),
+                "invariant" => ints(&[6, 7, 8]),
+            }),
+            1,
+        ));
+    }
 
     cases
 }

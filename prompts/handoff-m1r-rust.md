@@ -5,8 +5,8 @@
 >
 > ⚠ **上下文衔接**:所有结论都能在仓库里查到;下面每条都带**文件路径**与**验证命令**。
 > **不要凭这份单子改语义** —— 语义以
-> [`docs/design/implementation-spec.md`](../design/implementation-spec.md)(16 算法 · 16 不变量)、
-> [`docs/adr/0040-rust-core-and-extension-boundary.md`](../adr/0040-rust-core-and-extension-boundary.md)、
+> [`docs/design/implementation-spec.md`](../docs/design/implementation-spec.md)(16 算法 · 16 不变量)、
+> [`docs/adr/0040-rust-core-and-extension-boundary.md`](../docs/adr/0040-rust-core-and-extension-boundary.md)、
 > [`conformance/envelope.md`](../conformance/envelope.md)、[`conformance/fixtures.md`](../conformance/fixtures.md) 为准。
 
 ---
@@ -16,7 +16,7 @@
 ### 0.1 原始任务(照做,别改)
 
 * 提示词:[`prompts/design/implementation-r1-rust.md`](./design/implementation-r1-rust.md)
-* 完整说明(本轮的产出):[`docs/design/implementation-r1.md`](../design/implementation-r1.md)
+* 完整说明(本轮的产出):[`docs/design/implementation-r1.md`](../docs/design/implementation-r1.md)
 
 ### 0.2 铁律(与原提示词一致,**违反即返工**)
 

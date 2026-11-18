@@ -1,0 +1,379 @@
+{
+  "id": "app-formula-channel-equivalent",
+  "title": "同一条风道流量律:通用函数 `conf.channel` 与声明式公式 `conf.formula` 的见证点**逐位一致**",
+  "covers": {
+    "invariant": [
+      4,
+      15
+    ]
+  },
+  "request": {
+    "space_id": "formula-channel",
+    "definition": {
+      "members": [
+        {
+          "id": "fan_01",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "fan"
+          ],
+          "vars": {
+            "fan_flow": {
+              "dim": "m^3/s",
+              "value": 0.0
+            },
+            "fan_dp": {
+              "dim": "Pa",
+              "value": 0.0
+            },
+            "path_dp": {
+              "dim": "Pa",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            },
+            "path_flow": {
+              "dim": "m^3/s",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            },
+            "path_flow_formula": {
+              "dim": "m^3/s",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "fan_01",
+                  "core_01"
+                ],
+                "id": "air_path_01"
+              }
+            }
+          },
+          "attrs": {
+            "rpm": {
+              "dim": "s^-1",
+              "value": 30.0,
+              "source": {
+                "id": "formula_channel.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "fan",
+              "source": {
+                "id": "formula_channel.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "core_01",
+          "pose": {
+            "position": [
+              0.12,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "core"
+          ],
+          "vars": {},
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "core",
+              "source": {
+                "id": "formula_channel.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "fan_curve",
+          "impl": {
+            "id": "conf.fan_curve",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "in_group",
+              "group": "fan"
+            }
+          },
+          "reads": [
+            {
+              "name": "rpm",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "fan_flow",
+              "mode": "member"
+            },
+            {
+              "name": "fan_dp",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "channel_impl",
+          "impl": {
+            "id": "conf.channel",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "fan_dp",
+              "mode": "member"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            },
+            {
+              "name": "channel_R",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "path_dp",
+              "mode": "pair"
+            },
+            {
+              "name": "path_flow",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "channel_formula_impl",
+          "impl": {
+            "id": "conf.formula",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "path_dp",
+              "mode": "pair"
+            },
+            {
+              "name": "channel_R",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "path_flow_formula",
+              "mode": "pair"
+            }
+          ],
+          "params": {
+            "formula": "dp / R",
+            "inputs": {
+              "dp": {
+                "quantity": "path_dp",
+                "mode": "pair",
+                "dim": "Pa"
+              },
+              "R": {
+                "quantity": "channel_R",
+                "mode": "pair",
+                "dim": "Pa*s/m^3"
+              }
+            },
+            "output": {
+              "quantity": "path_flow_formula",
+              "mode": "pair",
+              "dim": "m^3/s"
+            }
+          },
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "channel_R",
+          "owner": {
+            "pair": [
+              "fan_01",
+              "core_01"
+            ],
+            "id": "air_path_01"
+          },
+          "dim": "Pa*s/m^3",
+          "value": 60.0,
+          "source": {
+            "id": "formula_channel.scenario",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "channel_impl_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "path_flow",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m^3/s"
+            }
+          }
+        },
+        {
+          "id": "channel_formula_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "path_flow_formula",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m^3/s"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "formula_channel_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261101,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "channel_impl_ok",
+      "targets": "all_pairs"
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "air_path_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "path_flow",
+          "mode": "pair",
+          "value": 0.3,
+          "threshold": 1.0,
+          "margin": 0.7,
+          "margin_saturated": false,
+          "dimension": "m^3/s"
+        }
+      }
+    ]
+  }
+}

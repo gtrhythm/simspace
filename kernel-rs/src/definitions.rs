@@ -177,6 +177,8 @@ pub struct FunctionDecl {
     pub res: Option<String>,
     pub step_req: Option<StepRequest>,
     pub failure_policy: String,
+    /// 函数的**参数表**(原样交给扩展)—— X2:声明式公式的公式/参数/量纲都在这儿。
+    pub params: Json,
 }
 
 impl FunctionDecl {

@@ -8,7 +8,7 @@
 //! `String → CString → String → CString` 四次分配,现在**零分配**。
 
 use std::ffi::{c_char, CStr, CString};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 
 /// 文本值(可廉价克隆;指针稳定)。
 pub type TextValue = Arc<CStr>;
@@ -16,6 +16,18 @@ pub type TextValue = Arc<CStr>;
 /// 造一个文本值。
 pub fn text_value(text: &str) -> TextValue {
     Arc::from(CString::new(text).unwrap_or_default().into_boxed_c_str())
+}
+
+/// **缺席位**的占位文本(空串)—— **全局共享** ⇒ 零分配。
+///
+/// 用途:文本槽的"两片布局"**保持位置**(ADR-0044 §子类 B)——
+/// 某个成员**没有**这个文本属性时,该位置填这个占位(而不是被**压缩掉**),
+/// 否则后面的成员会整体前移 ⇒ 扩展读到了**别人的值**。
+///
+/// ⇒ 这个占位**只用来占位置**;对外一律通过 `ptr = NULL` 表达"没有值"。
+pub fn empty_text() -> TextValue {
+    static EMPTY: OnceLock<TextValue> = OnceLock::new();
+    EMPTY.get_or_init(|| text_value("")).clone()
 }
 
 /// 文本值的 C 字符串指针(NUL 结尾;生命周期跟着值走)。

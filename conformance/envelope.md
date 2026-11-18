@@ -2,9 +2,9 @@
 
 > **一句话**:内核对外**只有这一个 JSON 契约**。**任何实现都必须产出同一个信封**;
 > 套件逐字段比它,**快照层**把整个信封钉成金标。
-> 依据:[ADR-0040](../../docs/adr/0040-rust-core-and-extension-boundary.md) §4 ·
-> [`implementation-spec.md`](../../docs/design/implementation-spec.md) §3.8(产物格式固定)· §4 A-16 ·
-> [`cleanup-rust-only.md`](../../docs/design/cleanup-rust-only.md)(M2-C 纯 Rust 化)。
+> 依据:[ADR-0040](../docs/adr/0040-rust-core-and-extension-boundary.md) §4 ·
+> [`implementation-spec.md`](../docs/design/implementation-spec.md) §3.8(产物格式固定)· §4 A-16 ·
+> [`cleanup-rust-only.md`](../docs/design/cleanup-rust-only.md)(M2-C 纯 Rust 化)。
 
 > ⚠ **2026-10-23(M2-C)**:Python 参考实现与**差分对拍**一起退役 ⇒
 > "两套实现必须产出同一个信封"这条现在由**快照层**接管(§6):信封的**完整内容**被逐字段钉住。
@@ -188,7 +188,7 @@ simspace-kernel --request <file.json> --envelope
 | `continuation` | 续算上下文:`{time, step, state: […], external_slots: {…}}` | A15(数据就位) |
 | `graph` | 依赖图:`{writers, edges, layers, order}` | A-2(模式级 DAG · 稳定序) |
 | `graph_conflicts` | 冲突对:`[[f1, f2, ["量@模式", …]], …]` | M3 切分的依据(前提) |
-| `contacts` | 求接触结果:`{pairs, witnesses, unresolved, candidates}` | A-6(集合 · 候选数 · 未解析) |
+| `contacts` | 求接触结果:`{pairs, witnesses, unresolved, candidates, candidates_skipped}` | A-6(集合 · 候选数 · 未解析)· `candidates_skipped` = **几何上像候选、但定义里没声明**的对数(被明着跳过 ⇒ 不静默别名) |
 | `step_plan` | 最后一步的步长方案:`{macro_step, substep_size, substeps, refusals, order}` | A-3(合并 · 拒绝) |
 | `res_labels` | 函数声明的排他资源标签:`{function_id: label \| null}` | A22(标签可装载 · **不带锁语义**) |
 | `load_time` | 装载期扩展产出的成员/属性 | ADR-0037(两个调用时机) |
@@ -274,6 +274,18 @@ simspace-kernel --request <file.json> --envelope
 
 **做同样的 IEEE-754 运算 ⇒ 结果逐位相同**。差一个 ulp = 语义漂移。
 
+⚠ **数值域**(M2-E · [ADR-0041](../docs/adr/0041-numeric-domain-contract.md)):
+
+| 项 | 口径 |
+|---|---|
+| 信封里的数 | **必须都是有限数** —— 裸的 `NaN` / `Infinity` **不是合法 JSON** ⇒ 读不回来 ⇒ 信封没有价值 |
+| 扩展写出的数 | 写 NaN / ±Inf = **违约** ⇒ 内核拒收(那次写不生效)+ 结构化错误 `NON_FINITE_VALUE`(退出码 **2**) |
+| 判据读到坏值 | 结论落 **判不了**(**不是"不成立"**)⇒ `NON_FINITE_HISTORY`;证据里看得出坏的是哪个量、哪个归属键 |
+| 判据返回坏值 | 内核**拒收**那个返回值 ⇒ `NON_FINITE_RESULT` |
+
+⇒ **常设机制检查**(不是一条用例):跑测器在比对之前**先扫一遍**信封文本 ——
+见到裸的 `NaN` / `Infinity` **直接报错**。
+
 ### 5.2 哈希口径(出处)
 
 `hash` 与 `params_hash` = **SHA-256**(十六进制小写)of **规范化 JSON**(canonical JSON):
@@ -298,7 +310,7 @@ simspace-kernel --request <file.json> --envelope
 > ⚠ **这条口径是 M1-R 期间对齐的**:Python 参考实现原来的哈希用的是 `json.dumps(sort_keys=True)` 的默认分隔符
 > (带空格),跨语言不可比 ⇒ 两边**同时**改成上面的规范化口径。
 > 语义没变(G-2"换参数 ⇒ 出处必不同"照样成立),只是把"怎么算"钉成了跨语言可比的规格。
-> 记在 [`../../docs/design/implementation-r1.md`](../../docs/design/implementation-r1.md) §4。
+> 记在 [`../../docs/design/implementation-r1.md`](../docs/design/implementation-r1.md) §4。
 
 
 ---

@@ -45,6 +45,8 @@ pub const SIMSPACE_ERR_BAD_CONCLUSION: i32 = 11;
 pub const SIMSPACE_ERR_MISSING_WITNESS: i32 = 12;
 pub const SIMSPACE_ERR_INCOMPLETE_WITNESS: i32 = 13;
 pub const SIMSPACE_ERR_WITNESS_OUTSIDE: i32 = 14;
+/// 扩展写出了非有限值(违约)—— ADR-0041。
+pub const SIMSPACE_ERR_NON_FINITE_VALUE: i32 = 15;
 
 pub const SIMSPACE_CALL_FUNCTION: i32 = 1;
 pub const SIMSPACE_CALL_CRITERION: i32 = 2;
@@ -419,6 +421,11 @@ pub unsafe extern "C" fn simspace_ctx_read_value(
 }
 
 /// 读一个已声明读槽的文本(按槽下标)。
+/// 读一个已声明读槽的文本(按槽下标)。
+///
+/// ★ **缺席 ≠ 空串**(ADR-0044 §子类 B):该位置**没有值**时返回
+/// `SIMSPACE_ERR_NO_WINDOW_DATA`(**不**填 `out`)⇒ 扩展得到"读不到",
+/// 而不是把一个空串当成真值。
 #[no_mangle]
 pub unsafe extern "C" fn simspace_ctx_read_text(
     ctx: *const SimspaceCallCtx,
@@ -436,7 +443,12 @@ pub unsafe extern "C" fn simspace_ctx_read_text(
     if target_index as usize >= resolver.read_text_len[read_index as usize] {
         return SIMSPACE_ERR_NO_WINDOW_DATA;
     }
-    *out = *resolver.read_text[read_index as usize].add(target_index as usize);
+    let ptr = *resolver.read_text[read_index as usize].add(target_index as usize);
+    if ptr.is_null() {
+        // 该位置**没有值** ⇒ "读不到"(不是空串)
+        return SIMSPACE_ERR_NO_WINDOW_DATA;
+    }
+    *out = ptr;
     SIMSPACE_OK
 }
 
@@ -608,6 +620,9 @@ impl<'a> ExtView<'a> {
     }
 
     /// 读一个文本槽并**直接比对**—— **零分配**(热路径)。
+    ///
+    /// ★ 该位置**没有值** ⇒ 返回 `Ok(false)`(**不匹配**)——
+    /// "缺席"与"值就是空串"必须可辨(ADR-0044 §子类 B)。
     pub fn read_text_equals(
         &self,
         read_index: usize,
@@ -619,6 +634,9 @@ impl<'a> ExtView<'a> {
             unsafe { simspace_ctx_read_text(self.ctx, read_index as u64, target as u64, &mut ptr) };
         if code == SIMSPACE_OK {
             Ok(c_ptr_eq(ptr, text))
+        } else if code == SIMSPACE_ERR_NO_WINDOW_DATA {
+            // 缺席 ⇒ **不匹配**(不是错误,也不是"空串相等")
+            Ok(false)
         } else {
             Err(code)
         }
@@ -778,6 +796,8 @@ pub struct CallResult {
     pub message: Option<String>,
     /// 扩展给出的结构化错误(可选)
     pub error: Option<Json>,
+    /// 扩展的返回值**不是合法 JSON**时的解析错误(ADR-0041:非有限值 ⇒ 拒收)。
+    pub result_parse_error: Option<String>,
 }
 
 /// 一个槽的数据(内核侧)。
@@ -840,11 +860,6 @@ impl SlotPlan {
     /// 位置数(两片布局 ⇒ 两倍)。
     pub fn positions(&self) -> usize {
         self.indices.len()
-    }
-
-    /// 文本槽里**真的有值**的位置数(缺一个就少一个 —— 与原实现一致)。
-    pub fn present(&self) -> usize {
-        self.indices.iter().filter(|&&index| index != NONE).count()
     }
 }
 
@@ -914,10 +929,13 @@ impl PreparedCall {
             .iter()
             .map(|plan| {
                 if plan.text {
-                    let present = plan.present();
+                    // ★ 文本槽**保持位置**(ADR-0044 §子类 B):缓冲区按**位置数**开,
+                    //   不是按"有值的个数"开 ⇒ 缺席的位置**留在原位**。
+                    //   (压缩会让后面的成员整体前移 ⇒ 扩展读到**别人的值**。)
+                    let positions = plan.positions();
                     SlotData::Text {
-                        values: vec![text_value(""); present],
-                        ptrs: vec![std::ptr::null(); present],
+                        values: vec![crate::text::empty_text(); positions],
+                        ptrs: vec![std::ptr::null(); positions],
                     }
                 } else {
                     SlotData::Num(vec![0.0; plan.positions()])
@@ -929,10 +947,10 @@ impl PreparedCall {
             .iter()
             .map(|plan| {
                 if plan.text {
-                    let present = plan.present();
+                    let positions = plan.positions();
                     SlotData::Text {
-                        values: vec![text_value(""); present],
-                        ptrs: vec![std::ptr::null(); present],
+                        values: vec![crate::text::empty_text(); positions],
+                        ptrs: vec![std::ptr::null(); positions],
                     }
                 } else {
                     SlotData::Num(vec![0.0; plan.positions()])
@@ -1200,15 +1218,18 @@ fn gather(state: &StateStore, plan: &SlotPlan, slot: &mut SlotData) {
         }
         SlotData::Text { values, ptrs } => {
             let source = state.texts(plan.qid);
-            let mut out = 0usize;
-            for &slot_index in plan.indices.iter() {
+            // ★ **保持位置**(ADR-0044 §子类 B):每个位置都写自己的那一个。
+            //   缺席的位置(ptr = NULL)**留在原位**,不压缩 ⇒ 下标不错位。
+            for (index, &slot_index) in plan.indices.iter().enumerate() {
                 if slot_index == NONE {
-                    continue;
+                    // 缺席 ⇒ 指针留 NULL(⇒ 读它得到"不匹配",不是空串当真值)
+                    values[index] = crate::text::empty_text();
+                    ptrs[index] = std::ptr::null();
+                } else {
+                    let item = &source[slot_index as usize];
+                    values[index] = item.clone();
+                    ptrs[index] = text_ptr(item);
                 }
-                let item = &source[slot_index as usize];
-                values[out] = item.clone();
-                ptrs[out] = text_ptr(item);
-                out += 1;
             }
         }
     }
@@ -1253,10 +1274,14 @@ pub fn invoke(registration: &Registration, call: &mut PreparedCall) -> CallResul
     };
     let result = unsafe {
         if outcome.result_json.is_null() {
-            None
+            (None, None)
         } else {
             let text = CStr::from_ptr(outcome.result_json).to_string_lossy().into_owned();
-            json::parse(&text).ok()
+            match json::parse(&text) {
+                Ok(value) => (Some(value), None),
+                // 返回值不是合法 JSON(比如扩展写了裸的 `NaN`)⇒ 记下**为什么**。
+                Err(err) => (None, Some(err)),
+            }
         }
     };
     let error = unsafe {
@@ -1271,7 +1296,8 @@ pub fn invoke(registration: &Registration, call: &mut PreparedCall) -> CallResul
 
     CallResult {
         status,
-        result,
+        result: result.0,
+        result_parse_error: result.1,
         write_mask,
         message,
         error,

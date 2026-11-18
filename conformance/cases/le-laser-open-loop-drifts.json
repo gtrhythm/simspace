@@ -1,0 +1,2919 @@
+{
+  "id": "le-laser-open-loop-drifts",
+  "title": "**激光雕刻机**:大件(500 mm)+ 开环(不标定)⇒ 累积误差超 0.1 mm(判据“不成立”)",
+  "covers": {
+    "acceptance": [
+      "N-1"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "laser-engraver",
+    "definition": {
+      "members": [
+        {
+          "id": "axis_x",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "axis"
+          ],
+          "vars": {
+            "pos_target": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "cmd_vel": {
+              "dim": "m/s",
+              "value": 0.0
+            },
+            "prog_index": {
+              "dim": null,
+              "value": 0.0
+            },
+            "pos_act": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "pos_prev": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "backlash_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "pitch_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "thermal_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "defl_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "lost_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "tilt_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "err_total": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "err_abs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "cam_obs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "cal_corr": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "cal_new": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "cal_resid": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "cal_dist": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "dir_state": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            },
+            "cal_temp": {
+              "dim": "K",
+              "value": 293.15,
+              "owner": {
+                "pair": [
+                  "axis_x",
+                  "head"
+                ],
+                "id": "head_x"
+              }
+            }
+          },
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "axis",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "travel": {
+              "dim": "m",
+              "value": 0.2,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "lead": {
+              "dim": "m",
+              "value": 0.008,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "steps_per_rev": {
+              "dim": null,
+              "value": 200.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "microsteps": {
+              "dim": null,
+              "value": 16.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "backlash": {
+              "dim": "m",
+              "value": 0.00005,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "pitch_err_ppm": {
+              "dim": null,
+              "value": 100.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_coeff": {
+              "dim": null,
+              "value": 0.0000115,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "axial_compliance": {
+              "dim": "m/N",
+              "value": 0.000004,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cut_force": {
+              "dim": "N",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "holding_torque": {
+              "dim": null,
+              "value": 0.363,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_speed": {
+              "dim": "m/s",
+              "value": 0.3,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_accel": {
+              "dim": "m/s^2",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "motion": {
+              "dim": null,
+              "value": "lead_screw",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "tilt_coupling": {
+              "dim": null,
+              "value": 0.15,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "axis_y",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "axis"
+          ],
+          "vars": {
+            "pos_target": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "cmd_vel": {
+              "dim": "m/s",
+              "value": 0.0
+            },
+            "prog_index": {
+              "dim": null,
+              "value": 0.0
+            },
+            "pos_act": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "pos_prev": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "backlash_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "pitch_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "thermal_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "defl_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "lost_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "tilt_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "err_total": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "err_abs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "cam_obs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "cal_corr": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "cal_new": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "cal_resid": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "cal_dist": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "dir_state": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            },
+            "cal_temp": {
+              "dim": "K",
+              "value": 293.15,
+              "owner": {
+                "pair": [
+                  "axis_y",
+                  "head"
+                ],
+                "id": "head_y"
+              }
+            }
+          },
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "axis",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "travel": {
+              "dim": "m",
+              "value": 0.2,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "lead": {
+              "dim": "m",
+              "value": 0.008,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "steps_per_rev": {
+              "dim": null,
+              "value": 200.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "microsteps": {
+              "dim": null,
+              "value": 16.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "backlash": {
+              "dim": "m",
+              "value": 0.00005,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "pitch_err_ppm": {
+              "dim": null,
+              "value": 100.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_coeff": {
+              "dim": null,
+              "value": 0.0000115,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "axial_compliance": {
+              "dim": "m/N",
+              "value": 0.000004,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cut_force": {
+              "dim": "N",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "holding_torque": {
+              "dim": null,
+              "value": 0.363,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_speed": {
+              "dim": "m/s",
+              "value": 0.3,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_accel": {
+              "dim": "m/s^2",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "motion": {
+              "dim": null,
+              "value": "lead_screw",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "tilt_coupling": {
+              "dim": null,
+              "value": 0.15,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "axis_z",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "axis"
+          ],
+          "vars": {
+            "pos_target": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "cmd_vel": {
+              "dim": "m/s",
+              "value": 0.0
+            },
+            "prog_index": {
+              "dim": null,
+              "value": 0.0
+            },
+            "pos_act": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "pos_prev": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "backlash_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "pitch_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "thermal_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "defl_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "lost_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "tilt_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "err_total": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "err_abs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "cam_obs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "cal_corr": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "cal_new": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "cal_resid": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "cal_dist": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "dir_state": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            },
+            "cal_temp": {
+              "dim": "K",
+              "value": 293.15,
+              "owner": {
+                "pair": [
+                  "axis_z",
+                  "head"
+                ],
+                "id": "head_z"
+              }
+            }
+          },
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "axis",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "travel": {
+              "dim": "m",
+              "value": 0.1,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "lead": {
+              "dim": "m",
+              "value": 0.008,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "steps_per_rev": {
+              "dim": null,
+              "value": 200.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "microsteps": {
+              "dim": null,
+              "value": 16.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "backlash": {
+              "dim": "m",
+              "value": 0.00005,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "pitch_err_ppm": {
+              "dim": null,
+              "value": 100.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_coeff": {
+              "dim": null,
+              "value": 0.0000115,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "axial_compliance": {
+              "dim": "m/N",
+              "value": 0.000004,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cut_force": {
+              "dim": "N",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "holding_torque": {
+              "dim": null,
+              "value": 0.363,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_speed": {
+              "dim": "m/s",
+              "value": 0.3,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_accel": {
+              "dim": "m/s^2",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "motion": {
+              "dim": null,
+              "value": "lead_screw",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "tilt_coupling": {
+              "dim": null,
+              "value": 0.15,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "axis_a",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "axis"
+          ],
+          "vars": {
+            "pos_target": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "cmd_vel": {
+              "dim": "m/s",
+              "value": 0.0
+            },
+            "prog_index": {
+              "dim": null,
+              "value": 0.0
+            },
+            "pos_act": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "pos_prev": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "backlash_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "pitch_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "thermal_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "defl_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "lost_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "tilt_err": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "err_total": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "err_abs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "cam_obs": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "cal_corr": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "cal_new": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "cal_resid": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "cal_dist": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "dir_state": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            },
+            "cal_temp": {
+              "dim": "K",
+              "value": 293.15,
+              "owner": {
+                "pair": [
+                  "axis_a",
+                  "head"
+                ],
+                "id": "head_a"
+              }
+            }
+          },
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "axis",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "travel": {
+              "dim": "m",
+              "value": 0.3141592653589793,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "lead": {
+              "dim": "m",
+              "value": 0.008,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "steps_per_rev": {
+              "dim": null,
+              "value": 200.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "microsteps": {
+              "dim": null,
+              "value": 16.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "backlash": {
+              "dim": "m",
+              "value": 0.00005,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "pitch_err_ppm": {
+              "dim": null,
+              "value": 100.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_coeff": {
+              "dim": null,
+              "value": 0.0000115,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "axial_compliance": {
+              "dim": "m/N",
+              "value": 0.000004,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cut_force": {
+              "dim": "N",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "holding_torque": {
+              "dim": null,
+              "value": 0.363,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_speed": {
+              "dim": "m/s",
+              "value": 0.3,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "max_accel": {
+              "dim": "m/s^2",
+              "value": 2.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "motion": {
+              "dim": null,
+              "value": "rotary_screw",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "tilt_coupling": {
+              "dim": null,
+              "value": 0.15,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "frame",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "machine"
+          ],
+          "vars": {},
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "frame",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "profile": {
+              "dim": null,
+              "value": "4040-6063",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "frame_material": {
+              "dim": null,
+              "value": "aluminum_6063",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_coeff": {
+              "dim": null,
+              "value": 0.000023,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "head",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "machine"
+          ],
+          "vars": {
+            "head_temp": {
+              "dim": "K",
+              "value": 293.15
+            },
+            "tilt_x": {
+              "dim": null,
+              "value": 0.0
+            },
+            "tilt_y": {
+              "dim": null,
+              "value": 0.0
+            },
+            "tilt_meas_x": {
+              "dim": null,
+              "value": 0.0
+            },
+            "tilt_meas_y": {
+              "dim": null,
+              "value": 0.0
+            },
+            "beam_power": {
+              "dim": "W",
+              "value": 0.0
+            },
+            "energy_density": {
+              "dim": "J/m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "head",
+                  "workpiece"
+                ],
+                "id": "head_work"
+              }
+            },
+            "engrave_res": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "head",
+                  "workpiece"
+                ],
+                "id": "head_work"
+              }
+            },
+            "kerf": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "head",
+                  "workpiece"
+                ],
+                "id": "head_work"
+              }
+            },
+            "mark_depth": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "head",
+                  "workpiece"
+                ],
+                "id": "head_work"
+              }
+            }
+          },
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "head",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "laser_power": {
+              "dim": "W",
+              "value": 20.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "duty": {
+              "dim": null,
+              "value": 1.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "wavelength": {
+              "dim": "m",
+              "value": 0.000001064,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "beam_dia": {
+              "dim": "m",
+              "value": 0.00005,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "focal_len": {
+              "dim": "m",
+              "value": 0.1064,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cam_sigma": {
+              "dim": "m",
+              "value": 0.00001,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cam_fov": {
+              "dim": "m",
+              "value": 0.05,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "feed_rate": {
+              "dim": "m/s",
+              "value": 0.25,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "derate_start": {
+              "dim": "K",
+              "value": 335.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "derate_span": {
+              "dim": "K",
+              "value": 30.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "ambient_temp": {
+              "dim": "K",
+              "value": 293.15,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_res": {
+              "dim": null,
+              "value": 1.5,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thermal_tau": {
+              "dim": "s",
+              "value": 30.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "tilt_coef": {
+              "dim": null,
+              "value": 0.00003,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "span": {
+              "dim": "m",
+              "value": 0.2,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "projector",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.2
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "machine"
+          ],
+          "vars": {},
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "projector",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "proj_installed": {
+              "dim": null,
+              "value": 1.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "pattern_pitch": {
+              "dim": "m",
+              "value": 0.01,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "feature_res": {
+              "dim": "m",
+              "value": 0.0002,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "pose_err": {
+              "dim": "m",
+              "value": 0.00005,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "proj_sigma": {
+              "dim": null,
+              "value": 0.00003,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "frame_drift_ppm": {
+              "dim": null,
+              "value": 23.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "proj_tilt_bias": {
+              "dim": null,
+              "value": 0.00002,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "proj_tilt_drift": {
+              "dim": null,
+              "value": 0.000003,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "cal_target",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "machine"
+          ],
+          "vars": {},
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "target",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "fiducial_size": {
+              "dim": "m",
+              "value": 0.05,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "target_x": {
+              "dim": "m",
+              "value": 0.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "target_y": {
+              "dim": "m",
+              "value": 0.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "target_z": {
+              "dim": "m",
+              "value": 0.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "workpiece",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "machine"
+          ],
+          "vars": {},
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "workpiece",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "material": {
+              "dim": null,
+              "value": "birch_plywood",
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "absorbance": {
+              "dim": null,
+              "value": 0.35,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "thickness": {
+              "dim": "m",
+              "value": 0.003,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "engrave_energy": {
+              "dim": "J/m^2",
+              "value": 300000.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "cut_energy": {
+              "dim": "J/m^2",
+              "value": 1900000.0,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            },
+            "kerf_factor": {
+              "dim": null,
+              "value": 1.6,
+              "source": {
+                "id": "laser-engraver.parts",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "gcode_motion",
+          "impl": {
+            "id": "le.gcode_motion",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "in_group",
+              "group": "axis"
+            }
+          },
+          "reads": [
+            {
+              "name": "pos_target",
+              "mode": "member"
+            },
+            {
+              "name": "cmd_vel",
+              "mode": "member"
+            },
+            {
+              "name": "prog_index",
+              "mode": "member"
+            },
+            {
+              "name": "max_speed",
+              "mode": "member"
+            },
+            {
+              "name": "max_accel",
+              "mode": "member"
+            },
+            {
+              "name": "lead",
+              "mode": "member"
+            },
+            {
+              "name": "steps_per_rev",
+              "mode": "member"
+            },
+            {
+              "name": "microsteps",
+              "mode": "member"
+            },
+            {
+              "name": "travel",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "pos_target",
+              "mode": "member"
+            },
+            {
+              "name": "cmd_vel",
+              "mode": "member"
+            },
+            {
+              "name": "prog_index",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "params": {
+            "program": {
+              "x": [
+                0.1,
+                0.9,
+                0.1,
+                0.9
+              ],
+              "y": [
+                0.05,
+                0.05,
+                0.95,
+                0.95
+              ],
+              "z": [
+                0.02,
+                0.12,
+                0.02
+              ],
+              "a": [
+                0.3,
+                0.7,
+                0.3
+              ]
+            }
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "laser_heat",
+          "impl": {
+            "id": "le.laser_heat",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "part_role",
+                "mode": "member"
+              },
+              "value": "head"
+            }
+          },
+          "reads": [
+            {
+              "name": "part_role",
+              "mode": "member"
+            },
+            {
+              "name": "laser_power",
+              "mode": "member"
+            },
+            {
+              "name": "duty",
+              "mode": "member"
+            },
+            {
+              "name": "thermal_res",
+              "mode": "member"
+            },
+            {
+              "name": "thermal_tau",
+              "mode": "member"
+            },
+            {
+              "name": "ambient_temp",
+              "mode": "member"
+            },
+            {
+              "name": "head_temp",
+              "mode": "member"
+            },
+            {
+              "name": "derate_start",
+              "mode": "member"
+            },
+            {
+              "name": "derate_span",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "head_temp",
+              "mode": "member"
+            },
+            {
+              "name": "beam_power",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "gantry_tilt",
+          "impl": {
+            "id": "le.gantry_tilt",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "part_role",
+                "mode": "member"
+              },
+              "value": "head"
+            }
+          },
+          "reads": [
+            {
+              "name": "part_role",
+              "mode": "member"
+            },
+            {
+              "name": "head_temp",
+              "mode": "member"
+            },
+            {
+              "name": "ambient_temp",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_coef",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "tilt_x",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_y",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "projector_pose",
+          "impl": {
+            "id": "le.projector_pose",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "proj_pair_role",
+                "mode": "pair"
+              },
+              "value": "head_projector"
+            }
+          },
+          "reads": [
+            {
+              "name": "proj_pair_role",
+              "mode": "pair"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_x",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_y",
+              "mode": "member"
+            },
+            {
+              "name": "head_temp",
+              "mode": "member"
+            },
+            {
+              "name": "proj_installed",
+              "mode": "member"
+            },
+            {
+              "name": "proj_sigma",
+              "mode": "member"
+            },
+            {
+              "name": "proj_tilt_bias",
+              "mode": "member"
+            },
+            {
+              "name": "proj_tilt_drift",
+              "mode": "member"
+            },
+            {
+              "name": "ambient_temp",
+              "mode": "member"
+            },
+            {
+              "name": "span",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "tilt_meas_x",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_meas_y",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "laser_cut",
+          "impl": {
+            "id": "le.laser_cut",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "work_role",
+                "mode": "pair"
+              },
+              "value": "work"
+            }
+          },
+          "reads": [
+            {
+              "name": "work_role",
+              "mode": "pair"
+            },
+            {
+              "name": "beam_power",
+              "mode": "member"
+            },
+            {
+              "name": "beam_dia",
+              "mode": "member"
+            },
+            {
+              "name": "feed_rate",
+              "mode": "member"
+            },
+            {
+              "name": "absorbance",
+              "mode": "member"
+            },
+            {
+              "name": "thickness",
+              "mode": "member"
+            },
+            {
+              "name": "engrave_energy",
+              "mode": "member"
+            },
+            {
+              "name": "cut_energy",
+              "mode": "member"
+            },
+            {
+              "name": "kerf_factor",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "energy_density",
+              "mode": "pair"
+            },
+            {
+              "name": "engrave_res",
+              "mode": "pair"
+            },
+            {
+              "name": "kerf",
+              "mode": "pair"
+            },
+            {
+              "name": "mark_depth",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "axis_closed_loop",
+          "impl": {
+            "id": "le.axis_closed_loop",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "axis_role",
+                "mode": "pair"
+              },
+              "value": "axis"
+            }
+          },
+          "reads": [
+            {
+              "name": "axis_role",
+              "mode": "pair"
+            },
+            {
+              "name": "pos_act",
+              "mode": "pair"
+            },
+            {
+              "name": "backlash_err",
+              "mode": "pair"
+            },
+            {
+              "name": "lost_err",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_corr",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_dist",
+              "mode": "pair"
+            },
+            {
+              "name": "dir_state",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_interval",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_temp_delta",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_temp",
+              "mode": "pair"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            },
+            {
+              "name": "pos_target",
+              "mode": "member"
+            },
+            {
+              "name": "cmd_vel",
+              "mode": "member"
+            },
+            {
+              "name": "head_temp",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_x",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_meas_x",
+              "mode": "member"
+            },
+            {
+              "name": "ambient_temp",
+              "mode": "member"
+            },
+            {
+              "name": "cam_sigma",
+              "mode": "member"
+            },
+            {
+              "name": "lead",
+              "mode": "member"
+            },
+            {
+              "name": "steps_per_rev",
+              "mode": "member"
+            },
+            {
+              "name": "microsteps",
+              "mode": "member"
+            },
+            {
+              "name": "backlash",
+              "mode": "member"
+            },
+            {
+              "name": "pitch_err_ppm",
+              "mode": "member"
+            },
+            {
+              "name": "thermal_coeff",
+              "mode": "member"
+            },
+            {
+              "name": "axial_compliance",
+              "mode": "member"
+            },
+            {
+              "name": "cut_force",
+              "mode": "member"
+            },
+            {
+              "name": "holding_torque",
+              "mode": "member"
+            },
+            {
+              "name": "tilt_coupling",
+              "mode": "member"
+            },
+            {
+              "name": "travel",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "pos_act",
+              "mode": "pair"
+            },
+            {
+              "name": "pos_prev",
+              "mode": "pair"
+            },
+            {
+              "name": "backlash_err",
+              "mode": "pair"
+            },
+            {
+              "name": "pitch_err",
+              "mode": "pair"
+            },
+            {
+              "name": "thermal_err",
+              "mode": "pair"
+            },
+            {
+              "name": "defl_err",
+              "mode": "pair"
+            },
+            {
+              "name": "lost_err",
+              "mode": "pair"
+            },
+            {
+              "name": "tilt_err",
+              "mode": "pair"
+            },
+            {
+              "name": "err_total",
+              "mode": "pair"
+            },
+            {
+              "name": "err_abs",
+              "mode": "pair"
+            },
+            {
+              "name": "cam_obs",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_corr",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_new",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_resid",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_dist",
+              "mode": "pair"
+            },
+            {
+              "name": "dir_state",
+              "mode": "pair"
+            },
+            {
+              "name": "cal_temp",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "axis_role",
+          "owner": {
+            "pair": [
+              "axis_x",
+              "head"
+            ],
+            "id": "head_x"
+          },
+          "dim": null,
+          "value": "axis",
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_interval",
+          "owner": {
+            "pair": [
+              "axis_x",
+              "head"
+            ],
+            "id": "head_x"
+          },
+          "dim": "m",
+          "value": 0.05,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_temp_delta",
+          "owner": {
+            "pair": [
+              "axis_x",
+              "head"
+            ],
+            "id": "head_x"
+          },
+          "dim": "K",
+          "value": 2.0,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "axis_role",
+          "owner": {
+            "pair": [
+              "axis_y",
+              "head"
+            ],
+            "id": "head_y"
+          },
+          "dim": null,
+          "value": "axis",
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_interval",
+          "owner": {
+            "pair": [
+              "axis_y",
+              "head"
+            ],
+            "id": "head_y"
+          },
+          "dim": "m",
+          "value": 0.05,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_temp_delta",
+          "owner": {
+            "pair": [
+              "axis_y",
+              "head"
+            ],
+            "id": "head_y"
+          },
+          "dim": "K",
+          "value": 2.0,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "axis_role",
+          "owner": {
+            "pair": [
+              "axis_z",
+              "head"
+            ],
+            "id": "head_z"
+          },
+          "dim": null,
+          "value": "axis",
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_interval",
+          "owner": {
+            "pair": [
+              "axis_z",
+              "head"
+            ],
+            "id": "head_z"
+          },
+          "dim": "m",
+          "value": 0.05,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_temp_delta",
+          "owner": {
+            "pair": [
+              "axis_z",
+              "head"
+            ],
+            "id": "head_z"
+          },
+          "dim": "K",
+          "value": 2.0,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "axis_role",
+          "owner": {
+            "pair": [
+              "axis_a",
+              "head"
+            ],
+            "id": "head_a"
+          },
+          "dim": null,
+          "value": "axis",
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_interval",
+          "owner": {
+            "pair": [
+              "axis_a",
+              "head"
+            ],
+            "id": "head_a"
+          },
+          "dim": "m",
+          "value": 0.05,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "cal_temp_delta",
+          "owner": {
+            "pair": [
+              "axis_a",
+              "head"
+            ],
+            "id": "head_a"
+          },
+          "dim": "K",
+          "value": 2.0,
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "work_role",
+          "owner": {
+            "pair": [
+              "head",
+              "workpiece"
+            ],
+            "id": "head_work"
+          },
+          "dim": null,
+          "value": "work",
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "proj_pair_role",
+          "owner": {
+            "pair": [
+              "head",
+              "projector"
+            ],
+            "id": "head_proj"
+          },
+          "dim": null,
+          "value": "head_projector",
+          "source": {
+            "id": "laser-engraver.le-v1",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "accuracy_ok",
+          "impl": {
+            "id": "le.abs_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "err_total",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0001,
+              "dim": "m"
+            }
+          }
+        },
+        {
+          "id": "drift_bounded",
+          "impl": {
+            "id": "le.abs_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "err_abs",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.0001,
+              "dim": "m"
+            }
+          }
+        },
+        {
+          "id": "cal_resid_ok",
+          "impl": {
+            "id": "le.abs_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "cal_resid",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.00005,
+              "dim": "m"
+            }
+          }
+        },
+        {
+          "id": "resolution_ok",
+          "impl": {
+            "id": "le.abs_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "engrave_res",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0001,
+              "dim": "m"
+            }
+          }
+        },
+        {
+          "id": "kerf_ok",
+          "impl": {
+            "id": "le.abs_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "kerf",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0003,
+              "dim": "m"
+            }
+          }
+        },
+        {
+          "id": "err_decomp",
+          "impl": {
+            "id": "le.abs_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "backlash_err",
+              "mode": "pair"
+            },
+            {
+              "name": "pitch_err",
+              "mode": "pair"
+            },
+            {
+              "name": "thermal_err",
+              "mode": "pair"
+            },
+            {
+              "name": "defl_err",
+              "mode": "pair"
+            },
+            {
+              "name": "tilt_err",
+              "mode": "pair"
+            },
+            {
+              "name": "lost_err",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "laser_machine",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "轴的闭环与热模型都要细步长"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261114,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 400,
+    "params": {
+      "travel@member:axis_x": 0.5,
+      "travel@member:axis_y": 0.5,
+      "travel@member:axis_z": 0.5,
+      "lead@member:axis_x": 0.008,
+      "lead@member:axis_y": 0.008,
+      "lead@member:axis_z": 0.008,
+      "lead@member:axis_a": 0.008,
+      "thermal_tau@member:head": 0.1,
+      "cal_interval@pair:head_x": 1000000.0,
+      "cal_interval@pair:head_y": 1000000.0,
+      "cal_interval@pair:head_z": 1000000.0,
+      "cal_interval@pair:head_a": 1000000.0,
+      "cal_temp_delta@pair:head_x": 0.0,
+      "cal_temp_delta@pair:head_y": 0.0,
+      "cal_temp_delta@pair:head_z": 0.0,
+      "cal_temp_delta@pair:head_a": 0.0
+    },
+    "judge": {
+      "criterion": "drift_bounded",
+      "targets": [
+        "head_x",
+        "head_y",
+        "head_z",
+        "head_a"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 1,
+    "status": "normal",
+    "records_count": 4,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 3,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "head_x",
+        "conclusion": "不成立"
+      },
+      {
+        "key": "head_y",
+        "conclusion": "不成立"
+      },
+      {
+        "key": "head_z",
+        "conclusion": "成立"
+      },
+      {
+        "key": "head_a",
+        "conclusion": "不成立"
+      }
+    ]
+  }
+}

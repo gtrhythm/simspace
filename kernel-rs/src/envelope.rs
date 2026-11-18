@@ -17,8 +17,21 @@ use crate::runtime::Run;
 pub const ENVELOPE_VERSION: &str = "1.0";
 
 /// 跑一份请求 ⇒ 信封。
+///
+/// ★ **默认行为**:注册表 = **内核自带的**那份(编译期固定)⇒ 信封与改前**逐字节相同**。
 pub fn run_request(request: &Json) -> Json {
     let registry = crate::fixtures::make_registry();
+    run_request_with(request, &registry)
+}
+
+/// 跑一份请求 ⇒ 信封,**注册表由调用方给**(ADR-0043)。
+///
+/// ★ 这是 [`run_request`] 的**参数化版本**:装配顺序**一字不差**,
+/// 唯一的差别是"注册表从哪来"。
+/// ⇒ 调用方(或 CLI 的 `--registry`)不必再**抄一遍装配顺序**。
+///
+/// **默认行为逐字不变**:给 [`crate::fixtures::make_registry`] ⇒ 与 [`run_request`] **完全相同**。
+pub fn run_request_with(request: &Json, registry: &Registry) -> Json {
     let space_id = request
         .get("space_id")
         .and_then(|v| v.as_str())
@@ -38,7 +51,7 @@ pub fn run_request(request: &Json) -> Json {
             )
         }
     };
-    let raw_space = match load_space(definition, &registry, &space_id) {
+    let raw_space = match load_space(definition, registry, &space_id) {
         Ok(space) => space,
         Err(error) => return error_envelope(&mut envelope, &error),
     };
@@ -51,7 +64,7 @@ pub fn run_request(request: &Json) -> Json {
     envelope.set("space_id", Json::from_str(&space.id));
 
     let external = request.get("external_slots").cloned().unwrap_or(Json::obj());
-    let mut run = Run::new(&space, &registry, params.clone(), external);
+    let mut run = Run::new(&space, registry, params.clone(), external);
 
     let steps = request.get("steps").and_then(|v| v.as_i64()).unwrap_or(0);
     let dt = request.get("dt").and_then(|v| v.as_f64());
@@ -113,7 +126,7 @@ pub fn run_request(request: &Json) -> Json {
         // **批量运行入口**(SP-23):每个变体一份 Space ⇒ 各跑各的 ⇒ 各自出判定记录
         ledger = match run_batch(
             &raw_space,
-            &registry,
+            registry,
             request,
             &params,
             judge_spec,
@@ -437,6 +450,18 @@ fn variant_hashes(ledger: Option<&Json>) -> Json {
         "hashes" => Json::Arr(hashes.clone()),
         "distinct_params_hashes" => Json::from_i64(distinct(&params_hashes) as i64),
         "distinct_hashes" => Json::from_i64(distinct(&hashes) as i64),
+    }
+}
+
+/// 把"装了哪些外部扩展"记进信封的 `probes`(**可复核**:证据里看得见是谁跑的)。
+///
+/// ADR-0043:装载面收进内核之后,调用方(CLI / 外部宿主)都该**能说清**
+/// "这次跑的是哪些外部扩展" ⇒ 免得证据里出现一个**说不清来源**的数。
+pub fn attach_external_extensions(envelope: &mut Json, loaded: &[String]) {
+    let probe = Json::Arr(loaded.iter().map(|text| Json::from_str(text)).collect());
+    if let Some(mut probes) = envelope.get("probes").cloned() {
+        probes.set("external_extensions", probe);
+        envelope.set("probes", probes);
     }
 }
 

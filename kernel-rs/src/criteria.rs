@@ -33,15 +33,28 @@ pub fn aggregate(values: &[Json], agg: &str, params: &Json) -> Result<Json> {
     if numbers.is_empty() {
         return Err(definition_error("EMPTY_WINDOW", "criterion", "窗口内没有数据"));
     }
-    match agg {
-        "max" => Ok(Json::from_f64(
+    // **数值域兜底**(ADR-0041):Rust 的 `f64::max` / `f64::min` **忽略 NaN**
+    // ⇒ 非有限值会在 max/min 下**凭空消失**(在 mean 下则传播成 NaN)。
+    // ⇒ 这里先挡住:坏值不许被吞掉,也不许变成"不成立"。
+    if let Some(bad) = numbers.iter().find(|value| !value.is_finite()) {
+        return Err(definition_error(
+            "NON_FINITE_HISTORY",
+            "criterion",
+            format!(
+                "窗口里有非有限值:{}",
+                crate::units::non_finite_text(*bad)
+            ),
+        ));
+    }
+    let aggregated = match agg {
+        "max" => Json::from_f64(
             numbers.iter().copied().fold(f64::NEG_INFINITY, f64::max),
-        )),
-        "min" => Ok(Json::from_f64(
+        ),
+        "min" => Json::from_f64(
             numbers.iter().copied().fold(f64::INFINITY, f64::min),
-        )),
-        "last" => Ok(Json::from_f64(numbers[numbers.len() - 1])),
-        "mean" => Ok(Json::from_f64(numbers.iter().sum::<f64>() / numbers.len() as f64)),
+        ),
+        "last" => Json::from_f64(numbers[numbers.len() - 1]),
+        "mean" => Json::from_f64(numbers.iter().sum::<f64>() / numbers.len() as f64),
         "percentile" => {
             let p = params
                 .get("percentile")
@@ -50,22 +63,40 @@ pub fn aggregate(values: &[Json], agg: &str, params: &Json) -> Result<Json> {
             let mut ordered = numbers.clone();
             ordered.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
             if ordered.len() == 1 {
-                return Ok(Json::from_f64(ordered[0]));
+                Json::from_f64(ordered[0])
+            } else {
+                let rank = (ordered.len() - 1) as f64 * (p / 100.0);
+                let low = rank.floor() as usize;
+                let high = std::cmp::min(low + 1, ordered.len() - 1);
+                let frac = rank - low as f64;
+                Json::from_f64(ordered[low] * (1.0 - frac) + ordered[high] * frac)
             }
-            let rank = (ordered.len() - 1) as f64 * (p / 100.0);
-            let low = rank.floor() as usize;
-            let high = std::cmp::min(low + 1, ordered.len() - 1);
-            let frac = rank - low as f64;
-            Ok(Json::from_f64(
-                ordered[low] * (1.0 - frac) + ordered[high] * frac,
+        }
+        other => {
+            return Err(definition_error(
+                "BAD_AGG",
+                "criterion",
+                format!("未知的聚合方式:{}", other),
             ))
         }
-        other => Err(definition_error(
-            "BAD_AGG",
-            "criterion",
-            format!("未知的聚合方式:{}", other),
-        )),
+    };
+    // 聚合结果**也**必须是有限数(求和 / 插值可能溢出成 Inf)。
+    if let Some(number) = aggregated.as_f64() {
+        if !number.is_finite() {
+            return Err(definition_error(
+                "NON_FINITE_HISTORY",
+                "criterion",
+                format!(
+                    "聚合结果不是有限数:{}",
+                    crate::units::non_finite_text(number)
+                ),
+            )
+            .with_detail(jobj! {
+                "value" => Json::from_str(crate::units::non_finite_text(number)),
+            }));
+        }
     }
+    Ok(aggregated)
 }
 
 /// 窗口内的条目。
@@ -232,9 +263,63 @@ pub fn evaluate_criterion(
             );
         }
         let raw: Vec<Json> = window_entries.iter().map(|(_, v)| v.clone()).collect();
+        // **数值域兜底**(ADR-0041):窗口里**已经有**非有限值 ⇒ 结论落 **判不了**
+        // (**不是"不成立"**)⇒ 证据里看得见坏的是哪个量、哪个归属键。
+        //
+        // ⚠ 与写侧的 `NON_FINITE_VALUE` **分开**:这里的责任人**不是**本次调用,
+        // 是历史上写坏的那个扩展 ⇒ 码 `NON_FINITE_HISTORY`。
+        if let Some(err) =
+            non_finite_history_error(space, criterion, qkey, owner, &window_entries)
+        {
+            let reason = format!(
+                "窗口里有非有限值:{}@{} ⇒ 判不了",
+                space.quantity_text(qkey),
+                space.owner_text(owner)
+            );
+            return unknown_outcome(criterion, target_id, time_now, extra, &reason, err);
+        }
         let aggregated = match aggregate(&raw, &criterion.agg, &criterion.params) {
             Ok(value) => value,
             Err(err) => {
+                if err.code == "NON_FINITE_HISTORY" {
+                    // 聚合层**不知道量名** —— 这一层知道 ⇒ 补上"哪个量、哪个归属键"。
+                    let quantity = space.quantity_text(qkey);
+                    let owner_text = space.owner_text(owner);
+                    let value = err
+                        .detail
+                        .as_ref()
+                        .and_then(|detail| detail.get("value"))
+                        .cloned()
+                        .unwrap_or(Json::from_str("非有限"));
+                    let err = definition_error(
+                        "NON_FINITE_HISTORY",
+                        &format!("criteria/{}", criterion.id),
+                        format!(
+                            "判据的窗口里有非有限值:{}@{} {}",
+                            quantity,
+                            owner_text,
+                            err.reason
+                        ),
+                    )
+                    .with_suggestion("数值故障不是『不成立』:先修好写这个量的扩展,再重判")
+                    .with_witness(jobj! {
+                        "quantity" => Json::from_str(&quantity),
+                        "owner" => Json::from_str(&owner_text),
+                        "value" => value,
+                        "agg" => Json::from_str(&criterion.agg),
+                    })
+                    .with_detail(jobj! {
+                        "criterion" => Json::from_str(&criterion.id),
+                        "quantity" => Json::from_str(&quantity),
+                        "owner" => Json::from_str(&owner_text),
+                        "agg" => Json::from_str(&criterion.agg),
+                    });
+                    let reason = format!(
+                        "窗口里有非有限值:{}@{} ⇒ 判不了",
+                        quantity, owner_text
+                    );
+                    return unknown_outcome(criterion, target_id, time_now, extra, &reason, err);
+                }
                 return unknown_outcome(
                     criterion,
                     target_id,
@@ -242,7 +327,7 @@ pub fn evaluate_criterion(
                     extra,
                     "窗口内没有数据",
                     err,
-                )
+                );
             }
         };
         values.push((*qkey, aggregated));
@@ -344,11 +429,29 @@ pub fn evaluate_criterion(
     let raw = match result.result {
         Some(value) => value,
         None => {
-            let err = definition_error(
-                "BAD_EXTENSION_RESULT",
-                &format!("criteria/{}", criterion.id),
-                "判据返回值必须是对象",
-            );
+            // 返回值**不是合法 JSON**(ADR-0041:扩展写了裸的 `NaN` / `Infinity`)
+            // ⇒ 说清楚**为什么**,别只说"必须是对象"。
+            let (code, reason) = match result.result_parse_error {
+                Some(parse_error) => {
+                    if parse_error.contains(crate::json::ERR_NON_FINITE) {
+                        (
+                            "NON_FINITE_RESULT",
+                            format!("判据返回值里有非有限值(不是合法 JSON):{}", parse_error),
+                        )
+                    } else {
+                        (
+                            "BAD_EXTENSION_RESULT",
+                            format!("判据返回值不是合法 JSON:{}", parse_error),
+                        )
+                    }
+                }
+                None => (
+                    "BAD_EXTENSION_RESULT",
+                    "判据返回值必须是对象".to_string(),
+                ),
+            };
+            let err = definition_error(code, &format!("criteria/{}", criterion.id), reason)
+                .with_suggestion("判据写错了是『错误』,不是『不成立』;数值坏了就返回非 0 状态");
             return unknown_outcome(
                 criterion,
                 target_id,
@@ -497,6 +600,78 @@ pub fn evaluate_criterion(
     }
 }
 
+/// **数值域兜底**(ADR-0041):窗口里已经有非有限值 ⇒ 这条判据 **判不了**。
+///
+/// 写侧坏(扩展违约,码 `NON_FINITE_VALUE`)与读侧坏(历史里本来就有坏值,
+/// 码 `NON_FINITE_HISTORY`)**是两件事** —— 位置、责任人、后果都不同。
+fn non_finite_history_error(
+    space: &Space,
+    criterion: &CriterionDecl,
+    qkey: &QuantityKey,
+    owner: &OwnerKey,
+    entries: &[(f64, Json)],
+) -> Option<StructuredError> {
+    for (time, value) in entries.iter() {
+        let number = match value.as_f64() {
+            Some(number) => number,
+            None => continue,
+        };
+        if number.is_finite() {
+            continue;
+        }
+        return Some(non_finite_error(
+            space,
+            criterion,
+            qkey,
+            owner,
+            number,
+            &format!(
+                "在时刻 {} 的值是 {}",
+                crate::units::py_repr(*time),
+                crate::units::non_finite_text(number)
+            ),
+            Json::Null,
+        ));
+    }
+    None
+}
+
+/// **非有限值**的结构化错误(读侧兜底)。
+fn non_finite_error(
+    space: &Space,
+    criterion: &CriterionDecl,
+    qkey: &QuantityKey,
+    owner: &OwnerKey,
+    value: f64,
+    what: &str,
+    agg: Json,
+) -> StructuredError {
+    let quantity = space.quantity_text(qkey);
+    let owner_text = space.owner_text(owner);
+    let mut witness = crate::jobj! {
+        "quantity" => Json::from_str(&quantity),
+        "owner" => Json::from_str(&owner_text),
+        "value" => Json::from_str(crate::units::non_finite_text(value)),
+    };
+    let mut detail = crate::jobj! {
+        "criterion" => Json::from_str(&criterion.id),
+        "quantity" => Json::from_str(&quantity),
+        "owner" => Json::from_str(&owner_text),
+    };
+    if !agg.is_null() {
+        witness.set("agg", agg.clone());
+        detail.set("agg", agg);
+    }
+    definition_error(
+        "NON_FINITE_HISTORY",
+        &format!("criteria/{}", criterion.id),
+        format!("判据的窗口里有非有限值:{}@{} {}", quantity, owner_text, what),
+    )
+    .with_suggestion("数值故障不是『不成立』:先修好写这个量的扩展,再重判")
+    .with_witness(witness)
+    .with_detail(detail)
+}
+
 /// 归属键的成员。
 fn members_of(space: &Space, owner: &OwnerKey) -> Vec<String> {
     match owner.mode {
@@ -580,4 +755,46 @@ fn window_summary(
         ));
     }
     Json::Obj(items)
+}
+
+// ---- 单元测试(白盒) ----------------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// 白盒:**判据聚合不许吞掉 NaN**(ADR-0041)。
+    ///
+    /// Rust 的 `f64::max` / `f64::min` **忽略 NaN** ⇒ 若不先挡住,
+    /// 窗口里的 NaN 会**凭空消失**(max/min)或传播成 NaN(mean)
+    /// ⇒ 数值故障会被说成物理上的"成立 / 不成立"。
+    #[test]
+    fn aggregate_never_swallows_non_finite_values() {
+        let nan = Json::from_f64(f64::NAN);
+        let one = Json::from_f64(1.0);
+        for agg in ["max", "min", "last", "mean", "percentile"] {
+            let err = aggregate(&[nan.clone(), one.clone()], agg, &Json::obj())
+                .expect_err("非有限值不许被聚合吞掉");
+            assert_eq!(err.code, "NON_FINITE_HISTORY", "聚合方式 {}", agg);
+        }
+        // 无限值同样挡住。
+        let inf = Json::from_f64(f64::INFINITY);
+        let err = aggregate(&[inf, one], "max", &Json::obj())
+            .expect_err("无限值不许被聚合吞掉");
+        assert_eq!(err.code, "NON_FINITE_HISTORY");
+        // 有限值照常聚合。
+        let value = aggregate(&[Json::from_f64(1.0), Json::from_f64(3.0)], "max", &Json::obj())
+            .expect("有限值能聚合");
+        assert_eq!(value.as_f64(), Some(3.0));
+    }
+
+    /// 白盒:**聚合结果溢出成非有限数 ⇒ 判不了**(不是"不成立")。
+    #[test]
+    fn aggregate_result_must_be_finite() {
+        let huge = Json::from_f64(1e308);
+        // mean:1e308 + 1e308 = Inf ⇒ 聚合结果不是有限数。
+        let err = aggregate(&[huge.clone(), huge], "mean", &Json::obj())
+            .expect_err("聚合结果溢出 ⇒ 报错");
+        assert_eq!(err.code, "NON_FINITE_HISTORY");
+    }
 }

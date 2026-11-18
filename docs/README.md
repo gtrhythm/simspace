@@ -14,6 +14,8 @@
 | **[`design/implementation-plan.md`](./design/implementation-plan.md)** | **施工路线**:能不能开始实现 · 第一刀切哪 · **10 条必须被证伪的设计承诺** |
 | **[`design/implementation-spec.md`](./design/implementation-spec.md)** | **可施工规格(M0)**:预期实现的效果 → 系统分层与模块 → **六类的字段** → **16 个核心算法**(步骤/不变量/复杂度/失败模式)→ 16 条实现期不变量 → 性能热点 |
 | **[`design/system-anatomy.md`](./design/system-anatomy.md)** | **系统解剖**:空间容器怎么表示 · 有什么范围与限制 → 五段定义的字段 → 接口(三个动作 + 扩展 ABI)→ 状态/时间/并行/证据各层怎么存 → 大层次总表 + 限制总表 |
+| **[`USAGE.md`](./USAGE.md)** | **使用说明**(要**写定义**的人 / Agent 读这本):编程模型一页纸 · 最小可运行例子 · 五段逐段怎么写 · 扩展怎么写(C ABI)· 覆盖/批量/台账 · 证据怎么读(四槽)· 常见错误表 · 完整例子 —— **每个例子都指向一个真实的用例 id** |
+| **[`WALKTHROUGH.md`](./WALKTHROUGH.md)** | **走查手册**(会建模的人读这本):**怎么造一个东西** —— 第一性 → 词汇 → 对外接口全集 → 五段怎么写 → 行为怎么定义 → **两个主线场景走到底**(拼接装配件 / 散热器 + 风扇)→ 框架在判断里做了什么 → 能力与边界总表 → **全部用例逐条索引** —— **每个例子都指向一条真用例** |
 
 ---
 
@@ -25,13 +27,15 @@
 | [`REQUIREMENTS.md`](./REQUIREMENTS.md) | **需求**:要满足什么 | ✅ 真源(§1–§9 旧轨 · §11 空间观 · §12 第一轮 · §13 第二轮) |
 | [`CASES.md`](./CASES.md) | **场景清单**:A–I 43 条 + 辅案例 27 条 + 9 探针 + 5 指标 + J/K/M/N 组 | ✅ 真源 |
 | [`LESSONS.md`](./LESSONS.md) | 走过的弯路 + **禁议清单**(§6 的 8 个议题不许重开) | ✅ 真源 |
+| [`USAGE.md`](./USAGE.md) | **使用说明**:编程模型 + 五段怎么写 + 扩展怎么写 + 证据怎么读 + 常见错误表(写定义的人 / Agent 的入口) | ✅ 现行(M2-D 新增) |
+| [`WALKTHROUGH.md`](./WALKTHROUGH.md) | **走查手册**:怎么造一个东西 + 两个主线场景走到底(散热器那条主线**三变体**:细 / 粗 / **非局部**)+ **全部用例逐条索引**(会建模的人的入口) | ✅ 现行(走查手册轮新增 · 非局部落成轮加了第三变体) |
 | [`design/`](./design/) | **现行设计**:第一轮四件 + [`round2/`](./design/round2/)(第二轮) + 人话/施工文档(总览 · 手册 · 路线 · 规格 · 解剖)—— 入口见 [`design/README.md`](./design/README.md) | ✅ 推论(现行) |
 | [`adr/`](./adr/README.md) | **决策记录**(一条决策一篇,编号递增,正文不可变) | ✅ 推论(现行) |
 | [`ROADMAP.md`](./ROADMAP.md) | 状态看板:版本、待决策、变更记录 | ✅ 看板 |
 | [`archive/design-2026-10/`](./archive/design-2026-10/) | **上一轮(被取代的框架)的全部**:设计、调研、ADR、**旧内核的实测证据** | 🗄 归档(可整体删,见 ROADMAP D-1) |
 | `verification/`(旧) | → 已并入 `archive/design-2026-10/verification/` | 🗄 归档 |
 
-> **回归基线已就位(2026-10-23,M2-C 纯 Rust 化)** —— **三层基线**:①**语言中立的验收套件** `conformance/cases/` **100 个用例**(黑盒的权威层)②**快照层** `conformance/snapshots/` **100 个快照**(逐字段的金标 + 人工评审)③**Rust 单元测试 35 条** `kernel-rs/`(白盒)。
+> **回归基线已就位(2026-10-25,非局部落成轮更新)** —— **三层基线**:①**语言中立的验收套件** `conformance/cases/` **116 个用例**(黑盒的权威层)②**快照层** `conformance/snapshots/` **116 个快照**(逐字段的金标 + 人工评审)③**Rust 单元测试 38 条** `kernel-rs/`(白盒)。
 > ⚠ **差分对拍已退役**:Python 参考实现删掉了 ⇒ **没有第二套实现**了 ⇒ 语义变更必须走"**改期望 + 改快照 + 写理由**"的流程。
 > 怎么跑见 [`design/implementation-plan.md`](./design/implementation-plan.md) §9。
 
@@ -44,6 +48,7 @@ simspace/
 │   ├── REQUIREMENTS.md      ← 需求(真源)
 │   ├── CASES.md             ← 案例(真源)
 │   ├── LESSONS.md           ← 走过的弯路 + 禁议清单
+│   ├── WALKTHROUGH.md       ← 走查手册(怎么造一个东西 + 全部用例索引)
 │   ├── design/              ← 现行设计(入口:design/README.md)
 │   │   ├── overview.md      ←   设计总览(人话)
 │   │   ├── handbook.md      ←   人话手册(场景怎么跑/支持什么/还没讨论什么)
@@ -52,14 +57,18 @@ simspace/
 │   │   ├── system-anatomy.md  ← 系统解剖:空间怎么表示/范围/限制 + 各层接口与细节
 │   │   ├── design-notes.md · decision-table.md · scenario-matrix.md · glossary.md   ← 第 1 轮
 │   │   ├── round2/          ←   第 2 轮(N 组压测)
-│   │   └── selfcheck.py     ←   内部一致性自动核对(86 项)
+│   │   └── selfcheck.py     ←   内部一致性自动核对(300 项)
 │   ├── adr/                 ← 决策记录(0033…0039,正文不可变)
 │   ├── ROADMAP.md           ← 状态看板
 │   └── archive/             ← 上一轮(被取代的框架)的全部
 │       └── design-2026-10/  ←   设计 / 调研 / ADR / 旧实测证据
+├── apps/                   ← **应用空间**(框架外的用法:换一份定义就是一台新机器)
+│   └── laser-engraver/      ←   DIY 激光雕刻机(真实零件目录 · 精度预算 · 闭环标定)
 ├── prompts/
 │   ├── design/              ← 活提示词(纯 Rust 化那份已消费;下一轮 M3 并行待写)
 │   └── archive/             ← 已消费的提示词
+├── conformance/             ← 验收套件(语言中立 · 权威的尺子)
+├── kernel-rs/               ← 内核(Rust)· 行为库(夹具)· 跑测器 · 生成器
 ├── viewer/                     ← 容器前端资产(保留)
 └── ...
 ```

@@ -8,7 +8,8 @@
  *  2. **能力式供给**:内核只把**声明过**的读槽交给扩展 —— 未声明的量**地址上就够不到**;
  *  3. **写侧对账**:扩展回报**写掩码**,内核按掩码核对(声明写 X 必须真写 X);
  *  4. **不出现**:锁 / 等待 / 获取 / 释放 / 事务 / 聚合结论;
- *  5. **版本**:simspace_abi_version 不兼容 ⇒ 扩展必须重新编译(不猜、不兼容地跑)。
+ *  5. **数值域**:扩展写出的每个值都必须是**有限数**(见下面"数值域"一节);
+ *  6. **版本**:simspace_abi_version 不兼容 ⇒ 扩展必须重新编译(不猜、不兼容地跑)。
  *
  * 三种调用点共用一个入口函数:
  *   - **函数**(kind = 1):读槽 + 写槽;产出 = 写掩码 + 诊断;
@@ -45,14 +46,35 @@ typedef enum {
     SIMSPACE_ERR_BAD_CONCLUSION     = 11, /* 结论不合法 */
     SIMSPACE_ERR_MISSING_WITNESS    = 12, /* 结论没有见证点 */
     SIMSPACE_ERR_INCOMPLETE_WITNESS = 13, /* 见证点缺字段 */
-    SIMSPACE_ERR_WITNESS_OUTSIDE    = 14  /* 见证点引用读集外的量 */
+    SIMSPACE_ERR_WITNESS_OUTSIDE    = 14, /* 见证点引用读集外的量 */
+    SIMSPACE_ERR_NON_FINITE_VALUE  = 15  /* 扩展写出了非有限值(违约) */
 } simspace_status;
+
+/* ---- 数值域 ----
+ * 扩展写出的每个值都必须是**有限数**(isfinite)。
+ * 写入 NaN / ±Inf 视为**违约**:内核把它变成结构化错误
+ * (分类 definition · 码 NON_FINITE_VALUE · 位置 = 量@归属键),
+ * 那次写**不生效**,该步按 failure_policy 处理。
+ * 扩展若自己发现数值坏了,应当**返回非 0 状态**(见 simspace_status),
+ * 而不是把非有限值写出来。
+ *
+ * 反过来:内核在判据聚合时若读到非有限值,不会把它吞掉 ——
+ * 结论落**判不了**(不是"不成立"),码 NON_FINITE_HISTORY。
+ *
+ * 依据:ADR-0041(数值域契约)。
+ */
 
 /* ---- 调用点种类 ---- */
 typedef enum {
     SIMSPACE_CALL_FUNCTION  = 1,
     SIMSPACE_CALL_CRITERION = 2,
-    SIMSPACE_CALL_CONTACT   = 3
+    SIMSPACE_CALL_CONTACT   = 3,
+    /* **装载期**调用点(ADR-0037 §3 的两个调用时机之一):
+     * 扩展在**装载期**被调用一次,产出成员/属性 —— 之前这个值只存在于
+     * Rust 内核内部,公开头文件**漏了它** ⇒ C 侧扩展只能本地补一个
+     * `SIMSPACE_CALL_LOAD_LOCAL`,那不是契约。**纯增一个枚举值**:
+     * 不改任何既有 ABI 的语义。 */
+    SIMSPACE_CALL_LOAD      = 4
 } simspace_call_kind;
 
 /* ---- 槽的种类 ---- */
@@ -160,6 +182,22 @@ typedef struct {
     int32_t kind;          /* simspace_call_kind */
     simspace_ext_fn fn;
 } simspace_ext_registration;
+
+/* 外部扩展**自己导出**的符号:一个指向注册项数组的指针。
+ * 数组以 id == NULL 结尾。
+ *
+ * 内核的装载面(ADR-0043):`dlopen(<目录>/<名字>.so)` → dlsym("simspace_ext_registrations")
+ * → 逐项注册。**内核自带的注册项一个不少,外部扩展追加**。
+ *
+ * C 侧写法:
+ *     static const simspace_ext_registration entries[] = {
+ *         { "fea.criterion", "1.0", SIMSPACE_CALL_CRITERION, fea_criterion },
+ *         { NULL, NULL, 0, NULL }
+ *     };
+ *     const simspace_ext_registration *simspace_ext_registrations(void) {
+ *         return entries;
+ *     } */
+const simspace_ext_registration *simspace_ext_registrations(void);
 
 #ifdef __cplusplus
 }

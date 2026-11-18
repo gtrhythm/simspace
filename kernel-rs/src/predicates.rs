@@ -168,11 +168,38 @@ pub fn compile(expr: &Json, names: &mut NameTable) -> Result<Pred, String> {
 }
 
 /// 求值:`read(量)` 只读地取当前作用对象的量;`groups` 是当前作用对象的分组标记。
+/// **谓词求值的失败**——分两类,调用方必须分开处理。
+///
+/// * [`PredError::NotOwned`] —— 这个作用对象**不拥有**谓词要读的量
+///   (例如成员对里没声明那个属性)⇒ **它不是作用对象** ⇒ **跳过**,不是错误;
+/// * [`PredError::Other`] —— 别的失败(量没声明 ⇒ 定义错误)。
+///
+/// ★ 为什么不用裸字符串:字符串前缀判断会随文案改动而失效
+/// (历史教训:护栏写成 `reason.starts_with("量 ")`,
+/// 而错误文案改成了"量不属于该作用对象" ⇒ 护栏变死代码 ⇒ 正常的"跳过"被误报成定义错误)。
+/// ⇒ **按"码"判,别按"文案"判**。
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PredError {
+    /// 这个作用对象不拥有这个量 ⇒ 不是作用对象(跳过)
+    NotOwned(String),
+    /// 其它失败(定义错误等)
+    Other(String),
+}
+
+impl PredError {
+    pub fn reason(&self) -> &str {
+        match self {
+            PredError::NotOwned(text) => text,
+            PredError::Other(text) => text,
+        }
+    }
+}
+
 pub fn evaluate(
     pred: &Pred,
-    read: &mut dyn FnMut(&QuantityKey) -> Result<Json, String>,
+    read: &mut dyn FnMut(&QuantityKey) -> Result<Json, PredError>,
     groups: &[String],
-) -> Result<bool, String> {
+) -> Result<bool, PredError> {
     match pred {
         Pred::Always => Ok(true),
         Pred::And(args) => {

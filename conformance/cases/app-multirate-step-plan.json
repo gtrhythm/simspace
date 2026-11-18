@@ -1,0 +1,272 @@
+{
+  "id": "app-multirate-step-plan",
+  "title": "**应用场景**:多速率 —— 快过程声明更细的步长需求,内核据此**细分子步**;两套判据各带自己的窗口",
+  "covers": {
+    "invariant": [
+      10
+    ]
+  },
+  "request": {
+    "space_id": "multirate",
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "fast_state": {
+              "dim": null,
+              "value": 0.0
+            },
+            "slow_state": {
+              "dim": null,
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "multirate",
+              "source": {
+                "id": "multirate.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "fast_state": {
+              "dim": null,
+              "value": 0.0
+            },
+            "slow_state": {
+              "dim": null,
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "multirate",
+              "source": {
+                "id": "multirate.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "fast",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "fast_state",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.005,
+            "reason": "快过程要求更细的子步"
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "slow",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [],
+          "writes": [
+            {
+              "name": "slow_state",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [],
+      "criteria": [
+        {
+          "id": "fast_window_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "fast_state",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "interval",
+            "from": 0.0,
+            "to": 0.15
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": null
+            }
+          }
+        },
+        {
+          "id": "run_window_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "fast_state",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": null
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "multirate_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261024,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 2,
+    "judge": {
+      "criterion": "fast_window_ok",
+      "targets": [
+        "m0"
+      ]
+    },
+    "probes": [
+      "step_plan"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "m0",
+        "conclusion": "成立",
+        "dependency": {
+          "window": {
+            "fast_state@member": {
+              "count": 1
+            }
+          }
+        }
+      }
+    ],
+    "probes": {
+      "step_plan": [
+        {
+          "macro_step": 0.1,
+          "substep_size": 0.005,
+          "substeps": 20,
+          "refusals": []
+        },
+        {
+          "macro_step": 0.1,
+          "substep_size": 0.005,
+          "substeps": 20,
+          "refusals": []
+        }
+      ]
+    }
+  }
+}

@@ -1,8 +1,13 @@
 //! 接触求值(A-6):两段式 —— 候选筛选(系统) → 精确求值(外部接触定义)。
 //!
-//! 与 Python 参考实现([`../../kernel/contact.py`](../../kernel/contact.py))**语义一致**;
-//! **候选筛选的实现不同**:Python 是 O(N²) 穷举,Rust 用 **BVH**(包围球层次树)⇒ O(N log N)。
-//! 候选的**内容与顺序**完全一致(按 (成员 id, 成员 id) 字典序)。
+//! ★ **候选筛选 = 先按"已声明"收窄,再做几何判定**(`candidate_pairs_detailed`):
+//! * **已声明的成员对**(装载期定死的关系)⇒ 候选**只能**是这些;
+//! * 逐对做**几何判定**:两个都有包围信息 ⇒ 球相交才算;**任何一个没有 ⇒ 永远进候选**
+//!   (语义,不是 bug —— 没有包围信息就不能假定它不接触任何人);
+//! * 复杂度 **O(N log N + D)**(N = 成员数 · D = 已声明对数)—— **没有 O(N²)**。
+//!
+//! ★ **输出逐字不变**:候选集的**内容**与**顺序**(按成员 id 字典序)、
+//! 以及 `skipped` 计数(几何候选总数 − 保留数)都与"先生成全部几何候选再过滤"的旧实现一致。
 //!
 //! 不变量:
 //! * 接触求值**不写状态**(纯只读、幂等);
@@ -23,74 +28,179 @@ use crate::state::StateStore;
 /// * 任何一个没有 ⇒ **永远进候选**(正确但慢)。
 ///
 /// 候选只取决于**空间**(成员与包围信息)⇒ 结果可以缓存(见 [`candidate_pairs_cached`]��。
-pub fn candidate_pairs(space: &Space) -> Vec<(u32, u32)> {
-    // 成员按 id 排序(与 Python 的 `sorted(space.members)` 一致)
-    let mut members: Vec<u32> = (0..space.members.len() as u32).collect();
-    members.sort_unstable_by(|a, b| space.member_name(*a).cmp(space.member_name(*b)));
+/// 候选集:**已声明的成员对** + 被跳过的对数(几何上像候选、但定义里没声明)。
+///
+/// ⚠ 只保留**已声明**的对:关系是**装载期**定死的(没声明 ⇒ 没有身份、没有成员对级量)
+/// ⇒ 未声明的对**不进候选**(以前会静默别名到 pair 0 ⇒ 那是在撒谎)。
+#[derive(Clone, Debug, Default)]
+pub struct CandidateSet {
+    pub pairs: Vec<(u32, u32)>,
+    /// 几何上像候选、但定义里**没声明**的对(被明着跳过 ⇒ 计数可见)。
+    pub skipped: usize,
+}
 
-    let mut bounded: Vec<u32> = Vec::new();
-    let mut unbounded: Vec<u32> = Vec::new();
-    for index in members.iter() {
-        if space.members[*index as usize].bounds.is_some() {
-            bounded.push(*index);
+/// 候选筛选的**统计**(给探针用;**不影响语义** —— 同一份代码路径,只多记几个数)。
+///
+/// ★ 这几个数是 W1a 的**度量口径**:
+/// * `raw_pairs` = **去重前**生成的候选对数 ⇒ 直接量出 O(N²);
+/// * `declared_pairs` = 真正进入接触求值的对数 ⇒ 量出**每步求值规模**;
+/// * `bvh_nodes` = BVH 节点数 ⇒ 量出**空间索引的规模**。
+#[derive(Clone, Debug, Default)]
+pub struct CandidateStats {
+    /// 成员总数
+    pub members: usize,
+    /// 有包围信息的成员数
+    pub bounded: usize,
+    /// 没有包围信息的成员数
+    pub unbounded: usize,
+    /// **去重后**几何上像候选的对数(= `declared_pairs + skipped_pairs`)
+    pub geometric_pairs: usize,
+    /// 旧实现里"去重**前**生成的对数"(含重复)——
+    /// ★ **现在的实现里它等于 `geometric_pairs`**(新实现**不再生成**那 O(N²) 个原始对);
+    /// 保留这个字段是为了让**修前/修后对照**有同一个数可读。
+    pub raw_pairs: usize,
+    /// 实际**判定**过几何候选的对数(旧实现 ≈ O(N²);新实现 = 已声明对数)
+    pub examined_pairs: usize,
+    /// BVH 节点数(0 = 没建 BVH)
+    pub bvh_nodes: usize,
+    /// 保留(已声明)的候选对数 = **每步接触求值的目标数**
+    pub declared_pairs: usize,
+    /// 被跳过(几何上像候选、但没声明)的对数
+    pub skipped_pairs: usize,
+    /// 候选生成的墙钟耗时(纳秒)
+    pub build_ns: u128,
+}
+
+/// 候选筛选(系统侧):用成员**自报**的包围信息。
+///
+/// * 两个都有包围信息 ⇒ 球体相交才算候选;
+/// * 任何一个没有 ⇒ **永远进候选**(正确但慢);
+/// * **只保留已声明的成员对** —— 未声明的对被跳过(计数在 `skipped` 里)。
+pub fn candidate_pairs(space: &Space) -> CandidateSet {
+    candidate_pairs_detailed(space).0
+}
+
+/// 同 [`candidate_pairs`] —— 但**额外报出统计**(探针用;语义逐字相同)。
+///
+/// ★ **顺序换过了**(W1c,实现层):旧实现是"**先生成全部几何候选 → 排序去重 → 再过滤成已声明**",
+/// 而"没有包围信息 ⇒ 永远进候选"让"生成"这一步变成 **O(N²)**,绝大部分功白做。
+/// 新实现是"**先取已声明的对 → 再逐对做几何判定**" ⇒ **O(N log N + D)**(D = 已声明对数)。
+///
+/// ★ **输出逐字不变**:
+/// * 候选集的**内容** = 已声明 ∩ 几何候选 —— 判定用**同一套球相交判据**(逐位相同);
+/// * 候选集的**顺序** = 按 (成员 id, 成员 id) 字典序 —— 同一把尺子;
+/// * `skipped` = 几何候选**总数** − 保留数 —— 总数用**闭式 + BVH 计数**算,与旧实现逐位相同。
+pub fn candidate_pairs_detailed(space: &Space) -> (CandidateSet, CandidateStats) {
+    let build_started = std::time::Instant::now();
+    let total = space.members.len();
+    let mut stats = CandidateStats {
+        members: total,
+        ..CandidateStats::default()
+    };
+
+    // ---- 1) 有/无包围信息 --------------------------------------------------
+    let mut bounded: Vec<u32> = Vec::with_capacity(total);
+    let mut unbounded_count = 0usize;
+    for index in 0..total {
+        if space.members[index].bounds.is_some() {
+            bounded.push(index as u32);
         } else {
-            unbounded.push(*index);
+            unbounded_count += 1;
         }
     }
+    stats.bounded = bounded.len();
+    stats.unbounded = unbounded_count;
 
-    let mut pairs: Vec<(u32, u32)> = Vec::new();
-
-    // 1) 没有包围信息的成员:与**所有**其他成员都是候选
-    for u in &unbounded {
-        for other in &members {
-            if other != u {
-                pairs.push(pair_of(space, *u, *other));
-            }
-        }
-    }
-
-    // 2) 有包围信息的成员:BVH 查询
-    if !bounded.is_empty() {
-        let tree = Bvh::build(space, &bounded);
+    // ---- 2) 几何候选的**总数**(`skipped` 要用) ------------------------------
+    // (a) 至少一方**没有包围信息**的对:闭式 —— C(N,2) − C(N−U,2)
+    let all = total as u64;
+    let bounded_count = bounded.len() as u64;
+    let unbounded_pairs = (all * all.saturating_sub(1) / 2)
+        .saturating_sub(bounded_count * bounded_count.saturating_sub(1) / 2);
+    // (b) 两方**都有包围信息**且球相交的对:BVH 计数(每个对数两次 ⇒ 折半)
+    let tree = if bounded.is_empty() {
+        None
+    } else {
+        Some(Bvh::build(space, &bounded))
+    };
+    let mut bounded_pairs = 0u64;
+    let mut kept: Vec<(u32, u32)> = Vec::with_capacity(space.pair_lookup.len());
+    if let Some(tree) = tree.as_ref() {
+        stats.bvh_nodes = tree.nodes.len();
         let mut hits: Vec<u32> = Vec::new();
-        for i in &bounded {
+        for index in bounded.iter() {
             hits.clear();
-            tree.query_intersections(space, *i, &mut hits);
-            for j in hits.iter() {
-                if j != i {
-                    pairs.push(pair_of(space, *i, *j));
+            tree.query_intersections(space, *index, &mut hits);
+            for hit in hits.iter() {
+                if *hit == *index {
+                    continue;
+                }
+                bounded_pairs += 1;
+                // 判定"已声明 ∧ 几何":BVH 是判据的权威(与旧实现逐字一致)
+                let key = pair_of(space, *index, *hit);
+                // 每个对只收一次(按 id 字典序的那一半)
+                if space.member_name(*index) < space.member_name(*hit)
+                    && space.pair_lookup.contains_key(&key)
+                {
+                    kept.push(key);
                 }
             }
         }
+        bounded_pairs /= 2;
     }
+    let geometric = unbounded_pairs + bounded_pairs;
+    stats.geometric_pairs = geometric as usize;
+    stats.raw_pairs = geometric as usize;
 
-    // 顺序:按**成员 id 字典序**(与 Python 参考实现一致)—— **不分配**
-    pairs.sort_by(|a, b| {
-        let left = (
-            space.member_name(a.0),
-            space.member_name(a.1),
-        );
-        let right = (
-            space.member_name(b.0),
-            space.member_name(b.1),
-        );
+    // ---- 3) 至少一方**没有包围信息**的已声明对 ⇒ **永远进候选** ------------
+    // (语义:没有包围信息就不能假定它不接触任何人)
+    for pair in space.pair_lookup.keys() {
+        let (a, b) = *pair;
+        if space.members[a as usize].bounds.is_none()
+            || space.members[b as usize].bounds.is_none()
+        {
+            kept.push(*pair);
+        }
+    }
+    stats.examined_pairs = space.pair_lookup.len();
+
+    // ---- 4) 稳定序:按**成员 id 字典序**(与旧实现逐字一致) ------------------
+    kept.sort_by(|x, y| {
+        let left = (space.member_name(x.0), space.member_name(x.1));
+        let right = (space.member_name(y.0), space.member_name(y.1));
         left.cmp(&right)
     });
-    pairs.dedup();
-    pairs
+
+    let skipped = geometric - kept.len() as u64;
+    stats.declared_pairs = kept.len();
+    stats.skipped_pairs = skipped as usize;
+    stats.build_ns = build_started.elapsed().as_nanos();
+    (
+        CandidateSet {
+            pairs: kept,
+            skipped: skipped as usize,
+        },
+        stats,
+    )
 }
+
+/// 空的候选集(缓存里没有时的兜底;**不分配**)。
+static EMPTY_CANDIDATES: CandidateSet = CandidateSet {
+    pairs: Vec::new(),
+    skipped: 0,
+};
 
 /// 候选筛选(**带缓存**):候选只取决于空间 ⇒ 算一次就够。
 pub fn candidate_pairs_cached<'a>(
     space: &Space,
-    cache: &'a mut Option<Vec<(u32, u32)>>,
-) -> &'a [(u32, u32)] {
+    cache: &'a mut Option<CandidateSet>,
+) -> &'a CandidateSet {
     if cache.is_none() {
         *cache = Some(candidate_pairs(space));
     }
     match cache.as_ref() {
-        Some(pairs) => pairs.as_slice(),
-        None => &[],
+        Some(candidates) => candidates,
+        None => &EMPTY_CANDIDATES,
     }
 }
 
@@ -254,7 +364,7 @@ pub fn evaluate_contacts_cached(
     space: &Space,
     registry: &Registry,
     state: &StateStore,
-    cache: &mut Option<Vec<(u32, u32)>>,
+    cache: &mut Option<CandidateSet>,
 ) -> Result<Json> {
     let contact_spec = match &space.settings.contact {
         Some(spec) => spec,
@@ -264,6 +374,7 @@ pub fn evaluate_contacts_cached(
                 "witnesses" => Json::Arr(Vec::new()),
                 "unresolved" => Json::Arr(Vec::new()),
                 "candidates" => Json::from_i64(0),
+                "candidates_skipped" => Json::from_i64(0),
             })
         }
     };
@@ -290,12 +401,13 @@ pub fn evaluate_contacts_cached(
     };
 
     let candidates = candidate_pairs_cached(space, cache);
-    if candidates.is_empty() {
+    if candidates.pairs.is_empty() {
         return Ok(jobj! {
             "pairs" => Json::Arr(Vec::new()),
             "witnesses" => Json::Arr(Vec::new()),
             "unresolved" => Json::Arr(Vec::new()),
             "candidates" => Json::from_i64(0),
+            "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
         });
     }
 
@@ -313,8 +425,25 @@ pub fn evaluate_contacts_cached(
             None => read_qids.push(usize::MAX),
         }
     }
-    for (a, b) in candidates.iter() {
-        let owner = OwnerKey::pair(*space.pair_lookup.get(&(*a, *b)).unwrap_or(&0));
+    for (a, b) in candidates.pairs.iter() {
+        // **不许静默别名**:候选对必须**已声明**(关系是装载期定死的)。
+        let owner = match space.pair_lookup.get(&(*a, *b)) {
+            Some(index) => OwnerKey::pair(*index),
+            None => {
+                return Err(definition_error(
+                    "UNDECLARED_PAIR_CANDIDATE",
+                    "contact/candidates",
+                    format!(
+                        "候选对没有声明:{}+{}",
+                        space.member_name(*a),
+                        space.member_name(*b)
+                    ),
+                )
+                .with_suggestion(
+                    "关系是装载期定死的:把这个成员对声明成成员对级量,或让它不进候选",
+                ))
+            }
+        };
         owners.push(owner);
         target_ids.push(crate::runtime::cstring(&space.target_id_of(&owner)));
         member_a.push(crate::runtime::cstring(space.member_name(*a)));
@@ -399,8 +528,8 @@ pub fn evaluate_contacts_cached(
             .unwrap_or(false);
         let entry = jobj! {
             "pair" => Json::Arr(vec![
-                Json::from_str(space.member_name(candidates[index].0)),
-                Json::from_str(space.member_name(candidates[index].1)),
+                Json::from_str(space.member_name(candidates.pairs[index].0)),
+                Json::from_str(space.member_name(candidates.pairs[index].1)),
             ]),
             "target_id" => Json::from_str(&space.target_id_of(&owner)),
             "point" => point.get("point").cloned().unwrap_or(Json::obj()),
@@ -416,6 +545,7 @@ pub fn evaluate_contacts_cached(
         "pairs" => Json::Arr(pairs.clone()),
         "witnesses" => Json::Arr(pairs),
         "unresolved" => Json::Arr(unresolved),
-        "candidates" => Json::from_i64(candidates.len() as i64),
+        "candidates" => Json::from_i64(candidates.pairs.len() as i64),
+        "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
     })
 }

@@ -9,7 +9,7 @@
 > ⇒ **DEC 六判据作废**;但本轨道的**产物仍然有效并已转成新基座的验收清单**:
 > **27 个案例 · 9 个缺陷(C2-B1…B9)· 5 个体检指标(M1…M5)**,见
 > [`docs/research/expressiveness/`](../../docs/archive/design-2026-10/research/expressiveness/)。
-> 新一轮压测请用 [`design/turing-complete-design.md`](../design/turing-complete-design.md)
+> 新一轮压测请用 [`design/turing-complete-design.md`](./turing-complete-design.md)
 > (它已按"审 ADR-0031"的口径修订,含 I 组 5 条补充案例)。
 
 > 轨道:**并行调研**(只写 `docs/research/`、`docs/adr/`、`docs/DESIGN.md` 末尾追加;

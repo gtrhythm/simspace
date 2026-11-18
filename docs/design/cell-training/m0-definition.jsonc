@@ -1,0 +1,2694 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// m0-definition.jsonc —— 训练结构 M0 竖切的定义(提案,未登记)
+// 依据: docs/design/cell-training-proposal.md §7 · 夹具规格: fixtures-spec.md(提案)
+// ⚠ 本文件不进 conformance/cases/ —— 迁移需夹具登记 + 用例 + 快照 + 全绿流程。
+// 结构: 8 电极(ele_01..06 输入 / ele_07,08 输出) + 4 介质象限集总成员(medium_q1..4)
+//       + 11 条装载期声明关系对: 8 条电极-介质(每电极恰一条: 一成员只能持一份同名
+//       关系级变量 ⇒ "8×4 全连接"表达不了, 见文末清单第 9 条) + 3 条象限链(q1-q2-q3-q4,
+//       介质内传导, 与跨对同构 ⇒ 学习物理同样作用于链对)。
+// ⚠ 提案 §7 写的"16×16 采样点网格"在本文件里集总成 4 个象限成员 —— 成员变量是标量,
+//   网格化要么 256 个成员(A-1/A-3 程序生成形态, M0 之后的考题), 见 fixtures-spec.md 清单第 2 条。
+// ⚠ 扩展 sub.diffuse_signal 是配方②(一次调用内全局计算) ⇒ parallel.units 必须为 1。
+// 判据口径: conf.criterion 的"成立" = 观测值 ≤ threshold(与既有用例一致)。
+//   ①学习 = learn_output_err / learn_output_err_mean (输出电极 err 末值/末段均值)
+//   ③a饱和 = g_not_saturated (window full · max · ≤ g_max)
+//   ③b漂移 = dw_not_runaway (累计|Δg| 代理 —— 真形态"撤钳制后保持"需要相位重启, 表达不了)
+//   ②稳健 = 跨变体结论(variants + 台账, 单 run 表达不了)  ④代价 = 无积分类聚合, M0 不判
+// ─────────────────────────────────────────────────────────────────────────────
+{
+  "request": {
+    "space_id": "cell-training-m0",
+    "definition": {
+      "members": [
+        {
+          "id": "ele_01",
+          "pose": {
+            "position": [
+              0.15,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "input"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "input",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": 2e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "1010",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.0,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_01",
+                  "medium_q1"
+                ],
+                "id": "p_e01q1"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_01",
+                  "medium_q1"
+                ],
+                "id": "p_e01q1"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_01",
+                  "medium_q1"
+                ],
+                "id": "p_e01q1"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_01",
+                  "medium_q1"
+                ],
+                "id": "p_e01q1"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "input"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "input",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": 2e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "1100",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.0,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_02",
+                  "medium_q1"
+                ],
+                "id": "p_e02q1"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_02",
+                  "medium_q1"
+                ],
+                "id": "p_e02q1"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_02",
+                  "medium_q1"
+                ],
+                "id": "p_e02q1"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_02",
+                  "medium_q1"
+                ],
+                "id": "p_e02q1"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_03",
+          "pose": {
+            "position": [
+              0.25,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "input"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "input",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": 2e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "1010",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.0,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_03",
+                  "medium_q2"
+                ],
+                "id": "p_e03q2"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_03",
+                  "medium_q2"
+                ],
+                "id": "p_e03q2"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_03",
+                  "medium_q2"
+                ],
+                "id": "p_e03q2"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_03",
+                  "medium_q2"
+                ],
+                "id": "p_e03q2"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_04",
+          "pose": {
+            "position": [
+              0.3,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "input"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "input",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": 2e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "1100",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.0,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_04",
+                  "medium_q2"
+                ],
+                "id": "p_e04q2"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_04",
+                  "medium_q2"
+                ],
+                "id": "p_e04q2"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_04",
+                  "medium_q2"
+                ],
+                "id": "p_e04q2"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_04",
+                  "medium_q2"
+                ],
+                "id": "p_e04q2"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_05",
+          "pose": {
+            "position": [
+              0.35,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "input"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "input",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": 2e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "0110",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.0,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_05",
+                  "medium_q3"
+                ],
+                "id": "p_e05q3"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_05",
+                  "medium_q3"
+                ],
+                "id": "p_e05q3"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_05",
+                  "medium_q3"
+                ],
+                "id": "p_e05q3"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_05",
+                  "medium_q3"
+                ],
+                "id": "p_e05q3"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_06",
+          "pose": {
+            "position": [
+              0.4,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "input"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "input",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": 2e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "1001",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.0,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_06",
+                  "medium_q3"
+                ],
+                "id": "p_e06q3"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_06",
+                  "medium_q3"
+                ],
+                "id": "p_e06q3"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_06",
+                  "medium_q3"
+                ],
+                "id": "p_e06q3"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_06",
+                  "medium_q3"
+                ],
+                "id": "p_e06q3"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_07",
+          "pose": {
+            "position": [
+              0.45,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "output"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "output",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": -1e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "11111111",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.3,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_07",
+                  "medium_q4"
+                ],
+                "id": "p_e07q4"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_07",
+                  "medium_q4"
+                ],
+                "id": "p_e07q4"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_07",
+                  "medium_q4"
+                ],
+                "id": "p_e07q4"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_07",
+                  "medium_q4"
+                ],
+                "id": "p_e07q4"
+              }
+            }
+          }
+        },
+        {
+          "id": "ele_08",
+          "pose": {
+            "position": [
+              0.5,
+              0.0,
+              0.02
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "electrode",
+            "output"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "output",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_amp": {
+              "dim": "A",
+              "value": -1e-06,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_period": {
+              "dim": "s",
+              "value": 0.2,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "clamp_pattern": {
+              "dim": null,
+              "value": "11111111",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "target_v": {
+              "dim": "V",
+              "value": 0.45,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "clamp_i": {
+              "dim": "A",
+              "value": 0.0
+            },
+            "err": {
+              "dim": "V",
+              "value": 0.0
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "ele_08",
+                  "medium_q4"
+                ],
+                "id": "p_e08q4"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "ele_08",
+                  "medium_q4"
+                ],
+                "id": "p_e08q4"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "ele_08",
+                  "medium_q4"
+                ],
+                "id": "p_e08q4"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "ele_08",
+                  "medium_q4"
+                ],
+                "id": "p_e08q4"
+              }
+            }
+          }
+        },
+        {
+          "id": "medium_q1",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "medium"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "medium",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.1
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "medium_q1",
+                  "medium_q2"
+                ],
+                "id": "p_q1q2"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "medium_q1",
+                  "medium_q2"
+                ],
+                "id": "p_q1q2"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "medium_q1",
+                  "medium_q2"
+                ],
+                "id": "p_q1q2"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "medium_q1",
+                  "medium_q2"
+                ],
+                "id": "p_q1q2"
+              }
+            }
+          }
+        },
+        {
+          "id": "medium_q2",
+          "pose": {
+            "position": [
+              0.3,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "medium"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "medium",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.1
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "medium_q2",
+                  "medium_q3"
+                ],
+                "id": "p_q2q3"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "medium_q2",
+                  "medium_q3"
+                ],
+                "id": "p_q2q3"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "medium_q2",
+                  "medium_q3"
+                ],
+                "id": "p_q2q3"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "medium_q2",
+                  "medium_q3"
+                ],
+                "id": "p_q2q3"
+              }
+            }
+          }
+        },
+        {
+          "id": "medium_q3",
+          "pose": {
+            "position": [
+              0.2,
+              0.1,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "medium"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "medium",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.1
+            },
+            "g": {
+              "dim": "S",
+              "value": 0.0002,
+              "owner": {
+                "pair": [
+                  "medium_q3",
+                  "medium_q4"
+                ],
+                "id": "p_q3q4"
+              }
+            },
+            "corr": {
+              "dim": "V^2",
+              "value": 0.01,
+              "owner": {
+                "pair": [
+                  "medium_q3",
+                  "medium_q4"
+                ],
+                "id": "p_q3q4"
+              }
+            },
+            "dw_total": {
+              "dim": "S",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "medium_q3",
+                  "medium_q4"
+                ],
+                "id": "p_q3q4"
+              }
+            },
+            "g_sat": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "medium_q3",
+                  "medium_q4"
+                ],
+                "id": "p_q3q4"
+              }
+            }
+          }
+        },
+        {
+          "id": "medium_q4",
+          "pose": {
+            "position": [
+              0.3,
+              0.1,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "medium"
+          ],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "medium",
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "tau": {
+              "dim": "s",
+              "value": 0.5,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            },
+            "g_ref": {
+              "dim": "S",
+              "value": 0.001,
+              "source": {
+                "id": "cell_training_m0.scenario",
+                "version": "0.1"
+              }
+            }
+          },
+          "vars": {
+            "s": {
+              "dim": "V",
+              "value": 0.1
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "clamp_protocol",
+          "impl": {
+            "id": "sub.clamp_protocol",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "clamp_amp",
+              "mode": "member"
+            },
+            {
+              "name": "clamp_period",
+              "mode": "member"
+            },
+            {
+              "name": "clamp_pattern",
+              "mode": "member"
+            },
+            {
+              "name": "target_v",
+              "mode": "member"
+            },
+            {
+              "name": "s",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "clamp_i",
+              "mode": "member"
+            },
+            {
+              "name": "err",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.02,
+            "reason": "协议相位切换须落在周期边界(0.02 整除 0.2)"
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "diffuse_signal",
+          "impl": {
+            "id": "sub.diffuse_signal",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "s",
+              "mode": "member"
+            },
+            {
+              "name": "clamp_i",
+              "mode": "member"
+            },
+            {
+              "name": "tau",
+              "mode": "member"
+            },
+            {
+              "name": "g_ref",
+              "mode": "member"
+            },
+            {
+              "name": "g",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "s",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.02,
+            "reason": "Euler 稳定性: Δt ≤ tau/2.5;配方② 全局计算,并行度 1"
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "conductance_plasticity",
+          "impl": {
+            "id": "sub.conductance_plasticity",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "s",
+              "mode": "member"
+            },
+            {
+              "name": "corr",
+              "mode": "pair"
+            },
+            {
+              "name": "g",
+              "mode": "pair"
+            },
+            {
+              "name": "rho",
+              "mode": "pair"
+            },
+            {
+              "name": "corr_baseline",
+              "mode": "pair"
+            },
+            {
+              "name": "kappa",
+              "mode": "pair"
+            },
+            {
+              "name": "g_min",
+              "mode": "pair"
+            },
+            {
+              "name": "g_max",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "corr",
+              "mode": "pair"
+            },
+            {
+              "name": "g",
+              "mode": "pair"
+            },
+            {
+              "name": "dw_total",
+              "mode": "pair"
+            },
+            {
+              "name": "g_sat",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.02,
+            "reason": "与信号动力学同子步粒度,EMA 与 Euler 同步"
+          },
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_01",
+              "medium_q1"
+            ],
+            "id": "p_e01q1"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_01",
+              "medium_q1"
+            ],
+            "id": "p_e01q1"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_01",
+              "medium_q1"
+            ],
+            "id": "p_e01q1"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_01",
+              "medium_q1"
+            ],
+            "id": "p_e01q1"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_01",
+              "medium_q1"
+            ],
+            "id": "p_e01q1"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_02",
+              "medium_q1"
+            ],
+            "id": "p_e02q1"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_02",
+              "medium_q1"
+            ],
+            "id": "p_e02q1"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_02",
+              "medium_q1"
+            ],
+            "id": "p_e02q1"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_02",
+              "medium_q1"
+            ],
+            "id": "p_e02q1"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_02",
+              "medium_q1"
+            ],
+            "id": "p_e02q1"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_03",
+              "medium_q2"
+            ],
+            "id": "p_e03q2"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_03",
+              "medium_q2"
+            ],
+            "id": "p_e03q2"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_03",
+              "medium_q2"
+            ],
+            "id": "p_e03q2"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_03",
+              "medium_q2"
+            ],
+            "id": "p_e03q2"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_03",
+              "medium_q2"
+            ],
+            "id": "p_e03q2"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_04",
+              "medium_q2"
+            ],
+            "id": "p_e04q2"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_04",
+              "medium_q2"
+            ],
+            "id": "p_e04q2"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_04",
+              "medium_q2"
+            ],
+            "id": "p_e04q2"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_04",
+              "medium_q2"
+            ],
+            "id": "p_e04q2"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_04",
+              "medium_q2"
+            ],
+            "id": "p_e04q2"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_05",
+              "medium_q3"
+            ],
+            "id": "p_e05q3"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_05",
+              "medium_q3"
+            ],
+            "id": "p_e05q3"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_05",
+              "medium_q3"
+            ],
+            "id": "p_e05q3"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_05",
+              "medium_q3"
+            ],
+            "id": "p_e05q3"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_05",
+              "medium_q3"
+            ],
+            "id": "p_e05q3"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_06",
+              "medium_q3"
+            ],
+            "id": "p_e06q3"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_06",
+              "medium_q3"
+            ],
+            "id": "p_e06q3"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_06",
+              "medium_q3"
+            ],
+            "id": "p_e06q3"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_06",
+              "medium_q3"
+            ],
+            "id": "p_e06q3"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_06",
+              "medium_q3"
+            ],
+            "id": "p_e06q3"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_07",
+              "medium_q4"
+            ],
+            "id": "p_e07q4"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_07",
+              "medium_q4"
+            ],
+            "id": "p_e07q4"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_07",
+              "medium_q4"
+            ],
+            "id": "p_e07q4"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_07",
+              "medium_q4"
+            ],
+            "id": "p_e07q4"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_07",
+              "medium_q4"
+            ],
+            "id": "p_e07q4"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "ele_08",
+              "medium_q4"
+            ],
+            "id": "p_e08q4"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "ele_08",
+              "medium_q4"
+            ],
+            "id": "p_e08q4"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "ele_08",
+              "medium_q4"
+            ],
+            "id": "p_e08q4"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "ele_08",
+              "medium_q4"
+            ],
+            "id": "p_e08q4"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "ele_08",
+              "medium_q4"
+            ],
+            "id": "p_e08q4"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "medium_q1",
+              "medium_q2"
+            ],
+            "id": "p_q1q2"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "medium_q1",
+              "medium_q2"
+            ],
+            "id": "p_q1q2"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "medium_q1",
+              "medium_q2"
+            ],
+            "id": "p_q1q2"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "medium_q1",
+              "medium_q2"
+            ],
+            "id": "p_q1q2"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "medium_q1",
+              "medium_q2"
+            ],
+            "id": "p_q1q2"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "medium_q2",
+              "medium_q3"
+            ],
+            "id": "p_q2q3"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "medium_q2",
+              "medium_q3"
+            ],
+            "id": "p_q2q3"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "medium_q2",
+              "medium_q3"
+            ],
+            "id": "p_q2q3"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "medium_q2",
+              "medium_q3"
+            ],
+            "id": "p_q2q3"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "medium_q2",
+              "medium_q3"
+            ],
+            "id": "p_q2q3"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "kappa",
+          "owner": {
+            "pair": [
+              "medium_q3",
+              "medium_q4"
+            ],
+            "id": "p_q3q4"
+          },
+          "dim": "S/V^2",
+          "value": 0.005,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "medium_q3",
+              "medium_q4"
+            ],
+            "id": "p_q3q4"
+          },
+          "dim": null,
+          "value": 0.1,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "corr_baseline",
+          "owner": {
+            "pair": [
+              "medium_q3",
+              "medium_q4"
+            ],
+            "id": "p_q3q4"
+          },
+          "dim": "V^2",
+          "value": 0.01,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_min",
+          "owner": {
+            "pair": [
+              "medium_q3",
+              "medium_q4"
+            ],
+            "id": "p_q3q4"
+          },
+          "dim": "S",
+          "value": 1e-06,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        },
+        {
+          "name": "g_max",
+          "owner": {
+            "pair": [
+              "medium_q3",
+              "medium_q4"
+            ],
+            "id": "p_q3q4"
+          },
+          "dim": "S",
+          "value": 0.001,
+          "source": {
+            "id": "cell_training_m0.scenario",
+            "version": "0.1"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "g_not_saturated",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "g",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.001,
+              "dim": "S"
+            }
+          }
+        },
+        {
+          "id": "dw_not_runaway",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "dw_total",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.0005,
+              "dim": "S"
+            }
+          }
+        },
+        {
+          "id": "err_not_exploding",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "err",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 1.0,
+              "dim": "V"
+            }
+          }
+        },
+        {
+          "id": "learn_output_err",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "err",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.1,
+              "dim": "V"
+            }
+          }
+        },
+        {
+          "id": "learn_output_err_mean",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "err",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "mean",
+          "params": {
+            "threshold": {
+              "value": 0.15,
+              "dim": "V"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "cell_training_m0_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.02,
+            "reason": "调用方:一次运行的时间轴(40 步 × 0.02 s)"
+          }
+        ],
+        "budget": {
+          "max_steps": 200,
+          "max_substeps": 400
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 64
+        },
+        "seed": 20261115,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 40,
+    "judge": {
+      "criterion": "g_not_saturated",
+      "targets": "all_pairs"
+    },
+    "probes": [
+      "state_records"
+    ]
+  }
+}
+// ─────────────────────────────────────────────────────────────────────────────
+// 注释块 A —— variants 表(9 变体 × 2 种子 = 18 次运行, A-3 口径)
+//
+// 覆盖参数(只改属性值 ⇒ 生成新 Space ⇒ 读写集不变, M2 已证):
+//   kappa   (S/V^2): { 5e-4(弱), 5e-3(中/本文件默认), 5e-2(强) }
+//   tau     (s):     { 0.05(快), 0.5(中/本文件默认), 2.0(慢) }   [介质与电极同改]
+//   seed:            { 20261115(本文件), 20261116 }
+//
+// | 变体            | kappa | tau  | 预期主结论(③a 饱和门 + ①学习)        | 判定意义           |
+// |-----------------|-------|------|----------------------------------------|--------------------|
+// | V1 弱×快        | 5e-4  | 0.05 | ③a 成立; ① 不成立(err 降不下去)        | 学不动 ⇒ 淘汰      |
+// | V2 弱×中        | 5e-4  | 0.5  | ③a 成立; ① 不成立                      | 学不动 ⇒ 淘汰      |
+// | V3 弱×慢        | 5e-4  | 2.0  | ③a 成立; ① 不成立                      | 学不动 ⇒ 淘汰      |
+// | V4 中×快        | 5e-3  | 0.05 | Euler 增益因子 > 1 ⇒ 发散 ⇒            | 失稳 ⇒ 淘汰        |
+// |                 |       |      | NON_FINITE_VALUE(退出码 2)             | ("跑挂"可区分)     |
+// | V5 中×中(默认) | 5e-3  | 0.5  | ③a 成立; ① 成立(基线变体)              | 能学 ⇒ 存活        |
+// | V6 中×慢        | 5e-3  | 2.0  | ③a 成立; ① 勉强(err_mean 临界)         | 边缘 ⇒ 留档        |
+// | V7 强×快        | 5e-2  | 0.05 | 发散(同 V4)                            | 失稳 ⇒ 淘汰        |
+// | V8 强×中        | 5e-2  | 0.5  | ③a 不成立(触顶: g_sat 大量为 1)        | 饱和 ⇒ 淘汰        |
+// | V9 强×慢        | 5e-2  | 2.0  | ③a 成立或触顶边界; ① 成立              | 边缘 ⇒ 留档        |
+// 每变体跑 2 种子 ⇒ 换种子结论必须不变才算稳健(A-3: 换种子改变什么写明)。
+// 存活者 = { V5, V6, V9 } 中的稳健者 ⇒ 下代变体由它们变异(拓扑不变, 只扫参数)。
+//
+// 注释块 B —— 期望信封形态(以 V5 · seed=20261115 为金标候选;数值待实跑钉死)
+//   exit_code 0 · status "normal"
+//   records_count: 11 (judge = g_not_saturated × all_pairs ⇒ 逐对一条四槽记录)
+//   conclusion_counts: { "成立": 11, "不成立": 0, "判不了": 0 }
+//   record_slots: [conclusion, dependency, uncovered, witness] (四槽齐)
+//   见证点形态(每条): { quantity: "g", mode: "pair", value: <≤0.001 的全窗最大值>,
+//                      threshold: 0.001, margin: <0.001−value>, margin_saturated: false,
+//                      dimension: "S" }
+//   dependency: { window: { "g@pair": {count: 40} } } (全窗 40 步)
+//   probes.state_records: 每对 4 条(g / corr / dw_total / g_sat · owner_kind "pair")
+//                         + 成员级 s / clamp_i / err
+//   未覆盖槽(必须出现, 提案 §5 保真鸿沟的仿真侧声明):
+//     · 介质集总近似(4 象限, 非 16×16 场) · corr 是 EMA 非真窗口
+//     · 通道参数来源声明(cell_training_m0.scenario 0.1) · 并行度 1(配方②)
+//
+// 注释块 C —— 淘汰变体的预期记录(V8 为例)
+//   judge g_not_saturated: conclusion "不成立" · witness { value: 0.001(触顶),
+//     margin: 0, margin_saturated: true } + 状态记录里 g_sat = 1 的对数可见
+//     ⇒ "饱和"有记录有裕度形态, 不是静默(H-3: 饱和不抹除)
+//   V4/V7(发散): exit_code 2 · 结构化错误 NON_FINITE_VALUE(哪次写不生效可见)
+//     ⇒ "跑挂"与"判不成立"可区分(R7 / ADR-0041)
+//
+// 注释块 D —— 与现有用例格式冲突 / 表达不了的地方(自查结论, 与 fixtures-spec.md §5 同源)
+//   1. 属性是标量/文本 ⇒ 变长时序协议表表达不了 ⇒ 模式串 + 周期折成周期方波
+//   2. 成员变量是标量 ⇒ 16×16 网格集总成 4 象限成员(本文件)
+//   3. 函数读不到历史窗口 ⇒ corr 用 EMA 在线累计(读槽只给步初冻结片)
+//   4. conf.criterion 无积分类聚合 ⇒ 判据④(能耗) M0 不判
+//   5. 判据②(稳健)是批层级结论 ⇒ 只能靠 variants + 台账(app-friction-memory-sweep 形态)
+//   6. 判据③b(撤钳制后漂移)需要相位重启 ⇒ 单 request 一条时间轴, 用 dw_not_runaway 代理
+//   7. judge 一次只评一条判据 ⇒ 主判 g_not_saturated, 其余判据靠批量运行出记录
+//   8. 量纲字符串 "V"/"A"/"S"/"V^2"/"S/V^2" 未在既有 116 用例出现过, 装载期是否接受待实跑确认;
+//      拒收 ⇒ kappa 改经 g_ref 归一(改夹具语义, 不改框架)
+//   9. 一个成员只能持一份同名关系级变量 ⇒ "每电极 4 对"表达不了 ⇒ 每电极恰一条对(8 条)
+//      + 象限链 3 条; 想要稠密连接 ⇒ 每对引入一个"连接点成员"(程序生成, 下一代考题)
+// ─────────────────────────────────────────────────────────────────────────────

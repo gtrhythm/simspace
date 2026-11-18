@@ -4,7 +4,8 @@
 > 验收套件是**黑盒**的(只看得见信封)。两层都要留 —— 单元测试守着实现细节,
 > 套件守着**语义**。这张表证明**没有一条单元测试的意图被漏掉**。
 >
-> 生成时间:M2(2026-10-23,批量台账那一轮);用例集:`conformance/cases/*.json`。
+> 生成时间:M2(2026-10-23,批量台账那一轮)· **M2-D 更新(2026-10-24,能力对账 + 演练集那一轮)**·
+> **M2-E 更新(2026-10-24,契约收口:数值健全性 · 接触候选口径)**;用例集:`conformance/cases/*.json`。
 > **2026-10-23(M2-C 纯 Rust 化)**:Python 单元测试与 Python 参考实现**一起删掉了** ⇒
 > ①§2 的 135 条 Python 测试**留档**(它们各自的意图由哪条用例接住,没有丢);
 > ②**7 条白盒已移植到 Rust 单元测试**(见 §2.1)⇒ 白盒层**没有空**;
@@ -18,13 +19,14 @@
 |---|---|---|
 | `kernel-rs/src/records.rs`(`tests`) | **2** | ✅ 白盒自身即是断言(见 §2.1) |
 | `kernel-rs/src/loader.rs`(`tests`) | **3** | ✅ 白盒自身即是断言(见 §2.1) |
-| `kernel-rs/src/json.rs`(`tests`) | **6** | 纯函数边界用例(读 JSON · 转义 · 排序 · 规范化) |
+| `kernel-rs/src/json.rs`(`tests`) | **7** | 纯函数边界用例(读 JSON · 转义 · 排序 · 规范化 · **拒收非有限数**) |
 | `kernel-rs/src/canonical.rs`(`tests`) | **4** | 纯函数边界用例(键排序 · 浮点文本 · 哈希稳定) |
 | `kernel-rs/src/units.rs`(`tests`) | **6** | 纯函数边界用例(量纲相容 · 换算 · 前缀) |
-| `kernel-rs/src/predicates.rs`(`tests`) | **6** | 纯函数边界用例(读集 · 布尔≠数字 · 分组) |
+| `kernel-rs/src/predicates.rs`(`tests`) | **7** | 纯函数边界用例(读集 · 布尔≠数字 · 分组) |
 | `kernel-rs/src/sha256.rs`(`tests`) | **1** | 已知向量 |
+| `kernel-rs/src/criteria.rs`(`tests`) | **2** | 聚合**不吞**非有限值(M2-E)· 聚合结果溢出 ⇒ 报错 |
 | `kernel-rs/src/bin/conformance/`(`regex`) | **6** | 跑测器自带的最小正则引擎 |
-| **合计** | **34** | |
+| **合计** | **38** | |
 
 > ⚠ **差分对拍已退役**(M2-C):Python 参考实现删掉了 ⇒ **没有第二套实现**了。
 > 这张表里的 **135 条 Python 测试**是**迁移前**的对照(留档,不许当现状读)。
@@ -266,17 +268,17 @@
 | I-2 属性**只读** | `load-attribute-write` / `state-attribute-write-rejected` / `m2-override-does-not-open-attribute-writes` / `m2-override-not-attribute` | ✅ |
 | I-3 读写集**装载期**可判定 | `load-undeclared-read` / `load-undeclared-write` / `load-predicate-read-not-declared` / `load-predicate-mode-mismatch` | ✅ |
 | I-4 能力式供给 | `runtime-capability-undeclared-read` / `runtime-capability-cross-target-read` / `contact-must-declare-reads` | ✅ |
-| I-5 写侧对账 | `runtime-write-not-performed` / `runtime-undeclared-write` / `runtime-cross-target-write` | ✅ |
+| I-5 写侧对账 | `runtime-write-not-performed` / `runtime-undeclared-write` / `runtime-cross-target-write` / **`runtime-non-finite-write-rejected`**(写非有限值 ⇒ 违约 ⇒ 那次写不生效) | ✅ |
 | I-6 判定记录**恰好四槽** | `m1-20-faces-20-records` | ✅ |
-| I-7 一个作用对象一条记录、**不聚合** | `m1-20-faces-20-records` / `m1-two-criteria-record-count` / `m1-aggregating-criterion-rejected` / `m1-two-faces-only-one-clamped` | ✅ |
-| I-8 判定记录**不抽样** | `m1-20-faces-20-records` / `m1-two-criteria-record-count` | ✅ |
-| I-9 第四槽**只说"系统没做什么"** | `unevaluated-criteria-listed` / `m1-products-events-snapshot-provenance` | ✅ |
-| I-10 作用域**步内冻结** | `runtime-scope-frozen-within-step` / `runtime-topology-change-next-step` / `runtime-substep-count-does-not-grow` | ✅ |
+| I-7 一个作用对象一条记录、**不聚合** | `m1-20-faces-20-records` / `m1-two-criteria-record-count` / `m1-aggregating-criterion-rejected` / `m1-two-faces-only-one-clamped` / **`app-friction-memory-relation-state`**(3 个摩擦副 = 3 条) / **`app-radiator-neighbor-heat`**(2 个邻居对 = 2 条) | ✅ |
+| I-8 判定记录**不抽样** | `m1-20-faces-20-records` / `m1-two-criteria-record-count` / **`app-friction-memory-relation-state`** / **`app-radiator-neighbor-heat`** | ✅ |
+| I-9 第四槽**只说"系统没做什么"** | `unevaluated-criteria-listed` / `m1-products-events-snapshot-provenance` / **`app-hybrid-methods-boundary`** / **`runtime-non-finite-not-swallowed-by-aggregate`**(数值故障 ⇒ 判不了,不是不成立) | ✅ |
+| I-10 作用域**步内冻结** | `runtime-scope-frozen-within-step` / `runtime-topology-change-next-step` / `runtime-substep-count-does-not-grow` / **`app-reconnect-relation-reappears`**(关系消失后重新出现) | ✅ |
 | **I-11** 通信点**逐量记账** | —— | ⏸ **未覆盖**(跨单元交换要切分器 = M3;只守住了前提:状态按量可寻址 + 逐量回执) |
 | **I-12** 同标签行为**同单元** | —— | ⏸ **未覆盖**(要切分器 = M3;只验了"标签能被装载 + 不带锁语义") |
 | **I-13** 跨机:通信点之间**本地权威** | —— | ⏸ **未覆盖**(跨机 = M5) |
-| I-14 预算耗尽 ⇒ **判不了**,不得 PASS | `m1-budget-exhausted-unknown` / `m2-budget-exhausted-items-are-unjudged` | ✅ |
-| I-15 错误**带证据 + 分类** | `load-unknown-top-level-section` / `runtime-missing-step-request` / `unknown-target-structured-error` / `m2-override-unknown-quantity` / `m2-override-bad-key` / `m2-override-unknown-target` / `m2-override-bad-value` / `m2-variant-id-required` / `m2-duplicate-variant-id` | ✅ |
+| I-14 预算耗尽 ⇒ **判不了**,不得 PASS | `m1-budget-exhausted-unknown` / `m2-budget-exhausted-items-are-unjudged` / **`app-hybrid-methods-boundary`**(外部违约 ⇒ 判不了,不是静默通过) | ✅ |
+| I-15 错误**带证据 + 分类** | `load-unknown-top-level-section` / `runtime-missing-step-request` / `unknown-target-structured-error` / `m2-override-unknown-quantity` / `m2-override-bad-key` / `m2-override-unknown-target` / `m2-override-bad-value` / `m2-variant-id-required` / `m2-duplicate-variant-id` / **`load-duplicate-pair-quantity`** / **`app-hybrid-methods-boundary`** / **`runtime-non-finite-write-rejected`** / **`runtime-non-finite-not-swallowed-by-aggregate`** / **`runtime-envelope-is-always-valid-json`** | ✅ |
 | I-16 事件流**只追加**;快照按策略 | `state-events-append-only` / `state-snapshot-follows-policy` | ✅ |
 
 > **M2 补的映射**:批量台账是**新的产物**(索引)⇒ 落在不变量 16(产物格式固定)与
@@ -285,6 +287,43 @@
 >
 > **I-11 / I-12 / I-13 仍未覆盖**:它们依赖**切分器**与**通信点**(M3/M5),
 > 本轮只把**前提**守住(覆盖不改变读写集 ⇒ 依赖图可复用)。
+>
+> **M2-D 补的映射**(能力对账 + 演练集,**框架一行没改** ⇒ 不变量的落地情况**逐条不变**,
+> 新增的是**覆盖面**):`app-friction-memory-relation-state` · `app-friction-memory-sweep` ·
+> `app-temporal-criterion-final` · `app-temporal-criterion-worst` · `app-multirate-step-plan` ·
+> `app-reconnect-relation-reappears` · `app-hybrid-methods-boundary` · `load-duplicate-pair-quantity`
+> —— 逐条的落点见 [`../../docs/design/expression-matrix.md`](../../docs/design/expression-matrix.md) §1 的「证据」列
+> 与 [`../../docs/USAGE.md`](../../docs/USAGE.md) §9。
+>
+> **走查手册轮补的映射**(主线场景可运行化 + 走查手册:**不改六类/三动作/四槽、不新增不变量** ——
+> 只是**把两个主线场景真的跑起来** + **新增 3 条外部行为**(行为库变多,框架一行没改)
+> ⇒ 不变量的落地情况**逐条不变**,新增的是**覆盖面**):
+> `app-assembly-bolted-plates`(落 I-7 逐对象一条记录 · I-8 不抽样 · 承诺 3 聚合归调用方 ——
+> **主线 A**:20 个面 = 20 条记录;逐面"接触了 + 有受力 + 有摩擦";**状态归属 = 成员对**)
+> · `app-radiator-fan-lumped`(落 I-7 · I-8 · 承诺 3 —— **主线 B 粗粒度**:总风量达标,**下限判据**)
+> · `app-radiator-fan-fine`(落 I-7 · I-8 · 承诺 3 —— **主线 B 细粒度**:一维平流 + 抽风力 ⇒ 温升判定;
+> 第四槽明列**未求值的判据**)
+> —— 逐条的落点见 [`../../docs/WALKTHROUGH.md`](../../docs/WALKTHROUGH.md) §7 / §8 / §12。
+>
+> **M2-E 补的映射**(契约收口 · ADR-0041:**不改六类/三动作/四槽、不新增不变量** ——
+> 只是把**数值域**写成契约 + 两处诊断 ⇒ 不变量的落地情况**逐条不变**):
+> `runtime-non-finite-write-rejected`(落 I-5 写侧对账 · I-15 错误带证据)·
+> `runtime-non-finite-not-swallowed-by-aggregate`(落 I-9 第四槽 · I-14 判不了 ≠ 不成立)·
+> `runtime-envelope-is-always-valid-json`(落 I-15 · 产物格式固定)·
+> `contact-undeclared-pair-candidate-not-aliased`(落 I-15 · 接触候选的**口径**)——
+> 逐条的落点见 [`../../docs/design/expression-matrix.md`](../../docs/design/expression-matrix.md) §4.3
+> 与 [`../../docs/USAGE.md`](../../docs/USAGE.md) §4.4 / §8。
+>
+> **非局部落成轮补的映射**(把 **B-5 的配方①** 从【配方】变成【已实现】:
+> **不改六类/三动作/四槽、不新增不变量、不加第四种归属键** ——
+> 只是**多一个外部行为** + **一份定义** + **一条用例** ⇒ 不变量的落地情况**逐条不变**):
+> `app-radiator-neighbor-heat`(落 **I-7** 逐对象一条记录(2 个邻居对 = 2 条)·
+> **I-8** 不抽样 · **承诺 3** 聚合归调用方 —— **主线 B 变体三**:
+> 声明期落成的邻居关系 ⇒ 邻座互热 ⇒ 逐对一份 `cross_heat_total`;
+> `owner_kind = pair` · `target_id = nbr_01 / nbr_02` 在状态记录里可见)
+> —— 逐条的落点见 [`../../docs/WALKTHROUGH.md`](../../docs/WALKTHROUGH.md) §8.6 / §12
+> 与 [`../../docs/design/expression-matrix.md`](../../docs/design/expression-matrix.md) §1 的 **B-5 行**。
+> ⚠ **本轮没有覆盖到新的不变量**;**配方②** 仍是【配方】 ⇒ 它是 **M3** 的考题。
 
 ## §4 两条**验不了**的承诺(写明原因,别假装验了)
 

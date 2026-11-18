@@ -1,0 +1,225 @@
+{
+  "id": "app-temporal-criterion-worst",
+  "title": "**应用场景**:时序判据 —— **全程最坏**(`window=full` + `agg=max`):同一份定义、换一个取法 ⇒ 结论**不同**(不是求值器的隐含行为)",
+  "covers": {
+    "invariant": [
+      6,
+      9
+    ]
+  },
+  "request": {
+    "space_id": "temporal",
+    "definition": {
+      "members": [
+        {
+          "id": "m0",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "connected": {
+              "dim": null,
+              "value": 1
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "temporal",
+              "source": {
+                "id": "temporal.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {
+            "connected": {
+              "dim": null,
+              "value": 1
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "temporal",
+              "source": {
+                "id": "temporal.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "beat",
+          "impl": {
+            "id": "conf.toggle",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [],
+      "criteria": [
+        {
+          "id": "final_view",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0,
+              "dim": null
+            }
+          }
+        },
+        {
+          "id": "worst_view",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.0,
+              "dim": null
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "temporal_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261024,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 3,
+    "judge": {
+      "criterion": "worst_view",
+      "targets": [
+        "m0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 1,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 0,
+      "不成立": 1,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "m0",
+        "conclusion": "不成立",
+        "witness": {
+          "quantity": "connected",
+          "mode": "member"
+        },
+        "dependency": {
+          "window": {
+            "connected@member": {
+              "count": 3
+            }
+          }
+        }
+      }
+    ]
+  }
+}

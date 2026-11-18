@@ -1,0 +1,2969 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "contact_eval",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "friction",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "preload",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "seat_shift",
+        "targets": [
+          "shoe_01",
+          "shoe_02",
+          "shoe_03",
+          "wheel_01",
+          "wheel_02",
+          "wheel_03"
+        ]
+      }
+    },
+    {
+      "kind": "contact_established",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "target": "contact_01"
+      }
+    },
+    {
+      "kind": "contact_established",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "target": "contact_02"
+      }
+    },
+    {
+      "kind": "contact_established",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "target": "contact_03"
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "contact_eval",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "friction",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "preload",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "seat_shift",
+        "count": 6
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "contact_eval",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "friction",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "preload",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "seat_shift",
+        "targets": [
+          "shoe_01",
+          "shoe_02",
+          "shoe_03",
+          "wheel_01",
+          "wheel_02",
+          "wheel_03"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "contact_eval",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "friction",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "preload",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "seat_shift",
+        "count": 6
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "contact_eval",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "friction",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "preload",
+        "targets": [
+          "contact_01",
+          "contact_02",
+          "contact_03"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "seat_shift",
+        "targets": [
+          "shoe_01",
+          "shoe_02",
+          "shoe_03",
+          "wheel_01",
+          "wheel_02",
+          "wheel_03"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "contact_eval",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "friction",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "preload",
+        "count": 3
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "seat_shift",
+        "count": 6
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "criterion": "mu_not_over_design",
+        "target": "contact_01",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "criterion": "mu_not_over_design",
+        "target": "contact_02",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "criterion": "mu_not_over_design",
+        "target": "contact_03",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "shoe_03"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_01"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_02"
+    },
+    {
+      "function": "seat_shift",
+      "target": "wheel_03"
+    },
+    {
+      "function": "preload",
+      "target": "contact_01"
+    },
+    {
+      "function": "preload",
+      "target": "contact_02"
+    },
+    {
+      "function": "preload",
+      "target": "contact_03"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_01"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_02"
+    },
+    {
+      "function": "contact_eval",
+      "target": "contact_03"
+    },
+    {
+      "function": "friction",
+      "target": "contact_01"
+    },
+    {
+      "function": "friction",
+      "target": "contact_02"
+    },
+    {
+      "function": "friction",
+      "target": "contact_03"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {
+    "ledger": {
+      "budget_used": {
+        "mu_high": {
+          "extension_calls": 450,
+          "steps": 3,
+          "time": 0.30000000000000004,
+          "wall_seconds": 0.001062
+        },
+        "mu_low": {
+          "extension_calls": 450,
+          "steps": 3,
+          "time": 0.30000000000000004,
+          "wall_seconds": 0.001209
+        }
+      },
+      "records": {
+        "mu_high": [
+          {
+            "conclusion": "成立",
+            "witness": {
+              "time": 0.30000000000000004,
+              "target": "contact_01",
+              "quantity": "friction_coeff",
+              "mode": "pair",
+              "value": 0.3,
+              "threshold": 0.3,
+              "margin": 0.0,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "mu_not_over_design",
+              "parameters": {
+                "threshold": {
+                  "value": 0.3,
+                  "dim": null
+                }
+              },
+              "extension": {
+                "id": "conf.criterion",
+                "version": "1.0"
+              },
+              "window": {
+                "friction_coeff@pair": {
+                  "mode": "pair",
+                  "entries": [
+                    {
+                      "time": 0.1,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.2,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.30000000000000004,
+                      "value": 0.3
+                    }
+                  ],
+                  "count": 3
+                }
+              }
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [
+                "slip_within_budget"
+              ],
+              "unsatisfied_step_requests": [],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "不成立",
+            "witness": {
+              "time": 0.30000000000000004,
+              "target": "contact_02",
+              "quantity": "friction_coeff",
+              "mode": "pair",
+              "value": 0.5,
+              "threshold": 0.3,
+              "margin": -0.2,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "mu_not_over_design",
+              "parameters": {
+                "threshold": {
+                  "value": 0.3,
+                  "dim": null
+                }
+              },
+              "extension": {
+                "id": "conf.criterion",
+                "version": "1.0"
+              },
+              "window": {
+                "friction_coeff@pair": {
+                  "mode": "pair",
+                  "entries": [
+                    {
+                      "time": 0.1,
+                      "value": 0.5
+                    },
+                    {
+                      "time": 0.2,
+                      "value": 0.5
+                    },
+                    {
+                      "time": 0.30000000000000004,
+                      "value": 0.5
+                    }
+                  ],
+                  "count": 3
+                }
+              }
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [
+                "slip_within_budget"
+              ],
+              "unsatisfied_step_requests": [],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "成立",
+            "witness": {
+              "time": 0.30000000000000004,
+              "target": "contact_03",
+              "quantity": "friction_coeff",
+              "mode": "pair",
+              "value": 0.3,
+              "threshold": 0.3,
+              "margin": 0.0,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "mu_not_over_design",
+              "parameters": {
+                "threshold": {
+                  "value": 0.3,
+                  "dim": null
+                }
+              },
+              "extension": {
+                "id": "conf.criterion",
+                "version": "1.0"
+              },
+              "window": {
+                "friction_coeff@pair": {
+                  "mode": "pair",
+                  "entries": [
+                    {
+                      "time": 0.1,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.2,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.30000000000000004,
+                      "value": 0.3
+                    }
+                  ],
+                  "count": 3
+                }
+              }
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [
+                "slip_within_budget"
+              ],
+              "unsatisfied_step_requests": [],
+              "unresolved_contact_events": []
+            }
+          }
+        ],
+        "mu_low": [
+          {
+            "conclusion": "成立",
+            "witness": {
+              "time": 0.30000000000000004,
+              "target": "contact_01",
+              "quantity": "friction_coeff",
+              "mode": "pair",
+              "value": 0.2,
+              "threshold": 0.3,
+              "margin": 0.09999999999999998,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "mu_not_over_design",
+              "parameters": {
+                "threshold": {
+                  "value": 0.3,
+                  "dim": null
+                }
+              },
+              "extension": {
+                "id": "conf.criterion",
+                "version": "1.0"
+              },
+              "window": {
+                "friction_coeff@pair": {
+                  "mode": "pair",
+                  "entries": [
+                    {
+                      "time": 0.1,
+                      "value": 0.2
+                    },
+                    {
+                      "time": 0.2,
+                      "value": 0.2
+                    },
+                    {
+                      "time": 0.30000000000000004,
+                      "value": 0.2
+                    }
+                  ],
+                  "count": 3
+                }
+              }
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [
+                "slip_within_budget"
+              ],
+              "unsatisfied_step_requests": [],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "成立",
+            "witness": {
+              "time": 0.30000000000000004,
+              "target": "contact_02",
+              "quantity": "friction_coeff",
+              "mode": "pair",
+              "value": 0.3,
+              "threshold": 0.3,
+              "margin": 0.0,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "mu_not_over_design",
+              "parameters": {
+                "threshold": {
+                  "value": 0.3,
+                  "dim": null
+                }
+              },
+              "extension": {
+                "id": "conf.criterion",
+                "version": "1.0"
+              },
+              "window": {
+                "friction_coeff@pair": {
+                  "mode": "pair",
+                  "entries": [
+                    {
+                      "time": 0.1,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.2,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.30000000000000004,
+                      "value": 0.3
+                    }
+                  ],
+                  "count": 3
+                }
+              }
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [
+                "slip_within_budget"
+              ],
+              "unsatisfied_step_requests": [],
+              "unresolved_contact_events": []
+            }
+          },
+          {
+            "conclusion": "成立",
+            "witness": {
+              "time": 0.30000000000000004,
+              "target": "contact_03",
+              "quantity": "friction_coeff",
+              "mode": "pair",
+              "value": 0.3,
+              "threshold": 0.3,
+              "margin": 0.0,
+              "margin_saturated": false,
+              "dimension": "未声明量纲"
+            },
+            "dependency": {
+              "definition": "mu_not_over_design",
+              "parameters": {
+                "threshold": {
+                  "value": 0.3,
+                  "dim": null
+                }
+              },
+              "extension": {
+                "id": "conf.criterion",
+                "version": "1.0"
+              },
+              "window": {
+                "friction_coeff@pair": {
+                  "mode": "pair",
+                  "entries": [
+                    {
+                      "time": 0.1,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.2,
+                      "value": 0.3
+                    },
+                    {
+                      "time": 0.30000000000000004,
+                      "value": 0.3
+                    }
+                  ],
+                  "count": 3
+                }
+              }
+            },
+            "uncovered": {
+              "boundary": [
+                "系统不核验物理正确性:物理模型的正确性由外部承担",
+                "系统不核验连续性与逼近误差(那是外部函数的性质)",
+                "系统不为第三方几何的正确性背书,只记录它是谁写的",
+                "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+                "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+                "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+              ],
+              "unevaluated_criteria": [
+                "slip_within_budget"
+              ],
+              "unsatisfied_step_requests": [],
+              "unresolved_contact_events": []
+            }
+          }
+        ]
+      },
+      "rows": [
+        {
+          "variant": "mu_high",
+          "target": "contact_01",
+          "criterion": "mu_not_over_design",
+          "conclusion": "成立",
+          "record_ref": {
+            "variant": "mu_high",
+            "index": 0
+          }
+        },
+        {
+          "variant": "mu_high",
+          "target": "contact_02",
+          "criterion": "mu_not_over_design",
+          "conclusion": "不成立",
+          "record_ref": {
+            "variant": "mu_high",
+            "index": 1
+          }
+        },
+        {
+          "variant": "mu_high",
+          "target": "contact_03",
+          "criterion": "mu_not_over_design",
+          "conclusion": "成立",
+          "record_ref": {
+            "variant": "mu_high",
+            "index": 2
+          }
+        },
+        {
+          "variant": "mu_low",
+          "target": "contact_01",
+          "criterion": "mu_not_over_design",
+          "conclusion": "成立",
+          "record_ref": {
+            "variant": "mu_low",
+            "index": 0
+          }
+        },
+        {
+          "variant": "mu_low",
+          "target": "contact_02",
+          "criterion": "mu_not_over_design",
+          "conclusion": "成立",
+          "record_ref": {
+            "variant": "mu_low",
+            "index": 1
+          }
+        },
+        {
+          "variant": "mu_low",
+          "target": "contact_03",
+          "criterion": "mu_not_over_design",
+          "conclusion": "成立",
+          "record_ref": {
+            "variant": "mu_low",
+            "index": 2
+          }
+        }
+      ],
+      "unjudged": [],
+      "variants": [
+        {
+          "id": "mu_high",
+          "params": {
+            "target_friction@pair:contact_02": 0.5
+          },
+          "params_hash": "7240824b0c57772accc089140861f073869695ba053bc8fc13b7b634e4d3fedd",
+          "hash": "fbc74da60788b4b39b3f5a416f628aab7e2304fc95ed181c0500f56b31ee4692",
+          "status": "normal",
+          "exit_code": 1,
+          "target_count": 3,
+          "judged_count": 3,
+          "unjudged_count": 0
+        },
+        {
+          "id": "mu_low",
+          "params": {
+            "target_friction@pair:contact_01": 0.2
+          },
+          "params_hash": "cca23e3a8e078090167181a267a78eeae53fd6e7cfc0bc5ad5da66dc57ad33b9",
+          "hash": "69cfe1f2847f4e3fc0e3d7164926e9668dd1654e8abfadb075167a7a0c9092c0",
+          "status": "normal",
+          "exit_code": 0,
+          "target_count": 3,
+          "judged_count": 3,
+          "unjudged_count": 0
+        }
+      ]
+    },
+    "variant_hashes": {
+      "distinct_hashes": 2,
+      "distinct_params_hashes": 2,
+      "hashes": [
+        "fbc74da60788b4b39b3f5a416f628aab7e2304fc95ed181c0500f56b31ee4692",
+        "69cfe1f2847f4e3fc0e3d7164926e9668dd1654e8abfadb075167a7a0c9092c0"
+      ],
+      "params_hashes": [
+        "7240824b0c57772accc089140861f073869695ba053bc8fc13b7b634e4d3fedd",
+        "cca23e3a8e078090167181a267a78eeae53fd6e7cfc0bc5ad5da66dc57ad33b9"
+      ]
+    },
+    "variant_hashes": {
+      "distinct_hashes": 2,
+      "distinct_params_hashes": 2,
+      "hashes": [
+        "fbc74da60788b4b39b3f5a416f628aab7e2304fc95ed181c0500f56b31ee4692",
+        "69cfe1f2847f4e3fc0e3d7164926e9668dd1654e8abfadb075167a7a0c9092c0"
+      ],
+      "params_hashes": [
+        "7240824b0c57772accc089140861f073869695ba053bc8fc13b7b634e4d3fedd",
+        "cca23e3a8e078090167181a267a78eeae53fd6e7cfc0bc5ad5da66dc57ad33b9"
+      ]
+    }
+  },
+  "provenance": {
+    "definition_id": "friction-memory",
+    "extensions": [
+      {
+        "id": "asm.seat_shift",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.preload",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.contact_eval",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.friction",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "asm.contact",
+        "version": "1.0"
+      }
+    ],
+    "hash": "c6ca1957cc36182910f09bd97df48c8004f950389e60d0e15cf8b934301eefbb",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261024,
+    "space_id": "friction-memory",
+    "step_sequence": [
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.30000000000000004,
+        "target": "contact_01",
+        "quantity": "friction_coeff",
+        "mode": "pair",
+        "value": 0.3,
+        "threshold": 0.3,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "mu_not_over_design",
+        "parameters": {
+          "threshold": {
+            "value": 0.3,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "friction_coeff@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.3
+              },
+              {
+                "time": 0.2,
+                "value": 0.3
+              },
+              {
+                "time": 0.30000000000000004,
+                "value": 0.3
+              }
+            ],
+            "count": 3
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "slip_within_budget"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.30000000000000004,
+        "target": "contact_02",
+        "quantity": "friction_coeff",
+        "mode": "pair",
+        "value": 0.3,
+        "threshold": 0.3,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "mu_not_over_design",
+        "parameters": {
+          "threshold": {
+            "value": 0.3,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "friction_coeff@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.3
+              },
+              {
+                "time": 0.2,
+                "value": 0.3
+              },
+              {
+                "time": 0.30000000000000004,
+                "value": 0.3
+              }
+            ],
+            "count": 3
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "slip_within_budget"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.30000000000000004,
+        "target": "contact_03",
+        "quantity": "friction_coeff",
+        "mode": "pair",
+        "value": 0.3,
+        "threshold": 0.3,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "mu_not_over_design",
+        "parameters": {
+          "threshold": {
+            "value": 0.3,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "friction_coeff@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.3
+              },
+              {
+                "time": 0.2,
+                "value": 0.3
+              },
+              {
+                "time": 0.30000000000000004,
+                "value": 0.3
+              }
+            ],
+            "count": 3
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "slip_within_budget"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "friction-memory",
+  "status": "normal",
+  "step": 3,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 450,
+      "steps": 3,
+      "time": 0.30000000000000004,
+      "wall_seconds": 0.005285
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 3
+    },
+    "conclusion_counts_by_criterion": {
+      "mu_not_over_design": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 3
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 3
+  },
+  "time": 0.30000000000000004
+}

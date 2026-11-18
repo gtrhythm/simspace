@@ -3,12 +3,12 @@
 //! 用法:
 //!
 //! ```text
-//! simspace-kernel --request <file.json> --envelope
+//! simspace-kernel --request <file.json> --envelope [--registry <dir>]
 //! ```
 //!
 //! 退出码就是四态:0 成立 · 1 不成立 · 2 非法定义 · 3 预算耗尽(判不了)· 4 崩溃。
 //!
-//! 依据:ADR-0040(内核 = Rust;扩展边界 = 稳定 C ABI)·
+//! 依据:ADR-0040(内核 = Rust;扩展边界 = 稳定 C ABI)· ADR-0043(外部扩展的装载面)·
 //! [`../../conformance/envelope.md`](../../conformance/envelope.md)(信封契约)。
 //!
 //! ⚠ 本文件是**薄壳**:只做参数解析 + 调 [`simspace_kernel::envelope::run_request`] + 退出码。
@@ -20,6 +20,7 @@ use simspace_kernel::{envelope, ext, json};
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     let mut request_path: Option<String> = None;
+    let mut registry_dir: Option<String> = None;
     let mut machine_readable = false;
     let mut index = 1;
     while index < args.len() {
@@ -32,13 +33,21 @@ fn main() -> ExitCode {
                 }
                 request_path = Some(args[index].clone());
             }
+            "--registry" => {
+                index += 1;
+                if index >= args.len() {
+                    eprintln!("--registry 需要一个目录路径");
+                    return ExitCode::from(2);
+                }
+                registry_dir = Some(args[index].clone());
+            }
             "--envelope" => machine_readable = true,
             "--version" => {
                 println!("simspace-kernel {} (abi {})", env!("CARGO_PKG_VERSION"), ext::SIMSPACE_ABI_VERSION);
                 return ExitCode::SUCCESS;
             }
             "--help" | "-h" => {
-                println!("用法:simspace-kernel --request <file.json> [--envelope]");
+                println!("用法:simspace-kernel --request <file.json> [--envelope] [--registry <目录>]");
                 return ExitCode::SUCCESS;
             }
             other => {
@@ -52,7 +61,7 @@ fn main() -> ExitCode {
     let path = match request_path {
         Some(path) => path,
         None => {
-            eprintln!("用法:simspace-kernel --request <file.json> [--envelope]");
+            eprintln!("用法:simspace-kernel --request <file.json> [--envelope] [--registry <目录>]");
             return ExitCode::from(2);
         }
     };
@@ -71,7 +80,27 @@ fn main() -> ExitCode {
         }
     };
 
-    let envelope = envelope::run_request(&request);
+    // ★ `--registry`:**纯增** —— 内核自带的注册项一个不少,外部扩展追加(ADR-0043)。
+    //   不给 `--registry` ⇒ 用内核自带的那份 ⇒ **信封与改前逐字节相同**。
+    let envelope = match registry_dir {
+        None => envelope::run_request(&request),
+        Some(dir) => {
+            let (registry, loaded) =
+                match simspace_kernel::registry::build_registry_with_externals(std::path::Path::new(
+                    &dir,
+                )) {
+                    Ok(pair) => pair,
+                    Err(err) => {
+                        eprintln!("装不了外部扩展:{}", err);
+                        return ExitCode::from(2);
+                    }
+                };
+            let mut envelope = envelope::run_request_with(&request, &registry);
+            // 装了哪些外部扩展 ⇒ 进信封的 `probes`(**可复核**:证据里看得见是谁跑的)。
+            envelope::attach_external_extensions(&mut envelope, &loaded);
+            envelope
+        }
+    };
     let exit_code = envelope
         .get("exit_code")
         .and_then(|v| v.as_i64())

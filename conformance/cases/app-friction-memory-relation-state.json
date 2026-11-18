@@ -1,0 +1,1107 @@
+{
+  "id": "app-friction-memory-relation-state",
+  "title": "**应用场景**:带记忆的摩擦 —— 累计滑移是**关系级**状态(归属键 = 成员对);逐副一条记录,状态归属在产物里可见",
+  "covers": {
+    "invariant": [
+      7,
+      8
+    ],
+    "promise": [
+      3
+    ]
+  },
+  "request": {
+    "space_id": "friction-memory",
+    "definition": {
+      "members": [
+        {
+          "id": "shoe_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shoe",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.1,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_01",
+                  "wheel_01"
+                ],
+                "id": "contact_01"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "wheel_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "wheel",
+            "bolt"
+          ],
+          "bounds": {
+            "center": [
+              0.1,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "shoe_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shoe",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_02",
+                  "wheel_02"
+                ],
+                "id": "contact_02"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "wheel_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "wheel",
+            "bolt"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "shoe_03",
+          "pose": {
+            "position": [
+              0.30000000000000004,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shoe",
+            "plate"
+          ],
+          "bounds": {
+            "center": [
+              0.30000000000000004,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            },
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            },
+            "contact_state": {
+              "dim": null,
+              "value": 0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            },
+            "contact_area": {
+              "dim": "m^2",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            },
+            "normal_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            },
+            "friction_coeff": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            },
+            "slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shoe_03",
+                  "wheel_03"
+                ],
+                "id": "contact_03"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "wheel_03",
+          "pose": {
+            "position": [
+              0.30000000000000004,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "wheel",
+            "bolt"
+          ],
+          "bounds": {
+            "center": [
+              0.30000000000000004,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 500000.0,
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            },
+            "part_role": {
+              "dim": null,
+              "value": "bolt",
+              "source": {
+                "id": "friction.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "seat_shift",
+          "impl": {
+            "id": "asm.seat_shift",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "stiffness",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "preload",
+          "impl": {
+            "id": "asm.preload",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "nominal_gap",
+              "mode": "pair"
+            },
+            {
+              "name": "stiffness",
+              "mode": "member"
+            },
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "step_req": {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.01,
+            "reason": "预紧需要更细的子步"
+          },
+          "failure_policy": "abort"
+        },
+        {
+          "id": "contact_eval",
+          "impl": {
+            "id": "asm.contact_eval",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_limit",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "contact_state",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_area",
+              "mode": "pair"
+            },
+            {
+              "name": "normal_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "friction",
+          "impl": {
+            "id": "asm.friction",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "contact_state",
+              "mode": "pair"
+            },
+            {
+              "name": "target_friction",
+              "mode": "pair"
+            },
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "friction_coeff",
+              "mode": "pair"
+            },
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "shoe_01",
+              "wheel_01"
+            ],
+            "id": "contact_01"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "shoe_01",
+              "wheel_01"
+            ],
+            "id": "contact_01"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "shoe_01",
+              "wheel_01"
+            ],
+            "id": "contact_01"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "shoe_01",
+              "wheel_01"
+            ],
+            "id": "contact_01"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "shoe_01",
+              "wheel_01"
+            ],
+            "id": "contact_01"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "shoe_02",
+              "wheel_02"
+            ],
+            "id": "contact_02"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "shoe_02",
+              "wheel_02"
+            ],
+            "id": "contact_02"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "shoe_02",
+              "wheel_02"
+            ],
+            "id": "contact_02"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "shoe_02",
+              "wheel_02"
+            ],
+            "id": "contact_02"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "shoe_02",
+              "wheel_02"
+            ],
+            "id": "contact_02"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "shoe_03",
+              "wheel_03"
+            ],
+            "id": "contact_03"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tolerance",
+          "owner": {
+            "pair": [
+              "shoe_03",
+              "wheel_03"
+            ],
+            "id": "contact_03"
+          },
+          "dim": "m",
+          "value": 0.0005,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "target_friction",
+          "owner": {
+            "pair": [
+              "shoe_03",
+              "wheel_03"
+            ],
+            "id": "contact_03"
+          },
+          "dim": null,
+          "value": 0.3,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "contact_limit",
+          "owner": {
+            "pair": [
+              "shoe_03",
+              "wheel_03"
+            ],
+            "id": "contact_03"
+          },
+          "dim": "m",
+          "value": 0.001,
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "material",
+          "owner": {
+            "pair": [
+              "shoe_03",
+              "wheel_03"
+            ],
+            "id": "contact_03"
+          },
+          "dim": null,
+          "value": "steel",
+          "source": {
+            "id": "friction.scenario",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "mu_not_over_design",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "friction_coeff",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "max",
+          "params": {
+            "threshold": {
+              "value": 0.3,
+              "dim": null
+            }
+          }
+        },
+        {
+          "id": "slip_within_budget",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "slip",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.0001,
+              "dim": "m"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "friction_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261024,
+        "parallel": {
+          "units": 1
+        },
+        "contact": {
+          "impl": {
+            "id": "asm.contact",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "contact_limit",
+              "mode": "pair"
+            }
+          ]
+        }
+      }
+    },
+    "steps": 3,
+    "judge": {
+      "criterion": "slip_within_budget",
+      "targets": "all_pairs"
+    },
+    "probes": [
+      "state_records"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 3,
+    "record_slots": [
+      "conclusion",
+      "dependency",
+      "uncovered",
+      "witness"
+    ],
+    "conclusion_counts": {
+      "成立": 3,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "contact_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "slip",
+          "mode": "pair",
+          "value": 0.00003000000000000001,
+          "threshold": 0.0001,
+          "margin": 0.00007,
+          "margin_saturated": false,
+          "dimension": "m"
+        },
+        "dependency": {
+          "window": {
+            "slip@pair": {
+              "count": 1
+            }
+          }
+        }
+      }
+    ],
+    "probes": {
+      "state_records": [
+        {
+          "key": "slip@shoe_01+wheel_01",
+          "name": "slip",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "contact_01",
+          "value": 0.00003000000000000001
+        }
+      ]
+    }
+  }
+}

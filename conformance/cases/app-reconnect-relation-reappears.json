@@ -1,0 +1,424 @@
+{
+  "id": "app-reconnect-relation-reappears",
+  "title": "**应用场景**:拓扑重连 —— 关系**消失之后又重新出现**;重新出现是**运行期事实**,不需要新词汇",
+  "covers": {
+    "invariant": [
+      7,
+      10
+    ],
+    "promise": [
+      6
+    ]
+  },
+  "request": {
+    "space_id": "reconnect",
+    "definition": {
+      "members": [
+        {
+          "id": "gripper_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "gripper"
+          ],
+          "bounds": {
+            "center": [
+              0.1,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "connected": {
+              "dim": null,
+              "value": 1,
+              "owner": {
+                "pair": [
+                  "gripper_01",
+                  "part_01"
+                ],
+                "id": "grip_01"
+              }
+            },
+            "held": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "gripper_01",
+                  "part_01"
+                ],
+                "id": "grip_01"
+              }
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "gripper",
+              "source": {
+                "id": "reconnect.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "part_01",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "part"
+          ],
+          "bounds": {
+            "center": [
+              0.1,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {},
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "part",
+              "source": {
+                "id": "reconnect.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "gripper_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "gripper"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.0
+            ],
+            "radius": 0.02
+          },
+          "vars": {
+            "connected": {
+              "dim": null,
+              "value": 1,
+              "owner": {
+                "pair": [
+                  "gripper_02",
+                  "part_02"
+                ],
+                "id": "grip_02"
+              }
+            },
+            "held": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "gripper_02",
+                  "part_02"
+                ],
+                "id": "grip_02"
+              }
+            }
+          },
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "gripper",
+              "source": {
+                "id": "reconnect.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "part_02",
+          "pose": {
+            "position": [
+              0.2,
+              0.0,
+              0.01
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "part"
+          ],
+          "bounds": {
+            "center": [
+              0.2,
+              0.0,
+              0.01
+            ],
+            "radius": 0.01
+          },
+          "vars": {},
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "part",
+              "source": {
+                "id": "reconnect.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "grip",
+          "impl": {
+            "id": "conf.toggle",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "connected",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "hold",
+          "impl": {
+            "id": "conf.setter",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "eq",
+              "read": {
+                "name": "connected",
+                "mode": "pair"
+              },
+              "value": 1
+            }
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "held",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [],
+      "criteria": [
+        {
+          "id": "relation_released",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "connected",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "full"
+          },
+          "agg": "min",
+          "params": {
+            "threshold": {
+              "value": 0.0,
+              "dim": null
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "reconnect_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 8
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261024,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 3,
+    "judge": {
+      "criterion": "relation_released",
+      "targets": "all_pairs"
+    },
+    "probes": [
+      "state_records"
+    ]
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 2,
+    "conclusion_counts": {
+      "成立": 2,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "execution_order_functions": [
+      "grip",
+      "hold"
+    ],
+    "execution_order_length": 10,
+    "execution_order": [
+      {
+        "function": "grip",
+        "target": "grip_01"
+      },
+      {
+        "function": "grip",
+        "target": "grip_02"
+      },
+      {
+        "function": "hold",
+        "target": "grip_01"
+      },
+      {
+        "function": "hold",
+        "target": "grip_02"
+      },
+      {
+        "function": "grip",
+        "target": "grip_01"
+      },
+      {
+        "function": "grip",
+        "target": "grip_02"
+      },
+      {
+        "function": "grip",
+        "target": "grip_01"
+      },
+      {
+        "function": "grip",
+        "target": "grip_02"
+      },
+      {
+        "function": "hold",
+        "target": "grip_01"
+      },
+      {
+        "function": "hold",
+        "target": "grip_02"
+      }
+    ],
+    "records": [
+      {
+        "key": "grip_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "connected",
+          "mode": "pair"
+        },
+        "dependency": {
+          "window": {
+            "connected@pair": {
+              "count": 3
+            }
+          }
+        }
+      }
+    ],
+    "probes": {
+      "state_records": [
+        {
+          "key": "connected@gripper_01+part_01",
+          "name": "connected",
+          "mode": "pair",
+          "owner_kind": "pair",
+          "target_id": "grip_01"
+        }
+      ]
+    }
+  }
+}

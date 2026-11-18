@@ -1,0 +1,515 @@
+{
+  "id": "app-formula-swap-implementation",
+  "title": "**换实现只改 `impl.id` 一行** ⇒ 见证点随之改变(信封 `provenance.extensions` 看得出用的是哪个实现)",
+  "covers": {
+    "invariant": [
+      4,
+      15
+    ]
+  },
+  "request": {
+    "space_id": "formula-swap",
+    "definition": {
+      "members": [
+        {
+          "id": "flow_in",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "lane"
+          ],
+          "vars": {
+            "filter_dp": {
+              "dim": "Pa",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "flow_in",
+                  "flow_out"
+                ],
+                "id": "lane_01"
+              }
+            },
+            "fan_free_flow": {
+              "dim": "m^3/s",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "flow_in",
+                  "flow_out"
+                ],
+                "id": "lane_01"
+              }
+            },
+            "region_dp": {
+              "dim": "Pa",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "flow_in",
+                  "flow_out"
+                ],
+                "id": "lane_01"
+              }
+            }
+          },
+          "attrs": {}
+        },
+        {
+          "id": "flow_out",
+          "pose": {
+            "position": [
+              0.1,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "lane"
+          ],
+          "vars": {},
+          "attrs": {}
+        }
+      ],
+      "functions": [
+        {
+          "id": "filter_dp_law",
+          "impl": {
+            "id": "conf.formula_rounded",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "face_velocity",
+              "mode": "pair"
+            },
+            {
+              "name": "v_ref",
+              "mode": "pair"
+            },
+            {
+              "name": "filter_k",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "filter_dp",
+              "mode": "pair"
+            }
+          ],
+          "params": {
+            "formula": "k * (v / v_ref) ^ n",
+            "constants": {
+              "n": {
+                "value": 1.7,
+                "dim": null
+              }
+            },
+            "inputs": {
+              "v": {
+                "quantity": "face_velocity",
+                "mode": "pair",
+                "dim": "m/s"
+              },
+              "v_ref": {
+                "quantity": "v_ref",
+                "mode": "pair",
+                "dim": "m/s"
+              },
+              "k": {
+                "quantity": "filter_k",
+                "mode": "pair",
+                "dim": "Pa"
+              }
+            },
+            "output": {
+              "quantity": "filter_dp",
+              "mode": "pair",
+              "dim": "Pa"
+            }
+          },
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "fan_free_flow_law",
+          "impl": {
+            "id": "conf.formula",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "u_tip",
+              "mode": "pair"
+            },
+            {
+              "name": "blade_area",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "fan_free_flow",
+              "mode": "pair"
+            }
+          ],
+          "params": {
+            "formula": "phi * u_tip * A",
+            "constants": {
+              "phi": {
+                "value": 0.35,
+                "dim": null
+              }
+            },
+            "inputs": {
+              "u_tip": {
+                "quantity": "u_tip",
+                "mode": "pair",
+                "dim": "m/s"
+              },
+              "A": {
+                "quantity": "blade_area",
+                "mode": "pair",
+                "dim": "m^2"
+              }
+            },
+            "output": {
+              "quantity": "fan_free_flow",
+              "mode": "pair",
+              "dim": "m^3/s"
+            }
+          },
+          "time_scope": "always",
+          "failure_policy": "abort"
+        },
+        {
+          "id": "region_dp_law",
+          "impl": {
+            "id": "conf.formula",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "filter_dp",
+              "mode": "pair"
+            },
+            {
+              "name": "face_velocity",
+              "mode": "pair"
+            },
+            {
+              "name": "rho",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "region_dp",
+              "mode": "pair"
+            }
+          ],
+          "params": {
+            "formula": "filter_dp + zeta * 0.5 * rho * v * v",
+            "constants": {
+              "zeta": {
+                "value": 1.2,
+                "dim": null
+              }
+            },
+            "inputs": {
+              "filter_dp": {
+                "quantity": "filter_dp",
+                "mode": "pair",
+                "dim": "Pa"
+              },
+              "rho": {
+                "quantity": "rho",
+                "mode": "pair",
+                "dim": "kg/m^3"
+              },
+              "v": {
+                "quantity": "face_velocity",
+                "mode": "pair",
+                "dim": "m/s"
+              }
+            },
+            "output": {
+              "quantity": "region_dp",
+              "mode": "pair",
+              "dim": "Pa"
+            }
+          },
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "face_velocity",
+          "owner": {
+            "pair": [
+              "flow_in",
+              "flow_out"
+            ],
+            "id": "lane_01"
+          },
+          "dim": "m/s",
+          "value": 0.9,
+          "source": {
+            "id": "formula.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "v_ref",
+          "owner": {
+            "pair": [
+              "flow_in",
+              "flow_out"
+            ],
+            "id": "lane_01"
+          },
+          "dim": "m/s",
+          "value": 0.6,
+          "source": {
+            "id": "formula.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "filter_k",
+          "owner": {
+            "pair": [
+              "flow_in",
+              "flow_out"
+            ],
+            "id": "lane_01"
+          },
+          "dim": "Pa",
+          "value": 30.0,
+          "source": {
+            "id": "formula.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "u_tip",
+          "owner": {
+            "pair": [
+              "flow_in",
+              "flow_out"
+            ],
+            "id": "lane_01"
+          },
+          "dim": "m/s",
+          "value": 12.0,
+          "source": {
+            "id": "formula.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "blade_area",
+          "owner": {
+            "pair": [
+              "flow_in",
+              "flow_out"
+            ],
+            "id": "lane_01"
+          },
+          "dim": "m^2",
+          "value": 0.01,
+          "source": {
+            "id": "formula.scenario",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "rho",
+          "owner": {
+            "pair": [
+              "flow_in",
+              "flow_out"
+            ],
+            "id": "lane_01"
+          },
+          "dim": "kg/m^3",
+          "value": 1.2,
+          "source": {
+            "id": "formula.scenario",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "filter_dp_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "filter_dp",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 100.0,
+              "dim": "Pa"
+            }
+          }
+        },
+        {
+          "id": "fan_free_flow_ok",
+          "impl": {
+            "id": "conf.min_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "fan_free_flow",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.01,
+              "dim": "m^3/s"
+            }
+          }
+        },
+        {
+          "id": "region_dp_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "region_dp",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 100.0,
+              "dim": "Pa"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "formula_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261101,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "filter_dp_ok",
+      "targets": "all_pairs"
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "lane_01",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "filter_dp",
+          "mode": "pair",
+          "value": 59.769,
+          "threshold": 100.0,
+          "margin": 40.231,
+          "margin_saturated": false,
+          "dimension": "Pa"
+        }
+      }
+    ]
+  }
+}

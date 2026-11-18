@@ -428,6 +428,15 @@ fn run_kernel(binary: &Path, request: &Json) -> Result<Json, String> {
             String::from_utf8_lossy(&output.stderr).trim()
         ));
     }
+    // **常设机制检查**(ADR-0041 §3):信封**永远是合法 JSON** ——
+    // 裸的 `NaN` / `Infinity` 不是合法 JSON ⇒ 见到就直接报错。
+    // 这是**机制保证**,不是"我们记得检查"。
+    if let Some(token) = scan_non_finite_literal(&stdout) {
+        return Err(format!(
+            "信封里有裸的非有限值字面量({}):JSON 不合法(ADR-0041)",
+            token
+        ));
+    }
     let envelope = json::parse(&stdout).map_err(|err| format!("内核输出不是合法 JSON:{}", err))?;
     if let Some(code) = envelope.get("exit_code").and_then(|v| v.as_i64()) {
         let actual = output.status.code().unwrap_or(-1) as i64;
@@ -442,6 +451,36 @@ fn run_kernel(binary: &Path, request: &Json) -> Result<Json, String> {
 }
 
 // ---- 快照层(逐字段的金标) ----------------------------------------------------
+
+/// **常设检查**:JSON 文本里出现**裸的** `NaN` / `Infinity` ⇒ 信封不合法。
+///
+/// 裸字面量不是合法 JSON ⇒ 解析器读不回来 ⇒ 这份信封**没有价值**。
+/// 扫描时**跳过字符串字面量**(字符串里写着 "NaN" 是合法的)。
+fn scan_non_finite_literal(text: &str) -> Option<String> {
+    let bytes = text.as_bytes();
+    let mut index = 0usize;
+    while index < bytes.len() {
+        match bytes[index] {
+            b'"' => {
+                index += 1;
+                while index < bytes.len() {
+                    match bytes[index] {
+                        b'\\' => index += 2,
+                        b'"' => {
+                            index += 1;
+                            break;
+                        }
+                        _ => index += 1,
+                    }
+                }
+            }
+            b'N' if text[index..].starts_with("NaN") => return Some("NaN".to_string()),
+            b'I' if text[index..].starts_with("Infinity") => return Some("Infinity".to_string()),
+            _ => index += 1,
+        }
+    }
+    None
+}
 
 /// 快照文件路径:`<目录>/<用例 id>.json`。
 fn snapshot_path(snapshots_dir: &Path, case_id: &str) -> PathBuf {

@@ -1,0 +1,239 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "fan_free_flow_law",
+        "targets": [
+          "lane_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "filter_dp_law",
+        "targets": [
+          "lane_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "region_dp_law",
+        "targets": [
+          "lane_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "fan_free_flow_law",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "filter_dp_law",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "region_dp_law",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "filter_dp_ok",
+        "target": "lane_01",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "fan_free_flow_law",
+      "target": "lane_01"
+    },
+    {
+      "function": "filter_dp_law",
+      "target": "lane_01"
+    },
+    {
+      "function": "region_dp_law",
+      "target": "lane_01"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {},
+  "provenance": {
+    "definition_id": "formula-swap",
+    "extensions": [
+      {
+        "id": "conf.formula_rounded",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.formula",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.min_criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "4d68d70b4ddaa2b5bda109b1af2f7f39572ceb2bc1918cd5d3692df07e8405ff",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261101,
+    "space_id": "formula-swap",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "lane_01",
+        "quantity": "filter_dp",
+        "mode": "pair",
+        "value": 59.769,
+        "threshold": 100.0,
+        "margin": 40.231,
+        "margin_saturated": false,
+        "dimension": "Pa"
+      },
+      "dependency": {
+        "definition": "filter_dp_ok",
+        "parameters": {
+          "threshold": {
+            "value": 100.0,
+            "dim": "Pa"
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "filter_dp@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 59.769
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "fan_free_flow_ok",
+          "region_dp_ok"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "formula-swap",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 3,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.001034
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "filter_dp_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 2
+  },
+  "time": 0.1
+}

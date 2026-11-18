@@ -106,6 +106,68 @@ impl Dimension {
         self.exponents == other.exponents
     }
 
+    /// **同一个单位**(指数向量相同 **且** 比例相同):m 与 mm **不是**同一个单位。
+    ///
+    /// 公式的输入声明用这个判据(比 [`compatible_with`](Self::compatible_with) 严):
+    /// 值是按**声明的单位**解释的 ⇒ 比例不同就会差一个 10^k。
+    pub fn same_unit_as(&self, other: &Dimension) -> bool {
+        self.compatible_with(other) && self.scale == other.scale
+    }
+
+    /// 量纲相乘(指数相加 · 比例相乘)。
+    pub fn multiply(&self, other: &Dimension) -> Dimension {
+        Dimension {
+            exponents: merge_exponents(&self.exponents, &other.exponents, 1),
+            scale: self.scale * other.scale,
+            text: format!("({})·({})", self.text, other.text),
+        }
+    }
+
+    /// 量纲相除(指数相减 · 比例相除)。
+    pub fn divide(&self, other: &Dimension) -> Dimension {
+        Dimension {
+            exponents: merge_exponents(&self.exponents, &other.exponents, -1),
+            scale: self.scale / other.scale,
+            text: format!("({})/({})", self.text, other.text),
+        }
+    }
+
+    /// 量纲的整数次幂(指数相乘 · 比例相乘)。
+    pub fn power(&self, exponent: i32) -> Dimension {
+        Dimension {
+            exponents: self
+                .exponents
+                .iter()
+                .map(|(name, value)| (name.clone(), value * exponent))
+                .collect(),
+            scale: self.scale.powi(exponent),
+            text: format!("({})^{}", self.text, exponent),
+        }
+    }
+
+    /// 这个量纲是不是**无量纲**。
+    pub fn is_dimensionless(&self) -> bool {
+        self.exponents.is_empty()
+    }
+
+    /// 量纲的**平方根**(指数取半)。
+    ///
+    /// 指数必须是**偶数**(否则开不出量纲)⇒ 失败返回 `Err`。
+    pub fn root(&self) -> Result<Dimension, String> {
+        if self.exponents.iter().any(|(_, exponent)| exponent % 2 != 0) {
+            return Err(format!("{} 开不了方(指数不是偶数)", self.text));
+        }
+        Ok(Dimension {
+            exponents: self
+                .exponents
+                .iter()
+                .map(|(name, exponent)| (name.clone(), exponent / 2))
+                .collect(),
+            scale: self.scale.sqrt(),
+            text: format!("√({})", self.text),
+        })
+    }
+
     pub fn to_base(&self, value: f64) -> f64 {
         value * self.scale
     }
@@ -142,6 +204,34 @@ pub fn dimension_text(dim: Option<&Dimension>) -> String {
         Some(d) => d.text().to_string(),
         None => UNDECLARED_DIMENSION.to_string(),
     }
+}
+
+/// 两个指数向量按 `sign` 合并(`+1` 相加 · `-1` 相减)。
+fn merge_exponents(
+    left: &[(String, i32)],
+    right: &[(String, i32)],
+    sign: i32,
+) -> Vec<(String, i32)> {
+    let mut merged: Vec<(String, i32)> = Vec::with_capacity(left.len() + right.len());
+    let mut push = |name: &str, value: i32| {
+        if value == 0 {
+            return;
+        }
+        match merged.iter_mut().find(|(existing, _)| existing == name) {
+            Some(entry) => entry.1 += value,
+            None => merged.push((name.to_string(), value)),
+        }
+    };
+    for (name, value) in left {
+        push(name, *value);
+    }
+    for (name, value) in right {
+        push(name, sign * *value);
+    }
+    // 指数归零的项要**去掉**(否则 `m/s ÷ m/s` 会留下 [m:0, s:0] ⇒ 不算"无量纲")
+    merged.retain(|(_, value)| *value != 0);
+    merged.sort_by(|a, b| a.0.cmp(&b.0));
+    merged
 }
 
 fn split_power(factor: &str) -> Result<(String, i32), String> {
@@ -270,6 +360,20 @@ pub fn py_repr_str(text: &str) -> String {
 }
 
 // ---- 值的编码 ---------------------------------------------------------------
+
+/// **非有限值的文本**(ADR-0041 数值域契约):`NaN` / `Infinity` / `-Infinity`。
+///
+/// ⚠ 必须是**字符串**而不是裸字面量 —— 裸的 `NaN` / `Infinity` **不是合法 JSON**
+/// ⇒ 让整份信封读不回来(ADR-0041 §3)。
+pub fn non_finite_text(value: f64) -> &'static str {
+    if value.is_nan() {
+        "NaN"
+    } else if value > 0.0 {
+        "Infinity"
+    } else {
+        "-Infinity"
+    }
+}
 
 /// 状态里存的值。**与 Python 参考实现一一对应**。
 #[derive(Clone, Debug, PartialEq)]

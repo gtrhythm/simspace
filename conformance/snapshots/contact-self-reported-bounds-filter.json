@@ -79,6 +79,7 @@
   "probes": {
     "contacts": {
       "candidates": 0,
+      "candidates_skipped": 0,
       "established": [],
       "lost": [],
       "pairs": [],
@@ -141,7 +142,7 @@
       "extension_calls": 3,
       "steps": 1,
       "time": 0.1,
-      "wall_seconds": 0.00039
+      "wall_seconds": 0.000399
     },
     "conclusion_counts": {
       "不成立": 0,

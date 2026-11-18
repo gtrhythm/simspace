@@ -1,0 +1,235 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "setter",
+        "targets": [
+          "m0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "setter",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "setter",
+        "targets": [
+          "m0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "setter",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "criterion": "slot_ok",
+        "target": "m0",
+        "conclusion": "判不了"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "setter",
+      "target": "m0"
+    },
+    {
+      "function": "setter",
+      "target": "m0"
+    }
+  ],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {
+    "definition_id": "space",
+    "extensions": [
+      {
+        "id": "conf.setter",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "033bc07bdeff30bc8f400316339abb75d98d91209cf67725ba68f1b114c5537b",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 1,
+    "space_id": "space",
+    "step_sequence": [
+      0.1,
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.2,
+        "target": "m0",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "slot_ok",
+        "parameters": {
+          "threshold": {
+            "value": 1.0,
+            "dim": "m"
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [
+          "窗口里有非有限值:big@member@m0 ⇒ 判不了"
+        ],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "space",
+  "status": "invalid",
+  "step": 2,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 2,
+      "steps": 2,
+      "time": 0.2,
+      "wall_seconds": 0.000444
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 1,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {
+      "slot_ok": {
+        "不成立": 0,
+        "判不了": 1,
+        "成立": 0
+      }
+    },
+    "degradations": [],
+    "failure_classes": {
+      "definition/NON_FINITE_HISTORY": 1
+    },
+    "failures": [
+      {
+        "category": "definition",
+        "code": "NON_FINITE_HISTORY",
+        "location": "criteria/slot_ok",
+        "reason": "判据的窗口里有非有限值:big@member@m0 聚合结果不是有限数:Infinity",
+        "witness": {
+          "quantity": "big@member",
+          "owner": "m0",
+          "value": "Infinity",
+          "agg": "mean"
+        },
+        "suggestion": "数值故障不是『不成立』:先修好写这个量的扩展,再重判",
+        "detail": {
+          "criterion": "slot_ok",
+          "quantity": "big@member",
+          "owner": "m0",
+          "agg": "mean"
+        }
+      }
+    ],
+    "next_hint": "有 1 条判不了:先看第四槽的未覆盖声明",
+    "status": "invalid",
+    "uncovered_count": 1
+  },
+  "time": 0.2
+}

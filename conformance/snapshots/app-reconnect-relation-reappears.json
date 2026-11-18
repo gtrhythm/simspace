@@ -1,0 +1,466 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "grip",
+        "targets": [
+          "grip_01",
+          "grip_02"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "hold",
+        "targets": [
+          "grip_01",
+          "grip_02"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "grip",
+        "count": 2
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "hold",
+        "count": 2
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "grip",
+        "targets": [
+          "grip_01",
+          "grip_02"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "grip",
+        "count": 2
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "grip",
+        "targets": [
+          "grip_01",
+          "grip_02"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "hold",
+        "targets": [
+          "grip_01",
+          "grip_02"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "grip",
+        "count": 2
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "hold",
+        "count": 2
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "criterion": "relation_released",
+        "target": "grip_01",
+        "conclusion": "成立"
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "criterion": "relation_released",
+        "target": "grip_02",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "grip",
+      "target": "grip_01"
+    },
+    {
+      "function": "grip",
+      "target": "grip_02"
+    },
+    {
+      "function": "hold",
+      "target": "grip_01"
+    },
+    {
+      "function": "hold",
+      "target": "grip_02"
+    },
+    {
+      "function": "grip",
+      "target": "grip_01"
+    },
+    {
+      "function": "grip",
+      "target": "grip_02"
+    },
+    {
+      "function": "grip",
+      "target": "grip_01"
+    },
+    {
+      "function": "grip",
+      "target": "grip_02"
+    },
+    {
+      "function": "hold",
+      "target": "grip_01"
+    },
+    {
+      "function": "hold",
+      "target": "grip_02"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {
+    "state_records": [
+      {
+        "owner": "gripper_01+part_01",
+        "owner_kind": "pair",
+        "target_id": "grip_01",
+        "name": "connected",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "gripper_01+part_01",
+        "owner_kind": "pair",
+        "target_id": "grip_01",
+        "name": "held",
+        "mode": "pair",
+        "value": 1.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "gripper_02+part_02",
+        "owner_kind": "pair",
+        "target_id": "grip_02",
+        "name": "connected",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "gripper_02+part_02",
+        "owner_kind": "pair",
+        "target_id": "grip_02",
+        "name": "held",
+        "mode": "pair",
+        "value": 1.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      }
+    ]
+  },
+  "provenance": {
+    "definition_id": "reconnect",
+    "extensions": [
+      {
+        "id": "conf.toggle",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.setter",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "a3210782991a56475a12239582bd982e71a1e2c445770a44e5ab080c22ca692a",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 20261024,
+    "space_id": "reconnect",
+    "step_sequence": [
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.30000000000000004,
+        "target": "grip_01",
+        "quantity": "connected",
+        "mode": "pair",
+        "value": 0.0,
+        "threshold": 0.0,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "relation_released",
+        "parameters": {
+          "threshold": {
+            "value": 0.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "connected@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.0
+              },
+              {
+                "time": 0.2,
+                "value": 1.0
+              },
+              {
+                "time": 0.30000000000000004,
+                "value": 0.0
+              }
+            ],
+            "count": 3
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    },
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.30000000000000004,
+        "target": "grip_02",
+        "quantity": "connected",
+        "mode": "pair",
+        "value": 0.0,
+        "threshold": 0.0,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "relation_released",
+        "parameters": {
+          "threshold": {
+            "value": 0.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "connected@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.0
+              },
+              {
+                "time": 0.2,
+                "value": 1.0
+              },
+              {
+                "time": 0.30000000000000004,
+                "value": 0.0
+              }
+            ],
+            "count": 3
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "reconnect",
+  "status": "normal",
+  "step": 3,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 10,
+      "steps": 3,
+      "time": 0.30000000000000004,
+      "wall_seconds": 0.00083
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 2
+    },
+    "conclusion_counts_by_criterion": {
+      "relation_released": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 2
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.30000000000000004
+}

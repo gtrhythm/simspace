@@ -47,7 +47,7 @@ simspace/
 ## 容器(保留,可用)
 
 ```bash
-cd /data/wyc/for_docker/simspace
+cd $PROJECT_ROOT/projects/simspace
 ./manage.sh build && ./manage.sh up && ./manage.sh status
 ./manage.sh logs
 ```
@@ -71,7 +71,7 @@ cd /data/wyc/for_docker/simspace
 
 | | |
 |---|---|
-| 提示词 | [`prompts/design/turing-complete-design.md`](prompts/design/turing-complete-design.md)(整段投喂给新 session) |
+| 提示词 | [`prompts/archive/turing-complete-design.md`](prompts/archive/turing-complete-design.md)(已归档:旧框架的提示词,**已作废** —— ADR-0033 被 0034 取代) |
 | 输入 | `docs/REQUIREMENTS.md` + `docs/CASES.md`(**不读 `docs/archive/`**) |
 | 过程 | P0 需求对齐 → P1 设计 → **P2 逐条压 43 条主案例** → P3 扩展 → P4 收口 |
 | 输出 | `docs/design/`(草图 + 决策表 + 案例矩阵 + 术语表)+ 一条新 ADR |

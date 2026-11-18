@@ -1,0 +1,258 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "coupling",
+        "targets": [
+          "body_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "fe_dynamics",
+        "targets": [
+          "elem_pair_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mass_dynamics",
+        "targets": [
+          "mass_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "rigid_dynamics",
+        "targets": [
+          "body_01"
+        ]
+      }
+    },
+    {
+      "kind": "failure",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "coupling",
+        "target": "body_01",
+        "category": "definition",
+        "code": "WRITE_NOT_PERFORMED",
+        "reason": "声明写 coupled_state@member 却没写"
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "coupling",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "fe_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mass_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "rigid_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "criterion": "profile_ran",
+        "target": "body_01",
+        "conclusion": "判不了"
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 2,
+  "probes": {},
+  "provenance": {
+    "definition_id": "hybrid",
+    "extensions": [
+      {
+        "id": "conf.setter",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.declared_no_write",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "3d4c04c97c373728465e2a06e7aaa157a5b48fe10ce4defaaca6d29362fc1d0b",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 8,
+      "mode": "full"
+    },
+    "seed": 20261024,
+    "space_id": "hybrid",
+    "step_sequence": []
+  },
+  "records": [
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.0,
+        "target": "body_01",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "profile_ran",
+        "parameters": {
+          "threshold": {
+            "value": 1.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [
+          "窗口内没有数据"
+        ],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "hybrid",
+  "status": "invalid",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.00044
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 1,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {
+      "profile_ran": {
+        "不成立": 0,
+        "判不了": 1,
+        "成立": 0
+      }
+    },
+    "degradations": [],
+    "failure_classes": {
+      "definition/EMPTY_WINDOW": 1,
+      "definition/WRITE_NOT_PERFORMED": 1
+    },
+    "failures": [
+      {
+        "category": "definition",
+        "code": "WRITE_NOT_PERFORMED",
+        "location": "function/coupling",
+        "reason": "声明写 coupled_state@member 却没写",
+        "witness": null,
+        "suggestion": "写侧对账:声明写 X 必须真写 X",
+        "detail": {
+          "missing": [
+            "coupled_state@member"
+          ]
+        }
+      },
+      {
+        "category": "definition",
+        "code": "EMPTY_WINDOW",
+        "location": "criteria/profile_ran",
+        "reason": "判据的窗口 final 内没有 rigid_state@member 的数据",
+        "witness": null,
+        "suggestion": null,
+        "detail": null
+      }
+    ],
+    "next_hint": "有 1 条判不了:先看第四槽的未覆盖声明",
+    "status": "invalid",
+    "uncovered_count": 1
+  },
+  "time": 0.0
+}

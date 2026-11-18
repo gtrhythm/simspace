@@ -1,0 +1,1393 @@
+{
+ "_comment": "跨仓只读回归的基线 —— 由 regress_apps.py --update 生成;勿手改。比对口径:结论分布 + 每条记录的作用对象/结论/见证点 + 出处哈希。",
+ "_generated_by": "projects/simspace/tools/regress_apps.py",
+ "distribution": {
+  "不成立": 16,
+  "判不了": 0,
+  "成立": 47
+ },
+ "instance_distribution": {
+  "不成立": 15,
+  "判不了": 0,
+  "成立": 42
+ },
+ "instances": {
+  "dev-a-defect-gear_wear-current_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "3a16dc273c5c005f562c10d1e8eee542e412e4055fcb1e29940d519df26fda15",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "current_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": -1.0800000000000018,
+     "mode": "member",
+     "quantity": "I_A",
+     "target": "motor_01",
+     "threshold": 12.0,
+     "value": 13.080000000000002
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-gear_wear-mesh_engagement": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 2
+   },
+   "exit_code": 0,
+   "provenance_hash": "357952cd1779afbaee428c1103c2469ba762bd8b4b9637846b87ed3b7e82da24",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "mesh_engagement",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "mesh_in",
+     "threshold": 1.0,
+     "value": 1.0
+    },
+    {
+     "conclusion": "成立",
+     "definition": "mesh_engagement",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "mesh_out",
+     "threshold": 1.0,
+     "value": 1.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-gear_wear-torque_sf_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "ba14de0f76e9846db4ad580ab33ebec6425fa687c26d6c263716adac2c6a0d10",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "torque_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -0.08256880733944971,
+     "mode": "member",
+     "quantity": "torque_sf",
+     "target": "motor_01",
+     "threshold": 1.0,
+     "value": 0.9174311926605503
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-gear_wear-winding_temp_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "a96794b3c5ef768a9e965963a473de19951914039bcaccfb52aac876350d2eb7",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "winding_temp_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": -137.4325546666667,
+     "mode": "member",
+     "quantity": "winding_rise_eff_K",
+     "target": "motor_01",
+     "threshold": 80.0,
+     "value": 217.4325546666667
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-no_lubrication-current_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "bf63406d24ac171d1629f908e50beddad2c6e0e89d7a3b7d75956337335b5c7b",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "current_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3.2799999999999994,
+     "mode": "member",
+     "quantity": "I_A",
+     "target": "motor_01",
+     "threshold": 12.0,
+     "value": 8.72
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-no_lubrication-winding_temp_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "ed75312b39cd8c84316fe2e5b34627792c2d5fcfdad3e3eceeb9ffc540cd2645",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "winding_temp_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": -15.99987200000001,
+     "mode": "member",
+     "quantity": "winding_rise_eff_K",
+     "target": "motor_01",
+     "threshold": 80.0,
+     "value": 95.99987200000001
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-voltage_sag-current_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "a0186cdaf42c80611e35d4fac3bf4f576230307694096ee205748c339158dd89",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "current_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3.2799999999999994,
+     "mode": "member",
+     "quantity": "I_A",
+     "target": "motor_01",
+     "threshold": 12.0,
+     "value": 8.72
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-voltage_sag-speed_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "054a8340925798206a59e37e24480e4eb1dec347b06b2fc60f3e7ba442832475",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "speed_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 18.686666666666667,
+     "mode": "member",
+     "quantity": "omega_drum_rad_s",
+     "target": "drum_01",
+     "threshold": 7.5,
+     "value": 26.186666666666667
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-a-defect-voltage_sag-torque_sf_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "bcf3131c0acae294f8f8950b77f429eb13a005302e23eba15911adfb827a15e0",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "torque_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.37614678899082565,
+     "mode": "member",
+     "quantity": "torque_sf",
+     "target": "motor_01",
+     "threshold": 1.0,
+     "value": 1.3761467889908257
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-b-defect-ballast_flood-buoyancy_margin": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "c40340281710e5a0bad825027fd56f06bb455732c82f638fa32384cee5ac044f",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "buoyancy_margin",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -2.168239813968029,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 2.0,
+     "value": -0.16823981396802878
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-b-defect-ballast_flood-buoyancy_overload": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "5b0da522d1672dcd9222d7c6ca6b7eed3be51f18a6600fa871692b6232d74405",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "buoyancy_overload",
+     "extension": "conf.criterion@1.0",
+     "margin": 8.168239813968029,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 8.0,
+     "value": -0.16823981396802878
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-b-defect-hull_deform-buoyancy_margin": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "589e5ca7ce214f6328e8457f0651b2350b4024374a2224b6aadf8c4c5909a846",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "buoyancy_margin",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -7.177104024349035,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 2.0,
+     "value": -5.177104024349035
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-b-defect-hull_deform-propulsion_power": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "b7e8cd2c028c7a5f356a1fe7a6bdabc541f54cbc11275b27eb3dae191295b265",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "propulsion_power",
+     "extension": "conf.criterion@1.0",
+     "margin": -4.813352950981244,
+     "mode": "member",
+     "quantity": "P_prop_W",
+     "target": "thruster_01",
+     "threshold": 19.2,
+     "value": 24.013352950981243
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-b-defect-prop_fouled-ascent_speed": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "09973498e27a79e27e63dd6a1716ff13f9ded108b54200d41dad2c3379d4ce31",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ascent_speed",
+     "extension": "conf.criterion@1.0",
+     "margin": 0.18119117196768836,
+     "mode": "member",
+     "quantity": "v_terminal_m_s",
+     "target": "hull_01",
+     "threshold": 0.5,
+     "value": 0.31880882803231164
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-b-defect-prop_fouled-propulsion_power": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "8326d0f023d120a72172229293e702f0a0919347986d3bf02878c5866cfc6498",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "propulsion_power",
+     "extension": "conf.criterion@1.0",
+     "margin": -6.030529134447686,
+     "mode": "member",
+     "quantity": "P_prop_W",
+     "target": "thruster_01",
+     "threshold": 19.2,
+     "value": 25.230529134447686
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "c7112f871b03ba9ccc2fe378750570336b50b1a9008c8d43e5ac8a94a8782f51",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "buoyancy_margin",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.4931739460319591,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 2.0,
+     "value": 2.493173946031959
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-clearance": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "9097ea58acccfd6834aa881fb6d0403b97d99547f4137ff2a00a8eeed7c24cce",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ballast_clearance",
+     "extension": "asm.gap_criterion@1.0",
+     "margin": 0.00029998000000000004,
+     "mode": "pair",
+     "quantity": "gap",
+     "target": "ballast_hull",
+     "threshold": 0.0005,
+     "value": 0.00020002
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-negctrl": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "629ce7b31ce602d13c77d931077af2c7d4ed347865b450b2181e215bb4279559",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "buoyancy_overload",
+     "extension": "conf.criterion@1.0",
+     "margin": -12.235932346031973,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 8.0,
+     "value": 20.235932346031973
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-overload": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "24dd85ddd09d5dbcae47a91e7402e8631f6dacfea31bc6c429f36ad8ea122dd7",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "buoyancy_overload",
+     "extension": "conf.criterion@1.0",
+     "margin": 5.506826053968041,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 8.0,
+     "value": 2.493173946031959
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-power": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "7c241da2788742157caf97c152e7da2005ac5ceda4bf33cdc2a76b3c75912f0a",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "propulsion_power",
+     "extension": "conf.criterion@1.0",
+     "margin": 4.061682519331388,
+     "mode": "member",
+     "quantity": "P_prop_W",
+     "target": "thruster_01",
+     "threshold": 19.2,
+     "value": 15.138317480668611
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-seat": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "3192949fb2b5aabc04df822971a027bca6cb2f4623336ca87bf66374275a445b",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ballast_seated",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "ballast_hull",
+     "threshold": 1.0,
+     "value": 1.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-speed": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "74aefd54776a1448808d499d2975797b73ff6d99ef052a0b8a2703e541ffa6d9",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ascent_speed",
+     "extension": "conf.criterion@1.0",
+     "margin": 0.18119117196768836,
+     "mode": "member",
+     "quantity": "v_terminal_m_s",
+     "target": "hull_01",
+     "threshold": 0.5,
+     "value": 0.31880882803231164
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-sweep-buoyancy": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "0c6cc6e1fb32c184178fbffc3821de09afee33d6b28c768c3dc87c1d709aaee4",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "buoyancy_margin",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.4931739460319591,
+     "mode": "member",
+     "quantity": "net_up_N",
+     "target": "hull_01",
+     "threshold": 2.0,
+     "value": 2.493173946031959
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-sweep-power": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "83513ace24ed3421b43687ea1182344f7065f10fdd883cafae5068361d3479d5",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "propulsion_power",
+     "extension": "conf.criterion@1.0",
+     "margin": 4.061682519331388,
+     "mode": "member",
+     "quantity": "P_prop_W",
+     "target": "thruster_01",
+     "threshold": 19.2,
+     "value": 15.138317480668611
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-sweep-speed": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "8faefc578b352b869af9808d3fbfaec2a699562cacb2d020399184ab7d1eeee4",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ascent_speed",
+     "extension": "conf.criterion@1.0",
+     "margin": 0.18119117196768836,
+     "mode": "member",
+     "quantity": "v_terminal_m_s",
+     "target": "hull_01",
+     "threshold": 0.5,
+     "value": 0.31880882803231164
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-buoyancy-thermal": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "94a9510a225399b8f6d886836765b5adcf565b97aa0af75b182782cf34ac9b98",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "battery_thermal",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 4.0,
+     "mode": "pair",
+     "quantity": "cross_heat",
+     "target": "battery_water",
+     "threshold": 8.0,
+     "value": 12.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-c-defect-jaw_contaminated-grip_sf_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "955013e06e241a4b30dbc1cba44b9aea69b2f6f223d842a7a55dafc09cc7f60e",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "grip_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -0.4742609582059125,
+     "mode": "member",
+     "quantity": "grip_sf",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 0.5257390417940875
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-c-defect-jaw_contaminated-jaw_normal_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "4b17857b1b73418f1d4ca4faf8ce33b19207d46b1cb460541705cde0c5e0a933",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "jaw_normal_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 8.559999999999988,
+     "mode": "pair",
+     "quantity": "normal_force",
+     "target": "jaw_l_payload",
+     "threshold": 32.7,
+     "value": 41.25999999999999
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-c-defect-wet_ground-ground_pressure_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "2f45663a00c6c574bfa7517ae951668d5e92bf951887149449cdcc811b5708b2",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ground_pressure_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3840.0,
+     "mode": "member",
+     "quantity": "ground_pressure_Pa",
+     "target": "body_01",
+     "threshold": 30000.0,
+     "value": 26160.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-c-defect-wet_ground-traction_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "39b3e4b829563b9d066164dfd01a68a7e812b938a91083b879dbf90cb11b74ea",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "traction_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": -0.7144918839625307,
+     "mode": "member",
+     "quantity": "traction_util",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 1.7144918839625307
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-c-defect-wheel_worn-ground_pressure_ok": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "c9eb60c5c12eb60e18d94c75e1d991e9f65b794e5a9fa948fe36c64a97b4b602",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "ground_pressure_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": -2700.0000000000036,
+     "mode": "member",
+     "quantity": "ground_pressure_Pa",
+     "target": "body_01",
+     "threshold": 30000.0,
+     "value": 32700.000000000004
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-c-defect-wheel_worn-wheel_normal_ok": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "05db5d28777f4c7aec6cd2147acb2ce4a9085f03a2ae862f3b57ed12a8380ab5",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "wheel_normal_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 11.208338473310292,
+     "mode": "pair",
+     "quantity": "normal_force",
+     "target": "wheel_l_ground",
+     "threshold": 67.27666152668971,
+     "value": 78.485
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "14ed4c57bc0e6c01824ef44f15f4827df27f53abf68b42eb295c9fccd421405a",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "grip_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.26177370030581004,
+     "mode": "member",
+     "quantity": "grip_sf",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 1.26177370030581
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-clearance": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "f50d191e27b4bdc57c7898540efdd2e778250d9e10611006bee8ab82b0bc08f5",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "jaw_clearance",
+     "extension": "asm.gap_criterion@1.0",
+     "margin": 2.9951409135082606e-05,
+     "mode": "pair",
+     "quantity": "gap",
+     "target": "jaw_l_payload",
+     "threshold": 5e-05,
+     "value": 2.0048590864917396e-05
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-contact": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "f11e74ffdb16bc336e097aa6d1ec68eef95f599b2c3d52b273af737c7f54ac59",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "grip_contact_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "jaw_l_payload",
+     "threshold": 1.0,
+     "value": 1.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-jaw": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "e099c204708e1b42a229cb9cf71a30ccc8b4e6ef3a87f30f60ca29041c047288",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "jaw_normal_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 8.559999999999988,
+     "mode": "pair",
+     "quantity": "normal_force",
+     "target": "jaw_l_payload",
+     "threshold": 32.7,
+     "value": 41.25999999999999
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-negctrl": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "26db79d77b8b6d337e0228ee3fbd3e211cdb13f1260a5bb7405821d6dd0821c0",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "grip_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -0.369113149847095,
+     "mode": "member",
+     "quantity": "grip_sf",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 0.630886850152905
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-pressure": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "46e404d06e2ffbcf4a50cbc7c59455ca88894ce01d4983e26ee0dcc3306e1ec3",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ground_pressure_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3840.0,
+     "mode": "member",
+     "quantity": "ground_pressure_Pa",
+     "target": "body_01",
+     "threshold": 30000.0,
+     "value": 26160.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-sweep-grip": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "0d84b0bed48a0d20913b9142173130568eb30a5ff42084900ee81314efbe29b9",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "grip_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.26177370030581004,
+     "mode": "member",
+     "quantity": "grip_sf",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 1.26177370030581
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-sweep-pressure": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "df3b0cc0a29806b94d5178f9b9aa8a2a0b42e5d44ee22df103997553957328df",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "ground_pressure_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3840.0,
+     "mode": "member",
+     "quantity": "ground_pressure_Pa",
+     "target": "body_01",
+     "threshold": 30000.0,
+     "value": 26160.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-sweep-traction": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "60dbf1e7996f1aec989e4c2c1ce0da5407d1d578fdb232b23ec3d706f2094fc3",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "traction_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 0.14275405801873464,
+     "mode": "member",
+     "quantity": "traction_util",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 0.8572459419812654
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-traction": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "35520dfe62a84059cf0ce426faeaab094a12344938ab2a37936a5be6f813b9c2",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "traction_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 0.14275405801873464,
+     "mode": "member",
+     "quantity": "traction_util",
+     "target": "body_01",
+     "threshold": 1.0,
+     "value": 0.8572459419812654
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-grip-wheel": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "2945f0f371a625071bb660d121f6025c8ee0f9035f8823d72c497faeedeb1cbf",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "wheel_normal_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 11.208338473310292,
+     "mode": "pair",
+     "quantity": "normal_force",
+     "target": "wheel_l_ground",
+     "threshold": 67.27666152668971,
+     "value": 78.485
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "a57b332633396087df7c09673c115259b05f54d7dd6709a86df5c2863b5d3871",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "torque_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.37614678899082565,
+     "mode": "member",
+     "quantity": "torque_sf",
+     "target": "motor_01",
+     "threshold": 1.0,
+     "value": 1.3761467889908257
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-clearance": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 2
+   },
+   "exit_code": 0,
+   "provenance_hash": "f5d0599ca5321fd7ec30736fe676734776ad530f07f2a1670069395b89a0bfce",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "mesh_clearance",
+     "extension": "asm.gap_criterion@1.0",
+     "margin": 4.032333412861317e-07,
+     "mode": "pair",
+     "quantity": "gap",
+     "target": "mesh_in",
+     "threshold": 2e-06,
+     "value": 1.5967666587138682e-06
+    },
+    {
+     "conclusion": "成立",
+     "definition": "mesh_clearance",
+     "extension": "asm.gap_criterion@1.0",
+     "margin": 5.628600071575187e-07,
+     "mode": "pair",
+     "quantity": "gap",
+     "target": "mesh_out",
+     "threshold": 2e-06,
+     "value": 1.4371399928424812e-06
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-current": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "c258933e60e3f2c43e6d0f907f4b5d26de0820838792a8dc9dce87553c6b981d",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "current_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3.2799999999999994,
+     "mode": "member",
+     "quantity": "I_A",
+     "target": "motor_01",
+     "threshold": 12.0,
+     "value": 8.72
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-engage": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 2
+   },
+   "exit_code": 0,
+   "provenance_hash": "f1907ed5c513375d5bd4a3910bdb28094db8043ed6de58ab029bdc4b9e8812b1",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "mesh_engagement",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "mesh_in",
+     "threshold": 1.0,
+     "value": 1.0
+    },
+    {
+     "conclusion": "成立",
+     "definition": "mesh_engagement",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "mesh_out",
+     "threshold": 1.0,
+     "value": 1.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-mesh": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "92c6dcdaa463f577df92c7d9914ca5aaa95d2b2eece032f9304c6b89d71369bd",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "mesh_capacity",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 78.63631960872232,
+     "mode": "pair",
+     "quantity": "preload_force",
+     "target": "mesh_out",
+     "threshold": 208.79167895977395,
+     "value": 287.42799856849626
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-negctrl": {
+   "conclusion_counts": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "de57f628eeeae654c8c40454dac11937e62cc707bffc148d3468ece9971c48c9",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "current_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": -27.240000000000002,
+     "mode": "member",
+     "quantity": "I_A",
+     "target": "motor_01",
+     "threshold": 12.0,
+     "value": 39.24
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-speed": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "dade52849f2a02e56718cb4d591bee87684a0433f79c6e1c6d9201696310b987",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "speed_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 26.686666666666667,
+     "mode": "member",
+     "quantity": "omega_drum_rad_s",
+     "target": "drum_01",
+     "threshold": 7.5,
+     "value": 34.18666666666667
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-sweep-current": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "7110cf5664b8959a854340d87ad849720f0b4f270b010b9ee1280f8b0c49d21c",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "current_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 3.2799999999999994,
+     "mode": "member",
+     "quantity": "I_A",
+     "target": "motor_01",
+     "threshold": 12.0,
+     "value": 8.72
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-sweep-engage": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 2
+   },
+   "exit_code": 0,
+   "provenance_hash": "de272eda6949e34537a4e1091f19f17ff39a7931dddc67135a9eca4e8522c3e5",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "mesh_engagement",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "mesh_in",
+     "threshold": 1.0,
+     "value": 1.0
+    },
+    {
+     "conclusion": "成立",
+     "definition": "mesh_engagement",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.0,
+     "mode": "pair",
+     "quantity": "contact_state",
+     "target": "mesh_out",
+     "threshold": 1.0,
+     "value": 1.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-sweep-speed": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "a5c80b9e149e0e5065315459c33f95456700718e2ac9a339980f5749031e85ef",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "speed_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 26.686666666666667,
+     "mode": "member",
+     "quantity": "omega_drum_rad_s",
+     "target": "drum_01",
+     "threshold": 7.5,
+     "value": 34.18666666666667
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-sweep-torque": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "a9bd7c94c79dea236e5a453aa8308c522c22c1960cd5c98290923af20fc1c2f0",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "torque_sf_ok",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 0.37614678899082565,
+     "mode": "member",
+     "quantity": "torque_sf",
+     "target": "motor_01",
+     "threshold": 1.0,
+     "value": 1.3761467889908257
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-motor-drive-temp": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 1
+   },
+   "exit_code": 0,
+   "provenance_hash": "050ffb00d1c09c3d732e55c7ce996209f38c6e71db555abe765f7ceefb7f4647",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "winding_temp_ok",
+     "extension": "conf.criterion@1.0",
+     "margin": 14.00012799999999,
+     "mode": "member",
+     "quantity": "winding_rise_eff_K",
+     "target": "motor_01",
+     "threshold": 80.0,
+     "value": 65.99987200000001
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-thermal-path": {
+   "conclusion_counts": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 2
+   },
+   "exit_code": 0,
+   "provenance_hash": "184ee3a070543af23d4ebddd7ac72caf7a12be1d8e2654d50aa26adb013bef79",
+   "records": [
+    {
+     "conclusion": "成立",
+     "definition": "thermal_capacity",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 30.500095999999985,
+     "mode": "pair",
+     "quantity": "cross_heat",
+     "target": "motor_housing",
+     "threshold": 49.499904000000015,
+     "value": 80.0
+    },
+    {
+     "conclusion": "成立",
+     "definition": "thermal_capacity",
+     "extension": "conf.min_criterion@1.0",
+     "margin": 25.500095999999985,
+     "mode": "pair",
+     "quantity": "cross_heat",
+     "target": "housing_ambient",
+     "threshold": 49.499904000000015,
+     "value": 75.0
+    }
+   ],
+   "status": "normal"
+  },
+  "dev-thermal-path-negctrl": {
+   "conclusion_counts": {
+    "不成立": 2,
+    "判不了": 0,
+    "成立": 0
+   },
+   "exit_code": 1,
+   "provenance_hash": "35a63985143eb0c37f6435da3c2f3cb5f4606cfb7f8ae8457aacd78cb4fd03d7",
+   "records": [
+    {
+     "conclusion": "不成立",
+     "definition": "thermal_capacity",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -13.499904000000015,
+     "mode": "pair",
+     "quantity": "cross_heat",
+     "target": "motor_housing",
+     "threshold": 49.499904000000015,
+     "value": 36.0
+    },
+    {
+     "conclusion": "不成立",
+     "definition": "thermal_capacity",
+     "extension": "conf.min_criterion@1.0",
+     "margin": -38.249904000000015,
+     "mode": "pair",
+     "quantity": "cross_heat",
+     "target": "housing_ambient",
+     "threshold": 49.499904000000015,
+     "value": 11.25
+    }
+   ],
+   "status": "normal"
+  }
+ }
+}

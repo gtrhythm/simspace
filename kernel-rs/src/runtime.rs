@@ -70,7 +70,7 @@ pub struct Run<'a> {
     /// 作用域表(**跨步复用**):目标没变 ⇒ 预备好的调用直接拿来用)
     scopes: HashMap<usize, ScopeEntry>,
     /// 接触候选(只取决于空间 ⇒ 算一次)
-    contact_candidates: Option<Vec<(u32, u32)>>,
+    contact_candidates: Option<contact::CandidateSet>,
 }
 
 impl<'a> Run<'a> {
@@ -535,21 +535,24 @@ impl<'a> Run<'a> {
             Mode::Member => &self.space.members[owner.index as usize].groups,
             Mode::Pair => &[],
         };
-        let mut read = |qkey: &QuantityKey| -> std::result::Result<Json, String> {
+        let mut read = |qkey: &QuantityKey| -> std::result::Result<Json, crate::predicates::PredError> {
             match self.state.read(self.space, qkey, owner) {
                 Ok(value) => Ok(value.to_json()),
-                Err(err) => Err(err.reason),
+                // ★ **"不拥有" ⇒ 这个作用对象不是目标 ⇒ 跳过**(不是定义错误);
+                //   "未声明" ⇒ 定义错误。
+                Err(err) if err.code == "QUANTITY_NOT_OWNED" => {
+                    Err(crate::predicates::PredError::NotOwned(err.reason))
+                }
+                Err(err) => Err(crate::predicates::PredError::Other(err.reason)),
             }
         };
         match crate::predicates::evaluate(&function.scope.predicate, &mut read, groups) {
             Ok(holds) => (holds, None),
-            Err(reason) => {
-                if reason.starts_with("量 ") {
-                    return (
-                        false,
-                        Some(format!("作用域谓词读的量在该作用对象上不存在:{}", reason)),
-                    );
-                }
+            Err(crate::predicates::PredError::NotOwned(reason)) => (
+                false,
+                Some(format!("作用域谓词读的量在该作用对象上不存在:{}", reason)),
+            ),
+            Err(crate::predicates::PredError::Other(reason)) => {
                 let err = definition_error(
                     "PREDICATE_ERROR",
                     &format!("functions/{}", function.id),
@@ -643,6 +646,13 @@ impl<'a> Run<'a> {
                     "扩展返回值必须是字典",
                 ));
             }
+        } else if let Some(parse_error) = &result.result_parse_error {
+            // 返回值**不是合法 JSON**(ADR-0041:裸的 `NaN` / `Infinity`)⇒ 明着报。
+            return Err(definition_error(
+                "NON_FINITE_RESULT",
+                &format!("function/{}", function.id),
+                format!("扩展返回值里有非有限值(不是合法 JSON):{}", parse_error),
+            ));
         }
         // 写侧对账(按写掩码)
         let mut missing: Vec<String> = Vec::new();
@@ -663,10 +673,64 @@ impl<'a> Run<'a> {
             }));
         }
         // 应用写
+        // **数值域**(ADR-0041):扩展写出的每个值都必须是有限数 —— **先全查后全写**
+        // ⇒ 那次写**不生效**(不是"写了一半")。
+        let mut slot_values: Vec<&[f64]> = Vec::with_capacity(function.writes.len());
+        for index in 0..function.writes.len() {
+            slot_values.push(entry.call.write_values(index));
+        }
+        if let Some(err) = non_finite_write_error(self.space, function, &slot_values, &entry.targets)
+        {
+            return Err(err);
+        }
         for (index, qkey) in function.writes.iter().enumerate() {
             let qid = function.write_qids[index] as usize;
-            let values = entry.call.write_values(index);
+            let values = slot_values[index];
+            let count = entry.targets.len();
             for (position, owner) in entry.targets.iter().enumerate() {
+                // ★ **pair 作用域写 member 级量 ⇒ 两片写回**(读侧的镜像)。
+                //   槽是"先所有目标的第一个成员、再所有目标的第二个成员"⇒
+                //   第 `position` 片写第一个成员、第 `count + position` 片写第二个成员。
+                //   (写侧以前按"每个目标一个值"写回 ⇒ member 级量被写到**成员对**头上
+                //    ⇒ 槽找不到 ⇒ `QUANTITY_NOT_OWNED` ⇒ 跨成员的写根本写不出去。)
+                if qkey.mode == Mode::Member && function.scope.kind == Mode::Pair {
+                    let mut owned = 0usize;
+                    for which in 0..2 {
+                        let slot_position = which * count + position;
+                        if slot_position >= values.len() {
+                            continue;
+                        }
+                        let member_owner = self.member_owner_at(owner, which);
+                        // ★ **只写"这个成员真的拥有这个量"的那一半** ——
+                        //   读侧的"缺席 ⇒ 占位"在这里的镜像(ADR-0046 决策二)。
+                        //   两半都不拥有 ⇒ 这个量对这一对**不存在** ⇒ 结构化错误。
+                        if self.state.slot_index(qid, &member_owner) == crate::state::NONE {
+                            continue;
+                        }
+                        owned += 1;
+                        if let Err(err) = self.state.write_num_by_qid(
+                            self.space,
+                            qid,
+                            qkey,
+                            &member_owner,
+                            values[slot_position],
+                        ) {
+                            return Err(err);
+                        }
+                    }
+                    if owned == 0 {
+                        return Err(crate::errors::definition_error(
+                            "QUANTITY_NOT_OWNED",
+                            &format!("state/{}", self.space.quantity_text(qkey)),
+                            format!(
+                                "量 {} 不属于成员对 {} 的任何一个成员",
+                                self.space.quantity_text(qkey),
+                                self.space.owner_text(owner)
+                            ),
+                        ));
+                    }
+                    continue;
+                }
                 if position >= values.len() {
                     continue;
                 }
@@ -725,6 +789,16 @@ impl<'a> Run<'a> {
                     }
                     continue;
                 }
+            } else if let Some(parse_error) = &result.result_parse_error {
+                let err = definition_error(
+                    "NON_FINITE_RESULT",
+                    &format!("function/{}", function.id),
+                    format!("扩展返回值里有非有限值(不是合法 JSON):{}", parse_error),
+                );
+                if !self.handle_failure(function, std::slice::from_ref(owner), err) {
+                    return false;
+                }
+                continue;
             }
             let mut missing: Vec<String> = Vec::new();
             for (index, qkey) in function.writes.iter().enumerate() {
@@ -747,9 +821,22 @@ impl<'a> Run<'a> {
                 }
                 continue;
             }
+            let mut slot_values: Vec<&[f64]> = Vec::with_capacity(function.writes.len());
+            for index in 0..function.writes.len() {
+                slot_values.push(call.write_values(index));
+            }
+            if let Some(err) =
+                non_finite_write_error(self.space, function, &slot_values, std::slice::from_ref(owner))
+            {
+                // 那次写**不生效**;失败按 `failure_policy` 处理(与别的错误同一口径)。
+                if !self.handle_failure(function, std::slice::from_ref(owner), err) {
+                    return false;
+                }
+                continue;
+            }
             for (index, qkey) in function.writes.iter().enumerate() {
                 let qid = function.write_qids[index] as usize;
-                let values = call.write_values(index);
+                let values = slot_values[index];
                 if values.is_empty() {
                     continue;
                 }
@@ -810,6 +897,13 @@ impl<'a> Run<'a> {
             }
         }
         let target_kinds: Vec<Mode> = targets.iter().map(|owner| owner.mode).collect();
+        // ★ 函数的**参数表**交给扩展(X2:声明式公式的公式/参数/量纲都在这儿)
+        //   —— 原样传(扩展自己解释),内核**不解释公式**(⇒ 换实现只改 `impl.id` 一行)。
+        let params = if function.params.as_obj().map(|items| items.is_empty()).unwrap_or(true) {
+            None
+        } else {
+            Some(crate::json::to_string(&function.params))
+        };
         Ok(ext::PreparedCall::new(
             ext::CallSpec {
                 kind: ext::SIMSPACE_CALL_FUNCTION,
@@ -821,7 +915,7 @@ impl<'a> Run<'a> {
                 writes,
                 read_plans,
                 write_plans,
-                params: None,
+                params,
             },
             &self.state,
         ))
@@ -1293,6 +1387,63 @@ impl<'a> Run<'a> {
             EXIT_NOT_HELD
         }
     }
+}
+
+/// **数值域**(ADR-0041):扩展写出的每个值都必须是**有限数**。
+///
+/// 非有限 ⇒ **违约** ⇒ 那次写**不生效** + 结构化错误(分类 `definition` ⇒ 退出码 2)。
+/// 位置写清"量@归属键";原因写清"谁写的、哪个量、什么值";见证点带上同样的三项。
+///
+/// ⚠ 与聚合侧的 `NON_FINITE_HISTORY` **分开**:这里的责任人就是**本次调用**。
+fn non_finite_write_error(
+    space: &Space,
+    function: &FunctionDecl,
+    slot_values: &[&[f64]],
+    owners: &[OwnerKey],
+) -> Option<StructuredError> {
+    for (index, qkey) in function.writes.iter().enumerate() {
+        let values = match slot_values.get(index) {
+            Some(values) => *values,
+            None => continue,
+        };
+        for (position, owner) in owners.iter().enumerate() {
+            let value = match values.get(position) {
+                Some(value) => *value,
+                None => continue,
+            };
+            if value.is_finite() {
+                continue;
+            }
+            let quantity = space.quantity_text(qkey);
+            let owner_text = space.owner_text(owner);
+            return Some(
+                definition_error(
+                    "NON_FINITE_VALUE",
+                    &format!("state/{}@{}", quantity, owner_text),
+                    format!(
+                        "扩展写了非有限值:{}@{} = {}",
+                        quantity,
+                        owner_text,
+                        crate::units::non_finite_text(value)
+                    ),
+                )
+                .with_suggestion("扩展自己发现数值坏了就返回非 0 状态,不要把非有限值写出来")
+                .with_witness(jobj! {
+                    "function" => Json::from_str(&function.id),
+                    "quantity" => Json::from_str(&quantity),
+                    "owner" => Json::from_str(&owner_text),
+                    "value" => Json::from_str(crate::units::non_finite_text(value)),
+                })
+                .with_detail(jobj! {
+                    "function" => Json::from_str(&function.id),
+                    "quantity" => Json::from_str(&quantity),
+                    "owner" => Json::from_str(&owner_text),
+                    "value" => Json::from_str(crate::units::non_finite_text(value)),
+                }),
+            );
+        }
+    }
+    None
 }
 
 /// 一步的方案。

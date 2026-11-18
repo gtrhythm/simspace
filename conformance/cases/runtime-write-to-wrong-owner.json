@@ -1,6 +1,6 @@
 {
   "id": "runtime-write-to-wrong-owner",
-  "title": "成员对作用域里写**成员级**量 ⇒ 归属键对不上 ⇒ 结构化错误(不是崩溃、不是静默;**错误明细也必须逐字一致**)",
+  "title": "成员对作用域里写**成员级**量、而这一对的两个成员**都不拥有**它 ⇒ 归属键对不上 ⇒ 结构化错误(不是崩溃、不是静默;**错误明细也必须逐字一致**)",
   "covers": {
     "invariant": [
       15
@@ -22,10 +22,6 @@
             "inertial"
           ],
           "vars": {
-            "slot": {
-              "dim": "m",
-              "value": 0.0
-            },
             "pair_slot": {
               "dim": "m",
               "value": 0.0,
@@ -54,6 +50,30 @@
           "pose": {
             "position": [
               1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "vars": {},
+          "attrs": {
+            "label": {
+              "dim": null,
+              "value": "x",
+              "source": {
+                "id": "conf.src",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m2",
+          "pose": {
+            "position": [
+              2.0,
               0.0,
               0.0
             ]

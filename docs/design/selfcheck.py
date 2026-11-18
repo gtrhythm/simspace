@@ -463,11 +463,18 @@ for _gone in ("kernel", "tests"):
     check(f"Python 目录 {_gone}/ 已退役(不该存在)",
           not os.path.isdir(os.path.join(_repo, _gone)))
 
-# 实现树里**不许再有 Python**(docs/ 下的归档与本自检脚本除外 —— 它们是文档,不是实现)。
+# 实现树里**不许再有 Python 实现**(docs/ 下的归档与本自检脚本除外 —— 它们是文档,不是实现)。
+#
+# ⚠ 2026-11-04(S14):`tools/` **豁免** —— 那一目录里放的是**测量与回归脚本**
+#   (`contact_bench.py` 接触候选四象限/规模扫描 · `regress_apps.py` 跨仓只读回归),
+#   **不是内核实现**:它们不定义语义、不参与运行期,只**跑**已编译的内核并比结果。
+#   M2-C 的意图是"**不许有第二个内核实现**"⇒ 豁免的是"脚本",不是"实现"。
+#   ⇒ `tools/` 之外**一处 Python 都不许有**(包括 `kernel/` · `tests/` · 任何子目录)。
 _py_left = []
 for _dir, _subdirs, _files in os.walk(_repo):
     _subdirs[:] = [d for d in _subdirs
-                   if d not in (".git", "target", "docs", "dl", "viewer", "__pycache__")]
+                   if d not in (".git", "target", "docs", "dl", "viewer",
+                                "__pycache__", "tools")]
     for _f in _files:
         if _f.endswith(".py"):
             _py_left.append(os.path.relpath(os.path.join(_dir, _f), _repo))
@@ -606,7 +613,268 @@ if os.path.isdir(_rs3):
     _scen = os.path.join(_rs3, "src", "scenario.rs")
     check("M-1 定义构造器在 Rust", os.path.exists(_scen))
 
-# ---------- 16. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
+# ---------- 16b. M2-D(词汇够不够用的实测 + 演练集 + 手册)在位 ----------
+_expr = rel(DOCS, "design", "expression-matrix.md")
+check("表达力矩阵文档存在", os.path.exists(_expr))
+_cases_dir = os.path.join(_repo, "conformance", "cases")
+_case_files = sorted(f for f in os.listdir(_cases_dir) if f.endswith(".json"))
+_case_ids = set(f[:-5] for f in _case_files)
+# 套件里真实存在的**错误码**:装载期在 `expect.error.code`,运行期在 `expect.failure_codes`。
+_known_codes = set()
+for _f in _case_files:
+    try:
+        _c = __import__("json").load(open(os.path.join(_cases_dir, _f), encoding="utf-8"))
+    except Exception:
+        continue
+    _e = _c.get("expect", {}).get("error")
+    if isinstance(_e, dict) and _e.get("code"):
+        _known_codes.add(_e["code"])
+    _fc = _c.get("expect", {}).get("failure_codes")
+    if isinstance(_fc, list):
+        _known_codes |= {x for x in _fc if isinstance(x, str)}
+# **ABI 的状态码**也是真实的码(扩展用它们回报错误)⇒ 手册引用它们不算"凭空写的"。
+_abi_header = os.path.join(_repo, "kernel-rs", "include", "simspace_ext.h")
+if os.path.exists(_abi_header):
+    _known_codes |= set(re.findall(r"SIMSPACE_ERR_[A-Z0-9_]+", read(_abi_header)))
+if os.path.exists(_expr):
+    _ex = read(_expr)
+    # 主表行:"| <序号> | **<场景号>** …"
+    _rows = re.findall(r"^\| \d+ \| \*\*(?:[A-I]-\d+|N-\d+)\*\*", _ex, re.M)
+    check("表达力矩阵覆盖 49 条场景", len(_rows) == 49, f"实得 {len(_rows)}")
+    _seg = _ex[_ex.index("## §1 主表"):_ex.index("## §2 附录")] if "## §1 主表" in _ex else _ex
+    _main = [l for l in _seg.splitlines() if re.match(r"^\| \d+ \| \*\*", l)]
+    check("表达力矩阵主表行数 = 49", len(_main) == 49, f"实得 {len(_main)}")
+    _no_recipe = [l.split("|")[2].strip()[:14] for l in _main if not l.split("|")[4].strip()]
+    check("表达力矩阵的配方列无空值", not _no_recipe, f"空: {_no_recipe[:5]}")
+    _no_tier = [l.split("|")[2].strip()[:14] for l in _main if not l.split("|")[5].strip()]
+    check("表达力矩阵的档列无空值", not _no_tier, f"空: {_no_tier[:5]}")
+    _no_evid = [l.split("|")[2].strip()[:14] for l in _main if not l.split("|")[7].strip()]
+    check("表达力矩阵的证据列无空值", not _no_evid, f"空: {_no_evid[:5]}")
+    # 矩阵 · 用例 · 手册三者自洽:A 行要么有用例 id,要么注明"需真实外部程序";
+    # B 行要写清"边界在哪一句话";C 行要指向 ADR 候选。
+    _bad_a, _bad_b, _bad_c = [], [], []
+    for _l in _main:
+        _p = _l.split("|")
+        _tier, _ev, _who = _p[5].strip(), _p[7].strip(), _p[2].strip()[:14]
+        _has_case = bool(re.search(r"`[a-z0-9]+(?:-[a-z0-9]+)+`", _ev))
+        if _tier.startswith("**A"):
+            if not (_has_case or "需真实外部程序" in _ev):
+                _bad_a.append(_who)
+        elif _tier.startswith("**B"):
+            if "边界" not in _ev:
+                _bad_b.append(_who)
+        elif "ADR 候选" not in _ev:
+            _bad_c.append(_who)
+    check("A 行都有用例 id 或注明『需真实外部程序 ⇒ 只写配方』", not _bad_a, f"缺: {_bad_a[:5]}")
+    check("B 行都写清『边界在哪一句话』", not _bad_b, f"缺: {_bad_b[:5]}")
+    check("C 行都指向 ADR 候选", not _bad_c, f"缺: {_bad_c[:5]}")
+    _c_rows = [l for l in _main if l.split("|")[5].strip().startswith("**C")]
+    check("C 档(词汇真缺一块)≤ 5 条", len(_c_rows) <= 5, f"实得 {len(_c_rows)}")
+    # 每条 C 行都要有 ADR 候选(三道闸结论齐全)
+    _adr = len(re.findall(r"^### ADR 候选", _ex, re.M))
+    check("每条 C 行都有 ADR 候选条目", _adr >= len(_c_rows), f"候选 {_adr} 条 / C 行 {len(_c_rows)} 条")
+    check("ADR 候选写明三道闸", _ex.count("组合闸") >= len(_c_rows) and _ex.count("外部闸") >= len(_c_rows)
+          and _ex.count("频次闸") >= len(_c_rows))
+    # M2-E:**候选不许悬着** —— 每条 ADR 候选都要有结论(否决 / 落成正式 ADR / 拍板)。
+    _adr_sections = re.findall(r"^### ADR 候选.*?(?=^### |^## |\Z)", _ex, re.S | re.M)
+    _adr_open = [s.splitlines()[0][:40] for s in _adr_sections
+                 if not re.search(r"已否决|已落成|已拍板", s)]
+    check("ADR 候选都有结论(已否决 / 已落成正式 ADR)—— 不留悬案", not _adr_open, f"悬着: {_adr_open[:3]}")
+    # 演练集(§4.1)至少 3 行
+    _drill = 0
+    if "### §4.1 演练集" in _ex:
+        _dseg = _ex[_ex.index("### §4.1 演练集"):_ex.index("### §4.2")]
+        _drill = len([l for l in _dseg.splitlines() if l.startswith("| **")])
+    check("演练集(§4.1)至少 3 个场景", _drill >= 3, f"实得 {_drill}")
+    # 矩阵里引用的用例 id 都真实存在(`conf-v1` 是夹具库名,不是用例)
+    _mids = set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", _ex)) - {"conf-v1"}
+    _mmissing = sorted(i for i in _mids if i not in _case_ids)
+    check("表达力矩阵里的用例 id 都存在", not _mmissing, f"缺: {_mmissing[:5]}")
+    check("表达力矩阵给出一句话结论", "一句话" in _ex and "没有 C 行悬着" in _ex)
+    check("表达力矩阵有并行就绪结论", "并行就绪结论" in _ex)
+
+check("用例数 ≥ 103", len(_case_files) >= 103, f"实得 {len(_case_files)}")
+check("快照数 = 用例数", len([f for f in os.listdir(os.path.join(_repo, "conformance", "snapshots"))
+                             if f.endswith(".json")]) == len(_case_files))
+_usage = rel(DOCS, "USAGE.md")
+check("使用说明存在", os.path.exists(_usage))
+if os.path.exists(_usage):
+    _us = read(_usage)
+    for _sec in ("编程模型一页纸", "最小可运行例子", "五段逐段怎么写", "扩展怎么写",
+                 "覆盖 / 批量 / 台账", "证据怎么读", "常见错误表", "完整例子"):
+        check(f"使用说明含节『{_sec}』", _sec in _us)
+    # 只取**像用例 id 的**代码片段(至少一个连字符、全小写)⇒ 避开 members / step_req 这类词
+    _ids = set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", _us)) - {"conf-v1"}
+    _missing = sorted(i for i in _ids if i not in _case_ids)
+    check("使用说明里的用例 id 都存在", not _missing, f"缺: {_missing[:5]}")
+    # 错误码:只查**全大写带下划线**的代码片段(避开 PASS / OK 这类词)
+    _ucodes = set(re.findall(r"`([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)`", _us))
+    _unknown = sorted(c for c in _ucodes if c not in _known_codes)
+    check("使用说明里的错误码都真实存在", not _unknown, f"缺: {_unknown[:5]}")
+    check("使用说明讲清『遇到新场景先问外部那部分是什么』",
+          "外部那部分是什么" in _us and "不许因为" in _us)
+    check("使用说明写明『未覆盖比结论更重要』", "未覆盖" in _us and "更重要" in _us)
+
+# ---------- 16c. M2-E(契约收口:数值健全性 + 非局部关系的形态)在位 ----------
+# ① 非有限值必须**报错**:契约(ABI)+ 诊断(内核)+ 用例(套件)三处都在。
+if os.path.exists(_abi_header):
+    _abi = read(_abi_header)
+    check("ABI 头文件里有数值域契约", "有限" in _abi and "NON_FINITE" in _abi)
+_rs4 = os.path.join(_repo, "kernel-rs", "src")
+if os.path.isdir(_rs4):
+    _rt2 = read(os.path.join(_rs4, "runtime.rs"))
+    _rc2 = read(os.path.join(_rs4, "criteria.rs"))
+    _rj2 = read(os.path.join(_rs4, "json.rs"))
+    check("内核写侧有非有限值的诊断(那次写不生效)",
+          "NON_FINITE_VALUE" in _rt2 and "is_finite" in _rt2)
+    check("内核聚合侧有非有限值的兜底(判不了,不是不成立)",
+          "NON_FINITE_HISTORY" in _rc2 and "is_finite" in _rc2)
+    check("内核的 JSON 解析器拒收非有限数", "is_finite" in _rj2)
+    _rf2 = read(os.path.join(_rs4, "fixtures.rs"))
+    check("夹具库里有『会写非有限值的扩展』",
+          "non_finite" in _rf2)
+    _fixtures_md = os.path.join(_repo, "conformance", "fixtures.md")
+    if os.path.exists(_fixtures_md):
+        check("夹具规格登记了非有限值扩展", "conf.non_finite" in read(_fixtures_md))
+# ② 数值健全性**有用例钉住**(三条:写侧 · 聚合侧 · 信封合法 JSON)
+for _cid in ("runtime-non-finite-write-rejected",
+             "runtime-non-finite-not-swallowed-by-aggregate",
+             "runtime-envelope-is-always-valid-json"):
+    check(f"数值健全性有用例钉住({_cid})", _cid in _case_ids)
+# ③ **信封永远是合法 JSON**:跑测器里有一条**常设**检查(不是一条用例)
+_runner3 = os.path.join(_repo, "kernel-rs", "src", "bin", "conformance.rs")
+if os.path.exists(_runner3):
+    _rt3 = read(_runner3)
+    check("跑测器有『信封不许出现裸 NaN / Infinity』的常设检查",
+          "NaN" in _rt3 and "Infinity" in _rt3)
+# ④ B-5 必须有结论:矩阵里**已不是 C 行** + 手册里有"非局部怎么办"一节
+if os.path.exists(_expr):
+    _b5 = [l for l in _main if l.startswith("| 9 | **B-5**")]
+    check("B-5 已收口(矩阵里不再是 C 行)",
+          bool(_b5) and not _b5[0].split("|")[5].strip().startswith("**C"),
+          f"档: {_b5[0].split('|')[5].strip() if _b5 else '缺行'}")
+if os.path.exists(_usage):
+    _us2 = read(_usage)
+    check("手册有『非局部怎么办』一节(B-5 的答案)", "非局部怎么办" in _us2)
+# ⑤ ADR-0041 在位(先写 ADR,再改实现)
+_adr41 = os.path.join(DOCS, "adr", "0041-numeric-domain-contract.md")
+check("ADR-0041(数值域契约)存在", os.path.exists(_adr41))
+if os.path.exists(_adr41):
+    check("ADR-0041 在索引里", "0041-numeric-domain-contract.md" in read(os.path.join(DOCS, "adr", "README.md")))
+
+# ---------- 16c-2. 零件对账:模型属性 ↔ 零件目录(生成物 + 零对不上) ----------
+#
+# 纪律:模型里的每个属性值要么**对得上目录里的厂商标称**,要么写清依据(推导/估算/设计)
+#      ⇒ "对不上"必须为空,且报告必须存在(报告由 `kernel-rs/src/bin/parts_audit.rs` 生成)。
+_audit = rel(ROOT, "apps", "laser-engraver", "catalog", "audit.md")
+check("零件对账报告存在", os.path.exists(_audit))
+if os.path.exists(_audit):
+    _audit_text = read(_audit)
+    _m = re.search(r"⚠ 对不上 \*\*(\d+)\*\*", _audit_text)
+    check("零件对账:没有『对不上』的属性", bool(_m) and _m.group(1) == "0",
+          f"对不上 {_m.group(1) if _m else '?'} 条")
+    _map = rel(ROOT, "apps", "laser-engraver", "catalog", "model-map.json")
+    check("零件映射表存在", os.path.exists(_map))
+
+# ---------- 16d. 走查手册(怎么造一个东西 + 全部用例索引)在位 ----------
+#
+# 纪律:手册里**每个例子都必须指向一条真用例**;每条用例都必须**在手册里出现**;
+# 每条能力断言都必须带**状态标记** —— 三件事都要能机检。
+_walk = rel(DOCS, "WALKTHROUGH.md")
+check("走查手册存在", os.path.exists(_walk))
+if os.path.exists(_walk):
+    _wt = read(_walk)
+    # ① 13 节齐全
+    _sections = [
+        "## §0 怎么读这份文档",
+        "## §1 这个系统解决什么问题、凭什么解决",
+        "## §2 词汇",
+        "## §3 一次运行的骨架",
+        "## §4 对外的全部接口",
+        "## §5 怎么定义一个模型",
+        "## §6 怎么定义行为",
+        "## §7 主线 A",
+        "## §8 主线 B",
+        "## §9 全部判断过程中",
+        "## §10 能力与边界总表",
+        "## §11 怎么扩展",
+        "## §12 全部用例索引",
+        "## §13 诚实表",
+    ]
+    _miss_sec = [s for s in _sections if s not in _wt]
+    check("走查手册 13 节齐全", not _miss_sec, f"缺: {_miss_sec}")
+    # ② **每条用例 id 都被引用**(覆盖率 100%)
+    _miss_ids = sorted(i for i in _case_ids if i not in _wt)
+    check("走查手册覆盖全部用例 id(覆盖率 100%)",
+          not _miss_ids, f"漏 {len(_miss_ids)} 条: {_miss_ids[:8]}")
+    # ③ **反向**:手册里引用的 id 都真实存在
+    _known_prefixes = ("load-", "runtime-", "state-", "contact-", "graph-", "m1-",
+                       "m2-", "app-", "provenance-", "performance-", "promise-",
+                       "same-", "judgement-", "unevaluated-", "unknown-")
+    _refs = set(re.findall(r"`([a-z0-9][a-z0-9\-]{3,})`", _wt))
+    _bad_refs = sorted(r for r in _refs if r.startswith(_known_prefixes) and r not in _case_ids)
+    check("走查手册里引用的用例 id 都真实存在",
+          not _bad_refs, f"不存在的 id: {_bad_refs[:8]}")
+    # ④ 主线 A 要素在
+    _a_words = ["拼接", "预紧", "接触", "摩擦", "见证点"]
+    _miss_a = [w for w in _a_words if w not in _wt]
+    check("主线 A(拼接装配件)要素在", not _miss_a, f"缺: {_miss_a}")
+    # ⑤ 主线 B 要素在
+    _b_words = ["风扇", "风道", "流场", "非局部", "两条变通"]
+    _miss_b = [w for w in _b_words if w not in _wt]
+    check("主线 B(散热器 + 风扇)要素在", not _miss_b, f"缺: {_miss_b}")
+    # ⑥ 能力状态标记在(不许有"设计上能做"的裸断言)
+    _marks = ["【已实现】", "【归外部】", "【需 M3】", "【不支持】", "【配方】"]
+    _miss_marks = [m for m in _marks if m not in _wt]
+    check("走查手册的能力状态标记齐全", not _miss_marks, f"缺: {_miss_marks}")
+    # ⑦ §0 的"最小完整定义"是一条**真用例**
+    _min_case = "judgement-does-not-write-state"
+    check("走查手册的最小完整定义是一条真用例",
+          _min_case in _wt and _min_case in _case_ids,
+          f"{_min_case} 不在用例集里")
+    # ⑧ 两个主线场景的新用例在位(且在套件里跑过)
+    for _main_case in ("app-assembly-bolted-plates",
+                       "app-radiator-fan-lumped",
+                       "app-radiator-fan-fine"):
+        check(f"主线用例存在({_main_case})", _main_case in _case_ids)
+    # ⑨ 新夹具:**规格先改**(fixtures.md)· **实现后跟**(fixtures.rs)
+    _fixtures_spec = read(os.path.join(_repo, "conformance", "fixtures.md"))
+    _fixtures_impl = read(os.path.join(_repo, "kernel-rs", "src", "fixtures.rs"))
+    _new_fixtures = ["conf.fan_curve", "conf.channel", "conf.air_flow",
+                     "conf.fan_force", "conf.min_criterion"]
+    for _fx in _new_fixtures:
+        check(f"新夹具已登记规格({_fx})", _fx in _fixtures_spec)
+        check(f"新夹具有同名实现({_fx})", _fx in _fixtures_impl)
+
+# ---------- 16e. 非局部落成(配方① 从【配方】变成【已实现】)在位 ----------
+#
+# 纪律:这一轮**没有**新增系统概念 —— 只把一条**已经写好的配方**变成**跑过的用例**。
+# 机检要盯住的是:① 新夹具**规格与实现同名** ② 新用例**在套件里**
+# ③ 手册里**有变体三** ④ **配方② 仍然标【配方】**(不许把"两条都写出来了"说成"都支持了")。
+_nb_case = "app-radiator-neighbor-heat"
+_nb_fixture = "conf.cross_heat"
+_nb_spec = os.path.join(_repo, "conformance", "fixtures.md")
+_nb_impl = os.path.join(_repo, "kernel-rs", "src", "fixtures.rs")
+check("非局部:新夹具已登记规格(conf.cross_heat)",
+      os.path.exists(_nb_spec) and _nb_fixture in read(_nb_spec))
+check("非局部:新夹具有同名实现(conf.cross_heat)",
+      os.path.exists(_nb_impl) and _nb_fixture in read(_nb_impl))
+check(f"非局部:新用例在套件里({_nb_case})", _nb_case in _case_ids)
+if os.path.exists(_walk):
+    _wt2 = read(_walk)
+    _nb_words = ["邻座", "互热", "声明期"]
+    _nb_hit = [w for w in _nb_words if w in _wt2]
+    check("走查手册 §8 有变体三(邻座 / 互热 / 声明期)", len(_nb_hit) >= 2,
+          f"只命中: {_nb_hit}")
+    check("走查手册里两条变通都还标着(配方① 与 配方②)",
+          "配方①" in _wt2 and "配方②" in _wt2)
+    _r2_lines = [l for l in _wt2.splitlines() if "配方②" in l]
+    _r2_tagged = [l for l in _r2_lines if "【配方】" in l or "**配方**" in l]
+    check("配方② 仍然标【配方】(它把并行度压到 1 ⇒ M3 的考题)",
+          bool(_r2_tagged),
+          f"配方② 出现在 {len(_r2_lines)} 行,但没有一行标【配方】")
+
+# ---------- 17. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
 # (放在最后:它数的是**全部**检查项)
 _n = len(results) + 1  # 加上本项自己
 _ov = read(rel(DOCS, "design", "overview.md"))

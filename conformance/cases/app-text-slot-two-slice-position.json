@@ -1,0 +1,274 @@
+{
+  "id": "app-text-slot-two-slice-position",
+  "title": "文本槽\"两片布局\"**保持位置**:缺席的那一半**不挪位**(扩展不会读到别人的值)",
+  "covers": {
+    "invariant": [
+      4,
+      15
+    ]
+  },
+  "request": {
+    "space_id": "text-slot",
+    "definition": {
+      "members": [
+        {
+          "id": "m1",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "g"
+          ],
+          "vars": {
+            "gap": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "m1",
+                  "m2"
+                ],
+                "id": "p1"
+              }
+            },
+            "preload_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "m1",
+                  "m2"
+                ],
+                "id": "p1"
+              }
+            }
+          },
+          "attrs": {
+            "stiffness": {
+              "dim": "N/m",
+              "value": 1000000.0,
+              "source": {
+                "id": "text_slot.scenario",
+                "version": "1.0"
+              }
+            },
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.0,
+              "source": {
+                "id": "text_slot.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        },
+        {
+          "id": "m2",
+          "pose": {
+            "position": [
+              1.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "g"
+          ],
+          "vars": [],
+          "attrs": {
+            "part_role": {
+              "dim": null,
+              "value": "plate",
+              "source": {
+                "id": "text_slot.scenario",
+                "version": "1.0"
+              }
+            },
+            "stiffness": {
+              "dim": "N/m",
+              "value": 3000000.0,
+              "source": {
+                "id": "text_slot.scenario",
+                "version": "1.0"
+              }
+            },
+            "seat_shift": {
+              "dim": "m",
+              "value": 0.001,
+              "source": {
+                "id": "text_slot.scenario",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "preload",
+          "impl": {
+            "id": "asm.preload",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "nominal_gap",
+              "mode": "pair"
+            },
+            {
+              "name": "stiffness",
+              "mode": "member"
+            },
+            {
+              "name": "seat_shift",
+              "mode": "member"
+            },
+            {
+              "name": "part_role",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "gap",
+              "mode": "pair"
+            },
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "nominal_gap",
+          "owner": {
+            "pair": [
+              "m1",
+              "m2"
+            ],
+            "id": "p1"
+          },
+          "dim": "m",
+          "value": 0.0,
+          "source": {
+            "id": "text_slot.scenario",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "force_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "preload_force",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 2999.0,
+              "dim": "N"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "text_slot_frame",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261101,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "force_ok",
+      "targets": "all_pairs"
+    }
+  },
+  "expect": {
+    "exit_code": 1,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 0,
+      "不成立": 1,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "p1",
+        "conclusion": "不成立",
+        "witness": {
+          "quantity": "preload_force",
+          "mode": "pair",
+          "value": 3000.0,
+          "threshold": 2999.0,
+          "margin": -1.0,
+          "margin_saturated": false,
+          "dimension": "N"
+        }
+      }
+    ]
+  }
+}

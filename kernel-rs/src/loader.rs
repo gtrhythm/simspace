@@ -1699,6 +1699,7 @@ impl<'a> Loader<'a> {
                 res,
                 step_req,
                 failure_policy,
+                params: item.get("params").cloned().unwrap_or(Json::obj()),
             });
         }
         Ok((functions, index))
@@ -2260,6 +2261,100 @@ impl<'a> Loader<'a> {
                     }));
                 }
             }
+            // ★ **跨归属模式读**(ADR-0044):member 作用域的函数**不得**读 pair 级的量。
+            //
+            // 反方向**合法**:pair 作用域读 member 级量是"两片布局"的正常用法(见 `slot_plan`)。
+            //
+            // 为什么必须堵:member 作用域在运行期**拿不到** pair 级量 ⇒ 该槽的所有索引都是 `NONE`
+            // ⇒ `ext::gather` 把 `NONE` 填成 **0.0** ⇒ 扩展拿到的是**静默的 0**,
+            // 而真值不是 0 ⇒ 判据照样出"成立",**证据是错的**(ADR-0044 §子类 A)。
+            //
+            // 落点:**每个函数循环的最末尾**(在 `PREDICATE_MODE_MISMATCH` 之后)
+            // ⇒ `load-predicate-mode-mismatch` 仍然报 `PREDICATE_MODE_MISMATCH`(逐字不变)。
+            if function.scope.kind == Mode::Member {
+                for qkey in &function.reads {
+                    if qkey.mode == Mode::Pair {
+                        return Err(definition_error(
+                            "FUNCTION_READ_MODE_MISMATCH",
+                            &format!("functions/{}/reads", function.id),
+                            format!(
+                                "member 作用域的函数读了 pair 级的量:{}@{}",
+                                self.names.get(qkey.name),
+                                qkey.mode.as_str()
+                            ),
+                        )
+                        .with_suggestion(
+                            "member 作用域拿不到 pair 级的量;要读它就把作用域改成 pair,或改读 member 级的量",
+                        )
+                        .with_detail(crate::jobj! {
+                            "quantity" => Json::from_str(&format!(
+                                "{}@{}", self.names.get(qkey.name), qkey.mode.as_str()
+                            )),
+                            "scope_kind" => Json::from_str(function.scope.kind.as_str()),
+                        }));
+                    }
+                }
+            }
+            // ★ **公式输入的量纲**(X2):`params.inputs.<变量>.dim` 声明的量纲
+            //   必须与**那个量在定义层声明的量纲**是**同一个单位**。
+            //   —— 公式把值按**它自己声明的单位**解释 ⇒ 单位差一个 10^k 就会算错。
+            //   ⇒ 同一套机制(与判据阈值对读集量纲的检查同源):分类 `definition` · 码 `DIMENSION_MISMATCH`。
+            if let Some(inputs) = function.params.get("inputs").and_then(|value| value.as_obj()) {
+                for (variable, spec) in inputs.clone() {
+                    let quantity_name = spec.get("quantity").and_then(|value| value.as_str());
+                    let quantity_name = match quantity_name {
+                        Some(name) => name,
+                        None => continue,
+                    };
+                    let declared = match spec.get("dim").and_then(|value| value.as_str()) {
+                        Some(text) => text,
+                        None => continue,
+                    };
+                    let declared_dim = match crate::units::parse_dimension(Some(declared)) {
+                        Ok(Some(dim)) => dim,
+                        _ => continue,
+                    };
+                    // 找那个量在定义层声明的量纲(按名字 + 读集里的归属模式)
+                    let mut found: Option<&QuantityDecl> = None;
+                    for qkey in &function.reads {
+                        if self.names.get(qkey.name) != quantity_name {
+                            continue;
+                        }
+                        if let Some(qid) = quantity_index.get(qkey).copied() {
+                            found = quantities.get(qid as usize);
+                            break;
+                        }
+                    }
+                    let decl = match found {
+                        Some(decl) => decl,
+                        None => continue,
+                    };
+                    let decl_dim = match &decl.dim {
+                        Some(dim) => dim,
+                        None => continue,
+                    };
+                    if !decl_dim.same_unit_as(&declared_dim) {
+                        return Err(definition_error(
+                            "DIMENSION_MISMATCH",
+                            &format!("functions/{}/params/inputs/{}", function.id, variable),
+                            format!(
+                                "公式输入 {} 的量纲 {} 与 {} 在定义层声明的 {} 不是同一个单位",
+                                variable,
+                                declared_dim.text(),
+                                quantity_name,
+                                decl_dim.text()
+                            ),
+                        )
+                        .with_suggestion("把公式输入的 dim 改成定义层声明的那个单位")
+                        .with_detail(crate::jobj! {
+                            "variable" => Json::from_str(&variable),
+                            "quantity" => Json::from_str(quantity_name),
+                            "declared_dim" => Json::from_str(declared_dim.text()),
+                            "quantity_dim" => Json::from_str(decl_dim.text()),
+                        }));
+                    }
+                }
+            }
         }
         Ok(())
     }
@@ -2483,6 +2578,10 @@ pub fn extension_status_error(
         }
         ext::SIMSPACE_ERR_WITNESS_OUTSIDE => {
             definition_error("WITNESS_OUTSIDE_READS", location, reason)
+        }
+        // 扩展自己发现数值坏了 ⇒ 返回非 0 状态(ADR-0041)。
+        ext::SIMSPACE_ERR_NON_FINITE_VALUE => {
+            definition_error("NON_FINITE_VALUE", location, reason)
         }
         _ => definition_error("BAD_EXTENSION_RESULT", location, reason),
     }

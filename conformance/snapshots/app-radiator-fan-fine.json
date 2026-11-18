@@ -1,0 +1,2817 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.2,
+      "step": 2,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.30000000000000004,
+      "step": 3,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.4,
+      "step": 4,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.5,
+      "step": 5,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.6,
+      "step": 6,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7,
+      "step": 7,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.7999999999999999,
+      "step": 8,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 10
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "air_flow",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "channel",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "fan_curve",
+        "targets": [
+          "fan_01"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.8999999999999999,
+      "step": 9,
+      "payload": {
+        "function": "fan_force",
+        "targets": [
+          "air_path_01"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.9999999999999999,
+      "step": 10,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.9999999999999999,
+      "step": 10,
+      "payload": {
+        "function": "air_flow",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.9999999999999999,
+      "step": 10,
+      "payload": {
+        "function": "channel",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.9999999999999999,
+      "step": 10,
+      "payload": {
+        "function": "fan_curve",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.9999999999999999,
+      "step": 10,
+      "payload": {
+        "function": "fan_force",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.9999999999999999,
+      "step": 10,
+      "payload": {
+        "criterion": "temp_rise_ok",
+        "target": "air_path_01",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_curve",
+      "target": "fan_01"
+    },
+    {
+      "function": "channel",
+      "target": "air_path_01"
+    },
+    {
+      "function": "air_flow",
+      "target": "air_path_01"
+    },
+    {
+      "function": "fan_force",
+      "target": "air_path_01"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {
+    "state_records": [
+      {
+        "owner": "fan_01",
+        "owner_kind": "member",
+        "target_id": "fan_01",
+        "name": "fan_dp",
+        "mode": "member",
+        "value": 18.0,
+        "dim": "Pa",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "fan_01",
+        "owner_kind": "member",
+        "target_id": "fan_01",
+        "name": "fan_flow",
+        "mode": "member",
+        "value": 0.3,
+        "dim": "m^3/s",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "core_01+fan_01",
+        "owner_kind": "pair",
+        "target_id": "air_path_01",
+        "name": "blade_load",
+        "mode": "pair",
+        "value": 16.008742706454406,
+        "dim": "N",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "core_01+fan_01",
+        "owner_kind": "pair",
+        "target_id": "air_path_01",
+        "name": "path_dp",
+        "mode": "pair",
+        "value": 18.0,
+        "dim": "Pa",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "core_01+fan_01",
+        "owner_kind": "pair",
+        "target_id": "air_path_01",
+        "name": "path_flow",
+        "mode": "pair",
+        "value": 0.3,
+        "dim": "m^3/s",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "core_01+fan_01",
+        "owner_kind": "pair",
+        "target_id": "air_path_01",
+        "name": "temp_rise",
+        "mode": "pair",
+        "value": 1.1055831951354314,
+        "dim": "K",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "core_01+fan_01",
+        "owner_kind": "pair",
+        "target_id": "air_path_01",
+        "name": "v",
+        "mode": "pair",
+        "value": 14.91119206169499,
+        "dim": "m/s",
+        "writer": null,
+        "keep": null
+      }
+    ]
+  },
+  "provenance": {
+    "definition_id": "radiator-fan",
+    "extensions": [
+      {
+        "id": "conf.fan_curve",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.channel",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.air_flow",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.fan_force",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.min_criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "a2829b6f6a7efe9be73cb2e945e0ca2ed7c86b18330b74407e416d543a7d9603",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261024,
+    "space_id": "radiator-fan",
+    "step_sequence": [
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1,
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.9999999999999999,
+        "target": "air_path_01",
+        "quantity": "temp_rise",
+        "mode": "pair",
+        "value": 1.1055831951354314,
+        "threshold": 2.0,
+        "margin": 0.8944168048645686,
+        "margin_saturated": false,
+        "dimension": "K"
+      },
+      "dependency": {
+        "definition": "temp_rise_ok",
+        "parameters": {
+          "threshold": {
+            "value": 2.0,
+            "dim": "K"
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "temp_rise@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.9999999999999999,
+                "value": 1.1055831951354314
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "airflow_ok",
+          "thrust_ok"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "radiator-fan",
+  "status": "normal",
+  "step": 10,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 400,
+      "steps": 10,
+      "time": 0.9999999999999999,
+      "wall_seconds": 0.001958
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "temp_rise_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 2
+  },
+  "time": 0.9999999999999999
+}
