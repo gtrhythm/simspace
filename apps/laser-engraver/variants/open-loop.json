@@ -1,0 +1,11 @@
+{
+  "_note": "开环:距离触发拉到 1e6 m、温度触发关掉 ⇒ 永不标定 ⇒ 累积误差显形(判据 drift_bounded 应当“不成立”)",
+  "cal_interval@pair:head_x": 1000000.0,
+  "cal_interval@pair:head_y": 1000000.0,
+  "cal_interval@pair:head_z": 1000000.0,
+  "cal_interval@pair:head_a": 1000000.0,
+  "cal_temp_delta@pair:head_x": 0.0,
+  "cal_temp_delta@pair:head_y": 0.0,
+  "cal_temp_delta@pair:head_z": 0.0,
+  "cal_temp_delta@pair:head_a": 0.0
+}

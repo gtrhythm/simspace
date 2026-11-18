@@ -1,0 +1,13 @@
+{
+  "_note": "大件档:500×500×500 mm 的加工空间(行程变大 ⇒ 导程误差与热漂移按比例放大 ⇒ 闭环是必需品)",
+  "travel@member:axis_x": 0.5,
+  "travel@member:axis_y": 0.5,
+  "travel@member:axis_z": 0.5,
+  "travel@member:axis_a": 0.5,
+  "laser_power@member:head": 20.0,
+  "duty@member:head": 1.0,
+  "cal_interval@pair:head_x": 0.05,
+  "cal_interval@pair:head_y": 0.05,
+  "cal_interval@pair:head_z": 0.05,
+  "cal_interval@pair:head_a": 0.05
+}

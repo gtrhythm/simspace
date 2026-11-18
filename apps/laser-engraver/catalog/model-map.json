@@ -1,0 +1,390 @@
+{
+  "map_version": "1.0",
+  "note": "模型属性 ↔ 零件目录的逐条映射。`parts_audit` 工具据此把每个属性值指回目录条目并分三档:『标称』(厂商规格)·『推导』(由规格算出,附算式)·『工程估算』(经验值,注明理由)。`check` 写『note』的条目不做自动比对,但必须写清依据。",
+  "grades": {
+    "nominal": "厂商标称 —— 可直接当仿真参数",
+    "derived": "由标称值推导 —— 附算式",
+    "estimate": "工程估算 —— 附理由与保守方向",
+    "design": "设计值 —— 这台机器的选型决定,不是零件属性"
+  },
+  "mappings": [
+    {
+      "attr": "travel",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "行程是这台机器的选型决定(用户给定的加工空间大小);对应件是导轨/丝杠的**长度**(见 docs/bom-and-dimensions.md)",
+      "sources": ["linear-rail-mgn12h", "leadscrew-t8-4start"]
+    },
+    {
+      "attr": "lead",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "leadscrew-t8-4start", "spec": "lead_mm_per_rev", "scale": 0.001, "rel_tol": 1e-9 },
+      "note": "T8 四头:单头螺距 2 mm × 4 头 = 8 mm/rev",
+      "sources": ["leadscrew-t8-4start"]
+    },
+    {
+      "attr": "steps_per_rev",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "stepper-nema17-4238", "spec": "steps_per_rev", "scale": 1.0, "rel_tol": 1e-9 },
+      "note": "1.8° 步距角 ⇒ 200 整步/转",
+      "sources": ["stepper-nema17-4238"]
+    },
+    {
+      "attr": "microsteps",
+      "grade": "estimate",
+      "check": { "type": "le", "entry": "drv-tb6600", "spec": "max_microstep", "scale": 1.0 },
+      "note": "取 1/16(常见档位);TB6600 支持到 1/256,但高细分在 T8 丝杠上信噪比变差 ⇒ 不取更高",
+      "sources": ["drv-tb6600"]
+    },
+    {
+      "attr": "backlash",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "**保守取值**:目录里抗间隙螺母的标称消隙目标是 0.02 mm,模型取 5e-5 m(= 0.05 mm,约 2.5 倍)⇒ 覆盖预压漂移与磨损;方向是保守(误差上限更大)",
+      "sources": ["nut-antibacklash-t8"]
+    },
+    {
+      "attr": "pitch_err_ppm",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "目录未给 T8 的导程精度;工程经验 0.01–0.05 mm / 300 mm ⇒ 33–167 ppm,取中值 **100 ppm**",
+      "sources": ["leadscrew-t8-4start"]
+    },
+    {
+      "attr": "thermal_coeff",
+      "grade": "nominal",
+      "check": { "type": "note" },
+      "note": "**两个不同的值,各有出处**:丝杠(钢)= 1.15e-5 1/K(手册值,轴的 `thermal_coeff`);机架(铝 6063)= 2.3e-5 1/K(目录 `alu-profile-4040.thermal_expansion_coeff_per_K`,机架成员上的同名属性)。同步带方案用铝件 ⇒ 2.3e-5",
+      "sources": ["alu-profile-4040", "leadscrew-t8-4start"]
+    },
+    {
+      "attr": "axial_compliance",
+      "grade": "derived",
+      "check": { "type": "note" },
+      "note": "由丝杠挠曲算出:δ/F = L³/(48·E·I),T8 的 I = π·d⁴/64 = 2.01e-10 m⁴,E = 200 GPa;200 mm 跨距 ⇒ 4.1e-6 m/N(500 mm 无支撑 ⇒ 6.5e-5 m/N ⇒ **必须加支撑轴承**)",
+      "sources": ["leadscrew-t8-4start"]
+    },
+    {
+      "attr": "cut_force",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "切削时的轴向反力,取 2 N(轻切削/气浮工况);浓切铝可达数十 N ⇒ 该值同时决定失步判据",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "holding_torque",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "stepper-nema17-4238", "spec": "holding_torque_nm", "scale": 1.0, "rel_tol": 1e-9 },
+      "note": "NEMA 17 42-38 的标称保持力矩 0.363 N·m(3.7 kg·cm)",
+      "sources": ["stepper-nema17-4238"]
+    },
+    {
+      "attr": "max_speed",
+      "grade": "derived",
+      "check": { "type": "note" },
+      "note": "由电机转速与导程推出:T8 8 mm/rev,4000 rpm ⇒ 0.53 m/s,取**一半**(0.3 m/s)留加速度与共振余量",
+      "sources": ["leadscrew-t8-4start", "stepper-nema17-4238"]
+    },
+    {
+      "attr": "max_accel",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "2.0 m/s²(丝杠 + 负载的保守值);它只影响梯形速度剖面,**不进误差预算**",
+      "sources": ["leadscrew-t8-4start"]
+    },
+    {
+      "attr": "motion",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "`lead_screw` / `belt` / `rotary_screw` 是**传动方案**的标签,对应件见 variants/screw.json 与 belt.json",
+      "sources": ["leadscrew-t8-4start", "belt-gt2-6mm", "pulley-gt2-16t"]
+    },
+    {
+      "attr": "tilt_coupling",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "等效高度 0.15 m = 激光头/相机在工件上方的高度 ⇒ 倾斜 θ 造成的落点侧移 = θ·h",
+      "sources": ["alu-profile-4040"]
+    },
+    {
+      "attr": "laser_power",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "laser-fiber-1064nm-20w", "spec": "rated_power_w", "scale": 1.0, "rel_tol": 1e-9 },
+      "note": "1064 nm 光纤激光器的额定功率 20 W",
+      "sources": ["laser-fiber-1064nm-20w"]
+    },
+    {
+      "attr": "duty",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "占空比(走刀/空走)⇒ 0…1;与 `laser_power` 一起构成光功率",
+      "sources": ["laser-fiber-1064nm-20w"]
+    },
+    {
+      "attr": "wavelength",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "laser-fiber-1064nm-20w", "spec": "wavelength_nm", "scale": 1e-9, "rel_tol": 1e-9 },
+      "note": "1064 nm(不可见 ⇒ 必须机械快门 + 同轴红光)",
+      "sources": ["laser-fiber-1064nm-20w"]
+    },
+    {
+      "attr": "beam_dia",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "laser-fiber-1064nm-20w", "spec": "focused_spot_diameter_mm", "scale": 0.001, "rel_tol": 1e-9 },
+      "note": "标称焦点光斑 0.05 mm(M²=1.3 + F#4 焦镜)⇒ **线宽分辨率的天花板**",
+      "sources": ["laser-fiber-1064nm-20w", "lens-focusing-f1064-f4"]
+    },
+    {
+      "attr": "focal_len",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "lens-focusing-f1064-f4", "spec": "focal_length_mm", "scale": 0.001, "rel_tol": 1e-9 },
+      "note": "F#4 焦镜 f = 106.4 mm(焦距与口径一起决定光斑与景深)",
+      "sources": ["lens-focusing-f1064-f4"]
+    },
+    {
+      "attr": "cam_sigma",
+      "grade": "derived",
+      "check": { "type": "note" },
+      "note": "由相机分辨率推出:OV9281 1280 px 宽、0.25\" 传感器(6.35 mm);12 mm 镜头在 `cam_fov`=50 mm 视场下 ⇒ **39 µm/px**;亚像素质心精度取 1/4 px ⇒ **1.0e-5 m**(这是闭环的**噪声底**)",
+      "sources": ["cam-ov9281-global-shutter", "camera-lens-12mm"]
+    },
+    {
+      "attr": "cam_fov",
+      "grade": "derived",
+      "check": { "type": "note" },
+      "note": "相机视场 50 mm(由 12 mm 镜头的工作距离定)⇒ 足以看到靶标与头的一部分",
+      "sources": ["camera-lens-12mm"]
+    },
+    {
+      "attr": "feed_rate",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "250 mm/s:GRBL v1.1 的 max_feed 是 3000 mm/min(50 mm/s)⇒ **本档需要 grblHAL/FluidNC**(目录里已列)。它决定能量密度 ⇒ 决定切缝",
+      "sources": ["fw-grblhal"]
+    },
+    {
+      "attr": "derate_start",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "335 K(62 °C)开始降额;目录未给该模块的降额温度 ⇒ 按水冷头的常见壳温限取",
+      "sources": ["laser-fiber-1064nm-20w", "chiller-water-2l"]
+    },
+    {
+      "attr": "derate_span",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "30 K 降到 0 功率(线性降额)",
+      "sources": ["laser-fiber-1064nm-20w"]
+    },
+    {
+      "attr": "thermal_res",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "头的等效热阻 1.5 K/W ⇒ 20 W 时稳态温升 ≈ 30 K(闭式冷水机 + 散热器);**代理模型**",
+      "sources": ["chiller-water-2l", "laser-fiber-1064nm-20w"]
+    },
+    {
+      "attr": "thermal_tau",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "热时间常数 30 s(小型水冷头量级);压缩它可把仿真时间轴缩短(用例里用 0.1 s)",
+      "sources": ["chiller-water-2l"]
+    },
+    {
+      "attr": "ambient_temp",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "环境温度 293.15 K(20 °C)—— 基准常数",
+      "sources": []
+    },
+    {
+      "attr": "tilt_coef",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "机架热倾斜 3e-5 rad/K ⇒ 30 K 温升 ⇒ 0.9 mrad ⇒ 头在 150 mm 高处 ⇒ 落点侧移 0.135 mm(**超过 0.1 mm 预算** ⇒ 必须有投影头)",
+      "sources": ["alu-profile-4040"]
+    },
+    {
+      "attr": "span",
+      "grade": "derived",
+      "check": { "type": "note" },
+      "note": "机架跨度 = max(travel_x, travel_y)(热膨胀漂移的参考长度)",
+      "sources": []
+    },
+    {
+      "attr": "proj_installed",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "装不装校正投影头(0/1)—— **A/B 对照实验的开关**",
+      "sources": ["proj-dlp-lightcrafter-4500", "proj-uv-led-405nm"]
+    },
+    {
+      "attr": "pattern_pitch",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "投影图案的栅距 10 mm(在 100×100 mm 的图案板上约 10×10 格)",
+      "sources": ["proj-uv-led-405nm"]
+    },
+    {
+      "attr": "feature_res",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "图案特征的可分辨尺度 0.2 mm(受图案板制造与镜头 MTF 限制)",
+      "sources": ["proj-uv-led-405nm"]
+    },
+    {
+      "attr": "pose_err",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "投影头**横向**安装误差 0.05 mm(目录未给;它不进模型的有效偏置,见 MODEL.md 的取舍 T7)",
+      "sources": ["proj-uv-led-405nm"]
+    },
+    {
+      "attr": "proj_sigma",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "投影头测**角度**的精度 3e-5 rad(≈0.0017°)—— 标定良好的 DLT/ArUco 姿态解算在 200 mm 图案上的量级;它是闭环噪声底的一部分",
+      "sources": ["proj-uv-led-405nm"]
+    },
+    {
+      "attr": "proj_tilt_bias",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "投影头自身的角度装配偏置 2e-5 rad(≈0.0011°)⇒ 落点残差 3 µm",
+      "sources": ["proj-uv-led-405nm"]
+    },
+    {
+      "attr": "proj_tilt_drift",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "投影头随机架热膨胀的角度漂移 3e-6 rad/K ⇒ 30 K ⇒ 9e-5 rad ⇒ 落点残差 13 µm(**二阶误差**)",
+      "sources": ["alu-profile-4040", "proj-uv-led-405nm"]
+    },
+    {
+      "attr": "fiducial_size",
+      "grade": "nominal",
+      "check": { "type": "eq", "entry": "target-aruco-100x100", "spec": "marker_edge_mm", "scale": 0.001, "rel_tol": 1e-9 },
+      "note": "ArUco 4x4_50 标定板的单标记边长 50 mm",
+      "sources": ["target-aruco-100x100"]
+    },
+    {
+      "attr": "target_x",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "固定靶标在机床坐标系里的位置(床面基准)",
+      "sources": ["target-aruco-100x100"]
+    },
+    {
+      "attr": "target_y",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "同上",
+      "sources": ["target-aruco-100x100"]
+    },
+    {
+      "attr": "target_z",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "同上(床面高度基准)",
+      "sources": ["target-aruco-100x100"]
+    },
+    {
+      "attr": "material",
+      "grade": "nominal",
+      "check": { "type": "tokens", "entry": "mat-birch-plywood", "tokens": ["birch", "plywood"] },
+      "note": "默认工件材料:桦木胶合板(目录条目 `mat-birch-plywood`)",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "absorbance",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "材料对 1064 nm 的吸收率 0.35(目录未给;木材对近红外的吸收主要靠水分,常见量级 0.2–0.5)",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "thickness",
+      "grade": "nominal",
+      "check": { "type": "in_list", "entry": "mat-birch-plywood", "spec": "thickness_options_mm", "scale": 0.001 },
+      "note": "工件厚度 3 mm(目录可选 3/5/9/12 mm)",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "engrave_energy",
+      "grade": "nominal",
+      "check": { "type": "in_range", "entry": "mat-birch-plywood", "spec": "engraving_energy_density_j_per_mm2", "scale": 1e6 },
+      "note": "雕刻(表面碳化)能量阈值,单位换算 J/mm² → J/m²(×1e6);取目录区间的**中值** 0.3 J/mm² = 3e5 J/m²",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "cut_energy",
+      "grade": "nominal",
+      "check": { "type": "in_range", "entry": "mat-birch-plywood", "spec": "cutthrough_energy_density_j_per_mm2", "scale": 1e6 },
+      "note": "切透能量阈值,同上换算;取目录区间中值 1.9 J/mm² = 1.9e6 J/m²",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "kerf_factor",
+      "grade": "estimate",
+      "check": { "type": "note" },
+      "note": "切缝相对光斑的放大系数 1.6(kerf = 光斑 × 1.6 × sqrt(E/E_cut));目录未给,是工艺经验值",
+      "sources": ["mat-birch-plywood"]
+    },
+    {
+      "attr": "profile",
+      "grade": "nominal",
+      "check": { "type": "tokens", "entry": "alu-profile-4040", "tokens": ["4040", "6063"] },
+      "note": "机架型材 4040(截面 40×40 mm)",
+      "sources": ["alu-profile-4040"]
+    },
+    {
+      "attr": "frame_material",
+      "grade": "nominal",
+      "check": { "type": "tokens", "entry": "alu-profile-4040", "tokens": ["4040", "6063"] },
+      "note": "6063-T5 铝合金",
+      "sources": ["alu-profile-4040"]
+    },
+    {
+      "attr": "cal_interval",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "每走 50 mm 标定一次(导程误差的兜底)—— 固件参数,见 docs/firmware-tables.md",
+      "sources": []
+    },
+    {
+      "attr": "cal_temp_delta",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "温升 2 K 标定一次(热漂移的兜底)—— 固件参数,见 docs/firmware-tables.md",
+      "sources": []
+    },
+    {
+      "attr": "part_role",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "零件角色标签(框架内部):head / frame / projector / target / workpiece / axis —— **作用域谓词靠它选目标**",
+      "sources": []
+    },
+    {
+      "attr": "axis_role",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "成员对角色标签(框架内部)",
+      "sources": []
+    },
+    {
+      "attr": "work_role",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "成员对角色标签(框架内部)",
+      "sources": []
+    },
+    {
+      "attr": "proj_pair_role",
+      "grade": "design",
+      "check": { "type": "note" },
+      "note": "成员对角色标签(框架内部)",
+      "sources": []
+    }
+  ]
+}
