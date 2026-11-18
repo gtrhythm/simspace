@@ -168,11 +168,20 @@ for tag in ("J-12", "J-14", "D-5"):
 # ---------- 7. 需求编号连续(只看 §12 本轮新增 + §13 第二轮) ----------
 req = read(rel(DOCS, "REQUIREMENTS.md"))
 sec12 = req.split("# 附录 §12", 1)[1].split("# 附录 §13", 1)[0] if "# 附录 §12" in req else ""
-sec13 = req.split("# 附录 §13", 1)[1] if "# 附录 §13" in req else ""
+sec13 = req.split("# 附录 §13", 1)[1].split("# 附录 §14", 1)[0] if "# 附录 §13" in req else ""
 sp12 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec12)})
 check("第一轮 SP 编号连续(18–33)", sp12 == list(range(18, 34)), f"实得 {sp12}")
 sp13 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec13)})
 check("第二轮 SP 编号连续(34–40)", sp13 == list(range(34, 41)), f"实得 {sp13}")
+sec14 = req.split("# 附录 §14", 1)[1] if "# 附录 §14" in req else ""
+sp14 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec14)})
+check("第三轮 SP 编号连续(41–47)", sp14 == list(range(41, 48)), f"实得 {sp14}")
+check("视觉层没有新增系统概念(六类/三动作/四槽/归属键)",
+      all(k in sec14 for k in ("六类", "三动作", "四槽", "归属键")))
+check("视觉层的诚实边界在册(B-1…B-5)", all(f"**B-{i}**" in sec14 for i in range(1, 6)))
+_cases = read(rel(DOCS, "CASES.md"))
+check("V 组案例入册(6 条)", len(re.findall(r"\*\*V-\d\*\*", _cases)) == 6,
+      f"实得 {len(re.findall(r'[*][*]V-[0-9][*][*]', _cases))}")
 check("明确不支持三条入需求(SP-N1…N3)", all(f"SP-N{i}" in req for i in (1, 2, 3)))
 
 # ---------- 8. ADR 编号与索引 ----------
