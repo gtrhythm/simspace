@@ -1,0 +1,316 @@
+{
+  "id": "mech-finger-pad-slip",
+  "title": "**指垫**:穿透 1 mm(串联刚度 65536 N/m)⇒ 65.536 N;切向需求 40 N > 摩擦上限 32.768 N ⇒ **滑移** 0.1 mm",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "pad",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "pad"
+          ],
+          "vars": {
+            "pad_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "pad",
+                  "object"
+                ],
+                "id": "pad_0"
+              }
+            },
+            "pad_contact": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "pad",
+                  "object"
+                ],
+                "id": "pad_0"
+              }
+            },
+            "pad_slip": {
+              "dim": "m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "pad",
+                  "object"
+                ],
+                "id": "pad_0"
+              }
+            },
+            "pad_shear": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "pad",
+                  "object"
+                ],
+                "id": "pad_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "object",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "object"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "pad_contact",
+          "impl": {
+            "id": "mech.finger_pad",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "pad_gap",
+              "mode": "pair"
+            },
+            {
+              "name": "pad_stiffness",
+              "mode": "pair"
+            },
+            {
+              "name": "object_stiffness",
+              "mode": "pair"
+            },
+            {
+              "name": "pad_friction_coef",
+              "mode": "pair"
+            },
+            {
+              "name": "pad_slip",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "pad_force",
+              "mode": "pair"
+            },
+            {
+              "name": "pad_contact",
+              "mode": "pair"
+            },
+            {
+              "name": "pad_slip",
+              "mode": "pair"
+            },
+            {
+              "name": "pad_shear",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort",
+          "params": {
+            "tangential_load": 40.0,
+            "slip_rate": 0.01
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "name": "pad_gap",
+          "dim": "m",
+          "value": -0.001,
+          "owner": {
+            "pair": [
+              "pad",
+              "object"
+            ],
+            "id": "pad_0"
+          },
+          "source": {
+            "id": "mech.finger_pad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "pad_stiffness",
+          "dim": "N/m",
+          "value": 131072.0,
+          "owner": {
+            "pair": [
+              "pad",
+              "object"
+            ],
+            "id": "pad_0"
+          },
+          "source": {
+            "id": "mech.finger_pad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "object_stiffness",
+          "dim": "N/m",
+          "value": 131072.0,
+          "owner": {
+            "pair": [
+              "pad",
+              "object"
+            ],
+            "id": "pad_0"
+          },
+          "source": {
+            "id": "mech.finger_pad",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "pad_friction_coef",
+          "dim": null,
+          "value": 0.5,
+          "owner": {
+            "pair": [
+              "pad",
+              "object"
+            ],
+            "id": "pad_0"
+          },
+          "source": {
+            "id": "mech.finger_pad",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "pad_force_ok",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "pad_force",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 65.536
+            },
+            "max": {
+              "value": 65.536
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "pad_force_ok",
+      "targets": [
+        "pad_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "pad_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "pad_force",
+          "value": 65.536,
+          "threshold": 65.536,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

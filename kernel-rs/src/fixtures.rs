@@ -1969,6 +1969,273 @@ pub unsafe extern "C" fn simspace_fx_sub_conductance_report(
     ext::SIMSPACE_OK
 }
 
+// ---- 库清单(描述面的**唯一真源**) --------------------------------------------
+//
+// ★ **为什么在这里**:注册表与描述面**必须是同一份东西** —— 分开放就会漂
+//   (讨论稿 §1.3 ⑥ 已经点了名:注册表与 `conformance/fixtures.md` 漂了 5 条)。
+// ⇒ 本表是**数据**,不是代码;查询面(`--library`)只读它。
+// ⇒ 机检:`simspace-kernel --library check`(注册表 ⇄ 清单 逐条对账)。
+//
+// ★ **格式**:`simspace-library/1.0` 的一行(见 `docs/design/agent-library-query-surface.md` §2)。
+// | 字段 | 含义 |
+// |---|---|
+// | `id` / `version` | 条目身份 |
+// | `kind` | function / criterion / contact / load |
+// | `summary` | ★ **一句话描述**("能干什么")—— 2026-11-23 之前**这个面不存在** |
+// | `scope` | 适用范围:member / pair / mixed / declaration(由声明决定) |
+// | `reads` / `writes` | 该条目**通常**读写的量;`None` ⇒ **由空间定义声明**(故意违约的夹具) |
+// | `spec` | 规格出处(`conformance/fixtures.md` 的锚点);空串 ⇒ **无规格**(漂移) |
+
+/// 一条库条目的描述面。
+#[derive(Clone, Copy, Debug)]
+pub struct LibraryEntry {
+    pub id: &'static str,
+    pub version: &'static str,
+    pub kind: i32,
+    pub summary: &'static str,
+    pub scope: &'static str,
+    pub reads: Option<&'static [&'static str]>,
+    pub writes: Option<&'static [&'static str]>,
+    pub spec: &'static str,
+}
+
+/// kind 的**机器可读名字**(查询面用)。
+pub fn library_kind_name(kind: i32) -> &'static str {
+    match kind {
+        ext::SIMSPACE_CALL_FUNCTION => "function",
+        ext::SIMSPACE_CALL_CRITERION => "criterion",
+        ext::SIMSPACE_CALL_CONTACT => "contact",
+        ext::SIMSPACE_CALL_LOAD => "load",
+        _ => "unknown",
+    }
+}
+
+/// **库清单**(全部条目,按 `id` 排序)。
+///
+/// ★ 这是**描述面的唯一真源** —— 注册表的 `Registration.summary` 从这里取。
+pub fn library_manifest() -> Vec<LibraryEntry> {
+    vec![
+        // ---- `asm.*`:M-1 拼接装配件(7 条)--------------------------------
+        LibraryEntry { id: "asm.seat_shift", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员级:就位微移(按刚度算一个纳米级偏移,让接触面先贴上)",
+            scope: "member", reads: Some(&["stiffness"]), writes: Some(&["seat_shift"]), spec: "§1.1" },
+        LibraryEntry { id: "asm.preload", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员对级:预紧(名义间隙 + 就位微移 ⇒ 初始接触力)",
+            scope: "pair", reads: Some(&["nominal_gap", "stiffness", "seat_shift", "part_role"]),
+            writes: Some(&["gap", "preload_force"]), spec: "§1.2" },
+        LibraryEntry { id: "asm.contact_eval", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员对级:接触判定(间隙 ≤ 接触容差 ⇒ 接触/接触面积/法向力)",
+            scope: "pair", reads: Some(&["gap", "preload_force", "contact_limit"]),
+            writes: Some(&["contact_state", "contact_area", "normal_force"]), spec: "§1.3" },
+        LibraryEntry { id: "asm.friction", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员对级:摩擦系数(接触时取目标摩擦)+ 滑移累积",
+            scope: "pair", reads: Some(&["contact_state", "target_friction", "slip"]),
+            writes: Some(&["friction_coeff", "slip"]), spec: "§1.4" },
+        LibraryEntry { id: "asm.contact", version: "1.0", kind: ext::SIMSPACE_CALL_CONTACT,
+            summary: "外部接触定义:给出一个接触点(无接触则不给)",
+            scope: "pair", reads: Some(&["gap", "contact_limit"]), writes: None, spec: "§1.5" },
+        LibraryEntry { id: "asm.gap_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:接触面容差(间隙 ≤ 阈值)",
+            scope: "pair", reads: Some(&["gap"]), writes: None, spec: "§1.6" },
+        LibraryEntry { id: "asm.aggregate_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "反面判据:跨作用对象读间隙(必被能力式供给挡下 ⇒ 判不了)",
+            scope: "pair", reads: Some(&["gap"]), writes: None, spec: "§1.7" },
+        // ---- `conf.*`:通用件 + 会犯错的扩展(30 条)----------------------
+        LibraryEntry { id: "conf.setter", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "通用写者:把声明的写槽全部目标写成 1.0",
+            scope: "declaration", reads: None, writes: None, spec: "§2.1" },
+        LibraryEntry { id: "conf.setter_zero", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "通用写者:把声明的写槽全部目标写成 0.0(⚠ 无规格:注册表与规格漂移)",
+            scope: "declaration", reads: None, writes: None, spec: "" },
+        LibraryEntry { id: "conf.toggle", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "反复连断:connected 在 0/1 之间翻转",
+            scope: "member", reads: Some(&["connected"]), writes: Some(&["connected"]), spec: "§2.2" },
+        LibraryEntry { id: "conf.criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "通用判据:第一个读槽的值 ≤ 阈值",
+            scope: "declaration", reads: None, writes: None, spec: "§2.3" },
+        LibraryEntry { id: "conf.load_time", version: "1.0", kind: ext::SIMSPACE_CALL_LOAD,
+            summary: "装载期扩展:产出一个带变量与属性的成员",
+            scope: "declaration", reads: None, writes: None, spec: "§2.4" },
+        LibraryEntry { id: "conf.overreach", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:越权读(读别的作用对象的量 ⇒ CROSS_TARGET_READ)",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.cross_target", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:跨目标读",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.declared_no_write", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:声明写 X 却没写 X(写侧对账 ⇒ WRITE_NOT_PERFORMED)",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.undeclared_write", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:写没在写集里声明的量",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.cross_target_write", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:写别的作用对象",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.crash", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:崩溃",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.non_finite", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:写非有限值(NaN)",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.non_finite_result", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "会犯错的判据:返回非有限值",
+            scope: "declaration", reads: None, writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.bad_result", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:返回值不是对象",
+            scope: "declaration", reads: None, writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.crash_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "会犯错的判据:崩溃",
+            scope: "declaration", reads: None, writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.bad_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "会犯错的判据:返回的结论不合法",
+            scope: "declaration", reads: None, writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.no_witness", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "会犯错的判据:不给见证点",
+            scope: "declaration", reads: None, writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.witness_outside", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "会犯错的判据:见证点引用读集外的量",
+            scope: "declaration", reads: None, writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.foreign_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "会犯错的判据:读别的作用对象",
+            scope: "pair", reads: Some(&["gap"]), writes: None, spec: "§4" },
+        LibraryEntry { id: "conf.unresolved_contact", version: "1.0", kind: ext::SIMSPACE_CALL_CONTACT,
+            summary: "会犯错的接触定义:给出无法解析的接触",
+            scope: "pair", reads: Some(&["pair_slot"]), writes: None, spec: "§5" },
+        LibraryEntry { id: "conf.pair_contact", version: "1.0", kind: ext::SIMSPACE_CALL_CONTACT,
+            summary: "会犯错的接触定义:把成员对当接触点(⚠ 无规格:注册表与 conformance/fixtures.md 漂移)",
+            scope: "pair", reads: Some(&["pair_slot"]), writes: None, spec: "" },
+        LibraryEntry { id: "conf.bad_contact_result", version: "1.0", kind: ext::SIMSPACE_CALL_CONTACT,
+            summary: "会犯错的接触定义:返回值不是集合",
+            scope: "declaration", reads: None, writes: None, spec: "§5" },
+        LibraryEntry { id: "conf.fan_curve", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "风扇曲线:转速 ⇒ 风量 / 压升",
+            scope: "pair", reads: Some(&["rpm"]), writes: Some(&["fan_flow", "fan_dp"]), spec: "§7.1" },
+        LibraryEntry { id: "conf.channel", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "风道:压差 ⇒ 流量(风阻关系)",
+            scope: "pair", reads: Some(&["fan_dp", "part_role", "channel_R"]), writes: Some(&["path_dp", "path_flow"]), spec: "§7.2" },
+        LibraryEntry { id: "conf.air_flow", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "一维平流:风速 + 温升",
+            scope: "pair", reads: Some(&["path_flow", "v", "air_dt", "path_length", "path_area", "core_heat", "rho", "cp", "temp_rise"]), writes: Some(&["v", "temp_rise"]), spec: "§7.3" },
+        LibraryEntry { id: "conf.fan_force", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "抽风力:局部风速 ⇒ 叶片受力",
+            scope: "pair", reads: Some(&["v", "cd", "rho", "blade_area"]), writes: Some(&["blade_load"]), spec: "§7.4" },
+        LibraryEntry { id: "conf.min_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:下限(值 ≥ 阈值)",
+            scope: "declaration", reads: None, writes: None, spec: "§7.5" },
+        LibraryEntry { id: "conf.cross_heat", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "邻座互热:声明期关系对上的跨成员影响",
+            scope: "pair", reads: Some(&["core_temp", "coupling", "cross_heat_total"]),
+            writes: Some(&["cross_heat", "cross_heat_total"]), spec: "§7.8" },
+        LibraryEntry { id: "conf.formula", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "声明式公式:场景 JSON 里直接写公式 + 参数表 + 量纲",
+            scope: "declaration", reads: None, writes: None, spec: "§8" },
+        LibraryEntry { id: "conf.formula_rounded", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "同一个公式的另一个实现(结果四舍五入到 3 位小数)—— 证明『换实现只改 impl.id』",
+            scope: "declaration", reads: None, writes: None, spec: "§8.5" },
+        // ---- `sub.*`:训练结构 M0(3 条 · ⚠ 无规格)-------------------------
+        LibraryEntry { id: "sub.clamp_protocol", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "训练结构:端口钳制协议(⚠ 无规格:注册表与 conformance/fixtures.md 漂移)",
+            scope: "pair", reads: Some(&["clamp_amp", "clamp_period", "clamp_pattern"]), writes: Some(&["clamp_i"]), spec: "" },
+        LibraryEntry { id: "sub.training_step", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "训练结构:一步训练更新(⚠ 无规格:规格文件写的是 sub.diffuse_signal / sub.conductance_plasticity)",
+            scope: "pair", reads: Some(&["s", "clamp_i", "tau", "g_ref", "nbr_map", "part_role", "target_v"]), writes: Some(&["s", "err"]), spec: "" },
+        LibraryEntry { id: "sub.conductance_report", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "训练结构:端口镜像 ⇒ 配对级电导报告(⚠ 无规格:注册表与 conformance/fixtures.md 漂移)",
+            scope: "pair", reads: None, writes: Some(&["g", "dw_total", "g_sat"]), spec: "" },
+        // ---- `le.*`:激光雕刻机(8 条)--------------------------------------
+        LibraryEntry { id: "le.gcode_motion", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "轨迹生成:按路点走一条梯形速度剖面",
+            scope: "member", reads: Some(&["pos_target", "cmd_vel", "prog_index", "max_speed", "max_accel", "lead", "steps_per_rev", "microsteps", "travel"]),
+            writes: Some(&["pos_target", "cmd_vel", "prog_index"]), spec: "§9.1" },
+        LibraryEntry { id: "le.laser_heat", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "一阶滞后热状态 + 热降额",
+            scope: "member", reads: Some(&["laser_power", "duty", "thermal_res", "thermal_tau", "ambient_temp", "derate_start", "derate_span", "head_temp"]), writes: Some(&["head_temp", "beam_power"]), spec: "§9.2" },
+        LibraryEntry { id: "le.gantry_tilt", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "机架热倾斜(真值)",
+            scope: "member", reads: Some(&["head_temp", "ambient_temp", "tilt_coef"]), writes: Some(&["tilt_x", "tilt_y"]), spec: "§9.3" },
+        LibraryEntry { id: "le.projector_pose", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "投影头测头的姿态(带噪声与偏置)",
+            scope: "pair", reads: Some(&["proj_installed", "proj_sigma", "proj_tilt_bias", "proj_tilt_drift", "ambient_temp", "span", "part_role", "tilt_x", "tilt_y", "projector_temp"]),
+            writes: Some(&["tilt_meas_x", "tilt_meas_y"]), spec: "§9.4" },
+        LibraryEntry { id: "le.axis_closed_loop", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "轴的闭环:运动 + 观测 + 标定校正(一步延迟)",
+            scope: "pair", reads: Some(&["pos_act", "backlash_err", "lost_err", "cal_corr", "cal_dist", "dir_state", "cal_interval", "part_role", "pos_target", "cmd_vel", "head_temp", "tilt_x", "tilt_meas_x", "ambient_temp", "cam_sigma", "lead", "steps_per_rev", "microsteps", "backlash", "pitch_err_ppm", "thermal_coeff", "axial_compliance", "cut_force", "holding_torque", "tilt_coupling", "travel", "cal_temp_delta", "cal_temp"]),
+            writes: Some(&["pos_act", "pos_prev", "backlash_err", "pitch_err", "thermal_err", "defl_err", "lost_err", "tilt_err", "err_total", "err_abs", "cam_obs", "cal_corr", "cal_new", "cal_resid", "cal_dist", "dir_state", "cal_temp"]), spec: "§9.5" },
+        LibraryEntry { id: "le.laser_cut", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "材料响应:能量 ⇒ 切缝 / 刻深 / 分辨率",
+            scope: "pair", reads: Some(&["beam_power", "beam_dia", "feed_rate", "absorbance", "thickness", "engrave_energy", "cut_energy", "kerf_factor"]),
+            writes: Some(&["energy_density", "engrave_res", "kerf", "mark_depth"]), spec: "§9.6" },
+        LibraryEntry { id: "le.support_contact", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;⚠ 无规格:规格写在 conformance/store-checks.md)",
+            scope: "pair", reads: Some(&["base_z", "mass", "support_top_z", "load_capacity", "mu_support"]),
+            writes: Some(&["seat_gap", "bearing_margin", "mu_pair", "bearing_violation"]), spec: "" },
+        LibraryEntry { id: "le.abs_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:绝对值上限(|值| ≤ 阈值)",
+            scope: "declaration", reads: None, writes: None, spec: "§9.7" },
+        // ---- `mech.*`:TeleHand 穿戴式操纵端(11 条 · §11)-------------------
+        LibraryEntry { id: "mech.revolute", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "转动副:积分 + 限位钳位(半隐式欧拉)",
+            scope: "pair",
+            reads: Some(&["joint_angle", "joint_rate", "applied_torque", "inertia", "damping", "limit_low", "limit_high"]),
+            writes: Some(&["joint_angle", "joint_rate", "joint_torque", "at_limit"]), spec: "§11.1" },
+        LibraryEntry { id: "mech.gear_ratio", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "传动:比 + 效率 + 换向回差(状态量 last_dir 自读自写)",
+            scope: "pair",
+            reads: Some(&["shaft_angle_in", "shaft_rate_in", "shaft_torque_in", "ratio", "efficiency", "backlash", "last_dir"]),
+            writes: Some(&["shaft_angle_out", "shaft_rate_out", "shaft_torque_out", "trans_loss", "last_dir"]), spec: "§11.2" },
+        LibraryEntry { id: "mech.tendon", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "腱/索:弹性 + 绞盘效应(F_out = F_in·e^{μβ})",
+            scope: "pair",
+            reads: Some(&["tendon_len", "tendon_stretch_k", "pulley_r", "wrap_angle", "friction_coef"]),
+            writes: Some(&["tendon_force", "tendon_torque", "guide_loss"]), spec: "§11.3" },
+        LibraryEntry { id: "mech.spring", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "线性弹簧:F = k(L − L0)(正 = 伸长方向的拉力)",
+            scope: "pair", reads: Some(&["spring_len", "free_len", "spring_k"]),
+            writes: Some(&["spring_force"]), spec: "§11.4" },
+        LibraryEntry { id: "mech.overrunning_clutch", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "单向离合:同号才传力,异号传 0(★ 人不被顶手)",
+            scope: "pair", reads: Some(&["shaft_torque", "assist_torque", "clutch_capacity"]),
+            writes: Some(&["clutch_torque", "clutch_state"]), spec: "§11.5" },
+        LibraryEntry { id: "mech.motor", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "直流电机:力矩-转速 + 限流 + 堵转",
+            scope: "pair",
+            reads: Some(&["motor_omega", "motor_voltage", "motor_kv", "motor_r", "gear_ratio", "limit_current", "stall_torque"]),
+            writes: Some(&["motor_torque", "motor_current", "motor_omega_actual", "motor_stalled"]), spec: "§11.6" },
+        LibraryEntry { id: "mech.finger_pad", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "指垫:法向接触(串联刚度)+ 摩擦粘滑(pad_slip 自读自写)",
+            scope: "pair",
+            reads: Some(&["pad_gap", "pad_stiffness", "object_stiffness", "pad_friction_coef", "pad_slip"]),
+            writes: Some(&["pad_force", "pad_contact", "pad_slip", "pad_shear"]), spec: "§11.7" },
+        LibraryEntry { id: "mech.freeze", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "预算冻结通道:把外部算好的量从『属性』搬进『状态』(同名对应搬运;读缺失写 0)",
+            scope: "pair",
+            reads: Some(&["angle_err_deg_in", "assist_gain_in", "backlash_deg_in", "energy_J_in",
+                          "loss_frac_in", "tension_var_in", "tip_force_N_in"]),
+            writes: Some(&["angle_err_deg", "assist_gain", "backlash_deg", "energy_J",
+                           "loss_frac", "tension_var", "tip_force_N"]), spec: "§11.9" },
+        LibraryEntry { id: "mech.bend_loss", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "弯折节点:绞盘损耗(取『单位节段长度』口径 ⇒ 可按弯折角分组取证)",
+            scope: "pair", reads: Some(&["wrap_angle", "friction_coef", "tendon_force", "seg_len"]),
+            writes: Some(&["bend_loss", "bend_angle"]), spec: "§11.8" },
+        LibraryEntry { id: "mech.range_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:区间(min ≤ 值 ≤ max)",
+            scope: "declaration", reads: None, writes: None, spec: "§11.10" },
+        LibraryEntry { id: "mech.fidelity_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:保真度(|误差| ≤ 阈值)",
+            scope: "declaration", reads: None, writes: None, spec: "§11.11" },
+        LibraryEntry { id: "mech.ratio_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:助力增益(增益 ≥ 阈值)",
+            scope: "declaration", reads: None, writes: None, spec: "§11.12" },
+    ]
+}
+
+/// 清单里的一条(按 `id@version` 查)。
+pub fn library_entry(id: &str, version: &str) -> Option<LibraryEntry> {
+    library_manifest()
+        .into_iter()
+        .find(|entry| entry.id == id && entry.version == version)
+}
+
 // ---- 注册表 -----------------------------------------------------------------
 /// `conf-v1` 的注册表。**两份实现必须产出同样的信封。**
 pub fn make_registry() -> Registry {
@@ -2025,14 +2292,40 @@ pub fn make_registry() -> Registry {
         ("le.projector_pose", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::le_v1::simspace_fx_le_projector_pose),
         ("le.laser_cut", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::le_v1::simspace_fx_le_laser_cut),
         ("le.axis_closed_loop", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::le_v1::simspace_fx_le_axis_closed_loop),
+        // ★ **支撑关系**(机架 × 台面)—— 与 (轴,头)、(头,工件) 同一形状的第三对。
+        ("le.support_contact", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::le_v1::simspace_fx_le_support_contact),
         ("le.abs_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::le_v1::simspace_fx_le_abs_criterion),
+        // ---- 行为库 `mech-v1`(TeleHand 穿戴式操纵端;§11)-------------------
+        //
+        // 规格:[`../../conformance/fixtures.md`](../../conformance/fixtures.md) §11 —— 规格的一部分。
+        // 契约:[`../../apps/telehand/ARCHITECTURE.md`](../../apps/telehand/ARCHITECTURE.md) §4。
+        ("mech.revolute", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_revolute),
+        ("mech.gear_ratio", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_gear_ratio),
+        ("mech.tendon", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_tendon),
+        ("mech.spring", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_spring),
+        ("mech.overrunning_clutch", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_overrunning_clutch),
+        ("mech.motor", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_motor),
+        ("mech.finger_pad", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_finger_pad),
+        ("mech.bend_loss", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_bend_loss),
+        // ★ **预算冻结通道**(外部算式算预算 ⇒ 冻结值进定义 ⇒ 判据判定)——
+        //   解决"判据读属性 ⇒ EMPTY_WINDOW / 读变量 ⇒ NO_WRITER"这一对死结。
+        ("mech.freeze", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_freeze),
+        ("mech.range_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_range_criterion),
+        ("mech.fidelity_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_fidelity_criterion),
+        ("mech.ratio_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_ratio_criterion),
     ];
     for (id, version, kind, func) in entries {
+        // ★ **描述面从清单取**(单一真源 ⇒ 注册表与清单不会漂)。
+        //   清单里没有 ⇒ 描述留空(`--library check` 会把它报出来)。
+        let summary = library_entry(id, version)
+            .map(|entry| entry.summary.to_string())
+            .unwrap_or_default();
         registry.register(Registration {
             id: id.to_string(),
             version: version.to_string(),
             kind,
             func,
+            summary,
         });
     }
     registry
@@ -2443,5 +2736,1247 @@ unsafe fn run_formula(
         }
     }
     set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// =============================================================================
+// 行为库 `mech-v1`(TeleHand 穿戴式操纵端)—— 8 个函数 + 3 个判据
+// =============================================================================
+//
+// 规格:[`../../conformance/fixtures.md`](../../conformance/fixtures.md) §11 —— **规格的一部分**。
+// 契约:[`../../apps/telehand/ARCHITECTURE.md`](../../apps/telehand/ARCHITECTURE.md) §4。
+//
+// ★ **全部 11 条都是成员对级(`pair`)** —— 框架的归属键只有成员级与成员对级两种。
+// ★ **两条"状态量"自读自写**:
+//   `mech.gear_ratio` 的 `last_dir`(换向方向)与 `mech.finger_pad` 的 `pad_slip`(累积滑移)
+//   都是"上一次的值"⇒ 必须**同时**出现在读集与写集里
+//   —— 与 `le.gcode_motion` 的 `prog_index` 同款(不新增系统概念)。
+// ★ **框架一行没改**:这一段只是**多注册了几个外部程序**(行为库是外置的)。
+//
+// ---- 失败分类(统一口径) --------------------------------------------------
+//
+// | 码 | 何时 | 责任 |
+// |---|---|---|
+// | `UNDECLARED_READ` | 读集里少一个量 | **定义**(调用方) |
+// | `UNDECLARED_WRITE` | 写集里少一个量 | **定义**(调用方) |
+// | `BAD_RESULT` | 参数/状态非法(惯量 ≤ 0、限位反了、效率越界、缺 `params`…) | **行为**(本文件的实现) |
+// | `NON_FINITE_VALUE` | 算出来的数不是有限数(ADR-0041) | **行为** |
+//
+// =============================================================================
+
+/// 取一个**必读**槽的下标(缺 ⇒ `UNDECLARED_READ`)。
+fn need_read(view: &ExtView, name: &str) -> Result<usize, i32> {
+    view.find_read(name).ok_or(ext::SIMSPACE_ERR_UNDECLARED_READ)
+}
+
+/// 取一个**必写**槽的下标(缺 ⇒ `UNDECLARED_WRITE`)。
+fn need_write(view: &ExtView, name: &str) -> Result<usize, i32> {
+    view.find_write(name).ok_or(ext::SIMSPACE_ERR_UNDECLARED_WRITE)
+}
+
+/// 结构化错误(码 · 位置 · 原因 · 建议)—— 与 `conf.*` 同一套口径。
+fn mech_error(
+    outcome: &mut SimspaceOutcome,
+    code: &str,
+    location: &str,
+    reason: &str,
+    suggestion: &str,
+) {
+    set_error(
+        outcome,
+        &jobj! {
+            "code" => Json::from_str(code),
+            "location" => Json::from_str(location),
+            "reason" => Json::from_str(reason),
+            "suggestion" => Json::from_str(suggestion),
+            "detail" => Json::Null,
+        },
+    );
+}
+
+/// 写一个量并检查它是不是有限数(ADR-0041)。
+fn write_finite(
+    view: &ExtView,
+    slot: usize,
+    target: usize,
+    value: f64,
+) -> Result<(), i32> {
+    if !value.is_finite() {
+        return Err(ext::SIMSPACE_ERR_NON_FINITE_VALUE);
+    }
+    view.write_value(slot, target, value)
+}
+
+/// ---- `mech.revolute@1.0` —— 转动副(积分 + 限位钳位) -----------------------
+
+/// `mech.revolute@1.0` —— 成员对级:转动副。
+///
+/// 语义(逐步可复核):
+/// ① `τ_net = applied_torque − damping · joint_rate`(阻尼力矩只影响加速度);
+/// ② `α = τ_net / inertia`(惯量必须 > 0);
+/// ③ **半隐式欧拉**:`ω' = joint_rate + α·dt`、`θ_raw = joint_angle + ω'·dt`;
+/// ④ 限位:`θ' = clamp(θ_raw, limit_low, limit_high)`;**被钳 ⇒ `ω' = 0`、`at_limit = 1`**;
+/// ⑤ 写回:`joint_angle ← θ'`、`joint_rate ← ω'`、`joint_torque ← applied_torque`、`at_limit`。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_revolute(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let angle_slot = match need_read(&view, "joint_angle") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rate_slot = match need_read(&view, "joint_rate") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let torque_slot = match need_read(&view, "applied_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let inertia_slot = match need_read(&view, "inertia") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let damping_slot = match need_read(&view, "damping") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let low_slot = match need_read(&view, "limit_low") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let high_slot = match need_read(&view, "limit_high") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_angle = match need_write(&view, "joint_angle") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_rate = match need_write(&view, "joint_rate") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "joint_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_limit = match need_write(&view, "at_limit") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    let dt = view.step();
+    for target in 0..view.target_count() {
+        let angle = match view.read_value(angle_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let rate = match view.read_value(rate_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let applied = match view.read_value(torque_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let inertia = match view.read_value(inertia_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let damping = match view.read_value(damping_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let low = match view.read_value(low_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let high = match view.read_value(high_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if inertia <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/inertia",
+                "转动副的惯量必须为正",
+                "把 inertia 设成实际惯量(> 0)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if low > high {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/limit_low",
+                "限位区间反了:limit_low > limit_high",
+                "交换两个限位值",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let net = applied - damping * rate;
+        let alpha = net / inertia;
+        let rate_new = rate + alpha * dt;
+        let angle_raw = angle + rate_new * dt;
+        let clamped = angle_raw < low || angle_raw > high;
+        let angle_new = if clamped {
+            if angle_raw < low {
+                low
+            } else {
+                high
+            }
+        } else {
+            angle_raw
+        };
+        let rate_final = if clamped { 0.0 } else { rate_new };
+        let at_limit = if clamped { 1.0 } else { 0.0 };
+        if write_finite(&view, w_angle, target, angle_new).is_err()
+            || write_finite(&view, w_rate, target, rate_final).is_err()
+            || write_finite(&view, w_torque, target, applied).is_err()
+            || write_finite(&view, w_limit, target, at_limit).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.gear_ratio@1.0` —— 传动比 + 效率 + 换向回差 ---------------------
+
+/// `mech.gear_ratio@1.0` —— 成员对级:传动(比 · 效率 · 换向回差)。
+///
+/// 语义:
+/// ① `dir = sign(shaft_rate_in)`(为 0 ⇒ 沿用 `last_dir`);
+/// ② **换向判定**:`dir ≠ 0` 且 `last_dir ≠ 0` 且 `dir ≠ last_dir` ⇒ **换向**;
+/// ③ 换向时输出**落后**一个回差:`shaft_angle_out = shaft_angle_in·ratio − backlash·last_dir`;
+///    不换向时:`shaft_angle_out = shaft_angle_in·ratio`;
+/// ④ `shaft_rate_out = shaft_rate_in · ratio`;
+/// ⑤ `shaft_torque_out = shaft_torque_in · ratio · efficiency`;
+/// ⑥ `trans_loss = |shaft_angle_in·ratio − shaft_angle_out|`(**回差**造成的角损失,rad);
+/// ⑦ `last_dir ← dir`(自读自写)。
+///
+/// ★ **回差的量纲**:输出侧角度(rad)。**往返回差 = 换向步与下一正常步的输出角之差 = `backlash`**。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_gear_ratio(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let angle_slot = match need_read(&view, "shaft_angle_in") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rate_slot = match need_read(&view, "shaft_rate_in") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let torque_slot = match need_read(&view, "shaft_torque_in") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let ratio_slot = match need_read(&view, "ratio") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let efficiency_slot = match need_read(&view, "efficiency") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let backlash_slot = match need_read(&view, "backlash") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let last_dir_slot = match need_read(&view, "last_dir") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_angle = match need_write(&view, "shaft_angle_out") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_rate = match need_write(&view, "shaft_rate_out") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "shaft_torque_out") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_loss = match need_write(&view, "trans_loss") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_dir = match need_write(&view, "last_dir") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    for target in 0..view.target_count() {
+        let angle_in = match view.read_value(angle_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let rate_in = match view.read_value(rate_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let torque_in = match view.read_value(torque_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let ratio = match view.read_value(ratio_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let efficiency = match view.read_value(efficiency_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let backlash = match view.read_value(backlash_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let last_raw = match view.read_value(last_dir_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if efficiency < 0.0 || efficiency > 1.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/efficiency",
+                "效率必须落在 [0, 1]",
+                "把 efficiency 设成 0…1 之间的数",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        // 方向:本步的运动方向(为 0 ⇒ 沿用上一次)
+        let dir = if rate_in > 0.0 {
+            1.0
+        } else if rate_in < 0.0 {
+            -1.0
+        } else {
+            0.0
+        };
+        let last = if last_raw > 0.0 {
+            1.0
+        } else if last_raw < 0.0 {
+            -1.0
+        } else {
+            0.0
+        };
+        let effective_dir = if dir != 0.0 { dir } else { last };
+        // 换向:输入方向与上一次**相反**
+        let reversed = effective_dir != 0.0 && last != 0.0 && effective_dir != last;
+        let lag_dir = if reversed { last } else { 0.0 };
+        let ideal = angle_in * ratio;
+        let angle_out = ideal - backlash * lag_dir;
+        let rate_out = rate_in * ratio;
+        let torque_out = torque_in * ratio * efficiency;
+        let loss = (ideal - angle_out).abs();
+        if write_finite(&view, w_angle, target, angle_out).is_err()
+            || write_finite(&view, w_rate, target, rate_out).is_err()
+            || write_finite(&view, w_torque, target, torque_out).is_err()
+            || write_finite(&view, w_loss, target, loss).is_err()
+            || write_finite(&view, w_dir, target, effective_dir).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.tendon@1.0` —— 弹性 + 绞盘效应 -----------------------------------
+
+/// `mech.tendon@1.0` —— 成员对级:腱/索(弹性 + 绞盘效应)。
+///
+/// 语义:
+/// ① `ΔL = tendon_len − params.free_len`(索的伸长量);
+/// ② `F_in = max(0, tendon_stretch_k · ΔL)`(索**只能拉**,松弛 ⇒ 0);
+/// ③ **绞盘效应**:`F_out = F_in · e^{μ·β}`(`β = wrap_angle` rad,`μ = friction_coef`);
+/// ④ `tendon_force = F_out`;⑤ `tendon_torque = F_out · pulley_r`;
+/// ⑥ `guide_loss = F_in · (e^{μ·β} − 1)`(导向段的摩擦代价,N)。
+///
+/// ★ **合同口径**:`F_out = F_in·e^{μβ}`(ARCHITECTURE §4)—— 绞盘把**载荷侧**的力
+///   放大成**驱动侧**要出的力(小卷筒半径 ⇒ 大张力)。
+///   ⚠ 另一种读法("护套索传力**衰减** ⇒ `F_out = F_in·e^{−μβ}`")在本项目里**更接近物理**;
+///   契约与物理的这一处张力记在 `docs/design/library-gap-ledger.md`。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_tendon(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let len_slot = match need_read(&view, "tendon_len") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let stretch_slot = match need_read(&view, "tendon_stretch_k") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let pulley_slot = match need_read(&view, "pulley_r") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let wrap_slot = match need_read(&view, "wrap_angle") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let friction_slot = match need_read(&view, "friction_coef") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_force = match need_write(&view, "tendon_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "tendon_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_loss = match need_write(&view, "guide_loss") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    let params = match view.params() {
+        Ok(params) => params,
+        Err(code) => return code,
+    };
+    let free_len = match params.get("free_len").and_then(|value| value.as_f64()) {
+        Some(value) => value,
+        None => {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "params/free_len",
+                "mech.tendon 需要 params.free_len(索的自由长度)",
+                "在函数的 params 里写 free_len(米)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+    };
+
+    for target in 0..view.target_count() {
+        let len = match view.read_value(len_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let stretch_k = match view.read_value(stretch_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let pulley_r = match view.read_value(pulley_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let wrap = match view.read_value(wrap_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let friction = match view.read_value(friction_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if stretch_k < 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/tendon_stretch_k",
+                "索的轴向刚度不能为负",
+                "把 tendon_stretch_k 设成 ≥ 0 的数",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let delta = len - free_len;
+        let f_in = if delta > 0.0 { stretch_k * delta } else { 0.0 };
+        let capstan = (friction * wrap).exp();
+        let f_out = f_in * capstan;
+        let torque = f_out * pulley_r;
+        let guide_loss = f_in * (capstan - 1.0);
+        if write_finite(&view, w_force, target, f_out).is_err()
+            || write_finite(&view, w_torque, target, torque).is_err()
+            || write_finite(&view, w_loss, target, guide_loss).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.spring@1.0` —— 线性弹簧 -----------------------------------------
+
+/// `mech.spring@1.0` —— 成员对级:线性弹簧。
+///
+/// 语义:`spring_force = spring_k · (spring_len − free_len)`。
+///
+/// ★ **符号约定**:**正 = 伸长方向的拉力**;压缩时结果为负(表示"把两端往回推")。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_spring(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let len_slot = match need_read(&view, "spring_len") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let free_slot = match need_read(&view, "free_len") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let k_slot = match need_read(&view, "spring_k") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_force = match need_write(&view, "spring_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    for target in 0..view.target_count() {
+        let len = match view.read_value(len_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let free_len = match view.read_value(free_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let k = match view.read_value(k_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if k < 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/spring_k",
+                "弹簧刚度不能为负",
+                "把 spring_k 设成 ≥ 0 的数",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let force = k * (len - free_len);
+        if write_finite(&view, w_force, target, force).is_err() {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.overrunning_clutch@1.0` —— 单向(超越)离合 -------------------------
+
+/// `mech.overrunning_clutch@1.0` —— 成员对级:单向离合(助力只加力、不夺权)。
+///
+/// 语义(★ 安全项):
+/// ① `assist_torque == 0` ⇒ `clutch_torque = 0`、`clutch_state = 0`(空闲);
+/// ② **同号**(`shaft_torque · assist_torque > 0`)**或人手没出力**(`shaft_torque == 0`)
+///    ⇒ **传力**:`clutch_torque = sign(assist_torque) · min(|assist_torque|, clutch_capacity)`、
+///    `clutch_state = 1`(容量以上 ⇒ 打滑,传 `clutch_capacity`);
+/// ③ **异号**(人手与助力反向)⇒ **传 0**、`clutch_state = 2`(**超越**:离合打滑,人不被顶手)。
+///
+/// ★ `clutch_state`:`0` = 空闲 · `1` = 啮合(传力)· `2` = 超越(传 0,★ 安全态)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_overrunning_clutch(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let shaft_slot = match need_read(&view, "shaft_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let assist_slot = match need_read(&view, "assist_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let capacity_slot = match need_read(&view, "clutch_capacity") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "clutch_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_state = match need_write(&view, "clutch_state") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    for target in 0..view.target_count() {
+        let shaft = match view.read_value(shaft_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let assist = match view.read_value(assist_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let capacity = match view.read_value(capacity_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if capacity < 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/clutch_capacity",
+                "离合容量不能为负",
+                "把 clutch_capacity 设成 ≥ 0 的数",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let sign = if assist > 0.0 {
+            1.0
+        } else if assist < 0.0 {
+            -1.0
+        } else {
+            0.0
+        };
+        let (torque, state) = if assist == 0.0 {
+            (0.0, 0.0)
+        } else if shaft == 0.0 || shaft * assist > 0.0 {
+            // 同向(或人手没出力)⇒ 传力,不超过容量
+            (sign * assist.abs().min(capacity), 1.0)
+        } else {
+            // ★ 异向 ⇒ 超越 ⇒ 传 0(人不被顶手)
+            (0.0, 2.0)
+        };
+        if write_finite(&view, w_torque, target, torque).is_err()
+            || write_finite(&view, w_state, target, state).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.motor@1.0` —— 直流电机(力矩-转速 + 限流 + 堵转) ------------------
+
+/// `mech.motor@1.0` —— 成员对级:直流电机(减速后输出)。
+///
+/// 语义:
+/// ① 反电动势 `e = motor_kv · motor_omega`(V);
+/// ② 电流 `I_raw = (motor_voltage − e) / motor_r`;**限流**:`I = clamp(I_raw, ±limit_current)`;
+/// ③ 输出力矩 `motor_torque = stall_torque · (I / limit_current) · gear_ratio`(N·m);
+/// ④ 实际转速 `motor_omega_actual = (motor_voltage − I·motor_r) / motor_kv`;
+/// ⑤ **堵转/限流**标志 `motor_stalled = 1` 当 `|I_raw| ≥ limit_current`。
+///
+/// ★ 未限流时 ④ 精确还原 `motor_omega`(`I = I_raw` ⇒ `(V − I·R)/kv = e/kv = motor_omega`)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_motor(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let omega_slot = match need_read(&view, "motor_omega") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let voltage_slot = match need_read(&view, "motor_voltage") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let kv_slot = match need_read(&view, "motor_kv") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let r_slot = match need_read(&view, "motor_r") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let gear_slot = match need_read(&view, "gear_ratio") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let limit_slot = match need_read(&view, "limit_current") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let stall_slot = match need_read(&view, "stall_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "motor_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_current = match need_write(&view, "motor_current") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_omega = match need_write(&view, "motor_omega_actual") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_stalled = match need_write(&view, "motor_stalled") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    for target in 0..view.target_count() {
+        let omega = match view.read_value(omega_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let voltage = match view.read_value(voltage_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let kv = match view.read_value(kv_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let resistance = match view.read_value(r_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let gear = match view.read_value(gear_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let limit_value = match view.read_value(limit_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let stall = match view.read_value(stall_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if kv <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/motor_kv",
+                "电机的 kv 必须为正",
+                "把 motor_kv 设成实际反电动势常数(rad/s per V)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if resistance <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/motor_r",
+                "电机的内阻必须为正",
+                "把 motor_r 设成实际内阻(Ω)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if limit_value <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/limit_current",
+                "限流值必须为正",
+                "把 limit_current 设成实际的限流值(A)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let back_emf = kv * omega;
+        let current_raw = (voltage - back_emf) / resistance;
+        let current = current_raw.clamp(-limit_value, limit_value);
+        let torque = stall * (current / limit_value) * gear;
+        let omega_actual = (voltage - current * resistance) / kv;
+        let stalled = if current_raw.abs() >= limit_value {
+            1.0
+        } else {
+            0.0
+        };
+        if write_finite(&view, w_torque, target, torque).is_err()
+            || write_finite(&view, w_current, target, current).is_err()
+            || write_finite(&view, w_omega, target, omega_actual).is_err()
+            || write_finite(&view, w_stalled, target, stalled).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.finger_pad@1.0` —— 指垫接触 + 摩擦滑移 ---------------------------
+
+/// `mech.finger_pad@1.0` —— 成员对级:指垫接触(法向 + 切向粘滑)。
+///
+/// 语义:
+/// ① 接触 `pad_contact = 1` 当 `pad_gap ≤ 0`;穿透量 `δ = max(0, −pad_gap)`;
+/// ② **串联刚度** `k_eff = 1 / (1/pad_stiffness + 1/object_stiffness)`;
+/// ③ `pad_force = pad_contact · k_eff · δ`(N);
+/// ④ 切向能力 `shear_cap = pad_friction_coef · pad_force`;需求 `T = params.tangential_load`(N,默认 0);
+/// ⑤ **粘**(`T ≤ shear_cap`)⇒ `pad_shear = T`、`pad_slip` 不变;
+///    **滑**(`T > shear_cap`)⇒ `pad_shear = shear_cap`、`pad_slip += params.slip_rate · dt`(m/s 默认 0)。
+///
+/// ★ `pad_slip` **自读自写**(累积切向滑移,m)。
+/// ★ **摩擦系数叫 `pad_friction_coef`,不叫 `friction_coef`** —— 两个理由:
+///   ① **物理上不同**:橡胶指垫 ↔ 物体的摩擦 ≠ PTFE 外管 ↔ 钢内丝的摩擦(索行为用的是 `friction_coef`);
+///   ② **框架规矩**:同层两个行为的读写集**不能相交**(**读读也算相交** ⇒ `LAYER_CONFLICT`)
+///      ⇒ 索行为与指垫行为**不能共用同名读量**。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_finger_pad(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let gap_slot = match need_read(&view, "pad_gap") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let pad_k_slot = match need_read(&view, "pad_stiffness") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let obj_k_slot = match need_read(&view, "object_stiffness") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let friction_slot = match need_read(&view, "pad_friction_coef") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let slip_slot = match need_read(&view, "pad_slip") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_force = match need_write(&view, "pad_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_contact = match need_write(&view, "pad_contact") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_slip = match need_write(&view, "pad_slip") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_shear = match need_write(&view, "pad_shear") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    let params = match view.params() {
+        Ok(params) => params,
+        Err(code) => return code,
+    };
+    let tangential_load = params
+        .get("tangential_load")
+        .and_then(|value| value.as_f64())
+        .unwrap_or(0.0);
+    let slip_rate = params
+        .get("slip_rate")
+        .and_then(|value| value.as_f64())
+        .unwrap_or(0.0);
+    let dt = view.step();
+
+    for target in 0..view.target_count() {
+        let gap = match view.read_value(gap_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let pad_k = match view.read_value(pad_k_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let obj_k = match view.read_value(obj_k_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let friction = match view.read_value(friction_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let slip = match view.read_value(slip_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if pad_k <= 0.0 || obj_k <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/pad_stiffness",
+                "指垫与物体的刚度都必须为正",
+                "把 pad_stiffness / object_stiffness 设成实际刚度(N/m)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let contact = if gap <= 0.0 { 1.0 } else { 0.0 };
+        let penetration = if gap < 0.0 { -gap } else { 0.0 };
+        let k_eff = 1.0 / (1.0 / pad_k + 1.0 / obj_k);
+        let force = contact * k_eff * penetration;
+        let shear_cap = friction * force;
+        let (shear, slip_new) = if contact == 0.0 {
+            (0.0, slip)
+        } else if tangential_load <= shear_cap {
+            (tangential_load, slip)
+        } else {
+            (shear_cap, slip + slip_rate * dt)
+        };
+        if write_finite(&view, w_force, target, force).is_err()
+            || write_finite(&view, w_contact, target, contact).is_err()
+            || write_finite(&view, w_slip, target, slip_new).is_err()
+            || write_finite(&view, w_shear, target, shear).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// ---- `mech.bend_loss@1.0` —— 弯折节点损耗 -----------------------------------
+
+/// `mech.bend_loss@1.0` —— 成员对级:弯折节点的损耗(可按弯折角分组取证)。
+///
+/// 语义:
+/// ① `bend_angle = wrap_angle`(该节点的弯折角,rad);
+/// ② 绞盘损耗 `F_in · (e^{μ·β} − 1)`(N);
+/// ③ **`bend_loss` 取"单位节段长度"口径**(N/m):`bend_loss = F_in · (e^{μ·β} − 1) / seg_len`
+///    ⇒ 臂上各节点**按长度加权求和**即得整臂沿程损耗。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_bend_loss(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let wrap_slot = match need_read(&view, "wrap_angle") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let friction_slot = match need_read(&view, "friction_coef") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let force_slot = match need_read(&view, "tendon_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let seg_slot = match need_read(&view, "seg_len") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_loss = match need_write(&view, "bend_loss") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_angle = match need_write(&view, "bend_angle") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    for target in 0..view.target_count() {
+        let wrap = match view.read_value(wrap_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let friction = match view.read_value(friction_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let force = match view.read_value(force_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let seg_len = match view.read_value(seg_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if seg_len <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/seg_len",
+                "节段长度必须为正",
+                "把 seg_len 设成实际节段长度(m)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let loss = force * ((friction * wrap).exp() - 1.0) / seg_len;
+        if write_finite(&view, w_loss, target, loss).is_err()
+            || write_finite(&view, w_angle, target, wrap).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---- `mech.freeze@1.0` —— 预算冻结通道(属性 → 变量) --------------------------
+
+/// `mech.freeze@1.0` —— 成员对级:**预算冻结通道**(把外部算好的量从"属性"搬进"状态")。
+///
+/// ## ★ 为什么需要它(库机制在本项目里的用法范例)
+///
+/// 本项目的力学流程是:**外部算式算预算 ⇒ 冻结值进空间定义 ⇒ 内核判据判定**。
+/// 但框架有两条硬规矩把这条路堵住了(都是**实测**出来的):
+///
+/// | 规矩 | 报错码 | 后果 |
+/// |---|---|---|
+/// | 判据读的量若是**属性** ⇒ 判据窗口里没有数据 | `EMPTY_WINDOW` | 判不了 |
+/// | 判据读的量若是**成员变量** ⇒ 必须有唯一写者 | `NO_WRITER` | 装载期就报错 |
+///
+/// ⇒ 于是需要一条**"属性 → 变量"的搬运行为** —— 这就是本条。
+///
+/// ## 语义
+///
+/// * **同名对应搬运**:`<名>_in` → `<名>`(7 对:`angle_err_deg` `assist_gain` `backlash_deg`
+///   `energy_J` `loss_frac` `tension_var` `tip_force_N`);
+/// * **逐目标**写(一次调用 = 整个作用域目标集);
+/// * ★ **读缺失 ⇒ 该槽写 `0.0`,不失败**(读槽没声明、或该目标上没值 ⇒ 写 0.0);
+/// * ★ **写槽没声明 ⇒ 跳过**(只写定义里声明了的那几个 ⇒ 框架的写侧对账照旧管住"声明写 X 必须真写 X")。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_freeze(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    /// (读名, 写名)—— 搬运表。
+    const PAIRS: [(&str, &str); 7] = [
+        ("angle_err_deg_in", "angle_err_deg"),
+        ("assist_gain_in", "assist_gain"),
+        ("backlash_deg_in", "backlash_deg"),
+        ("energy_J_in", "energy_J"),
+        ("loss_frac_in", "loss_frac"),
+        ("tension_var_in", "tension_var"),
+        ("tip_force_N_in", "tip_force_N"),
+    ];
+    for target in 0..view.target_count() {
+        for (read_name, write_name) in PAIRS.iter() {
+            // 读:没声明读槽 ⇒ 0.0;声明了但这个目标上没值 ⇒ 0.0(不失败)。
+            let mut value = 0.0;
+            if let Some(slot) = view.find_read(read_name) {
+                if let Ok(found) = view.read_value(slot, target) {
+                    value = found;
+                }
+            }
+            // 写:没声明写槽 ⇒ 跳过(定义只声明它要的那几个)。
+            if let Some(slot) = view.find_write(write_name) {
+                if write_finite(&view, slot, target, value).is_err() {
+                    return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+                }
+            }
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---- 判据 -------------------------------------------------------------------
+
+/// `mech.range_criterion@1.0` —— 区间判据(`min ≤ value ≤ max`)。
+///
+/// 读集:由声明决定(取**第一个**读槽的值)。
+/// `params`:`{"min": {"value": …}, "max": {"value": …}}`。
+///
+/// ⚠ 内核**只**把 `params.threshold` 换算到主读集的单位 ⇒ **`min`/`max` 必须自己写成同单位**。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_range_criterion(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    if view.read_count() == 0 {
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    let (name, _) = view.read_ref(0);
+    let value = match view.read_value(0, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let params = match view.params() {
+        Ok(params) => params,
+        Err(code) => return code,
+    };
+    let min = match params.get("min").and_then(|v| v.get("value")).and_then(|v| v.as_f64()) {
+        Some(value) => value,
+        None => {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "params/min",
+                "区间判据需要 params.min.value",
+                "在判据的 params 里写 min",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+    };
+    let max = match params.get("max").and_then(|v| v.get("value")).and_then(|v| v.as_f64()) {
+        Some(value) => value,
+        None => {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "params/max",
+                "区间判据需要 params.max.value",
+                "在判据的 params 里写 max",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+    };
+    if min > max {
+        mech_error(
+            &mut *outcome,
+            "BAD_RESULT",
+            "params/min",
+            "区间反了:min > max",
+            "交换 min 与 max",
+        );
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    // 裕度:区间外 = 越界的距离(负);区间内 = 到最近边界的距离(非负)
+    let (threshold, margin) = if value < min {
+        (min, value - min)
+    } else if value > max {
+        (max, max - value)
+    } else {
+        let low_gap = value - min;
+        let high_gap = max - value;
+        if low_gap <= high_gap {
+            (min, low_gap)
+        } else {
+            (max, high_gap)
+        }
+    };
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(
+                if value >= min && value <= max { "成立" } else { "不成立" }
+            ),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&name),
+                "value" => Json::from_f64(value),
+                "threshold" => Json::from_f64(threshold),
+                "margin" => Json::from_f64(margin),
+                "margin_saturated" => Json::Bool(false),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+/// `mech.fidelity_criterion@1.0` —— 保真度判据(`|误差| ≤ 阈值`)。
+///
+/// 读集:由声明决定(取**第一个**读槽的值 = 误差,rad)。
+/// `params`:`{"threshold": {"value": …, "dim": …}}`(内核会把阈值换算到主读集的单位)。
+///
+/// ⚠ **与 `le.abs_criterion` 语义重复** —— 库里没有"语义别名/派生"的机制
+///   ⇒ 同一条语义被复制了两份(记在 `docs/design/library-gap-ledger.md`)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_fidelity_criterion(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    if view.read_count() == 0 {
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    let (name, _) = view.read_ref(0);
+    let raw = match view.read_value(0, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let params = match view.params() {
+        Ok(params) => params,
+        Err(code) => return code,
+    };
+    let threshold = match params
+        .get("threshold")
+        .and_then(|t| t.get("value"))
+        .and_then(|v| v.as_f64())
+    {
+        Some(value) => value,
+        None => {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "params/threshold",
+                "保真度判据需要 params.threshold.value",
+                "在判据的 params 里写 threshold",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+    };
+    let value = raw.abs();
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(
+                if value <= threshold { "成立" } else { "不成立" }
+            ),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&name),
+                "value" => Json::from_f64(value),
+                "threshold" => Json::from_f64(threshold),
+                "margin" => Json::from_f64(threshold - value),
+                "margin_saturated" => Json::Bool(false),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+/// `mech.ratio_criterion@1.0` —— 助力增益判据(`增益 ≥ 阈值`)。
+///
+/// 读集:由声明决定(取**第一个**读槽的值 = 增益,无量纲)。
+/// `params`:`{"threshold": {"value": …}}`(内核会把阈值换算到主读集的单位)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_ratio_criterion(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    if view.read_count() == 0 {
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    let (name, _) = view.read_ref(0);
+    let value = match view.read_value(0, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let params = match view.params() {
+        Ok(params) => params,
+        Err(code) => return code,
+    };
+    let threshold = match params
+        .get("threshold")
+        .and_then(|t| t.get("value"))
+        .and_then(|v| v.as_f64())
+    {
+        Some(value) => value,
+        None => {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "params/threshold",
+                "增益判据需要 params.threshold.value",
+                "在判据的 params 里写 threshold",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+    };
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(
+                if value >= threshold { "成立" } else { "不成立" }
+            ),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&name),
+                "value" => Json::from_f64(value),
+                "threshold" => Json::from_f64(threshold),
+                "margin" => Json::from_f64(value - threshold),
+                "margin_saturated" => Json::Bool(false),
+            },
+        },
+    );
     ext::SIMSPACE_OK
 }

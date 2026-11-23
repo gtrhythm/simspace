@@ -173,7 +173,7 @@ sp12 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec12)})
 check("第一轮 SP 编号连续(18–33)", sp12 == list(range(18, 34)), f"实得 {sp12}")
 sp13 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec13)})
 check("第二轮 SP 编号连续(34–40)", sp13 == list(range(34, 41)), f"实得 {sp13}")
-sec14 = req.split("# 附录 §14", 1)[1] if "# 附录 §14" in req else ""
+sec14 = req.split("# 附录 §14", 1)[1].split("# 附录 §15", 1)[0] if "# 附录 §14" in req else ""
 sp14 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec14)})
 check("第三轮 SP 编号连续(41–47)", sp14 == list(range(41, 48)), f"实得 {sp14}")
 check("视觉层没有新增系统概念(六类/三动作/四槽/归属键)",
@@ -183,6 +183,72 @@ _cases = read(rel(DOCS, "CASES.md"))
 check("V 组案例入册(6 条)", len(re.findall(r"\*\*V-\d\*\*", _cases)) == 6,
       f"实得 {len(re.findall(r'[*][*]V-[0-9][*][*]', _cases))}")
 check("明确不支持三条入需求(SP-N1…N3)", all(f"SP-N{i}" in req for i in (1, 2, 3)))
+
+# ---------- 7b. 第四轮(§15 引擎渲染接入与训练数据底座) ----------
+sec15 = req.split("# 附录 §15", 1)[1] if "# 附录 §15" in req else ""
+check("第四轮 §15 在册", bool(sec15.strip()))
+sp15 = sorted({int(x) for x in re.findall(r"\*\*SP-(\d+)\*\*", sec15)})
+check("第四轮 SP 编号连续(48–63 + 54b)", sp15 == list(range(48, 64)) and 54 in sp15, f"实得 {sp15}")
+check("第四轮声明了观测灵敏度可测(SP-54b)", "SP-54b" in sec15 and "灵敏度" in sec15)
+check("第四轮没有新增系统概念(六类/三动作/四槽/归属键)",
+      all(k in sec15 for k in ("六类", "三动作", "四槽", "归属键")))
+check("第四轮的诚实边界在册(B-6…B-14)", all(f"**B-{i}**" in sec15 for i in range(6, 15)))
+check("第四轮声明了材质绑定在视觉层(SP-55)", "SP-55" in sec15 and "视觉层" in sec15)
+check("第四轮声明了光源是观测声明(SP-56)", "SP-56" in sec15)
+check("第四轮声明了样本自带观测尺度(SP-57)", "SP-57" in sec15 and "像素尺度" in sec15)
+check("第四轮声明了样本质量闸门(SP-58)", "SP-58" in sec15 and "identical_to_prev" in sec15)
+check("第四轮声明了渲染后端可替换(SP-59)", "SP-59" in sec15 and "后端" in sec15)
+check("第四轮声明引擎物理不接(SP-48)", "SP-48" in sec15 and "引擎自带的那套物理一律不接" in sec15)
+check("第四轮声明观测器一般化(SP-50)", "SP-50" in sec15)
+check("第四轮声明运行与存储分离(SP-51)", "SP-51" in sec15 and "round-trip" in sec15)
+check("第四轮声明自改观测不发强标签(SP-52)", "SP-52" in sec15 and "强标签" in sec15)
+_w_ids = sorted({int(x) for x in re.findall(r"\*\*W-(\d+)\*\*", _cases)})
+check("W 组案例入册(13 条 · W-1…W-13)", _w_ids == list(range(1, 14)), f"实得 {_w_ids}")
+check("第四轮声明了动态几何(SP-53)", "SP-53" in sec15 and "动态几何" in sec15)
+check("第四轮声明了真实度旋钮只改观测(SP-54)", "SP-54" in sec15 and "只改观测" in sec15)
+check("W 组七条硬约束在册", _cases.count("### W 组对设计的硬性约束") == 1
+      and "引擎的物理一律不接" in _cases and "观测方污染的样本不发强标签" in _cases)
+check("第四轮未决 U11 / U13 已收口", "**U11**" in sec15 and "已决(2026-11-19)" in sec15
+      and "**U13**" in sec15 and "ADR-0048" in sec15)
+check("第四轮新增未决 U14–U16 在册", all(f"**U{i}**" in sec15 for i in (14, 15, 16)))
+check("第一版路线已定为 C′(自研光栅化)", "C′" in sec15 and "零第三方依赖" in sec15)
+# ---------- 7c. U13 收口:ADR-0048 与 0047 的状态行 ----------
+_adr_dir = rel(DOCS, "adr")
+_a47 = os.path.join(_adr_dir, "0047-storage-layers-and-binary-record-format.md")
+_a48 = os.path.join(_adr_dir, "0048-frame-length-and-variable-resolution.md")
+check("ADR-0048 在位", os.path.exists(_a48))
+if os.path.exists(_a48):
+    _t48 = read(_a48)
+    check("ADR-0048 六键齐全", all(k in _t48 for k in ("状态:", "日期:", "## 背景", "## 决策", "## 后果", "## 备选")))
+    check("ADR-0048 讲了帧表自带 offset/len", "offset" in _t48 and "len" in _t48)
+    check("ADR-0048 明说对 0047 的处置", "0047" in _t48)
+if os.path.exists(_a47):
+    _t47 = read(_a47)
+    check("ADR-0047 状态行已标被 0048 细化", re.search(r"^- 状态:.*0048", _t47, re.M) is not None)
+_sf = os.path.join(os.path.dirname(DOCS), "conformance", "store-format.md")
+check("存储格式规范在位", os.path.exists(_sf))
+if os.path.exists(_sf):
+    _tsf = read(_sf)
+    check("存储规范已按 ADR-0048 改口径(帧表自带 offset/len)", "offset" in _tsf and "frame_len" in _tsf)
+    check("存储规范说明段内定长只是快路径", "快路径" in _tsf or "优化" in _tsf)
+_pf = rel(DOCS, "design", "c-prime-rasterizer-feasibility.md")
+check("C′ 可行性评估在位", os.path.exists(_pf))
+if os.path.exists(_pf):
+    _tpf = read(_pf)
+    check("C′ 评估给了放弃判据", "放弃判据" in _tpf)
+    check("C′ 评估指到真实代码", "visual_model" in _tpf and "le_video" in _tpf)
+# ---------- 7d. 观测侧竖切实现轮:三个二进制在位 + 检查清单是实测记录 ----------
+_rs_bin = rel(os.path.dirname(DOCS), "kernel-rs", "src", "bin")
+for _b in ("cprime_raster.rs", "frame_pack.rs", "store_roundtrip.rs"):
+    check(f"观测侧竖切二进制在位({_b})", os.path.exists(os.path.join(_rs_bin, _b)))
+_sc = os.path.join(os.path.dirname(DOCS), "conformance", "store-checks.md")
+check("产物形态检查清单在位", os.path.exists(_sc))
+if os.path.exists(_sc):
+    _tsc = read(_sc)
+    check("检查清单 C1–C9 齐全", all(f"C{i}" in _tsc for i in range(1, 10)))
+    check("检查清单写明复跑方法", "复跑方法" in _tsc)
+    check("检查清单的诚实表是实测记录", "已实测通过" in _tsc)
+    check("检查清单列了本轮没做的", "没做" in _tsc)
 
 # ---------- 8. ADR 编号与索引 ----------
 adr_dir = rel(DOCS, "adr")
@@ -882,6 +948,149 @@ if os.path.exists(_walk):
     check("配方② 仍然标【配方】(它把并行度压到 1 ⇒ M3 的考题)",
           bool(_r2_tagged),
           f"配方② 出现在 {len(_r2_lines)} 行,但没有一行标【配方】")
+
+# ---------- 16f. 观测侧旋钮(2026-11-20):需求在册 + 旋钮在位 + 实测在册 ----------
+#
+# 纪律:「观测侧旋钮」是**纯观测**的东西 —— 它只改帧体 / 掩码 / manifest 里与观测有关的部分,
+#       **不改**空间定义、内核推进、判定记录(任何字段)、判定记录的窗口与聚合口径(SP-60);
+#       由真实状态派生出来的可视化**不是空间实体**(SP-61)⇒ 不得反推几何、不得进判定。
+# ⇒ 这里只查**文档与源码里该有的字样在不在**(事实层);实测数字记在 conformance/store-checks.md §5。
+_req15 = req.split("# 附录 §15", 1)[1] if "# 附录 §15" in req else ""
+_sp60 = ""
+for _line in _req15.splitlines():
+    if _line.startswith("| **SP-60**"):
+        _sp60 = _line
+        break
+_sp61 = ""
+for _line in _req15.splitlines():
+    if _line.startswith("| **SP-61**"):
+        _sp61 = _line
+        break
+check("观测侧旋钮不动物理结论在册(SP-60)",
+      bool(_sp60) and "观测侧旋钮" in _sp60
+      and all(k in _sp60 for k in ("空间定义", "内核推进", "判定记录", "聚合口径")))
+check("SP-60 的口径含『缺省时产物逐字节不变』",
+      bool(_sp60) and "缺省时产物逐字节不变" in _sp60
+      and "只写颜色" in _sp60 and "不写深度与掩码" in _sp60)
+check("派生可视化不是空间实体在册(SP-61)",
+      bool(_sp61) and "不是空间实体" in _sp61
+      and all(k in _sp61 for k in ("不得反推几何", "不得进判定记录")))
+check("SP-61 写清『来源真实状态』与『仍不是几何实体』两句并存",
+      bool(_sp61) and "来源真实状态" in _sp61 and "仍不是几何实体" in _sp61)
+check("SP-60 与 SP-61 有交叉引用(既有条目只做呼应)",
+      "SP-60" in _req15 and "SP-61" in _req15
+      and _req15.count("SP-60") >= 3 and _req15.count("SP-61") >= 3)
+
+_raster_path = rel(ROOT, "kernel-rs", "src", "bin", "cprime_raster.rs")
+if os.path.exists(_raster_path):
+    _raster = read(_raster_path)
+    check("光栅化器有三个观测侧旋钮(采样步长 / 相机轨迹 / 状态派生叠加)",
+          all(k in _raster for k in ("--state-every", "--orbit-deg", "--carve-trail")))
+    check("状态派生叠加只写 RGB(不写深度与掩码)",
+          "只写 RGB" in _raster and "fb.depth" in _raster and "fb.mask" in _raster)
+    check("状态派生叠加的落笔限制在有几何命中的像素(掩码反查不受影响)",
+          "fb.mask[index] == 0" in _raster and "SP-44" in _raster)
+    check("旋钮只在非缺省时写进 manifest(口径 A)",
+          "if state_every != 1" in _raster and "if orbit_active" in _raster
+          and "if carve_trail {" in _raster)
+    check("采样步长的快照下标是 0,N,2N,…(最后一帧永远是最后一个快照)",
+          "step_by(state_every as usize)" in _raster)
+
+_store_checks_path = rel(ROOT, "conformance", "store-checks.md")
+if os.path.exists(_store_checks_path):
+    _sc = read(_store_checks_path)
+    check("store-checks.md 有观测侧旋钮的实测小节(§5)",
+          "## §5 观测侧旋钮的实测(2026-11-20)" in _sc)
+    check("store-checks.md 记下了缺省即不变与只写颜色两处实测",
+          "缺省即不变" in _sc and "39/40" in _sc and "255, 96, 32" in _sc)
+    check("store-checks.md 记下了内核未动与零依赖未破",
+          "32 + 6 = 38" in _sc and "[dependencies]" in _sc)
+    check("store-checks.md 记下了『任意旋钮组合 ⇒ 判定记录逐字段相同』的总闸(K7)",
+          "### K7 · 任意旋钮组合 ⇒ 判定记录逐字段相同(总闸)" in _sc
+          and "174" in _sc and "逐字段差异 = 0" in _sc)
+    check("K6 诚实表里已删掉『未直接对比判定记录』那条(它已被 K7 实测取代)",
+          "旋钮对判定记录的影响" not in _sc)
+
+# ---------- 16g. 视觉细节层与新表面纹理(2026-11-20):需求在册 + 绑定在位 + 实测在册 ----------
+#
+# 纪律:细节几何与新纹理都是**只影响观测**的视觉层绑定 —— 只住在视觉映射表、
+#       不进空间定义、不被物理函数读到、像素归属宿主件、缺省时产物逐字节不变(SP-62);
+#       纹理的特征密度由绑定表的缩放决定、纹理只改颜色(SP-63)。
+_req15g = req.split("# 附录 §15", 1)[1] if "# 附录 §15" in req else ""
+_sp62 = ""
+_sp63 = ""
+for _line in _req15g.splitlines():
+    if _line.startswith("| **SP-62**"):
+        _sp62 = _line
+    elif _line.startswith("| **SP-63**"):
+        _sp63 = _line
+check("视觉细节层在册(SP-62):只住视觉绑定表 + 不进空间定义 + 不动物理",
+      bool(_sp62) and "视觉细节层" in _sp62
+      and all(k in _sp62 for k in ("不进空间定义", "不被任何物理函数读到", "判定记录")))
+check("SP-62 写明『像素归属宿主件』与『缺省时产物逐字节不变』",
+      bool(_sp62) and "像素归属宿主件" in _sp62 and "逐字节不变" in _sp62
+      and "不新增序号" in _sp62)
+check("SP-62 写明『细节不是更真的物理』(与 SP-61 呼应:不得反推几何)",
+      bool(_sp62) and "不得反推几何" in _sp62 and "SP-61" in _sp62
+      and "不合法输入必须报错" in _sp62)
+check("表面纹理的特征密度由绑定表的缩放决定在册(SP-63)",
+      bool(_sp63) and "特征密度" in _sp63
+      and all(k in _sp63 for k in ("每格", "缩放", "不用改代码", "只影响颜色")))
+check("§15.3 有 B-16(细节按基准档写、不随变体缩放)",
+      "**B-16**" in _req15g and "不跟着缩放" in _req15g)
+
+_map_path = rel(ROOT, "apps", "laser-engraver", "catalog", "visual-map.json")
+if os.path.exists(_map_path):
+    try:
+        _map = __import__("json").load(open(_map_path, encoding="utf-8"))
+        _details = _map.get("details")
+        _items = _details.get("items") if isinstance(_details, dict) else _details
+        check("视觉映射表有 details 段且 items 非空",
+              isinstance(_items, list) and len(_items) > 0,
+              f"实得 {type(_items).__name__} / {len(_items) if isinstance(_items, list) else '无'}")
+        _hosts = {item.get("host") for item in (_items or []) if isinstance(item, dict)}
+        _parts = {part.get("part_id") for part in _map.get("parts", []) if isinstance(part, dict)}
+        check("视觉映射表的每条细节都挂在已存在的 part 上",
+              bool(_items) and _hosts <= _parts,
+              f"孤儿宿主: {sorted(_hosts - _parts)[:5]}")
+    except Exception as exc:  # 解析失败 ⇒ 算不通过
+        check("视觉映射表有 details 段且 items 非空", False, f"解析失败: {exc}")
+else:
+    check("视觉映射表存在", False, "文件不在")
+
+_raster2 = rel(ROOT, "kernel-rs", "src", "bin", "cprime_raster.rs")
+if os.path.exists(_raster2):
+    _r2 = read(_raster2)
+    check("光栅化器实现了视觉细节层(details / host / kind / cylinder)",
+          all(k in _r2 for k in ('"details"', '"host"', '"kind"', '"cylinder"')))
+    check("细节层在源码里写明『只影响观测』与『像素归属宿主件』",
+          "只影响观测" in _r2 and "像素归属宿主件" in _r2 and "不进空间定义" in _r2)
+    check("细节层的校验不通过时退出码 2(不静默忽略)",
+          "退出码 2" in _r2 and "不静默忽略" in _r2)
+_tex_path = rel(ROOT, "kernel-rs", "src", "bin", "cprime_tex.rs")
+if os.path.exists(_tex_path):
+    _tx = read(_tex_path)
+    check("程序化纹理模块有四种新纹理(brushed / wood / hex / perforated)",
+          all(k in _tx for k in ('"brushed"', '"wood"', '"hex"', '"perforated"')))
+    check("程序化纹理模块保留了旧五种纹理",
+          all(k in _tx for k in ('"none"', '"checker"', '"stripe"', '"gradient"', '"rings"')))
+    check("纹理模块写明『每格几个特征』的密度口径",
+          "每格" in _tx and "uv_scale" in _tx)
+else:
+    check("程序化纹理模块存在", False, "文件不在")
+
+if os.path.exists(_store_checks_path):
+    _sc6 = read(_store_checks_path)
+    check("store-checks.md 有视觉细节层与新表面纹理的实测小节(§6)",
+          "## §6 视觉细节层与新表面纹理(2026-11-20)" in _sc6)
+    check("store-checks.md 记下了缺省逐字节不变与只影响观测两处实测",
+          "完全无差异" in _sc6 and "174 叶子 vs 174 叶子" in _sc6)
+    check("store-checks.md 记下了像素归属宿主与数据规模",
+          "104 个像素" in _sc6 and "101 条细节" in _sc6 and "18 个装配件" in _sc6)
+    check("store-checks.md 记下了错误路径的退出码 2",
+          "退出码都是 2" in _sc6)
+else:
+    check("store-checks.md 存在", False, "文件不在")
 
 # ---------- 17. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
 # (放在最后:它数的是**全部**检查项)

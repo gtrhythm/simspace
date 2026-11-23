@@ -647,7 +647,7 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 > `beam_dia` = 5e-5 m,`feed_rate` = 0.25 m/s,`absorbance` = 0.35,
 > `engrave_energy` = 3e5 J/m²,`cut_energy` = 1.9e6 J/m²,`kerf_factor` = 1.6。
 > (★ 材料阈值取自零件目录 `mat-birch-plywood` 的能量密度区间中值 —— 见
-> [`../../apps/laser-engraver/catalog/audit.md`](../../apps/laser-engraver/catalog/audit.md)。)
+> [`../apps/laser-engraver/catalog/audit.md`](../apps/laser-engraver/catalog/audit.md)。)
 
 | 量 | 手算 | 值 |
 |---|---|---|
@@ -673,3 +673,430 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 
 > ★ 这组用例把**时间轴压缩了**(步长请求 10 ms、热时间常数 0.1 s)⇒ 机制一样、跑得快、信封小。
 > 真实时间尺度下的运行见 [`../apps/laser-engraver/run/run.sh`](../apps/laser-engraver/run/run.sh)。
+
+---
+
+## §10 视觉映射表的已知词汇(`visual-map.json`)
+
+> ★ **为什么要登记**:视觉映射表
+> ([`../apps/laser-engraver/catalog/visual-map.json`](../apps/laser-engraver/catalog/visual-map.json))
+> 里有几个**枚举段**(光源的 `kind`、材质的 `texture`)。枚举值写错时,
+> **渲染器会"本轮不认 ⇒ 跳过"** ⇒ 不查就**看不出来**。
+> ⇒ **登记 = 有了出处**:以后新增取值要改**这份规格**,而不是改代码里的一个数组。
+
+### 10.1 `lights[].kind`(光源种类 · SP-56)
+
+| 取值 | 状态 | 口径 |
+|---|---|---|
+| `directional` | **已实现** | 方向光(唯一实现了的一种) |
+
+| 其它取值 | 状态 | 口径 |
+|---|---|---|
+| 任何**不在上表**的 `kind` | **本轮不认** | 渲染器**明确跳过并提示**(不静默);**不判 FAIL**(那是应用侧的将来事) |
+
+> ⇒ 出处:渲染器的光源收集处(`kernel-rs/src/bin/cprime_raster.rs` 的 `collect_lights`):
+> 只有 `directional` 会进渲染,别的 `kind` 会打印"本轮不认"并跳过。
+> ⇒ 机检:`kernel-rs/src/bin/visual_audit.rs` 的判据 ⑭ 会把不认的 `kind` **显式提示出来**(WARN 级)。
+
+### 10.2 `materials[].texture`(材质纹理名 · SP-55)
+
+| 取值 | 状态 | 口径 |
+|---|---|---|
+| `none` | **已实现** | 不加纹理(沿用单色) |
+| `checker` | **已实现** | 程序化棋盘格 |
+| `stripe` | **已实现** | 程序化条纹 |
+| `gradient` | **已实现** | 程序化渐变 |
+| `rings` | **已实现** | 程序化同心环 |
+
+| 其它取值 | 状态 | 口径 |
+|---|---|---|
+| 任何**不在上表**的 `texture` | **本轮不认** | 渲染器侧的事 ⇒ **归外部** |
+
+> ⚠ **`auto` 不是绑定层的取值**:`auto` 只是**命令行层**的值
+> (`--texture auto` = "用绑定表里这件的纹理"),**不能**写进 `materials[].texture`。
+> ⇒ 出处:纹理解析(`kernel-rs/src/bin/cprime_tex.rs` 的 `Texture::parse`)
+> —— 绑定层的合法取值就是上表这五个;`--texture` 的命令行取值另有 `none` / `auto` 两个。
+> ⇒ **绑定表里的 `texture` 取值必须落在本表;校验在渲染器侧**(本轮不做绑定表侧的机检)——
+> 但它**不是没人管**:本表就是它的出处。
+
+### 10.3 与机检的关系(诚实记账)
+
+| 段 | 本轮机检做了什么 | 本轮机检**没**做什么 |
+|---|---|---|
+| `lights[].kind` | 不认的 `kind` **显式提示**(判据 ⑭,WARN 级) | 不判 FAIL(应用侧的将来事) |
+| `materials[].texture` | **无**(见上 ⇒ 归外部) | 不查"绑了个不存在的纹理名" |
+| `materials[].part_id` | **查**:必须存在、不得重复(判据 ⑭) | — |
+| `lights[].id` | **查**:不得重复(判据 ⑭) | — |
+| `dynamics[].part_id` | **查**:必须存在(判据 ⑮) | 不查 `along` / `scale` / `reference` 的取值域 |
+
+---
+
+## §11 行为库 `mech-v1`(TeleHand 穿戴式操纵端)
+
+> **一句话**:这一节是 **TeleHand 的机械行为库**的规格 —— 穿戴端的传动/助力/离合/索、
+> 传动臂的弯折损耗、远端手的电机与指垫接触,在框架里**怎么算、算到什么数**,写在这里;
+> 实现是 [`../kernel-rs/src/fixtures.rs`](../kernel-rs/src/fixtures.rs)(`mech.*` 11 条),
+> 契约是 [`../apps/telehand/ARCHITECTURE.md`](../apps/telehand/ARCHITECTURE.md) §4。
+>
+> ★ **为什么这一节在框架的规格文件里**:行为库的 id / 版本 / 作用域 / 读写集 / 语义 /
+> **精确数值**都在这里 —— 与 `asm.*`/`conf.*`/`le.*` 同一套规矩(README §8 纪律 2)。
+>
+> ★ **不新增任何系统概念**:六类词汇 / 三动作 / 四槽 / 归属键两条**一字未动**;
+> 新行为 = **新夹具**(新注册项 + 规格 + 用例 + 快照),照 `le.*` 先例。
+
+### 11.0 通用约定
+
+| 项 | 约定 |
+|---|---|
+| 版本 | 全部 `1.0` |
+| 作用域 | **全部 `pair`(成员对级)** —— 框架的归属键只有成员级与成员对级两种 |
+| 角度 | **无量纲**(`dim: null`);角速度、角加速度同理 ⇒ **单位信息只在文档里** |
+| 力 / 力矩 | `N` / `N*m`;刚度 `N/m`;电流 `A`;电压 `kg*m^2/s^3/A`;电阻 `kg*m^2/s^3/A^2` |
+| 数值 | IEEE-754 双精度;**两边逐位相同**;用例里的断言数**必须能被双精度精确表示** |
+| 一次调用 | 处理**整个作用域目标集**(ADR-0040 §2) |
+
+**符号约定**(三条,写进每条行为):
+
+| 符号 | 含义 |
+|---|---|
+| **正 = 伸长/驱动方向** | 弹簧力正 = 拉力;力矩正 = 驱动方向;角正 = 正转 |
+| **压力量取负** | 压缩弹簧 ⇒ `spring_force < 0`(把两端往回推) |
+| **状态量自读自写** | `last_dir`(`mech.gear_ratio`)与 `pad_slip`(`mech.finger_pad`)是"上一次的值" ⇒ **同时**出现在读集与写集 |
+
+**失败分类**(统一口径;**不新增错误码**):
+
+| 码 | 何时 | 责任方 | 举例 |
+|---|---|---|---|
+| `UNDECLARED_READ` | 读集里少一个量 | **定义**(调用方) | 少声明 `last_dir` |
+| `UNDECLARED_WRITE` | 写集里少一个量 | **定义**(调用方) | 少声明 `at_limit` |
+| `BAD_RESULT` | 参数/状态非法 | **行为**(本节实现) | 惯量 ≤ 0、限位反了、效率越界、缺 `params.free_len` |
+| `NON_FINITE_VALUE` | 算出来的数不是有限数(ADR-0041) | **行为** | `e^{μβ}` 溢出 |
+
+> ★ `BAD_RESULT` 与 `UNDECLARED_*` 的区别:**前者是"行为算不了",后者是"定义写错了"** ——
+> 前者由行为返回结构化错误(码/位置/原因/建议),后者由内核的写侧对账与能力通道产生。
+
+### 11.1 `mech.revolute@1.0` —— 转动副(积分 + 限位钳位)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `joint_angle` `joint_rate` `applied_torque` `inertia` `damping` `limit_low` `limit_high` |
+| 写集 | `joint_angle` `joint_rate` `joint_torque` `at_limit` |
+| 失败 | `inertia ≤ 0` ⇒ `BAD_RESULT`;`limit_low > limit_high` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | `τ_net = applied_torque − damping · joint_rate`(阻尼力矩只影响加速度) |
+| ② | `α = τ_net / inertia`(惯量必须 > 0) |
+| ③ | **半隐式欧拉**:`ω' = joint_rate + α·dt`;`θ_raw = joint_angle + ω'·dt` |
+| ④ | 限位:`θ' = clamp(θ_raw, limit_low, limit_high)`;**被钳 ⇒ `ω' = 0`、`at_limit = 1`** |
+| ⑤ | 写回:`joint_angle ← θ'`、`joint_rate ← ω'`、`joint_torque ← applied_torque`、`at_limit` |
+
+> **精确数值**(`applied_torque = 0.5 N·m`、`inertia = 0.01 kg·m²`、`damping = 0`、`dt = 0.01 s`、
+> 限位 `[−0.5, 0.2]`):`α = 0.5/0.01 = 50 rad/s²`;第 1 步 `ω' = 0.5`、`θ = 0.005`;
+> 第 2 步 `ω' = 1.0`、`θ = 0.015`;第 3 步 `ω' = 1.5`、`θ = 0.03`;……;
+> **第 9 步** `ω' = 4.5`、`θ_raw = 0.225` ⇒ **钳到 0.2**、`ω' ← 0`、`at_limit = 1`;
+> 第 10 步起 `θ_raw = 0.205` ⇒ 仍钳在 **0.2** ⇒ **关节停在限位上**(与真机器一致)。
+
+### 11.2 `mech.gear_ratio@1.0` —— 传动(比 · 效率 · 换向回差)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `shaft_angle_in` `shaft_rate_in` `shaft_torque_in` `ratio` `efficiency` `backlash` `last_dir` |
+| 写集 | `shaft_angle_out` `shaft_rate_out` `shaft_torque_out` `trans_loss` `last_dir` |
+| 失败 | `efficiency ∉ [0, 1]` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | `dir = sign(shaft_rate_in)`(为 0 ⇒ 沿用 `last_dir`);`last = sign(last_dir)` |
+| ② | **换向判定**:`dir ≠ 0` 且 `last ≠ 0` 且 `dir ≠ last` ⇒ **换向** |
+| ③ | 换向时输出**落后一个回差**:`shaft_angle_out = shaft_angle_in·ratio − backlash·last`;否则 `= shaft_angle_in·ratio` |
+| ④ | `shaft_rate_out = shaft_rate_in · ratio` |
+| ⑤ | `shaft_torque_out = shaft_torque_in · ratio · efficiency` |
+| ⑥ | `trans_loss = |shaft_angle_in·ratio − shaft_angle_out|`(**回差**造成的角损失,rad;≥ 0) |
+| ⑦ | `last_dir ← dir`(自读自写) |
+
+> **精确数值**(同向:`angle_in = 0.5`、`rate_in = 0.5`、`τ_in = 1`、`ratio = 2`、`η = 0.75`、
+> `backlash = 0.03125`):`out = 0.5×2 = **1.0**`、`rate_out = **1.0**`、`τ_out = 1×2×0.75 = **1.5**`、
+> `trans_loss = **0**`、`last_dir ← +1`。
+>
+> **精确数值**(换向:`rate_in = −0.5`、`last_dir` 初值 `+1`):`dir = −1 ≠ last = +1` ⇒ **换向** ⇒
+> `out = 1.0 − 0.03125×1 = **0.96875**`、`trans_loss = **0.03125**`、`rate_out = **−1.0`**、
+> `τ_out = **1.5**`、`last_dir ← −1`。
+>
+> ★ **"往返回差"的口径** = **换向步与下一正常步的输出角之差** = `backlash`(**输出侧角度**)。
+
+### 11.3 `mech.tendon@1.0` —— 腱/索(弹性 + 绞盘效应)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `tendon_len` `tendon_stretch_k` `pulley_r` `wrap_angle` `friction_coef` |
+| 写集 | `tendon_force` `tendon_torque` `guide_loss` |
+| `params` | `{"free_len": <米>}`(**索的自由长度**)—— 缺 ⇒ `BAD_RESULT` |
+| 失败 | `tendon_stretch_k < 0` ⇒ `BAD_RESULT`;缺 `params.free_len` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | `ΔL = tendon_len − params.free_len`(伸长量) |
+| ② | `F_in = max(0, tendon_stretch_k · ΔL)`(索**只能拉**;松弛 ⇒ 0) |
+| ③ | **绞盘效应**:`F_out = F_in · e^{μ·β}`(`β = wrap_angle` rad,`μ = friction_coef`) |
+| ④ | `tendon_force = F_out`;⑤ `tendon_torque = F_out · pulley_r`;⑥ `guide_loss = F_in · (e^{μβ} − 1)` |
+
+> **精确数值**(`free_len = 0.125 m`、`tendon_len = 0.1251220703125 m`、`k = 2.0e6 N/m`、
+> `μ = 0.18`、`β = π/6 = 0.5235987755982988 rad`、`pulley_r = 0.004 m`):
+> `ΔL = 0.0001220703125` ⇒ `F_in = 244.140625 N`;`μβ = 0.09424777960769379` ⇒
+> `e^{μβ} = 1.0988319803457225` ⇒ `tendon_force = **268.2695264515924 N**`、
+> `tendon_torque = **1.0730781058063696 N·m**`、`guide_loss = **24.128901451592405 N**`。
+>
+> ⚠ **合同口径与物理的一处张力**(诚实记账):本条按 **ARCHITECTURE §4 的合同**写 `F_out = F_in·e^{μβ}`
+> —— 这是**绞盘(winch)的经典口径**:要把载荷 `F_in` 送到远端,**驱动侧**要出的力是 `F_out`。
+> 若按"护套索传力**衰减**"的另一种读法(护套摩擦吃掉张力),应当写 `F_out = F_in·e^{−μβ}` ——
+> 对**远端腱**而言后者更接近物理。⇒ 这条**契约与物理的张力**记在
+> [`../docs/design/library-gap-ledger.md`](../docs/design/library-gap-ledger.md)(**不粉饰**)。
+
+### 11.4 `mech.spring@1.0` —— 线性弹簧
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `spring_len` `free_len` `spring_k` |
+| 写集 | `spring_force` |
+| 失败 | `spring_k < 0` ⇒ `BAD_RESULT` |
+
+**语义**:`spring_force = spring_k · (spring_len − free_len)`。
+
+> **精确数值**(`spring_k = 2000 N/m`、`free_len = 0.02 m`、`spring_len = 0.01 m`):
+> `F = 2000 × (0.01 − 0.02) = **−20.0 N**` —— **负号 = 压缩**(把两端往回推 20 N)。
+> ⇒ 与 TeleHand 的助力弹簧对得上:`k = 2.0 N/mm`、预压 20 N ⇒ 压缩量 `20/2000 = 0.01 m` ✓;
+> 行程 40 mm ⇒ 最大助力 `2000 × 0.04 + 20 = **100 N**`(ARCHITECTURE §2)✓。
+
+### 11.5 `mech.overrunning_clutch@1.0` —— 单向(超越)离合(★ 安全项)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `shaft_torque` `assist_torque` `clutch_capacity` |
+| 写集 | `clutch_torque` `clutch_state` |
+| 失败 | `clutch_capacity < 0` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 工况 | `clutch_torque` | `clutch_state` |
+|---|---|---|
+| `assist_torque == 0`(无助力) | **0** | `0`(空闲) |
+| **同号**(`shaft·assist > 0`)或**人手没出力**(`shaft == 0`) | `sign(assist) · min(|assist|, capacity)` | `1`(啮合) |
+| ★ **异号**(人手与助力反向) | **0** | `2`(**超越**:离合打滑,**人不被顶手**) |
+
+> **精确数值**(同向:`shaft = 2`、`assist = 3`、`capacity = 3`):`clutch_torque = **3.0 N·m**`、`state = **1**`。
+> **精确数值**(**反向工况**:`shaft = −2`、`assist = 3`、`capacity = 3`):`clutch_torque = **0.0 N·m**`、`state = **2**`。
+> **精确数值**(容量以上:`shaft = 2`、`assist = 5`、`capacity = 3`):`clutch_torque = **3.0 N·m**(打滑)`、`state = **1**`。
+>
+> ★ **安全语义**:助力只"**加力**"不"**夺权**" —— 人手反向时离合**超越** ⇒ 助力**一点都传不过去**
+> ⇒ 人手零阻力(ARCHITECTURE §1.1 的"★ 助力源断电 ⇒ 人手零阻力"是同一族要求)。
+
+### 11.6 `mech.motor@1.0` —— 直流电机(力矩-转速 + 限流 + 堵转)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `motor_omega` `motor_voltage` `motor_kv` `motor_r` `gear_ratio` `limit_current` `stall_torque` |
+| 写集 | `motor_torque` `motor_current` `motor_omega_actual` `motor_stalled` |
+| 失败 | `motor_kv ≤ 0` / `motor_r ≤ 0` / `limit_current ≤ 0` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | 反电动势 `e = motor_kv · motor_omega`(V) |
+| ② | 电流 `I_raw = (motor_voltage − e) / motor_r`;**限流**:`I = clamp(I_raw, ±limit_current)` |
+| ③ | 输出力矩 `motor_torque = stall_torque · (I / limit_current) · gear_ratio` |
+| ④ | 实际转速 `motor_omega_actual = (motor_voltage − I·motor_r) / motor_kv` |
+| ⑤ | **堵转/限流**标志 `motor_stalled = 1` 当 `|I_raw| ≥ limit_current` |
+
+> **精确数值**(`V = 12`、`ω = 0`、`kv = 0.1`、`R = 1`、`limit = 3 A`、`stall = 0.6 N·m`、`减速比 30`):
+> `e = 0` ⇒ `I_raw = 12 A` ⇒ **限流到 `I = 3 A`** ⇒ `motor_torque = 0.6×(3/3)×30 = **18.0 N·m**`、
+> `motor_omega_actual = (12 − 3×1)/0.1 = **90.0 rad/s**`、`motor_stalled = **1**`。
+>
+> ★ **未限流时 ④ 精确还原**:`I = I_raw` ⇒ `(V − I·R)/kv = e/kv = motor_omega` ⇒ 不会自相矛盾。
+
+### 11.7 `mech.finger_pad@1.0` —— 指垫接触 + 摩擦滑移
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `pad_gap` `pad_stiffness` `object_stiffness` **`pad_friction_coef`** `pad_slip` |
+| 写集 | `pad_force` `pad_contact` `pad_slip` `pad_shear` |
+| `params` | `{"tangential_load": <N, 默认 0>, "slip_rate": <m/s, 默认 0>}` |
+| 失败 | `pad_stiffness ≤ 0` 或 `object_stiffness ≤ 0` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | 接触 `pad_contact = 1` 当 `pad_gap ≤ 0`;穿透量 `δ = max(0, −pad_gap)` |
+| ② | **串联刚度** `k_eff = 1 / (1/pad_stiffness + 1/object_stiffness)` |
+| ③ | `pad_force = pad_contact · k_eff · δ` |
+| ④ | 切向能力 `shear_cap = pad_friction_coef · pad_force`;需求 `T = params.tangential_load` |
+| ⑤ | **粘**(`T ≤ shear_cap`)⇒ `pad_shear = T`、`pad_slip` 不变;**滑**(`T > shear_cap`)⇒ `pad_shear = shear_cap`、`pad_slip += params.slip_rate · dt` |
+
+> **精确数值**(`pad_gap = −0.001 m`、`pad_stiffness = object_stiffness = 131072 N/m`、`μ = 0.5`、
+> `tangential_load = 40 N`、`slip_rate = 0.01 m/s`、`dt = 0.01 s`):
+> `k_eff = **65536 N/m**` ⇒ `pad_force = 65536 × 0.001 = **65.536 N**`、
+> `shear_cap = 0.5 × 65.536 = **32.768 N**` ⇒ `40 > 32.768` ⇒ **滑移**:
+> `pad_shear = **32.768 N**`、`pad_slip = 0 + 0.01×0.01 = **0.0001 m**`(0.1 mm)。
+>
+> ⚠ **线性刚度近似的诚实边界**:真实软指垫的**接触面积随压力变化**(非线性本构)——
+> 本条是**线性**近似 ⇒ 缺口记在台账(对应 G5)。
+>
+> ★ **为什么摩擦系数叫 `pad_friction_coef`、不叫 `friction_coef`**(两条理由都在**实测**里):
+> ① **物理上不同**:橡胶指垫 ↔ 物体的摩擦 ≠ PTFE 外管 ↔ 钢内丝的摩擦(索行为用的是 `friction_coef`);
+> ② **框架规矩**:同层两个行为的读写集**不能相交**(**读读也算相交** ⇒ 装载期报 `LAYER_CONFLICT`)
+>    ⇒ **索行为与指垫行为不能共用同名读量**。
+
+### 11.8 `mech.bend_loss@1.0` —— 弯折节点损耗
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `wrap_angle` `friction_coef` `tendon_force` `seg_len` |
+| 写集 | `bend_loss` `bend_angle` |
+| 失败 | `seg_len ≤ 0` ⇒ `BAD_RESULT` |
+
+**语义**:① `bend_angle = wrap_angle`;② **绞盘损耗** `F_in · (e^{μβ} − 1)`(N);
+③ ★ **`bend_loss` 取"单位节段长度"口径**(N/m):`bend_loss = F_in · (e^{μ·β} − 1) / seg_len`
+⇒ 臂上各节点**按长度加权求和**即得整臂沿程损耗。
+
+> **精确数值**(`μ = 0.18`、`β = π/6`、`tendon_force = 100 N`、`seg_len = 0.2 m`):
+> `e^{μβ} − 1 = 0.0988319803457225` ⇒ `bend_loss = 100 × 0.0988319803457225 / 0.2 = **49.41599017286124 N/m**`、
+> `bend_angle = **0.5235987755982988 rad**`。
+>
+> ★ **为什么要单独一条**(ARCHITECTURE §4):并进 `mech.tendon` 也能算,但**独立成条 ⇒ 可以按弯折角分组取证**
+> (F3「沿程损耗 ≤ 25%」要按"最坏弯折角"这一组给结论)。
+
+### 11.9 `mech.freeze@1.0` —— 预算冻结通道(属性 → 变量)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `angle_err_deg_in` `assist_gain_in` `backlash_deg_in` `energy_J_in` `loss_frac_in` `tension_var_in` `tip_force_N_in` |
+| 写集 | `angle_err_deg` `assist_gain` `backlash_deg` `energy_J` `loss_frac` `tension_var` `tip_force_N` |
+| 失败 | 无(**读缺失不是失败**) |
+
+#### ★ 为什么需要它(★ **库机制在本项目里的用法范例**)
+
+本项目的力学流程是:**外部算式算预算 ⇒ 冻结值进空间定义 ⇒ 内核判据判定**。
+但框架有两条硬规矩把这条路堵死了(**都是实测出来的**):
+
+| 规矩 | 报错码 | 后果 |
+|---|---|---|
+| 判据读的量若是**属性** ⇒ 判据窗口里没有数据 | `EMPTY_WINDOW` | 判不了 |
+| 判据读的量若是**成员变量** ⇒ 必须有唯一写者 | `NO_WRITER` | 装载期就报错 |
+
+⇒ 于是需要一条**"属性 → 变量"的搬运行为** —— 这就是本条。
+★ 它同时是**"库函数机制"在本项目里的一种用法**:
+**外部算式(工具侧)算出的数,经由一条库行为进入状态,再由库判据判定** ——
+"库"不只装物理,也装**数据流的那一段**。
+
+#### 语义
+
+| 步 | 做什么 |
+|---|---|
+| ① | **同名对应搬运**:`<名>_in` → `<名>`(7 对) |
+| ② | **逐目标**写(一次调用 = 整个作用域目标集) |
+| ③ | ★ **读缺失 ⇒ 该槽写 `0.0`,不失败**(读槽没声明、或该目标上没值) |
+| ④ | ★ **写槽没声明 ⇒ 跳过**(只写定义里声明了的那几个;框架的写侧对账照旧管住"声明写 X 必须真写 X") |
+
+> **精确数值**(`angle_err_deg_in = 1.5`、`assist_gain_in = 2.5`、`backlash_deg_in = 0.4`、
+> `energy_J_in = 12.5`、`loss_frac_in = 0.18`、`tension_var_in = 0.12`、`tip_force_N_in = 60`):
+> 搬运后 `assist_gain = **2.5**`、`angle_err_deg = **1.5**`、`tip_force_N = **60.0**` ⇒
+> 判据读 `assist_gain`(此时它**有写者** ⇒ 不再 `NO_WRITER`;它是**变量** ⇒ 窗口里**有数据** ⇒ 不再 `EMPTY_WINDOW`)。
+
+### 11.10 `mech.range_criterion@1.0` —— 判据:区间
+
+| 项 | 内容 |
+|---|---|
+| 读集 | 由声明决定(取**第一个**读槽的值) |
+| `params` | `{"min": {"value": …}, "max": {"value": …}}` |
+| 失败 | 缺 `min`/`max` ⇒ `BAD_RESULT`;`min > max` ⇒ `BAD_RESULT` |
+
+**语义**:`成立` 当 `min ≤ value ≤ max`。
+**见证点**:`{quantity, value, threshold, margin, margin_saturated: false}` —— 裕度口径:
+区间内 = **到最近边界的距离**(≥ 0);区间外 = **越界距离**(负)。
+
+> ⚠ 内核**只**把 `params.threshold` 换算到主读集的单位 ⇒ **`min`/`max` 必须自己写成同单位**。
+> ⇒ 这是框架的一处不对称(记在台账)。
+
+### 11.11 `mech.fidelity_criterion@1.0` —— 判据:保真度
+
+| 项 | 内容 |
+|---|---|
+| 读集 | 由声明决定(取**第一个**读槽的值 = 误差) |
+| `params` | `{"threshold": {"value": …, "dim": …}}` |
+
+**语义**:`value = |第一个读槽的值|`;`成立` 当 `value ≤ threshold`;
+`margin = threshold − value`。
+
+> ⚠ **与 `le.abs_criterion` 语义重复** —— 库里**没有"语义别名/派生"的机制**
+> ⇒ 同一条语义被复制了两份(记在台账:**库条目级缺口**)。
+
+### 11.12 `mech.ratio_criterion@1.0` —— 判据:助力增益
+
+| 项 | 内容 |
+|---|---|
+| 读集 | 由声明决定(取**第一个**读槽的值 = 增益) |
+| `params` | `{"threshold": {"value": …, "dim": …}}` |
+
+**语义**:`value = 第一个读槽的值`;`成立` 当 `value ≥ threshold`;`margin = value − threshold`。
+
+> ★ 本条是**通用下限判据**(与 `conf.min_criterion` 同机制);在 TeleHand 里它判的是**助力增益**。
+
+### 11.13 三条判据的共同点(★ 框架侧的四槽纪律)
+
+三条判据的产出**全部落到框架已有的四槽判定记录**(`conclusion` / `witness` / `dependency` / `uncovered`)
+⇒ **没有新增槽、没有新增结论词**(只有框架既有的 `成立` / `不成立` / `判不了` 三态)。
+
+### 11.14 精确数值汇总(手算逐位可复核)
+
+| 条目 | 输入 | 输出(精确值) |
+|---|---|---|
+| `mech.spring` | `k = 2000`、`L = 0.01`、`L0 = 0.02` | `spring_force = **−20.0**` |
+| `mech.revolute` | `τ = 0.5`、`I = 0.01`、`dt = 0.01`、限位 `[−0.5, 0.2]` | 第 9 步钳位 ⇒ `joint_angle = **0.2**`、`at_limit = **1**` |
+| `mech.gear_ratio`(同向) | `θ = 0.5`、`ω = 0.5`、`τ = 1`、`r = 2`、`η = 0.75` | `out = **1.0**`、`rate_out = **1.0**`、`τ_out = **1.5**`、`loss = **0**` |
+| `mech.gear_ratio`(换向) | 同上,`ω = −0.5`、`last_dir = +1`、`b = 0.03125` | `out = **0.96875**`、`loss = **0.03125**` |
+| `mech.tendon` | `ΔL = 0.0001220703125`、`k = 2e6`、`μ = 0.18`、`β = π/6` | `F_in = **244.140625**`、`F_out = **268.2695264515924**`、`guide_loss = **24.128901451592405**` |
+| `mech.overrunning_clutch`(同向) | `shaft = 2`、`assist = 3`、`cap = 3` | `clutch_torque = **3.0**`、`state = **1**` |
+| `mech.overrunning_clutch`(**反向**) | `shaft = −2`、`assist = 3`、`cap = 3` | `clutch_torque = **0.0**`、`state = **2**` |
+| `mech.overrunning_clutch`(超容量) | `assist = 5`、`cap = 3` | `clutch_torque = **3.0**` |
+| `mech.motor` | `V = 12`、`ω = 0`、`kv = 0.1`、`R = 1`、`lim = 3`、`stall = 0.6`、`减速 30` | `I = **3.0**`、`τ_out = **18.0**`、`ω_actual = **90.0**`、`stalled = **1**` |
+| `mech.finger_pad` | `gap = −0.001`、`k = 131072`(两者)、`μ = 0.5`、`T = 40` | `F = **65.536**`、`shear = **32.768**`、`slip = **0.0001**` |
+| `mech.bend_loss` | `μ = 0.18`、`β = π/6`、`F = 100`、`L = 0.2` | `bend_loss = **49.41599017286124** N/m` |
+| `mech.freeze` | `angle_err_deg_in = 1.5`、`assist_gain_in = 2.5`、… | `assist_gain = **2.5**`、`angle_err_deg = **1.5**`(同名搬运,读缺失 ⇒ 0) |
+
+### 11.15 钉住它们的用例
+
+| 用例 | 钉住什么 |
+|---|---|
+| `mech-spring-assist` | 弹簧公式 + **负号 = 压缩** + 区间判据的**精确**命中(`−20.0`) |
+| `mech-revolute-hits-limit` | 积分 + **限位钳位**(第 9 步顶到 `0.2`)+ 区间判据 |
+| `mech-clutch-forward` | 同向传力(`3.0 N·m`) |
+| ★ `mech-clutch-reverse` | ★ **反向工况**:**传 0**(`fidelity` 判据 `|τ| ≤ 0` ⇒ 成立)—— **"人被顶手"被用例钉死** |
+| `mech-clutch-capacity` | 容量以上**打滑**(传 `capacity`) |
+| `mech-gear-forward` | 比 + 效率(增益 `1.5`)+ 增益判据(`ratio_criterion`) |
+| ★ `mech-gear-reversal` | ★ **换向回差**:`trans_loss = 0.03125` 精确命中 |
+| `mech-motor-stall` | 限流(`3 A`)+ 输出力矩 + 实际转速 + 堵转标志 |
+| `mech-tendon-capstan` | 弹性 + 绞盘(`F_out = F_in·e^{μβ}`)+ `params.free_len` |
+| `mech-finger-pad-slip` | 串联刚度 + **摩擦滑移**(`pad_slip` 自读自写) |
+| `mech-bend-loss` | 弯折节点损耗(单位节段长度口径) |
+| `mech-revolute-bad-inertia` | **失败分类**:惯量 ≤ 0 ⇒ `BAD_RESULT` ⇒ 退出码 **2**(不是"不成立") |
+| `mech-freeze-budget` | **预算冻结通道**:属性 → 变量 ⇒ 判据读得到(`assist_gain = 2.5` 精确命中) |
+
+> ★ 这 13 条用例与 13 份快照在 `../conformance/cases/` 与 `../conformance/snapshots/`;
+> **既有 131 条用例与快照逐字节不变**(新行为 = 新条目)。

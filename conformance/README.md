@@ -28,6 +28,8 @@
 | 路径 | 装什么 |
 |---|---|
 | [`envelope.md`](./envelope.md) | **信封契约**:请求格式 · 信封格式 · 探针 · 数值与哈希口径 |
+| [`store-format.md`](./store-format.md) | **存储格式规范**(2026-11-19):L0 运行期线格式 / L1 规范存储 / L2 训练分片 · 变长记录+长度前缀 · **帧级定长 / 记录级变长** · 分块自包含 + 全局索引 · **schema 随文件走** · 帧与元数据分层 · round-trip 机检 · 白名单(依据 [ADR-0047](../docs/adr/0047-storage-layers-and-binary-record-format.md)) |
+| [`store-checks.md`](./store-checks.md) | **产物形态的检查清单**(2026-11-19):帧可再生 · 存储可逆 · 随机访问 · 分块自包含 · 混合分辨率 · 像素可反查 · 不动物理 · 声明可对账 · 数值健全 —— 与信封契约**分属两把尺子**(这份管产物形态,`envelope.md` 管内核语义) |
 | [`fixtures.md`](./fixtures.md) | **夹具扩展库规格**:`conf-v1` 的 id / 版本 / 语义 / **精确数值**(规格的一部分,不是测试的私货) |
 | [`cases/*.json`](./cases/) | **用例集**:场景 + 期望(131 个) |
 | [`snapshots/*.json`](./snapshots/) | **快照层**:每个用例的**完整信封**(逐字段的金标) |
@@ -199,7 +201,7 @@ cargo build --release --manifest-path kernel-rs/Cargo.toml
 |---|---|
 | 套件对 **Rust 内核**(`kernel-rs/`) | ✅ **131/131**(外加一条**性能差距**单独报告) |
 | **快照比对**(逐字段比整个信封) | ✅ **131/131 一致** |
-| Rust 单元测试(`cargo test`) | ✅ **38 条**(lib 32 + 跑测器 6) |
+| Rust 单元测试(`cargo test`) | ✅ **149 条**(lib 32 + 跑测器 6 + 渲染/材质/资产工具链 111) |
 | 设计自检(`docs/design/selfcheck.py`) | ✅ 见 `docs/design/overview.md` |
 | ~~套件对 Python 参考实现~~ | ⛔ **已退役**(M2-C):Python 实现删掉了 |
 | ~~差分对拍~~ | ⛔ **已退役**(M2-C):只剩一套实现 ⇒ 没有第二意见了 |

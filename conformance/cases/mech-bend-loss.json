@@ -1,0 +1,275 @@
+{
+  "id": "mech-bend-loss",
+  "title": "**弯折节点**:μ = 0.18、β = π/6、张力 100 N、节段 0.2 m ⇒ 单位长度损耗 ≈ 49.4 N/m",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "arm_seg",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "segment"
+          ],
+          "vars": {
+            "bend_loss": {
+              "dim": "N/m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "arm_seg",
+                  "arm_guide"
+                ],
+                "id": "bend_0"
+              }
+            },
+            "bend_angle": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "arm_seg",
+                  "arm_guide"
+                ],
+                "id": "bend_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "arm_guide",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "guide"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "bend_loss",
+          "impl": {
+            "id": "mech.bend_loss",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "wrap_angle",
+              "mode": "pair"
+            },
+            {
+              "name": "friction_coef",
+              "mode": "pair"
+            },
+            {
+              "name": "tendon_force",
+              "mode": "pair"
+            },
+            {
+              "name": "seg_len",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "bend_loss",
+              "mode": "pair"
+            },
+            {
+              "name": "bend_angle",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "wrap_angle",
+          "dim": null,
+          "value": 0.5235987755982988,
+          "owner": {
+            "pair": [
+              "arm_seg",
+              "arm_guide"
+            ],
+            "id": "bend_0"
+          },
+          "source": {
+            "id": "mech.bend_loss",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tendon_force",
+          "dim": "N",
+          "value": 100.0,
+          "owner": {
+            "pair": [
+              "arm_seg",
+              "arm_guide"
+            ],
+            "id": "bend_0"
+          },
+          "source": {
+            "id": "mech.bend_loss",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "friction_coef",
+          "dim": null,
+          "value": 0.18,
+          "owner": {
+            "pair": [
+              "arm_seg",
+              "arm_guide"
+            ],
+            "id": "bend_0"
+          },
+          "source": {
+            "id": "mech.bend_loss",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "seg_len",
+          "dim": "m",
+          "value": 0.2,
+          "owner": {
+            "pair": [
+              "arm_seg",
+              "arm_guide"
+            ],
+            "id": "bend_0"
+          },
+          "source": {
+            "id": "mech.bend_loss",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "bend_loss_band",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "bend_loss",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 49.0
+            },
+            "max": {
+              "value": 50.0
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "bend_loss_band",
+      "targets": [
+        "bend_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "bend_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "bend_loss"
+        }
+      }
+    ]
+  }
+}

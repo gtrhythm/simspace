@@ -1,0 +1,145 @@
+{
+  "catalog_version": "1.0",
+  "catalog_id": "telehand.parts-motors",
+  "updated": "2026-11-23",
+  "scope": "外购电机与传动件(远端 5 路指电机、穿戴端 1 路助力电机、卷筒/绞盘)。齿轮箱自制件见 parts-made.json。",
+  "companion_doc": "docs/procurement.md",
+  "currency": "CNY",
+  "price_basis": "同 parts-mechanics.json:2026-11 行情推算,非厂商报价。",
+  "field_spec": {
+    "id": "稳定短 id",
+    "name": "中文品名",
+    "category": "分类 id",
+    "vendor_model": "厂商 + 型号",
+    "key_specs": "关键规格",
+    "unit_price_cny": "单件参考价",
+    "source_url": "出处 URL",
+    "source_checked": "核对日期 + 程度",
+    "uncertainty": "等级 + 原因",
+    "notes": "用在哪、坑"
+  },
+  "categories": [
+    {
+      "id": "gearmotor",
+      "name": "减速电机"
+    },
+    {
+      "id": "encoder",
+      "name": "编码器"
+    },
+    {
+      "id": "spool",
+      "name": "卷筒 / 绞盘"
+    }
+  ],
+  "items": [
+    {
+      "id": "gearmotor-n20-12v-30",
+      "name": "12 V 金属齿轮减速电机 1:30(N20 型)",
+      "category": "gearmotor",
+      "vendor_model": "通用 N20GB-380 12V 1:30",
+      "key_specs": {
+        "voltage_V": 12.0,
+        "gear_ratio": 30.0,
+        "no_load_rpm": 300.0,
+        "stall_torque_Nm": 0.5,
+        "output_diameter_mm": 20.4,
+        "output_length_mm": 38.9,
+        "shaft_diameter_mm": 3.0,
+        "shaft_type": "D 形",
+        "eff": 0.6,
+        "limit_current_A": 1.5,
+        "mass_g": 55.0,
+        "encoder_cpr": 64
+      },
+      "unit_price_cny": 35.0,
+      "source_url": "https://s.taobao.com/search?q=N20+%E9%87%8F%E5%8C%85%E8%9E%8D+12V+1%3A30",
+      "source_checked": "2026-11-23 · 按 N20 金属齿箱系列行情推算;不同厂堵转力矩差别大",
+      "uncertainty": "high · ★堵转力矩 0.5 N·m 与 params.remote.motor.stall_torque 一致是硬依赖;国产 N20 常见 0.3–0.6 N·m,必须索取书面参数并抽测",
+      "notes": "远端 5 指各 1 台。输出 1:30 ⇒ 10 rpm;串 ∅8 卷筒 ⇒ 堵转索力 0.5×0.6/0.004=75 N(micro);加 6:1 增力级后 450 N(force)"
+    },
+    {
+      "id": "gearmotor-12v-100-assist",
+      "name": "12 V 金属齿轮减速电机 1:100(助力)",
+      "category": "gearmotor",
+      "vendor_model": "通用 12 V 1:100(JGA25-370 / N20 1:100 等效)",
+      "key_specs": {
+        "voltage_V": 12.0,
+        "gear_ratio": 100.0,
+        "no_load_rpm": 300.0,
+        "stall_torque_Nm": 0.6,
+        "drum_diameter_mm": 10.0,
+        "eff": 0.5,
+        "limit_current_A": 3.0,
+        "mass_g": 95.0
+      },
+      "unit_price_cny": 58.0,
+      "source_url": "https://s.taobao.com/search?q=12V+1%3A100+%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "high · 1:100 + 300 rpm 空载组合市面少见,可能要定制(3D 打印行星箱)",
+      "notes": "★ 穿戴端助力源:绞盘(∅10)拉公共助力带 ⇒ 5 个超越离合轮。断电须能松索"
+    },
+    {
+      "id": "encoder-as5600",
+      "name": "AS5600 12 bit 磁编码器模块(轴孔 Ø6.0)",
+      "category": "encoder",
+      "vendor_model": "ams OSRAM AS5600(模块)",
+      "key_specs": {
+        "bits": 12,
+        "resolution_deg_per_step": 0.0225,
+        "interface": "I2C",
+        "supply_V": 3.3,
+        "shaft_bore_diameter_mm": 6.0,
+        "angle_range_deg": 360.0,
+        "cable_length_mm": 150.0
+      },
+      "unit_price_cny": 12.0,
+      "source_url": "https://www.ams-os.com/products/sensor-solutions/position-sensors/ams-as5600",
+      "source_checked": "2026-11-23 · 厂商产品页可达;模块价按淘宝行情",
+      "uncertainty": "low · ★0.0225°/step 与 params.hand.encoder.resolution_deg=0.022 一致(该器件用插值,分辨率高于 360/4096)",
+      "notes": "★ 轴孔 Ø6.0 正好配 params.hand.shaft.diameter=0.006 ⇒ 输出轴与编码器共轴,免联轴器。5 只(穿戴端)"
+    },
+    {
+      "id": "spool-remote-8",
+      "name": "远端卷筒 ∅8 mm(芯轴 φ3 钢)",
+      "category": "spool",
+      "vendor_model": "自制轮体 + φ3 不锈钢芯轴",
+      "key_specs": {
+        "diameter_mm": 8.0,
+        "width_mm": 6.0,
+        "core_diameter_mm": 3.0,
+        "material": "PA-CF 打印 + 钢芯",
+        "turns_per_finger": {
+          "thumb": 0.248,
+          "index": 0.372,
+          "middle": 0.413,
+          "ring": 0.413,
+          "pinky": 0.372
+        }
+      },
+      "unit_price_cny": 3.0,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 卷筒本体自制;芯轴外购 φ3 圆钢",
+      "uncertainty": "low",
+      "notes": "★ params.remote.spool_diameter=8 ⇒ 索力→扭矩 1:4(1 N 索 = 0.004 N·m);缠绕圈数由指令索行程算出"
+    },
+    {
+      "id": "drum-assist-10",
+      "name": "助力绞盘 ∅10 mm(芯轴 φ3 钢)",
+      "category": "spool",
+      "vendor_model": "自制轮体 + φ3 不锈钢芯轴",
+      "key_specs": {
+        "diameter_mm": 10.0,
+        "width_mm": 8.0,
+        "core_diameter_mm": 3.0,
+        "force_at_stall_N": 120.0,
+        "torque_at_stall_Nm": 0.6
+      },
+      "unit_price_cny": 3.5,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 与 params.assist.motor.drum_diameter=0.010 一致",
+      "uncertainty": "low",
+      "notes": "装在助力电机输出轴,与公共助力带配合"
+    }
+  ]
+}

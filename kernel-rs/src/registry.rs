@@ -103,6 +103,10 @@ pub fn load_external_extension(
                 version: CStr::from_ptr(item.version).to_string_lossy().into_owned(),
                 kind: item.kind,
                 func: item.func,
+                // ★ 外部 `.so` 扩展**今天没有描述面**(C ABI 的注册结构里没有这一项
+                //   ⇒ 加它就是**改 C ABI** ⇒ 不做)⇒ 描述面留空。
+                //   ⇒ 依据:`docs/design/agent-library-query-surface.md` §2.3。
+                summary: String::new(),
             });
             count += 1;
             index += 1;

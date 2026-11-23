@@ -1,0 +1,258 @@
+{
+  "id": "mech-clutch-forward",
+  "title": "**单向离合**(同向):人手与助力同号 ⇒ 传力 3.0 N·m(≤ 容量),`clutch_state = 1`",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "clutch",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "clutch"
+          ],
+          "vars": {
+            "clutch_torque": {
+              "dim": "N*m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "clutch",
+                  "master_shaft"
+                ],
+                "id": "clutch_0"
+              }
+            },
+            "clutch_state": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "clutch",
+                  "master_shaft"
+                ],
+                "id": "clutch_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "master_shaft",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shaft"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "clutch_transmit",
+          "impl": {
+            "id": "mech.overrunning_clutch",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "shaft_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "assist_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "clutch_capacity",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "clutch_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "clutch_state",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "shaft_torque",
+          "dim": "N*m",
+          "value": 2.0,
+          "owner": {
+            "pair": [
+              "clutch",
+              "master_shaft"
+            ],
+            "id": "clutch_0"
+          },
+          "source": {
+            "id": "mech.overrunning_clutch",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "assist_torque",
+          "dim": "N*m",
+          "value": 3.0,
+          "owner": {
+            "pair": [
+              "clutch",
+              "master_shaft"
+            ],
+            "id": "clutch_0"
+          },
+          "source": {
+            "id": "mech.overrunning_clutch",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "clutch_capacity",
+          "dim": "N*m",
+          "value": 3.0,
+          "owner": {
+            "pair": [
+              "clutch",
+              "master_shaft"
+            ],
+            "id": "clutch_0"
+          },
+          "source": {
+            "id": "mech.overrunning_clutch",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "clutch_torque_ok",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "clutch_torque",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 3.0
+            },
+            "max": {
+              "value": 3.0
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "clutch_torque_ok",
+      "targets": [
+        "clutch_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "clutch_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "clutch_torque",
+          "value": 3.0,
+          "threshold": 3.0,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

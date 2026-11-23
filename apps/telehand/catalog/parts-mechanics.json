@@ -1,0 +1,419 @@
+{
+  "catalog_version": "1.0",
+  "catalog_id": "telehand.parts-mechanics",
+  "updated": "2026-11-23",
+  "scope": "仅机械外购件(轴承/滑轮/弹簧/紧固件/拉索与绳/管材/板材/打印料/胶粘)。电机见 parts-motors.json;电气见 parts-electronics.json;自制件见 parts-made.json。",
+  "companion_doc": "docs/procurement.md",
+  "currency": "CNY",
+  "price_basis": "unit_price_cny = 单件含税市场均价推算(2026-11 淘宝/1688/立创/米思行情),非厂商报价;标称件按公开零售价折算人民币。",
+  "field_spec": {
+    "id": "稳定短 id",
+    "name": "中文品名",
+    "category": "分类 id",
+    "vendor_model": "厂商 + 型号",
+    "key_specs": "关键规格,键名带单位后缀",
+    "unit_price_cny": "单件参考价",
+    "source_url": "出处 URL",
+    "source_checked": "核对日期 + 核对到什么程度",
+    "uncertainty": "low | medium | high + 原因",
+    "notes": "用在哪、选型约束、坑"
+  },
+  "categories": [
+    {
+      "id": "bearing",
+      "name": "轴承 / 滑轮"
+    },
+    {
+      "id": "spring",
+      "name": "弹簧"
+    },
+    {
+      "id": "cable_pull",
+      "name": "拉索 / Bowden / 绳"
+    },
+    {
+      "id": "tube",
+      "name": "管材 / 棒材"
+    },
+    {
+      "id": "material",
+      "name": "板材 / 打印料"
+    },
+    {
+      "id": "fastener",
+      "name": "紧固件 / 嵌件"
+    },
+    {
+      "id": "belt",
+      "name": "同步带"
+    },
+    {
+      "id": "adhesive",
+      "name": "胶粘 / 涂剂 / 润滑"
+    },
+    {
+      "id": "pad_soft",
+      "name": "软垫 / 缓冲"
+    },
+    {
+      "id": "consumable",
+      "name": "耗材 / 辅助"
+    }
+  ],
+  "items": [
+    {
+      "id": "alu-tube-6061-od25x2",
+      "name": "6061-T6 铝管 ∅25×2 mm",
+      "category": "tube",
+      "vendor_model": "通用件(国产 6061-T6 圆管;MISUMI HFS6-2520 等效)",
+      "key_specs": {
+        "outer_diameter_mm": 25.0,
+        "wall_mm": 2.0,
+        "length_m": 1.2,
+        "material": "6061-T6",
+        "tolerance_od_mm": 0.1,
+        "mass_g_m": 160.0
+      },
+      "unit_price_cny": 12.0,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 目录页可达;按 1688/淘宝行情推算",
+      "uncertainty": "medium · 长度按需裁切;单价波动 ±30%",
+      "notes": "传动臂 5 节 ×200 mm(params.arm.segment_length),总长 1000 mm,另备 200 mm 余量。∅25/壁2 直接来自 params.arm.tube;夹持件内孔按 +0.25 间隙设计"
+    },
+    {
+      "id": "wire-rope-1p5-7x7",
+      "name": "不锈钢丝绳 ∅1.5 mm(7×7,304)",
+      "category": "cable_pull",
+      "vendor_model": "通用件(宝钢/永钢 7×7;Taylor 0800 系列等效)",
+      "key_specs": {
+        "diameter_mm": 1.5,
+        "construction": "7x7",
+        "material": "304",
+        "breaking_load_N": 1400.0,
+        "mass_g_m": 0.012
+      },
+      "unit_price_cny": 0.8,
+      "source_url": "https://www.taylor-wire.com/",
+      "source_checked": "2026-11-23 · 厂家规格页可达;国内按米零售",
+      "uncertainty": "low · 破断力 1.4 kN 与 params.arm.cable.breaking_load 一致(采购时索取质保书)",
+      "notes": "5 路指令索内丝,每路 1.15 m(params.cable.total_length)+ 远端余量 ⇒ 约 2 m 够"
+    },
+    {
+      "id": "ptfe-tube-od3",
+      "name": "PTFE 外管 ∅3×1.0 mm(Bowden 外管)",
+      "category": "cable_pull",
+      "vendor_model": "通用件(国产 PTFE 推挤管;MISUMI TRB-3 等效)",
+      "key_specs": {
+        "outer_diameter_mm": 3.0,
+        "inner_diameter_mm": 1.8,
+        "material": "PTFE",
+        "length_m": 2.4,
+        "min_bend_radius_mm": 15.0
+      },
+      "unit_price_cny": 2.8,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 目录页可达;按米计价",
+      "uncertainty": "medium · 壁厚 1.0 与内丝 ∅1.5 配合游隙 0.15 mm;再生料牌号摩擦差异大",
+      "notes": "5 根外管各 1.15 m(params.arm.cable.outer_diameter=3)。★PTFE 最小弯曲半径 15 mm 与弯折节点 30 mm 弓形半径冲突 ⇒ 节点处必须用金属导向轮过渡,见 layout 稿 §5"
+    },
+    {
+      "id": "pulley-od20-bearing",
+      "name": "导向滑轮 ∅20 mm(带轴承)",
+      "category": "bearing",
+      "vendor_model": "通用件(∅20 惰轮滑轮,内孔 4;MISUMI PUL-20 等效)",
+      "key_specs": {
+        "outer_diameter_mm": 20.0,
+        "bore_mm": 4.0,
+        "width_mm": 6.0,
+        "bearing": "686ZZ",
+        "mass_g": 8.0
+      },
+      "unit_price_cny": 6.0,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 目录页可达;1688 同规格 5–8 元",
+      "uncertainty": "medium · 轮缘材料(PA/铝/尼龙)影响摩擦,需实测包角摩擦",
+      "notes": "每节末端 1 组共 5 组(params.arm.guide_pulley.diameter=20);轮槽需 V 形夹住 ∅1.5 钢丝绳"
+    },
+    {
+      "id": "bearing-686zz",
+      "name": "深沟球轴承 686ZZ 6×13×5",
+      "category": "bearing",
+      "vendor_model": "通用件(HCH/NSK 686ZZ)",
+      "key_specs": {
+        "bore_mm": 6.0,
+        "outer_diameter_mm": 13.0,
+        "width_mm": 5.0,
+        "dynamic_load_N": 2200.0
+      },
+      "unit_price_cny": 1.2,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 现货充足",
+      "uncertainty": "low",
+      "notes": "滑轮轴承、卷筒轴承、张紧轮轴承通用"
+    },
+    {
+      "id": "bearing-693zz",
+      "name": "深沟球轴承 693ZZ 3×8×4",
+      "category": "bearing",
+      "vendor_model": "通用件",
+      "key_specs": {
+        "bore_mm": 3.0,
+        "outer_diameter_mm": 8.0,
+        "width_mm": 4.0,
+        "dynamic_load_N": 950.0
+      },
+      "unit_price_cny": 0.8,
+      "source_url": "https://cn.misumi-ec.com/",
+      "source_checked": "2026-11-23 · 现货充足",
+      "uncertainty": "low",
+      "notes": "万向节十字销端部支撑、恒力张紧器转轴"
+    },
+    {
+      "id": "spring-linear-2nmm",
+      "name": "线性拉簧 k=2.0 N/mm(助力弹簧)",
+      "category": "spring",
+      "vendor_model": "定制(国产压缩弹簧厂,给 d/D/L/n)",
+      "key_specs": {
+        "k_N_per_mm": 2.0,
+        "preload_N": 20.0,
+        "stroke_mm": 40.0,
+        "max_force_N": 100.0,
+        "free_length_mm": 100.0,
+        "wire_d_mm": 1.2,
+        "max_outer_d_mm": 7.0,
+        "suggested_turns": 30
+      },
+      "unit_price_cny": 28.0,
+      "source_url": "https://s.taobao.com/search?q=%E8%87%AD%E7%BA%A5%E5%BC%B9%E7%B0%A7+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7",
+      "source_checked": "2026-11-23 · 按 d/D/n 定制;需写明刚度公差",
+      "uncertainty": "high · 刚度公差必须 ±5%,否则助力增益与判据 assist_gain_min 不符;交期 5–10 天",
+      "notes": "★ params.assist.spring_k=2000 N/m、预压 20 N、行程 40 mm ⇒ 最大 100 N;装在前臂助力壳体弹簧腔(内腔 Ø16)"
+    },
+    {
+      "id": "spring-constant-force",
+      "name": "恒力弹簧(卷簧马达)预紧 2 N",
+      "category": "spring",
+      "vendor_model": "定制(国产卷簧马达厂)",
+      "key_specs": {
+        "force_N": 2.0,
+        "working_range_mm": 12.0,
+        "shaft_diameter_mm": 6.0,
+        "housing_diameter_mm": 16.0
+      },
+      "unit_price_cny": 36.0,
+      "source_url": "https://s.taobao.com/search?q=%E6%81%92%E5%8A%9B%E5%BC%B9%E7%B0%A7+%E5%8D%B7%E7%BC%B9%E9%A9%B1%E5%8A%A8%E5%99%A8",
+      "source_checked": "2026-11-23 · 定制件,需给预紧力与行程",
+      "uncertainty": "high · 恒力特性需实测标定(张力随行程漂移 ≤±10%);比弹簧+拉簧贵",
+      "notes": "★ params.hand.shaft.tensioner={type:constant_force,force:2.0,k:50.0}:消除指绳松弛 ⇒ 直接决定回差判据(≤0.6°);每指 1 个共 5 个"
+    },
+    {
+      "id": "spring-arm-tension",
+      "name": "张紧弹簧 k=50 N/m 预压 2 N(臂节用)",
+      "category": "spring",
+      "vendor_model": "通用件(拉伸弹簧 d0.5/D5/L25)",
+      "key_specs": {
+        "k_N_per_m": 50.0,
+        "preload_N": 2.0,
+        "wire_d_mm": 0.5,
+        "outer_d_mm": 5.0,
+        "free_length_mm": 25.0
+      },
+      "unit_price_cny": 1.8,
+      "source_url": "https://s.taobao.com/search?q=%E5%BC%B9%E7%B0%A7+0.5mm+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7",
+      "source_checked": "2026-11-23 · 通用件;刚度按线径估",
+      "uncertainty": "medium · 刚度 ±10% ⇒ 影响臂节摩擦损耗,需实测",
+      "notes": "params.arm.tensioner={spring_k:50 N/m,preload:2 N};每节 1 个共 5 个"
+    },
+    {
+      "id": "rope-2mm",
+      "name": "编织绳 ∅2.0 mm(指绳)",
+      "category": "cable_pull",
+      "vendor_model": "通用件(涤纶编织绳 / Dyneema SK99)",
+      "key_specs": {
+        "diameter_mm": 2.0,
+        "material": "聚酯编织",
+        "breaking_load_N": 420.0,
+        "max_shrink_pct": 2.0,
+        "length_m": 3.0
+      },
+      "unit_price_cny": 2.5,
+      "source_url": "https://s.taobao.com/search?q=%E7%BC%96%E7%BB%87%E7%BC%B9+2mm",
+      "source_checked": "2026-11-23 · 通用件",
+      "uncertainty": "medium · 弹性伸长率影响传动比精度,需实测(<1% 为设计目标)",
+      "notes": "★ 主端 5 根指绳;参数化传动 r_f,i = k_i × 12 mm;另有 1 根做公共助力带导向"
+    },
+    {
+      "id": "band-htd3m",
+      "name": "公共助力同步带 HTD-3M 宽 5 mm",
+      "category": "belt",
+      "vendor_model": "通用件(Gates/优傲 3M 齿形带)",
+      "key_specs": {
+        "pitch_mm": 3.0,
+        "width_mm": 5.0,
+        "length_mm": 900.0,
+        "teeth": 300,
+        "tension_N": 100.0,
+        "max_rpm": 3000
+      },
+      "unit_price_cny": 9.0,
+      "source_url": "https://www.gates.com/",
+      "source_checked": "2026-11-23 · 按 5 个 Ø24 离合轮周长估算后选 900 mm",
+      "uncertainty": "medium · 长度须按最终掌板布局复核",
+      "notes": "★ params.assist.distribution='common_band':1 弹簧 + 1 绞盘 ⇒ 公共带分到 5 个超越离合轮(每轮容量 3.0 N·m)"
+    },
+    {
+      "id": "shaft-6h8-steel",
+      "name": "光轴 Ø6 h8 × 40 mm(输出轴)",
+      "category": "fastener",
+      "vendor_model": "通用件(国产冷拉光轴 6×40)",
+      "key_specs": {
+        "diameter_mm": 6.0,
+        "length_mm": 40.0,
+        "tolerance": "h8",
+        "material": "45# 钢",
+        "straightness_mm": 0.02
+      },
+      "unit_price_cny": 3.0,
+      "source_url": "https://s.taobao.com/search?q=%E5%85%89%E8%BD%B4+6mm+h8",
+      "source_checked": "2026-11-23 · 通用件,按 10 mm 裁切",
+      "uncertainty": "low · 与 params.hand.shaft.diameter=0.006 一致;h8 让 AS5600 孔(Ø6.0)可压入",
+      "notes": "★ AS5600 轴孔正好 Ø6.0 ⇒ 输出轴与编码器共轴,5 根"
+    },
+    {
+      "id": "screw-m3-m4-set",
+      "name": "内六角螺钉套件 M3/M4/M2 不锈钢",
+      "category": "fastener",
+      "vendor_model": "通用件(ISO 4762 A2-70)",
+      "key_specs": {
+        "M3x10": 12,
+        "M3x16": 8,
+        "M4x12": 10,
+        "M2x6": 12,
+        "material": "不锈钢 A2-70"
+      },
+      "unit_price_cny": 18.0,
+      "source_url": "https://s.taobao.com/search?q=%E5%86%85%E5%85%AD%E8%A7%92%E8%9E%8D%E4%B8%9D+%E5%A5%97%E4%BB%B6",
+      "source_checked": "2026-11-23 · 通用件",
+      "uncertainty": "low",
+      "notes": "装配扭矩表见 docs/manufacturing-plan.md §4.2"
+    },
+    {
+      "id": "heatset-nut-m3",
+      "name": "热熔铜螺母 M3×0.5 长 4 mm",
+      "category": "fastener",
+      "vendor_model": "通用件(黄铜 M3 嵌件)",
+      "key_specs": {
+        "thread": "M3x0.5",
+        "length_mm": 4.0,
+        "outer_diameter_mm": 3.8,
+        "material": "黄铜"
+      },
+      "unit_price_cny": 0.6,
+      "source_url": "https://s.taobao.com/search?q=%E7%83%AD%E8%9E%8D%E9%93%9C%E8%9E%BA%E6%AF%8D+M3",
+      "source_checked": "2026-11-23 · 通用件",
+      "uncertainty": "low",
+      "notes": "打印件上的 M3 螺纹一律用嵌件,不用自攻"
+    },
+    {
+      "id": "loctite-243",
+      "name": "螺纹胶 Loctite 243(可拆)20 ml",
+      "category": "adhesive",
+      "vendor_model": "Loctite 243 / 乐泰国产等效",
+      "key_specs": {
+        "volume_ml": 20,
+        "strength": "中强度可拆",
+        "viscosity_mPa_s": 500.0
+      },
+      "unit_price_cny": 18.0,
+      "source_url": "https://www.loctite.com/",
+      "source_checked": "2026-11-23 · 官网产品页可达;国内经销价",
+      "uncertainty": "low",
+      "notes": "所有调完即锁死的螺钉用 243 + 划线;禁止沾到硅胶垫"
+    },
+    {
+      "id": "lithium-grease",
+      "name": "锂基脂 EP2 50 ml",
+      "category": "adhesive",
+      "vendor_model": "美孚 EP2 / 国产等效",
+      "key_specs": {
+        "volume_ml": 50,
+        "nlgi": 2,
+        "temp_range_C": "-30..120"
+      },
+      "unit_price_cny": 12.0,
+      "source_url": "https://www.mobil.com.cn/",
+      "source_checked": "2026-11-23 · 通用件",
+      "uncertainty": "low",
+      "notes": "只涂导轨/轴承/滑轮轴;索与滑轮处禁止上油"
+    },
+    {
+      "id": "filament-pa-cf",
+      "name": "PA-CF 打印线材 ⌀1.75 mm(1 kg)",
+      "category": "material",
+      "vendor_model": "通用件(Polymaker PA-CF / 国产)",
+      "key_specs": {
+        "diameter_mm": 1.75,
+        "density_kg_m3": 1100.0,
+        "E_MPa_inplane": 2600.0,
+        "tensile_strength_MPa": 70.0,
+        "nozzle_mm": 0.4,
+        "drying_C_h": 8.0
+      },
+      "unit_price_cny": 220.0,
+      "source_url": "https://s.taobao.com/search?q=PA-CF+%E8%87%AD%E7%BA%A4+1.75mm",
+      "source_checked": "2026-11-23 · 行情推算;品牌价差大(120–350)",
+      "uncertainty": "medium · 2.6 GPa 是面内值,层间约 1.4–1.9 GPa ⇒ 打印方向是硬约束",
+      "notes": "自制件主体材料"
+    },
+    {
+      "id": "filament-tpu-95a",
+      "name": "TPU 95A 打印线材 ⌀1.75 mm(0.5 kg)",
+      "category": "material",
+      "vendor_model": "通用件",
+      "key_specs": {
+        "diameter_mm": 1.75,
+        "shore_a": 95.0,
+        "density_kg_m3": 1200.0,
+        "E_MPa": 80.0
+      },
+      "unit_price_cny": 95.0,
+      "source_url": "https://s.taobao.com/search?q=TPU+95A+%E7%BA%BF%E6%9D%90",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "medium",
+      "notes": "腕带(R08)与软指垫(R27)"
+    },
+    {
+      "id": "alu-plate-6061-3mm",
+      "name": "铝板 6061-T6 3 mm(1000×500)",
+      "category": "material",
+      "vendor_model": "通用件(南山/华北铝业)",
+      "key_specs": {
+        "thickness_mm": 3.0,
+        "size_mm": "1000x500",
+        "density_kg_m3": 2700.0,
+        "price_cny_per_kg": 45.0
+      },
+      "unit_price_cny": 45.0,
+      "source_url": "https://s.taobao.com/search?q=6061%E9%93%9D%E6%9D%BF+3mm",
+      "source_checked": "2026-11-23 · 按 45 ¥/kg 折算",
+      "uncertainty": "low",
+      "notes": "6 件激光切割件拼板在一张板上切(约 0.09 m² ⇒ 成本按 1/5 张摊)"
+    },
+    {
+      "id": "silicone-pad-a50",
+      "name": "硅胶垫 A50 2 mm",
+      "category": "pad_soft",
+      "vendor_model": "通用件(A50 硅胶板)",
+      "key_specs": {
+        "shore_a": 50.0,
+        "thickness_mm": 2.0,
+        "size_mm": "200x200"
+      },
+      "unit_price_cny": 8.0,
+      "source_url": "https://s.taobao.com/search?q=A50%E7%A1%85%E8%83%B6%E5%9E%AB+2mm",
+      "source_checked": "2026-11-23 · 通用件",
+      "uncertainty": "low",
+      "notes": "腕带与掌板背面贴肤垫;钢丝绳/PTFE 管防磨护套"
+    }
+  ]
+}

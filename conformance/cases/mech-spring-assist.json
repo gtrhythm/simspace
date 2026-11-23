@@ -1,0 +1,243 @@
+{
+  "id": "mech-spring-assist",
+  "title": "**助力弹簧**:`mech.spring` ⇒ `F = k(L−L0)`;压缩 10 mm ⇒ −20 N(负号 = 压缩方向)",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "assist_spring",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "spring"
+          ],
+          "vars": {
+            "spring_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "assist"
+              }
+            }
+          }
+        },
+        {
+          "id": "master_shaft",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shaft"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "spring_force",
+          "impl": {
+            "id": "mech.spring",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "spring_len",
+              "mode": "pair"
+            },
+            {
+              "name": "free_len",
+              "mode": "pair"
+            },
+            {
+              "name": "spring_k",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "spring_force",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "spring_len",
+          "dim": "m",
+          "value": 0.01,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "assist"
+          },
+          "source": {
+            "id": "mech.spring",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "free_len",
+          "dim": "m",
+          "value": 0.02,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "assist"
+          },
+          "source": {
+            "id": "mech.spring",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "spring_k",
+          "dim": "N/m",
+          "value": 2000.0,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "assist"
+          },
+          "source": {
+            "id": "mech.spring",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "spring_force_ok",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "spring_force",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": -20.0
+            },
+            "max": {
+              "value": -20.0
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "spring_force_ok",
+      "targets": [
+        "assist"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "assist",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "spring_force",
+          "value": -20.0,
+          "threshold": -20.0,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

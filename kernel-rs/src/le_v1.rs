@@ -836,6 +836,124 @@ pub unsafe extern "C" fn simspace_fx_le_laser_cut(
     ext::SIMSPACE_OK
 }
 
+// ---- le.support_contact@1.0 —— 支撑关系(机架 × 台面) --------------------------
+
+/// `le.support_contact@1.0` —— **成员对级**:机架坐在台面上(支撑关系)。
+///
+/// ★ **为什么是成员对**:间隙与承压都同时取决于**机架**(底面高度、重量)与**台面**
+///   (顶面高度、承重、摩擦)⇒ 这是**跨成员的影响** ⇒ 框架的原生归属键就是
+///   **声明的关系对**(机架,台面)⇒ 与 (轴,头)、(头,工件) 同一形状。
+///
+/// * 读集(成员级):机架那一半 `base_z` `mass`;
+///   台面那一半 `support_top_z` `load_capacity` `mu_support`;属性 `part_role`;
+/// * 写集(对级):`seat_gap` `bearing_margin` `mu_pair`。
+///
+/// 语义:
+/// ① `seat_gap = support_top_z - base_z`(m;0 = 贴合,>0 = 悬空/落不实)
+/// ② `bearing_margin = load_capacity - mass · g`(N;≥0 = 台面扛得住)
+/// ③ `mu_pair = mu_support`(声明的摩擦系数)
+///
+/// ★ **诚实边界**:本函数**不解接触动力学** —— 间隙与承压都是**声明出来的装配事实**
+///   (底面高度、重量、承重、摩擦系数都是属性)⇒ 它做的是"把装配事实**变成可判据的量**",
+///   不是"算出会怎么塌"。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_le_support_contact(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let base_z_slot = match read_slot(&view, "base_z") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let mass_slot = match read_slot(&view, "mass") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let top_z_slot = match read_slot(&view, "support_top_z") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let capacity_slot = match read_slot(&view, "load_capacity") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let mu_slot = match read_slot(&view, "mu_support") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let write_gap = match write_slot(&view, "seat_gap") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_WRITE,
+    };
+    let write_margin = match write_slot(&view, "bearing_margin") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_WRITE,
+    };
+    let write_mu = match write_slot(&view, "mu_pair") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_WRITE,
+    };
+    let write_violation = match write_slot(&view, "bearing_violation") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_WRITE,
+    };
+
+    // ★ 标准重力(m/s²)—— 承压 = 质量 × g。
+    const GRAVITY: f64 = 9.806_65;
+
+    for target in 0..view.target_count() {
+        let first = member_offset(&view, target, 0);
+        let second = member_offset(&view, target, 1);
+        // ★ 两半**按成员对声明的顺序**—— 框架把成员对按 **id 字典序** 规范
+        //   ⇒ 这一对是 `["bench","frame"]` ⇒ **半 0 = 台面,半 1 = 机架**。
+        //   ★ 与 `le.laser_cut` 同一套办法(它靠 owner 键的 pair 数组定顺序)。
+        //   ★ **不读 `part_role`**:那是别的行为也读的量 ⇒ 同层读写集相交 ⇒ 装载期报
+        //     `LAYER_CONFLICT` ⇒ 支撑关系要么读它、要么就进不了同层。
+        //   ★ 读错半边会**立刻报错**(槽位不存在)⇒ 不会静默算出错的数。
+        let (support_at, frame_at) = (first, second);
+
+        let base_z = match view.read_value(base_z_slot, frame_at) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let mass = match view.read_value(mass_slot, frame_at) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let support_top_z = match view.read_value(top_z_slot, support_at) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let capacity = match view.read_value(capacity_slot, support_at) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let mu = match view.read_value(mu_slot, support_at) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+
+        // ① 间隙(m):台面顶面高于机架底面 = 悬空。
+        let gap = support_top_z - base_z;
+        // ② 承压裕度(N):台面承重 − 机器自重。
+        let margin = capacity - mass * GRAVITY;
+        // ③ 这一对上的摩擦系数。
+        // ② 承压**违规量**(N):台面扛不住的部分(0 = 扛得住)。
+        //   ★ 用"违规量"而不是"裕度"⇒ 判据一律是"越小越好、≤ 阈值"⇒ 口径统一。
+        let violation = (mass * GRAVITY - capacity).max(0.0);
+        if view.write_value(write_gap, target, gap).is_err()
+            || view.write_value(write_margin, target, margin).is_err()
+            || view.write_value(write_violation, target, violation).is_err()
+            || view.write_value(write_mu, target, mu).is_err()
+        {
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
 // ---- le.axis_closed_loop@1.0 —— 轴的闭环(运动 + 观测 + 校正) -------------------
 
 /// `le.axis_closed_loop@1.0` —— **成员对级**:头沿这条轴的运动学闭环。

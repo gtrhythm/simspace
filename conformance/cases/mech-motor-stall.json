@@ -1,0 +1,368 @@
+{
+  "id": "mech-motor-stall",
+  "title": "**电机**:12 V 堵转 ⇒ 电流被限到 3 A ⇒ 输出力矩 18 N·m(0.6 × 30)、实际转速 90 rad/s",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "remote_motor",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "motor"
+          ],
+          "vars": {
+            "motor_torque": {
+              "dim": "N*m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "remote_motor",
+                  "remote_spool"
+                ],
+                "id": "motor_0"
+              }
+            },
+            "motor_current": {
+              "dim": "A",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "remote_motor",
+                  "remote_spool"
+                ],
+                "id": "motor_0"
+              }
+            },
+            "motor_omega_actual": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "remote_motor",
+                  "remote_spool"
+                ],
+                "id": "motor_0"
+              }
+            },
+            "motor_stalled": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "remote_motor",
+                  "remote_spool"
+                ],
+                "id": "motor_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "remote_spool",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "spool"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "motor_drive",
+          "impl": {
+            "id": "mech.motor",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "motor_omega",
+              "mode": "pair"
+            },
+            {
+              "name": "motor_voltage",
+              "mode": "pair"
+            },
+            {
+              "name": "motor_kv",
+              "mode": "pair"
+            },
+            {
+              "name": "motor_r",
+              "mode": "pair"
+            },
+            {
+              "name": "gear_ratio",
+              "mode": "pair"
+            },
+            {
+              "name": "limit_current",
+              "mode": "pair"
+            },
+            {
+              "name": "stall_torque",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "motor_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "motor_current",
+              "mode": "pair"
+            },
+            {
+              "name": "motor_omega_actual",
+              "mode": "pair"
+            },
+            {
+              "name": "motor_stalled",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "motor_omega",
+          "dim": null,
+          "value": 0.0,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "motor_voltage",
+          "dim": "kg*m^2/s^3/A",
+          "value": 12.0,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "motor_kv",
+          "dim": null,
+          "value": 0.1,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "motor_r",
+          "dim": "kg*m^2/s^3/A^2",
+          "value": 1.0,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "gear_ratio",
+          "dim": null,
+          "value": 30.0,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "limit_current",
+          "dim": "A",
+          "value": 3.0,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "stall_torque",
+          "dim": "N*m",
+          "value": 0.6,
+          "owner": {
+            "pair": [
+              "remote_motor",
+              "remote_spool"
+            ],
+            "id": "motor_0"
+          },
+          "source": {
+            "id": "mech.motor",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "motor_current_capped",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "motor_current",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 3.0
+            },
+            "max": {
+              "value": 3.0
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "motor_current_capped",
+      "targets": [
+        "motor_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "motor_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "motor_current",
+          "value": 3.0,
+          "threshold": 3.0,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "id": "mech-tendon-capstan",
+  "title": "**腱/索**:弹性 244.140625 N + 绞盘(μ = 0.18、β = π/6)⇒ 张力被放大到 ~268 N",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "cable",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "cable"
+          ],
+          "vars": {
+            "tendon_force": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "cable",
+                  "arm_guide"
+                ],
+                "id": "cable_0"
+              }
+            },
+            "tendon_torque": {
+              "dim": "N*m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "cable",
+                  "arm_guide"
+                ],
+                "id": "cable_0"
+              }
+            },
+            "guide_loss": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "cable",
+                  "arm_guide"
+                ],
+                "id": "cable_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "arm_guide",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "guide"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "tendon_pull",
+          "impl": {
+            "id": "mech.tendon",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "tendon_len",
+              "mode": "pair"
+            },
+            {
+              "name": "tendon_stretch_k",
+              "mode": "pair"
+            },
+            {
+              "name": "pulley_r",
+              "mode": "pair"
+            },
+            {
+              "name": "wrap_angle",
+              "mode": "pair"
+            },
+            {
+              "name": "friction_coef",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "tendon_force",
+              "mode": "pair"
+            },
+            {
+              "name": "tendon_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "guide_loss",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort",
+          "params": {
+            "free_len": 0.125
+          }
+        }
+      ],
+      "attributes": [
+        {
+          "name": "tendon_len",
+          "dim": "m",
+          "value": 0.1251220703125,
+          "owner": {
+            "pair": [
+              "cable",
+              "arm_guide"
+            ],
+            "id": "cable_0"
+          },
+          "source": {
+            "id": "mech.tendon",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tendon_stretch_k",
+          "dim": "N/m",
+          "value": 2000000.0,
+          "owner": {
+            "pair": [
+              "cable",
+              "arm_guide"
+            ],
+            "id": "cable_0"
+          },
+          "source": {
+            "id": "mech.tendon",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "pulley_r",
+          "dim": "m",
+          "value": 0.004,
+          "owner": {
+            "pair": [
+              "cable",
+              "arm_guide"
+            ],
+            "id": "cable_0"
+          },
+          "source": {
+            "id": "mech.tendon",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "wrap_angle",
+          "dim": null,
+          "value": 0.5235987755982988,
+          "owner": {
+            "pair": [
+              "cable",
+              "arm_guide"
+            ],
+            "id": "cable_0"
+          },
+          "source": {
+            "id": "mech.tendon",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "friction_coef",
+          "dim": null,
+          "value": 0.18,
+          "owner": {
+            "pair": [
+              "cable",
+              "arm_guide"
+            ],
+            "id": "cable_0"
+          },
+          "source": {
+            "id": "mech.tendon",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "tendon_force_band",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "tendon_force",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 260.0
+            },
+            "max": {
+              "value": 280.0
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "tendon_force_band",
+      "targets": [
+        "cable_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "cable_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "tendon_force"
+        }
+      }
+    ]
+  }
+}

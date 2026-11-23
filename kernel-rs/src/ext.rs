@@ -212,6 +212,16 @@ pub struct Registration {
     pub version: String,
     pub kind: i32,
     pub func: SimspaceExtFn,
+    /// ★ **描述面**(2026-11-23 新增):一句话说明这条条目"**能干什么**"。
+    ///
+    /// **兼容性**:字段**追加在末尾** ⇒ 既有字段(`id`/`version`/`kind`/`func`)的
+    /// **顺序与含义一字未改**;**C ABI 没变**
+    /// ([`../include/simspace_ext.h`](../include/simspace_ext.h) 的
+    /// `SimspaceExtRegistration` 逐字未动)⇒ 外部 `.so` 扩展**不受影响**。
+    /// ★ Rust 侧是**源码级**的破坏性变更:结构体字面量构造点必须补这个字段
+    /// (本仓库内的构造点:`fixtures.rs` 与 `registry.rs`)。
+    /// ⇒ 依据:`docs/design/agent-library-query-surface.md` §2(查询面)。
+    pub summary: String,
 }
 
 #[derive(Clone, Default)]
@@ -241,6 +251,93 @@ impl Registry {
         let mut keys: Vec<(String, String)> = self.items.keys().cloned().collect();
         keys.sort();
         keys
+    }
+
+    /// 全部注册项(按 `id` 再按 `version` 排序)—— **查询面**的落点。
+    ///
+    /// ★ `identities()` 只给 `(id, version)`;**描述面**要在这里拿。
+    pub fn entries(&self) -> Vec<&Registration> {
+        let mut list: Vec<&Registration> = self.items.values().collect();
+        list.sort_by(|left, right| {
+            left.id
+                .cmp(&right.id)
+                .then_with(|| left.version.cmp(&right.version))
+        });
+        list
+    }
+}
+
+// ---- 调用台账(按条目分账) ---------------------------------------------------
+//
+// ★ **为什么在这里记**:[`invoke`] 是**全部**扩展调用的**唯一咽喉**
+// (函数 · 判据 · 接触 · 装载期扩展 —— 四处都走它)
+// ⇒ 在这里记一笔 ⇒ **一条调用点都不漏**。
+// ⇒ 依据:`docs/design/agent-library-query-surface.md` §3(调用台账)。
+
+/// 一条库条目在本次运行里的**调用账**。
+#[derive(Clone, Default)]
+pub struct LedgerEntry {
+    pub id: String,
+    pub version: String,
+    pub kind: i32,
+    /// 实际调用次数(框架数出来的 ⇒ **不可伪造**)。
+    pub calls: u64,
+    /// 其中失败(状态码 ≠ OK)的次数。
+    pub failures: u64,
+}
+
+/// **按条目分账的调用台账**。
+///
+/// ★ 全局状态(进程内)—— 理由:调用点分散在四个模块,而"计数"必须发生在
+/// **调用发生的瞬间**(扩展自己数不了自己)。内核单线程跑 ⇒ 用 `Mutex` 兜住即可。
+pub mod ledger {
+    use super::LedgerEntry;
+    use std::collections::BTreeMap;
+    use std::sync::Mutex;
+
+    static LEDGER: Mutex<Option<BTreeMap<(String, String), LedgerEntry>>> = Mutex::new(None);
+
+    /// 记一笔:某条目被调用了 `ok`(状态码是不是 OK)。
+    pub fn record(id: &str, version: &str, kind: i32, ok: bool) {
+        let mut guard = match LEDGER.lock() {
+            Ok(guard) => guard,
+            Err(poisoned) => poisoned.into_inner(),
+        };
+        let map = guard.get_or_insert_with(BTreeMap::new);
+        let entry = map
+            .entry((id.to_string(), version.to_string()))
+            .or_insert_with(|| LedgerEntry {
+                id: id.to_string(),
+                version: version.to_string(),
+                kind,
+                calls: 0,
+                failures: 0,
+            });
+        entry.calls += 1;
+        if !ok {
+            entry.failures += 1;
+        }
+    }
+
+    /// 台账快照(按 `id` 再按 `version` 排序 ⇒ 可复核)。
+    pub fn snapshot() -> Vec<LedgerEntry> {
+        let guard = match LEDGER.lock() {
+            Ok(guard) => guard,
+            Err(poisoned) => poisoned.into_inner(),
+        };
+        match guard.as_ref() {
+            None => Vec::new(),
+            Some(map) => map.values().cloned().collect(),
+        }
+    }
+
+    /// 清空(一次运行开始前调)。
+    pub fn reset() {
+        let mut guard = match LEDGER.lock() {
+            Ok(guard) => guard,
+            Err(poisoned) => poisoned.into_inner(),
+        };
+        *guard = None;
     }
 }
 
@@ -1264,6 +1361,15 @@ pub fn invoke(registration: &Registration, call: &mut PreparedCall) -> CallResul
         resolver: resolver_ptr as *mut c_void,
     };
     let status = unsafe { (registration.func)(&ctx as *const SimspaceCallCtx, &mut outcome) };
+
+    // ★ **调用台账**:这里是**全部**扩展调用的唯一咽喉 ⇒ 记一笔就够。
+    //   (声明台账在 `provenance.extensions`;**实际调用**只有这里数得出来。)
+    ledger::record(
+        &registration.id,
+        &registration.version,
+        registration.kind,
+        status == SIMSPACE_OK,
+    );
 
     let message = unsafe {
         if outcome.message.is_null() {

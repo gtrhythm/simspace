@@ -1,0 +1,250 @@
+{
+  "catalog_version": "1.0",
+  "catalog_id": "telehand.parts-electronics",
+  "updated": "2026-11-23",
+  "scope": "外购电气件(主控/电机驱动/电源/摄像头/传感/连接器/线材)。机械件见 parts-mechanics.json 与 parts-motors.json。",
+  "companion_doc": "docs/procurement.md",
+  "currency": "CNY",
+  "price_basis": "2026-11 淘宝/立创/官网行情推算。",
+  "field_spec": {
+    "id": "稳定短 id",
+    "name": "中文品名",
+    "category": "分类 id",
+    "vendor_model": "厂商 + 型号",
+    "key_specs": "关键规格",
+    "unit_price_cny": "单件参考价",
+    "source_url": "出处 URL",
+    "source_checked": "核对日期 + 程度",
+    "uncertainty": "等级 + 原因",
+    "notes": "用在哪、坑"
+  },
+  "categories": [
+    {
+      "id": "mcu",
+      "name": "主控 / 模块"
+    },
+    {
+      "id": "driver",
+      "name": "电机驱动"
+    },
+    {
+      "id": "power",
+      "name": "电源 / 保护"
+    },
+    {
+      "id": "camera",
+      "name": "摄像头"
+    },
+    {
+      "id": "sensor",
+      "name": "传感器"
+    },
+    {
+      "id": "wire",
+      "name": "线材 / 连接器"
+    }
+  ],
+  "items": [
+    {
+      "id": "mcu-esp32-c3",
+      "name": "主控 ESP32-C3-MINI-1",
+      "category": "mcu",
+      "vendor_model": "Espressif ESP32-C3-MINI-1",
+      "key_specs": {
+        "core": "RISC-V 32bit @160MHz",
+        "flash_MB": 4,
+        "ble": "5.0",
+        "supply_V": 3.3,
+        "loop_hz_target": 500
+      },
+      "unit_price_cny": 14.0,
+      "source_url": "https://www.espressif.com/",
+      "source_checked": "2026-11-23 · 官网产品页可达;立创/淘宝行情",
+      "uncertainty": "low",
+      "notes": "控制 500 Hz 环(params.electrical.control.loop_hz);BLE 兜底链路"
+    },
+    {
+      "id": "driver-tb6612",
+      "name": "双路直流电机驱动 TB6612FNG(模块)",
+      "category": "driver",
+      "vendor_model": "Toshiba TB6612FNG",
+      "key_specs": {
+        "channels": 2,
+        "supply_V": "5.0~13.5",
+        "logic_V": 3.3,
+        "max_current_A": 1.2,
+        "peak_A": 3.2,
+        "pwm_kHz": 100.0
+      },
+      "unit_price_cny": 9.0,
+      "source_url": "https://www.toshiba.semicon-storage.com/",
+      "source_checked": "2026-11-23 · 淘宝模块价",
+      "uncertainty": "medium · 连续 1.2 A < params.remote.motor.limit_current=1.5 A ⇒ 需并联或换更大驱动",
+      "notes": "远端 5 路指电机需 3 块;助力 1 路另计"
+    },
+    {
+      "id": "power-12v3a",
+      "name": "12 V/3 A 电源(穿戴端)",
+      "category": "power",
+      "vendor_model": "通用开关电源(CCC)",
+      "key_specs": {
+        "output_V": 12.0,
+        "current_A": 3.0,
+        "connector": "DC 5.5x2.1",
+        "cert": "CCC"
+      },
+      "unit_price_cny": 25.0,
+      "source_url": "https://s.taobao.com/search?q=12V3A+%E9%80%9A%E7%94%A8%E7%94%B5%E6%BA%90+CCC",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "low",
+      "notes": "params.electrical.master_supply = 12 V/3 A"
+    },
+    {
+      "id": "power-24v5a",
+      "name": "24 V/5 A 电源(远端)",
+      "category": "power",
+      "vendor_model": "通用开关电源(CCC)",
+      "key_specs": {
+        "output_V": 24.0,
+        "current_A": 5.0,
+        "cert": "CCC"
+      },
+      "unit_price_cny": 45.0,
+      "source_url": "https://s.taobao.com/search?q=24V5A+%E7%94%B5%E6%BA%90",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "low",
+      "notes": "params.electrical.remote_supply = 24 V/5 A;远端 5 路电机 + 相机 + 主控"
+    },
+    {
+      "id": "camera-openmv-h7",
+      "name": "腕部相机 OpenMV Cam H7 Plus",
+      "category": "camera",
+      "vendor_model": "OpenMV Cam H7 Plus",
+      "key_specs": {
+        "resolution": "1280x720@30fps",
+        "sensor": "OV5640",
+        "supply_V": 5.0,
+        "fov_deg": 60.0,
+        "mass_g": 33.0
+      },
+      "unit_price_cny": 220.0,
+      "source_url": "https://www.openmv.io/",
+      "source_checked": "2026-11-23 · 官网商城可达",
+      "uncertainty": "medium · 满足 params.remote.camera.wrist;国产 OV5640+ESP32-S3 方案可降到 ¥80 但画质/帧率需实测",
+      "notes": "★ params.remote.camera.wrist:{resolution:[1280,720],fps:30};腕部相机座 R30"
+    },
+    {
+      "id": "camera-openmv-h4",
+      "name": "掌部相机 OpenMV Cam H4 Plus",
+      "category": "camera",
+      "vendor_model": "OpenMV Cam H4 Plus(OV2640)",
+      "key_specs": {
+        "resolution": "640x480@30fps",
+        "sensor": "OV2640",
+        "supply_V": 5.0,
+        "mass_g": 26.0
+      },
+      "unit_price_cny": 115.0,
+      "source_url": "https://www.openmv.io/",
+      "source_checked": "2026-11-23 · 官网商城可达",
+      "uncertainty": "medium",
+      "notes": "★ params.remote.camera.palm:{resolution:[640,480],fps:30};掌部相机座 R31"
+    },
+    {
+      "id": "sensor-hall-tension",
+      "name": "霍尔传感器(索张力)+ 弹簧片",
+      "category": "sensor",
+      "vendor_model": "通用 49E 霍尔 + 0.2 mm 弹簧钢片",
+      "key_specs": {
+        "hall_type": "49E 单极",
+        "supply_V": 5.0,
+        "range_N": 200.0,
+        "resolution_N": 0.5
+      },
+      "unit_price_cny": 9.0,
+      "source_url": "https://s.taobao.com/search?q=49E+%E9%9C%8D%E5%B0%94%E4%BC%A0%E6%84%9F%E5%99%A8",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "medium",
+      "notes": "★ params.assist.cable_tension_sensor:{range:200 N,resolution:0.5 N};装 R32 座,标定见 manufacturing-plan §5"
+    },
+    {
+      "id": "wire-silicone-24awg",
+      "name": "硅胶线 24 AWG(电机/供电)",
+      "category": "wire",
+      "vendor_model": "通用硅胶软线 24AWG",
+      "key_specs": {
+        "awg": 24,
+        "area_mm2": 0.2,
+        "voltage_V": 600.0,
+        "temp_C": "-60..180"
+      },
+      "unit_price_cny": 6.0,
+      "source_url": "https://s.taobao.com/search?q=%E7%A1%85%E8%83%B6%E7%BA%BF+24AWG",
+      "source_checked": "2026-11-23 · 按米推算",
+      "uncertainty": "low",
+      "notes": "电机线必须双绞且 <15 cm"
+    },
+    {
+      "id": "wire-signal-26awg",
+      "name": "信号线 26 AWG(编码器/传感)",
+      "category": "wire",
+      "vendor_model": "通用多芯屏蔽线",
+      "key_specs": {
+        "awg": 26,
+        "cores": 8,
+        "shield": "AL 箔",
+        "length_m": 2.0
+      },
+      "unit_price_cny": 10.0,
+      "source_url": "https://s.taobao.com/search?q=8%E6%A0%B8%E5%B0%8F%E7%B0%B8%E5%B1%8F%E8%97%90%E7%BA%BF",
+      "source_checked": "2026-11-23 · 按米推算",
+      "uncertainty": "low",
+      "notes": "5 路编码器 I2C + 霍尔 + 限位"
+    },
+    {
+      "id": "conn-jst-xh",
+      "name": "JST-XH 2.54 mm 连接器",
+      "category": "wire",
+      "vendor_model": "JST XH 系列(2/3/4/6P)",
+      "key_specs": {
+        "pitch_mm": 2.54,
+        "rating_A": 3.0
+      },
+      "unit_price_cny": 12.0,
+      "source_url": "https://s.taobao.com/search?q=JST+XH+2.54+%E8%BF%9E%E6%8E%A5%E5%99%A8",
+      "source_checked": "2026-11-23 · 按套推算",
+      "uncertainty": "low",
+      "notes": "可拆接插件:电机盒 ↔ 掌板 ↔ 相机"
+    },
+    {
+      "id": "conn-xt60",
+      "name": "大电流 XT60 插头(电源)",
+      "category": "wire",
+      "vendor_model": "XT60 公母对",
+      "key_specs": {
+        "current_A": 60.0,
+        "contact": "镀金"
+      },
+      "unit_price_cny": 6.0,
+      "source_url": "https://s.taobao.com/search?q=XT60+%E6%8F%92%E5%A4%B4",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "low",
+      "notes": "远端 24 V/5 A 供电入口"
+    },
+    {
+      "id": "heatshrink-kit",
+      "name": "热缩管 + 焊锡 + 助焊剂",
+      "category": "wire",
+      "vendor_model": "通用耗材",
+      "key_specs": {
+        "tube_sizes_mm": "1.0/1.5/2.0/3.0",
+        "solder": "Sn63Pb37 φ0.8"
+      },
+      "unit_price_cny": 20.0,
+      "source_url": "https://s.taobao.com/search?q=%E7%83%AD%E7%BC%A9%E7%AE%A1+%E5%A5%97%E4%BB%B6",
+      "source_checked": "2026-11-23 · 行情推算",
+      "uncertainty": "low",
+      "notes": "焊点拉力 >2 N 为检验项"
+    }
+  ]
+}

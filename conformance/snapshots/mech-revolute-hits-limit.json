@@ -1,0 +1,644 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.01,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.01,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.01
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.01,
+      "step": 1,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.01,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.01,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.01,
+      "step": 1,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.02,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.01
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.02,
+      "step": 2,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.02,
+      "step": 2,
+      "payload": {
+        "macro_step": 0.009999999999999998,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.02,
+      "step": 2,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.03,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.009999999999999998
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.03,
+      "step": 3,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.03,
+      "step": 3,
+      "payload": {
+        "macro_step": 0.01,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.03,
+      "step": 3,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.04,
+      "step": 4,
+      "payload": {
+        "macro_step": 0.01
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.04,
+      "step": 4,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.04,
+      "step": 4,
+      "payload": {
+        "macro_step": 0.01,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.04,
+      "step": 4,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.05,
+      "step": 5,
+      "payload": {
+        "macro_step": 0.01
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.05,
+      "step": 5,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.05,
+      "step": 5,
+      "payload": {
+        "macro_step": 0.01,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.05,
+      "step": 5,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.060000000000000005,
+      "step": 6,
+      "payload": {
+        "macro_step": 0.01
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.060000000000000005,
+      "step": 6,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.060000000000000005,
+      "step": 6,
+      "payload": {
+        "macro_step": 0.01,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.060000000000000005,
+      "step": 6,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.07,
+      "step": 7,
+      "payload": {
+        "macro_step": 0.01
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.07,
+      "step": 7,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.07,
+      "step": 7,
+      "payload": {
+        "macro_step": 0.009999999999999995,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.07,
+      "step": 7,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.08,
+      "step": 8,
+      "payload": {
+        "macro_step": 0.009999999999999995
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.08,
+      "step": 8,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.08,
+      "step": 8,
+      "payload": {
+        "macro_step": 0.009999999999999995,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.08,
+      "step": 8,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.09,
+      "step": 9,
+      "payload": {
+        "macro_step": 0.009999999999999995
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.09,
+      "step": 9,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.09,
+      "step": 9,
+      "payload": {
+        "macro_step": 0.009999999999999995,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.09,
+      "step": 9,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.09999999999999999,
+      "step": 10,
+      "payload": {
+        "macro_step": 0.009999999999999995
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.09999999999999999,
+      "step": 10,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.09999999999999999,
+      "step": 10,
+      "payload": {
+        "macro_step": 0.009999999999999995,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.09999999999999999,
+      "step": 10,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.10999999999999999,
+      "step": 11,
+      "payload": {
+        "macro_step": 0.009999999999999995
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.10999999999999999,
+      "step": 11,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "step_begin",
+      "time": 0.10999999999999999,
+      "step": 11,
+      "payload": {
+        "macro_step": 0.009999999999999995,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.10999999999999999,
+      "step": 11,
+      "payload": {
+        "function": "joint_dynamics",
+        "targets": [
+          "joint_0"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.11999999999999998,
+      "step": 12,
+      "payload": {
+        "macro_step": 0.009999999999999995
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.11999999999999998,
+      "step": 12,
+      "payload": {
+        "function": "joint_dynamics",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.11999999999999998,
+      "step": 12,
+      "payload": {
+        "criterion": "joint_angle_in_range",
+        "target": "joint_0",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    },
+    {
+      "function": "joint_dynamics",
+      "target": "joint_0"
+    }
+  ],
+  "exit_code": 0,
+  "probes": {},
+  "provenance": {
+    "definition_id": "telehand",
+    "extensions": [
+      {
+        "id": "mech.revolute",
+        "version": "1.0"
+      },
+      {
+        "id": "mech.range_criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "24457a22c39ce62344b783cc32036e472e5a1e83ad3f7cacab344649f1c5620c",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261123,
+    "space_id": "telehand",
+    "step_sequence": [
+      0.01,
+      0.01,
+      0.009999999999999998,
+      0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.009999999999999995,
+      0.009999999999999995,
+      0.009999999999999995,
+      0.009999999999999995,
+      0.009999999999999995
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.11999999999999998,
+        "target": "joint_0",
+        "quantity": "joint_angle",
+        "mode": "pair",
+        "value": 0.2,
+        "threshold": 0.2,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "joint_angle_in_range",
+        "parameters": {
+          "min": {
+            "value": -0.5
+          },
+          "max": {
+            "value": 0.2
+          }
+        },
+        "extension": {
+          "id": "mech.range_criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "joint_angle@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.11999999999999998,
+                "value": 0.2
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "telehand",
+  "status": "normal",
+  "step": 12,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 100000,
+      "max_substeps": 10000000
+    },
+    "budget_used": {
+      "extension_calls": 12,
+      "steps": 12,
+      "time": 0.11999999999999998,
+      "wall_seconds": 0.000336
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "joint_angle_in_range": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.11999999999999998
+}

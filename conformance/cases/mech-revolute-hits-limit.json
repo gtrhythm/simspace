@@ -1,0 +1,336 @@
+{
+  "id": "mech-revolute-hits-limit",
+  "title": "**转动副**:`mech.revolute` ⇒ 恒定力矩加速 ⇒ 顶到限位 ⇒ 钳位(`joint_angle` 落在限位区间内)",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "arm_joint",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "joint"
+          ],
+          "vars": {
+            "joint_angle": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "arm_joint",
+                  "arm_seg"
+                ],
+                "id": "joint_0"
+              }
+            },
+            "joint_rate": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "arm_joint",
+                  "arm_seg"
+                ],
+                "id": "joint_0"
+              }
+            },
+            "joint_torque": {
+              "dim": "N*m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "arm_joint",
+                  "arm_seg"
+                ],
+                "id": "joint_0"
+              }
+            },
+            "at_limit": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "arm_joint",
+                  "arm_seg"
+                ],
+                "id": "joint_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "arm_seg",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "segment"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "joint_dynamics",
+          "impl": {
+            "id": "mech.revolute",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "joint_angle",
+              "mode": "pair"
+            },
+            {
+              "name": "joint_rate",
+              "mode": "pair"
+            },
+            {
+              "name": "applied_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "inertia",
+              "mode": "pair"
+            },
+            {
+              "name": "damping",
+              "mode": "pair"
+            },
+            {
+              "name": "limit_low",
+              "mode": "pair"
+            },
+            {
+              "name": "limit_high",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "joint_angle",
+              "mode": "pair"
+            },
+            {
+              "name": "joint_rate",
+              "mode": "pair"
+            },
+            {
+              "name": "joint_torque",
+              "mode": "pair"
+            },
+            {
+              "name": "at_limit",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "applied_torque",
+          "dim": "N*m",
+          "value": 0.5,
+          "owner": {
+            "pair": [
+              "arm_joint",
+              "arm_seg"
+            ],
+            "id": "joint_0"
+          },
+          "source": {
+            "id": "mech.revolute",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "inertia",
+          "dim": "kg*m^2",
+          "value": 0.01,
+          "owner": {
+            "pair": [
+              "arm_joint",
+              "arm_seg"
+            ],
+            "id": "joint_0"
+          },
+          "source": {
+            "id": "mech.revolute",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "damping",
+          "dim": "N*m*s",
+          "value": 0.0,
+          "owner": {
+            "pair": [
+              "arm_joint",
+              "arm_seg"
+            ],
+            "id": "joint_0"
+          },
+          "source": {
+            "id": "mech.revolute",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "limit_low",
+          "dim": null,
+          "value": -0.5,
+          "owner": {
+            "pair": [
+              "arm_joint",
+              "arm_seg"
+            ],
+            "id": "joint_0"
+          },
+          "source": {
+            "id": "mech.revolute",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "limit_high",
+          "dim": null,
+          "value": 0.2,
+          "owner": {
+            "pair": [
+              "arm_joint",
+              "arm_seg"
+            ],
+            "id": "joint_0"
+          },
+          "source": {
+            "id": "mech.revolute",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "joint_angle_in_range",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "joint_angle",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": -0.5
+            },
+            "max": {
+              "value": 0.2
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 12,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "joint_angle_in_range",
+      "targets": [
+        "joint_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "joint_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "joint_angle",
+          "value": 0.2,
+          "threshold": 0.2,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

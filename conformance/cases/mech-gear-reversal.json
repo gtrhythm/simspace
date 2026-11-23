@@ -1,0 +1,367 @@
+{
+  "id": "mech-gear-reversal",
+  "title": "★ **传动**(换向):上一次正向、这一次反向 ⇒ 输出**落后一个回差**(0.03125 rad)",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "shaft_in",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shaft"
+          ],
+          "vars": {
+            "last_dir": {
+              "dim": null,
+              "value": 1.0,
+              "owner": {
+                "pair": [
+                  "shaft_in",
+                  "shaft_out"
+                ],
+                "id": "gear_0"
+              }
+            },
+            "shaft_angle_out": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shaft_in",
+                  "shaft_out"
+                ],
+                "id": "gear_0"
+              }
+            },
+            "shaft_rate_out": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shaft_in",
+                  "shaft_out"
+                ],
+                "id": "gear_0"
+              }
+            },
+            "shaft_torque_out": {
+              "dim": "N*m",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shaft_in",
+                  "shaft_out"
+                ],
+                "id": "gear_0"
+              }
+            },
+            "trans_loss": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "shaft_in",
+                  "shaft_out"
+                ],
+                "id": "gear_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "shaft_out",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shaft"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "gear_transmit",
+          "impl": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "shaft_angle_in",
+              "mode": "pair"
+            },
+            {
+              "name": "shaft_rate_in",
+              "mode": "pair"
+            },
+            {
+              "name": "shaft_torque_in",
+              "mode": "pair"
+            },
+            {
+              "name": "ratio",
+              "mode": "pair"
+            },
+            {
+              "name": "efficiency",
+              "mode": "pair"
+            },
+            {
+              "name": "backlash",
+              "mode": "pair"
+            },
+            {
+              "name": "last_dir",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "shaft_angle_out",
+              "mode": "pair"
+            },
+            {
+              "name": "shaft_rate_out",
+              "mode": "pair"
+            },
+            {
+              "name": "shaft_torque_out",
+              "mode": "pair"
+            },
+            {
+              "name": "trans_loss",
+              "mode": "pair"
+            },
+            {
+              "name": "last_dir",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "shaft_angle_in",
+          "dim": null,
+          "value": 0.5,
+          "owner": {
+            "pair": [
+              "shaft_in",
+              "shaft_out"
+            ],
+            "id": "gear_0"
+          },
+          "source": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "shaft_rate_in",
+          "dim": null,
+          "value": -0.5,
+          "owner": {
+            "pair": [
+              "shaft_in",
+              "shaft_out"
+            ],
+            "id": "gear_0"
+          },
+          "source": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "shaft_torque_in",
+          "dim": "N*m",
+          "value": 1.0,
+          "owner": {
+            "pair": [
+              "shaft_in",
+              "shaft_out"
+            ],
+            "id": "gear_0"
+          },
+          "source": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "ratio",
+          "dim": null,
+          "value": 2.0,
+          "owner": {
+            "pair": [
+              "shaft_in",
+              "shaft_out"
+            ],
+            "id": "gear_0"
+          },
+          "source": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "efficiency",
+          "dim": null,
+          "value": 0.75,
+          "owner": {
+            "pair": [
+              "shaft_in",
+              "shaft_out"
+            ],
+            "id": "gear_0"
+          },
+          "source": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "backlash",
+          "dim": null,
+          "value": 0.03125,
+          "owner": {
+            "pair": [
+              "shaft_in",
+              "shaft_out"
+            ],
+            "id": "gear_0"
+          },
+          "source": {
+            "id": "mech.gear_ratio",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "gear_backlash_visible",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "trans_loss",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 0.03125
+            },
+            "max": {
+              "value": 0.03125
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "gear_backlash_visible",
+      "targets": [
+        "gear_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "gear_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "trans_loss",
+          "value": 0.03125,
+          "threshold": 0.03125,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

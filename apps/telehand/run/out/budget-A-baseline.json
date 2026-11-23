@@ -1,0 +1,713 @@
+{
+ "A-baseline": {
+  "variant": "A-baseline",
+  "note": "A(基线):微操档远端 + 穿戴端助力（公共助力带 + 每指超越离合轮）",
+  "conditions": {
+   "remote_mode": "micro",
+   "bend_deg_per_joint": 0.0,
+   "assist_enabled": 1.0,
+   "cable_friction_used": 0.1,
+   "cable_friction_nominal": 0.18
+  },
+  "chains": {
+   "thumb": {
+    "finger": "thumb",
+    "mode": "micro",
+    "stages": [
+     {
+      "stage": "S1 人手指尖力→MCP 关节力矩",
+      "value": 2.5500000000000003,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": null,
+      "note": "M = F_tip × (近+中+远) = 30.0 N × 85 mm；指节为刚体，无几何损失"
+     },
+     {
+      "stage": "S2 关节力矩→指节绳张力（有效半径 r_f）",
+      "value": 354.1666666666667,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "T_rope = M / r_f = 2.550 N·m / 7.2 mm（r_f = k×r_s）"
+     },
+     {
+      "stage": "S3 绳传动→输出轴力矩（人驱侧）",
+      "value": 1.3005,
+      "unit": "N*m",
+      "loss": 0.15000000000000002,
+      "margin": null,
+      "note": "τ = M·k·η_link（η_link=0.85，绳传动+轴承）；k=0.60 ⇒ 传动比恒定，**传动误差=0**，误差只剩回差/摩擦/弹性"
+     },
+     {
+      "stage": "S4 单向离合→助力叠加（公共助力带）",
+      "value": 1.4041065449957064,
+      "unit": "N*m",
+      "loss": 0.14536400084676648,
+      "margin": 2.1365899978830836,
+      "note": "助力索张力 117.0 N × 助力鼓 r_a=12 mm；公共带绕 5 鼓 × 90° ⇒ η_band=1.170；离合容量 3.0 N·m ⇒ 裕度 2.14×（人反向运动由棘爪空转 ⇒ 不受助力）"
+     },
+     {
+      "stage": "S5 输出轴力矩→指令索张力（卷筒 r_cmd）",
+      "value": 386.3723635708152,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": 3.6234475650932647,
+      "note": "T_cmd = τ_total / r_cmd = 2.705 N·m / 7.0 mm；索破断 1400 N ⇒ 裕度 3.62×"
+     },
+     {
+      "stage": "S6 臂内绕行摩擦（绞盘效应）",
+      "value": 0.23033458750676017,
+      "unit": "frac",
+      "loss": 0.23033458750676017,
+      "margin": 0.01966541249323983,
+      "note": "F_out = F_in·e^{μβ}，μ=0.10（设计值；干摩擦 0.18 见诚实缺口），β=150°（5 节×30°） ⇒ 损耗 23.0%，判据 ≤25% ⇒ 裕度 +2.0%"
+     },
+     {
+      "stage": "S7 指令索张力→远端腱张力",
+      "value": 543.0170836653563,
+      "unit": "N",
+      "loss": -0.4054242354366291,
+      "margin": null,
+      "note": "T_tendon = T_cmd·e^{−μβ}·e^{−μ_r β_r}（臂内 + 远端腱导向 30°，μ_r=0.15）"
+     },
+     {
+      "stage": "S8 腱张力→卷筒力矩",
+      "value": 2.172068334661425,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": 0.2301953359482764,
+      "note": "τ_spool = T_tendon × r_spool（⌀8 mm）⇒ 电机堵转 0.50 N·m ⇒ 裕度 0.23×"
+     },
+     {
+      "stage": "S9 腱张力→指尖力（指节自身杠杆 L_f/ρ）",
+      "value": 3258.1025019921376,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "F_tip = T_tendon × (L_f/ρ) = 543.0 N × (60/10)；**指根不缩行程**（lever_ratio=1.0），1:6 增力在远端电机盒的减速级 ⇒ 指尖力与行程解耦"
+     },
+     {
+      "stage": "S10 远端电机（增力级 %g:1 之后）",
+      "value": 6.516205003984275,
+      "unit": "A",
+      "loss": 0.0,
+      "margin": 0.2301953359482764,
+      "note": "τ_motor = τ_spool / 1 ⇒ I = τ/K_t（K_t = 堵转/限流 = 0.3333 N·m/A）⇒ 限流裕度 0× ⇒ **指端力上限由固件限流决定，不是机械决定**"
+     }
+    ],
+    "tau_human": 1.3005,
+    "tau_assist": 1.4041065449957064,
+    "tau_total": 2.7046065449957064,
+    "t_cmd": 386.3723635708152,
+    "t_tendon": 543.0170836653563,
+    "f_tip_remote": 3258.1025019921376,
+    "loss_frac": 0.23033458750676017,
+    "band_gain": 1.1700887874964219,
+    "t_assist_eff": 117.0088787496422
+   },
+   "index": {
+    "finger": "index",
+    "mode": "micro",
+    "stages": [
+     {
+      "stage": "S1 人手指尖力→MCP 关节力矩",
+      "value": 2.5500000000000003,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": null,
+      "note": "M = F_tip × (近+中+远) = 30.0 N × 85 mm；指节为刚体，无几何损失"
+     },
+     {
+      "stage": "S2 关节力矩→指节绳张力（有效半径 r_f）",
+      "value": 236.11111111111111,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "T_rope = M / r_f = 2.550 N·m / 10.8 mm（r_f = k×r_s）"
+     },
+     {
+      "stage": "S3 绳传动→输出轴力矩（人驱侧）",
+      "value": 1.9507500000000002,
+      "unit": "N*m",
+      "loss": 0.15000000000000002,
+      "margin": null,
+      "note": "τ = M·k·η_link（η_link=0.85，绳传动+轴承）；k=0.90 ⇒ 传动比恒定，**传动误差=0**，误差只剩回差/摩擦/弹性"
+     },
+     {
+      "stage": "S4 单向离合→助力叠加（公共助力带）",
+      "value": 1.4041065449957064,
+      "unit": "N*m",
+      "loss": 0.14536400084676648,
+      "margin": 2.1365899978830836,
+      "note": "助力索张力 117.0 N × 助力鼓 r_a=12 mm；公共带绕 5 鼓 × 90° ⇒ η_band=1.170；离合容量 3.0 N·m ⇒ 裕度 2.14×（人反向运动由棘爪空转 ⇒ 不受助力）"
+     },
+     {
+      "stage": "S5 输出轴力矩→指令索张力（卷筒 r_cmd）",
+      "value": 479.26522071367236,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": 2.92113831651557,
+      "note": "T_cmd = τ_total / r_cmd = 3.355 N·m / 7.0 mm；索破断 1400 N ⇒ 裕度 2.92×"
+     },
+     {
+      "stage": "S6 臂内绕行摩擦（绞盘效应）",
+      "value": 0.23033458750676017,
+      "unit": "frac",
+      "loss": 0.23033458750676017,
+      "margin": 0.01966541249323983,
+      "note": "F_out = F_in·e^{μβ}，μ=0.10（设计值；干摩擦 0.18 见诚实缺口），β=150°（5 节×30°） ⇒ 损耗 23.0%，判据 ≤25% ⇒ 裕度 +2.0%"
+     },
+     {
+      "stage": "S7 指令索张力→远端腱张力",
+      "value": 673.5709563928802,
+      "unit": "N",
+      "loss": -0.4054242354366291,
+      "margin": null,
+      "note": "T_tendon = T_cmd·e^{−μβ}·e^{−μ_r β_r}（臂内 + 远端腱导向 30°，μ_r=0.15）"
+     },
+     {
+      "stage": "S8 腱张力→卷筒力矩",
+      "value": 2.694283825571521,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": 0.18557807282754935,
+      "note": "τ_spool = T_tendon × r_spool（⌀8 mm）⇒ 电机堵转 0.50 N·m ⇒ 裕度 0.19×"
+     },
+     {
+      "stage": "S9 腱张力→指尖力（指节自身杠杆 L_f/ρ）",
+      "value": 5051.782172946602,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "F_tip = T_tendon × (L_f/ρ) = 673.6 N × (75/10)；**指根不缩行程**（lever_ratio=1.0），1:6 增力在远端电机盒的减速级 ⇒ 指尖力与行程解耦"
+     },
+     {
+      "stage": "S10 远端电机（增力级 %g:1 之后）",
+      "value": 8.082851476714563,
+      "unit": "A",
+      "loss": 0.0,
+      "margin": 0.18557807282754935,
+      "note": "τ_motor = τ_spool / 1 ⇒ I = τ/K_t（K_t = 堵转/限流 = 0.3333 N·m/A）⇒ 限流裕度 0× ⇒ **指端力上限由固件限流决定，不是机械决定**"
+     }
+    ],
+    "tau_human": 1.9507500000000002,
+    "tau_assist": 1.4041065449957064,
+    "tau_total": 3.3548565449957066,
+    "t_cmd": 479.26522071367236,
+    "t_tendon": 673.5709563928802,
+    "f_tip_remote": 5051.782172946602,
+    "loss_frac": 0.23033458750676017,
+    "band_gain": 1.1700887874964219,
+    "t_assist_eff": 117.0088787496422
+   },
+   "middle": {
+    "finger": "middle",
+    "mode": "micro",
+    "stages": [
+     {
+      "stage": "S1 人手指尖力→MCP 关节力矩",
+      "value": 2.5500000000000003,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": null,
+      "note": "M = F_tip × (近+中+远) = 30.0 N × 85 mm；指节为刚体，无几何损失"
+     },
+     {
+      "stage": "S2 关节力矩→指节绳张力（有效半径 r_f）",
+      "value": 212.50000000000003,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "T_rope = M / r_f = 2.550 N·m / 12.0 mm（r_f = k×r_s）"
+     },
+     {
+      "stage": "S3 绳传动→输出轴力矩（人驱侧）",
+      "value": 2.1675,
+      "unit": "N*m",
+      "loss": 0.15000000000000002,
+      "margin": null,
+      "note": "τ = M·k·η_link（η_link=0.85，绳传动+轴承）；k=1.00 ⇒ 传动比恒定，**传动误差=0**，误差只剩回差/摩擦/弹性"
+     },
+     {
+      "stage": "S4 单向离合→助力叠加（公共助力带）",
+      "value": 1.4041065449957064,
+      "unit": "N*m",
+      "loss": 0.14536400084676648,
+      "margin": 2.1365899978830836,
+      "note": "助力索张力 117.0 N × 助力鼓 r_a=12 mm；公共带绕 5 鼓 × 90° ⇒ η_band=1.170；离合容量 3.0 N·m ⇒ 裕度 2.14×（人反向运动由棘爪空转 ⇒ 不受助力）"
+     },
+     {
+      "stage": "S5 输出轴力矩→指令索张力（卷筒 r_cmd）",
+      "value": 510.22950642795803,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": 2.7438632661627014,
+      "note": "T_cmd = τ_total / r_cmd = 3.572 N·m / 7.0 mm；索破断 1400 N ⇒ 裕度 2.74×"
+     },
+     {
+      "stage": "S6 臂内绕行摩擦（绞盘效应）",
+      "value": 0.23033458750676017,
+      "unit": "frac",
+      "loss": 0.23033458750676017,
+      "margin": 0.01966541249323983,
+      "note": "F_out = F_in·e^{μβ}，μ=0.10（设计值；干摩擦 0.18 见诚实缺口），β=150°（5 节×30°） ⇒ 损耗 23.0%，判据 ≤25% ⇒ 裕度 +2.0%"
+     },
+     {
+      "stage": "S7 指令索张力→远端腱张力",
+      "value": 717.0889139687215,
+      "unit": "N",
+      "loss": -0.4054242354366291,
+      "margin": null,
+      "note": "T_tendon = T_cmd·e^{−μβ}·e^{−μ_r β_r}（臂内 + 远端腱导向 30°，μ_r=0.15）"
+     },
+     {
+      "stage": "S8 腱张力→卷筒力矩",
+      "value": 2.868355655874886,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": 0.17431590081094508,
+      "note": "τ_spool = T_tendon × r_spool（⌀8 mm）⇒ 电机堵转 0.50 N·m ⇒ 裕度 0.17×"
+     },
+     {
+      "stage": "S9 腱张力→指尖力（指节自身杠杆 L_f/ρ）",
+      "value": 6095.255768734132,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "F_tip = T_tendon × (L_f/ρ) = 717.1 N × (85/10)；**指根不缩行程**（lever_ratio=1.0），1:6 增力在远端电机盒的减速级 ⇒ 指尖力与行程解耦"
+     },
+     {
+      "stage": "S10 远端电机（增力级 %g:1 之后）",
+      "value": 8.605066967624659,
+      "unit": "A",
+      "loss": 0.0,
+      "margin": 0.17431590081094508,
+      "note": "τ_motor = τ_spool / 1 ⇒ I = τ/K_t（K_t = 堵转/限流 = 0.3333 N·m/A）⇒ 限流裕度 0× ⇒ **指端力上限由固件限流决定，不是机械决定**"
+     }
+    ],
+    "tau_human": 2.1675,
+    "tau_assist": 1.4041065449957064,
+    "tau_total": 3.5716065449957064,
+    "t_cmd": 510.22950642795803,
+    "t_tendon": 717.0889139687215,
+    "f_tip_remote": 6095.255768734132,
+    "loss_frac": 0.23033458750676017,
+    "band_gain": 1.1700887874964219,
+    "t_assist_eff": 117.0088787496422
+   },
+   "ring": {
+    "finger": "ring",
+    "mode": "micro",
+    "stages": [
+     {
+      "stage": "S1 人手指尖力→MCP 关节力矩",
+      "value": 2.5500000000000003,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": null,
+      "note": "M = F_tip × (近+中+远) = 30.0 N × 85 mm；指节为刚体，无几何损失"
+     },
+     {
+      "stage": "S2 关节力矩→指节绳张力（有效半径 r_f）",
+      "value": 212.50000000000003,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "T_rope = M / r_f = 2.550 N·m / 12.0 mm（r_f = k×r_s）"
+     },
+     {
+      "stage": "S3 绳传动→输出轴力矩（人驱侧）",
+      "value": 2.1675,
+      "unit": "N*m",
+      "loss": 0.15000000000000002,
+      "margin": null,
+      "note": "τ = M·k·η_link（η_link=0.85，绳传动+轴承）；k=1.00 ⇒ 传动比恒定，**传动误差=0**，误差只剩回差/摩擦/弹性"
+     },
+     {
+      "stage": "S4 单向离合→助力叠加（公共助力带）",
+      "value": 1.4041065449957064,
+      "unit": "N*m",
+      "loss": 0.14536400084676648,
+      "margin": 2.1365899978830836,
+      "note": "助力索张力 117.0 N × 助力鼓 r_a=12 mm；公共带绕 5 鼓 × 90° ⇒ η_band=1.170；离合容量 3.0 N·m ⇒ 裕度 2.14×（人反向运动由棘爪空转 ⇒ 不受助力）"
+     },
+     {
+      "stage": "S5 输出轴力矩→指令索张力（卷筒 r_cmd）",
+      "value": 510.22950642795803,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": 2.7438632661627014,
+      "note": "T_cmd = τ_total / r_cmd = 3.572 N·m / 7.0 mm；索破断 1400 N ⇒ 裕度 2.74×"
+     },
+     {
+      "stage": "S6 臂内绕行摩擦（绞盘效应）",
+      "value": 0.23033458750676017,
+      "unit": "frac",
+      "loss": 0.23033458750676017,
+      "margin": 0.01966541249323983,
+      "note": "F_out = F_in·e^{μβ}，μ=0.10（设计值；干摩擦 0.18 见诚实缺口），β=150°（5 节×30°） ⇒ 损耗 23.0%，判据 ≤25% ⇒ 裕度 +2.0%"
+     },
+     {
+      "stage": "S7 指令索张力→远端腱张力",
+      "value": 717.0889139687215,
+      "unit": "N",
+      "loss": -0.4054242354366291,
+      "margin": null,
+      "note": "T_tendon = T_cmd·e^{−μβ}·e^{−μ_r β_r}（臂内 + 远端腱导向 30°，μ_r=0.15）"
+     },
+     {
+      "stage": "S8 腱张力→卷筒力矩",
+      "value": 2.868355655874886,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": 0.17431590081094508,
+      "note": "τ_spool = T_tendon × r_spool（⌀8 mm）⇒ 电机堵转 0.50 N·m ⇒ 裕度 0.17×"
+     },
+     {
+      "stage": "S9 腱张力→指尖力（指节自身杠杆 L_f/ρ）",
+      "value": 5736.711311749772,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "F_tip = T_tendon × (L_f/ρ) = 717.1 N × (80/10)；**指根不缩行程**（lever_ratio=1.0），1:6 增力在远端电机盒的减速级 ⇒ 指尖力与行程解耦"
+     },
+     {
+      "stage": "S10 远端电机（增力级 %g:1 之后）",
+      "value": 8.605066967624659,
+      "unit": "A",
+      "loss": 0.0,
+      "margin": 0.17431590081094508,
+      "note": "τ_motor = τ_spool / 1 ⇒ I = τ/K_t（K_t = 堵转/限流 = 0.3333 N·m/A）⇒ 限流裕度 0× ⇒ **指端力上限由固件限流决定，不是机械决定**"
+     }
+    ],
+    "tau_human": 2.1675,
+    "tau_assist": 1.4041065449957064,
+    "tau_total": 3.5716065449957064,
+    "t_cmd": 510.22950642795803,
+    "t_tendon": 717.0889139687215,
+    "f_tip_remote": 5736.711311749772,
+    "loss_frac": 0.23033458750676017,
+    "band_gain": 1.1700887874964219,
+    "t_assist_eff": 117.0088787496422
+   },
+   "pinky": {
+    "finger": "pinky",
+    "mode": "micro",
+    "stages": [
+     {
+      "stage": "S1 人手指尖力→MCP 关节力矩",
+      "value": 2.5500000000000003,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": null,
+      "note": "M = F_tip × (近+中+远) = 30.0 N × 85 mm；指节为刚体，无几何损失"
+     },
+     {
+      "stage": "S2 关节力矩→指节绳张力（有效半径 r_f）",
+      "value": 236.11111111111111,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "T_rope = M / r_f = 2.550 N·m / 10.8 mm（r_f = k×r_s）"
+     },
+     {
+      "stage": "S3 绳传动→输出轴力矩（人驱侧）",
+      "value": 1.9507500000000002,
+      "unit": "N*m",
+      "loss": 0.15000000000000002,
+      "margin": null,
+      "note": "τ = M·k·η_link（η_link=0.85，绳传动+轴承）；k=0.90 ⇒ 传动比恒定，**传动误差=0**，误差只剩回差/摩擦/弹性"
+     },
+     {
+      "stage": "S4 单向离合→助力叠加（公共助力带）",
+      "value": 1.4041065449957064,
+      "unit": "N*m",
+      "loss": 0.14536400084676648,
+      "margin": 2.1365899978830836,
+      "note": "助力索张力 117.0 N × 助力鼓 r_a=12 mm；公共带绕 5 鼓 × 90° ⇒ η_band=1.170；离合容量 3.0 N·m ⇒ 裕度 2.14×（人反向运动由棘爪空转 ⇒ 不受助力）"
+     },
+     {
+      "stage": "S5 输出轴力矩→指令索张力（卷筒 r_cmd）",
+      "value": 479.26522071367236,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": 2.92113831651557,
+      "note": "T_cmd = τ_total / r_cmd = 3.355 N·m / 7.0 mm；索破断 1400 N ⇒ 裕度 2.92×"
+     },
+     {
+      "stage": "S6 臂内绕行摩擦（绞盘效应）",
+      "value": 0.23033458750676017,
+      "unit": "frac",
+      "loss": 0.23033458750676017,
+      "margin": 0.01966541249323983,
+      "note": "F_out = F_in·e^{μβ}，μ=0.10（设计值；干摩擦 0.18 见诚实缺口），β=150°（5 节×30°） ⇒ 损耗 23.0%，判据 ≤25% ⇒ 裕度 +2.0%"
+     },
+     {
+      "stage": "S7 指令索张力→远端腱张力",
+      "value": 673.5709563928802,
+      "unit": "N",
+      "loss": -0.4054242354366291,
+      "margin": null,
+      "note": "T_tendon = T_cmd·e^{−μβ}·e^{−μ_r β_r}（臂内 + 远端腱导向 30°，μ_r=0.15）"
+     },
+     {
+      "stage": "S8 腱张力→卷筒力矩",
+      "value": 2.694283825571521,
+      "unit": "N*m",
+      "loss": 0.0,
+      "margin": 0.18557807282754935,
+      "note": "τ_spool = T_tendon × r_spool（⌀8 mm）⇒ 电机堵转 0.50 N·m ⇒ 裕度 0.19×"
+     },
+     {
+      "stage": "S9 腱张力→指尖力（指节自身杠杆 L_f/ρ）",
+      "value": 4378.211216553722,
+      "unit": "N",
+      "loss": 0.0,
+      "margin": null,
+      "note": "F_tip = T_tendon × (L_f/ρ) = 673.6 N × (65/10)；**指根不缩行程**（lever_ratio=1.0），1:6 增力在远端电机盒的减速级 ⇒ 指尖力与行程解耦"
+     },
+     {
+      "stage": "S10 远端电机（增力级 %g:1 之后）",
+      "value": 8.082851476714563,
+      "unit": "A",
+      "loss": 0.0,
+      "margin": 0.18557807282754935,
+      "note": "τ_motor = τ_spool / 1 ⇒ I = τ/K_t（K_t = 堵转/限流 = 0.3333 N·m/A）⇒ 限流裕度 0× ⇒ **指端力上限由固件限流决定，不是机械决定**"
+     }
+    ],
+    "tau_human": 1.9507500000000002,
+    "tau_assist": 1.4041065449957064,
+    "tau_total": 3.3548565449957066,
+    "t_cmd": 479.26522071367236,
+    "t_tendon": 673.5709563928802,
+    "f_tip_remote": 4378.211216553722,
+    "loss_frac": 0.23033458750676017,
+    "band_gain": 1.1700887874964219,
+    "t_assist_eff": 117.0088787496422
+   }
+  },
+  "requirements": {
+   "thumb": {
+    "tip_force_target": 10.0,
+    "tendon_tension_need": 1.6666666666666667,
+    "cable_tension_need": 1.1858815471108453,
+    "shaft_torque_need": 0.008301170829775916,
+    "human_torque_need": 0.016276805548580228,
+    "human_finger_force_need": 0.19149182998329678,
+    "passive_gain": 52.221549091009614
+   },
+   "index": {
+    "tip_force_target": 10.0,
+    "tendon_tension_need": 1.3333333333333333,
+    "cable_tension_need": 0.9487052376886762,
+    "shaft_torque_need": 0.006640936663820734,
+    "human_torque_need": 0.00868096295924279,
+    "human_finger_force_need": 0.10212897599109164,
+    "passive_gain": 97.91540454564301
+   },
+   "middle": {
+    "tip_force_target": 10.0,
+    "tendon_tension_need": 1.1764705882352942,
+    "cable_tension_need": 0.837092856784126,
+    "shaft_torque_need": 0.005859649997488882,
+    "human_torque_need": 0.006893705879398685,
+    "human_finger_force_need": 0.08110242211057275,
+    "passive_gain": 123.30087979821715
+   },
+   "ring": {
+    "tip_force_target": 10.0,
+    "tendon_tension_need": 1.25,
+    "cable_tension_need": 0.889411160333134,
+    "shaft_torque_need": 0.006225878122331939,
+    "human_torque_need": 0.007324562496861104,
+    "human_finger_force_need": 0.08617132349248358,
+    "passive_gain": 116.04788686891023
+   },
+   "pinky": {
+    "tip_force_target": 10.0,
+    "tendon_tension_need": 1.5384615384615385,
+    "cable_tension_need": 1.0946598896407802,
+    "shaft_torque_need": 0.007662619227485462,
+    "human_torque_need": 0.010016495722203218,
+    "human_finger_force_need": 0.11784112614356726,
+    "passive_gain": 84.86001727289062
+   }
+  },
+  "fidelity_curve": [
+   {
+    "bend_deg_per_joint": 0.0,
+    "excess_len_total_mm": 0.0,
+    "tension_change_N": 0.0,
+    "angle_error_deg": 0.0,
+    "tension_variation_frac": 0.0
+   },
+   {
+    "bend_deg_per_joint": 4.375,
+    "excess_len_total_mm": 0.0022258947586434315,
+    "tension_change_N": 3.8711213193798817,
+    "angle_error_deg": 0.03188359382763991,
+    "tension_variation_frac": 1.9355606596899408
+   },
+   {
+    "bend_deg_per_joint": 8.75,
+    "excess_len_total_mm": 0.017803264991906875,
+    "tension_change_N": 30.962199985925004,
+    "angle_error_deg": 0.2550129863973184,
+    "tension_variation_frac": 15.481099992962502
+   },
+   {
+    "bend_deg_per_joint": 13.125,
+    "excess_len_total_mm": 0.060064126867556134,
+    "tension_change_N": 104.45935107401068,
+    "angle_error_deg": 0.8603552424123251,
+    "tension_variation_frac": 52.22967553700534
+   },
+   {
+    "bend_deg_per_joint": 17.5,
+    "excess_len_total_mm": 0.14230160630091193,
+    "tension_change_N": 247.4810544363686,
+    "angle_error_deg": 2.038320364743624,
+    "tension_variation_frac": 123.7405272181843
+   },
+   {
+    "bend_deg_per_joint": 21.875,
+    "excess_len_total_mm": 0.2777505646904421,
+    "tension_change_N": 483.04446033120377,
+    "angle_error_deg": 3.97848377853442,
+    "tension_variation_frac": 241.52223016560188
+   },
+   {
+    "bend_deg_per_joint": 26.25,
+    "excess_len_total_mm": 0.47956830957180946,
+    "tension_change_N": 834.0318427335818,
+    "angle_error_deg": 6.869310031672001,
+    "tension_variation_frac": 417.0159213667909
+   },
+   {
+    "bend_deg_per_joint": 30.625,
+    "excess_len_total_mm": 0.7608154183040082,
+    "tension_change_N": 1323.1572492243624,
+    "angle_error_deg": 10.897878114324987,
+    "tension_variation_frac": 661.5786246121812
+   },
+   {
+    "bend_deg_per_joint": 35.0,
+    "excess_len_total_mm": 1.1344367027362878,
+    "tension_change_N": 1972.9333960631093,
+    "angle_error_deg": 16.249608797881613,
+    "tension_variation_frac": 986.4666980315546
+   }
+  ],
+  "fidelity_at_condition": {
+   "bend_deg_per_joint": 0.0,
+   "excess_len_total_mm": 0.0,
+   "tension_change_N": 0.0,
+   "angle_error_deg": 0.0,
+   "tension_variation_frac": 0.0
+  },
+  "backlash": {
+   "mechanical_deg": 0.25,
+   "friction_deadband_deg": 0.0009412878062863524,
+   "total_deg": 0.25094128780628633,
+   "dead_force_N": 0.2
+  },
+  "assist": {
+   "band_gain": 1.1700887874964219,
+   "band_loss_frac": 0.14536400084676648,
+   "assist_tension_eff_N": 117.0088787496422,
+   "assist_torque_Nm": 1.4041065449957064,
+   "clutch_capacity_margin": 2.1365899978830836,
+   "winch_torque_Nm": 0.5,
+   "motor_stall_margin": 1.2,
+   "spring_energy_J": 1.6
+  },
+  "assist_gain": {
+   "workload": "远端电机堵转（最大可用负载）",
+   "tip_force_at_workload_N": 1062.5,
+   "human_torque_at_workload_Nm": 0.6225878122331938,
+   "assist_torque_Nm": 1.4041065449957064,
+   "gain": 3.255274705682466,
+   "gain_at_max_human_effort": 1.6478000207592647
+  },
+  "criteria": [
+   {
+    "conclusion": "成立",
+    "value": 0.25,
+    "threshold": 2.0,
+    "unit": "deg",
+    "margin": 1.75,
+    "note": "弯折 0°/节：弓形余长 0.000 mm ⇒ 索长误差 ⇒ 远端角误差 0.000°，加机械回差 0.25°"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.25094128780628633,
+    "threshold": 0.6,
+    "unit": "deg",
+    "margin": 0.34905871219371365,
+    "note": "机械间隙 0.25° + 预张力 2.0 N 的摩擦死区 0.0009°（μ=0.10）"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.23033458750676017,
+    "threshold": 0.25,
+    "unit": "frac",
+    "margin": 0.01966541249323983,
+    "note": "绞盘效应 e^{μβ}，μ=0.10、β=150°（设计值）"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.0,
+    "threshold": 0.15,
+    "unit": "frac",
+    "margin": 0.15,
+    "note": "ΔT=0.000 N（ΔL=0.000 mm，EA/L=1.739e+06 N/m）÷ 预张力 2.0 N；**要求预张力 ≥ 0.0 N**"
+   },
+   {
+    "conclusion": "成立",
+    "value": 3.255274705682466,
+    "threshold": 2.0,
+    "unit": "-",
+    "margin": 1.2552747056824658,
+    "note": "工作点：远端电机堵转（最大可用负载）；τ_assist=1.404 N·m ÷ τ_human=0.623 N·m ⇒ G=1+2.255"
+   },
+   {
+    "conclusion": "成立",
+    "value": 10.0,
+    "threshold": 8.0,
+    "unit": "N",
+    "margin": 2.0,
+    "note": "远端 micro 档目标指尖力 10 N（需人手 0.081 N 指尖力，被动增益 123.3×）"
+   },
+   {
+    "conclusion": "成立",
+    "value": 1.6858823529411766,
+    "threshold": 120.0,
+    "unit": "J",
+    "margin": 118.31411764705882,
+    "note": "助力弹簧储能 1.600 J（½kx²，k=2000 N/m、x=40 mm）+ 远端 5 指做功 0.086 J ⇒ 可做 71 次全行程"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.0,
+    "threshold": 32.0,
+    "unit": "deg",
+    "margin": 32.0,
+    "note": "单节弯折上限 35°，限位余量要求 3° ⇒ 可用 32°；本变体用 0°"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.0,
+    "threshold": 0.0,
+    "unit": "N*m",
+    "margin": 0.0,
+    "note": "单向离合装在**助力驱**侧（助力鼓→输出轴，单向）：人往开启方向运动时离合空转 ⇒ 传给手的力矩=0 ⇒ 不被顶手；反号用例见 conformance 用例（framework-lib 侧）"
+   }
+  ],
+  "summary": {
+   "成立": 9,
+   "不成立": 0,
+   "判不了": 0,
+   "total": 9
+  }
+ }
+}

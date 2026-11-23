@@ -1,0 +1,413 @@
+{
+  "id": "mech-freeze-budget",
+  "title": "**预算冻结通道**:`mech.freeze` ⇒ 外部算好的预算从『属性』搬进『状态』⇒ 判据能读(有写者)",
+  "covers": {
+    "acceptance": [
+      "M-1/5"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "telehand",
+    "definition": {
+      "members": [
+        {
+          "id": "assist_spring",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "spring"
+          ],
+          "vars": {
+            "angle_err_deg": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            },
+            "assist_gain": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            },
+            "backlash_deg": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            },
+            "energy_J": {
+              "dim": "J",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            },
+            "loss_frac": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            },
+            "tension_var": {
+              "dim": null,
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            },
+            "tip_force_N": {
+              "dim": "N",
+              "value": 0.0,
+              "owner": {
+                "pair": [
+                  "assist_spring",
+                  "master_shaft"
+                ],
+                "id": "budget_0"
+              }
+            }
+          }
+        },
+        {
+          "id": "master_shaft",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "shaft"
+          ]
+        }
+      ],
+      "functions": [
+        {
+          "id": "freeze_budget",
+          "impl": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "pair"
+          },
+          "reads": [
+            {
+              "name": "angle_err_deg_in",
+              "mode": "pair"
+            },
+            {
+              "name": "assist_gain_in",
+              "mode": "pair"
+            },
+            {
+              "name": "backlash_deg_in",
+              "mode": "pair"
+            },
+            {
+              "name": "energy_J_in",
+              "mode": "pair"
+            },
+            {
+              "name": "loss_frac_in",
+              "mode": "pair"
+            },
+            {
+              "name": "tension_var_in",
+              "mode": "pair"
+            },
+            {
+              "name": "tip_force_N_in",
+              "mode": "pair"
+            }
+          ],
+          "writes": [
+            {
+              "name": "angle_err_deg",
+              "mode": "pair"
+            },
+            {
+              "name": "assist_gain",
+              "mode": "pair"
+            },
+            {
+              "name": "backlash_deg",
+              "mode": "pair"
+            },
+            {
+              "name": "energy_J",
+              "mode": "pair"
+            },
+            {
+              "name": "loss_frac",
+              "mode": "pair"
+            },
+            {
+              "name": "tension_var",
+              "mode": "pair"
+            },
+            {
+              "name": "tip_force_N",
+              "mode": "pair"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "attributes": [
+        {
+          "name": "angle_err_deg_in",
+          "dim": null,
+          "value": 1.5,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "assist_gain_in",
+          "dim": null,
+          "value": 2.5,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "backlash_deg_in",
+          "dim": null,
+          "value": 0.4,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "energy_J_in",
+          "dim": "J",
+          "value": 12.5,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "loss_frac_in",
+          "dim": null,
+          "value": 0.18,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tension_var_in",
+          "dim": null,
+          "value": 0.12,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        },
+        {
+          "name": "tip_force_N_in",
+          "dim": "N",
+          "value": 60.0,
+          "owner": {
+            "pair": [
+              "assist_spring",
+              "master_shaft"
+            ],
+            "id": "budget_0"
+          },
+          "source": {
+            "id": "mech.freeze",
+            "version": "1.0"
+          }
+        }
+      ],
+      "criteria": [
+        {
+          "id": "assist_gain_ok",
+          "impl": {
+            "id": "mech.range_criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "assist_gain",
+              "mode": "pair"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "min": {
+              "value": 2.5
+            },
+            "max": {
+              "value": 2.5
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "telehand",
+          "units": {
+            "length": "m"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1000000000.0,
+            "max_step": 0.01,
+            "reason": "mech-v1 的逐步语义"
+          }
+        ],
+        "budget": {
+          "max_steps": 100000,
+          "max_substeps": 10000000
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 32
+        },
+        "seed": 20261123,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "dt": 0.01,
+    "judge": {
+      "criterion": "assist_gain_ok",
+      "targets": [
+        "budget_0"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "key": "budget_0",
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "assist_gain",
+          "value": 2.5,
+          "threshold": 2.5,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

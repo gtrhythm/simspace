@@ -8,7 +8,11 @@
 //! ★ **只新增,不动内核语义**:不碰内核、不碰空间定义、不碰映射表 —— 只读它们。
 //! ★ **零第三方依赖**:只用 std + 本 crate 的 [`simspace_kernel::json`]。
 //!
-//! ## 七条判据
+//! ## 判据一览
+//!
+//! 下表列的是**前七条**(早期的视觉绑定判据);映射表后来又加了变体段、动力学段、
+//! **材质段(`materials`,SP-55)** 与 **光源段(`lights`,SP-56)** ⇒ 判据随之增补,
+//! **完整的条数与文本以运行时输出为准**(每条判据都带自己的证据)。
 //!
 //! | # | 判据 |
 //! |---|---|
@@ -19,6 +23,8 @@
 //! | ⑤ | 同一个 `part_id` 不得出现两次;同一个成员不得既是 decorative 又是非 decorative |
 //! | ⑥ | **重复声明检查**:物理函数会读的数量(对照 `le_v1.rs` / `laser.rs` 里实际被读的属性名)不得在两个成员上重复声明 |
 //! | ⑦ | **颜色确定性**:同一 `part_id` 两次解析的颜色必须一致(跑两遍比一遍) |
+//! | ⑭ | **材质段与光源段**:`materials[].part_id` 必须存在且不重复;`lights[].id` 不重复;不认识的 `light` 的 `kind` ⇒ 显式提示(WARN,不判 FAIL) |
+//! | ⑮ | **动力学段**:`dynamics[].part_id` 必须存在;`driver` 四项齐全;同一个件 + 同一个 driver + 同一个轴重复 ⇒ 真歧义(同一个件的多条绑定合法) |
 //!
 //! 用法:
 //! ```text
@@ -1640,6 +1646,261 @@ fn main() -> std::process::ExitCode {
         checks.push(Check {
             id: "⑬",
             title: "变体段与 members/anchor 的口径一致性".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑭ 材质段与光源段:材质绑定的 part_id 必须存在且不重复;光源 id 不重复;不认识的 kind ⇒ 显式提示 ----
+    //
+    // 动机:映射表后来多了 `materials`(材质绑定,SP-55)与 `lights`(观测光源,SP-56)两段。
+    //   **没被机检盯着的条目等于没写** ⇒ 绑定表里写错的 part_id 以前**不会被查出来**
+    //   (基准档当时仍全绿,但那是"没查"不是"查过了")。
+    // 口径(与既有判据同族):
+    //   ① `materials[].part_id` 必须出现在 `parts[]` 里 ⇒ 未知 part_id ⇒ **FAIL**(指出是哪个、写在哪一条);
+    //   ② `materials[]` 里同一个 `part_id` **不得出现两次**(重复 ⇒ FAIL:材质绑定有歧义);
+    //   ③ `lights[]` 的 `id` **不得重复**(重复 ⇒ FAIL);
+    //   ④ `lights[].kind` 不认识 ⇒ **显式跳过并提示(WARN)** —— 不判 FAIL(那是应用侧的将来事)。
+    {
+        let mut evidence: Vec<String> = Vec::new();
+        let mut pass = true;
+        // ---- 材质段 ----
+        match map.get("materials").and_then(|v| v.as_arr()) {
+            None => {
+                evidence.push(String::from(
+                    "映射表没有 `materials` 段 ⇒ 没有材质绑定可查(不是通过,是没有这一段)",
+                ));
+            }
+            Some(materials) => {
+                evidence.push(format!(
+                    "映射表 `materials` 段:{} 条材质绑定;每条都必须指向 `parts[]` 里真实存在的件",
+                    materials.len()
+                ));
+                let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+                for (index, material) in materials.iter().enumerate() {
+                    let part_id = material
+                        .get("part_id")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    if part_id.is_empty() {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ `materials` 第 {} 条**没有 part_id** ⇒ 这条材质绑定挂不到任何件上",
+                            index + 1
+                        ));
+                        continue;
+                    }
+                    if !entries.iter().any(|e| e.part_id == part_id) {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ `materials` 第 {} 条绑定了**不存在的 part_id** `{}`(parts 段里没有这个件)",
+                            index + 1,
+                            part_id
+                        ));
+                    }
+                    match seen.get(part_id) {
+                        Some(first) => {
+                            pass = false;
+                            evidence.push(format!(
+                                "⛔ `materials` 里 part_id `{}` **出现了两次**(第 {} 条与第 {} 条)⇒ 材质绑定有歧义",
+                                part_id, first, index + 1
+                            ));
+                        }
+                        None => {
+                            seen.insert(part_id.to_string(), index + 1);
+                        }
+                    }
+                }
+                // 反向:哪些件没有材质绑定(只是提示,不判 FAIL —— 没绑材质是合法的)。
+                let unbound: Vec<&str> = entries
+                    .iter()
+                    .map(|e| e.part_id.as_str())
+                    .filter(|pid| !seen.contains_key(*pid))
+                    .collect();
+                if !unbound.is_empty() {
+                    evidence.push(format!(
+                        "⚠ `parts` 里有 {} 个件没有材质绑定(合法:没绑就是沿用单色):{}",
+                        unbound.len(),
+                        unbound.join(" · ")
+                    ));
+                }
+            }
+        }
+        // ---- 光源段 ----
+        match map.get("lights").and_then(|v| v.as_arr()) {
+            None => {
+                evidence.push(String::from(
+                    "映射表没有 `lights` 段 ⇒ 没有光源声明可查(不是通过,是没有这一段)",
+                ));
+            }
+            Some(lights) => {
+                evidence.push(format!(
+                    "映射表 `lights` 段:{} 个光源;id 不得重复;不认识的 kind ⇒ 显式跳过并提示",
+                    lights.len()
+                ));
+                // ★ **已实现**的光源 kind 只有 `directional`(渲染器的 `collect_lights` 只认它,
+                //   别的 kind 是"本轮不认 ⇒ 明确跳过并提示")⇒ 这里与渲染器**同一份口径**;
+                //   已知集合登记在 conformance/fixtures.md(§ 视觉映射表的已知词汇)。
+                let known_kinds = ["directional"];
+                let mut ids: BTreeMap<String, usize> = BTreeMap::new();
+                for (index, light) in lights.iter().enumerate() {
+                    let id = light.get("id").and_then(|v| v.as_str()).unwrap_or("");
+                    if id.is_empty() {
+                        evidence.push(format!(
+                            "⚠ `lights` 第 {} 条**没有 id** ⇒ 只能按位置认它",
+                            index + 1
+                        ));
+                    } else {
+                        match ids.get(id) {
+                            Some(first) => {
+                                pass = false;
+                                evidence.push(format!(
+                                    "⛔ `lights` 里 id `{}` **出现了两次**(第 {} 条与第 {} 条)⇒ 光源身份有歧义",
+                                    id, first, index + 1
+                                ));
+                            }
+                            None => {
+                                ids.insert(id.to_string(), index + 1);
+                            }
+                        }
+                    }
+                    let kind = light.get("kind").and_then(|v| v.as_str()).unwrap_or("");
+                    if !known_kinds.contains(&kind) {
+                        evidence.push(format!(
+                            "⚠ `lights` 第 {} 条(`{}`)的 kind `{}` **本轮不认**(渲染器只做了方向光)⇒ **显式跳过**(不判 FAIL:那是应用侧的将来事)",
+                            index + 1,
+                            if id.is_empty() { "无 id" } else { id },
+                            kind
+                        ));
+                    }
+                }
+            }
+        }
+        checks.push(Check {
+            id: "⑭",
+            title: "材质段与光源段:materials[].part_id 必须存在且不重复;lights[].id 不重复;不认识的 light kind ⇒ 显式提示(WARN,不判 FAIL)".to_string(),
+            pass,
+            evidence,
+        });
+    }
+
+    // ---- ⑮ 动力学段:part_id 必须存在;driver 四项齐全;同件同 driver 同轴重复 ⇒ 真歧义 ----
+    //
+    // 动机:与 ⑭ 同族 —— 映射表的 `dynamics` 段(SP-53)的 `part_id` 以前**没人查**
+    //   ⇒ 写错了查不出来("没被机检盯着的条目等于没写")。
+    // 口径(**与 ⑭ 分开**,因为语义不同):
+    //   ① `dynamics[].part_id` 必须出现在 `parts[]` 里 ⇒ 未知 ⇒ **FAIL**(指出是哪个、哪一条);
+    //   ② `dynamics[].driver` 的四项(`owner` / `owner_kind` / `target_id` / `name`)必须齐全 ⇒ 缺项 ⇒ **FAIL**;
+    //   ③ **同一个件可以有多条动力学绑定**(例如一个件被 x/y/z 三个轴各驱动一次)⇒ **重复本身合法**;
+    //      但 **同一个件 + 同一个 driver 归属键 + 同一个 `along`** ⇒ 真歧义 ⇒ **FAIL**。
+    {
+        let mut evidence: Vec<String> = Vec::new();
+        let mut pass = true;
+        match map.get("dynamics").and_then(|v| v.as_arr()) {
+            None => {
+                evidence.push(String::from(
+                    "映射表没有 `dynamics` 段 ⇒ 没有动力学绑定可查(不是通过,是没有这一段)",
+                ));
+            }
+            Some(dynamics) => {
+                evidence.push(format!(
+                    "映射表 `dynamics` 段:{} 条动力学绑定;每条都必须指向 `parts[]` 里真实存在的件,且 driver 四项齐全",
+                    dynamics.len()
+                ));
+                // 同一个(件 + driver + 轴)只能出现一次。
+                let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+                for (index, dynamic) in dynamics.iter().enumerate() {
+                    let part_id = dynamic
+                        .get("part_id")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    if part_id.is_empty() {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ `dynamics` 第 {} 条**没有 part_id** ⇒ 这条动力学绑定挂不到任何件上",
+                            index + 1
+                        ));
+                        continue;
+                    }
+                    if !entries.iter().any(|e| e.part_id == part_id) {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ `dynamics` 第 {} 条绑定了**不存在的 part_id** `{}`(parts 段里没有这个件)",
+                            index + 1,
+                            part_id
+                        ));
+                    }
+                    // driver 四项齐全
+                    let driver = dynamic.get("driver");
+                    let mut driver_fields: Vec<String> = Vec::new();
+                    let mut missing: Vec<&str> = Vec::new();
+                    for field in ["owner", "owner_kind", "target_id", "name"] {
+                        let text = driver
+                            .and_then(|d| d.get(field))
+                            .and_then(|v| v.as_str())
+                            .unwrap_or("");
+                        if text.is_empty() {
+                            missing.push(field);
+                        } else {
+                            driver_fields.push(text.to_string());
+                        }
+                    }
+                    if !missing.is_empty() {
+                        pass = false;
+                        evidence.push(format!(
+                            "⛔ `dynamics` 第 {} 条(part_id `{}`)的 driver **缺项**:{} ⇒ 归属键不完整,这条绑定没法落地",
+                            index + 1,
+                            part_id,
+                            missing.join(" / ")
+                        ));
+                        continue;
+                    }
+                    let along = dynamic.get("along").and_then(|v| v.as_str()).unwrap_or("");
+                    let signature = format!("{}|{}|{}", part_id, driver_fields.join("|"), along);
+                    match seen.get(&signature) {
+                        Some(first) => {
+                            pass = false;
+                            evidence.push(format!(
+                                "⛔ `dynamics` 里 **件 `{}` + 同一个 driver 归属键 + 同一个轴 `{}`** 出现了两次(第 {} 条与第 {} 条)⇒ 真歧义",
+                                part_id,
+                                if along.is_empty() { "(没写 along)" } else { along },
+                                first,
+                                index + 1
+                            ));
+                        }
+                        None => {
+                            seen.insert(signature, index + 1);
+                        }
+                    }
+                }
+                // 同件多条(不同轴)⇒ 合法,明确说出来,免得下轮误判。
+                let mut per_part: BTreeMap<String, Vec<String>> = BTreeMap::new();
+                for dynamic in dynamics {
+                    let part_id = dynamic
+                        .get("part_id")
+                        .and_then(|v| v.as_str())
+                        .unwrap_or("");
+                    let along = dynamic.get("along").and_then(|v| v.as_str()).unwrap_or("");
+                    let slot = per_part.entry(part_id.to_string()).or_default();
+                    if !along.is_empty() && !slot.contains(&along.to_string()) {
+                        slot.push(along.to_string());
+                    }
+                }
+                for (part_id, axes) in &per_part {
+                    if axes.len() > 1 {
+                        evidence.push(format!(
+                            "✓ 件 `{}` 有 {} 条动力学绑定(轴:{})⇒ **合法**:一个件可以被多个轴各驱动一次",
+                            part_id,
+                            axes.len(),
+                            axes.join(" / ")
+                        ));
+                    }
+                }
+            }
+        }
+        checks.push(Check {
+            id: "⑮",
+            title: "动力学段:part_id 必须存在;driver 四项齐全;同一个件 + 同一个 driver + 同一个轴重复 ⇒ 真歧义(同一个件的多条绑定合法)".to_string(),
             pass,
             evidence,
         });
