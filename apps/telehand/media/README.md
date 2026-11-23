@@ -2,7 +2,7 @@
 
 > **一句话**:本文目录里的每个文件都是 `apps/telehand/tools/gen_cad.py` 从 `catalog/params.json` **参数化生成**的,可以直接下料/打印/装配。
 
-> 生成日期 **2026-11-24** · 打印件 **64** 种 / 切割件 **6** 种 · 自制件总质量 **427 g** · 材料成本 **¥244**(不含紧固件/电机/轴承)
+> 生成日期 **2026-11-24** · 打印件 **64** 种 / 切割件 **6** 种 · 自制件总质量 **482 g** · 材料成本 **¥257**(不含紧固件/电机/轴承)
 
 
 ## 文件清单
@@ -10,7 +10,7 @@
 | 文件 | 是什么 | 材料/工艺 | 怎么用 |
 |---|---|---|---|
 | `stl/master-palm-plate.stl` | M01 穿戴端掌板(含 5 个输出轴塔) | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 132×104×25 mm,体积 85421 mm³,约 94.0 g |
-| `stl/shaft-housing.stl` | M02 输出轴座 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×34×25 mm,体积 7407 mm³,约 8.2 g |
+| `stl/shaft-housing.stl` | M02 输出轴座 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×34×4 mm,体积 1145 mm³,约 1.3 g |
 | `stl/shaft-drum-thumb.stl` | M03 输出轴卷筒(thumb) 绳鼓 r=16.67 + 指令索鼓 r=7 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 13×33×33 mm,体积 4603 mm³,约 5.1 g |
 | `stl/shaft-drum-index.stl` | M03 输出轴卷筒(index) 绳鼓 r=12.22 + 指令索鼓 r=7 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 13×25×25 mm,体积 2880 mm³,约 3.2 g |
 | `stl/shaft-drum-middle.stl` | M03 输出轴卷筒(middle) 绳鼓 r=12.00 + 指令索鼓 r=7 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 13×24×24 mm,体积 2861 mm³,约 3.1 g |
@@ -21,21 +21,21 @@
 | `stl/assist-housing.stl` | M06 助力壳体 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 34×118×30 mm,体积 15618 mm³,约 17.2 g |
 | `stl/tensioner-seat.stl` | M07 恒力张紧器座 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 18×16×20 mm,体积 3797 mm³,约 4.2 g |
 | `stl/wrist-strap.stl` | M08 腕带带体 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 170×28×3 mm,体积 11321 mm³,约 12.4 g |
-| `stl/sleeve-proximal-thumb.stl` | 指套 proximal/thumb | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 30×42×32 mm,体积 852 mm³,约 0.9 g |
-| `stl/sleeve-proximal-index.stl` | 指套 proximal/index | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×42×30 mm,体积 1119 mm³,约 1.2 g |
-| `stl/sleeve-proximal-middle.stl` | 指套 proximal/middle | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 25×42×30 mm,体积 1229 mm³,约 1.4 g |
-| `stl/sleeve-proximal-ring.stl` | 指套 proximal/ring | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×42×30 mm,体积 1119 mm³,约 1.2 g |
-| `stl/sleeve-proximal-pinky.stl` | 指套 proximal/pinky | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×42×29 mm,体积 1576 mm³,约 1.7 g |
-| `stl/sleeve-middle-thumb.stl` | 指套 middle/thumb | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 30×21×26 mm,体积 208 mm³,约 0.2 g |
-| `stl/sleeve-middle-index.stl` | 指套 middle/index | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×21×21 mm,体积 94 mm³,约 0.1 g |
-| `stl/sleeve-middle-middle.stl` | 指套 middle/middle | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 25×21×22 mm,体积 3 mm³,约 0.0 g |
-| `stl/sleeve-middle-ring.stl` | 指套 middle/ring | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×21×21 mm,体积 94 mm³,约 0.1 g |
-| `stl/sleeve-middle-pinky.stl` | 指套 middle/pinky | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×21×19 mm,体积 269 mm³,约 0.3 g |
-| `stl/sleeve-distal-thumb.stl` | 指套 distal/thumb | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 30×16×26 mm,体积 98 mm³,约 0.1 g |
-| `stl/sleeve-distal-index.stl` | 指套 distal/index | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×16×21 mm,体积 188 mm³,约 0.2 g |
-| `stl/sleeve-distal-middle.stl` | 指套 distal/middle | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 25×16×22 mm,体积 198 mm³,约 0.2 g |
-| `stl/sleeve-distal-ring.stl` | 指套 distal/ring | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×16×21 mm,体积 188 mm³,约 0.2 g |
-| `stl/sleeve-distal-pinky.stl` | 指套 distal/pinky | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×16×19 mm,体积 283 mm³,约 0.3 g |
+| `stl/sleeve-proximal-thumb.stl` | 指套 proximal/thumb | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 30×42×32 mm,体积 8284 mm³,约 9.1 g |
+| `stl/sleeve-proximal-index.stl` | 指套 proximal/index | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×42×30 mm,体积 5996 mm³,约 6.6 g |
+| `stl/sleeve-proximal-middle.stl` | 指套 proximal/middle | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 25×42×30 mm,体积 6598 mm³,约 7.3 g |
+| `stl/sleeve-proximal-ring.stl` | 指套 proximal/ring | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×42×30 mm,体积 5996 mm³,约 6.6 g |
+| `stl/sleeve-proximal-pinky.stl` | 指套 proximal/pinky | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×42×29 mm,体积 5358 mm³,约 5.9 g |
+| `stl/sleeve-middle-thumb.stl` | 指套 middle/thumb | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 30×21×26 mm,体积 4526 mm³,约 5.0 g |
+| `stl/sleeve-middle-index.stl` | 指套 middle/index | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×21×21 mm,体积 3308 mm³,约 3.6 g |
+| `stl/sleeve-middle-middle.stl` | 指套 middle/middle | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 25×21×22 mm,体积 3247 mm³,约 3.6 g |
+| `stl/sleeve-middle-ring.stl` | 指套 middle/ring | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×21×21 mm,体积 3308 mm³,约 3.6 g |
+| `stl/sleeve-middle-pinky.stl` | 指套 middle/pinky | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×21×19 mm,体积 2817 mm³,约 3.1 g |
+| `stl/sleeve-distal-thumb.stl` | 指套 distal/thumb | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 30×16×26 mm,体积 3563 mm³,约 3.9 g |
+| `stl/sleeve-distal-index.stl` | 指套 distal/index | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×16×21 mm,体积 2553 mm³,约 2.8 g |
+| `stl/sleeve-distal-middle.stl` | 指套 distal/middle | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 25×16×22 mm,体积 3610 mm³,约 4.0 g |
+| `stl/sleeve-distal-ring.stl` | 指套 distal/ring | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 24×16×21 mm,体积 2553 mm³,约 2.8 g |
+| `stl/sleeve-distal-pinky.stl` | 指套 distal/pinky | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 22×16×19 mm,体积 2177 mm³,约 2.4 g |
 | `stl/tube-clamp.stl` | A01 铝管夹持件 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 28×34×34 mm,体积 5807 mm³,约 6.4 g |
 | `stl/joint-yoke.stl` | A02 万向节叉头 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 43×10×18 mm,体积 3096 mm³,约 3.4 g |
 | `stl/guide-pulley-bracket.stl` | A03 导向滑轮支架 | PA-CF/TPU,FDM 打印 | 切片后直接打印;包围盒 15×33×42 mm,体积 4795 mm³,约 5.3 g |

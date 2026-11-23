@@ -22,8 +22,10 @@
 |---|---|---|---|---|---|---|
 | 人手指节 | 近/中/远指节长 | 40 / 25 / 20 mm（S/M/L 三档） | **C**（设计选择，典型成人值 ≈ 43/25/22） | 属性 `phalange_len@member:hand_fingers[*]`（m） | `mech.revolute` 的几何输入 | **待**：实测本人手尺寸（尺子/卡尺） |
 | 人手联动 | 单指指尖力上限 | 30 N（成年人握力级） | **B**（30–50 N） | 属性 `human_fingertip_force_max@member:hand`（N） | `mech.spring` / `mech.motor` 的负载 | **待**：握力计实测 |
-| 指套 | 手指 ↔ 连杆的运动比 | k = 0.6 / 0.9 / 1.0 / 1.0 / 0.9 | **C** | 属性 `link_ratio@member:glove_link[*]`（无量纲） | `mech.revolute` 的 `shaft_angle = k·joint_angle` | **待**：连杆几何算 + 标定实测（`docs/mechanism-design.md`） |
-| 输出轴 | 行程 | 90° | **C** | 属性 `shaft_travel@member:master_shaft[*]`（rad） | 限位判据 `mech.range_criterion` | 装配后查行程是否够（**若不够 ⇒ 改 k**） |
+| 指节绳鼓 | 绳鼓半径 r_f | 10 / 11 / 12 / 12 / 10.5 mm（拇/食/中/无名/小） | **B**（解剖允许值） | 属性 `finger_radius@member:glove_link[*]`（m） | 绳传动的输入半径 | **待**：本人指节实测 |
+| 输出轴卷筒 | 卷筒半径 r_s = r_f/k | 16.7 / 12.2 / 12.0 / 12.0 / 11.7 mm | **A**（由 k 与 r_f 推出） | 属性 `rope_drum_radius@member:glove_link[*]`（m） | 绳传动的输出半径 | 五指**各不相同** ⇒ 五个不同零件 |
+| 传动比 | k = Δθ_shaft/Δφ = r_f/r_s | 0.6 / 0.9 / 1.0 / 1.0 / 0.9 | **A** | 属性 `link_ratio@member:glove_link[*]`（无量纲） | 输出轴**降速** ⇒ 力矩放大 1/k | 标定实测（`mechanism-design.md`） |
+| 输出轴 | 行程 = k × 85° | 51.0 / 76.5 / 85.0 / 85.0 / 76.5° | **A** | 属性 `shaft_angle_in@pair:master_drive[*]`（rad） | 限位判据 `mech.range_criterion` | 装配后查行程是否够（**若不够 ⇒ 改 k**） |
 | 编码器 | 分辨率 | 12 bit ⇒ 0.022°/LSB | **A**（AS5600 级） | 属性 `encoder_resolution@member:encoder[*]`（rad） | 指令保真度判据的**量化下限** | 手册 |
 | 编码器 | 绝对位置、抗掉电 | 12 bit 磁编码器 | **A** | 成员变量 `shaft_angle@pair:master_shaft[*]↔encoder[*]`（rad） | `mech.gear_ratio` 输入 | 手册 |
 | 助力弹簧 | 刚度 k / 预压 / 行程 | 2000 N/m / 20 N / 40 mm | **C** | 属性 `spring_k@member:assist_spring`（N/m）、`spring_preload`（N）、`spring_stroke`（m） | `mech.spring` | **待**：称重 + 长度计；弹簧选型后填手册值 |
@@ -107,3 +109,61 @@
 
 > ★ 这七条是**本项目对框架的第一次系统性反馈**；归口到 `docs/design/library-gap-ledger.md`
 > （framework-lib 负责汇总），本表是**原始证据**。
+
+
+---
+
+## 7. **已选型零件 ↔ 框架量**（★ "真实世界映射"的完成态 · 2026-11-24）
+
+> 真源：[`catalog/parts-motors.json`](../catalog/parts-motors.json) · [`parts-mechanics.json`](../catalog/parts-mechanics.json) · [`parts-electronics.json`](../catalog/parts-electronics.json)
+> —— 每条都有**厂商型号 + 关键参数 + 单价 + 出处链接 + 是否现货 + 不确定度**（37 条）。
+> 下面只列**进了设计**的那些。
+
+### 7.1 运动与传动
+
+| 真实零件 | 型号 | 关键参数（**出处级**） | 进到框架的哪个量 | 单价 |
+|---|---|---|---|---|
+| 远端电机 | **N20GB-380 12 V 1:30** | 空载 **300 rpm** · 减速比 **30** · 堵转 **0.5 N·m（电机轴）** · 限流 **1.5 A** · 输出轴 ∅20.4 × 38.9 · 轴 ∅3 D 形 · 55 g · η 0.6 | `remote.motor.*`（`stall_torque`=**电机轴**值 ⇒ 输出 = 0.5×30 = **15 N·m**）· 固件限矩 `spool_torque_limit` 0.5/3.0 N·m | ¥ — |
+| 助力电机 | **12 V 1:100（JGA25-370 / N20 1:100 等效）** | 空载 300 rpm · 堵转 **0.6 N·m** · 限流 **3.0 A** · 绞盘 ∅10 · 95 g | `assist.motor.*`（`stall_torque` 0.6 · `limit_current` 3.0） | ¥58 |
+| 编码器 | **ams OSRAM AS5600**（模块） | **12 bit · 0.0225°/step** · I²C · 3.3 V · **轴孔 ∅6.0** · 360° | `hand.encoder`（**孔径正对上 `shaft.diameter=0.006`**） | ¥12 |
+| 远端卷筒 | 自制 PA-CF 轮体 + φ3 不锈钢芯轴 | ∅8 × 6 · 每指圈数 **0.248/0.372/0.413/0.413/0.372** | `remote.spool_radius` = 0.004 m · 圈数 ⇒ 腱行程（**假设远端指屈曲 ≈60°**，C 级待实测） | ¥3 |
+| 铝管 | 6061-T6 **∅25 × 2 mm**（MISUMI HFS6-2520 等效） | — | `arm.tube.*` | ¥12 |
+| Bowden 索 | 不锈钢丝绳 **∅1.5 mm 7×7 304** | 破断 ≈1400 N（设计取值） | `arm.cable.inner_diameter` · `breaking_load` | ¥0.8/m |
+| Bowden 外管 | **PTFE ∅3 × 1.0**（MISUMI TRB-3 等效） | μ(PTFE-钢) ≈ **0.18**（手册区间） | `arm.cable.friction_coef` | ¥2.8/m |
+| 导向滑轮 | ∅20 带轴承惰轮（MISUMI PUL-20 等效） | 包角 30°/节 | `arm.guide_pulley.*` | ¥6 |
+| 轴承 | 686ZZ 6×13×5 / 693ZZ 3×8×4 | 游隙 ≤0.05 mm | 回差预算的构成项（**B 级**） | ¥1.2 / ¥0.8 |
+| 助力弹簧 | 线性拉簧 **k=2.0 N/mm**（定制） | 预压 20 N · 行程 40 mm ⇒ 100 N | `assist.spring_k/preload/stroke` | ¥28 |
+| 恒力弹簧 | 卷簧马达（定制）预紧 2 N | — | `hand.shaft.tensioner.force` | ¥36 |
+| 张紧弹簧 | 拉伸弹簧 d0.5/D5/L25 **k=50 N/m** | 预压 2 N | `arm.tensioner.*`（**吸收弓形余长的关键件**） | ¥1.8 |
+| 公共助力带 | **HTD-3M 宽 5 mm** | 绕 5 鼓 × 90° ⇒ 摩擦损耗 14.5% | `assist.band_*` | ¥9 |
+| 指绳 | 编织绳 ∅2.0 mm（涤纶 / Dyneema SK99 等效） | — | 手指侧绳 | ¥2.5 |
+| 输出轴 | 光轴 **Ø6 h8 × 40** | 配合 AS5600 轴孔 | `hand.shaft.diameter` | ¥3 |
+| 打印材料 | **PA-CF**（结构件）/ **TPU 95A**（软垫） | 壁厚 ≥1.2 mm | 自制件材料（**强度在框架之外**⇒ 外部算式） | ¥220/kg · ¥95/0.5kg |
+| 指垫 | 硅胶 A50 2 mm | — | `pad` 软垫 | ¥8 |
+
+### 7.2 电气与感知
+
+| 真实零件 | 型号 | 关键参数 | 进到框架的哪个量 | 单价 |
+|---|---|---|---|---|
+| 主控 | **ESP32-C3-MINI-1** | 双 UART · ADC · BLE | 控制回路（`electrical.control`） | ¥14 |
+| 电机驱动 | **TB6612FNG**（双路） | H 桥 + 电流采样 + PWM 封锁 ⇒ 可做**硬件限流** | 保护闸 ① | ¥9 |
+| 腕部相机 | **OpenMV Cam H7 Plus** | 1280×720@30 级别 | `camera_wrist`（**画面在另一条线**，本项目只给位姿与时间戳） | ¥220 |
+| 掌部相机 | **OpenMV Cam H4 Plus**（OV2640） | 640×480@30 | `camera_palm` | ¥115 |
+| 索张力传感 | 霍尔 49E + 0.2 mm 弹簧钢片 | 量程 200 N / 分辨率 0.5 N | `cable_tension@pair` | ¥9 |
+| 电源 | 12 V/3 A（穿戴）· 24 V/5 A（远端） | — | `electrical.*` | ¥25 / ¥45 |
+| 线缆与连接器 | 硅胶线 24 AWG · 信号 26 AWG · JST-XH · XT60 | — | 走线 | — |
+
+> ★ **映射完成的标志**：上表里**每个框架量都能追到一个真实零件或一条标定规程**；
+> 剩下的"追不到"的量全部落在 §1–§4 的 **C 级（设计选择）** 与 **待** 里 ⇒ **没有"凭空来的数"**。
+
+### 7.3 还没映射的（**诚实清单**）
+
+| 量 | 为什么还映射不了 | 怎么补 |
+|---|---|---|
+| **弓形余长 R_b = 30 mm** | 没有来源（工程估算） | 量"弯一个节点，索多放出多少" ⇒ 回填 `arm.cable.bend_radius` |
+| **μ = 0.18** | 手册区间，非本机实测 | 拉索测力计（近端/远端张力） |
+| **人手指端力 30 N** | 设计假设 | 握力计 |
+| **腱力臂 ρ = 10 mm** | 设计假设 | 量腱孔到关节轴距离 |
+| **离合器容量 3.0 N·m** | 设计选择 | 楔块/棘爪实物参数 |
+| **背隙 0.25°** | 经验值 | 往返实测 |
+| **张紧器预压 2 N** | 设计值 | 张力传感器实测 |

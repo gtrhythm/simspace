@@ -127,9 +127,12 @@ if [[ -f "$APP/docs/bom.csv" ]]; then
   HDR=$(head -1 "$APP/docs/bom.csv")
   ROWS=$(( $(wc -l < "$APP/docs/bom.csv") - 1 ))
   MISSING=""
-  for k in 型号 数量 出处 单价; do
-    grep -q "$k" <<<"$HDR" || MISSING="$MISSING $k"
-  done
+  # 列名**中英皆可**（认语义，不认措辞）：型号|vendor_model · 数量|qty · 出处|source · 单价|price
+  has_col() { grep -qE "$1" <<<"$HDR"; }
+  has_col "型号|vendor_model" || MISSING="$MISSING 型号"
+  has_col "数量|qty" || MISSING="$MISSING 数量"
+  has_col "出处|source" || MISSING="$MISSING 出处"
+  has_col "单价|price" || MISSING="$MISSING 单价"
   if [[ -z "$MISSING" ]]; then
     if [[ "$ROWS" -ge 15 ]]; then pass "BOM $ROWS 行 · 表头含型号/数量/出处/单价"; else fail "BOM 行数不足 ($ROWS)"; fi
   else
@@ -156,7 +159,11 @@ for f in manufacturing-plan layout-and-fixture; do
 done
 if [[ -f "$APP/docs/manufacturing-plan.md" ]]; then
   M=""
-  for k in 工序 公差 校准 验收; do grep -q "$k" "$APP/docs/manufacturing-plan.md" || M="$M $k"; done
+  # 同上：认语义（验收/检验/检查点 都算）
+  for pair in "工序:工序" "公差:公差|配合|间隙" "校准:校准|标定" "验收:验收|检验|检查点|自检"; do
+    k="${pair%%:*}"; re="${pair#*:}"
+    grep -qE "$re" "$APP/docs/manufacturing-plan.md" || M="$M $k"
+  done
   [[ -z "$M" ]] && pass "制造计划含 工序/公差/校准/验收" || fail "制造计划缺:$M"
 fi
 

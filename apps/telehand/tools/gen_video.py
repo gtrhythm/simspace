@@ -58,6 +58,7 @@ MEDIA = os.path.join(APP, "media")
 FRAMES = os.path.join(MEDIA, "frames")
 PARAMS_PATH = os.path.join(APP, "catalog", "params.json")
 STL_DIR = os.path.join(MEDIA, "stl")
+STL_ENABLED = True      # --no-stl 可关掉 CAD 小窗(成品就不依赖 CAD 的在改文件)
 
 FPS = 20
 W_PX, H_PX = 1280, 720
@@ -1748,7 +1749,7 @@ def _worker_render(job):
 
 def build_context(M, prov):
     sys_parts, sys_pts = build_system(M, bend_deg=0.0)
-    stls = stl_parts(STL_DIR)
+    stls = stl_parts(STL_DIR) if STL_ENABLED else []
     stl_img = None
     stl_note = None
     stl_imgs = {}
@@ -2985,13 +2986,21 @@ SCENES = [
 
 
 def main() -> int:
+    global STL_DIR, STL_ENABLED
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames-only", action="store_true")
     ap.add_argument("--jobs", type=int, default=0)
     ap.add_argument("--scenes", default="")
     ap.add_argument("--fps", type=int, default=FPS)
+    ap.add_argument("--stl-dir", default=STL_DIR,
+                    help="CAD STL 目录(默认 media/stl);可指向一份冻结快照")
+    ap.add_argument("--no-stl", action="store_true",
+                    help="不画 CAD 实际件小窗(成品不依赖在改的 STL)")
     args = ap.parse_args()
-    print("生成 TeleHand 长说明视频")
+    STL_DIR = args.stl_dir
+    STL_ENABLED = not args.no_stl
+    print("生成 TeleHand 长说明视频(STL 目录:%s,CAD 小窗:%s)"
+          % (STL_DIR, "开" if STL_ENABLED else "关"))
     total, fps = render(args.frames_only, args.jobs or None, args.scenes or None, args.fps)
     print("完成:%d 帧 @ %d fps" % (total, fps))
     return 0

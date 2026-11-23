@@ -199,4 +199,17 @@ python3 tools/gen_video.py                  # 全量:帧 + mp4 + gif
 python3 tools/gen_video.py --frames-only    # 只出帧
 python3 tools/gen_video.py --scenes 1,2     # 只出指定幕(调试)
 python3 tools/gen_video.py --jobs 8         # 指定并行进程数
+python3 tools/gen_video.py --stl-dir DIR    # 指定 CAD STL 目录(可指向冻结快照)
+python3 tools/gen_video.py --no-stl         # 不画 CAD 小窗(成品完全不依赖 STL)
 ```
+
+> ★ **为什么给 `--stl-dir` / `--no-stl`**：`media/stl/` 由 CAD 线产出且**当时仍在被并发重写**
+> （实测：文件数在 20 分钟内从 1 → 40，文件内容也在变）。
+> 若直接把活的 `media/stl` 接进视频，**每次重新生成的字节都不一样** ⇒ 成品不可复现。
+> 因此：
+> - 交付的这一版用**冻结快照**渲染（`--stl-dir /tmp/stl_frozen`，
+>   快照内容 md5 = `c72892cb29425eeedea215277d2d75ef`），画面里 ②④⑦ 幕显示的是
+>   **真实 CAD 件**（指套 / 离合器壳 / 离合连杆 / 远端卷筒 / 输出轴座 / 掌板）。
+> - 想让成品与 CAD 线**完全解耦**，用 `--no-stl` 重跑即可（此时视频只依赖
+>   `catalog/params.json` + `run/out/budget-all.json` + `run/out/kernel-run-summary.json`）。
+> - 两跑的输入快照相同 ⇒ 帧与 mp4 逐字节相同（见 §1.1）。

@@ -1322,25 +1322,29 @@ def sleeve_geom(f, seg):
 
 
 def g_sleeve(f, seg):
-    """指套(近/中/远节):**凸轮廓**(圆角矩形)拉伸 + 掌侧柔槽 + 内衬软垫槽 + 端部法兰
+    """指套(近/中/远节):**凸轮廓**(圆角矩形)拉伸 + 内腔 + 掌侧柔槽 + 软垫槽 + 端部法兰
        ★ 轮廓必须凸:非凸(C 形)轮廓的耳切三角化会失败 ⇒ 端面碎裂、面积丢失。
-         掌侧开口改用 CSG 切槽实现,效果相同但网格闭合。"""
+         掌侧开口改用 CSG 切槽实现,效果相同但网格闭合。
+       ★ 布尔顺序:先挖内腔(凸体),后切小孔 ⇒ 网格干净、碎片少。"""
     G = sleeve_geom(f, seg)
     w_out, d_out = G["outer_w"], G["outer_d"]
     r_out = min(w_out, d_out) * 0.42
-    prof = rrect_prof(w_out, d_out, r_out)
     L = G["length"]
+    prof = rrect_prof(w_out, d_out, r_out)
     s = Solid.extrude(prof, "y", 0.0, L)
-    # (掌侧柔槽取消:改由指节间隙 4 mm + 薄壁柔性提供弯曲;保留凸轮廓以保证网格闭合)
-    # 内衬软垫槽:中段挖一圈深 1.2 mm 的环槽
+    # ① 内腔(壁厚 wall)
+    cav = rrect_prof(w_out - 2 * G["wall"], d_out - 2 * G["wall"], r_out - G["wall"])
+    s = s.diff(Solid.extrude(cav, "y", -1.0, L + 1.0))
+    # ② 内衬软垫槽:中段再挖一圈(深度 gd),用圆柱槽(布尔面数少)
     gd = DESIGN["pad_groove_depth"]
-    inner = rrect_prof(w_out - 2 * gd, d_out - 2 * gd, r_out - gd)
-    s = s.diff(Solid.extrude(inner, "y", L * 0.22, L * 0.78))
-    # 端部法兰(限位相邻指节套的搭接)
+    s = s.diff(Solid.cyl_y(0.0, 0.0, L * 0.22, L * 0.78,
+                           min(w_out, d_out) / 2 - G["wall"] + gd, 16))
+    # ③ 端部法兰(限位相邻指节套的搭接)——盒体,避免复杂轮廓做 union
     fl_t = 1.2
-    s = s.union(Solid.extrude(rrect_prof(w_out + 2.4, d_out + 2.4, r_out + 1.2), "y", 0.0, fl_t))
-    s = s.union(Solid.extrude(rrect_prof(w_out + 2.4, d_out + 2.4, r_out + 1.2), "y", L - fl_t, L))
-    # 两个侧向铆钉/螺钉孔(装定位销)
+    fw, fd = (w_out + 2.4) / 2, (d_out + 2.4) / 2
+    s = s.union(Solid.box(-fw, 0.0, -fd, fw, fl_t, fd))
+    s = s.union(Solid.box(-fw, L - fl_t, -fd, fw, L, fd))
+    # ④ 两个侧向铆钉/螺钉孔(装定位销)
     for sx in (-1, 1):
         x = sx * (w_out / 2 - G["wall"] / 2 - 1.2)
         s = s.diff(Solid.cyl_y(x, d_out / 2 - G["wall"] / 2, L * 0.30, L * 0.70, 1.1))
@@ -1387,6 +1391,9 @@ def g_shaft_housing():
     s = s.union(Solid.box(-w / 2 - 3.0, -d / 2 - 4.0, z0, w / 2 + 3.0, d / 2 + 4.0, z0 + 4.0))
     # 输出轴孔 Ø6.2(沿 X)—— 绳鼓在 Z=rope_plane_z
     s = s.diff(Solid.cyl_x(0, DESIGN["rope_plane_z"], -w / 2 - 1, w / 2 + 1, 3.1, 20))
+    # 绳鼓让位腔(半径 = 最大绳鼓 r_s + 1.5,轴向窗口)
+    s = s.diff(Solid.cyl_x(0, DESIGN["rope_plane_z"], -w / 2 - 1.0, w / 2 + 1.0,
+                           DRUM_R_MAX + 1.5, 24))
     # 离合轮腔(Ø26,轴向开窗)
     s = s.diff(Solid.cyl_x(0, DESIGN["rope_plane_z"], w / 2 - 6.0, w / 2 + 1.0, 13.0, 20))
     # 顶面让位(绳鼓 Ø24 转动)
@@ -1935,9 +1942,13 @@ def translate_solid(s, d):
             return Solid.cyl_x(s.c1 + dy, s.c2 + dz, s.a0 + dx, s.a1 + dx, s.r, s.seg)
         return Solid.cyl_y(s.c1 + dx, s.c2 + dz, s.a0 + dy, s.a1 + dy, s.r, s.seg)
     if k == "prism":
-        prof = [(u + (dx if s.axis in ("z", "y") else 0.0),
-                 v + (dy if s.axis == "x" else (dz if s.axis == "y" else 0.0)))
-                for (u, v) in s.prof]
+        # axis='z':轮廓在 (x,y);axis='x':轮廓在 (y,z);axis='y':轮廓在 (x,z)
+        if s.axis == "z":
+            prof = [(u + dx, v + dy) for (u, v) in s.prof]
+        elif s.axis == "x":
+            prof = [(u + dy, v + dz) for (u, v) in s.prof]
+        else:
+            prof = [(u + dx, v + dz) for (u, v) in s.prof]
         if s.axis == "y":
             prof = list(reversed(prof))
         a0, a1 = s.a0, s.a1
@@ -1974,6 +1985,8 @@ def voxel_overlap(a, b, step=1.5, max_samples=260000):
     """体素法估算两实体重叠体积 mm³(分辨率 step)"""
     lo1, hi1 = solid_bbox(a)
     lo2, hi2 = solid_bbox(b)
+    if bbox_gap((lo1, hi1), (lo2, hi2)) > 0.0:
+        return 0.0, step          # 包围盒互不相交 ⇒ 必无干涉
     lo = np.minimum(lo1, lo2)
     hi = np.maximum(hi1, hi2)
     n = np.ceil((hi - lo) / step).astype(int) + 1
@@ -2774,7 +2787,7 @@ def interference_checks():
     # 8) 离合器壳 vs 输出轴卷筒(轴向堆叠:卷筒在 X∈[-4.5,4.5],离合壳在 X∈[6,18])
     ch = g_clutch_housing()
     pairs.append(("离合器壳 vs 输出轴卷筒",
-                  translate_solid(ch, (SHAFT_X["middle"], SHAFT_Y["middle"], 12.0)),
+                  translate_solid(ch, (SHAFT_X["middle"] + 12.0, SHAFT_Y["middle"], 0.0)),
                   translate_solid(sd, (SHAFT_X["middle"], SHAFT_Y["middle"], 0)), ">=0.3"))
     out = []
     for (name, a, b, req) in pairs:
