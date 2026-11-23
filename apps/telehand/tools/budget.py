@@ -384,18 +384,24 @@ def stage_chain(p: dict, f: str, mode: str = "force", assist_scale: float = 1.0,
     tau_spool = t_tendon * remote["spool_radius"]
     f_tip_remote = t_tendon * rem["finger_ratio"]
     stage_used = rem["force_stage"] if mode == "force" else rem["force_stage_micro"]
-    tau_avail = remote["motor"]["stall_torque"] * stage_used
+    # ★ 口径对齐内核 mech.motor(实测):τ_out = stall(电机轴) × (I/I_lim) × gear ⇒ 输出轴堵转 = stall×gear；
+    #   本装置的**真正上限是固件限矩**(卷筒侧) ⇒ 可用 = min(两者)。
+    tau_capability = remote["motor"]["stall_torque"] * remote["motor"]["gear_ratio"]
+    tau_limit = remote["motor"]["spool_torque_limit"][mode]
+    tau_avail = min(tau_capability, tau_limit)  # spool_torque_limit 已是**该档的固件限矩**
     add(
         "S8 腱张力→卷筒力矩",
         tau_spool,
         "N*m",
         loss=0.0,
         margin=tau_avail / tau_spool if tau_spool > 0 else None,
-        note="τ_spool = T_tendon × r_spool（⌀%.0f mm）；可用扭矩 = 堵转 %.2f N·m（**齿轮箱输出轴**值，300 rpm 减速电机）× 增力级 %g ⇒ %.2f N·m ⇒ 裕度 %.2f×"
+        note="τ_spool = T_tendon × r_spool（⌀%.0f mm）；可用扭矩 = min(能力 %.2f N·m（电机轴堵转 %.2f × 减速比 %.0f）, 固件限矩 %.2f N·m（该档值）) ⇒ %.2f N·m ⇒ 裕度 %.2f×"
         % (
             remote["spool_diameter"] * 1000.0,
+            tau_capability,
             remote["motor"]["stall_torque"],
-            stage_used,
+            remote["motor"]["gear_ratio"],
+            tau_limit,
             tau_avail,
             tau_avail / tau_spool if tau_spool > 0 else float("inf"),
         ),

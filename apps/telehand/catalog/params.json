@@ -191,7 +191,12 @@
       "no_load_rpm": 300.0,
       "stall_torque": 0.5,
       "limit_current": 1.5,
-      "eff": 0.6
+      "eff": 0.6,
+      "spool_torque_limit": {
+        "micro": 0.5,
+        "force": 3.0,
+        "dual": 3.0
+      }
     },
     "encoder": {
       "bits": 12,
@@ -391,8 +396,8 @@
     },
     "remote.motor.stall_torque": {
       "level": "B",
-      "source": "12 V 300 rpm 减速电机**齿轮箱输出轴**堵转扭矩(典型 0.4–0.6 N·m)",
-      "note": "★ 口径修正：0.5 N·m 是**输出轴**值(300 rpm 已含内部 1:30)⇒ 计算时**不得再乘 30**；力档的 1:6 增力级在此之上(输出 3.0 N·m)"
+      "source": "12 V 减速电机**电机轴**堵转扭矩(典型 0.4–0.6 N·m)",
+      "note": "★ 口径与内核 mech.motor 一致(实测):该行为算 τ=stall×(I/I_limit)×gear ⇒ stall 是**电机轴**值,输出轴堵转=0.5×30=15 N·m。**本装置真正的上限是固件限矩**:卷筒侧 0.5 N·m(micro)/3.0 N·m(force) ⇒ 可用=min(15, 固件限矩)。"
     },
     "targets.*": {
       "level": "B",
@@ -403,6 +408,11 @@
       "level": "A",
       "source": "r_s = r_f / k（由 hand.link_ratio 推出）",
       "note": "输出轴降速 k ⇒ 力矩放大 1/k（拇指 1.67×、其余 1.11×/1.00×）"
+    },
+    "remote.motor.spool_torque_limit": {
+      "level": "C",
+      "source": "固件限矩设计值(卷筒侧 N·m)",
+      "note": "micro 0.5 ⇒ 腱张力 125 N ⇒ 指尖力 14.7 N;force 3.0 ⇒ 750 N ⇒ 88 N。⚠ 框架当前**没有**限矩输入位(mech.motor 只有限流)⇒ 空间里的电机能力值与设计限矩口径不同 ⇒ 已记缺口台账 M3。"
     }
   }
 }

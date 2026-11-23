@@ -35,6 +35,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import textwrap
 import time
 from concurrent.futures import ProcessPoolExecutor
 
@@ -1561,8 +1562,8 @@ def scene_explode(fig, t, ctx):
     simg = ctx.get("stl_img")
     if ctx.get("stl_imgs"):
         stl_inset(fig, [0.404, 0.128, 0.180, 0.210], ctx["stl_imgs"],
-                  ["clutch-housing", "clutch-link-rod", "shaft-drum-middle",
-                   "master-palm-plate"], "CAD 实际件")
+                  ["sleeve-proximal-index", "clutch-housing", "clutch-link-rod",
+                   "shaft-drum-middle", "master-palm-plate"], "CAD 实际件")
     elif ctx.get("stl_note"):
         sax, _sw, _sh = panel(fig, [0.404, 0.128, 0.180, 0.210], face=C_PANEL2)
         sax.set_xlim(0, 1)
@@ -1676,8 +1677,8 @@ SUBTITLES = {
         (9, 19, "装配顺序:先指套与连杆,再输出轴,后离合与助力"),
         (19, 28, "校准:连杆比标定 → 离合空程 → 索张力零点 → 端点限位")],
     10: [(0, 8, "诚实边界:哪些是实测,哪些是模型推算,哪些还没做"),
-         (8, 16, "本片所有数字来自 params.json 与公式,没有任何实拍画面"),
-         (16, 24, "未做:实物装配、标定实测、样机耐久;判据未闭环")],
+         (8, 16, "本片所有数字来自 params.json、预算模型与内核实跑记录,没有任何实拍画面"),
+         (16, 24, "未做:实物装配、标定实测、样机耐久;判据未闭环(F3 与全弯工况不达标)")],
 }
 
 
@@ -1752,8 +1753,8 @@ def build_context(M, prov):
     stl_note = None
     stl_imgs = {}
     # ★ CAD 实际件:挑几件做特写小窗(父进程各渲染一次,worker 直接贴图)
-    want = ["clutch-housing", "clutch-link-rod", "shaft-drum-middle",
-            "master-palm-plate", "shaft-housing"]
+    want = ["sleeve-proximal-index", "clutch-housing", "clutch-link-rod",
+            "shaft-drum-middle", "master-palm-plate", "shaft-housing"]
     picked = [(nm, tri) for nm, tri in stls if nm in want]
     if not picked:                      # 白名单没命中 ⇒ 取第一个质量合格的
         picked = stls[:1]
@@ -2460,28 +2461,28 @@ def scene_fidelity(fig, t, ctx):
             txt = " · ".join("%s %d" % (l, n) for l, n, _c in parts)
             col = parts[0][2] if len(parts) == 1 else (
                 C_BAD if any(c == C_BAD for _l, _n, c in parts) else C_OK)
-            ax4.text(xs[i + 1], y, txt, fontsize=8.6, color=col, va="top")
-            ax4.text(xs[i + 1], y - 0.030, "%d 条记录 · exit %d"
-                     % (e.get("records", 0), e.get("exit_code", 0)),
-                     fontsize=7.2, color=C_DIM, va="top")
+            ax4.text(xs[i + 1], y, txt, fontsize=8.4, color=col, va="top")
+            ax4.text(xs[i + 1] + 0.072, y + 0.004,
+                     "%d 条 · exit %d" % (e.get("records", 0), e.get("exit_code", 0)),
+                     fontsize=7.0, color=C_DIM, va="top")
         ax4.text(xs[4] + 0.185, y, THR.get(key, ""), fontsize=8.4, color=C_DIM, va="top")
-        y -= 0.072
+        y -= 0.075
     # 结论原文
     fs = M["bget"](M["bA"], "conclusions", "fidelity_statement")
     ps = M["bget"](M["bA"], "conclusions", "passive_force_statement")
     if fs:
-        ax4.text(0.015, 0.315, "▸ " + fs, fontsize=9.0, color=C_WARN, va="top")
+        ax4.text(0.015, 0.285, "» " + fs, fontsize=8.8, color=C_WARN, va="top")
     if ps:
-        ax4.text(0.015, 0.215, "▸ " + ps, fontsize=9.0, color=C_WARN, va="top")
+        ax4.text(0.015, 0.190, "» " + ps, fontsize=8.8, color=C_WARN, va="top")
     # 三态计数
     for i, (vk, vn) in enumerate(VARS):
         sm = M["bget"](M["bv"].get(vk) or {}, "summary") or {}
         if sm:
-            ax4.text(xs[i + 1], 0.115, "%s: 成立 %s / 不成立 %s / 判不了 %s"
+            ax4.text(xs[i + 1], 0.085, "%s: 成立 %s / 不成立 %s / 判不了 %s"
                      % (vn.split(" ")[0], sm.get("成立"), sm.get("不成立"),
                         sm.get("判不了")), fontsize=8.2,
                      color=(C_OK if sm.get("不成立", 0) == 0 else C_BAD), va="top")
-    ax4.text(0.015, 0.115, "判据三态计数(预算口径)", fontsize=8.6, color=C_DIM, va="top")
+    ax4.text(0.015, 0.085, "判据三态计数(预算口径)", fontsize=8.6, color=C_DIM, va="top")
     footer(fig, "⑥ 不达标的项照实写:F3(名义 μ=%.2f)=%.1f%% > %.0f%%;全弯 F1=16.50°>2.0°;"
                 "B 变体助力在远端 ⇒ 穿戴端助力增益判据不成立"
                 % (M["mu"], M["loss_full"] * 100,
@@ -2897,7 +2898,7 @@ def scene_honesty(fig, t, ctx):
     concl_f = M["bget"](M["bF"], "conclusions") or {}
     for i, (title, color, items) in enumerate(cats):
         x = 0.018 + i * 0.243
-        ax, _pw, _ph = panel(fig, [x, 0.300, 0.232, 0.575], face=C_PANEL2)
+        ax, _pw, _ph = panel(fig, [x, 0.355, 0.232, 0.520], face=C_PANEL2)
         ax.set_xlim(0, 1)
         ax.set_ylim(0, 1)
         ax.axis("off")
@@ -2907,55 +2908,60 @@ def scene_honesty(fig, t, ctx):
         for it in items:
             ax.text(0.05, y, "· " + it, fontsize=8.3, color=C_TEXT, va="top")
             y -= 0.185
-    # 底部:本片是什么 + 核验命令
-    ax2, _p2, _h2 = panel(fig, [0.018, 0.115, 0.962, 0.165], face=C_PANEL)
+    # 底部:结论原文 + 本片是什么 + 核验命令
+    ax2, _p2, _h2 = panel(fig, [0.018, 0.115, 0.962, 0.225], face=C_PANEL)
     ax2.set_xlim(0, 1)
     ax2.set_ylim(0, 1)
     ax2.axis("off")
-    ax2.text(0.015, 0.90, "本片是什么 / 不是什么", fontsize=10, color=C_TEXT,
-             va="top", weight="bold")
-    ax2.text(0.015, 0.60,
-             "是:按 catalog/params.json(唯一真源)与 ARCHITECTURE 契约绘制的**设计说明动画**;"
-             "几何按参数化尺寸自绘,数字按公式推算并标注证据级。",
-             fontsize=9.0, color=C_TEXT, va="top")
-    ax2.text(0.015, 0.36,
-             "不是:实拍 footage、不是仿真内核的渲染输出、不是验收结论;"
-             "判据未闭环(F3 在手册摩擦系数下不达标)已在第 ⑥ 幕写明。",
-             fontsize=9.0, color=C_WARN, va="top")
-    ax2.text(0.015, 0.14,
-             "数据来源:%s" % ("run/out/kernel-run-summary.json(内核实跑)"
-                              if ctx["prov"].get("kernel_file")
-                              else ("run/out/%s(实测预算)" % ctx["prov"]["budget_file"]
-                                    if live else "catalog/params.json + 现场推算(示意)")),
-             fontsize=9.0, color=C_ACC, va="top")
-    # 三条结论原文(照抄 budget.conclusions,不二次加工)
-    ax2.text(0.015, 0.86, "结论原文(照抄 run/out/budget-all.json → conclusions)",
+    # 左:结论原文(照抄 budget.conclusions,不二次加工)
+    ax2.text(0.012, 0.965, "结论原文(照抄 run/out/budget-all.json → conclusions)",
              fontsize=9.6, color=C_TEXT, va="top", weight="bold")
     lines = []
     if concl_a.get("fidelity_statement"):
         lines.append(("F1 保真度", concl_a["fidelity_statement"], C_WARN))
     if concl_a.get("passive_force_statement"):
         lines.append(("人机力比", concl_a["passive_force_statement"], C_WARN))
-    bmsg = ("B 变体(助力搬到远端)⇒ 穿戴端助力增益判据**不成立**"
-            "(assist_enabled=0 ⇒ 增益 0 < 2)⇒ 这是 B 变体的代价"
-            if (M["bget"](M["bB"], "summary") or {}).get("不成立") else None)
-    if bmsg:
-        lines.append(("B 变体代价", bmsg, C_BAD))
-    yy = 0.78
+    if (M["bget"](M["bB"], "summary") or {}).get("不成立"):
+        lines.append(("B 变体代价",
+                      "B 变体(助力搬到远端)⇒ 穿戴端助力增益判据**不成立**"
+                      "(assist_enabled=0 ⇒ 增益 0 < 2)⇒ 这是 B 变体的代价", C_BAD))
+    yy = 0.855
     for nm, tx, c in lines:
-        ax2.text(0.015, yy, nm, fontsize=8.8, color=c, va="top", weight="bold")
-        ax2.text(0.10, yy, tx, fontsize=8.2, color=C_TEXT, va="top")
-        yy -= 0.075
-    ax2.text(0.66, 0.90, "怎么核验这段视频", fontsize=10, color=C_TEXT, va="top",
+        ax2.text(0.012, yy, nm, fontsize=8.6, color=c, va="top", weight="bold")
+        wrapped = textwrap.wrap(tx, width=46)
+        for k, ln in enumerate(wrapped[:3]):
+            ax2.text(0.095, yy - k * 0.085, ln, fontsize=7.8, color=C_TEXT, va="top")
+        yy -= 0.085 * min(3, len(wrapped)) + 0.035
+    # 中:本片是什么 / 不是什么
+    ax2.text(0.545, 0.965, "本片是什么 / 不是什么", fontsize=9.6, color=C_TEXT,
+             va="top", weight="bold")
+    mids = [("是:按 catalog/params.json(唯一真源)与 ARCHITECTURE 契约绘制的"
+             "**设计说明动画**;几何按参数化尺寸自绘,数字按公式或预算推算并标证据级。",
+             C_TEXT),
+            ("不是:实拍 footage、不是仿真内核的渲染输出、不是验收结论;"
+             "判据未闭环已在第 ⑥ 幕写明。", C_WARN),
+            ("数据来源:%s" % ("run/out/kernel-run-summary.json(内核实跑)"
+                              if ctx["prov"].get("kernel_file")
+                              else ("run/out/%s(实测预算)" % ctx["prov"]["budget_file"]
+                                    if live else "catalog/params.json + 现场推算(示意)")),
+             C_ACC)]
+    ymid = 0.855
+    for tx, c in mids:
+        for k, ln in enumerate(textwrap.wrap(tx, width=27)):
+            ax2.text(0.545, ymid - k * 0.085, ln, fontsize=7.8, color=c, va="top")
+        ymid -= 0.085 * len(textwrap.wrap(tx, width=27)) + 0.045
+    # 右:怎么核验
+    ax2.text(0.790, 0.965, "怎么核验这段视频", fontsize=9.6, color=C_TEXT, va="top",
              weight="bold")
-    ax2.text(0.66, 0.64, "ffprobe -v error -show_entries format=duration \\",
-             fontsize=7.4, color=C_DIM, va="top", family="monospace")
-    ax2.text(0.66, 0.50, "  -show_entries stream=nb_frames,r_frame_rate \\",
-             fontsize=7.4, color=C_DIM, va="top", family="monospace")
-    ax2.text(0.66, 0.36, "  media/telehand-demo.mp4",
-             fontsize=7.4, color=C_DIM, va="top", family="monospace")
-    ax2.text(0.66, 0.20, "帧数 = fps × 时长 ⇒ 帧文件数须与 nb_frames 一致;"
-             "两次生成逐字节相同", fontsize=7.8, color=C_DIM, va="top")
+    ax2.text(0.790, 0.855, "ffprobe -v error -show_entries format=duration \\",
+             fontsize=6.8, color=C_DIM, va="top", family="monospace")
+    ax2.text(0.790, 0.775, "  -show_entries stream=nb_frames,r_frame_rate \\",
+             fontsize=6.8, color=C_DIM, va="top", family="monospace")
+    ax2.text(0.790, 0.695, "  media/telehand-demo.mp4",
+             fontsize=6.8, color=C_DIM, va="top", family="monospace")
+    for k, ln in enumerate(textwrap.wrap("帧数 = fps × 时长 ⇒ 帧文件数须与 "
+                                        "nb_frames 一致;两次生成逐字节相同", width=21)):
+        ax2.text(0.790, 0.58 - k * 0.082, ln, fontsize=7.4, color=C_DIM, va="top")
     footer(fig, "⑩ 诚实边界:把「已做 / 推算 / 待实测 / 未做」分开写,方便逐条追问")
     subtitle(fig, ctx["sub"](t), ctx["src_budget"])
 

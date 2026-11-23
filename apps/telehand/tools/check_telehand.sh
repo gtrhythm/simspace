@@ -52,6 +52,31 @@ if [[ "$NV" -ge 6 ]]; then pass "变体 ≥ 6 条 (实际 $NV)"; else fail "变�
 NB=$(ls "$APP"/run/out/*.json 2>/dev/null | wc -l)
 if [[ "$NB" -ge 1 ]]; then pass "预算/运行产物存在 ($NB 个)"; else fail "缺 run/out/*.json(预算结果)"; fi
 
+# ★ 内核实跑（真正的"判定记录"证据）:每变体 × 每判据 ⇒ 四槽记录
+if [[ -f "$APP/run/run.sh" && -x "$KERNEL" ]]; then
+  if (cd "$APP" && bash run/run.sh run >/tmp/th_kernel_run.log 2>&1); then
+    pass "内核实跑通过(run/run.sh run)"
+    NREC=$(python3 -c "
+import json
+d=json.load(open('$APP/run/out/kernel-run-summary.json'))
+n=sum(v.get('records',0) for v in d.values())
+print(n)
+" 2>/dev/null || echo 0)
+    if [[ "$NREC" -gt 0 ]]; then pass "内核产出判定记录 $NREC 条"; else fail "内核没产出判定记录"; fi
+    BAD=$(python3 -c "
+import json
+d=json.load(open('$APP/run/out/kernel-run-summary.json'))
+bad=[k for k,v in d.items() if v.get('error') or v.get('failures')]
+print(len(bad))
+" 2>/dev/null || echo 1)
+    if [[ "$BAD" == "0" ]]; then pass "内核实跑无失败项"; else fail "$BAD 个内核实跑项带失败"; fi
+  else
+    fail "内核实跑失败(见 /tmp/th_kernel_run.log)"
+  fi
+else
+  warn "未跑内核实跑(缺 run/run.sh 或内核未编译)"
+fi
+
 if [[ -x "$KERNEL" ]]; then
   REQ=$(ls "$APP"/run/out/*.request.json 2>/dev/null | head -1)
   if [[ -n "$REQ" ]]; then

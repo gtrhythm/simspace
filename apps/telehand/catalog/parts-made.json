@@ -1,0 +1,1281 @@
+{
+  "schema": "telehand-parts-made/1.0",
+  "generated": "2026-11-24",
+  "generator": "apps/telehand/tools/gen_cad.py",
+  "source_of_truth": "catalog/params.json(所有数值只从那里读;本清单不含第二份尺寸真源)",
+  "units": {
+    "length": "mm",
+    "mass": "g",
+    "cost": "CNY"
+  },
+  "materials": {
+    "PA-CF": {
+      "density_kg_m3": 1100.0,
+      "E_MPa": 2600.0,
+      "process": "FDM(0.4 硬化钢喷嘴 / 层高 0.2 / 4 圈墙)",
+      "note": "关键受力件;打印方向:受力面平行层平面"
+    },
+    "TPU 95A": {
+      "density_kg_m3": 1200.0,
+      "E_MPa": 80.0,
+      "process": "FDM(0.6 喷嘴)",
+      "note": "腕带/软指垫"
+    },
+    "铝 6061-T6": {
+      "density_kg_m3": 2700.0,
+      "E_MPa": 69000.0,
+      "process": "光纤激光切割 3 mm",
+      "note": "背板/安装板/叉板"
+    }
+  },
+  "totals": {
+    "parts": 70,
+    "printed_parts": 64,
+    "cut_parts": 6,
+    "total_mass_g": 426.7,
+    "total_material_cost_cny": 244.38,
+    "note": "质量只统计自制件(打印件按网格体积×密度;铝件按 3 mm 板重量折算,未含螺钉/轴承/电机)"
+  },
+  "items": [
+    {
+      "item_no": "M01",
+      "id": "made-master-palm-plate",
+      "name": "穿戴端掌板(含 5 个输出轴塔)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/master-palm-plate.stl",
+      "volume_mm3": 85420.8,
+      "mass_g": 93.96,
+      "material_cost_cny": 22.17,
+      "extended_cost_cny": 22.17,
+      "source_params": [
+        "hand.link_ratio",
+        "hand.shaft.rope_drum_radius"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M02",
+      "id": "made-shaft-housing",
+      "name": "输出轴座(轴承块 + 离合轮位 + 编码器位)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/shaft-housing.stl",
+      "volume_mm3": 7406.7,
+      "mass_g": 8.15,
+      "material_cost_cny": 3.29,
+      "extended_cost_cny": 3.29,
+      "source_params": [
+        "hand.shaft.diameter"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M03-thumb",
+      "id": "made-shaft-drum-thumb",
+      "name": "输出轴卷筒(thumb) 绳鼓 r=16.67 + 指令索鼓 r=7",
+      "group": "master",
+      "material": "PA-CF + 钢销",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/shaft-drum-thumb.stl",
+      "volume_mm3": 4603.2,
+      "mass_g": 5.06,
+      "material_cost_cny": 2.61,
+      "extended_cost_cny": 2.61,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "M03-index",
+      "id": "made-shaft-drum-index",
+      "name": "输出轴卷筒(index) 绳鼓 r=12.22 + 指令索鼓 r=7",
+      "group": "master",
+      "material": "PA-CF + 钢销",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/shaft-drum-index.stl",
+      "volume_mm3": 2879.5,
+      "mass_g": 3.17,
+      "material_cost_cny": 2.2,
+      "extended_cost_cny": 2.2,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "M03-middle",
+      "id": "made-shaft-drum-middle",
+      "name": "输出轴卷筒(middle) 绳鼓 r=12.00 + 指令索鼓 r=7",
+      "group": "master",
+      "material": "PA-CF + 钢销",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/shaft-drum-middle.stl",
+      "volume_mm3": 2860.8,
+      "mass_g": 3.15,
+      "material_cost_cny": 2.19,
+      "extended_cost_cny": 2.19,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "M03-ring",
+      "id": "made-shaft-drum-ring",
+      "name": "输出轴卷筒(ring) 绳鼓 r=12.00 + 指令索鼓 r=7",
+      "group": "master",
+      "material": "PA-CF + 钢销",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/shaft-drum-ring.stl",
+      "volume_mm3": 2860.8,
+      "mass_g": 3.15,
+      "material_cost_cny": 2.19,
+      "extended_cost_cny": 2.19,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "M03-pinky",
+      "id": "made-shaft-drum-pinky",
+      "name": "输出轴卷筒(pinky) 绳鼓 r=11.67 + 指令索鼓 r=7",
+      "group": "master",
+      "material": "PA-CF + 钢销",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/shaft-drum-pinky.stl",
+      "volume_mm3": 2722.2,
+      "mass_g": 2.99,
+      "material_cost_cny": 2.16,
+      "extended_cost_cny": 2.16,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "M04",
+      "id": "made-clutch-housing",
+      "name": "单向超越离合器壳(棘爪式)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/clutch-housing.stl",
+      "volume_mm3": 836.9,
+      "mass_g": 0.92,
+      "material_cost_cny": 1.7,
+      "extended_cost_cny": 1.7,
+      "source_params": [
+        "assist.clutch_capacity",
+        "assist.clutch_drum_radius"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M05",
+      "id": "made-clutch-link-rod",
+      "name": "离合棘爪连杆",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/clutch-link-rod.stl",
+      "volume_mm3": 444.3,
+      "mass_g": 0.49,
+      "material_cost_cny": 1.61,
+      "extended_cost_cny": 1.61,
+      "source_params": [
+        "assist.clutch_type"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M06",
+      "id": "made-assist-housing",
+      "name": "助力壳体(弹簧腔 + 绞盘 + 助力带走线)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/assist-housing.stl",
+      "volume_mm3": 15617.7,
+      "mass_g": 17.18,
+      "material_cost_cny": 5.28,
+      "extended_cost_cny": 5.28,
+      "source_params": [
+        "assist.spring_k",
+        "assist.motor"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M07",
+      "id": "made-tensioner-seat",
+      "name": "恒力张紧器座(每指 1 个)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/tensioner-seat.stl",
+      "volume_mm3": 3796.9,
+      "mass_g": 4.18,
+      "material_cost_cny": 2.42,
+      "extended_cost_cny": 2.42,
+      "source_params": [
+        "hand.shaft.tensioner"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M08",
+      "id": "made-wrist-strap",
+      "name": "腕带带体",
+      "group": "master",
+      "material": "TPU 95A",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/wrist-strap.stl",
+      "volume_mm3": 11321.2,
+      "mass_g": 12.45,
+      "material_cost_cny": 4.24,
+      "extended_cost_cny": 4.24,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "M09",
+      "id": "made-sleeve-proximal-thumb",
+      "name": "近节指套(thumb) + 绳锚耳",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-proximal-thumb.stl",
+      "volume_mm3": 852.0,
+      "mass_g": 0.94,
+      "material_cost_cny": 1.71,
+      "extended_cost_cny": 1.71,
+      "source_params": [
+        "hand.phalange_len",
+        "hand.link_ratio"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M10",
+      "id": "made-sleeve-proximal-index",
+      "name": "近节指套(index) + 绳锚耳",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-proximal-index.stl",
+      "volume_mm3": 1118.8,
+      "mass_g": 1.23,
+      "material_cost_cny": 1.77,
+      "extended_cost_cny": 1.77,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M11",
+      "id": "made-sleeve-proximal-middle",
+      "name": "近节指套(middle) + 绳锚耳",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-proximal-middle.stl",
+      "volume_mm3": 1229.0,
+      "mass_g": 1.35,
+      "material_cost_cny": 1.8,
+      "extended_cost_cny": 1.8,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M12",
+      "id": "made-sleeve-proximal-ring",
+      "name": "近节指套(ring) + 绳锚耳",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-proximal-ring.stl",
+      "volume_mm3": 1118.8,
+      "mass_g": 1.23,
+      "material_cost_cny": 1.77,
+      "extended_cost_cny": 1.77,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M13",
+      "id": "made-sleeve-proximal-pinky",
+      "name": "近节指套(pinky) + 绳锚耳",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-proximal-pinky.stl",
+      "volume_mm3": 1575.9,
+      "mass_g": 1.73,
+      "material_cost_cny": 1.88,
+      "extended_cost_cny": 1.88,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M14",
+      "id": "made-sleeve-middle-thumb",
+      "name": "中节指套(thumb)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-middle-thumb.stl",
+      "volume_mm3": 207.7,
+      "mass_g": 0.23,
+      "material_cost_cny": 1.55,
+      "extended_cost_cny": 1.55,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M15",
+      "id": "made-sleeve-middle-index",
+      "name": "中节指套(index)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-middle-index.stl",
+      "volume_mm3": 94.3,
+      "mass_g": 0.1,
+      "material_cost_cny": 1.52,
+      "extended_cost_cny": 1.52,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M16",
+      "id": "made-sleeve-middle-middle",
+      "name": "中节指套(middle)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-middle-middle.stl",
+      "volume_mm3": 2.8,
+      "mass_g": 0.0,
+      "material_cost_cny": 1.5,
+      "extended_cost_cny": 1.5,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M17",
+      "id": "made-sleeve-middle-ring",
+      "name": "中节指套(ring)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-middle-ring.stl",
+      "volume_mm3": 94.3,
+      "mass_g": 0.1,
+      "material_cost_cny": 1.52,
+      "extended_cost_cny": 1.52,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M18",
+      "id": "made-sleeve-middle-pinky",
+      "name": "中节指套(pinky)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-middle-pinky.stl",
+      "volume_mm3": 269.4,
+      "mass_g": 0.3,
+      "material_cost_cny": 1.57,
+      "extended_cost_cny": 1.57,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M19",
+      "id": "made-sleeve-distal-thumb",
+      "name": "远节指套(thumb)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-distal-thumb.stl",
+      "volume_mm3": 98.0,
+      "mass_g": 0.11,
+      "material_cost_cny": 1.52,
+      "extended_cost_cny": 1.52,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M20",
+      "id": "made-sleeve-distal-index",
+      "name": "远节指套(index)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-distal-index.stl",
+      "volume_mm3": 188.5,
+      "mass_g": 0.21,
+      "material_cost_cny": 1.55,
+      "extended_cost_cny": 1.55,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M21",
+      "id": "made-sleeve-distal-middle",
+      "name": "远节指套(middle)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-distal-middle.stl",
+      "volume_mm3": 198.3,
+      "mass_g": 0.22,
+      "material_cost_cny": 1.55,
+      "extended_cost_cny": 1.55,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M22",
+      "id": "made-sleeve-distal-ring",
+      "name": "远节指套(ring)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-distal-ring.stl",
+      "volume_mm3": 188.5,
+      "mass_g": 0.21,
+      "material_cost_cny": 1.55,
+      "extended_cost_cny": 1.55,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "M23",
+      "id": "made-sleeve-distal-pinky",
+      "name": "远节指套(pinky)",
+      "group": "master",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/sleeve-distal-pinky.stl",
+      "volume_mm3": 282.6,
+      "mass_g": 0.31,
+      "material_cost_cny": 1.57,
+      "extended_cost_cny": 1.57,
+      "source_params": [
+        "hand.phalange_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "A01",
+      "id": "made-tube-clamp",
+      "name": "铝管夹持件(夹 6061 管 ∅25)",
+      "group": "arm",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 5,
+      "file": "media/stl/tube-clamp.stl",
+      "volume_mm3": 5806.6,
+      "mass_g": 6.39,
+      "material_cost_cny": 2.91,
+      "extended_cost_cny": 14.53,
+      "source_params": [
+        "arm.tube.outer_diameter"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "A02",
+      "id": "made-joint-yoke",
+      "name": "万向节叉头(Hooke)",
+      "group": "arm",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 4,
+      "file": "media/stl/joint-yoke.stl",
+      "volume_mm3": 3096.3,
+      "mass_g": 3.41,
+      "material_cost_cny": 2.25,
+      "extended_cost_cny": 9.0,
+      "source_params": [
+        "arm.joint.max_bend_deg"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "A03",
+      "id": "made-guide-pulley-bracket",
+      "name": "导向滑轮支架(∅20)",
+      "group": "arm",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 5,
+      "file": "media/stl/guide-pulley-bracket.stl",
+      "volume_mm3": 4795.1,
+      "mass_g": 5.27,
+      "material_cost_cny": 2.66,
+      "extended_cost_cny": 13.3,
+      "source_params": [
+        "arm.guide_pulley.diameter"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "A04",
+      "id": "made-arm-tensioner-seat",
+      "name": "臂节张紧轮座",
+      "group": "arm",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 5,
+      "file": "media/stl/arm-tensioner-seat.stl",
+      "volume_mm3": 2091.7,
+      "mass_g": 2.3,
+      "material_cost_cny": 2.01,
+      "extended_cost_cny": 10.03,
+      "source_params": [
+        "arm.tensioner"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "A05",
+      "id": "made-cable-clip",
+      "name": "节间理线卡(5 管 + 助力带)",
+      "group": "arm",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 5,
+      "file": "media/stl/cable-clip.stl",
+      "volume_mm3": 4577.5,
+      "mass_g": 5.04,
+      "material_cost_cny": 2.61,
+      "extended_cost_cny": 13.04,
+      "source_params": [
+        "arm.cable.outer_diameter"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R01",
+      "id": "made-remote-palm-plate",
+      "name": "远端掌板",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-palm-plate.stl",
+      "volume_mm3": 53855.4,
+      "mass_g": 59.24,
+      "material_cost_cny": 14.53,
+      "extended_cost_cny": 14.53,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R02",
+      "id": "made-remote-link-prox-thumb",
+      "name": "远端指节连杆 近节(thumb)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-prox-thumb.stl",
+      "volume_mm3": 3647.6,
+      "mass_g": 4.01,
+      "material_cost_cny": 2.38,
+      "extended_cost_cny": 2.38,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R03",
+      "id": "made-remote-link-prox-index",
+      "name": "远端指节连杆 近节(index)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-prox-index.stl",
+      "volume_mm3": 4276.9,
+      "mass_g": 4.7,
+      "material_cost_cny": 2.53,
+      "extended_cost_cny": 2.53,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R04",
+      "id": "made-remote-link-prox-middle",
+      "name": "远端指节连杆 近节(middle)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-prox-middle.stl",
+      "volume_mm3": 4819.2,
+      "mass_g": 5.3,
+      "material_cost_cny": 2.67,
+      "extended_cost_cny": 2.67,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R05",
+      "id": "made-remote-link-prox-ring",
+      "name": "远端指节连杆 近节(ring)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-prox-ring.stl",
+      "volume_mm3": 4502.6,
+      "mass_g": 4.95,
+      "material_cost_cny": 2.59,
+      "extended_cost_cny": 2.59,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R06",
+      "id": "made-remote-link-prox-pinky",
+      "name": "远端指节连杆 近节(pinky)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-prox-pinky.stl",
+      "volume_mm3": 3823.2,
+      "mass_g": 4.21,
+      "material_cost_cny": 2.43,
+      "extended_cost_cny": 2.43,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R07",
+      "id": "made-remote-link-mid-thumb",
+      "name": "远端指节连杆 中节(thumb)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-mid-thumb.stl",
+      "volume_mm3": 2541.0,
+      "mass_g": 2.8,
+      "material_cost_cny": 2.12,
+      "extended_cost_cny": 2.12,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R08",
+      "id": "made-remote-link-mid-index",
+      "name": "远端指节连杆 中节(index)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-mid-index.stl",
+      "volume_mm3": 2951.9,
+      "mass_g": 3.25,
+      "material_cost_cny": 2.21,
+      "extended_cost_cny": 2.21,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R09",
+      "id": "made-remote-link-mid-middle",
+      "name": "远端指节连杆 中节(middle)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-mid-middle.stl",
+      "volume_mm3": 3200.2,
+      "mass_g": 3.52,
+      "material_cost_cny": 2.27,
+      "extended_cost_cny": 2.27,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R10",
+      "id": "made-remote-link-mid-ring",
+      "name": "远端指节连杆 中节(ring)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-mid-ring.stl",
+      "volume_mm3": 3082.4,
+      "mass_g": 3.39,
+      "material_cost_cny": 2.25,
+      "extended_cost_cny": 2.25,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R11",
+      "id": "made-remote-link-mid-pinky",
+      "name": "远端指节连杆 中节(pinky)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-mid-pinky.stl",
+      "volume_mm3": 2677.2,
+      "mass_g": 2.94,
+      "material_cost_cny": 2.15,
+      "extended_cost_cny": 2.15,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R12",
+      "id": "made-remote-link-dist-thumb",
+      "name": "远端指节连杆 远节(thumb)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-dist-thumb.stl",
+      "volume_mm3": 2346.6,
+      "mass_g": 2.58,
+      "material_cost_cny": 2.07,
+      "extended_cost_cny": 2.07,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R13",
+      "id": "made-remote-link-dist-index",
+      "name": "远端指节连杆 远节(index)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-dist-index.stl",
+      "volume_mm3": 2833.6,
+      "mass_g": 3.12,
+      "material_cost_cny": 2.19,
+      "extended_cost_cny": 2.19,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R14",
+      "id": "made-remote-link-dist-middle",
+      "name": "远端指节连杆 远节(middle)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-dist-middle.stl",
+      "volume_mm3": 3148.6,
+      "mass_g": 3.46,
+      "material_cost_cny": 2.26,
+      "extended_cost_cny": 2.26,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R15",
+      "id": "made-remote-link-dist-ring",
+      "name": "远端指节连杆 远节(ring)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-dist-ring.stl",
+      "volume_mm3": 3004.9,
+      "mass_g": 3.31,
+      "material_cost_cny": 2.23,
+      "extended_cost_cny": 2.23,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R16",
+      "id": "made-remote-link-dist-pinky",
+      "name": "远端指节连杆 远节(pinky)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-link-dist-pinky.stl",
+      "volume_mm3": 2485.2,
+      "mass_g": 2.73,
+      "material_cost_cny": 2.1,
+      "extended_cost_cny": 2.1,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R17",
+      "id": "made-remote-coupler-a-thumb",
+      "name": "远端耦合连杆 A(近-中)(thumb)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-a-thumb.stl",
+      "volume_mm3": 591.9,
+      "mass_g": 0.65,
+      "material_cost_cny": 1.64,
+      "extended_cost_cny": 1.64,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R18",
+      "id": "made-remote-coupler-a-index",
+      "name": "远端耦合连杆 A(近-中)(index)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-a-index.stl",
+      "volume_mm3": 709.2,
+      "mass_g": 0.78,
+      "material_cost_cny": 1.67,
+      "extended_cost_cny": 1.67,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R19",
+      "id": "made-remote-coupler-a-middle",
+      "name": "远端耦合连杆 A(近-中)(middle)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-a-middle.stl",
+      "volume_mm3": 788.0,
+      "mass_g": 0.87,
+      "material_cost_cny": 1.69,
+      "extended_cost_cny": 1.69,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R20",
+      "id": "made-remote-coupler-a-ring",
+      "name": "远端耦合连杆 A(近-中)(ring)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-a-ring.stl",
+      "volume_mm3": 748.5,
+      "mass_g": 0.82,
+      "material_cost_cny": 1.68,
+      "extended_cost_cny": 1.68,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R21",
+      "id": "made-remote-coupler-a-pinky",
+      "name": "远端耦合连杆 A(近-中)(pinky)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-a-pinky.stl",
+      "volume_mm3": 630.8,
+      "mass_g": 0.69,
+      "material_cost_cny": 1.65,
+      "extended_cost_cny": 1.65,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R22",
+      "id": "made-remote-coupler-b-thumb",
+      "name": "远端耦合连杆 B(中-远)(thumb)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-b-thumb.stl",
+      "volume_mm3": 305.0,
+      "mass_g": 0.34,
+      "material_cost_cny": 1.57,
+      "extended_cost_cny": 1.57,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R23",
+      "id": "made-remote-coupler-b-index",
+      "name": "远端耦合连杆 B(中-远)(index)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-b-index.stl",
+      "volume_mm3": 395.4,
+      "mass_g": 0.43,
+      "material_cost_cny": 1.59,
+      "extended_cost_cny": 1.59,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R24",
+      "id": "made-remote-coupler-b-middle",
+      "name": "远端耦合连杆 B(中-远)(middle)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-b-middle.stl",
+      "volume_mm3": 457.1,
+      "mass_g": 0.5,
+      "material_cost_cny": 1.61,
+      "extended_cost_cny": 1.61,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R25",
+      "id": "made-remote-coupler-b-ring",
+      "name": "远端耦合连杆 B(中-远)(ring)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-b-ring.stl",
+      "volume_mm3": 458.0,
+      "mass_g": 0.5,
+      "material_cost_cny": 1.61,
+      "extended_cost_cny": 1.61,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R26",
+      "id": "made-remote-coupler-b-pinky",
+      "name": "远端耦合连杆 B(中-远)(pinky)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/remote-coupler-b-pinky.stl",
+      "volume_mm3": 334.8,
+      "mass_g": 0.37,
+      "material_cost_cny": 1.58,
+      "extended_cost_cny": 1.58,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R27",
+      "id": "made-finger-pad-soft",
+      "name": "指垫(软,TPU 85A)",
+      "group": "remote",
+      "material": "TPU 85A",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/finger-pad-soft.stl",
+      "volume_mm3": 359.3,
+      "mass_g": 0.4,
+      "material_cost_cny": 1.59,
+      "extended_cost_cny": 1.59,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R28",
+      "id": "made-finger-pad-hard",
+      "name": "指垫(硬,PA-CF)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/finger-pad-hard.stl",
+      "volume_mm3": 309.3,
+      "mass_g": 0.34,
+      "material_cost_cny": 1.57,
+      "extended_cost_cny": 1.57,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R29",
+      "id": "made-motor-box",
+      "name": "远端电机盒(5 路)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/motor-box.stl",
+      "volume_mm3": 23506.5,
+      "mass_g": 25.86,
+      "material_cost_cny": 7.19,
+      "extended_cost_cny": 7.19,
+      "source_params": [
+        "remote.motor"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R30",
+      "id": "made-camera-mount-wrist",
+      "name": "腕部相机座",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/camera-mount-wrist.stl",
+      "volume_mm3": 1978.5,
+      "mass_g": 2.18,
+      "material_cost_cny": 1.98,
+      "extended_cost_cny": 1.98,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R31",
+      "id": "made-camera-mount-palm",
+      "name": "掌部相机座",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/camera-mount-palm.stl",
+      "volume_mm3": 3070.1,
+      "mass_g": 3.38,
+      "material_cost_cny": 2.24,
+      "extended_cost_cny": 2.24,
+      "source_params": [
+        "remote.finger_len"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "R32",
+      "id": "made-tension-sensor-mount",
+      "name": "拉力传感器座(弹簧片 + 霍尔)",
+      "group": "remote",
+      "material": "PA-CF",
+      "process": "FDM 打印",
+      "qty": 1,
+      "file": "media/stl/tension-sensor-mount.stl",
+      "volume_mm3": 3038.1,
+      "mass_g": 3.34,
+      "material_cost_cny": 2.23,
+      "extended_cost_cny": 2.23,
+      "source_params": [
+        "assist.cable_tension_sensor"
+      ],
+      "notes": ""
+    },
+    {
+      "item_no": "D01",
+      "id": "made-master-backplate",
+      "name": "穿戴端掌板铝背板",
+      "group": "dxf",
+      "material": "铝 6061-T6 3 mm",
+      "process": "激光切割",
+      "qty": 1,
+      "file": "media/dxf/master-backplate.dxf",
+      "volume_mm3": 0.0,
+      "mass_g": 0.0,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 2.0,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "D02",
+      "id": "made-remote-backplate",
+      "name": "远端掌板铝背板",
+      "group": "dxf",
+      "material": "铝 6061-T6 3 mm",
+      "process": "激光切割",
+      "qty": 1,
+      "file": "media/dxf/remote-backplate.dxf",
+      "volume_mm3": 0.0,
+      "mass_g": 0.0,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 2.0,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "D03",
+      "id": "made-arm-joint-plate",
+      "name": "万向节叉板(2 片/节点)",
+      "group": "dxf",
+      "material": "铝 6061-T6 3 mm",
+      "process": "激光切割",
+      "qty": 8,
+      "file": "media/dxf/arm-joint-plate.dxf",
+      "volume_mm3": 0.0,
+      "mass_g": 0.0,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 16.0,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "D04",
+      "id": "made-motor-plate",
+      "name": "远端电机安装板",
+      "group": "dxf",
+      "material": "铝 6061-T6 3 mm",
+      "process": "激光切割",
+      "qty": 1,
+      "file": "media/dxf/motor-plate.dxf",
+      "volume_mm3": 0.0,
+      "mass_g": 0.0,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 2.0,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "D05",
+      "id": "made-wrist-bracket",
+      "name": "腕带铝支架",
+      "group": "dxf",
+      "material": "铝 6061-T6 3 mm",
+      "process": "激光切割",
+      "qty": 1,
+      "file": "media/dxf/wrist-bracket.dxf",
+      "volume_mm3": 0.0,
+      "mass_g": 0.0,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 2.0,
+      "source_params": [],
+      "notes": ""
+    },
+    {
+      "item_no": "D06",
+      "id": "made-assist-plate",
+      "name": "助力模块安装板",
+      "group": "dxf",
+      "material": "铝 6061-T6 3 mm",
+      "process": "激光切割",
+      "qty": 1,
+      "file": "media/dxf/assist-plate.dxf",
+      "volume_mm3": 0.0,
+      "mass_g": 0.0,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 2.0,
+      "source_params": [],
+      "notes": ""
+    }
+  ]
+}

@@ -34,14 +34,15 @@
 
 | 里程碑 | 内容 | 落地物 | 状态 | 证据（实测数字） |
 |---|---|---|---|---|
-| **M0** | 架构契约 + 参数真源 | `ARCHITECTURE.md` · `catalog/params.json` | 🟢 | 契约含 6 条完成条件 / 8 行为 / 6 变体 / 5 参数组 |
-| **M1** | 空间定义 + 变体矩阵 | `space/telehand.json` · `variants/A–F` · `tools/build_space.py` | 🟡 | |
-| **M2** | 库函数缺口台账 + `mech-v1` + 查询面 | `kernel-rs/src/fixtures.rs` · `conformance/fixtures.md` §11 · `docs/design/library-gap-ledger.md` | 🟡 | |
-| **M3** | 力学预算与判据 | `tools/budget.py` · `run/out/*.json` · `docs/force-and-tolerance-budget.md` | 🟡 | |
-| **M4** | CAD + BOM + 制造计划 | `media/stl|dxf|assembly.svg` · `docs/bom.csv` · `docs/manufacturing-plan.md` | 🟡 | |
-| **M5** | 长视频 ≥ 5 min | `media/telehand-demo.mp4` · `docs/video-plan.md` | 🟡 | |
-| **M6** | 装配级核对与深化 | `tools/check_telehand.sh` 全绿 + 诚实缺口 | ⬜ | |
-| **L1** | 实验室数字孪生：功能→设备→接口 + depth 模型 + 成本/复用 | `docs/design/lab-digital-twin.md` | 🟡 | |
+| **M0** | 架构契约 + 参数真源 | `ARCHITECTURE.md` · `catalog/params.json` | 🟢 | 契约含 6 条完成条件 / 9 行为 / 6 变体 / 5 参数组；params 带 **provenance 证据级**（A/B/C/待，29+ 条） |
+| **M1** | 空间定义 + 变体矩阵 | `space/telehand.json` · `variants/A–F` · `tools/build_space.py` | 🟢 | 成员 **76** · 函数 **9** · 判据 **7** · 对级属性 **617**；**内核实跑 264 条判定记录、零失败** |
+| **M2** | 库函数缺口台账 + `mech-v1` + 查询面 | `kernel-rs/src/fixtures.rs` · `conformance/fixtures.md` §11 · `docs/design/library-gap-ledger.md` · `docs/design/agent-library-query-surface.md` | 🟢 | `mech-v1` **12 条**（含 `mech.freeze`）+ 13 用例 + 13 快照；conformance **144/144**；cargo test **149/0**；selfcheck **388/388**；`--library check` ok=60/60；台账 25 条需求对账 + G1–G7 + F-1–F-6 |
+| **M3** | 力学预算与判据 | `tools/budget.py` · `run/out/budget-*.json` · `docs/force-and-tolerance-budget.md` | 🟢 | A 基线 **8 成立 / 1 不成立（沿程损耗 37.6%>25%）/ 0 判不了**；F 全弯 **6/3/0**；**显式结论**：F1 在 **≤13.1°/节** 成立、35°/节 ⇒ 16.25° 不成立；人机力比 **0.70×** |
+| **M4** | CAD + BOM + 制造计划 | `media/stl/*`（19 件）· `media/dxf/` · `media/assembly.svg` · `docs/bom.csv` · `docs/manufacturing-plan.md` | 🟡 | STL 19 件已出；**`--check` 红**：4 处装配干涉 + `write_bom` 未定义 + 缺 DXF/assembly.svg/bom.csv ⇒ **进行中** |
+| **M5** | 长视频 ≥ 5 min | `media/telehand-demo.mp4` · `docs/video-plan.md` | 🟡 | **340 s / 6800 帧 @20fps / 1280×720**（≥300 s ✔）；**待按修正后的预算重生成**（数字变了：力链方向/摩擦方向/μ 名义值） |
+| **M6** | 装配级核对与深化 | `tools/check_telehand.sh` 全绿 + `assembly-checks.json` 35 条 | ⬜ | 机检已覆盖 C1–C6 + 装配清单（当前 35 条全 `todo` ⇒ **不算完成**） |
+| **L1** | 实验室数字孪生：功能→设备→接口 + depth 模型 + 成本/复用 | `docs/design/lab-digital-twin.md` | 🟢 | 6 域 **24 条功能** + 映射表 + 判据族对账 + 三档来源 + 降级阶梯 + 复用台账 + depth 链 + 首批 3 场景 + 诚实缺口 6 条 |
+| **L2** | 实验室首个场景落地（`lab.thermal-env.bench`，**零新增行为**） | `apps/lab-thermal/` | ⬜ | 未开始 |
 
 ---
 
@@ -61,7 +62,10 @@
 
 | # | 风险 | 触发信号 | 处置 | 状态 |
 |---|---|---|---|---|
-| R1 | 索摩擦随弯折角非线性 ⇒ 保真度不达标 | F1 判据不成立 | 量化曲线 ⇒ 换变体 D（同步带+万向轴）或加预紧 | 🟡 |
+| R1 | 索摩擦随弯折角非线性 ⇒ 保真度不达标 | F1 判据不成立 | ★ **已量化**：F1 ≤13.1°/节 成立 ⇒ 改为**软件标定限位**（Q2） | 🟢 |
+| R7 | 沿程摩擦损耗超标（37.6% > 25%） | F3 判据不成立 | 待 Q1：惰性涂层 / 减包角 / 加大滑轮 | 🔴 |
+| R8 | 电机扭矩口径不一致（内核乘减速比 vs 预算当输出值） | 口径差 30× | ★ **已统一**：stall=电机轴值，**固件限矩**在 spool 侧（micro 0.5 / force 3.0 N·m）⇒ 缺口 M3 已记 | 🟢 |
+| R9 | 判据输入的"属性→变量"搬运无框架支持 | `EMPTY_WINDOW` / `NO_WRITER` | ★ **已解决**：新增 `mech.freeze@1.0`（框架线实现 + 用例 + 快照） | 🟢 |
 | R2 | 离合器方向判定错 ⇒ 人被顶手 | 反向用例红 | 单独用例 + 装配级机械限位 | 🟡 |
 | R3 | 远端 5 指 + 相机装配拥挤 | 干涉检查红 | 布局稿改走线通道 | ⬜ |
 | R4 | 视频"长但不细"或"细但短" | 时长 < 300 s 或细节不可辨 | 多机位 + 剖视 + 特写；脚本先行 | 🟡 |
