@@ -1,0 +1,52 @@
+{
+  "schema": "telehand-assembly-checks/1.0",
+  "note": "『设计约束达到装配级』的可核对清单。每条必须有核对方式与证据;状态只允许 pass / fail / todo。todo 不算完成 —— 用户口径:设计约束没到装配级就继续深化。",
+  "levels": {
+    "A": "几何级(尺寸/干涉/行程)",
+    "B": "力学级(力/扭矩/回差/摩擦)",
+    "C": "电控级(供电/时序/急停/标定)",
+    "D": "采购级(型号可买/有备选)",
+    "E": "交付级(文件/视频/记录齐)"
+  },
+  "checks": [
+    { "id": "A01", "level": "A", "what": "五个指套的指节尺寸与本人手型匹配(S/M/L 三档)", "how": "打印件实物套手 + 游标卡尺量指节长", "evidence": "docs/layout-and-fixture.md §尺寸表 + 标定照片", "status": "todo" },
+    { "id": "A02", "level": "A", "what": "连杆比 k_i 装配后实测(设计值 0.6/0.9/1.0/1.0/0.9)", "how": "指套装上后转动输出轴,读编码器 ⇒ 拟合 k_i", "evidence": "run/out/calibration-link-ratio.json", "status": "todo" },
+    { "id": "A03", "level": "A", "what": "输出轴 90° 行程不被机构干涉(几何自洽)", "how": "CAD 干涉检查 + budget.py 行程判定", "evidence": "gen_cad.py --check 输出 + run/out/*.json", "status": "todo" },
+    { "id": "A04", "level": "A", "what": "臂节间万向节可达 ±35°/节,全臂 5 节不干涉", "how": "CAD 干涉检查 + 实物弯折", "evidence": "media/assembly.svg + 干涉报告", "status": "todo" },
+    { "id": "A05", "level": "A", "what": "索路在每个节点绕过滑轮,不跳槽/不磨擦到管壁", "how": "实物装索后按 90° 方向拉动,看索是否离壁 ≥1 mm", "evidence": "docs/layout-and-fixture.md §索路 + 装配照片", "status": "todo" },
+    { "id": "A06", "level": "A", "what": "张紧轮行程足够,索张力在全行程内不入松弛区", "how": "全行程拉索,测张力曲线,张力 > 0.5 N", "evidence": "run/out/cable-tension-sweep.json", "status": "todo" },
+    { "id": "A07", "level": "A", "what": "远端五指装配后能同时弯曲而不互撞(干涉)", "how": "CAD 干涉 + 实物五指全屈", "evidence": "media/stl + 装配视频片段", "status": "todo" },
+    { "id": "A08", "level": "A", "what": "指垫可更换(软/硬两种)且不需拆掌板", "how": "实物更换一次并计时", "evidence": "docs/manufacturing-plan.md §易损件", "status": "todo" },
+    { "id": "A09", "level": "A", "what": "相机座刚性足够:成像时无可见抖动(视野内像素位移)", "how": "敲击台面,量画面位移", "evidence": "run/out/camera-jitter.json", "status": "todo" },
+
+    { "id": "B01", "level": "B", "what": "单向离合:人正向驱动时助力叠加、反向时零阻力(不顶手)", "how": "反向用例 + 实物:断电时手指应零阻力自由活动", "evidence": "conformance/cases/*mech*clutch* + 实物手感记录", "status": "todo" },
+    { "id": "B02", "level": "B", "what": "助力增益实测 ≥ 2.0×(判定目标)", "how": "弹簧秤拉指端,比较通电/断电", "evidence": "run/out/assist-gain.json", "status": "todo" },
+    { "id": "B03", "level": "B", "what": "指令保真度:远端角度误差 ≤ 2.0°(含弯折工况)", "how": "编码器读数比对,重复 5 次取最坏", "evidence": "run/out/fidelity-*.json + 实测", "status": "todo" },
+    { "id": "B04", "level": "B", "what": "回差 ≤ 0.6°(全行程往返)", "how": "往返各 3 次,量最大角差", "evidence": "run/out/backlash.json", "status": "todo" },
+    { "id": "B05", "level": "B", "what": "沿程摩擦损耗 ≤ 25%(含弯折)", "how": "拉索测力计,比较近端/远端张力", "evidence": "run/out/cable-loss.json", "status": "todo" },
+    { "id": "B06", "level": "B", "what": "索张力随行程变化 ≤ ±15%(弓形效应)", "how": "张力传感器全程扫描", "evidence": "run/out/tension-sweep.json", "status": "todo" },
+    { "id": "B07", "level": "B", "what": "指尖力:micro ≥ 8 N、force ≥ 50 N", "how": "力传感器或弹簧秤顶指尖", "evidence": "run/out/tip-force.json", "status": "todo" },
+    { "id": "B08", "level": "B", "what": "抓取 500 g 物体不滑落(保持力有余量)", "how": "提起并保持 60 s", "evidence": "run/out/grip-hold.json", "status": "todo" },
+    { "id": "B09", "level": "B", "what": "印刷件强度:指套在 30 N 指端力下不变形到影响行程", "how": "力加载 60 s + 量行程变化", "evidence": "docs/manufacturing-plan.md §验收点 + 实测", "status": "todo" },
+    { "id": "B10", "level": "B", "what": "最坏弯折工况下不发生滑车/跳齿/索松弛", "how": "F 变体实物全弯后做 50 次往复", "evidence": "run/out/bend-extreme.json + 视频", "status": "todo" },
+
+    { "id": "C01", "level": "C", "what": "穿戴端 12 V/3 A、远端 24 V/5 A 供电到位,压降不致电机欠压", "how": "满负载测端电压", "evidence": "docs/electrical-and-control.md §供电 + 实测", "status": "todo" },
+    { "id": "C02", "level": "C", "what": "急停物理可达(≤0.3 s 内切断助力电机),并有硬件限流", "how": "急停后测残余助力时间", "evidence": "docs/electrical-and-control.md + 实测", "status": "todo" },
+    { "id": "C03", "level": "C", "what": "编码器零位标定流程可重复(两次标定结果一致)", "how": "重复标定两次比对", "evidence": "run/out/calibration-encoder-zero.json", "status": "todo" },
+    { "id": "C04", "level": "C", "what": "控制回路无单点故障导致失控助力(软件+硬件双限流)", "how": "断开 MCU/短接故障注入,验证助力失效在安全侧", "evidence": "docs/electrical-and-control.md §失效安全", "status": "todo" },
+    { "id": "C05", "level": "C", "what": "记录通道:关节角/张力/电流/时间戳落盘且可回放", "how": "跑一次循环后回放比对", "evidence": "run/out/*.envelope.json", "status": "todo" },
+    { "id": "C06", "level": "C", "what": "相机与仿真状态对齐(时间戳/位姿)", "how": "敲击同步事件,核对帧与状态", "evidence": "frame 交接面校验输出", "status": "todo" },
+
+    { "id": "D01", "level": "D", "what": "BOM 每行有可下单的型号与出处(链接或目录号)", "how": "逐行检索确认", "evidence": "docs/bom.csv + catalog/parts-*.json", "status": "todo" },
+    { "id": "D02", "level": "D", "what": "关键件有第二来源或替代方案(电机/编码器/轴承/索)", "how": "每个关键件列 ≥2 候选", "evidence": "docs/procurement.md §替代方案", "status": "todo" },
+    { "id": "D03", "level": "D", "what": "总成本给出区间与不确定度,关键不确定项列出收窄计划", "how": "对照 §成本模型逐项核", "evidence": "docs/procurement.md §成本", "status": "todo" },
+    { "id": "D04", "level": "D", "what": "专利风险项留痕(关键词/日期/结论)", "how": "逐项检索记录", "evidence": "docs/procurement.md §专利", "status": "todo" },
+    { "id": "D05", "level": "D", "what": "备件清单(易损件型号/数量/到货周期)", "how": "对照维护性定义", "evidence": "docs/manufacturing-plan.md §备件", "status": "todo" },
+
+    { "id": "E01", "level": "E", "what": "长视频 ≥ 5 分钟且覆盖宏观→微观全流程", "how": "ffprobe 量时长 + 分镜表核对", "evidence": "media/telehand-demo.mp4 + docs/video-plan.md", "status": "todo" },
+    { "id": "E02", "level": "E", "what": "视频中每个数字可溯源到 params.json 或 run/out", "how": "抽查 10 个数字", "evidence": "docs/video-plan.md §数据来源", "status": "todo" },
+    { "id": "E03", "level": "E", "what": "诚实边界明示:哪些是模型推算、哪些是实测、哪些未做", "how": "视频末幕 + 文档章节", "evidence": "docs/video-plan.md §诚实边界", "status": "todo" },
+    { "id": "E04", "level": "E", "what": "项目级机检全绿", "how": "bash apps/telehand/tools/check_telehand.sh", "evidence": "机检输出", "status": "todo" },
+    { "id": "E05", "level": "E", "what": "库函数缺口台账在册,框架侧改进项已列", "how": "读台账 + 复核引用文件存在", "evidence": "docs/design/library-gap-ledger.md", "status": "todo" }
+  ]
+}

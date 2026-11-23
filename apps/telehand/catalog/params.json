@@ -1,0 +1,153 @@
+{
+  "schema": "telehand-params/1.0",
+  "note": "TeleHand 唯一参数真源。空间定义、CAD、视频、预算全部从这里读；任何改动只改这里。数值单位一律 SI（m / N / N·m / rad / s），文档里写 mm 时由脚本换算。",
+  "units": { "length": "m", "force": "N", "torque": "N*m", "angle": "rad", "time": "s" },
+
+  "hand": {
+    "sizes": ["S", "M", "L"],
+    "phalange_len": { "proximal": 0.040, "middle": 0.025, "distal": 0.020 },
+    "link_ratio": { "thumb": 0.6, "index": 0.9, "middle": 1.0, "ring": 1.0, "pinky": 0.9 },
+    "finger_order": ["thumb", "index", "middle", "ring", "pinky"],
+    "human_fingertip_force_max": 30.0,
+    "shaft": {
+      "diameter": 0.006,
+      "travel_deg": 90.0,
+      "travel_by_finger_deg": { "thumb": 51.0, "index": 76.5, "middle": 85.0, "ring": 85.0, "pinky": 76.5 },
+      "input_joint": "MCP",
+      "input_range_deg": 85.0,
+      "rope_drum_radius": 0.012,
+      "finger_effective_radius": { "thumb": 0.0072, "index": 0.0108, "middle": 0.012, "ring": 0.012, "pinky": 0.0108 },
+      "rope_travel": { "thumb": 0.0107, "index": 0.0160, "middle": 0.0178, "ring": 0.0178, "pinky": 0.0160 },
+      "command_drum_radius": 0.007,
+      "tensioner": { "type": "constant_force", "force": 2.0, "k": 50.0 },
+      "backlash_deg": 0.25,
+      "encoder": { "bits": 12, "resolution_deg": 0.022 }
+    }
+  },
+
+  "assist": {
+    "spring_k": 2000.0,
+    "spring_preload": 20.0,
+    "spring_stroke": 0.040,
+    "spring_max_force": 100.0,
+    "clutch_capacity": 3.0,
+    "sources": 1,
+    "clutches": 5,
+    "distribution": "common_band",
+    "band_friction_coef": 0.02,
+    "band_wrap_deg_per_drum": 90.0,
+    "clutch_drum_radius": 0.012,
+    "clutch_efficiency": 0.95,
+    "clutch_type": "ratchet_pawl",
+    "clutch_side": "assist_drive",
+    "motor": {
+      "voltage": 12.0,
+      "gear_ratio": 100.0,
+      "no_load_rpm": 300.0,
+      "drum_diameter": 0.010,
+      "stall_torque": 0.6,
+      "limit_current": 3.0,
+      "eff": 0.5
+    },
+    "cable_tension_sensor": { "range": 200.0, "resolution": 0.5 }
+  },
+
+  "arm": {
+    "segments": 5,
+    "segment_length": 0.200,
+    "total_length": 1.000,
+    "tube": { "outer_diameter": 0.025, "wall": 0.002, "material": "6061-T6" },
+    "joint": { "type": "hooke", "max_bend_deg": 35.0, "max_torque": 4.0 },
+    "guide_pulley": { "diameter": 0.020, "wrap_deg_per_seg": 30.0 },
+    "tensioner": { "spring_k": 50.0, "preload": 2.0 },
+    "cable": {
+      "inner_diameter": 0.0015,
+      "outer_diameter": 0.003,
+      "material": "steel 7x7",
+      "friction_coef": 0.18,
+      "friction_coef_design": 0.10,
+      "stretch_k": 2.0e6,
+      "total_length": 1.150,
+      "pre_tension": 2.0,
+      "bend_radius": 0.030,
+      "breaking_load": 1400.0
+    },
+    "power_transmission_variants": ["cable_signal_only", "belt_with_universal_shaft"]
+  },
+
+  "remote": {
+    "finger_len": { "thumb": 0.060, "index": 0.075, "middle": 0.085, "ring": 0.080, "pinky": 0.065 },
+    "spool_diameter": 0.008,
+    "spool_radius": 0.004,
+    "lever_ratio": { "micro": 1.0, "force": 1.0, "dual": 1.0 },
+    "lever_ratio_superseded": { "micro": 1.0, "force": 6.0, "dual": 6.0 },
+    "force_stage_ratio": { "micro": 1.0, "force": 6.0, "dual": 6.0 },
+    "tendon_moment_arm": 0.010,
+    "tip_force_target": { "micro": 10.0, "force": 60.0, "dual": 60.0 },
+    "resolution": { "micro": 0.00005, "force": 0.0005, "dual": 0.0005 },
+    "motor": {
+      "voltage": 12.0,
+      "gear_ratio": 30.0,
+      "no_load_rpm": 300.0,
+      "stall_torque": 0.5,
+      "limit_current": 1.5,
+      "eff": 0.6
+    },
+    "encoder": { "bits": 12, "resolution_deg": 0.022, "mounted_on": "spool" },
+    "tendon": { "diameter": 0.0015, "friction_coef": 0.15 },
+    "object_mass": 0.5,
+    "camera": {
+      "wrist": { "type": "rgb", "fps": 30, "resolution": [1280, 720] },
+      "palm": { "type": "rgb", "fps": 30, "resolution": [640, 480] }
+    }
+  },
+
+  "electrical": {
+    "master_supply": { "voltage": 12.0, "current": 3.0 },
+    "remote_supply": { "voltage": 24.0, "current": 5.0 },
+    "control": { "loop_hz": 500, "link": "wired + BLE fallback", "latency_budget_ms": 20 }
+  },
+
+  "targets": {
+    "fidelity_max_deg": 2.0,
+    "backlash_max_deg": 0.6,
+    "cable_loss_max_frac": 0.25,
+    "tension_variation_max_frac": 0.15,
+    "assist_gain_min": 2.0,
+    "tip_force_min_N": { "micro": 8.0, "force": 50.0 },
+    "energy_max_J": 120.0,
+    "joint_limit_margin_deg": 3.0
+  },
+
+  "provenance": {
+    "_legend": "证据级:A=公式/手册页码级可复算 · B=工程手册或厂商规格表级 · C=设计假设,待实测。数值本身只在本文件的业务段,本段只给来处。",
+    "hand.shaft.rope_drum_radius": { "level": "B", "source": "Lead 拍板(2026-11-23):输出轴卷筒 r_s=12 mm(⌀24)", "note": "绳传动主方案;恒比 ⇒ 传动误差只来自摩擦/回差/弹性" },
+    "hand.shaft.finger_effective_radius": { "level": "A", "source": "r_f,i = k_i × r_s", "note": "取自 hand.link_ratio;使输出轴转角 = k_i × 85° 精确成立" },
+    "hand.shaft.rope_travel": { "level": "A", "source": "s_i = r_f,i × 1.4835 rad(85°)", "note": "85° = 1.4835 rad" },
+    "hand.shaft.travel_by_finger_deg": { "level": "A", "source": "k_i × 85°", "note": "拇指 51.0°、食/小指 76.5°、中/无名指 85.0°" },
+    "hand.shaft.input_range_deg": { "level": "C", "source": "人工手指在指套中的可用屈曲角", "note": "取 MCP 主动屈曲 90–100° 的保守值;待实测" },
+    "hand.shaft.command_drum_radius": { "level": "A", "source": "由远端 60° 指节行程反解:r_cmd = ρ·Δφ_remote / Δθ_master", "note": "ρ=10 mm(remote.tendon_moment_arm);中指 ⇒ 10.38/1.4835 = 6.99 mm ⇒ 取 7.0 mm" },
+    "hand.shaft.tensioner": { "level": "B", "source": "恒力张紧器,预紧力取 arm.tensioner.preload 同量级 2 N", "note": "作用:消除绳松弛 ⇒ 直接决定回差判据;代价:人感 2 N 恒力" },
+    "hand.shaft.backlash_deg": { "level": "C", "source": "棘爪间隙 0.20° + 卷筒槽隙 0.05°", "note": "待实测(装配后回差测试)" },
+    "assist.spring_k": { "level": "B", "source": "线性拉簧 k=2.0 N/mm,预压 20 N,行程 40 mm", "note": "ARCHITECTURE §1.1/§2" },
+    "assist.spring_max_force": { "level": "A", "source": "k·x + F0 = 2.0 N/mm × 40 mm + 20 N = 100 N", "note": "ARCHITECTURE §2 给出的 100 N 与此式自洽" },
+    "assist.clutch_capacity": { "level": "B", "source": "每指超越离合轮 3.0 N·m", "note": "对最大助力力矩 1.2 N·m ⇒ 裕度 2.5×" },
+    "assist.clutch_drum_radius": { "level": "A", "source": "取与 rope_drum_radius 同径 ⌀24(同索、同槽型)", "note": "" },
+    "assist.band_friction_coef": { "level": "C", "source": "公共助力带用滚轮/PTFE 内衬", "note": "0.02 为设计值;待实测" },
+    "assist.band_wrap_deg_per_drum": { "level": "C", "source": "每鼓切向引出,包角 90°", "note": "5 鼓 ⇒ 总包角 450°;待布局稿确认" },
+    "assist.motor.stall_torque": { "level": "B", "source": "12 V 减速电机 100:1,堵转力矩 0.6 N·m", "note": "对应绞盘 ⌀10 ⇒ 索端 120 N;公共带闭合一圈 ⇒ 0.5 N·m ≤ 0.6 ✓" },
+    "arm.cable.friction_coef": { "level": "B", "source": "PTFE 外管 + 钢内丝,干摩擦 0.18", "note": "手册级;设计值另见 friction_coef_design" },
+    "arm.cable.friction_coef_design": { "level": "C", "source": "UHMW/滚轮导向时的目标值 0.10", "note": "0.18 时沿程损耗 37.6% ⇒ 超 25% 判据;0.10 时 23.1% ⇒ 达标。待实测" },
+    "arm.cable.stretch_k": { "level": "B", "source": "Ø1.5 7×7 不锈钢丝 EA ≈ 2.0e6 N", "note": "拉弯刚度 EA;用于弓形效应的张力变化估算" },
+    "arm.cable.pre_tension": { "level": "A", "source": "由弓形效应判据反解:T_nom ≥ ΔT/0.15 ⇒ ≥ 13.2 N,取 2 N 预紧 + 握持力", "note": "远端最不利工况需实测" },
+    "arm.cable.bend_radius": { "level": "C", "source": "弯折节点处 Bowden 管的最小弯曲半径 30 mm(⌀20 导向轮 + 节点偏置)", "note": "弓形效应模型用;待 CAD 复核" },
+    "arm.cable.breaking_load": { "level": "B", "source": "Ø1.5 7×7 不锈钢丝最小破断 ≈ 1.4 kN", "note": "" },
+    "arm.guide_pulley.wrap_deg_per_seg": { "level": "B", "source": "每节末端 1 组导向滑轮(⌀20)+ 张紧弹簧轮,合计包角 30°", "note": "把张紧轮并入该 30°(口径说明见 MODEL.md)" },
+    "remote.force_stage_ratio": { "level": "A", "source": "Lead 拍板(2026-11-23):1:6 增力放在远端电机盒内的减速级", "note": "指根不再缩行程 ⇒ 远端指节行程 = k_i × 59.5°" },
+    "remote.lever_ratio": { "level": "A", "source": "Lead 拍板:指根杠杆比 = 1.0(不缩行程);原 6.0 语义移入 force_stage_ratio", "note": "原值保留在 lever_ratio_superseded" },
+    "remote.tendon_moment_arm": { "level": "C", "source": "腱在指根处的力臂 10 mm(腱沿指背走线)", "note": "待 CAD/解剖复核" },
+    "remote.encoder.mounted_on": { "level": "A", "source": "编码器装在卷筒侧(增力级之后)", "note": "否则 6:1 增力级会把分辨率再除 6" },
+    "remote.motor.stall_torque": { "level": "B", "source": "12 V 减速电机 1:30,堵转 0.5 N·m", "note": "堵转 ⇒ 腱张力 125 N ⇒ 指端力上限 ≈ 1.06 kN;固件必须限流" },
+    "targets.*": { "level": "B", "source": "ARCHITECTURE §1.2 / §2 给定的验收阈值", "note": "本文件不做修改" }
+  }
+}
