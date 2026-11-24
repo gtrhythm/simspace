@@ -2,20 +2,20 @@
 # -*- coding: utf-8 -*-
 """TeleHand 长视频生成器(长视频线 mech-video)。
 
-> **一句话**:用 matplotlib 自绘 + 自研轻量 STL/多边形光栅器,生成一段
-> **≥ 5 分钟(目标 340 s / 6800 帧 @20 fps)** 的 TeleHand 设计说明视频:
+> 一句话:用 matplotlib 自绘 + 自研轻量 STL/多边形光栅器,生成一段
+> ≥ 5 分钟(目标 340 s / 6800 帧 @20 fps) 的 TeleHand 设计说明视频:
 > 宏观总装 → 穿戴端爆炸图 → 机构原理 → 单向离合与助力 → 1 m 臂与弯折节点
 > → 保真度实验 → 远端手 → 摄像头与记录 → 制造与装配 → 诚实边界。
 
-★ **这是"设计说明动画",不是实拍视频**:画面里的每个数字都来自
+★ 这是"设计说明动画",不是实拍视频:画面里的每个数字都来自
   `catalog/params.json`(唯一真源);若 `run/out/*.json` 存在则优先用其中的
   预算结果,并在画面上标注数据来源;否则一律标"示意(现场推算)"。
 
-★ **只读依赖**:`catalog/params.json`、`run/out/*.json`、`media/stl/*.stl`
-  —— 本脚本**只写** `media/frames/*.png`、`media/telehand-demo.mp4`、
+★ 只读依赖:`catalog/params.json`、`run/out/*.json`、`media/stl/*.stl`
+  —— 本脚本只写 `media/frames/*.png`、`media/telehand-demo.mp4`、
   `media/telehand-demo.gif`。
 
-★ **确定性**:同一份输入两次生成 ⇒ 帧 PNG 与 mp4 **逐字节相同**
+★ 确定性:同一份输入两次生成 ⇒ 帧 PNG 与 mp4 逐字节相同
   (PNG 不写时间戳;ffmpeg 加 `-fflags +bitexact -flags:v +bitexact`)。
 
 用法:
@@ -1589,7 +1589,7 @@ def scene_explode(fig, t, ctx):
         ("⑤ 单向离合", "容量 %.1f N·m · 异号 ⇒ 传力 0(人手自由)" % M["clutch_cap"], C_BAD),
         ("⑥ 助力弹簧", "k=%.1f N/mm · 预压 %.0f N · 行程 %.0f mm ⇒ %.0f N"
          % (M["spr_k_mm"], M["spr_pre"], M["spr_stroke"], M["spr_max"]), C_YEL),
-        ("⑦ 助力电机", "%.0f V · 1:%.0f · 空载 %.0f rpm · 绞盘 ∅%.0f mm · 堵转 %.2f N·m"
+        ("⑦ 助力电机", "%.0f V · 1:%.0f · 空载 %.0f rpm · 绞盘 ∅%.0f mm · 堵转 %.2f N·m(电机轴值)"
          % (M["motor_v"], M["motor_gear"], M["motor_rpm"], M["motor_drum"], M["motor_stall"]), C_YEL),
     ]
     y = 0.895
@@ -2047,7 +2047,7 @@ def scene_kinematics(fig, t, ctx):
          "assist.spring_max_force / clutch_drum_radius", C_YEL),
         ("离合容量", "%.1f N·m ⇒ 助力侧裕度 %.2f×"
          % (M["clutch_cap"], M["clutch_margin"]), "assist.clutch_capacity", C_BAD),
-        ("人机力比(被动)", "中指 %.2f× ⇒ 系统对力**衰减**(非增力机构)"
+        ("人机力比(被动)", "中指 %.2f× ⇒ 系统对力衰减(非增力机构)"
          % M["passive_gain_micro"] if M.get("passive_gain_micro") else "—",
          "budget.conclusions.passive_force_gain", C_SW),
         ("助力增益", "%.2f×(工作点:远端电机堵转)" % M["gain_eff"]
@@ -2391,7 +2391,7 @@ def scene_fidelity(fig, t, ctx):
     ax2.text(0.05, 0.40, "合计 %.4f° ≤ %.1f° ⇒ 裕度 %.4f°"
              % (tot, M["tgt"]["backlash_max_deg"], M["tgt"]["backlash_max_deg"] - tot),
              fontsize=9.2, color=C_OK)
-    ax2.text(0.05, 0.30, "F4 张力变化:弓形余长由**张紧器 k=%.0f N/m 吸收**"
+    ax2.text(0.05, 0.30, "F4 张力变化:弓形余长由张紧器 k=%.0f N/m 吸收"
              % M["tens_k"], fontsize=8.6, color=C_TEXT)
     dT = M["bget"](M["bF"], "criteria", 3, "value")
     if dT is not None:
@@ -2435,6 +2435,13 @@ def scene_fidelity(fig, t, ctx):
              "— 每格 = 该变体该判据的四槽判定记录条数与结论分布",
              fontsize=10.2, color=C_TEXT, weight="bold", va="top")
     xs = [0.015, 0.150, 0.352, 0.554, 0.756]
+    if ksum:
+        _tot = sum(v.get("records", 0) for v in ksum.values())
+        _fail = sum(len(v.get("failures") or []) for v in ksum.values())
+        ax4.text(0.985, 0.975, "%d 组(变体×判据)· %d 条判定记录 · %d 失败 · %d 报错"
+                 % (len(ksum), _tot, _fail,
+                    sum(1 for v in ksum.values() if v.get("error"))),
+                 fontsize=8.6, color=C_OK, ha="right", va="top")
     ax4.text(xs[0], 0.895, "判据", fontsize=8.8, color=C_DIM, va="top", weight="bold")
     for i, (_vk, vn) in enumerate(VARS):
         ax4.text(xs[i + 1], 0.895, vn, fontsize=8.8, color=C_DIM, va="top",
@@ -2639,8 +2646,11 @@ def scene_remote(fig, t, ctx):
         ("所需人手指力", "micro %.3f N / force %.3f N"
          % (M["human_force_micro"], M["human_force_force"])
          if M.get("human_force_micro") else "—", C_ACC),
-        ("堵转", "%.2f N·m ⇒ 腱张力 %.0f N(固件必须限流)"
-         % (M["rmotor_stall"], M["tendon_at_stall"]), C_BAD),
+        ("电机扭矩口径", "内核 stall_torque=%.2f N·m 是电机轴值"
+         "(×%d = %.0f N·m 输出轴);本装置上限 = 固件限矩"
+         "(卷筒侧 micro 0.5 / force 3.0 N·m,固件设定)"
+         % (M["rmotor_stall"], M["rmotor_gear"], M["rmotor_stall"] * M["rmotor_gear"]),
+         C_BAD),
         ("负载", "抓取 %.0f g ⇒ 物重 %.1f N" % (M["obj_mass"] * 1000, M["obj_w"]), C_OK),
     ]
     xcols = [0.03, 0.52]
@@ -2806,10 +2816,11 @@ def scene_manufacturing(fig, t, ctx):
                % (M["cable_id"], M["breaking"])),
               ("Bowden 外管", "PTFE ∅%.1f mm" % M["cable_od"]),
               ("绝对编码器", "12 bit(AS5600 级)· %.3f°/LSB" % M["enc_res"]),
-              ("助力电机", "%.0f V · 1:%.0f · %.0f rpm · 堵转 %.2f N·m"
+              ("助力电机", "%.0f V · 1:%.0f · %.0f rpm · 堵转 %.2f N·m(电机轴值)"
                % (M["motor_v"], M["motor_gear"], M["motor_rpm"], M["motor_stall"])),
-              ("远端电机", "%.0f V · 1:%.0f · 堵转 %.2f N·m"
-               % (M["remote"]["motor"]["voltage"], M["rmotor_gear"], M["rmotor_stall"])),
+              ("远端电机", "%.0f V · 1:%.0f · 堵转 %.2f N·m(电机轴值,×%d=%.0f N·m)"
+               % (M["remote"]["motor"]["voltage"], M["rmotor_gear"], M["rmotor_stall"],
+                  M["rmotor_gear"], M["rmotor_stall"] * M["rmotor_gear"])),
               ("拉簧", "k=%.1f N/mm · 预压 %.0f N · 行程 %.0f mm"
                % (M["spr_k_mm"], M["spr_pre"], M["spr_stroke"])),
               ("电源", "穿戴端 %.0f V/%.0f A · 远端 %.0f V/%.0f A"
@@ -2868,7 +2879,7 @@ def scene_honesty(fig, t, ctx):
     M = ctx["M"]
     live = ctx["prov"].get("live")
     header(fig, 10, "⑩ 诚实边界 —— 哪些是实测 / 推算 / 待实测 / 未做",
-           "★ 本片是**设计说明动画**,不是实拍;画面里的每一个数字都可回溯到文件或公式")
+           "★ 本片是设计说明动画,不是实拍;画面里的每一个数字都可回溯到文件或公式")
     cats = [
         ("公式/手册级(A·B)", C_OK,
          ["摩擦损耗 1−e^(−μβ):μ=%.2f(B)· %.2f(C)" % (M["mu"], M["mu_design"]),
@@ -2888,11 +2899,15 @@ def scene_honesty(fig, t, ctx):
           "输入可用屈曲角 %.0f°(MCP 保守值)" % M["input_range"],
           "腱力臂 %.0f mm / 指垫摩擦系数" % M["rho"],
           "弯折半径 %.0f mm / 弓形效应 ΔT" % M["bend_radius"]]),
-        ("未做(诚实缺口)", C_BAD,
+        ("未做 / 口径边界", C_BAD,
          ["实物装配与标定实测(本片无实拍)",
           "摩擦系数实测(拉动测力计)",
           "远端侧回差与指垫滑移实测",
-          "耐久/疲劳/满载抓取试验"]),
+          "耐久/疲劳/满载抓取试验",
+          "口径①:框架只能表达常数输入 ⇒ mech.freeze = 分档静态工况 ⇒ "
+          "「连续反向全程超越」这类动态性质今天证不了",
+          "口径②:stall_torque 是电机轴值(0.5×30=15 N·m);真上限 = 固件限矩"
+          "(卷筒 micro 0.5 / force 3.0 N·m)"]),
     ]
     concl_a = M["bget"](M["bA"], "conclusions") or {}
     concl_b = M["bget"](M["bB"], "conclusions") or {}
@@ -2907,8 +2922,11 @@ def scene_honesty(fig, t, ctx):
         ax.text(0.05, 0.94, title, fontsize=9.6, color=color, va="center", weight="bold")
         y = 0.83
         for it in items:
-            ax.text(0.05, y, "· " + it, fontsize=8.3, color=C_TEXT, va="top")
-            y -= 0.185
+            wrapped = textwrap.wrap(it, width=24)
+            for k, ln in enumerate(wrapped):
+                ax.text(0.05, y - k * 0.068, ("· " if k == 0 else "  ") + ln,
+                        fontsize=7.8, color=C_TEXT, va="top")
+            y -= 0.068 * len(wrapped) + 0.018
     # 底部:结论原文 + 本片是什么 + 核验命令
     ax2, _p2, _h2 = panel(fig, [0.018, 0.115, 0.962, 0.225], face=C_PANEL)
     ax2.set_xlim(0, 1)
@@ -2924,7 +2942,7 @@ def scene_honesty(fig, t, ctx):
         lines.append(("人机力比", concl_a["passive_force_statement"], C_WARN))
     if (M["bget"](M["bB"], "summary") or {}).get("不成立"):
         lines.append(("B 变体代价",
-                      "B 变体(助力搬到远端)⇒ 穿戴端助力增益判据**不成立**"
+                      "B 变体(助力搬到远端)⇒ 穿戴端助力增益判据不成立"
                       "(assist_enabled=0 ⇒ 增益 0 < 2)⇒ 这是 B 变体的代价", C_BAD))
     yy = 0.855
     for nm, tx, c in lines:
@@ -2937,7 +2955,7 @@ def scene_honesty(fig, t, ctx):
     ax2.text(0.545, 0.965, "本片是什么 / 不是什么", fontsize=9.6, color=C_TEXT,
              va="top", weight="bold")
     mids = [("是:按 catalog/params.json(唯一真源)与 ARCHITECTURE 契约绘制的"
-             "**设计说明动画**;几何按参数化尺寸自绘,数字按公式或预算推算并标证据级。",
+             "设计说明动画;几何按参数化尺寸自绘,数字按公式或预算推算并标证据级。",
              C_TEXT),
             ("不是:实拍 footage、不是仿真内核的渲染输出、不是验收结论;"
              "判据未闭环已在第 ⑥ 幕写明。", C_WARN),

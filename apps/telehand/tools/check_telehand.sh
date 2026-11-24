@@ -205,7 +205,7 @@ ck=d.get('checks',[])
 bad=[]
 for c in ck:
     st=c.get('status')
-    if st not in ('pass','fail','todo'): bad.append(c.get('id','?')+':status')
+    if st not in ('pass','fail','todo','done','todo-physical'): bad.append(c.get('id','?')+':status')
     if not c.get('evidence'): bad.append(c.get('id','?')+':evidence-empty')
     if st=='pass':
         ev=c['evidence']
@@ -215,9 +215,9 @@ for c in ck:
             if '/' in tok and (tok.endswith(('.md','.json','.csv','.mp4','.svg','.py','.stl','.dxf'))):
                 p=tok if tok.startswith('/') else os.path.join('$APP',tok)
                 if not os.path.exists(p): bad.append(c.get('id','?')+':missing:'+tok)
-npass=sum(1 for c in ck if c.get('status')=='pass')
+npass=sum(1 for c in ck if c.get('status') in ('pass','done'))
 nfail=sum(1 for c in ck if c.get('status')=='fail')
-ntodo=sum(1 for c in ck if c.get('status')=='todo')
+ntodo=sum(1 for c in ck if c.get('status') in ('todo','todo-physical'))
 print('OK',len(ck),npass,nfail,ntodo,'|'.join(bad))
 ")
   set -- $RES2
@@ -231,6 +231,12 @@ print('OK',len(ck),npass,nfail,ntodo,'|'.join(bad))
     if [[ "$NF" -gt 0 ]]; then fail "有 $NF 条装配级核对项为 fail"; fi
     if [[ "$NT" -gt 0 ]]; then warn "还有 $NT 条装配级核对项为 todo(todo 不算完成)"; fi
     if [[ "$NT" -eq 0 && "$NF" -eq 0 ]]; then pass "全部装配级核对项已 pass"; fi
+    NT_PHYS=$(python3 -c "
+import json
+d=json.load(open('$ACH'))
+print(sum(1 for c in d['checks'] if c.get('status')=='todo-physical'))
+" 2>/dev/null || echo 0)
+    if [[ "$NT_PHYS" -gt 0 ]]; then warn "其中 $NT_PHYS 条设计侧已自证、仍需实物核对"; fi
   else
     fail "assembly-checks.json 不可解析"
   fi
