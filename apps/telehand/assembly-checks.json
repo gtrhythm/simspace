@@ -1,6 +1,6 @@
 {
   "schema": "telehand-assembly-checks/1.0",
-  "note": "『设计约束达到装配级』的可核对清单。每条必须有核对方式与证据。status 取值:pass(已核对通过) · fail(已核对不通过) · done(同 pass,保留旧写法) · todo(未开始) · todo-physical(设计侧已自证/仍需实物核对)。**todo 与 todo-physical 都不算完成** —— 用户口径:设计约束没到装配级就继续深化。",
+  "note": "『设计约束达到装配级』的可核对清单。每条必须有核对方式与证据。status 取值:pass(已核对通过) · fail(已核对不通过) · done(同 pass,保留旧写法) · todo(未开始) · todo-physical(设计侧已自证/仍需实物核对)。**todo 与 todo-physical 都不算完成** —— 用户口径:设计约束没到装配级就继续深化。 逐条深化(量具/步骤/阈值/记录/不合格处置)见 docs/assembly-deepening.md。",
   "levels": {
     "A": "几何级(尺寸/干涉/行程)",
     "B": "力学级(力/扭矩/回差/摩擦)",
@@ -16,7 +16,9 @@
       "how": "打印件实物套手 + 游标卡尺量指节长",
       "evidence": "已由 CAD 自证:指套内腔/外廓由 catalog/params.json 的 hand.phalange_len(40/25/20)与手宽表驱动;gen_cad.py --check §1「CAD ↔ params 对账」逐条核对,§6 给出 64 个 STL 的实测包围盒与体积。实物套手仍需做(S/M/L 三档只出 M 档,换 S/L 需改 DESIGN['finger_width'] 一处)。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert"
+      "evidence_kind": "cad-selfcert",
+      "deepening_ref": "docs/assembly-deepening.md#a01",
+      "record": "run/out/a01.json"
     },
     {
       "id": "A02",
@@ -25,7 +27,9 @@
       "how": "指套装上后转动输出轴,读编码器 ⇒ 拟合 k_i",
       "evidence": "设计值已由 CAD 自证:gen_cad.py --check §2「绳传动链」逐指输出 r_f/r_s 与 params.link_ratio 的比值(误差 <1e-3),行程余量 5–39° ≥ 判据 3°。装配后实测 k̂_i 仍需做:见 manufacturing-plan.md §5.1(5 点标定,判据 |k̂−k| ≤0.02)。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert+runtime"
+      "evidence_kind": "cad-selfcert+runtime",
+      "deepening_ref": "docs/assembly-deepening.md#a02",
+      "record": "run/out/a02.json"
     },
     {
       "id": "A03",
@@ -34,7 +38,9 @@
       "how": "CAD 干涉检查 + budget.py 行程判定",
       "evidence": "已由 CAD 自证:gen_cad.py --check §2 输出 5 指输出轴转角 51.0/76.5/85.0/85.0/76.5°,对 90° 机械上限的余量 39/13.5/5/5/13.5°(≥ params.targets.joint_limit_margin_deg=3);§7 装配干涉 8 组关键件全部 OK(体素重叠 0–27 mm³)。",
       "status": "done",
-      "evidence_kind": "cad-selfcert"
+      "evidence_kind": "cad-selfcert",
+      "deepening_ref": "docs/assembly-deepening.md#a03",
+      "record": "run/out/a03.json"
     },
     {
       "id": "A04",
@@ -43,7 +49,9 @@
       "how": "CAD 干涉检查 + 实物弯折",
       "evidence": "CAD 侧:gen_cad.py --check §7 已核对夹持件/滑轮支架/理线卡的轴向间隙(9 mm / 15 mm,无重叠);±35°/节的可达性由 params.arm.joint.max_bend_deg 给出,弯折节点剖视图见 media/assembly.svg 视图 C。实物弯折仍需做。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert+runtime"
+      "evidence_kind": "cad-selfcert+runtime",
+      "deepening_ref": "docs/assembly-deepening.md#a04",
+      "record": "run/out/a04.json"
     },
     {
       "id": "A05",
@@ -52,7 +60,9 @@
       "how": "实物装索后按 90° 方向拉动,看索是否离壁 ≥1 mm",
       "evidence": "CAD 侧:索路与包角由 params(guide_pulley.diameter=20、wrap_deg_per_seg=30、cable.bend_radius=30)驱动,见 layout-and-fixture.md §3.2 与 assembly.svg 视图 C;理线卡(media/stl/cable-clip.stl)按 5×Ø3.4 管孔建模。实物不跳槽/不磨壁仍需做。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert"
+      "evidence_kind": "cad-selfcert",
+      "deepening_ref": "docs/assembly-deepening.md#a05",
+      "record": "run/out/a05.json"
     },
     {
       "id": "A06",
@@ -61,7 +71,9 @@
       "how": "全行程拉索,测张力曲线,张力 > 0.5 N",
       "evidence": "CAD 侧:恒力张紧器座(media/stl/tensioner-seat.stl)按 params.hand.shaft.tensioner{constant_force, 2.0 N} 出图,臂节张紧座按 params.arm.tensioner{k=50 N/m, preload=2 N} 出图;gen_cad.py --check §2 给出臂沿程损耗(设计 μ=0.10 ⇒ 23.0%,≤25% 判据)。张力曲线实测仍需做。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert+runtime"
+      "evidence_kind": "cad-selfcert+runtime",
+      "deepening_ref": "docs/assembly-deepening.md#a06",
+      "record": "run/out/a06.json"
     },
     {
       "id": "A07",
@@ -70,7 +82,9 @@
       "how": "CAD 干涉 + 实物五指全屈",
       "evidence": "已由 CAD 自证:gen_cad.py --check §7「远端近节连杆 vs 远端掌板」体素重叠 0 mm³;5 指指根间距 22 mm、连杆宽 14 mm(远端掌板),掌板与连杆的 Z 向分层由 CAD 给出(连杆坐在 9 mm 指根座上)。实物五指全屈仍需做。",
       "status": "done",
-      "evidence_kind": "cad-selfcert"
+      "evidence_kind": "cad-selfcert",
+      "deepening_ref": "docs/assembly-deepening.md#a07",
+      "record": "run/out/a07.json"
     },
     {
       "id": "A08",
@@ -79,7 +93,9 @@
       "how": "实物更换一次并计时",
       "evidence": "CAD 侧:指垫做成两个独立件号(R27 软 TPU / R28 硬 PA-CF),嵌合槽尺寸一致 ⇒ 互换不拆掌板(见 media/stl/finger-pad-soft.stl 与 finger-pad-hard.stl)。实物更换计时仍需做。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert"
+      "evidence_kind": "cad-selfcert",
+      "deepening_ref": "docs/assembly-deepening.md#a08",
+      "record": "run/out/a08.json"
     },
     {
       "id": "A09",
@@ -88,7 +104,9 @@
       "how": "敲击台面,量画面位移",
       "evidence": "CAD 侧:腕部相机座(media/stl/camera-mount-wrist.stl)为 ∅30 U 形抱箍 + 14×20 立板,掌部相机座带 1/4-20 孔;刚度未做机检(需实物敲击测像素位移)。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert+runtime"
+      "evidence_kind": "cad-selfcert+runtime",
+      "deepening_ref": "docs/assembly-deepening.md#a09",
+      "record": "run/out/a09.json"
     },
     {
       "id": "B01",
@@ -96,7 +114,9 @@
       "what": "单向离合:人正向驱动时助力叠加、反向时零阻力(不顶手)",
       "how": "反向用例 + 实物:断电时手指应零阻力自由活动",
       "evidence": "conformance/cases/*mech*clutch* + 实物手感记录",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b01",
+      "record": "run/out/b01.json"
     },
     {
       "id": "B02",
@@ -104,7 +124,9 @@
       "what": "助力增益实测 ≥ 2.0×(判定目标)",
       "how": "弹簧秤拉指端,比较通电/断电",
       "evidence": "run/out/assist-gain.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b02",
+      "record": "run/out/b02.json"
     },
     {
       "id": "B03",
@@ -112,7 +134,9 @@
       "what": "指令保真度:远端角度误差 ≤ 2.0°(含弯折工况)",
       "how": "编码器读数比对,重复 5 次取最坏",
       "evidence": "run/out/fidelity-*.json + 实测",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b03",
+      "record": "run/out/b03.json"
     },
     {
       "id": "B04",
@@ -120,7 +144,9 @@
       "what": "回差 ≤ 0.6°(全行程往返)",
       "how": "往返各 3 次,量最大角差",
       "evidence": "run/out/backlash.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b04",
+      "record": "run/out/b04.json"
     },
     {
       "id": "B05",
@@ -128,7 +154,9 @@
       "what": "沿程摩擦损耗 ≤ 25%(含弯折)",
       "how": "拉索测力计,比较近端/远端张力",
       "evidence": "run/out/cable-loss.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b05",
+      "record": "run/out/b05.json"
     },
     {
       "id": "B06",
@@ -136,7 +164,9 @@
       "what": "索张力随行程变化 ≤ ±15%(弓形效应)",
       "how": "张力传感器全程扫描",
       "evidence": "run/out/tension-sweep.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b06",
+      "record": "run/out/b06.json"
     },
     {
       "id": "B07",
@@ -144,7 +174,9 @@
       "what": "指尖力:micro ≥ 8 N、force ≥ 50 N",
       "how": "力传感器或弹簧秤顶指尖",
       "evidence": "run/out/tip-force.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b07",
+      "record": "run/out/b07.json"
     },
     {
       "id": "B08",
@@ -152,7 +184,9 @@
       "what": "抓取 500 g 物体不滑落(保持力有余量)",
       "how": "提起并保持 60 s",
       "evidence": "run/out/grip-hold.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b08",
+      "record": "run/out/b08.json"
     },
     {
       "id": "B09",
@@ -161,7 +195,9 @@
       "how": "力加载 60 s + 量行程变化",
       "evidence": "CAD 侧机检已给:指套截面惯性矩 I=1858–3287 mm⁴(壁 1.6 mm)、远端近节连杆 I=252 mm⁴、堵转挠度 1.39 mm、根部应力 25.5 MPa(安全系数 2.7)——见 gen_cad.py --check §3。实物在 30 N 下加载 60 s 的变形量仍需测。",
       "status": "todo-physical",
-      "evidence_kind": "cad-selfcert+runtime"
+      "evidence_kind": "cad-selfcert+runtime",
+      "deepening_ref": "docs/assembly-deepening.md#b09",
+      "record": "run/out/b09.json"
     },
     {
       "id": "B10",
@@ -169,7 +205,9 @@
       "what": "最坏弯折工况下不发生滑车/跳齿/索松弛",
       "how": "F 变体实物全弯后做 50 次往复",
       "evidence": "run/out/bend-extreme.json + 视频",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#b10",
+      "record": "run/out/b10.json"
     },
     {
       "id": "C01",
@@ -177,7 +215,9 @@
       "what": "穿戴端 12 V/3 A、远端 24 V/5 A 供电到位,压降不致电机欠压",
       "how": "满负载测端电压",
       "evidence": "docs/electrical-and-control.md §供电 + 实测",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#c01",
+      "record": "run/out/c01.json"
     },
     {
       "id": "C02",
@@ -185,7 +225,9 @@
       "what": "急停物理可达(≤0.3 s 内切断助力电机),并有硬件限流",
       "how": "急停后测残余助力时间",
       "evidence": "docs/electrical-and-control.md + 实测",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#c02",
+      "record": "run/out/c02.json"
     },
     {
       "id": "C03",
@@ -193,7 +235,9 @@
       "what": "编码器零位标定流程可重复(两次标定结果一致)",
       "how": "重复标定两次比对",
       "evidence": "run/out/calibration-encoder-zero.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#c03",
+      "record": "run/out/c03.json"
     },
     {
       "id": "C04",
@@ -201,7 +245,9 @@
       "what": "控制回路无单点故障导致失控助力(软件+硬件双限流)",
       "how": "断开 MCU/短接故障注入,验证助力失效在安全侧",
       "evidence": "docs/electrical-and-control.md §失效安全",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#c04",
+      "record": "run/out/c04.json"
     },
     {
       "id": "C05",
@@ -209,7 +255,9 @@
       "what": "记录通道:关节角/张力/电流/时间戳落盘且可回放",
       "how": "跑一次循环后回放比对",
       "evidence": "run/out/*.envelope.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#c05",
+      "record": "run/out/c05.json"
     },
     {
       "id": "C06",
@@ -217,7 +265,9 @@
       "what": "相机与仿真状态对齐(时间戳/位姿)",
       "how": "敲击同步事件,核对帧与状态",
       "evidence": "frame 交接面校验输出",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#c06",
+      "record": "run/out/c06.json"
     },
     {
       "id": "D01",
@@ -225,7 +275,9 @@
       "what": "BOM 每行有可下单的型号与出处(链接或目录号)",
       "how": "逐行检索确认",
       "evidence": "docs/bom.csv + catalog/parts-*.json",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#d01",
+      "record": "run/out/d01.json"
     },
     {
       "id": "D02",
@@ -233,7 +285,9 @@
       "what": "关键件有第二来源或替代方案(电机/编码器/轴承/索)",
       "how": "每个关键件列 ≥2 候选",
       "evidence": "docs/procurement.md §替代方案",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#d02",
+      "record": "run/out/d02.json"
     },
     {
       "id": "D03",
@@ -241,7 +295,9 @@
       "what": "总成本给出区间与不确定度,关键不确定项列出收窄计划",
       "how": "对照 §成本模型逐项核",
       "evidence": "docs/procurement.md §成本",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#d03",
+      "record": "run/out/d03.json"
     },
     {
       "id": "D04",
@@ -249,7 +305,9 @@
       "what": "专利风险项留痕(关键词/日期/结论)",
       "how": "逐项检索记录",
       "evidence": "docs/procurement.md §专利",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#d04",
+      "record": "run/out/d04.json"
     },
     {
       "id": "D05",
@@ -257,7 +315,9 @@
       "what": "备件清单(易损件型号/数量/到货周期)",
       "how": "对照维护性定义",
       "evidence": "docs/manufacturing-plan.md §备件",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#d05",
+      "record": "run/out/d05.json"
     },
     {
       "id": "E01",
@@ -265,7 +325,9 @@
       "what": "长视频 ≥ 5 分钟且覆盖宏观→微观全流程",
       "how": "ffprobe 量时长 + 分镜表核对",
       "evidence": "media/telehand-demo.mp4 + docs/video-plan.md",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#e01",
+      "record": "run/out/e01.json"
     },
     {
       "id": "E02",
@@ -273,7 +335,9 @@
       "what": "视频中每个数字可溯源到 params.json 或 run/out",
       "how": "抽查 10 个数字",
       "evidence": "docs/video-plan.md §数据来源",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#e02",
+      "record": "run/out/e02.json"
     },
     {
       "id": "E03",
@@ -281,7 +345,9 @@
       "what": "诚实边界明示:哪些是模型推算、哪些是实测、哪些未做",
       "how": "视频末幕 + 文档章节",
       "evidence": "docs/video-plan.md §诚实边界",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#e03",
+      "record": "run/out/e03.json"
     },
     {
       "id": "E04",
@@ -289,7 +355,9 @@
       "what": "项目级机检全绿",
       "how": "bash apps/telehand/tools/check_telehand.sh",
       "evidence": "机检输出",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#e04",
+      "record": "run/out/e04.json"
     },
     {
       "id": "E05",
@@ -297,7 +365,9 @@
       "what": "库函数缺口台账在册,框架侧改进项已列",
       "how": "读台账 + 复核引用文件存在",
       "evidence": "docs/design/library-gap-ledger.md",
-      "status": "todo"
+      "status": "todo",
+      "deepening_ref": "docs/assembly-deepening.md#e05",
+      "record": "run/out/e05.json"
     }
   ],
   "status_vocabulary": {

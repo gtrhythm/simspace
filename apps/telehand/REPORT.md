@@ -119,6 +119,7 @@
 | 真实量 ↔ 框架量（证据级） | [`docs/real-world-mapping.md`](./docs/real-world-mapping.md) |
 | 布局/制造/采购 | [`docs/layout-and-fixture.md`](./docs/layout-and-fixture.md) · [`manufacturing-plan.md`](./docs/manufacturing-plan.md) · [`procurement.md`](./docs/procurement.md) · [`bom.csv`](./docs/bom.csv) |
 | 装配级核对清单（35 条） | [`assembly-checks.json`](./assembly-checks.json) |
+| **装配级深化书**（每条怎么测/阈值/记录/不合格怎么办 + 尺寸链与公差） | [`docs/assembly-deepening.md`](./docs/assembly-deepening.md) |
 | 视频分镜表 | [`docs/video-plan.md`](./docs/video-plan.md) |
 | **框架侧**：库缺口台账 / 查询面 | [`docs/design/library-gap-ledger.md`](../../docs/design/library-gap-ledger.md) · [`agent-library-query-surface.md`](../../docs/design/agent-library-query-surface.md) |
 | **第二条长线**：实验室数字孪生 | [`docs/design/lab-digital-twin.md`](../../docs/design/lab-digital-twin.md) |
