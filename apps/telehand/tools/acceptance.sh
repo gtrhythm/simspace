@@ -48,7 +48,7 @@ for v,r in d.items():
     for k,n in r['summary'].items():
         if k in ('成立','不成立','判不了'): s[k]=s.get(k,0)+n
 bend=d['A-baseline'].get('conclusions',{}).get('fidelity_bend_limit_deg_per_joint')
-print('成立 %d / 不成立 %d / 判不了 %d · F1 上限 %.1f°/节' % (s.get('成立',0),s.get('不成立',0),s.get('判不了',0),bend or 0))
+print('%d 变体合计: 成立 %d / 不成立 %d / 判不了 %d · F1 上限 %.1f°/节' % (len(d),s.get('成立',0),s.get('不成立',0),s.get('判不了',0),bend or 0))
 ")
 record "力学预算 + 判据" "bash apps/telehand/run/run.sh budget" "$rc" "$concl"
 
@@ -70,8 +70,9 @@ record "长视频 ≥300 s" "ffprobe media/telehand-demo.mp4" "$((1-ok))" "${dur
 if [[ -x "$ROOT/kernel-rs/target/release/conformance" ]]; then
   "$ROOT/kernel-rs/target/release/conformance" >"$TMP/conf.log" 2>&1
   rc=$?
-  npass=$(grep -c "^PASS" "$TMP/conf.log"); nfail=$(grep -c "^FAIL" "$TMP/conf.log")
-  record "框架验收套件" "kernel-rs/target/release/conformance" "$rc" "PASS $npass / FAIL $nfail"
+  summary=$(grep -oE "Rust 内核:[0-9]+/[0-9]+ 通过" "$TMP/conf.log" | tail -1)
+  nfail=$(grep -c "^FAIL" "$TMP/conf.log")
+  record "框架验收套件" "kernel-rs/target/release/conformance" "$rc" "${summary:-PASS?/FAIL?} · FAIL $nfail"
 fi
 
 # 6) 框架侧：库清单对账
