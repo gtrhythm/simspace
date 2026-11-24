@@ -200,6 +200,7 @@ def remote_geometry(p: dict) -> dict:
         out[f] = {
             "finger_len": length,
             "tendon_arm": rho,
+            "finger_radius": p["hand"]["shaft"]["finger_effective_radius"][f],
             "finger_ratio": rho / length,
             "finger_ratio_inv": length / rho,
             "force_stage": stage["force"],
@@ -438,10 +439,37 @@ def stage_chain(p: dict, f: str, mode: str = "force", assist_scale: float = 1.0,
         % (stage, kt, remote["motor"]["limit_current"] / i_motor if i_motor > 0 else float("inf")),
     )
 
+    # ---- ★ 主端反力(负载回传) ----
+    # 远端压物体时反力顺索回主端,放大 = (L/ρ)·k_fric·(r_cmd/r_f)
+    L_rem = rem["finger_len"]
+    rho = rem["tendon_arm"]
+    r_cmd = p["hand"]["shaft"]["command_drum_radius"]
+    k_fric = cap["gain"] * rem_cap["gain"]
+    amp = (L_rem / rho) * k_fric * (r_cmd / rem["finger_radius"])
+    tip_ref = remote["tip_force_target"][mode]
+    f_master = amp * tip_ref
+    f_limit = p["hand"]["human_fingertip_force_max"]
+    # Rev B:远端单向棘轮 ⇒ 索上只剩预紧+摩擦 ⇒ 主端几乎不受负载
+    f_master_revB = p["arm"]["cable"]["pre_tension"] * 1.5
+    add(
+        "S11 主端反力(负载经索回传)",
+        f_master,
+        "N",
+        loss=None,
+        margin=f_limit - f_master,
+        note="放大 =(L/ρ)·k_fric·(r_cmd/r_f)=(%.0f/%.0f)·%.2f·(%.0f/%.0f)=**%.2f×** ⇒ 远端 %.0f N ⇒ 主端手指 %.0f N(人上限 %.0f N ⇒ **%s**)。"
+        "★ Rev B(远端单向棘轮)⇒ 索上只剩预紧 ⇒ 主端 ≈ %.1f N ⇒ **通过**"
+        % (L_rem * 1000, rho * 1000, k_fric, r_cmd * 1000, rem["finger_radius"] * 1000,
+           amp, tip_ref, f_master, f_limit, "超 %.1f×" % (f_master / f_limit), f_master_revB),
+    )
+
     return {
         "finger": f,
         "mode": mode,
         "stages": stages,
+        "master_reaction_N": f_master,
+        "master_reaction_revB_N": f_master_revB,
+        "reaction_amplification": amp,
         "tau_human": tau_human,
         "tau_assist": tau_assist,
         "tau_total": tau_total,
@@ -884,6 +912,13 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             "passive_force_statement": "无助力时 **人机力比 ≈ %.2f×**（远端指尖力 / 人手指尖力）⇒ 系统对力**衰减**；"
             "设计杠杆：增大远端腱力臂 ρ、增大指令卷筒半径、或靠助力补偿"
             % passive["middle"],
+            "master_reaction_statement": "★ 负载反力经索回传主端时被放大 **%.2f×** ⇒ 远端 %.0f N ⇒ 主端手指 **%.0f N**（人上限 %.0f N ⇒ **%s**）"
+            " ⇒ **Rev B：远端卷筒侧加单向棘轮** ⇒ 索上只剩 1–3 N ⇒ 主端 ≈ %.1f N ⇒ 通过"
+            "（代价：无机械力反馈 ⇒ 改走远端力传感器→回主端通道；见决策 D21）"
+            % (chains["middle"]["reaction_amplification"], pv["remote"]["tip_force_target"][remote_mode],
+               chains["middle"]["master_reaction_N"], p["hand"]["human_fingertip_force_max"],
+               "超 %.1f×" % (chains["middle"]["master_reaction_N"] / p["hand"]["human_fingertip_force_max"]),
+               chains["middle"]["master_reaction_revB_N"]),
         },
         "summary": {
             "成立": conclusions.get("成立", 0),

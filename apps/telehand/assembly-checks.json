@@ -368,6 +368,17 @@
       "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#e05",
       "record": "run/out/e05.json"
+    },
+    {
+      "id": "A10",
+      "level": "A",
+      "what": "远端侧单向棘轮:索只驱动卷筒不驱动手指 ⇒ 负载反力不回传主端",
+      "how": "① 装机后:主端手指顶住(远端电机断电)⇒ 远端手指应**不被顶动**(棘轮锁死) ② 远端带载 10 N 时,主端手指受力应 ≤5 N(而不是 86 N) ③ 用测力计量索张力:带载时索张力仍 ≈1–3 N",
+      "evidence": "docs/mechanism-design.md §7.4;决策 D21;params.remote.clutch",
+      "record": "run/out/cal-remote-clutch.json",
+      "status": "todo-physical",
+      "deepening_ref": "docs/assembly-deepening.md#a10",
+      "note": "★ 该件是 Rev B 新增(远端侧 M04-<指>);CAD 侧待出图"
     }
   ],
   "status_vocabulary": {

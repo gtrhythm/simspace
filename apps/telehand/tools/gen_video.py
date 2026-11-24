@@ -1272,9 +1272,12 @@ def build_arm(M, bend_deg=0.0):
                                 offset=c), hexrgb("#c9d3de")))
         parts.append((transform(pulley(pul_r * 0.6, 4.0, n=16), rot_matrix(math.pi / 2, 0, 0),
                                 offset=c + np.array([0, 0, 15])), hexrgb("#ffb74d")))
-    # 索路:沿管中心线走,在节点被滑轮转向
-    path = [pts[i] for i in range(n + 1)]
-    parts.append((pipe(path, 1.2, n=6), hexrgb("#e05fd0")))
+    # 索路:**5 根 Bowden(每指一根)** —— 沿 Z 错开,让"5 路"看得见
+    #   (此前只画 1 根代表索 ⇒ 观众会问"一根索怎么传五根手指" ⇒ 图比设计少画了 4 根)
+    for k in range(5):
+        dz = (k - 2) * 5.0
+        path_k = [pts[i] + np.array([0.0, 0.0, dz]) for i in range(n + 1)]
+        parts.append((pipe(path_k, 0.95, n=6), hexrgb("#e05fd0")))
     return parts, pts
 
 
@@ -1509,10 +1512,28 @@ def scene_overview(fig, t, ctx):
     u = ph * 3 - seg
     px = lerp(xs[seg] + 0.095, xs[seg + 1] - 0.095, u)
     ax2.plot([px], [0.53], "o", color="#ffffff", ms=6, zorder=5)
-    ax2.text(0.03, 0.18, "内丝 ∅%.1f mm(钢 7×7) / 外管 ∅%.1f mm(PTFE)"
-             % (M["cable_id"], M["cable_od"]), fontsize=8.6, color=C_DIM)
-    ax2.text(0.03, 0.06, "索总长 %.0f mm · 沿程摩擦系数 %.2f"
-             % (M["cable_len"], M["mu"]), fontsize=8.6, color=C_DIM)
+    # ★ **5 根 Bowden:每指一根**(拇/食/中/无名/小)—— 此前只画 1 根代表索
+    FINGERS = [("拇", "#ff8a80"), ("食", "#ffd180"), ("中", "#9ce7a5"),
+               ("无名", "#8ab4ff"), ("小", "#d7a6ff")]
+    for k, (fn, fc) in enumerate(FINGERS):
+        y = 0.455 + k * 0.043
+        ax2.plot([xs[1] + 0.095, xs[2] - 0.095], [y, y], color=fc, lw=1.5, zorder=3)
+        ax2.text((xs[1] + xs[2]) / 2, y + 0.028, fn, fontsize=6.8, color=fc, ha="center")
+    ax2.text(0.03, 0.72, "**5 根 Bowden(每指一根)**,不是一根", fontsize=8.8, color=C_TEXT)
+    # ★ 三条力路(回答"力量从哪来、往哪去")
+    ax2.text(0.03, 0.395, "三条力路(别混):", fontsize=8.6, color=C_TEXT, weight="bold")
+    ax2.text(0.03, 0.335, "① 指令(5 根索):传**运动**;索张力 = 远端腱反力(随负载变化)",
+             fontsize=8.2, color=C_ROSE)
+    ax2.text(0.03, 0.275, "② 负载力(远端 5 电机出):micro 10 N / force 60 N — **力源不在手上**",
+             fontsize=8.2, color=C_OK)
+    ax2.text(0.03, 0.215, "③ 助力(穿戴端 1 套 + 5 离合轮):1.404 N·m,增益 3.78× — **只作用在主端**",
+             fontsize=8.2, color=C_ACC)
+    ax2.text(0.03, 0.155, "⚠ 若远端卷筒直接吃索:负载反力顺索回主端并放大 **8.6×**(10 N⇒86 N)⇒ 主端锁死",
+             fontsize=8.0, color=C_BAD)
+    ax2.text(0.03, 0.10, "   ⇒ 修法:远端卷筒加**单向离合** ⇒ 索上只剩 1–3 N(代价:无机械力反馈)",
+             fontsize=8.0, color=C_DIM)
+    ax2.text(0.03, 0.10, "内丝 ∅%.1f mm(钢 7×7) / 外管 ∅%.1f mm(PTFE) · 总长 %.0f mm · μ=%.2f"
+             % (M["cable_id"], M["cable_od"], M["cable_len"], M["mu"]), fontsize=8.0, color=C_DIM)
     footer(fig, "① 宏观总览:传信与承力分离 —— 臂只传指令,力由远端自己产生")
     subtitle(fig, ctx["sub"](t), "数据来源:catalog/params.json")
 
@@ -2193,9 +2214,13 @@ def scene_arm(fig, t, ctx):
     show3d(fig, [0.018, 0.455, 0.560, 0.420], armp, cam, bg=(0.035, 0.045, 0.06))
     fig.text(0.298, 0.862, "整臂弯折动画(每节 %.1f°)" % bend, fontsize=10.5,
              color=C_SEG_B, ha="center", weight="bold")
-    fig.text(0.298, 0.845, "总包角 β = %.0f°(每节 %.0f° × %d 节)"
+    fig.text(0.298, 0.840, "总包角 β = %.0f°(每节 %.0f° × %d 节)"
              % (math.degrees(M["betas"][0] / M["nseg"] * 5), M["wrap_per_seg"], M["nseg"]),
              fontsize=8.6, color=C_DIM, ha="center")
+    # ★ 管内是 **5 根** Bowden(每指一根),不是一根
+    fig.text(0.018, 0.448, "管内 5 根 Bowden(每指一根:拇/食/中/无名/小)· 内丝 ∅%.1f / 外管 ∅%.1f"
+             % (M["cable_id"], M["cable_od"]),
+             fontsize=8.4, color=C_ROSE, ha="left")
 
     # 万向节剖视
     jparts = build_clutch_3d(M)  # 借用不了,单独搭

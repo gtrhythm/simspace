@@ -225,6 +225,14 @@
           480
         ]
       }
+    },
+    "clutch": {
+      "type": "overrunning_ratchet",
+      "capacity_Nm": 0.6,
+      "drum_radius": 0.004,
+      "one_way": true,
+      "between": "cable_drum(r_cmd 7mm) ↔ spool(r 4mm)",
+      "purpose": "索只驱动卷筒(单向);负载反力不得回传到索 ⇒ 主端不感受负载"
     }
   },
   "electrical": {
@@ -413,6 +421,11 @@
       "level": "C",
       "source": "固件限矩设计值(卷筒侧 N·m)",
       "note": "micro 0.5 ⇒ 腱张力 125 N ⇒ 指尖力 14.7 N;force 3.0 ⇒ 750 N ⇒ 88 N。⚠ 框架当前**没有**限矩输入位(mech.motor 只有限流)⇒ 空间里的电机能力值与设计限矩口径不同 ⇒ 已记缺口台账 M3。"
+    },
+    "remote.clutch": {
+      "level": "C",
+      "source": "Lead 2026-11-24 由『力量怎么传』核账得出的 Rev B 决定",
+      "note": "★ 现状(无离合):负载反力顺索回主端,放大 (L/ρ)·k_fric·(r_cmd/r_f)=8.6× ⇒ 远端 10 N ⇒ 主端 86 N(人上限 30)⇒ 主端锁死。加单向棘轮后索上只剩 1–3 N(预紧+摩擦)⇒ 主端不受负载;代价=无机械力反馈(改走远端力传感器→回主端通道)。⚠ 框架侧需注意:mech.overrunning_clutch 的语义是按**主端**建模的(同号才传力),直接搬到远端是**语义拉伸** ⇒ 需要一条语义正确的行为或外部处理(见决策 D21)"
     }
   }
 }
