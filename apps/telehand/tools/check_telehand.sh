@@ -207,6 +207,18 @@ else
   fail "缺 docs/design/library-gap-ledger.md"
 fi
 
+head_ "成本模型（材料/工时/批量/降本）"
+if [[ -f "$APP/docs/cost-model.md" ]]; then
+  pass "成本模型文档存在"
+  if grep -q "首台全成本" "$APP/docs/cost-model.md" && grep -q "降本杠杆" "$APP/docs/cost-model.md"; then
+    pass "成本模型含 首台全成本 与 降本杠杆 两节"
+  else
+    fail "成本模型缺 首台全成本/降本杠杆 节"
+  fi
+else
+  fail "缺 docs/cost-model.md"
+fi
+
 head_ "装配级核对清单（没到装配级就继续深化）"
 ACH="$APP/assembly-checks.json"
 if [[ -f "$ACH" ]]; then
