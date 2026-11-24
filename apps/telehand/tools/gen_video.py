@@ -2646,9 +2646,7 @@ def scene_remote(fig, t, ctx):
         ("所需人手指力", "micro %.3f N / force %.3f N"
          % (M["human_force_micro"], M["human_force_force"])
          if M.get("human_force_micro") else "—", C_ACC),
-        ("电机扭矩口径", "内核 stall_torque=%.2f N·m 是电机轴值"
-         "(×%d = %.0f N·m 输出轴);本装置上限 = 固件限矩"
-         "(卷筒侧 micro 0.5 / force 3.0 N·m,固件设定)"
+        ("电机扭矩口径", "电机轴值 %.2f N·m(×%d=%.0f);真上限=固件限矩 0.5/3.0 N·m"
          % (M["rmotor_stall"], M["rmotor_gear"], M["rmotor_stall"] * M["rmotor_gear"]),
          C_BAD),
         ("负载", "抓取 %.0f g ⇒ 物重 %.1f N" % (M["obj_mass"] * 1000, M["obj_w"]), C_OK),

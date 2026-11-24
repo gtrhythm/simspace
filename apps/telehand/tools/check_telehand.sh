@@ -104,6 +104,18 @@ for f in "$APP"/media/stl/*.stl; do
   if [[ "$sz" -lt 100 ]]; then BADSTL=$((BADSTL+1)); fi
 done
 if [[ "$BADSTL" -eq 0 ]]; then pass "所有 STL 非空 (无 <100 B 的碎件)"; else fail "$BADSTL 个 STL 过小/损坏"; fi
+# ★ **标准格式合规**:二进制 STL = 80B 头 + uint32 面数 + 每面 50B
+#   （曾踩坑:writer 每面只写 48B ⇒ 标准读法直接读不了 ⇒ "有文件"不等于"可读"）
+STLR=$(python3 -c "
+import struct,glob,os
+bad=[]
+for f in sorted(glob.glob('$APP/media/stl/*.stl')):
+    with open(f,'rb') as fh:
+        fh.read(80); n=struct.unpack('<I',fh.read(4))[0]
+    if os.path.getsize(f)!=84+50*n: bad.append(os.path.basename(f))
+print(len(bad))
+" 2>/dev/null || echo 1)
+if [[ "$STLR" == "0" ]]; then pass "所有 STL 是标准二进制格式 (80B 头 + 50B/面)"; else fail "$STLR 个 STL 不是标准 50B/面格式"; fi
 NDXF=$(ls "$APP"/media/dxf/*.dxf 2>/dev/null | wc -l)
 if [[ "$NDXF" -ge 1 ]]; then pass "DXF 切割件 $NDXF 个"; else fail "缺 DXF"; fi
 if [[ -s "$APP/media/assembly.svg" ]]; then

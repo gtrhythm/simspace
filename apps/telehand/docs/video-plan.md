@@ -38,31 +38,67 @@ height=720
 r_frame_rate=20/1
 nb_frames=6800          ← 帧文件数也是 6800 ⇒ 帧数 = fps × 时长 ✓
 duration=340.000000     ← ≥ 300 s ✓(C5)
-size=9054393            (9,054,393 B ≈ 8.6 MiB)
+size=9213071            (9,213,071 B ≈ 8.8 MiB)
 ```
 
 | 产物 | 大小 |
 |---|---|
-| `media/telehand-demo.mp4` | 9,054,393 B(1280×720 / 20 fps / 340.000000 s) |
-| `media/telehand-demo.gif` | 4,265,464 B(5 fps 摘要) |
-| `media/frames/*.png` | 6800 张,合计 ≈ 1.2 GB |
+| `media/telehand-demo.mp4` | 9,213,071 B(1280×720 / 20 fps / 340.000000 s) |
+| `media/telehand-demo.gif` | 4,166,995 B(5 fps 摘要) |
+| `media/frames/*.png` | 6800 张,合计 ≈ 1.3 GB |
 
-### 1.1 确定性实测（同输入两次生成）
+**最终 md5（交付这一版）**
+
+```
+58a74921f37da4d14b5eee524fc53f98   (6800 帧 PNG 的 md5 清单聚合)
+bc1b5da224ff611ebb4b271ff32d0788   media/telehand-demo.mp4
+bdd79c3ad1a385971661bc9d0dddb403   media/telehand-demo.gif
+```
+
+### 1.1 确定性实测（同输入两次生成，连续三轮均通过）
 
 ```bash
 # 连跑两次,逐帧 md5 + 产物 md5 对比;并对输入(参数/预算/STL)做快照
-INPUT SNAPSHOT A: 0c87b5b6b2c62b91e82dc6fbfac353c4
-framesA aggregate: 9c3df757a54b51dca65cc71ec3c9373d
-INPUT SNAPSHOT B: 0c87b5b6b2c62b91e82dc6fbfac353c4   ← 输入未变
-framesB aggregate: 9c3df757a54b51dca65cc71ec3c9373d
+# 输入快照(STL 冻结快照 + params.json + budget-all.json + kernel-run-summary.json)
+INPUT SNAPSHOT A:  c72892cb29425eeedea215277d2d75ef / 4fa401fe29b9bf65103d317b426a994b
+framesA aggregate:  58a74921f37da4d14b5eee524fc53f98
+INPUT SNAPSHOT B:  c72892cb29425eeedea215277d2d75ef / 4fa401fe29b9bf65103d317b426a994b  ← 输入未变
+framesB aggregate:  58a74921f37da4d14b5eee524fc53f98
 FRAMES: IDENTICAL (6800/6800)
-MP4:    IDENTICAL   (md5 4164d13d276f97e8253d3eda9ae53f16)
+MP4:    IDENTICAL   (md5 bc1b5da224ff611ebb4b271ff32d0788)
 GIF:    IDENTICAL
 ```
 
 ⇒ **帧 PNG 与 mp4 都逐字节相同**（不只是"尽量确定"）。
 （早先一轮曾出现"帧不同"，已定位为**输入变了**：mech-cad 在两次运行之间重写了
 `media/stl/*.stl`；加了输入快照后即可自证"同输入 ⇒ 同产物"。）
+
+---
+
+### 1.2 版面机检（三处曾被指出的文字重叠）
+
+`apps/telehand` 下执行（**像素级实测，非目测**）：
+
+```python
+import numpy as np; from PIL import Image
+a = np.array(Image.open("media/frames/00030.png").convert("RGB"))
+def rows(a, x0, x1, thr=12):
+    seg = a[:, x0:x1].astype(int); bg = np.median(seg.reshape(-1, 3), axis=0)
+    return (np.abs(seg - bg).sum(axis=2) > thr).sum(axis=1)
+for x0, x1, y0, y1, name in ((774, 1252, 90, 300, "关键参数卡"),
+                             (774, 1252, 300, 470, "助力与力预算卡")):
+    r = rows(a, x0, x1); ys = [y0 + i for i, v in enumerate(r[y0:y1]) if v > 3]
+    g = []
+    for y in ys:
+        if g and y - g[-1][-1] <= 2: g[-1].append(y)
+        else: g.append([y])
+    print(name, "标题条", (g[0][0], g[0][-1]), "下一行", (g[1][0], g[1][-1]),
+          "间隔 %d px" % (g[1][0] - g[0][-1] - 1))
+print("字幕带底边像素 698,章节条顶边像素 705 ⇒ 间隔 7 px")
+```
+
+实测（交付这一版）：**关键参数卡 间隔 3 px / 助力与力预算卡 间隔 4 px / 章节条与字幕带 间隔 7 px**
+⇒ **三处均无重叠**。
 
 ---
 

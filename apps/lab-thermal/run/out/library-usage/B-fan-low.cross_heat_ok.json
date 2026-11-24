@@ -1,0 +1,92 @@
+{
+ "declared": [
+  {
+   "id": "conf.fan_curve",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.channel",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.air_flow",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.fan_force",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.cross_heat",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.formula",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.criterion",
+   "version": "1.0"
+  },
+  {
+   "id": "conf.min_criterion",
+   "version": "1.0"
+  }
+ ],
+ "called": [
+  {
+   "id": "conf.air_flow",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 100,
+   "failures": 0
+  },
+  {
+   "id": "conf.channel",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 100,
+   "failures": 0
+  },
+  {
+   "id": "conf.criterion",
+   "version": "1.0",
+   "kind": "criterion",
+   "calls": 3,
+   "failures": 0
+  },
+  {
+   "id": "conf.cross_heat",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 100,
+   "failures": 0
+  },
+  {
+   "id": "conf.fan_curve",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 100,
+   "failures": 0
+  },
+  {
+   "id": "conf.fan_force",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 100,
+   "failures": 0
+  },
+  {
+   "id": "conf.formula",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 300,
+   "failures": 0
+  }
+ ],
+ "declared_but_unused": [
+  "conf.min_criterion@1.0"
+ ],
+ "called_but_undeclared": [],
+ "run_exit_code": 0
+}

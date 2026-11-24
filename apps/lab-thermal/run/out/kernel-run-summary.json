@@ -1,0 +1,1788 @@
+{
+ "date": "2026-11-24",
+ "variants": 6,
+ "criteria": 6,
+ "runs": 36,
+ "records": 102,
+ "conclusion_counts": {
+  "成立": 90,
+  "不成立": 12
+ },
+ "failures": 0,
+ "tolerance": 1e-09,
+ "mismatches": [],
+ "items": {
+  "A-baseline/local_temp_rise_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 0.7462686567164192,
+     "margin": 0.2537313432835808,
+     "expected_value": 0.7462686567164178,
+     "diff": 1.3322676295501878e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 0.49751243781094434,
+     "margin": 0.5024875621890557,
+     "expected_value": 0.4975124378109453,
+     "diff": 9.43689570931383e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 0.6909894969596476,
+     "margin": 0.3090105030403524,
+     "expected_value": 0.6909894969596462,
+     "diff": 1.4432899320127035e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 0.3316749585406303,
+     "margin": 0.6683250414593698,
+     "expected_value": 0.33167495854063017,
+     "diff": 1.1102230246251565e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "A-baseline/cross_heat_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 3,
+   "conclusions": {
+    "成立": 3
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "nbr_01",
+     "conclusion": "成立",
+     "value": 3.5,
+     "margin": 4.5,
+     "expected_value": 3.5,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_02",
+     "conclusion": "成立",
+     "value": 7.0,
+     "margin": 1.0,
+     "expected_value": 7.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_03",
+     "conclusion": "成立",
+     "value": 5.25,
+     "margin": 2.75,
+     "expected_value": 5.25,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "A-baseline/power_headroom_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "branch_01",
+     "conclusion": "成立",
+     "value": 323.0,
+     "margin": 323.0,
+     "expected_value": 323.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "A-baseline/exhaust_margin_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "exh_01",
+     "conclusion": "成立",
+     "value": 0.08822553897180763,
+     "margin": 0.08822553897180763,
+     "expected_value": 0.08822553897180763,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "A-baseline/sensor_agreement_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "sense_01",
+     "conclusion": "成立",
+     "value": 0.19999999999998863,
+     "margin": 0.30000000000001137,
+     "expected_value": 0.19999999999998863,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_02",
+     "conclusion": "成立",
+     "value": 0.14999999999997726,
+     "margin": 0.35000000000002274,
+     "expected_value": 0.14999999999997726,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_03",
+     "conclusion": "成立",
+     "value": 0.05000000000001137,
+     "margin": 0.44999999999998863,
+     "expected_value": 0.05000000000001137,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_04",
+     "conclusion": "成立",
+     "value": 0.10000000000002274,
+     "margin": 0.39999999999997726,
+     "expected_value": 0.10000000000002274,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "A-baseline/blade_load_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "B-fan-low/local_temp_rise_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "不成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "不成立",
+     "value": 4.664179104477614,
+     "margin": -3.664179104477614,
+     "expected_value": 4.664179104477612,
+     "diff": 1.7763568394002505e-15,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "不成立",
+     "value": 3.1094527363184152,
+     "margin": -2.1094527363184152,
+     "expected_value": 3.109452736318408,
+     "diff": 7.105427357601002e-15,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "不成立",
+     "value": 4.318684355997784,
+     "margin": -3.3186843559977843,
+     "expected_value": 4.318684355997789,
+     "diff": 4.440892098500626e-15,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "不成立",
+     "value": 2.0729684908789414,
+     "margin": -1.0729684908789414,
+     "expected_value": 2.0729684908789388,
+     "diff": 2.6645352591003757e-15,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "B-fan-low/cross_heat_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 3,
+   "conclusions": {
+    "成立": 3
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "nbr_01",
+     "conclusion": "成立",
+     "value": 3.5,
+     "margin": 4.5,
+     "expected_value": 3.5,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_02",
+     "conclusion": "成立",
+     "value": 7.0,
+     "margin": 1.0,
+     "expected_value": 7.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_03",
+     "conclusion": "成立",
+     "value": 5.25,
+     "margin": 2.75,
+     "expected_value": 5.25,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "B-fan-low/power_headroom_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "branch_01",
+     "conclusion": "成立",
+     "value": 323.0,
+     "margin": 323.0,
+     "expected_value": 323.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "B-fan-low/exhaust_margin_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "exh_01",
+     "conclusion": "成立",
+     "value": 0.08822553897180763,
+     "margin": 0.08822553897180763,
+     "expected_value": 0.08822553897180763,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "B-fan-low/sensor_agreement_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "sense_01",
+     "conclusion": "成立",
+     "value": 0.19999999999998863,
+     "margin": 0.30000000000001137,
+     "expected_value": 0.19999999999998863,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_02",
+     "conclusion": "成立",
+     "value": 0.14999999999997726,
+     "margin": 0.35000000000002274,
+     "expected_value": 0.14999999999997726,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_03",
+     "conclusion": "成立",
+     "value": 0.05000000000001137,
+     "margin": 0.44999999999998863,
+     "expected_value": 0.05000000000001137,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_04",
+     "conclusion": "成立",
+     "value": 0.10000000000002274,
+     "margin": 0.39999999999997726,
+     "expected_value": 0.10000000000002274,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "B-fan-low/blade_load_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 0.40982381328523265,
+     "margin": 19.590176186714768,
+     "expected_value": 0.4098238132852328,
+     "diff": 1.6653345369377348e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 0.40982381328523265,
+     "margin": 19.590176186714768,
+     "expected_value": 0.4098238132852328,
+     "diff": 1.6653345369377348e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 0.40982381328523265,
+     "margin": 19.590176186714768,
+     "expected_value": 0.4098238132852328,
+     "diff": 1.6653345369377348e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 0.40982381328523265,
+     "margin": 19.590176186714768,
+     "expected_value": 0.4098238132852328,
+     "diff": 1.6653345369377348e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "C-tight-spacing/local_temp_rise_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 0.7462686567164192,
+     "margin": 0.2537313432835808,
+     "expected_value": 0.7462686567164178,
+     "diff": 1.3322676295501878e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 0.49751243781094434,
+     "margin": 0.5024875621890557,
+     "expected_value": 0.4975124378109453,
+     "diff": 9.43689570931383e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 0.6909894969596476,
+     "margin": 0.3090105030403524,
+     "expected_value": 0.6909894969596462,
+     "diff": 1.4432899320127035e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 0.3316749585406303,
+     "margin": 0.6683250414593698,
+     "expected_value": 0.33167495854063017,
+     "diff": 1.1102230246251565e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "C-tight-spacing/cross_heat_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 3,
+   "conclusions": {
+    "不成立": 3
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "nbr_01",
+     "conclusion": "不成立",
+     "value": 9.0,
+     "margin": -1.0,
+     "expected_value": 9.0,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_02",
+     "conclusion": "不成立",
+     "value": 18.0,
+     "margin": -10.0,
+     "expected_value": 18.0,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_03",
+     "conclusion": "不成立",
+     "value": 13.5,
+     "margin": -5.5,
+     "expected_value": 13.5,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "C-tight-spacing/power_headroom_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "branch_01",
+     "conclusion": "成立",
+     "value": 323.0,
+     "margin": 323.0,
+     "expected_value": 323.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "C-tight-spacing/exhaust_margin_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "exh_01",
+     "conclusion": "成立",
+     "value": 0.08822553897180763,
+     "margin": 0.08822553897180763,
+     "expected_value": 0.08822553897180763,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "C-tight-spacing/sensor_agreement_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "sense_01",
+     "conclusion": "成立",
+     "value": 0.19999999999998863,
+     "margin": 0.30000000000001137,
+     "expected_value": 0.19999999999998863,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_02",
+     "conclusion": "成立",
+     "value": 0.14999999999997726,
+     "margin": 0.35000000000002274,
+     "expected_value": 0.14999999999997726,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_03",
+     "conclusion": "成立",
+     "value": 0.05000000000001137,
+     "margin": 0.44999999999998863,
+     "expected_value": 0.05000000000001137,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_04",
+     "conclusion": "成立",
+     "value": 0.10000000000002274,
+     "margin": 0.39999999999997726,
+     "expected_value": 0.10000000000002274,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "C-tight-spacing/blade_load_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "D-exhaust-off/local_temp_rise_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 0.7462686567164192,
+     "margin": 0.2537313432835808,
+     "expected_value": 0.7462686567164178,
+     "diff": 1.3322676295501878e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 0.49751243781094434,
+     "margin": 0.5024875621890557,
+     "expected_value": 0.4975124378109453,
+     "diff": 9.43689570931383e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 0.6909894969596476,
+     "margin": 0.3090105030403524,
+     "expected_value": 0.6909894969596462,
+     "diff": 1.4432899320127035e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 0.3316749585406303,
+     "margin": 0.6683250414593698,
+     "expected_value": 0.33167495854063017,
+     "diff": 1.1102230246251565e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "D-exhaust-off/cross_heat_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 3,
+   "conclusions": {
+    "成立": 3
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "nbr_01",
+     "conclusion": "成立",
+     "value": 3.5,
+     "margin": 4.5,
+     "expected_value": 3.5,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_02",
+     "conclusion": "成立",
+     "value": 7.0,
+     "margin": 1.0,
+     "expected_value": 7.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_03",
+     "conclusion": "成立",
+     "value": 5.25,
+     "margin": 2.75,
+     "expected_value": 5.25,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "D-exhaust-off/power_headroom_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "branch_01",
+     "conclusion": "成立",
+     "value": 323.0,
+     "margin": 323.0,
+     "expected_value": 323.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "D-exhaust-off/exhaust_margin_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "不成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "exh_01",
+     "conclusion": "不成立",
+     "value": -0.21177446102819236,
+     "margin": -0.21177446102819236,
+     "expected_value": -0.21177446102819236,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "D-exhaust-off/sensor_agreement_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "sense_01",
+     "conclusion": "成立",
+     "value": 0.19999999999998863,
+     "margin": 0.30000000000001137,
+     "expected_value": 0.19999999999998863,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_02",
+     "conclusion": "成立",
+     "value": 0.14999999999997726,
+     "margin": 0.35000000000002274,
+     "expected_value": 0.14999999999997726,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_03",
+     "conclusion": "成立",
+     "value": 0.05000000000001137,
+     "margin": 0.44999999999998863,
+     "expected_value": 0.05000000000001137,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_04",
+     "conclusion": "成立",
+     "value": 0.10000000000002274,
+     "margin": 0.39999999999997726,
+     "expected_value": 0.10000000000002274,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "D-exhaust-off/blade_load_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "E-sensor-drift/local_temp_rise_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 0.7462686567164192,
+     "margin": 0.2537313432835808,
+     "expected_value": 0.7462686567164178,
+     "diff": 1.3322676295501878e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 0.49751243781094434,
+     "margin": 0.5024875621890557,
+     "expected_value": 0.4975124378109453,
+     "diff": 9.43689570931383e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 0.6909894969596476,
+     "margin": 0.3090105030403524,
+     "expected_value": 0.6909894969596462,
+     "diff": 1.4432899320127035e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 0.3316749585406303,
+     "margin": 0.6683250414593698,
+     "expected_value": 0.33167495854063017,
+     "diff": 1.1102230246251565e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "E-sensor-drift/cross_heat_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 3,
+   "conclusions": {
+    "成立": 3
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "nbr_01",
+     "conclusion": "成立",
+     "value": 3.5,
+     "margin": 4.5,
+     "expected_value": 3.5,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_02",
+     "conclusion": "成立",
+     "value": 7.0,
+     "margin": 1.0,
+     "expected_value": 7.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_03",
+     "conclusion": "成立",
+     "value": 5.25,
+     "margin": 2.75,
+     "expected_value": 5.25,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "E-sensor-drift/power_headroom_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "branch_01",
+     "conclusion": "成立",
+     "value": 323.0,
+     "margin": 323.0,
+     "expected_value": 323.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "E-sensor-drift/exhaust_margin_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "exh_01",
+     "conclusion": "成立",
+     "value": 0.08822553897180763,
+     "margin": 0.08822553897180763,
+     "expected_value": 0.08822553897180763,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "E-sensor-drift/sensor_agreement_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 3,
+    "不成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "sense_01",
+     "conclusion": "成立",
+     "value": 0.19999999999998863,
+     "margin": 0.30000000000001137,
+     "expected_value": 0.19999999999998863,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_02",
+     "conclusion": "成立",
+     "value": 0.14999999999997726,
+     "margin": 0.35000000000002274,
+     "expected_value": 0.14999999999997726,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_03",
+     "conclusion": "不成立",
+     "value": 1.3999999999999773,
+     "margin": -0.8999999999999773,
+     "expected_value": 1.3999999999999773,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_04",
+     "conclusion": "成立",
+     "value": 0.10000000000002274,
+     "margin": 0.39999999999997726,
+     "expected_value": 0.10000000000002274,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "E-sensor-drift/blade_load_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "F-overload/local_temp_rise_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 3,
+    "不成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 0.7462686567164192,
+     "margin": 0.2537313432835808,
+     "expected_value": 0.7462686567164178,
+     "diff": 1.3322676295501878e-15,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 0.49751243781094434,
+     "margin": 0.5024875621890557,
+     "expected_value": 0.4975124378109453,
+     "diff": 9.43689570931383e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "不成立",
+     "value": 2.487562189054726,
+     "margin": -1.4875621890547261,
+     "expected_value": 2.487562189054726,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 0.3316749585406303,
+     "margin": 0.6683250414593698,
+     "expected_value": 0.33167495854063017,
+     "diff": 1.1102230246251565e-16,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "F-overload/cross_heat_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 3,
+   "conclusions": {
+    "成立": 3
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "nbr_01",
+     "conclusion": "成立",
+     "value": 3.5,
+     "margin": 4.5,
+     "expected_value": 3.5,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_02",
+     "conclusion": "成立",
+     "value": 7.0,
+     "margin": 1.0,
+     "expected_value": 7.0,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "nbr_03",
+     "conclusion": "成立",
+     "value": 5.25,
+     "margin": 2.75,
+     "expected_value": 5.25,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "F-overload/power_headroom_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "不成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "branch_01",
+     "conclusion": "不成立",
+     "value": -327.0,
+     "margin": -327.0,
+     "expected_value": -327.0,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "F-overload/exhaust_margin_ok": {
+   "exit_code": 1,
+   "status": "normal",
+   "records": 1,
+   "conclusions": {
+    "不成立": 1
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "exh_01",
+     "conclusion": "不成立",
+     "value": -0.01956882255389719,
+     "margin": -0.01956882255389719,
+     "expected_value": -0.01956882255389719,
+     "diff": 0.0,
+     "expected_conclusion": "不成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "F-overload/sensor_agreement_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "sense_01",
+     "conclusion": "成立",
+     "value": 0.19999999999998863,
+     "margin": 0.30000000000001137,
+     "expected_value": 0.19999999999998863,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_02",
+     "conclusion": "成立",
+     "value": 0.14999999999997726,
+     "margin": 0.35000000000002274,
+     "expected_value": 0.14999999999997726,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_03",
+     "conclusion": "成立",
+     "value": 0.05000000000001137,
+     "margin": 0.44999999999998863,
+     "expected_value": 0.05000000000001137,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "sense_04",
+     "conclusion": "成立",
+     "value": 0.10000000000002274,
+     "margin": 0.39999999999997726,
+     "expected_value": 0.10000000000002274,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  },
+  "F-overload/blade_load_ok": {
+   "exit_code": 0,
+   "status": "normal",
+   "records": 4,
+   "conclusions": {
+    "成立": 4
+   },
+   "error": null,
+   "failures": [],
+   "four_slots": [
+    "conclusion",
+    "dependency",
+    "uncovered",
+    "witness"
+   ],
+   "compare": [
+    {
+     "target": "duct_01",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_02",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_03",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    },
+    {
+     "target": "duct_04",
+     "conclusion": "成立",
+     "value": 16.008742706454406,
+     "margin": 3.991257293545594,
+     "expected_value": 16.008742706454406,
+     "diff": 0.0,
+     "expected_conclusion": "成立",
+     "match": true,
+     "note": null
+    }
+   ]
+  }
+ }
+}

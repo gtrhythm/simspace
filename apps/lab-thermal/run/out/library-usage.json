@@ -1,0 +1,1476 @@
+{
+ "scope": "lab.thermal-env.bench(场景级 = 全部请求的台账取并集)",
+ "requests": 36,
+ "declared": [
+  {
+   "id": "conf.air_flow",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.channel",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.criterion",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.cross_heat",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.fan_curve",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.fan_force",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.formula",
+   "version": "1.0",
+   "declared_in_requests": 36
+  },
+  {
+   "id": "conf.min_criterion",
+   "version": "1.0",
+   "declared_in_requests": 36
+  }
+ ],
+ "called": [
+  {
+   "id": "conf.air_flow",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 3600,
+   "failures": 0
+  },
+  {
+   "id": "conf.channel",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 3600,
+   "failures": 0
+  },
+  {
+   "id": "conf.criterion",
+   "version": "1.0",
+   "kind": "criterion",
+   "calls": 90,
+   "failures": 0
+  },
+  {
+   "id": "conf.cross_heat",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 3600,
+   "failures": 0
+  },
+  {
+   "id": "conf.fan_curve",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 3600,
+   "failures": 0
+  },
+  {
+   "id": "conf.fan_force",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 3600,
+   "failures": 0
+  },
+  {
+   "id": "conf.formula",
+   "version": "1.0",
+   "kind": "function",
+   "calls": 10800,
+   "failures": 0
+  },
+  {
+   "id": "conf.min_criterion",
+   "version": "1.0",
+   "kind": "criterion",
+   "calls": 12,
+   "failures": 0
+  }
+ ],
+ "declared_but_unused": [],
+ "called_but_undeclared": [],
+ "per_request": {
+  "A-baseline.blade_load_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "A-baseline.cross_heat_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     3
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "A-baseline.exhaust_margin_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "A-baseline.local_temp_rise_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "A-baseline.power_headroom_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "A-baseline.sensor_agreement_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "B-fan-low.blade_load_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "B-fan-low.cross_heat_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     3
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "B-fan-low.exhaust_margin_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "B-fan-low.local_temp_rise_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "B-fan-low.power_headroom_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "B-fan-low.sensor_agreement_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "C-tight-spacing.blade_load_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "C-tight-spacing.cross_heat_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     3
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "C-tight-spacing.exhaust_margin_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "C-tight-spacing.local_temp_rise_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "C-tight-spacing.power_headroom_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "C-tight-spacing.sensor_agreement_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "D-exhaust-off.blade_load_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "D-exhaust-off.cross_heat_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     3
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "D-exhaust-off.exhaust_margin_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "D-exhaust-off.local_temp_rise_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "D-exhaust-off.power_headroom_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "D-exhaust-off.sensor_agreement_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "E-sensor-drift.blade_load_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "E-sensor-drift.cross_heat_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     3
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "E-sensor-drift.exhaust_margin_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "E-sensor-drift.local_temp_rise_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "E-sensor-drift.power_headroom_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "E-sensor-drift.sensor_agreement_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "F-overload.blade_load_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "F-overload.cross_heat_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     3
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  },
+  "F-overload.exhaust_margin_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "F-overload.local_temp_rise_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "F-overload.power_headroom_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ],
+    [
+     "conf.min_criterion",
+     1
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 1
+  },
+  "F-overload.sensor_agreement_ok.json": {
+   "declared": 8,
+   "called": [
+    [
+     "conf.air_flow",
+     100
+    ],
+    [
+     "conf.channel",
+     100
+    ],
+    [
+     "conf.criterion",
+     4
+    ],
+    [
+     "conf.cross_heat",
+     100
+    ],
+    [
+     "conf.fan_curve",
+     100
+    ],
+    [
+     "conf.fan_force",
+     100
+    ],
+    [
+     "conf.formula",
+     300
+    ]
+   ],
+   "declared_but_unused": [
+    "conf.min_criterion@1.0"
+   ],
+   "called_but_undeclared": [],
+   "run_exit_code": 0
+  }
+ }
+}

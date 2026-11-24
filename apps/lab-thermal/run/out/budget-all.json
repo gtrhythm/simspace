@@ -1,0 +1,1172 @@
+{
+ "A-baseline": {
+  "note": "基准:循环风扇 1800 rpm · 排风 1800 rpm · 设备节距 150 mm · 探头偏置在容差内 · 台面负载 1277 W",
+  "conditions": {
+   "fan_rpm": 30.0,
+   "duct_path_flow": 0.3,
+   "duct_v_final": 14.91119206169499,
+   "max_temp_rise": 0.7462686567164178,
+   "max_cross_heat": 7.0,
+   "branch_load": 1277.0,
+   "power_headroom": 323.0,
+   "exhaust_flow": 0.3,
+   "exhaust_need": 0.21177446102819236,
+   "exhaust_margin": 0.08822553897180763,
+   "max_sensor_deviation": 0.19999999999998863,
+   "substeps": 100
+  },
+  "criteria": [
+   {
+    "conclusion": "成立",
+    "value": 0.7462686567164178,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.25373134328358216,
+    "note": "局地温升 dev_01 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4975124378109453,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.5024875621890548,
+    "note": "局地温升 dev_02 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.6909894969596462,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.3090105030403538,
+    "note": "局地温升 dev_03 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.33167495854063017,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.6683250414593698,
+    "note": "局地温升 dev_04 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 3.5,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 4.5,
+    "note": "邻座互热 dev_01↔dev_02(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 7.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 1.0,
+    "note": "邻座互热 dev_02↔dev_03(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 5.25,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 2.75,
+    "note": "邻座互热 dev_03↔dev_04(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 323.0,
+    "threshold": 0.0,
+    "unit": "W",
+    "margin": 323.0,
+    "note": "台面回路余量(容量 × 同时系数 − 台面负载)",
+    "criterion": "power_headroom_ok",
+    "target": "branch_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.08822553897180763,
+    "threshold": 0.0,
+    "unit": "m^3/s",
+    "margin": 0.08822553897180763,
+    "note": "排风裕度(排风量 0.3000 − 需求 0.2118 m^3/s)",
+    "criterion": "exhaust_margin_ok",
+    "target": "exh_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.19999999999998863,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.30000000000001137,
+    "note": "探头示值 338.35 K vs 被测面 338.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.14999999999997726,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.35000000000002274,
+    "note": "探头示值 348.00 K vs 被测面 348.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.05000000000001137,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.44999999999998863,
+    "note": "探头示值 328.20 K vs 被测面 328.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.10000000000002274,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.39999999999997726,
+    "note": "探头示值 343.25 K vs 被测面 343.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_04"
+   }
+  ],
+  "summary": {
+   "成立": 17,
+   "不成立": 0,
+   "判不了": 0,
+   "total": 17
+  }
+ },
+ "B-fan-low": {
+  "note": "循环风扇降到 720 rpm(12 1/s)⇒ 风量按 rpm² 掉到 1/6.25 ⇒ 局地温升放大 6.25 倍",
+  "conditions": {
+   "fan_rpm": 12.0,
+   "duct_path_flow": 0.048,
+   "duct_v_final": 2.3857907298711982,
+   "max_temp_rise": 4.664179104477612,
+   "max_cross_heat": 7.0,
+   "branch_load": 1277.0,
+   "power_headroom": 323.0,
+   "exhaust_flow": 0.3,
+   "exhaust_need": 0.21177446102819236,
+   "exhaust_margin": 0.08822553897180763,
+   "max_sensor_deviation": 0.19999999999998863,
+   "substeps": 100
+  },
+  "criteria": [
+   {
+    "conclusion": "不成立",
+    "value": 4.664179104477612,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": -3.664179104477612,
+    "note": "局地温升 dev_01 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4098238132852328,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 19.590176186714768,
+    "note": "风扇叶片受力(末态风速 2.3858 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 3.109452736318408,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": -2.109452736318408,
+    "note": "局地温升 dev_02 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4098238132852328,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 19.590176186714768,
+    "note": "风扇叶片受力(末态风速 2.3858 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 4.318684355997789,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": -3.3186843559977888,
+    "note": "局地温升 dev_03 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4098238132852328,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 19.590176186714768,
+    "note": "风扇叶片受力(末态风速 2.3858 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 2.0729684908789388,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": -1.0729684908789388,
+    "note": "局地温升 dev_04 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4098238132852328,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 19.590176186714768,
+    "note": "风扇叶片受力(末态风速 2.3858 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 3.5,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 4.5,
+    "note": "邻座互热 dev_01↔dev_02(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 7.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 1.0,
+    "note": "邻座互热 dev_02↔dev_03(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 5.25,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 2.75,
+    "note": "邻座互热 dev_03↔dev_04(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 323.0,
+    "threshold": 0.0,
+    "unit": "W",
+    "margin": 323.0,
+    "note": "台面回路余量(容量 × 同时系数 − 台面负载)",
+    "criterion": "power_headroom_ok",
+    "target": "branch_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.08822553897180763,
+    "threshold": 0.0,
+    "unit": "m^3/s",
+    "margin": 0.08822553897180763,
+    "note": "排风裕度(排风量 0.3000 − 需求 0.2118 m^3/s)",
+    "criterion": "exhaust_margin_ok",
+    "target": "exh_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.19999999999998863,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.30000000000001137,
+    "note": "探头示值 338.35 K vs 被测面 338.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.14999999999997726,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.35000000000002274,
+    "note": "探头示值 348.00 K vs 被测面 348.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.05000000000001137,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.44999999999998863,
+    "note": "探头示值 328.20 K vs 被测面 328.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.10000000000002274,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.39999999999997726,
+    "note": "探头示值 343.25 K vs 被测面 343.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_04"
+   }
+  ],
+  "summary": {
+   "成立": 13,
+   "不成立": 4,
+   "判不了": 0,
+   "total": 17
+  }
+ },
+ "C-tight-spacing": {
+  "note": "设备节距 150→80 mm ⇒ 邻座耦合 0.35→0.90 ⇒ 邻座互热放大 2.57 倍",
+  "conditions": {
+   "fan_rpm": 30.0,
+   "duct_path_flow": 0.3,
+   "duct_v_final": 14.91119206169499,
+   "max_temp_rise": 0.7462686567164178,
+   "max_cross_heat": 18.0,
+   "branch_load": 1277.0,
+   "power_headroom": 323.0,
+   "exhaust_flow": 0.3,
+   "exhaust_need": 0.21177446102819236,
+   "exhaust_margin": 0.08822553897180763,
+   "max_sensor_deviation": 0.19999999999998863,
+   "substeps": 100
+  },
+  "criteria": [
+   {
+    "conclusion": "成立",
+    "value": 0.7462686567164178,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.25373134328358216,
+    "note": "局地温升 dev_01 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4975124378109453,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.5024875621890548,
+    "note": "局地温升 dev_02 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.6909894969596462,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.3090105030403538,
+    "note": "局地温升 dev_03 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.33167495854063017,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.6683250414593698,
+    "note": "局地温升 dev_04 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 9.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": -1.0,
+    "note": "邻座互热 dev_01↔dev_02(耦合 0.900)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_01"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 18.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": -10.0,
+    "note": "邻座互热 dev_02↔dev_03(耦合 0.900)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_02"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 13.5,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": -5.5,
+    "note": "邻座互热 dev_03↔dev_04(耦合 0.900)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 323.0,
+    "threshold": 0.0,
+    "unit": "W",
+    "margin": 323.0,
+    "note": "台面回路余量(容量 × 同时系数 − 台面负载)",
+    "criterion": "power_headroom_ok",
+    "target": "branch_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.08822553897180763,
+    "threshold": 0.0,
+    "unit": "m^3/s",
+    "margin": 0.08822553897180763,
+    "note": "排风裕度(排风量 0.3000 − 需求 0.2118 m^3/s)",
+    "criterion": "exhaust_margin_ok",
+    "target": "exh_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.19999999999998863,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.30000000000001137,
+    "note": "探头示值 338.35 K vs 被测面 338.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.14999999999997726,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.35000000000002274,
+    "note": "探头示值 348.00 K vs 被测面 348.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.05000000000001137,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.44999999999998863,
+    "note": "探头示值 328.20 K vs 被测面 328.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.10000000000002274,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.39999999999997726,
+    "note": "探头示值 343.25 K vs 被测面 343.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_04"
+   }
+  ],
+  "summary": {
+   "成立": 14,
+   "不成立": 3,
+   "判不了": 0,
+   "total": 17
+  }
+ },
+ "D-exhaust-off": {
+  "note": "排风机停转(rpm=0)⇒ 排风风量归零 ⇒ 排风能力判据不成立",
+  "conditions": {
+   "fan_rpm": 30.0,
+   "duct_path_flow": 0.3,
+   "duct_v_final": 14.91119206169499,
+   "max_temp_rise": 0.7462686567164178,
+   "max_cross_heat": 7.0,
+   "branch_load": 1277.0,
+   "power_headroom": 323.0,
+   "exhaust_flow": 0.0,
+   "exhaust_need": 0.21177446102819236,
+   "exhaust_margin": -0.21177446102819236,
+   "max_sensor_deviation": 0.19999999999998863,
+   "substeps": 100
+  },
+  "criteria": [
+   {
+    "conclusion": "成立",
+    "value": 0.7462686567164178,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.25373134328358216,
+    "note": "局地温升 dev_01 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4975124378109453,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.5024875621890548,
+    "note": "局地温升 dev_02 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.6909894969596462,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.3090105030403538,
+    "note": "局地温升 dev_03 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.33167495854063017,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.6683250414593698,
+    "note": "局地温升 dev_04 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 3.5,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 4.5,
+    "note": "邻座互热 dev_01↔dev_02(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 7.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 1.0,
+    "note": "邻座互热 dev_02↔dev_03(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 5.25,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 2.75,
+    "note": "邻座互热 dev_03↔dev_04(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 323.0,
+    "threshold": 0.0,
+    "unit": "W",
+    "margin": 323.0,
+    "note": "台面回路余量(容量 × 同时系数 − 台面负载)",
+    "criterion": "power_headroom_ok",
+    "target": "branch_01"
+   },
+   {
+    "conclusion": "不成立",
+    "value": -0.21177446102819236,
+    "threshold": 0.0,
+    "unit": "m^3/s",
+    "margin": -0.21177446102819236,
+    "note": "排风裕度(排风量 0.0000 − 需求 0.2118 m^3/s)",
+    "criterion": "exhaust_margin_ok",
+    "target": "exh_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.19999999999998863,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.30000000000001137,
+    "note": "探头示值 338.35 K vs 被测面 338.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.14999999999997726,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.35000000000002274,
+    "note": "探头示值 348.00 K vs 被测面 348.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.05000000000001137,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.44999999999998863,
+    "note": "探头示值 328.20 K vs 被测面 328.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.10000000000002274,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.39999999999997726,
+    "note": "探头示值 343.25 K vs 被测面 343.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_04"
+   }
+  ],
+  "summary": {
+   "成立": 16,
+   "不成立": 1,
+   "判不了": 0,
+   "total": 17
+  }
+ },
+ "E-sensor-drift": {
+  "note": "dev_03 的测温探头偏置 0.05→1.40 K ⇒ 传感器一致性判据不成立",
+  "conditions": {
+   "fan_rpm": 30.0,
+   "duct_path_flow": 0.3,
+   "duct_v_final": 14.91119206169499,
+   "max_temp_rise": 0.7462686567164178,
+   "max_cross_heat": 7.0,
+   "branch_load": 1277.0,
+   "power_headroom": 323.0,
+   "exhaust_flow": 0.3,
+   "exhaust_need": 0.21177446102819236,
+   "exhaust_margin": 0.08822553897180763,
+   "max_sensor_deviation": 1.3999999999999773,
+   "substeps": 100
+  },
+  "criteria": [
+   {
+    "conclusion": "成立",
+    "value": 0.7462686567164178,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.25373134328358216,
+    "note": "局地温升 dev_01 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4975124378109453,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.5024875621890548,
+    "note": "局地温升 dev_02 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.6909894969596462,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.3090105030403538,
+    "note": "局地温升 dev_03 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.33167495854063017,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.6683250414593698,
+    "note": "局地温升 dev_04 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 3.5,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 4.5,
+    "note": "邻座互热 dev_01↔dev_02(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 7.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 1.0,
+    "note": "邻座互热 dev_02↔dev_03(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 5.25,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 2.75,
+    "note": "邻座互热 dev_03↔dev_04(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 323.0,
+    "threshold": 0.0,
+    "unit": "W",
+    "margin": 323.0,
+    "note": "台面回路余量(容量 × 同时系数 − 台面负载)",
+    "criterion": "power_headroom_ok",
+    "target": "branch_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.08822553897180763,
+    "threshold": 0.0,
+    "unit": "m^3/s",
+    "margin": 0.08822553897180763,
+    "note": "排风裕度(排风量 0.3000 − 需求 0.2118 m^3/s)",
+    "criterion": "exhaust_margin_ok",
+    "target": "exh_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.19999999999998863,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.30000000000001137,
+    "note": "探头示值 338.35 K vs 被测面 338.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.14999999999997726,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.35000000000002274,
+    "note": "探头示值 348.00 K vs 被测面 348.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_02"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 1.3999999999999773,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": -0.8999999999999773,
+    "note": "探头示值 329.55 K vs 被测面 328.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.10000000000002274,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.39999999999997726,
+    "note": "探头示值 343.25 K vs 被测面 343.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_04"
+   }
+  ],
+  "summary": {
+   "成立": 16,
+   "不成立": 1,
+   "判不了": 0,
+   "total": 17
+  }
+ },
+ "F-overload": {
+  "note": "换一台 900 W 的大功率采集机(替换 250 W)⇒ 台面负载超回路 ⇒ 功率余量判据不成立",
+  "conditions": {
+   "fan_rpm": 30.0,
+   "duct_path_flow": 0.3,
+   "duct_v_final": 14.91119206169499,
+   "max_temp_rise": 2.487562189054726,
+   "max_cross_heat": 7.0,
+   "branch_load": 1927.0,
+   "power_headroom": -327.0,
+   "exhaust_flow": 0.3,
+   "exhaust_need": 0.3195688225538972,
+   "exhaust_margin": -0.01956882255389719,
+   "max_sensor_deviation": 0.19999999999998863,
+   "substeps": 100
+  },
+  "criteria": [
+   {
+    "conclusion": "成立",
+    "value": 0.7462686567164178,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.25373134328358216,
+    "note": "局地温升 dev_01 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.4975124378109453,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.5024875621890548,
+    "note": "局地温升 dev_02 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_02"
+   },
+   {
+    "conclusion": "不成立",
+    "value": 2.487562189054726,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": -1.4875621890547261,
+    "note": "局地温升 dev_03 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.33167495854063017,
+    "threshold": 1.0,
+    "unit": "K",
+    "margin": 0.6683250414593698,
+    "note": "局地温升 dev_04 的风道里 1.0 s 的温升",
+    "criterion": "local_temp_rise_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 16.008742706454406,
+    "threshold": 20.0,
+    "unit": "N",
+    "margin": 3.991257293545594,
+    "note": "风扇叶片受力(末态风速 14.9112 m/s)",
+    "criterion": "blade_load_ok",
+    "target": "duct_04"
+   },
+   {
+    "conclusion": "成立",
+    "value": 3.5,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 4.5,
+    "note": "邻座互热 dev_01↔dev_02(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 7.0,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 1.0,
+    "note": "邻座互热 dev_02↔dev_03(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 5.25,
+    "threshold": 8.0,
+    "unit": "W",
+    "margin": 2.75,
+    "note": "邻座互热 dev_03↔dev_04(耦合 0.350)",
+    "criterion": "cross_heat_ok",
+    "target": "nbr_03"
+   },
+   {
+    "conclusion": "不成立",
+    "value": -327.0,
+    "threshold": 0.0,
+    "unit": "W",
+    "margin": -327.0,
+    "note": "台面回路余量(容量 × 同时系数 − 台面负载)",
+    "criterion": "power_headroom_ok",
+    "target": "branch_01"
+   },
+   {
+    "conclusion": "不成立",
+    "value": -0.01956882255389719,
+    "threshold": 0.0,
+    "unit": "m^3/s",
+    "margin": -0.01956882255389719,
+    "note": "排风裕度(排风量 0.3000 − 需求 0.3196 m^3/s)",
+    "criterion": "exhaust_margin_ok",
+    "target": "exh_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.19999999999998863,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.30000000000001137,
+    "note": "探头示值 338.35 K vs 被测面 338.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_01"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.14999999999997726,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.35000000000002274,
+    "note": "探头示值 348.00 K vs 被测面 348.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_02"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.05000000000001137,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.44999999999998863,
+    "note": "探头示值 328.20 K vs 被测面 328.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_03"
+   },
+   {
+    "conclusion": "成立",
+    "value": 0.10000000000002274,
+    "threshold": 0.5,
+    "unit": "K",
+    "margin": 0.39999999999997726,
+    "note": "探头示值 343.25 K vs 被测面 343.15 K",
+    "criterion": "sensor_agreement_ok",
+    "target": "sense_04"
+   }
+  ],
+  "summary": {
+   "成立": 14,
+   "不成立": 3,
+   "判不了": 0,
+   "total": 17
+  }
+ }
+}

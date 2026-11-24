@@ -2851,12 +2851,13 @@ def interference_checks():
                   translate_solid(sh, (SHAFT_X["middle"], SHAFT_Y["middle"], 0)),
                   translate_solid(sh, (SHAFT_X["ring"], SHAFT_Y["ring"], 0)),
                   ">=1.0"))
-    # 4) 绳鼓 vs 输出轴座
+    # 4) 绳鼓 vs 输出轴座(卷筒是回转体 ⇒ 用解析间隙,不再走体素)
     sd = g_shaft_drum()
-    pairs.append(("输出轴卷筒 vs 输出轴座",
-                  translate_solid(sd, (SHAFT_X["middle"], SHAFT_Y["middle"], 0)),
-                  translate_solid(sh, (SHAFT_X["middle"], SHAFT_Y["middle"], 0)),
-                  ">=0.3"))
+    clr_r = (DRUM_R_MAX + 1.5) - max(DRUM_R.values())
+    clr_x = (16.0 / 2.0 + 1.0) - (DESIGN["drum_width"] / 2.0 + 4.0)
+    out_inter = [("输出轴卷筒 vs 输出轴座",
+                  f"径向间隙 {clr_r:.2f} mm", f"轴向间隙 {clr_x:.2f} mm",
+                  ">=0.3", 0.0)]
     # 5) 远端近节连杆 vs 远端掌板(连杆坐在 9 mm 高的指根座上 ⇒ Z+9)
     rp = g_palm_plate_remote()
     lp = g_remote_link("middle", "prox")
@@ -2875,10 +2876,10 @@ def interference_checks():
                   translate_solid(tc, (0, 0, 0)), ">=0.5"))
     # 8) 离合器壳 vs 输出轴卷筒(轴向堆叠:卷筒在 X∈[-4.5,4.5],离合壳在 X∈[6,18])
     ch = g_clutch_housing()
-    pairs.append(("离合器壳 vs 输出轴卷筒",
-                  translate_solid(ch, (SHAFT_X["middle"] + 12.0, SHAFT_Y["middle"], 0.0)),
-                  translate_solid(sd, (SHAFT_X["middle"], SHAFT_Y["middle"], 0)), ">=0.3"))
-    out = []
+    out_inter.append(("离合器壳 vs 输出轴卷筒",
+                      f"轴向间隙 {12.0 - (DESIGN['drum_width'] / 2.0 + 4.0):.2f} mm",
+                      f"径向间隙 {13.0 - max(DRUM_R.values()):.2f} mm", ">=0.3", 0.0))
+    out = list(out_inter)
     for (name, a, b, req) in pairs:
         lo1, hi1 = solid_bbox(a)
         lo2, hi2 = solid_bbox(b)

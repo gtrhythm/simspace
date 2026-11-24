@@ -1,56 +1,61 @@
 item_no,category,name,vendor_model,qty,unit,material,process,unit_price_cny,extended_cny,source_ref,notes
-M01,自制件,穿戴端掌板(含 5 个输出轴塔),made-master-palm-plate,1,件,PA-CF,FDM 打印,22.17,22.17,catalog/parts-made.json#made-master-palm-plate,来源参数:hand.link_ratio;hand.shaft.rope_drum_radius;体积 85421 mm³
-M02,自制件,输出轴座(轴承块 + 离合轮位 + 编码器位),made-shaft-housing,1,件,PA-CF,FDM 打印,1.78,1.78,catalog/parts-made.json#made-shaft-housing,来源参数:hand.shaft.diameter;体积 1145 mm³
-M03-thumb,自制件,输出轴卷筒(thumb) 绳鼓 r=16.67 + 指令索鼓 r=7,made-shaft-drum-thumb,1,件,PA-CF + 钢销,FDM 打印,2.61,2.61,catalog/parts-made.json#made-shaft-drum-thumb,来源参数:—;体积 4603 mm³
-M03-index,自制件,输出轴卷筒(index) 绳鼓 r=12.22 + 指令索鼓 r=7,made-shaft-drum-index,1,件,PA-CF + 钢销,FDM 打印,2.20,2.20,catalog/parts-made.json#made-shaft-drum-index,来源参数:—;体积 2880 mm³
-M03-middle,自制件,输出轴卷筒(middle) 绳鼓 r=12.00 + 指令索鼓 r=7,made-shaft-drum-middle,1,件,PA-CF + 钢销,FDM 打印,2.19,2.19,catalog/parts-made.json#made-shaft-drum-middle,来源参数:—;体积 2861 mm³
-M03-ring,自制件,输出轴卷筒(ring) 绳鼓 r=12.00 + 指令索鼓 r=7,made-shaft-drum-ring,1,件,PA-CF + 钢销,FDM 打印,2.19,2.19,catalog/parts-made.json#made-shaft-drum-ring,来源参数:—;体积 2861 mm³
-M03-pinky,自制件,输出轴卷筒(pinky) 绳鼓 r=11.67 + 指令索鼓 r=7,made-shaft-drum-pinky,1,件,PA-CF + 钢销,FDM 打印,2.16,2.16,catalog/parts-made.json#made-shaft-drum-pinky,来源参数:—;体积 2722 mm³
-M04,自制件,单向超越离合器壳(棘爪式),made-clutch-housing,1,件,PA-CF,FDM 打印,1.70,1.70,catalog/parts-made.json#made-clutch-housing,来源参数:assist.clutch_capacity;assist.clutch_drum_radius;体积 837 mm³
+M01,自制件,穿戴端掌板(含 5 个输出轴塔),made-master-palm-plate,1,件,PA-CF,FDM 打印,13.07,13.07,catalog/parts-made.json#made-master-palm-plate,来源参数:hand.link_ratio;hand.shaft.rope_drum_radius;体积 47792 mm³
+M02,自制件,输出轴座(轴承块 + 离合轮位 + 编码器位),made-shaft-housing,1,件,PA-CF,FDM 打印,2.84,2.84,catalog/parts-made.json#made-shaft-housing,来源参数:hand.shaft.diameter;体积 5521 mm³
+M02-thumb,自制件,输出轴塔(thumb) 板 + 轴承孔 + 绳鼓让位腔,made-shaft-tower-thumb,1,件,PA-CF,FDM 打印,3.44,3.44,catalog/parts-made.json#made-shaft-tower-thumb,来源参数:—;体积 8000 mm³
+M02-index,自制件,输出轴塔(index) 板 + 轴承孔 + 绳鼓让位腔,made-shaft-tower-index,1,件,PA-CF,FDM 打印,3.44,3.44,catalog/parts-made.json#made-shaft-tower-index,来源参数:—;体积 8002 mm³
+M02-middle,自制件,输出轴塔(middle) 板 + 轴承孔 + 绳鼓让位腔,made-shaft-tower-middle,1,件,PA-CF,FDM 打印,3.44,3.44,catalog/parts-made.json#made-shaft-tower-middle,来源参数:—;体积 8002 mm³
+M02-ring,自制件,输出轴塔(ring) 板 + 轴承孔 + 绳鼓让位腔,made-shaft-tower-ring,1,件,PA-CF,FDM 打印,3.44,3.44,catalog/parts-made.json#made-shaft-tower-ring,来源参数:—;体积 8002 mm³
+M02-pinky,自制件,输出轴塔(pinky) 板 + 轴承孔 + 绳鼓让位腔,made-shaft-tower-pinky,1,件,PA-CF,FDM 打印,3.44,3.44,catalog/parts-made.json#made-shaft-tower-pinky,来源参数:—;体积 8002 mm³
+M03-thumb,自制件,输出轴卷筒(thumb) 绳鼓 r=16.67 + 指令索鼓 r=7,made-shaft-drum-thumb,1,件,PA-CF + 钢销,FDM 打印,2.89,2.89,catalog/parts-made.json#made-shaft-drum-thumb,来源参数:—;体积 5742 mm³
+M03-index,自制件,输出轴卷筒(index) 绳鼓 r=12.22 + 指令索鼓 r=7,made-shaft-drum-index,1,件,PA-CF + 钢销,FDM 打印,2.03,2.03,catalog/parts-made.json#made-shaft-drum-index,来源参数:—;体积 2176 mm³
+M03-middle,自制件,输出轴卷筒(middle) 绳鼓 r=12.00 + 指令索鼓 r=7,made-shaft-drum-middle,1,件,PA-CF + 钢销,FDM 打印,1.99,1.99,catalog/parts-made.json#made-shaft-drum-middle,来源参数:—;体积 2027 mm³
+M03-ring,自制件,输出轴卷筒(ring) 绳鼓 r=12.00 + 指令索鼓 r=7,made-shaft-drum-ring,1,件,PA-CF + 钢销,FDM 打印,1.99,1.99,catalog/parts-made.json#made-shaft-drum-ring,来源参数:—;体积 2027 mm³
+M03-pinky,自制件,输出轴卷筒(pinky) 绳鼓 r=11.67 + 指令索鼓 r=7,made-shaft-drum-pinky,1,件,PA-CF + 钢销,FDM 打印,1.94,1.94,catalog/parts-made.json#made-shaft-drum-pinky,来源参数:—;体积 1808 mm³
+M04,自制件,单向超越离合器壳(棘爪式),made-clutch-housing,1,件,PA-CF,FDM 打印,1.70,1.70,catalog/parts-made.json#made-clutch-housing,来源参数:assist.clutch_capacity;assist.clutch_drum_radius;体积 838 mm³
 M05,自制件,离合棘爪连杆,made-clutch-link-rod,1,件,PA-CF,FDM 打印,1.61,1.61,catalog/parts-made.json#made-clutch-link-rod,来源参数:assist.clutch_type;体积 444 mm³
-M06,自制件,助力壳体(弹簧腔 + 绞盘 + 助力带走线),made-assist-housing,1,件,PA-CF,FDM 打印,5.28,5.28,catalog/parts-made.json#made-assist-housing,来源参数:assist.spring_k;assist.motor;体积 15618 mm³
+M06,自制件,助力壳体(弹簧腔 + 绞盘 + 助力带走线),made-assist-housing,1,件,PA-CF,FDM 打印,5.28,5.28,catalog/parts-made.json#made-assist-housing,来源参数:assist.spring_k;assist.motor;体积 15637 mm³
 M07,自制件,恒力张紧器座(每指 1 个),made-tensioner-seat,1,件,PA-CF,FDM 打印,2.42,2.42,catalog/parts-made.json#made-tensioner-seat,来源参数:hand.shaft.tensioner;体积 3797 mm³
-M08,自制件,腕带带体,made-wrist-strap,1,件,TPU 95A,FDM 打印,4.24,4.24,catalog/parts-made.json#made-wrist-strap,来源参数:—;体积 11321 mm³
+M08,自制件,腕带带体,made-wrist-strap,1,件,TPU 95A,FDM 打印,4.24,4.24,catalog/parts-made.json#made-wrist-strap,来源参数:—;体积 11336 mm³
 M09,自制件,近节指套(thumb) + 绳锚耳,made-sleeve-proximal-thumb,1,件,PA-CF,FDM 打印,3.50,3.50,catalog/parts-made.json#made-sleeve-proximal-thumb,来源参数:hand.phalange_len;hand.link_ratio;体积 8284 mm³
-M10,自制件,近节指套(index) + 绳锚耳,made-sleeve-proximal-index,1,件,PA-CF,FDM 打印,2.95,2.95,catalog/parts-made.json#made-sleeve-proximal-index,来源参数:hand.phalange_len;体积 5996 mm³
-M11,自制件,近节指套(middle) + 绳锚耳,made-sleeve-proximal-middle,1,件,PA-CF,FDM 打印,3.10,3.10,catalog/parts-made.json#made-sleeve-proximal-middle,来源参数:hand.phalange_len;体积 6598 mm³
-M12,自制件,近节指套(ring) + 绳锚耳,made-sleeve-proximal-ring,1,件,PA-CF,FDM 打印,2.95,2.95,catalog/parts-made.json#made-sleeve-proximal-ring,来源参数:hand.phalange_len;体积 5996 mm³
-M13,自制件,近节指套(pinky) + 绳锚耳,made-sleeve-proximal-pinky,1,件,PA-CF,FDM 打印,2.80,2.80,catalog/parts-made.json#made-sleeve-proximal-pinky,来源参数:hand.phalange_len;体积 5358 mm³
+M10,自制件,近节指套(index) + 绳锚耳,made-sleeve-proximal-index,1,件,PA-CF,FDM 打印,2.95,2.95,catalog/parts-made.json#made-sleeve-proximal-index,来源参数:hand.phalange_len;体积 6000 mm³
+M11,自制件,近节指套(middle) + 绳锚耳,made-sleeve-proximal-middle,1,件,PA-CF,FDM 打印,3.09,3.09,catalog/parts-made.json#made-sleeve-proximal-middle,来源参数:hand.phalange_len;体积 6582 mm³
+M12,自制件,近节指套(ring) + 绳锚耳,made-sleeve-proximal-ring,1,件,PA-CF,FDM 打印,2.95,2.95,catalog/parts-made.json#made-sleeve-proximal-ring,来源参数:hand.phalange_len;体积 6000 mm³
+M13,自制件,近节指套(pinky) + 绳锚耳,made-sleeve-proximal-pinky,1,件,PA-CF,FDM 打印,2.79,2.79,catalog/parts-made.json#made-sleeve-proximal-pinky,来源参数:hand.phalange_len;体积 5318 mm³
 M14,自制件,中节指套(thumb),made-sleeve-middle-thumb,1,件,PA-CF,FDM 打印,2.60,2.60,catalog/parts-made.json#made-sleeve-middle-thumb,来源参数:hand.phalange_len;体积 4526 mm³
-M15,自制件,中节指套(index),made-sleeve-middle-index,1,件,PA-CF,FDM 打印,2.30,2.30,catalog/parts-made.json#made-sleeve-middle-index,来源参数:hand.phalange_len;体积 3308 mm³
-M16,自制件,中节指套(middle),made-sleeve-middle-middle,1,件,PA-CF,FDM 打印,2.29,2.29,catalog/parts-made.json#made-sleeve-middle-middle,来源参数:hand.phalange_len;体积 3247 mm³
-M17,自制件,中节指套(ring),made-sleeve-middle-ring,1,件,PA-CF,FDM 打印,2.30,2.30,catalog/parts-made.json#made-sleeve-middle-ring,来源参数:hand.phalange_len;体积 3308 mm³
-M18,自制件,中节指套(pinky),made-sleeve-middle-pinky,1,件,PA-CF,FDM 打印,2.18,2.18,catalog/parts-made.json#made-sleeve-middle-pinky,来源参数:hand.phalange_len;体积 2817 mm³
+M15,自制件,中节指套(index),made-sleeve-middle-index,1,件,PA-CF,FDM 打印,2.30,2.30,catalog/parts-made.json#made-sleeve-middle-index,来源参数:hand.phalange_len;体积 3310 mm³
+M16,自制件,中节指套(middle),made-sleeve-middle-middle,1,件,PA-CF,FDM 打印,2.28,2.28,catalog/parts-made.json#made-sleeve-middle-middle,来源参数:hand.phalange_len;体积 3236 mm³
+M17,自制件,中节指套(ring),made-sleeve-middle-ring,1,件,PA-CF,FDM 打印,2.30,2.30,catalog/parts-made.json#made-sleeve-middle-ring,来源参数:hand.phalange_len;体积 3310 mm³
+M18,自制件,中节指套(pinky),made-sleeve-middle-pinky,1,件,PA-CF,FDM 打印,2.18,2.18,catalog/parts-made.json#made-sleeve-middle-pinky,来源参数:hand.phalange_len;体积 2788 mm³
 M19,自制件,远节指套(thumb),made-sleeve-distal-thumb,1,件,PA-CF,FDM 打印,2.36,2.36,catalog/parts-made.json#made-sleeve-distal-thumb,来源参数:hand.phalange_len;体积 3563 mm³
-M20,自制件,远节指套(index),made-sleeve-distal-index,1,件,PA-CF,FDM 打印,2.12,2.12,catalog/parts-made.json#made-sleeve-distal-index,来源参数:hand.phalange_len;体积 2553 mm³
-M21,自制件,远节指套(middle),made-sleeve-distal-middle,1,件,PA-CF,FDM 打印,2.37,2.37,catalog/parts-made.json#made-sleeve-distal-middle,来源参数:hand.phalange_len;体积 3610 mm³
-M22,自制件,远节指套(ring),made-sleeve-distal-ring,1,件,PA-CF,FDM 打印,2.12,2.12,catalog/parts-made.json#made-sleeve-distal-ring,来源参数:hand.phalange_len;体积 2553 mm³
-M23,自制件,远节指套(pinky),made-sleeve-distal-pinky,1,件,PA-CF,FDM 打印,2.03,2.03,catalog/parts-made.json#made-sleeve-distal-pinky,来源参数:hand.phalange_len;体积 2177 mm³
-A01,自制件,铝管夹持件(夹 6061 管 ∅25),made-tube-clamp,5,件,PA-CF,FDM 打印,2.91,14.53,catalog/parts-made.json#made-tube-clamp,来源参数:arm.tube.outer_diameter;体积 5807 mm³
-A02,自制件,万向节叉头(Hooke),made-joint-yoke,4,件,PA-CF,FDM 打印,2.25,9.00,catalog/parts-made.json#made-joint-yoke,来源参数:arm.joint.max_bend_deg;体积 3096 mm³
+M20,自制件,远节指套(index),made-sleeve-distal-index,1,件,PA-CF,FDM 打印,2.12,2.12,catalog/parts-made.json#made-sleeve-distal-index,来源参数:hand.phalange_len;体积 2552 mm³
+M21,自制件,远节指套(middle),made-sleeve-distal-middle,1,件,PA-CF,FDM 打印,2.38,2.38,catalog/parts-made.json#made-sleeve-distal-middle,来源参数:hand.phalange_len;体积 3626 mm³
+M22,自制件,远节指套(ring),made-sleeve-distal-ring,1,件,PA-CF,FDM 打印,2.12,2.12,catalog/parts-made.json#made-sleeve-distal-ring,来源参数:hand.phalange_len;体积 2552 mm³
+M23,自制件,远节指套(pinky),made-sleeve-distal-pinky,1,件,PA-CF,FDM 打印,2.02,2.02,catalog/parts-made.json#made-sleeve-distal-pinky,来源参数:hand.phalange_len;体积 2154 mm³
+A01,自制件,铝管夹持件(夹 6061 管 ∅25),made-tube-clamp,5,件,PA-CF,FDM 打印,2.91,14.53,catalog/parts-made.json#made-tube-clamp,来源参数:arm.tube.outer_diameter;体积 5810 mm³
+A02,自制件,万向节叉头(Hooke),made-joint-yoke,4,件,PA-CF,FDM 打印,2.25,9.00,catalog/parts-made.json#made-joint-yoke,来源参数:arm.joint.max_bend_deg;体积 3097 mm³
 A03,自制件,导向滑轮支架(∅20),made-guide-pulley-bracket,5,件,PA-CF,FDM 打印,2.66,13.30,catalog/parts-made.json#made-guide-pulley-bracket,来源参数:arm.guide_pulley.diameter;体积 4795 mm³
 A04,自制件,臂节张紧轮座,made-arm-tensioner-seat,5,件,PA-CF,FDM 打印,2.01,10.03,catalog/parts-made.json#made-arm-tensioner-seat,来源参数:arm.tensioner;体积 2092 mm³
-A05,自制件,节间理线卡(5 管 + 助力带),made-cable-clip,5,件,PA-CF,FDM 打印,2.61,13.04,catalog/parts-made.json#made-cable-clip,来源参数:arm.cable.outer_diameter;体积 4578 mm³
-R01,自制件,远端掌板,made-remote-palm-plate,1,件,PA-CF,FDM 打印,14.53,14.53,catalog/parts-made.json#made-remote-palm-plate,来源参数:remote.finger_len;体积 53855 mm³
-R02,自制件,远端指节连杆 近节(thumb),made-remote-link-prox-thumb,1,件,PA-CF,FDM 打印,2.38,2.38,catalog/parts-made.json#made-remote-link-prox-thumb,来源参数:remote.finger_len;体积 3648 mm³
-R03,自制件,远端指节连杆 近节(index),made-remote-link-prox-index,1,件,PA-CF,FDM 打印,2.53,2.53,catalog/parts-made.json#made-remote-link-prox-index,来源参数:remote.finger_len;体积 4277 mm³
-R04,自制件,远端指节连杆 近节(middle),made-remote-link-prox-middle,1,件,PA-CF,FDM 打印,2.67,2.67,catalog/parts-made.json#made-remote-link-prox-middle,来源参数:remote.finger_len;体积 4819 mm³
-R05,自制件,远端指节连杆 近节(ring),made-remote-link-prox-ring,1,件,PA-CF,FDM 打印,2.59,2.59,catalog/parts-made.json#made-remote-link-prox-ring,来源参数:remote.finger_len;体积 4503 mm³
-R06,自制件,远端指节连杆 近节(pinky),made-remote-link-prox-pinky,1,件,PA-CF,FDM 打印,2.43,2.43,catalog/parts-made.json#made-remote-link-prox-pinky,来源参数:remote.finger_len;体积 3823 mm³
-R07,自制件,远端指节连杆 中节(thumb),made-remote-link-mid-thumb,1,件,PA-CF,FDM 打印,2.12,2.12,catalog/parts-made.json#made-remote-link-mid-thumb,来源参数:remote.finger_len;体积 2541 mm³
+A05,自制件,节间理线卡(5 管 + 助力带),made-cable-clip,5,件,PA-CF,FDM 打印,2.61,13.03,catalog/parts-made.json#made-cable-clip,来源参数:arm.cable.outer_diameter;体积 4575 mm³
+R01,自制件,远端掌板,made-remote-palm-plate,1,件,PA-CF,FDM 打印,14.53,14.53,catalog/parts-made.json#made-remote-palm-plate,来源参数:remote.finger_len;体积 53844 mm³
+R02,自制件,远端指节连杆 近节(thumb),made-remote-link-prox-thumb,1,件,PA-CF,FDM 打印,2.38,2.38,catalog/parts-made.json#made-remote-link-prox-thumb,来源参数:remote.finger_len;体积 3645 mm³
+R03,自制件,远端指节连杆 近节(index),made-remote-link-prox-index,1,件,PA-CF,FDM 打印,2.53,2.53,catalog/parts-made.json#made-remote-link-prox-index,来源参数:remote.finger_len;体积 4274 mm³
+R04,自制件,远端指节连杆 近节(middle),made-remote-link-prox-middle,1,件,PA-CF,FDM 打印,2.67,2.67,catalog/parts-made.json#made-remote-link-prox-middle,来源参数:remote.finger_len;体积 4816 mm³
+R05,自制件,远端指节连杆 近节(ring),made-remote-link-prox-ring,1,件,PA-CF,FDM 打印,2.59,2.59,catalog/parts-made.json#made-remote-link-prox-ring,来源参数:remote.finger_len;体积 4500 mm³
+R06,自制件,远端指节连杆 近节(pinky),made-remote-link-prox-pinky,1,件,PA-CF,FDM 打印,2.42,2.42,catalog/parts-made.json#made-remote-link-prox-pinky,来源参数:remote.finger_len;体积 3821 mm³
+R07,自制件,远端指节连杆 中节(thumb),made-remote-link-mid-thumb,1,件,PA-CF,FDM 打印,2.11,2.11,catalog/parts-made.json#made-remote-link-mid-thumb,来源参数:remote.finger_len;体积 2541 mm³
 R08,自制件,远端指节连杆 中节(index),made-remote-link-mid-index,1,件,PA-CF,FDM 打印,2.21,2.21,catalog/parts-made.json#made-remote-link-mid-index,来源参数:remote.finger_len;体积 2952 mm³
 R09,自制件,远端指节连杆 中节(middle),made-remote-link-mid-middle,1,件,PA-CF,FDM 打印,2.27,2.27,catalog/parts-made.json#made-remote-link-mid-middle,来源参数:remote.finger_len;体积 3200 mm³
-R10,自制件,远端指节连杆 中节(ring),made-remote-link-mid-ring,1,件,PA-CF,FDM 打印,2.25,2.25,catalog/parts-made.json#made-remote-link-mid-ring,来源参数:remote.finger_len;体积 3082 mm³
+R10,自制件,远端指节连杆 中节(ring),made-remote-link-mid-ring,1,件,PA-CF,FDM 打印,2.25,2.25,catalog/parts-made.json#made-remote-link-mid-ring,来源参数:remote.finger_len;体积 3083 mm³
 R11,自制件,远端指节连杆 中节(pinky),made-remote-link-mid-pinky,1,件,PA-CF,FDM 打印,2.15,2.15,catalog/parts-made.json#made-remote-link-mid-pinky,来源参数:remote.finger_len;体积 2677 mm³
-R12,自制件,远端指节连杆 远节(thumb),made-remote-link-dist-thumb,1,件,PA-CF,FDM 打印,2.07,2.07,catalog/parts-made.json#made-remote-link-dist-thumb,来源参数:remote.finger_len;体积 2347 mm³
+R12,自制件,远端指节连杆 远节(thumb),made-remote-link-dist-thumb,1,件,PA-CF,FDM 打印,2.07,2.07,catalog/parts-made.json#made-remote-link-dist-thumb,来源参数:remote.finger_len;体积 2346 mm³
 R13,自制件,远端指节连杆 远节(index),made-remote-link-dist-index,1,件,PA-CF,FDM 打印,2.19,2.19,catalog/parts-made.json#made-remote-link-dist-index,来源参数:remote.finger_len;体积 2834 mm³
-R14,自制件,远端指节连杆 远节(middle),made-remote-link-dist-middle,1,件,PA-CF,FDM 打印,2.26,2.26,catalog/parts-made.json#made-remote-link-dist-middle,来源参数:remote.finger_len;体积 3149 mm³
+R14,自制件,远端指节连杆 远节(middle),made-remote-link-dist-middle,1,件,PA-CF,FDM 打印,2.26,2.26,catalog/parts-made.json#made-remote-link-dist-middle,来源参数:remote.finger_len;体积 3146 mm³
 R15,自制件,远端指节连杆 远节(ring),made-remote-link-dist-ring,1,件,PA-CF,FDM 打印,2.23,2.23,catalog/parts-made.json#made-remote-link-dist-ring,来源参数:remote.finger_len;体积 3005 mm³
-R16,自制件,远端指节连杆 远节(pinky),made-remote-link-dist-pinky,1,件,PA-CF,FDM 打印,2.10,2.10,catalog/parts-made.json#made-remote-link-dist-pinky,来源参数:remote.finger_len;体积 2485 mm³
+R16,自制件,远端指节连杆 远节(pinky),made-remote-link-dist-pinky,1,件,PA-CF,FDM 打印,2.10,2.10,catalog/parts-made.json#made-remote-link-dist-pinky,来源参数:remote.finger_len;体积 2486 mm³
 R17,自制件,远端耦合连杆 A(近-中)(thumb),made-remote-coupler-a-thumb,1,件,PA-CF,FDM 打印,1.64,1.64,catalog/parts-made.json#made-remote-coupler-a-thumb,来源参数:remote.finger_len;体积 592 mm³
 R18,自制件,远端耦合连杆 A(近-中)(index),made-remote-coupler-a-index,1,件,PA-CF,FDM 打印,1.67,1.67,catalog/parts-made.json#made-remote-coupler-a-index,来源参数:remote.finger_len;体积 709 mm³
 R19,自制件,远端耦合连杆 A(近-中)(middle),made-remote-coupler-a-middle,1,件,PA-CF,FDM 打印,1.69,1.69,catalog/parts-made.json#made-remote-coupler-a-middle,来源参数:remote.finger_len;体积 788 mm³
-R20,自制件,远端耦合连杆 A(近-中)(ring),made-remote-coupler-a-ring,1,件,PA-CF,FDM 打印,1.68,1.68,catalog/parts-made.json#made-remote-coupler-a-ring,来源参数:remote.finger_len;体积 748 mm³
+R20,自制件,远端耦合连杆 A(近-中)(ring),made-remote-coupler-a-ring,1,件,PA-CF,FDM 打印,1.68,1.68,catalog/parts-made.json#made-remote-coupler-a-ring,来源参数:remote.finger_len;体积 749 mm³
 R21,自制件,远端耦合连杆 A(近-中)(pinky),made-remote-coupler-a-pinky,1,件,PA-CF,FDM 打印,1.65,1.65,catalog/parts-made.json#made-remote-coupler-a-pinky,来源参数:remote.finger_len;体积 631 mm³
 R22,自制件,远端耦合连杆 B(中-远)(thumb),made-remote-coupler-b-thumb,1,件,PA-CF,FDM 打印,1.57,1.57,catalog/parts-made.json#made-remote-coupler-b-thumb,来源参数:remote.finger_len;体积 305 mm³
 R23,自制件,远端耦合连杆 B(中-远)(index),made-remote-coupler-b-index,1,件,PA-CF,FDM 打印,1.59,1.59,catalog/parts-made.json#made-remote-coupler-b-index,来源参数:remote.finger_len;体积 395 mm³
@@ -59,10 +64,10 @@ R25,自制件,远端耦合连杆 B(中-远)(ring),made-remote-coupler-b-ring,1,�
 R26,自制件,远端耦合连杆 B(中-远)(pinky),made-remote-coupler-b-pinky,1,件,PA-CF,FDM 打印,1.58,1.58,catalog/parts-made.json#made-remote-coupler-b-pinky,来源参数:remote.finger_len;体积 335 mm³
 R27,自制件,指垫(软;TPU 85A),made-finger-pad-soft,1,件,TPU 85A,FDM 打印,1.59,1.59,catalog/parts-made.json#made-finger-pad-soft,来源参数:remote.finger_len;体积 359 mm³
 R28,自制件,指垫(硬;PA-CF),made-finger-pad-hard,1,件,PA-CF,FDM 打印,1.57,1.57,catalog/parts-made.json#made-finger-pad-hard,来源参数:remote.finger_len;体积 309 mm³
-R29,自制件,远端电机盒(5 路),made-motor-box,1,件,PA-CF,FDM 打印,7.19,7.19,catalog/parts-made.json#made-motor-box,来源参数:remote.motor;体积 23506 mm³
-R30,自制件,腕部相机座,made-camera-mount-wrist,1,件,PA-CF,FDM 打印,1.98,1.98,catalog/parts-made.json#made-camera-mount-wrist,来源参数:remote.finger_len;体积 1978 mm³
+R29,自制件,远端电机盒(5 路),made-motor-box,1,件,PA-CF,FDM 打印,7.19,7.19,catalog/parts-made.json#made-motor-box,来源参数:remote.motor;体积 23507 mm³
+R30,自制件,腕部相机座,made-camera-mount-wrist,1,件,PA-CF,FDM 打印,1.98,1.98,catalog/parts-made.json#made-camera-mount-wrist,来源参数:remote.finger_len;体积 1991 mm³
 R31,自制件,掌部相机座,made-camera-mount-palm,1,件,PA-CF,FDM 打印,2.24,2.24,catalog/parts-made.json#made-camera-mount-palm,来源参数:remote.finger_len;体积 3070 mm³
-R32,自制件,拉力传感器座(弹簧片 + 霍尔),made-tension-sensor-mount,1,件,PA-CF,FDM 打印,2.23,2.23,catalog/parts-made.json#made-tension-sensor-mount,来源参数:assist.cable_tension_sensor;体积 3038 mm³
+R32,自制件,拉力传感器座(弹簧片 + 霍尔),made-tension-sensor-mount,1,件,PA-CF,FDM 打印,2.23,2.23,catalog/parts-made.json#made-tension-sensor-mount,来源参数:assist.cable_tension_sensor;体积 3037 mm³
 D01,自制件,穿戴端掌板铝背板,made-master-backplate,1,件,铝 6061-T6 3 mm,激光切割,2.00,2.00,catalog/parts-made.json#made-master-backplate,来源参数:—;体积 0 mm³
 D02,自制件,远端掌板铝背板,made-remote-backplate,1,件,铝 6061-T6 3 mm,激光切割,2.00,2.00,catalog/parts-made.json#made-remote-backplate,来源参数:—;体积 0 mm³
 D03,自制件,万向节叉板(2 片/节点),made-arm-joint-plate,8,件,铝 6061-T6 3 mm,激光切割,2.00,16.00,catalog/parts-made.json#made-arm-joint-plate,来源参数:—;体积 0 mm³
@@ -104,4 +109,4 @@ P32,线材,信号线 26 AWG 8 芯屏蔽,通用多芯屏蔽线,2,m,PVC/铝箔,成
 P33,线材,JST-XH 2.54 连接器(2/3/4/6P),JST XH 系列,4,套,尼龙/铜,成品件,12.00,48.00,catalog/parts-electronics.json#conn-jst-xh,电机盒 ↔ 掌板 ↔ 相机;可拆接
 P34,线材,XT60 电源插头(公母对),XT60,1,对,黄铜/尼龙,成品件,6.00,6.00,catalog/parts-electronics.json#conn-xt60,远端 24 V/5 A 入口
 P35,耗材,热缩管 + 焊锡 + 助焊剂,通用耗材,1,套,—,成品件,20.00,20.00,catalog/parts-electronics.json#heatshrink-kit,焊点拉力 >2 N 为检验项
-TOTAL,合计,TeleHand 1 台整机 BOM(自制件材料 + 外购件),—,1,台,—,—,1859.31,1859.31,docs/bom.csv;docs/procurement.md,不含人工(≈8.6 h)、工装治具、测试设备与认证;高不确定度项见 procurement.md §5
+TOTAL,合计,TeleHand 1 台整机 BOM(自制件材料 + 外购件),—,1,台,—,—,1867.90,1867.90,docs/bom.csv;docs/procurement.md,不含人工(≈8.6 h)、工装治具、测试设备与认证;高不确定度项见 procurement.md §5
