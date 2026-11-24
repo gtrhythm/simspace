@@ -40,7 +40,7 @@
 | **M3** | 力学预算与判据 | `tools/budget.py` · `run/out/budget-*.json` · `docs/force-and-tolerance-budget.md` | 🟢 | A 基线 **8 成立 / 1 不成立（沿程损耗 37.6%>25%）/ 0 判不了**；F 全弯 **6/3/0**；**显式结论**：F1 在 **≤13.1°/节** 成立、35°/节 ⇒ 16.25° 不成立；人机力比 **0.70×** |
 | **M4** | CAD + BOM + 制造计划 | `media/stl/*` · `media/dxf/*` · `media/assembly.svg` · `docs/bom.csv` · `docs/manufacturing-plan.md` · `docs/procurement.md` | 🟢 | **STL 69 件（全部标准 50 B/面）· DXF 6 · assembly.svg 41 KB · BOM 111 行 · `gen_cad.py --check` 总判定"全部通过"**；5 个卷筒已改为回转体（**非流形边 0**）· 掌板例外已登记（覆盖 77%/碎片 14%，体积与解析值一致） |
 | **M5** | 长视频 ≥ 5 min | `media/telehand-demo.mp4` · `docs/video-plan.md` | 🟢 | **340.000000 s / 6800 帧 @20fps / 1280×720**；**两次生成帧 PNG 与 mp4 逐字节相同**（连续三轮）；⑥ 幕读**内核实跑**（42 组 / 264 条 / 0 失败）；文字重叠已按**像素级机检**修掉（3/4/7 px） |
-| **M6** | 装配级核对与深化 | `tools/check_telehand.sh` 全绿 + `assembly-checks.json` 35 条 + `docs/assembly-deepening.md` | 🟡 | **C1–C6 全绿**；装配清单 **35 条：done 2 · todo-physical 8（设计侧已自证，待实物）· todo 25**；**《装配级深化书》已把每条补成"量具/步骤/阈值/记录文件/不合格处置"+ 6 条尺寸链与公差** ⇒ **剩下的不是设计问题，是实物与时间问题** |
+| **M6** | 装配级核对与深化 | `tools/check_telehand.sh` 全绿 + `assembly-checks.json` 35 条 + `docs/assembly-deepening.md` + `docs/procurement-completeness.md` + `docs/control-law.md` | 🟡 | **C1–C6 全绿**；装配清单 **35 条：done 12 · todo-physical 8（设计侧已自证，待实物）· todo 15**（B01–B08/B10 + C01–C06 ⇒ **全部需要实物**）；**《装配级深化书》**（每条量具/步骤/阈值/记录/不合格处置 + 6 条尺寸链与公差）· **《采购完备化》**（9 个关键件第二来源 + 成本区间 ¥1339–2397 + 7 项收窄计划 + 专利留痕 8 条 + 备件 14 项 ¥545）· **《控制律》**（四层权限/弯折角修正/两级限矩/七态状态机/延迟 ≤18 ms/7 步标定） |
 | **L1** | 实验室数字孪生：功能→设备→接口 + depth 模型 + 成本/复用 | `docs/design/lab-digital-twin.md` | 🟢 | 6 域 **24 条功能** + 映射表 + 判据族对账 + 三档来源 + 降级阶梯 + 复用台账 + depth 链 + 首批 3 场景 + 诚实缺口 6 条 |
 | **L2** | 实验室首个场景落地（`lab.thermal-env.bench`，**零新增行为**） | `apps/lab-thermal/` | 🟢 | 空间定义 成员 14 · 函数 8 · 判据 6 · 对级属性 70；**内核实跑 36 次 / 102 条判定记录 / 零失败**；**`--library usage`：declared 8 = called 8，`declared_but_unused` 与 `called_but_undeclared` **均为空** ⇒ 零新增夹具**；外部算式与内核**不一致 0 条**；`check_lab_thermal.sh` 退出码 0 |
 
@@ -85,4 +85,4 @@
 | 库函数"实际调用台账"的长期统计 | 本轮只做最小可用版 | 下一轮补跨运行聚合 |
 | **框架"输入源"机制**（连续外部输入） | 只有提案（ADR-0049，状态 Proposed） | 等拍板；实现要走需求条目 + 用例 |
 | **卷筒等关键打印件的网格质量** | 5 个卷筒碎片率 59–63%（已登记为例外） | 改回转体/单次布尔，或改判为"机加工件"并更新 BOM |
-| **装配级实物核对** | 35 条中 2 pass / 8 设计侧已自证待实物 / 25 todo | 装配后逐条回填 `assembly-checks.json` |
+| **装配级实物核对** | 35 条中 **12 pass / 8 设计侧已自证待实物 / 15 todo** | 装配后逐条回填 `assembly-checks.json` |

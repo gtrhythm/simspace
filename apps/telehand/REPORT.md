@@ -117,6 +117,8 @@
 | 力学算式与结论 | [`docs/force-and-tolerance-budget.md`](./docs/force-and-tolerance-budget.md) |
 | 机构方案 | [`docs/mechanism-design.md`](./docs/mechanism-design.md) |
 | 电气与保护 | [`docs/electrical-and-control.md`](./docs/electrical-and-control.md) |
+| **控制律**（映射/弯折修正/限矩/状态机） | [`docs/control-law.md`](./docs/control-law.md) |
+| **采购完备化**（第二来源/成本区间/专利留痕/备件） | [`docs/procurement-completeness.md`](./docs/procurement-completeness.md) |
 | 真实量 ↔ 框架量（证据级） | [`docs/real-world-mapping.md`](./docs/real-world-mapping.md) |
 | 布局/制造/采购 | [`docs/layout-and-fixture.md`](./docs/layout-and-fixture.md) · [`manufacturing-plan.md`](./docs/manufacturing-plan.md) · [`procurement.md`](./docs/procurement.md) · [`bom.csv`](./docs/bom.csv) |
 | 装配级核对清单（35 条） | [`assembly-checks.json`](./assembly-checks.json) |

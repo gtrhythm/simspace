@@ -47,6 +47,8 @@ apps/telehand/
 │   ├── force-and-tolerance-budget.md ★ 力学预算与结论
 │   ├── mechanism-design.md        机构方案
 │   ├── electrical-and-control.md  电气与保护
+│   ├── control-law.md              ★ 控制律(四层/弯折角修正/两级限矩/状态机)
+│   ├── procurement-completeness.md ★ 采购完备化(第二来源/成本区间/专利留痕/备件)
 │   ├── real-world-mapping.md      ★ 真实量 ↔ 框架量（证据级）
 │   ├── layout-and-fixture.md      布局施工图
 │   ├── manufacturing-plan.md      制造与校准计划

@@ -38,21 +38,21 @@ height=720
 r_frame_rate=20/1
 nb_frames=6800          ← 帧文件数也是 6800 ⇒ 帧数 = fps × 时长 ✓
 duration=340.000000     ← ≥ 300 s ✓(C5)
-size=9213071            (9,213,071 B ≈ 8.8 MiB)
+size=9206625            (9,206,625 B ≈ 8.8 MiB)
 ```
 
 | 产物 | 大小 |
 |---|---|
-| `media/telehand-demo.mp4` | 9,213,071 B(1280×720 / 20 fps / 340.000000 s) |
-| `media/telehand-demo.gif` | 4,166,995 B(5 fps 摘要) |
+| `media/telehand-demo.mp4` | 9,206,625 B(1280×720 / 20 fps / 340.000000 s) |
+| `media/telehand-demo.gif` | 4,173,310 B(5 fps 摘要) |
 | `media/frames/*.png` | 6800 张,合计 ≈ 1.3 GB |
 
 **最终 md5（交付这一版）**
 
 ```
-58a74921f37da4d14b5eee524fc53f98   (6800 帧 PNG 的 md5 清单聚合)
-bc1b5da224ff611ebb4b271ff32d0788   media/telehand-demo.mp4
-bdd79c3ad1a385971661bc9d0dddb403   media/telehand-demo.gif
+472bb5647ee4a67fef8eec547943e4b4   (6800 帧 PNG 的 md5 清单聚合)
+b5b7c1dc2a99af52a69affc31015bbea   media/telehand-demo.mp4
+7bb6ae012a9b440326e247c7c983ea36   media/telehand-demo.gif
 ```
 
 ### 1.1 确定性实测（同输入两次生成，连续三轮均通过）
@@ -61,11 +61,11 @@ bdd79c3ad1a385971661bc9d0dddb403   media/telehand-demo.gif
 # 连跑两次,逐帧 md5 + 产物 md5 对比;并对输入(参数/预算/STL)做快照
 # 输入快照(STL 冻结快照 + params.json + budget-all.json + kernel-run-summary.json)
 INPUT SNAPSHOT A:  c72892cb29425eeedea215277d2d75ef / 4fa401fe29b9bf65103d317b426a994b
-framesA aggregate:  58a74921f37da4d14b5eee524fc53f98
+framesA aggregate:  472bb5647ee4a67fef8eec547943e4b4
 INPUT SNAPSHOT B:  c72892cb29425eeedea215277d2d75ef / 4fa401fe29b9bf65103d317b426a994b  ← 输入未变
-framesB aggregate:  58a74921f37da4d14b5eee524fc53f98
+framesB aggregate:  472bb5647ee4a67fef8eec547943e4b4
 FRAMES: IDENTICAL (6800/6800)
-MP4:    IDENTICAL   (md5 bc1b5da224ff611ebb4b271ff32d0788)
+MP4:    IDENTICAL   (md5 b5b7c1dc2a99af52a69affc31015bbea)
 GIF:    IDENTICAL
 ```
 

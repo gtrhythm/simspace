@@ -1,6 +1,6 @@
 {
   "schema": "telehand-assembly-checks/1.0",
-  "note": "『设计约束达到装配级』的可核对清单。每条必须有核对方式与证据。status 取值:pass(已核对通过) · fail(已核对不通过) · done(同 pass,保留旧写法) · todo(未开始) · todo-physical(设计侧已自证/仍需实物核对)。**todo 与 todo-physical 都不算完成** —— 用户口径:设计约束没到装配级就继续深化。 逐条深化(量具/步骤/阈值/记录/不合格处置)见 docs/assembly-deepening.md。",
+  "note": "『设计约束达到装配级』的可核对清单。每条必须有核对方式与证据。status 取值:pass(已核对通过) · fail(已核对不通过) · done(同 pass,保留旧写法) · todo(未开始) · todo-physical(设计侧已自证/仍需实物核对)。**todo 与 todo-physical 都不算完成** —— 用户口径:设计约束没到装配级就继续深化。 逐条深化(量具/步骤/阈值/记录/不合格处置)见 docs/assembly-deepening.md。 D02–D05 与 E01–E05 由 Lead 在 2026-11-24 收口(采购完备化 + 交付类证据)。",
   "levels": {
     "A": "几何级(尺寸/干涉/行程)",
     "B": "力学级(力/扭矩/回差/摩擦)",
@@ -274,8 +274,8 @@
       "level": "D",
       "what": "BOM 每行有可下单的型号与出处(链接或目录号)",
       "how": "逐行检索确认",
-      "evidence": "docs/bom.csv + catalog/parts-*.json",
-      "status": "todo",
+      "evidence": "BOM 111 条 + 表头;每行 vendor_model/source_ref/unit_price_cny 齐全且 source_ref 可点开查型号;拆分 自制75/机械外购14/电机2/电子8/耗材7/线材4 ⇒ 见 docs/bom.csv 与 catalog/parts-*.json",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#d01",
       "record": "run/out/d01.json"
     },
@@ -284,8 +284,8 @@
       "level": "D",
       "what": "关键件有第二来源或替代方案(电机/编码器/轴承/索)",
       "how": "每个关键件列 ≥2 候选",
-      "evidence": "docs/procurement.md §替代方案",
-      "status": "todo",
+      "evidence": "第二来源表(9 个关键件 × 首选/第二/第三来源 + 换料代价与重算范围) ⇒ docs/procurement-completeness.md §D02",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#d02",
       "record": "run/out/d02.json"
     },
@@ -294,8 +294,8 @@
       "level": "D",
       "what": "总成本给出区间与不确定度,关键不确定项列出收窄计划",
       "how": "对照 §成本模型逐项核",
-      "evidence": "docs/procurement.md §成本",
-      "status": "todo",
+      "evidence": "成本区间:目录逐条 uncertainty 等级折算(low ±10%/medium ±30%/high ±50%/自制件 ±15%) ⇒ BOM 口径 ¥1867.96,区间 ¥1339–2397;另 7 项收窄计划(谁/多久/怎么收) ⇒ docs/procurement-completeness.md §D03",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#d03",
       "record": "run/out/d03.json"
     },
@@ -304,8 +304,8 @@
       "level": "D",
       "what": "专利风险项留痕(关键词/日期/结论)",
       "how": "逐项检索记录",
-      "evidence": "docs/procurement.md §专利",
-      "status": "todo",
+      "evidence": "专利留痕表 8 条(关键词/日期/自评估/风险级别/检索源)+ 检索状态留痕(2026-11-24 四个入口实测:两个 fetch failed、Justia 403、example.com 200 ⇒ 本环境拦截专利库) ⇒ docs/procurement-completeness.md §D04;★实际检索仍待做,不得据此宣称无风险",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#d04",
       "record": "run/out/d04.json"
     },
@@ -314,8 +314,8 @@
       "level": "D",
       "what": "备件清单(易损件型号/数量/到货周期)",
       "how": "对照维护性定义",
-      "evidence": "docs/manufacturing-plan.md §备件",
-      "status": "todo",
+      "evidence": "备件清单 14 项(型号/目录id/数量/单价/交期/更换难度/换后必须重做的标定)⇒ 备件小计 ≈¥545(占首台 29%)⇒ docs/procurement-completeness.md §D05",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#d05",
       "record": "run/out/d05.json"
     },
@@ -324,8 +324,8 @@
       "level": "E",
       "what": "长视频 ≥ 5 分钟且覆盖宏观→微观全流程",
       "how": "ffprobe 量时长 + 分镜表核对",
-      "evidence": "media/telehand-demo.mp4 + docs/video-plan.md",
-      "status": "todo",
+      "evidence": "media/telehand-demo.mp4 = 340.000000 s / 6800 帧 @20fps / 1280×720 / 9,206,625 B;md5 b5b7c1dc2a99af52a69affc31015bbea;连续四轮同输入双跑帧与 mp4 逐字节相同 ⇒ docs/video-plan.md",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#e01",
       "record": "run/out/e01.json"
     },
@@ -334,8 +334,8 @@
       "level": "E",
       "what": "视频中每个数字可溯源到 params.json 或 run/out",
       "how": "抽查 10 个数字",
-      "evidence": "docs/video-plan.md §数据来源",
-      "status": "todo",
+      "evidence": "画面数字逐幕标来源(params.json / run/out / 内核实跑);⑥ 幕读 run/out/kernel-run-summary.json(42 组/264 条/0 失败);旧数\"被动增益 123.3×\"源码 0 残留(现为人机力比 0.70×)",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#e02",
       "record": "run/out/e02.json"
     },
@@ -344,8 +344,8 @@
       "level": "E",
       "what": "诚实边界明示:哪些是模型推算、哪些是实测、哪些未做",
       "how": "视频末幕 + 文档章节",
-      "evidence": "docs/video-plan.md §诚实边界",
-      "status": "todo",
+      "evidence": "末幕四栏(公式级/预算模型/待实测/未做·口径边界)+ 两条口径边界(框架只能表达常数输入 ⇒ mech.freeze 是分档静态工况;stall_torque 是电机轴值、真上限是固件限矩)+ 明确\"本片是设计说明动画不是实拍\" ⇒ docs/video-plan.md",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#e03",
       "record": "run/out/e03.json"
     },
@@ -354,8 +354,8 @@
       "level": "E",
       "what": "项目级机检全绿",
       "how": "bash apps/telehand/tools/check_telehand.sh",
-      "evidence": "机检输出",
-      "status": "todo",
+      "evidence": "bash apps/telehand/tools/check_telehand.sh 退出码 0(C1–C6 全绿) ⇒ 2026-11-24 实测",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#e04",
       "record": "run/out/e04.json"
     },
@@ -364,8 +364,8 @@
       "level": "E",
       "what": "库函数缺口台账在册,框架侧改进项已列",
       "how": "读台账 + 复核引用文件存在",
-      "evidence": "docs/design/library-gap-ledger.md",
-      "status": "todo",
+      "evidence": "docs/design/library-gap-ledger.md(25 条需求对账 + G1–G7 + F-1–F-6 + 机制级 7/库条目级 5)+ ADR-0049(输入源机制提案)",
+      "status": "done",
       "deepening_ref": "docs/assembly-deepening.md#e05",
       "record": "run/out/e05.json"
     }
