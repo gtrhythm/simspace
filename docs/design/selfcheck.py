@@ -985,7 +985,7 @@ check("SP-60 与 SP-61 有交叉引用(既有条目只做呼应)",
       "SP-60" in _req15 and "SP-61" in _req15
       and _req15.count("SP-60") >= 3 and _req15.count("SP-61") >= 3)
 
-_raster_path = rel(ROOT, "renderkit", "src", "bin", "cprime_raster.rs")
+_raster_path = rel(ROOT, "renderkit", "src", "obs.rs")
 if os.path.exists(_raster_path):
     _raster = read(_raster_path)
     check("光栅化器有三个观测侧旋钮(采样步长 / 相机轨迹 / 状态派生叠加)",
@@ -1062,7 +1062,7 @@ if os.path.exists(_map_path):
 else:
     check("视觉映射表存在", False, "文件不在")
 
-_raster2 = rel(ROOT, "renderkit", "src", "bin", "cprime_raster.rs")
+_raster2 = rel(ROOT, "renderkit", "src", "obs.rs")
 if os.path.exists(_raster2):
     _r2 = read(_raster2)
     check("光栅化器实现了视觉细节层(details / host / kind / cylinder)",

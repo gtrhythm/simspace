@@ -1275,7 +1275,9 @@ def build_arm(M, bend_deg=0.0):
     # 索路:**5 根 Bowden(每指一根)** —— 沿 Z 错开,让"5 路"看得见
     #   (此前只画 1 根代表索 ⇒ 观众会问"一根索怎么传五根手指" ⇒ 图比设计少画了 4 根)
     for k in range(5):
-        dz = (k - 2) * 5.0
+        # ★ 画在管**外侧**且彼此分开 —— 画在管内会被管壁挡住;
+        #   实际比例下 5 根只有几像素宽(=看起来一根)⇒ 这里**放大示意间距**(画面上会标注)
+        dz = ro + 5.0 + k * 9.0
         path_k = [pts[i] + np.array([0.0, 0.0, dz]) for i in range(n + 1)]
         parts.append((pipe(path_k, 0.95, n=6), hexrgb("#e05fd0")))
     return parts, pts
@@ -2220,6 +2222,7 @@ def scene_arm(fig, t, ctx):
              fontsize=8.6, color=C_DIM, ha="center")
     # ★ 管内是 **5 根** Bowden(每指一根),不是一根
     fig.text(0.018, 0.448, "管内 5 根 Bowden(每指一根:拇/食/中/无名/小)· 内丝 ∅%.1f / 外管 ∅%.1f"
+             " —— 画面上间距为**示意放大**(实际捆在管内)"
              % (M["cable_id"], M["cable_od"]),
              fontsize=8.4, color=C_ROSE, ha="left")
 

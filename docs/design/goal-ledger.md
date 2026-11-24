@@ -74,6 +74,7 @@
 | `renderkit/src/bin/cprime_studio.rs` | **第二个后端**（光线追踪）⇒ A17 第一次真的跑过；**吃同一套材质**（细节层共用同一份读取代码） |
 | `renderkit/src/bin/alt_raster.rs` | 第三个（画家算法）⇒ 故意画错，用来证明机检抓得住错误后端 |
 | `tools/make_ab_pairs.py` + `tools/summarize_ab.py` | ★ **A/B 实验台**：刺激生成 + 问卷 + 汇总（偏好/辨识两条曲线 + **分离度**） |
+| `renderkit/` | ★ **渲染侧组件**(crate · 零第三方运行时依赖):`shade`/`env`/`light`/`tex`/`material` 五个纯函数模块 + 全部外部程序;依赖方向 `renderkit → simspace-kernel`(内核零依赖不变) |
 | `tools/check_review_record.py` + `tools/run_legibility_review.py` | ★ **评审记录**(`simspace-review/1.0`)与**可辨识度探针**：离散读解 + 可插拔评审者 + **与判定记录物理分开** |
 | `tools/make_ab_pairs.py` + `tools/summarize_ab.py` | ★ **A/B 实验台**：刺激生成 + 问卷 + 汇总（偏好/辨识两条曲线 + **分离度**） |
 | `tools/check_image_similarity.py` | ★ **图像相似度机检**(替代像素逐字节相等)：五个指标 + 分级阈值 + **意图区** |

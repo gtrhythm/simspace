@@ -8,7 +8,7 @@
 | 1 | 项目级机检 C1–C6 | `bash apps/telehand/tools/check_telehand.sh` | 0 | 判定记录 264 条 |
 | 2 | 力学预算 + 判据 | `bash apps/telehand/run/run.sh budget` | 0 | 6 变体合计: 成立 44 / 不成立 8 / 判不了 2 · F1 上限 13.1°/节 |
 | 3 | CAD 自检（STL/DXF/干涉/对账） | `python3 apps/telehand/tools/gen_cad.py --check` | 0 | STL 69 件 · DXF 6 个 |
-| 4 | 长视频 ≥300 s | `ffprobe media/telehand-demo.mp4` | 0 | 340.000000 s · 6800 帧 · md5 b5b7c1dc |
+| 4 | 长视频 ≥300 s | `ffprobe media/telehand-demo.mp4` | 0 | 340.000000 s · 6800 帧 · md5 0f300a7e |
 | 5 | 框架验收套件 | `kernel-rs/target/release/conformance` | 0 | Rust 内核:144/144 通过 · FAIL 0 |
 | 6 | 库清单对账 | `simspace-kernel --library check` | 0 | 注册 60 / 清单 60 · problems [] |
 | 7 | 设计自检 | `python3 docs/design/selfcheck.py` | 0 | 389/389 通过 |
@@ -16,12 +16,12 @@
 
 ## 装配级核对（35 条）
 
-状态统计：{'todo-physical': 8, 'done': 12, 'todo': 15}
+状态统计：{'todo-physical': 9, 'done': 12, 'todo': 15}
 
 | 状态 | 含义 | 条数 |
 |---|---|---|
 | `done` | 已核对通过（设计/交付侧有证据） | 12 |
-| `todo-physical` | 设计侧已自证，**仍需实物核对** | 8 |
+| `todo-physical` | 设计侧已自证，**仍需实物核对** | 9 |
 | `todo` | **必须实物**（力/扭矩/电气/时序测量） | 15 |
 
 未完成项清单（逐条怎么测见 [`docs/assembly-deepening.md`](./docs/assembly-deepening.md)）：
@@ -48,3 +48,4 @@
 - `C04` 控制回路无单点故障导致失控助力(软件+硬件双限流)
 - `C05` 记录通道:关节角/张力/电流/时间戳落盘且可回放
 - `C06` 相机与仿真状态对齐(时间戳/位姿)
+- `A10` 远端侧单向棘轮:索只驱动卷筒不驱动手指 ⇒ 负载反力不回传主端
