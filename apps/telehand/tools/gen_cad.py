@@ -2198,7 +2198,7 @@ class Svg:
 def parts_table():
     """返回 [(item_no, id, name, material, process, qty, group)]"""
     T = []
-    T.append(("M01", "made-master-palm-plate", "穿戴端掌板(含 5 个输出轴塔)", "PA-CF", "FDM 打印", 1, "master"))
+    T.append(("M01", "made-master-palm-plate", "穿戴端掌板(平板 + 走线槽 + 腕带座)", "PA-CF", "FDM 打印", 1, "master"))
     T.append(("M02", "made-shaft-housing", "输出轴座(轴承块 + 离合轮位 + 编码器位)", "PA-CF", "FDM 打印", 1, "master"))
     for f in FINGERS:
         T.append((f"M02-{f}", f"made-shaft-tower-{f}",
