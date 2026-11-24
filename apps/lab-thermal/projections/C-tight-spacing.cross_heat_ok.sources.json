@@ -1,0 +1,33 @@
+{
+ "format": "simspace-projection-sources/1.0",
+ "projection": "verification.C-tight-spacing.cross_heat_ok",
+ "quantities": {
+  "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 9.0,
+   "dim": "W",
+   "center_quantity": "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_01",
+   "target": {
+    "file": "../run/out/C-tight-spacing.cross_heat_ok.envelope.json",
+    "pointer": "/records/0/witness/value"
+   }
+  },
+  "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 18.0,
+   "dim": "W",
+   "center_quantity": "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_02",
+   "target": {
+    "file": "../run/out/C-tight-spacing.cross_heat_ok.envelope.json",
+    "pointer": "/records/1/witness/value"
+   }
+  },
+  "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 13.5,
+   "dim": "W",
+   "center_quantity": "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_03",
+   "target": {
+    "file": "../run/out/C-tight-spacing.cross_heat_ok.envelope.json",
+    "pointer": "/records/2/witness/value"
+   }
+  }
+ }
+}

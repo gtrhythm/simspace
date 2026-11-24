@@ -1,0 +1,4 @@
+# ★ target 目录固定 ⇒ 二进制路径(`kernel-rs/target/release/*`)**不变**
+#   ⇒ 既有脚本、机检与文档不用改路径。
+[build]
+target-dir = "kernel-rs/target"

@@ -1,0 +1,42 @@
+{
+ "format": "simspace-projection-sources/1.0",
+ "projection": "verification.E-sensor-drift.sensor_agreement_ok",
+ "quantities": {
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_01",
+   "target": {
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "pointer": "/records/0/witness/value"
+   }
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_02",
+   "target": {
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "pointer": "/records/1/witness/value"
+   }
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 1.3999999999999773,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_03",
+   "target": {
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "pointer": "/records/2/witness/value"
+   }
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_04",
+   "target": {
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "pointer": "/records/3/witness/value"
+   }
+  }
+ }
+}

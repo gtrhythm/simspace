@@ -1,0 +1,1235 @@
+{
+ "format": "simspace-center/1.0",
+ "app": "lab-thermal",
+ "definition": "space/lab-thermal.json",
+ "envelope": null,
+ "ledger": null,
+ "derived": {
+  "judgement.A-baseline.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.blade_load_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:6f285d2b16bd34ce900ceea6e7d069988d4e0cdf89bfb088ad13116b2c3c2480"
+  },
+  "judgement.A-baseline.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.blade_load_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:6f285d2b16bd34ce900ceea6e7d069988d4e0cdf89bfb088ad13116b2c3c2480"
+  },
+  "judgement.A-baseline.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.blade_load_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:6f285d2b16bd34ce900ceea6e7d069988d4e0cdf89bfb088ad13116b2c3c2480"
+  },
+  "judgement.A-baseline.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.blade_load_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:6f285d2b16bd34ce900ceea6e7d069988d4e0cdf89bfb088ad13116b2c3c2480"
+  },
+  "judgement.A-baseline.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 3.5,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.cross_heat_ok.envelope.json",
+    "owner": "nbr_01",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:d09b088e98555fbd4d84f69f2df3aab0a9ff21efc431e5b1642744991370ff70"
+  },
+  "judgement.A-baseline.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 7.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.cross_heat_ok.envelope.json",
+    "owner": "nbr_02",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:d09b088e98555fbd4d84f69f2df3aab0a9ff21efc431e5b1642744991370ff70"
+  },
+  "judgement.A-baseline.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 5.25,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.cross_heat_ok.envelope.json",
+    "owner": "nbr_03",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:d09b088e98555fbd4d84f69f2df3aab0a9ff21efc431e5b1642744991370ff70"
+  },
+  "judgement.A-baseline.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": 0.08822553897180763,
+   "dim": "m^3/s",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.exhaust_margin_ok.envelope.json",
+    "owner": "exh_01",
+    "quantity": "exhaust_margin"
+   },
+   "provenance": "sha256:bf9318417462a7cd13d2a932575a421fd8341057049dd17da9008647b499c831"
+  },
+  "judgement.A-baseline.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 0.7462686567164192,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.local_temp_rise_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:c16861d5c898b80178ad10f999939432c2aff7c7083f92c76b144739e1849b0c"
+  },
+  "judgement.A-baseline.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 0.49751243781094434,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.local_temp_rise_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:c16861d5c898b80178ad10f999939432c2aff7c7083f92c76b144739e1849b0c"
+  },
+  "judgement.A-baseline.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 0.6909894969596476,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.local_temp_rise_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:c16861d5c898b80178ad10f999939432c2aff7c7083f92c76b144739e1849b0c"
+  },
+  "judgement.A-baseline.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 0.3316749585406303,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.local_temp_rise_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:c16861d5c898b80178ad10f999939432c2aff7c7083f92c76b144739e1849b0c"
+  },
+  "judgement.A-baseline.power_headroom_ok.power_headroom_ok.branch_01": {
+   "value": 323.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.power_headroom_ok.envelope.json",
+    "owner": "branch_01",
+    "quantity": "power_headroom"
+   },
+   "provenance": "sha256:9eeb3c8ac10c5708de19322bc1a0e2f779ed97337105f034dae998945f930eff"
+  },
+  "judgement.A-baseline.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.sensor_agreement_ok.envelope.json",
+    "owner": "sense_01",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:f97b24b330f8892d46e506e99b25b4e6dc1567a4fce8121ae95c1c858fe8bc0d"
+  },
+  "judgement.A-baseline.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.sensor_agreement_ok.envelope.json",
+    "owner": "sense_02",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:f97b24b330f8892d46e506e99b25b4e6dc1567a4fce8121ae95c1c858fe8bc0d"
+  },
+  "judgement.A-baseline.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 0.05000000000001137,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.sensor_agreement_ok.envelope.json",
+    "owner": "sense_03",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:f97b24b330f8892d46e506e99b25b4e6dc1567a4fce8121ae95c1c858fe8bc0d"
+  },
+  "judgement.A-baseline.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/A-baseline.sensor_agreement_ok.envelope.json",
+    "owner": "sense_04",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:f97b24b330f8892d46e506e99b25b4e6dc1567a4fce8121ae95c1c858fe8bc0d"
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:ed723f58061d6b72281544e780f7167cc105d9e2be4009124e637cd25228fafe"
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:ed723f58061d6b72281544e780f7167cc105d9e2be4009124e637cd25228fafe"
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:ed723f58061d6b72281544e780f7167cc105d9e2be4009124e637cd25228fafe"
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:ed723f58061d6b72281544e780f7167cc105d9e2be4009124e637cd25228fafe"
+  },
+  "judgement.B-fan-low.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 3.5,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.cross_heat_ok.envelope.json",
+    "owner": "nbr_01",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:27e25feef33601709115d6d68a16bd525e91f44ec914450ae28eb7e054800e68"
+  },
+  "judgement.B-fan-low.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 7.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.cross_heat_ok.envelope.json",
+    "owner": "nbr_02",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:27e25feef33601709115d6d68a16bd525e91f44ec914450ae28eb7e054800e68"
+  },
+  "judgement.B-fan-low.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 5.25,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.cross_heat_ok.envelope.json",
+    "owner": "nbr_03",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:27e25feef33601709115d6d68a16bd525e91f44ec914450ae28eb7e054800e68"
+  },
+  "judgement.B-fan-low.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": 0.08822553897180763,
+   "dim": "m^3/s",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.exhaust_margin_ok.envelope.json",
+    "owner": "exh_01",
+    "quantity": "exhaust_margin"
+   },
+   "provenance": "sha256:3e57452cfb46a29816d0edf7ad1d93eb31c57570928553444b8fa36a80f57558"
+  },
+  "judgement.B-fan-low.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 4.664179104477614,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.local_temp_rise_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:effe3a921f1c7433ff8308211cd1c0cee954a44262985a157c0ecb2ab59a2495"
+  },
+  "judgement.B-fan-low.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 3.1094527363184152,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.local_temp_rise_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:effe3a921f1c7433ff8308211cd1c0cee954a44262985a157c0ecb2ab59a2495"
+  },
+  "judgement.B-fan-low.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 4.318684355997784,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.local_temp_rise_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:effe3a921f1c7433ff8308211cd1c0cee954a44262985a157c0ecb2ab59a2495"
+  },
+  "judgement.B-fan-low.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 2.0729684908789414,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.local_temp_rise_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:effe3a921f1c7433ff8308211cd1c0cee954a44262985a157c0ecb2ab59a2495"
+  },
+  "judgement.B-fan-low.power_headroom_ok.power_headroom_ok.branch_01": {
+   "value": 323.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.power_headroom_ok.envelope.json",
+    "owner": "branch_01",
+    "quantity": "power_headroom"
+   },
+   "provenance": "sha256:8f457dfada1e2a97bf501c05027e7be7cc480d40afdf5a2beb3374885fc33bbc"
+  },
+  "judgement.B-fan-low.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.sensor_agreement_ok.envelope.json",
+    "owner": "sense_01",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:b367a22a24647abdb6a59025d74caa21caeb30d7a60afccf7c80a1fea9ff77c3"
+  },
+  "judgement.B-fan-low.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.sensor_agreement_ok.envelope.json",
+    "owner": "sense_02",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:b367a22a24647abdb6a59025d74caa21caeb30d7a60afccf7c80a1fea9ff77c3"
+  },
+  "judgement.B-fan-low.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 0.05000000000001137,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.sensor_agreement_ok.envelope.json",
+    "owner": "sense_03",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:b367a22a24647abdb6a59025d74caa21caeb30d7a60afccf7c80a1fea9ff77c3"
+  },
+  "judgement.B-fan-low.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/B-fan-low.sensor_agreement_ok.envelope.json",
+    "owner": "sense_04",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:b367a22a24647abdb6a59025d74caa21caeb30d7a60afccf7c80a1fea9ff77c3"
+  },
+  "judgement.C-tight-spacing.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.blade_load_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:8ef4825d1793cc3d3f601e3a8129f7204eb80e4576cec97bcdcc269a68ece198"
+  },
+  "judgement.C-tight-spacing.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.blade_load_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:8ef4825d1793cc3d3f601e3a8129f7204eb80e4576cec97bcdcc269a68ece198"
+  },
+  "judgement.C-tight-spacing.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.blade_load_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:8ef4825d1793cc3d3f601e3a8129f7204eb80e4576cec97bcdcc269a68ece198"
+  },
+  "judgement.C-tight-spacing.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.blade_load_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:8ef4825d1793cc3d3f601e3a8129f7204eb80e4576cec97bcdcc269a68ece198"
+  },
+  "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 9.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.cross_heat_ok.envelope.json",
+    "owner": "nbr_01",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:0a3dec414b2195589e54004537d8c43669fecb29d97ade618a341a15db135a4d"
+  },
+  "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 18.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.cross_heat_ok.envelope.json",
+    "owner": "nbr_02",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:0a3dec414b2195589e54004537d8c43669fecb29d97ade618a341a15db135a4d"
+  },
+  "judgement.C-tight-spacing.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 13.5,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.cross_heat_ok.envelope.json",
+    "owner": "nbr_03",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:0a3dec414b2195589e54004537d8c43669fecb29d97ade618a341a15db135a4d"
+  },
+  "judgement.C-tight-spacing.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": 0.08822553897180763,
+   "dim": "m^3/s",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.exhaust_margin_ok.envelope.json",
+    "owner": "exh_01",
+    "quantity": "exhaust_margin"
+   },
+   "provenance": "sha256:d9f423fe92d3cb70c46982cfcb022f22e96a9a768ecf74470cbc326e0261dd61"
+  },
+  "judgement.C-tight-spacing.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 0.7462686567164192,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.local_temp_rise_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4dfc31bab3f704049759484551da44f7d074eeae8a0b63d199be37a8714727da"
+  },
+  "judgement.C-tight-spacing.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 0.49751243781094434,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.local_temp_rise_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4dfc31bab3f704049759484551da44f7d074eeae8a0b63d199be37a8714727da"
+  },
+  "judgement.C-tight-spacing.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 0.6909894969596476,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.local_temp_rise_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4dfc31bab3f704049759484551da44f7d074eeae8a0b63d199be37a8714727da"
+  },
+  "judgement.C-tight-spacing.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 0.3316749585406303,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.local_temp_rise_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4dfc31bab3f704049759484551da44f7d074eeae8a0b63d199be37a8714727da"
+  },
+  "judgement.C-tight-spacing.power_headroom_ok.power_headroom_ok.branch_01": {
+   "value": 323.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.power_headroom_ok.envelope.json",
+    "owner": "branch_01",
+    "quantity": "power_headroom"
+   },
+   "provenance": "sha256:f4ac6afc9d6d9ec82fc58347383a09047931197b6f690d3fe203fa07c92af6d1"
+  },
+  "judgement.C-tight-spacing.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.sensor_agreement_ok.envelope.json",
+    "owner": "sense_01",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:63915b9a5e32d41ea91e7655b63a617b90d94abcd7da7530dd5bee9bfc6f6933"
+  },
+  "judgement.C-tight-spacing.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.sensor_agreement_ok.envelope.json",
+    "owner": "sense_02",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:63915b9a5e32d41ea91e7655b63a617b90d94abcd7da7530dd5bee9bfc6f6933"
+  },
+  "judgement.C-tight-spacing.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 0.05000000000001137,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.sensor_agreement_ok.envelope.json",
+    "owner": "sense_03",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:63915b9a5e32d41ea91e7655b63a617b90d94abcd7da7530dd5bee9bfc6f6933"
+  },
+  "judgement.C-tight-spacing.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/C-tight-spacing.sensor_agreement_ok.envelope.json",
+    "owner": "sense_04",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:63915b9a5e32d41ea91e7655b63a617b90d94abcd7da7530dd5bee9bfc6f6933"
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:3de96c3395d95393babf21317ab2d1f7104f52122dced1cc26a57fabf2951de5"
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:3de96c3395d95393babf21317ab2d1f7104f52122dced1cc26a57fabf2951de5"
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:3de96c3395d95393babf21317ab2d1f7104f52122dced1cc26a57fabf2951de5"
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:3de96c3395d95393babf21317ab2d1f7104f52122dced1cc26a57fabf2951de5"
+  },
+  "judgement.D-exhaust-off.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 3.5,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.cross_heat_ok.envelope.json",
+    "owner": "nbr_01",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:ba02cd5c64924c2a4b4b9f2990eb67140a6e9eca01f00b8c9a95ff5efd534081"
+  },
+  "judgement.D-exhaust-off.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 7.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.cross_heat_ok.envelope.json",
+    "owner": "nbr_02",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:ba02cd5c64924c2a4b4b9f2990eb67140a6e9eca01f00b8c9a95ff5efd534081"
+  },
+  "judgement.D-exhaust-off.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 5.25,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.cross_heat_ok.envelope.json",
+    "owner": "nbr_03",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:ba02cd5c64924c2a4b4b9f2990eb67140a6e9eca01f00b8c9a95ff5efd534081"
+  },
+  "judgement.D-exhaust-off.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": -0.21177446102819236,
+   "dim": "m^3/s",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.exhaust_margin_ok.envelope.json",
+    "owner": "exh_01",
+    "quantity": "exhaust_margin"
+   },
+   "provenance": "sha256:10097854f7973b5178829533c14eeab020979f163382c1fc0d04ea3b311b1a33"
+  },
+  "judgement.D-exhaust-off.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 0.7462686567164192,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.local_temp_rise_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:748ce9ddd03b1897a716b83106742ba2ba2c3eaa0d6b4302ce0481641cad219e"
+  },
+  "judgement.D-exhaust-off.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 0.49751243781094434,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.local_temp_rise_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:748ce9ddd03b1897a716b83106742ba2ba2c3eaa0d6b4302ce0481641cad219e"
+  },
+  "judgement.D-exhaust-off.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 0.6909894969596476,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.local_temp_rise_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:748ce9ddd03b1897a716b83106742ba2ba2c3eaa0d6b4302ce0481641cad219e"
+  },
+  "judgement.D-exhaust-off.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 0.3316749585406303,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.local_temp_rise_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:748ce9ddd03b1897a716b83106742ba2ba2c3eaa0d6b4302ce0481641cad219e"
+  },
+  "judgement.D-exhaust-off.power_headroom_ok.power_headroom_ok.branch_01": {
+   "value": 323.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.power_headroom_ok.envelope.json",
+    "owner": "branch_01",
+    "quantity": "power_headroom"
+   },
+   "provenance": "sha256:ec17aefe978109df947bf5385bd67f07928206838f0f53b746f0e10305f160b0"
+  },
+  "judgement.D-exhaust-off.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.sensor_agreement_ok.envelope.json",
+    "owner": "sense_01",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:83736040c8cfc33adb58fada74be70b69138490348322a05e4edd7e5931bc248"
+  },
+  "judgement.D-exhaust-off.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.sensor_agreement_ok.envelope.json",
+    "owner": "sense_02",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:83736040c8cfc33adb58fada74be70b69138490348322a05e4edd7e5931bc248"
+  },
+  "judgement.D-exhaust-off.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 0.05000000000001137,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.sensor_agreement_ok.envelope.json",
+    "owner": "sense_03",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:83736040c8cfc33adb58fada74be70b69138490348322a05e4edd7e5931bc248"
+  },
+  "judgement.D-exhaust-off.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/D-exhaust-off.sensor_agreement_ok.envelope.json",
+    "owner": "sense_04",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:83736040c8cfc33adb58fada74be70b69138490348322a05e4edd7e5931bc248"
+  },
+  "judgement.E-sensor-drift.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.blade_load_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:a511f3433db99f2b315d3d7eb661df6aed86483e03432197624e4e36f4a99c8e"
+  },
+  "judgement.E-sensor-drift.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.blade_load_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:a511f3433db99f2b315d3d7eb661df6aed86483e03432197624e4e36f4a99c8e"
+  },
+  "judgement.E-sensor-drift.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.blade_load_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:a511f3433db99f2b315d3d7eb661df6aed86483e03432197624e4e36f4a99c8e"
+  },
+  "judgement.E-sensor-drift.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.blade_load_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:a511f3433db99f2b315d3d7eb661df6aed86483e03432197624e4e36f4a99c8e"
+  },
+  "judgement.E-sensor-drift.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 3.5,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.cross_heat_ok.envelope.json",
+    "owner": "nbr_01",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:9a31ce4e121d42586e0fde5fa7d30f854bd16bd7105ef8e5b6750a8a29f5091a"
+  },
+  "judgement.E-sensor-drift.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 7.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.cross_heat_ok.envelope.json",
+    "owner": "nbr_02",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:9a31ce4e121d42586e0fde5fa7d30f854bd16bd7105ef8e5b6750a8a29f5091a"
+  },
+  "judgement.E-sensor-drift.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 5.25,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.cross_heat_ok.envelope.json",
+    "owner": "nbr_03",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:9a31ce4e121d42586e0fde5fa7d30f854bd16bd7105ef8e5b6750a8a29f5091a"
+  },
+  "judgement.E-sensor-drift.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": 0.08822553897180763,
+   "dim": "m^3/s",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.exhaust_margin_ok.envelope.json",
+    "owner": "exh_01",
+    "quantity": "exhaust_margin"
+   },
+   "provenance": "sha256:389c5d307e60121852ef46bc5c2f13d5a232117fc3cb7b242fe315b1ddad31ab"
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 0.7462686567164192,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:0d85172bd74d78273119bf5fea79015402f41ab0c572b1022090b90dea02b784"
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 0.49751243781094434,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:0d85172bd74d78273119bf5fea79015402f41ab0c572b1022090b90dea02b784"
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 0.6909894969596476,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:0d85172bd74d78273119bf5fea79015402f41ab0c572b1022090b90dea02b784"
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 0.3316749585406303,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:0d85172bd74d78273119bf5fea79015402f41ab0c572b1022090b90dea02b784"
+  },
+  "judgement.E-sensor-drift.power_headroom_ok.power_headroom_ok.branch_01": {
+   "value": 323.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.power_headroom_ok.envelope.json",
+    "owner": "branch_01",
+    "quantity": "power_headroom"
+   },
+   "provenance": "sha256:41174a5928b275bd61c9d04b21079a85159ecbadc347eee52b7527ce3b2f5dee"
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "owner": "sense_01",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:5f9cf7f496c6a9ce32de154163e248b0f381e4297c0c2aab2c7eff9f966ba15d"
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "owner": "sense_02",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:5f9cf7f496c6a9ce32de154163e248b0f381e4297c0c2aab2c7eff9f966ba15d"
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 1.3999999999999773,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "owner": "sense_03",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:5f9cf7f496c6a9ce32de154163e248b0f381e4297c0c2aab2c7eff9f966ba15d"
+  },
+  "judgement.E-sensor-drift.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json",
+    "owner": "sense_04",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:5f9cf7f496c6a9ce32de154163e248b0f381e4297c0c2aab2c7eff9f966ba15d"
+  },
+  "judgement.F-overload.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.blade_load_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:f61c9cbcc816f79ba4e04b1a40745ba599ec249371e8233c847b0d0c4f670968"
+  },
+  "judgement.F-overload.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.blade_load_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:f61c9cbcc816f79ba4e04b1a40745ba599ec249371e8233c847b0d0c4f670968"
+  },
+  "judgement.F-overload.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.blade_load_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:f61c9cbcc816f79ba4e04b1a40745ba599ec249371e8233c847b0d0c4f670968"
+  },
+  "judgement.F-overload.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.blade_load_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "blade_load"
+   },
+   "provenance": "sha256:f61c9cbcc816f79ba4e04b1a40745ba599ec249371e8233c847b0d0c4f670968"
+  },
+  "judgement.F-overload.cross_heat_ok.cross_heat_ok.nbr_01": {
+   "value": 3.5,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.cross_heat_ok.envelope.json",
+    "owner": "nbr_01",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:051175cb27a16cde8f7755f596fad9096bdfe9d4e13fd0eee4ee9c5406d0e1f9"
+  },
+  "judgement.F-overload.cross_heat_ok.cross_heat_ok.nbr_02": {
+   "value": 7.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.cross_heat_ok.envelope.json",
+    "owner": "nbr_02",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:051175cb27a16cde8f7755f596fad9096bdfe9d4e13fd0eee4ee9c5406d0e1f9"
+  },
+  "judgement.F-overload.cross_heat_ok.cross_heat_ok.nbr_03": {
+   "value": 5.25,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.cross_heat_ok.envelope.json",
+    "owner": "nbr_03",
+    "quantity": "cross_heat"
+   },
+   "provenance": "sha256:051175cb27a16cde8f7755f596fad9096bdfe9d4e13fd0eee4ee9c5406d0e1f9"
+  },
+  "judgement.F-overload.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": -0.01956882255389719,
+   "dim": "m^3/s",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.exhaust_margin_ok.envelope.json",
+    "owner": "exh_01",
+    "quantity": "exhaust_margin"
+   },
+   "provenance": "sha256:35d59ca6701d56d23637d148bd8705c9e1482847da2450335cbbda8bef055682"
+  },
+  "judgement.F-overload.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 0.7462686567164192,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.local_temp_rise_ok.envelope.json",
+    "owner": "duct_01",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4fc4b45fbf1ca17f409706fdba3d3114a9c5f5ca0d45f77adbbb774aef2379d9"
+  },
+  "judgement.F-overload.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 0.49751243781094434,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.local_temp_rise_ok.envelope.json",
+    "owner": "duct_02",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4fc4b45fbf1ca17f409706fdba3d3114a9c5f5ca0d45f77adbbb774aef2379d9"
+  },
+  "judgement.F-overload.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 2.487562189054726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.local_temp_rise_ok.envelope.json",
+    "owner": "duct_03",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4fc4b45fbf1ca17f409706fdba3d3114a9c5f5ca0d45f77adbbb774aef2379d9"
+  },
+  "judgement.F-overload.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 0.3316749585406303,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.local_temp_rise_ok.envelope.json",
+    "owner": "duct_04",
+    "quantity": "temp_rise"
+   },
+   "provenance": "sha256:4fc4b45fbf1ca17f409706fdba3d3114a9c5f5ca0d45f77adbbb774aef2379d9"
+  },
+  "judgement.F-overload.power_headroom_ok.power_headroom_ok.branch_01": {
+   "value": -327.0,
+   "dim": "W",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.power_headroom_ok.envelope.json",
+    "owner": "branch_01",
+    "quantity": "power_headroom"
+   },
+   "provenance": "sha256:d827d3ee50d1cce281f5a25609dc8b4987854446d47c2cf55d022230fd6ddcb1"
+  },
+  "judgement.F-overload.sensor_agreement_ok.sensor_agreement_ok.sense_01": {
+   "value": 0.19999999999998863,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.sensor_agreement_ok.envelope.json",
+    "owner": "sense_01",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:4d3d571bd5befc6d2fa3cab716ea58a6bb5125b0a34cb1d98d36055093a79a30"
+  },
+  "judgement.F-overload.sensor_agreement_ok.sensor_agreement_ok.sense_02": {
+   "value": 0.14999999999997726,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.sensor_agreement_ok.envelope.json",
+    "owner": "sense_02",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:4d3d571bd5befc6d2fa3cab716ea58a6bb5125b0a34cb1d98d36055093a79a30"
+  },
+  "judgement.F-overload.sensor_agreement_ok.sensor_agreement_ok.sense_03": {
+   "value": 0.05000000000001137,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.sensor_agreement_ok.envelope.json",
+    "owner": "sense_03",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:4d3d571bd5befc6d2fa3cab716ea58a6bb5125b0a34cb1d98d36055093a79a30"
+  },
+  "judgement.F-overload.sensor_agreement_ok.sensor_agreement_ok.sense_04": {
+   "value": 0.10000000000002274,
+   "dim": "K",
+   "source": {
+    "kind": "envelope",
+    "probe": "state_records",
+    "file": "../run/out/F-overload.sensor_agreement_ok.envelope.json",
+    "owner": "sense_04",
+    "quantity": "sensor_deviation"
+   },
+   "provenance": "sha256:4d3d571bd5befc6d2fa3cab716ea58a6bb5125b0a34cb1d98d36055093a79a30"
+  }
+ },
+ "contracts": {},
+ "envelope_note": "各派生量自带 source.file(指向它所在的那个判据信封)⇒ 不设统一 envelope(避免投影产物与中心证据重合)"
+}

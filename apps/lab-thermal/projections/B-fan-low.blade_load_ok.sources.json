@@ -1,0 +1,42 @@
+{
+ "format": "simspace-projection-sources/1.0",
+ "projection": "verification.B-fan-low.blade_load_ok",
+ "quantities": {
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "center_quantity": "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_01",
+   "target": {
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "pointer": "/records/0/witness/value"
+   }
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "center_quantity": "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_02",
+   "target": {
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "pointer": "/records/1/witness/value"
+   }
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "center_quantity": "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_03",
+   "target": {
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "pointer": "/records/2/witness/value"
+   }
+  },
+  "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 0.40982381328523265,
+   "dim": "N",
+   "center_quantity": "judgement.B-fan-low.blade_load_ok.blade_load_ok.duct_04",
+   "target": {
+    "file": "../run/out/B-fan-low.blade_load_ok.envelope.json",
+    "pointer": "/records/3/witness/value"
+   }
+  }
+ }
+}

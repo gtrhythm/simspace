@@ -37,3 +37,8 @@ dl/
 
 # Rust 构建产物(ADR-0040:内核零第三方依赖 ⇒ 不需要 vendored crates)
 kernel-rs/target/
+
+# ★ 框架重构产物(renderkit crate + workspace)——v5 起纳入版本控制
+renderkit/target/
+target/
+.review/

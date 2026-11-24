@@ -1,0 +1,295 @@
+{
+ "format": "simspace-projection/1.0",
+ "app": "lab-thermal",
+ "center": "../simspace/center.json",
+ "projections": [
+  {
+   "id": "verification.A-baseline.blade_load_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/A-baseline.blade_load_ok.envelope.json"
+   ],
+   "sources": "A-baseline.blade_load_ok.sources.json"
+  },
+  {
+   "id": "verification.A-baseline.cross_heat_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/A-baseline.cross_heat_ok.envelope.json"
+   ],
+   "sources": "A-baseline.cross_heat_ok.sources.json"
+  },
+  {
+   "id": "verification.A-baseline.exhaust_margin_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/A-baseline.exhaust_margin_ok.envelope.json"
+   ],
+   "sources": "A-baseline.exhaust_margin_ok.sources.json"
+  },
+  {
+   "id": "verification.A-baseline.local_temp_rise_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/A-baseline.local_temp_rise_ok.envelope.json"
+   ],
+   "sources": "A-baseline.local_temp_rise_ok.sources.json"
+  },
+  {
+   "id": "verification.A-baseline.power_headroom_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/A-baseline.power_headroom_ok.envelope.json"
+   ],
+   "sources": "A-baseline.power_headroom_ok.sources.json"
+  },
+  {
+   "id": "verification.A-baseline.sensor_agreement_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/A-baseline.sensor_agreement_ok.envelope.json"
+   ],
+   "sources": "A-baseline.sensor_agreement_ok.sources.json"
+  },
+  {
+   "id": "verification.B-fan-low.blade_load_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/B-fan-low.blade_load_ok.envelope.json"
+   ],
+   "sources": "B-fan-low.blade_load_ok.sources.json"
+  },
+  {
+   "id": "verification.B-fan-low.cross_heat_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/B-fan-low.cross_heat_ok.envelope.json"
+   ],
+   "sources": "B-fan-low.cross_heat_ok.sources.json"
+  },
+  {
+   "id": "verification.B-fan-low.exhaust_margin_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/B-fan-low.exhaust_margin_ok.envelope.json"
+   ],
+   "sources": "B-fan-low.exhaust_margin_ok.sources.json"
+  },
+  {
+   "id": "verification.B-fan-low.local_temp_rise_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/B-fan-low.local_temp_rise_ok.envelope.json"
+   ],
+   "sources": "B-fan-low.local_temp_rise_ok.sources.json"
+  },
+  {
+   "id": "verification.B-fan-low.power_headroom_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/B-fan-low.power_headroom_ok.envelope.json"
+   ],
+   "sources": "B-fan-low.power_headroom_ok.sources.json"
+  },
+  {
+   "id": "verification.B-fan-low.sensor_agreement_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/B-fan-low.sensor_agreement_ok.envelope.json"
+   ],
+   "sources": "B-fan-low.sensor_agreement_ok.sources.json"
+  },
+  {
+   "id": "verification.C-tight-spacing.blade_load_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/C-tight-spacing.blade_load_ok.envelope.json"
+   ],
+   "sources": "C-tight-spacing.blade_load_ok.sources.json"
+  },
+  {
+   "id": "verification.C-tight-spacing.cross_heat_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/C-tight-spacing.cross_heat_ok.envelope.json"
+   ],
+   "sources": "C-tight-spacing.cross_heat_ok.sources.json"
+  },
+  {
+   "id": "verification.C-tight-spacing.exhaust_margin_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/C-tight-spacing.exhaust_margin_ok.envelope.json"
+   ],
+   "sources": "C-tight-spacing.exhaust_margin_ok.sources.json"
+  },
+  {
+   "id": "verification.C-tight-spacing.local_temp_rise_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/C-tight-spacing.local_temp_rise_ok.envelope.json"
+   ],
+   "sources": "C-tight-spacing.local_temp_rise_ok.sources.json"
+  },
+  {
+   "id": "verification.C-tight-spacing.power_headroom_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/C-tight-spacing.power_headroom_ok.envelope.json"
+   ],
+   "sources": "C-tight-spacing.power_headroom_ok.sources.json"
+  },
+  {
+   "id": "verification.C-tight-spacing.sensor_agreement_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/C-tight-spacing.sensor_agreement_ok.envelope.json"
+   ],
+   "sources": "C-tight-spacing.sensor_agreement_ok.sources.json"
+  },
+  {
+   "id": "verification.D-exhaust-off.blade_load_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/D-exhaust-off.blade_load_ok.envelope.json"
+   ],
+   "sources": "D-exhaust-off.blade_load_ok.sources.json"
+  },
+  {
+   "id": "verification.D-exhaust-off.cross_heat_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/D-exhaust-off.cross_heat_ok.envelope.json"
+   ],
+   "sources": "D-exhaust-off.cross_heat_ok.sources.json"
+  },
+  {
+   "id": "verification.D-exhaust-off.exhaust_margin_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/D-exhaust-off.exhaust_margin_ok.envelope.json"
+   ],
+   "sources": "D-exhaust-off.exhaust_margin_ok.sources.json"
+  },
+  {
+   "id": "verification.D-exhaust-off.local_temp_rise_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/D-exhaust-off.local_temp_rise_ok.envelope.json"
+   ],
+   "sources": "D-exhaust-off.local_temp_rise_ok.sources.json"
+  },
+  {
+   "id": "verification.D-exhaust-off.power_headroom_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/D-exhaust-off.power_headroom_ok.envelope.json"
+   ],
+   "sources": "D-exhaust-off.power_headroom_ok.sources.json"
+  },
+  {
+   "id": "verification.D-exhaust-off.sensor_agreement_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/D-exhaust-off.sensor_agreement_ok.envelope.json"
+   ],
+   "sources": "D-exhaust-off.sensor_agreement_ok.sources.json"
+  },
+  {
+   "id": "verification.E-sensor-drift.blade_load_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/E-sensor-drift.blade_load_ok.envelope.json"
+   ],
+   "sources": "E-sensor-drift.blade_load_ok.sources.json"
+  },
+  {
+   "id": "verification.E-sensor-drift.cross_heat_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/E-sensor-drift.cross_heat_ok.envelope.json"
+   ],
+   "sources": "E-sensor-drift.cross_heat_ok.sources.json"
+  },
+  {
+   "id": "verification.E-sensor-drift.exhaust_margin_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/E-sensor-drift.exhaust_margin_ok.envelope.json"
+   ],
+   "sources": "E-sensor-drift.exhaust_margin_ok.sources.json"
+  },
+  {
+   "id": "verification.E-sensor-drift.local_temp_rise_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json"
+   ],
+   "sources": "E-sensor-drift.local_temp_rise_ok.sources.json"
+  },
+  {
+   "id": "verification.E-sensor-drift.power_headroom_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/E-sensor-drift.power_headroom_ok.envelope.json"
+   ],
+   "sources": "E-sensor-drift.power_headroom_ok.sources.json"
+  },
+  {
+   "id": "verification.E-sensor-drift.sensor_agreement_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/E-sensor-drift.sensor_agreement_ok.envelope.json"
+   ],
+   "sources": "E-sensor-drift.sensor_agreement_ok.sources.json"
+  },
+  {
+   "id": "verification.F-overload.blade_load_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/F-overload.blade_load_ok.envelope.json"
+   ],
+   "sources": "F-overload.blade_load_ok.sources.json"
+  },
+  {
+   "id": "verification.F-overload.cross_heat_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/F-overload.cross_heat_ok.envelope.json"
+   ],
+   "sources": "F-overload.cross_heat_ok.sources.json"
+  },
+  {
+   "id": "verification.F-overload.exhaust_margin_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/F-overload.exhaust_margin_ok.envelope.json"
+   ],
+   "sources": "F-overload.exhaust_margin_ok.sources.json"
+  },
+  {
+   "id": "verification.F-overload.local_temp_rise_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/F-overload.local_temp_rise_ok.envelope.json"
+   ],
+   "sources": "F-overload.local_temp_rise_ok.sources.json"
+  },
+  {
+   "id": "verification.F-overload.power_headroom_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/F-overload.power_headroom_ok.envelope.json"
+   ],
+   "sources": "F-overload.power_headroom_ok.sources.json"
+  },
+  {
+   "id": "verification.F-overload.sensor_agreement_ok",
+   "kind": "verification",
+   "files": [
+    "../run/out/F-overload.sensor_agreement_ok.envelope.json"
+   ],
+   "sources": "F-overload.sensor_agreement_ok.sources.json"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+[package]
+name = "renderkit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace 渲染侧 —— 观测侧口径 + 渲染核心 + 外部程序(零第三方运行时依赖)"
+license = "MIT"
+
+# ★ **零第三方依赖**(与内核同一纪律:只用标准库)。
+#   唯一依赖是**第一方**的 `simspace-kernel`(路径依赖)⇒ 内核本身仍是零依赖。
+[dependencies]
+simspace-kernel = { path = "../kernel-rs" }
+
+[lib]
+name = "renderkit"
+path = "src/lib.rs"

@@ -1,0 +1,42 @@
+{
+ "format": "simspace-projection-sources/1.0",
+ "projection": "verification.E-sensor-drift.local_temp_rise_ok",
+ "quantities": {
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_01": {
+   "value": 0.7462686567164192,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_01",
+   "target": {
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "pointer": "/records/0/witness/value"
+   }
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_02": {
+   "value": 0.49751243781094434,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_02",
+   "target": {
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "pointer": "/records/1/witness/value"
+   }
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_03": {
+   "value": 0.6909894969596476,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_03",
+   "target": {
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "pointer": "/records/2/witness/value"
+   }
+  },
+  "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_04": {
+   "value": 0.3316749585406303,
+   "dim": "K",
+   "center_quantity": "judgement.E-sensor-drift.local_temp_rise_ok.local_temp_rise_ok.duct_04",
+   "target": {
+    "file": "../run/out/E-sensor-drift.local_temp_rise_ok.envelope.json",
+    "pointer": "/records/3/witness/value"
+   }
+  }
+ }
+}

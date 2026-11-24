@@ -214,7 +214,7 @@
 > | — | **参数覆盖在装载期** | ✅ | 换覆盖 ⇒ 结论真的变;覆盖值进出处;属性仍然只读(`m2-override-changes-conclusion` · `m2-override-changes-provenance` · `m2-override-does-not-open-attribute-writes`) |
 >
 > **M2-D 追加(2026-10-24)**:能力对账 + 演练集 + 手册的实测见
-> [`./expression-matrix.md`](./expression-matrix.md)(48 条逐条配方 · 定档 · 并行就绪结论)。
+> [`./expression-matrix.md`](./expression-matrix.md)(49 条逐条配方 · 定档 · 并行就绪结论)。
 > 一句话:**10 条承诺里 6 条已可被证伪**(2 · 3 · 4 · 5 · 6 · 10)、2 条只守住前提(1 · 9)、
 > **2 条本轮验不了**(7 · 8 —— 都要切分器)。
 > 本轮**没有新增框架能力** ⇒ 承诺的落地情况**逐条不变**;新增的是**证据的覆盖面**:

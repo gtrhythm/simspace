@@ -1,0 +1,14 @@
+# ★ **SimSpace 工作区**:两个包,一条依赖方向。
+#
+#   simspace-kernel  (纯物理内核 · **零第三方依赖** · ADR-0040)
+#        ▲
+#        │ 路径依赖(第一方)
+#   renderkit       (渲染侧:观测侧口径 + 渲染核心 + 外部程序 · 零第三方运行时依赖)
+#
+# ⇒ **内核不知道渲染的存在**;渲染侧可以被独立调用、可以被换实现。
+#
+# ★ target 目录固定在 `kernel-rs/target`(见 `.cargo/config.toml`)
+#   ⇒ **二进制的路径不变** ⇒ 既有脚本与文档不用改。
+[workspace]
+members = ["kernel-rs", "renderkit"]
+resolver = "2"

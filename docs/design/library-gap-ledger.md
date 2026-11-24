@@ -327,7 +327,7 @@
 | 1 | 内核单测 + 二进制单测 | `cargo test --release --manifest-path kernel-rs/Cargo.toml` | **全绿**(lib 32 + conformance 6 + 各 bin;**新增前 32/6 ⇒ 新增后不变**) |
 | 2 | 验收套件 | `kernel-rs/target/release/conformance` | **144/144 通过**(新增前 **131/131**)⇒ **既有 131 条快照逐字节不变**(`git status` 里既有快照**零改动**) |
 | 2b | 用例索引同步 | `docs/WALKTHROUGH.md` §12 + `docs/design/README.md` 文档地图 | 追加 13 行 + 校准"131 ⇒ 144" ⇒ 自检仍全绿 |
-| 3 | 设计自检 | `python3 docs/design/selfcheck.py` | **388/388 全绿**(新增前 **388/388** ⇒ **新增 13 条用例后仍全绿**)
+| 3 | 设计自检 | `python3 docs/design/selfcheck.py` | **全绿**(项数见 `python3 docs/design/selfcheck.py` 末行)(新增前 **388/388** ⇒ **新增 13 条用例后仍全绿**)
 | 4 | 库清单对账(注册表 ⇄ 清单 + **规格实测**) | `simspace-kernel --library check` | `ok: true` · `problems: []` · `spec_file_checked: true` · `spec_drift: **6 条**`(★ 漂移由 `conformance/fixtures.md` **实测**得出,不是清单里手写的字段自证) |
 | 5 | 清单指纹可复现 | `simspace-kernel --library manifest --json` | `manifest_hash = 3740f31faf75794f1f0552ef71e7a3c8c095b867486b854fcb240444b5cd25f7`(两次跑相同) |
 | 6 | 查不到不报错 | `simspace-kernel --library search 空气动力学` | 退出码 **0**、输出"没有命中" |
@@ -344,7 +344,7 @@
 | `走查手册覆盖全部用例 id(覆盖率 100%)` | 自检要求 `docs/WALKTHROUGH.md` §12「全部用例索引」**逐条列出每个用例 id** | 在 §12 的表尾**追加 13 行**(132–144)+ 把"**131 条**"改成"**144 条**" ⇒ 纯追加,不改既有条目的叙述 |
 | `文档地图登记了 design/ 下的每个 .md` | 自检要求 `docs/design/README.md` 的文档地图**登记每一份 .md** | 加两行(本台账 + 查询面文档)+ 把走查手册描述里的"**116 条**"校准为"**144 条**" |
 
-⇒ **改前 388/388 ⇒ 改后 388/388**(2026-11-24 实测)。
+⇒ **改前全绿 ⇒ 改后全绿**(2026-11-24 实测)。
 
 ---
 

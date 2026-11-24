@@ -1,0 +1,15 @@
+{
+ "format": "simspace-projection-sources/1.0",
+ "projection": "verification.E-sensor-drift.exhaust_margin_ok",
+ "quantities": {
+  "judgement.E-sensor-drift.exhaust_margin_ok.exhaust_margin_ok.exh_01": {
+   "value": 0.08822553897180763,
+   "dim": "m^3/s",
+   "center_quantity": "judgement.E-sensor-drift.exhaust_margin_ok.exhaust_margin_ok.exh_01",
+   "target": {
+    "file": "../run/out/E-sensor-drift.exhaust_margin_ok.envelope.json",
+    "pointer": "/records/0/witness/value"
+   }
+  }
+ }
+}

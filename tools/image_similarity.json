@@ -1,0 +1,30 @@
+{
+  "format": "simspace-image-similarity/1.0",
+  "note": "图像回归的**相似度**配置(替代像素逐字节相等)。★ **判定链的逐字节不变照旧** —— 这里管的是画面。",
+  "defaults": {
+    "thresholds": {
+      "pixel_diff_ratio": [0.02, 0.05],
+      "ssim": [0.97, 0.93],
+      "sharpness_ratio": [0.90, 0.80],
+      "noise_ratio": [1.35, 1.60],
+      "hist_distance": [0.12, 0.20]
+    }
+  },
+  "scenes": {
+    "hero": {
+      "reference": "media/demo/quality/refs/hero.rgb",
+      "width": 800,
+      "height": 600,
+      "loose_regions": [
+        { "name": "工作台(木纹,常调)", "x": 0, "y": 420, "w": 800, "h": 180 }
+      ],
+      "thresholds": {
+        "pixel_diff_ratio": [0.02, 0.05],
+        "ssim": [0.97, 0.93],
+        "sharpness_ratio": [0.90, 0.80],
+        "noise_ratio": [1.35, 1.60],
+        "hist_distance": [0.12, 0.20]
+      }
+    }
+  }
+}

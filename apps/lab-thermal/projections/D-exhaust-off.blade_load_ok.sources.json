@@ -1,0 +1,42 @@
+{
+ "format": "simspace-projection-sources/1.0",
+ "projection": "verification.D-exhaust-off.blade_load_ok",
+ "quantities": {
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_01": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "center_quantity": "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_01",
+   "target": {
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "pointer": "/records/0/witness/value"
+   }
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_02": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "center_quantity": "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_02",
+   "target": {
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "pointer": "/records/1/witness/value"
+   }
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_03": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "center_quantity": "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_03",
+   "target": {
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "pointer": "/records/2/witness/value"
+   }
+  },
+  "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_04": {
+   "value": 16.008742706454406,
+   "dim": "N",
+   "center_quantity": "judgement.D-exhaust-off.blade_load_ok.blade_load_ok.duct_04",
+   "target": {
+    "file": "../run/out/D-exhaust-off.blade_load_ok.envelope.json",
+    "pointer": "/records/3/witness/value"
+   }
+  }
+ }
+}

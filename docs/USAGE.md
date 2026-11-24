@@ -98,7 +98,7 @@
 4. ⚠ **不许因为"系统现在做不到 X"就给框架加功能** —— 那正是要禁的坑。
    (判例:让框架支持神经网络是**调库**;让框架**凭空长出原生神经网络设计**才是错的。)
 
-> 48 条场景逐条问完的结果:**A 26 · B 22 · C 0** —— 框架该动的地方极少,
+> 49 条场景逐条问完的结果:**A 27 · B 22 · C 0** —— 框架该动的地方极少,
 > 而且只在 **ABI 的契约层**(能力面 / 数值域),不是新功能。
 > 逐条配方见 [`design/expression-matrix.md`](./design/expression-matrix.md)。
 
@@ -1017,5 +1017,5 @@ view.write_value(slot, target, value)        // 写出去的一定是有限数
 | 读结果 / 判断能不能信 | ⑥(四槽 · 三态 · 出处 · **未覆盖**) |
 | 报错了 | ⑦(错误表) |
 | 有"邻域 / 影响半径"这类非局部需求 | ⑧(非局部怎么办) |
-| 想知道"框架要不要改" | [`design/expression-matrix.md`](./design/expression-matrix.md)(48 条逐条对账) |
+| 想知道"框架要不要改" | [`design/expression-matrix.md`](./design/expression-matrix.md)(49 条逐条对账) |
 | **想先看懂设计逻辑 / 怎么造一个东西** | [`WALKTHROUGH.md`](./WALKTHROUGH.md)(走查手册:两个主线场景走到底 + 全部用例逐条索引) |
