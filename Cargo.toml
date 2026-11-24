@@ -12,3 +12,10 @@
 [workspace]
 members = ["kernel-rs", "renderkit"]
 resolver = "2"
+
+# ★ release profile 住在**工作区根**(cargo 忽略非根包的 profile)
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"

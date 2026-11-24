@@ -819,6 +819,23 @@ python3 tools/init_center.py --app myapp --root path/to/app \
 - **幂等**:重跑只补新出现的量,不覆盖已有条目 ⇒ 可以反复跑。
 - `--self-test` 内置样例自测(不写仓库)。
 
+## 11.7 迁移三步的工具化与「唯一一份」机检(v5 新增)
+
+| 工具 | 干什么 |
+|---|---|
+| `tools/migrate_to_center.py` | **迁移清单生成器**:扫描一个应用 ⇒ 直接给出可勾选的 **M2 建中心 / M3 登记投影 / M4 改断言** 三段清单(同名常量副本、候选产物与 kind、求解器出处、对账式断言候选)+ 一条 `init_center.py` 命令;`--self-test` 自测 |
+| `tools/init_center.py` | **接入口子**(见 §11.6) |
+| `tools/check_projections.py` | **执法机检**:9 条判据 |
+| `tools/check_center_provenance.py` | **出处真实性机检**(见 §11.5) |
+| `tools/check_single_source.py` | **「唯一一份」机检**:顶层不得有分叉的两份 · 框架重构本体(renderkit + workspace)必须在 git 里 · 共享子树逐文件一致 · 未提交改动只报告 |
+
+★ **「唯一一份」是本约定的前提**:框架工作区(`/opt/simspace`)与家族 git 仓
+(`/simspace-root/projects/simspace`)曾长期是两份(`tools/` 两边各有对方没有的文件;
+`renderkit` 拆分只存在于工作区、从未进版本控制)。现已合并:
+工作区的 `apps` / `tools` / `renderkit` / `.cargo` / `Cargo.toml` / `Cargo.lock`
+一律**指向家族仓的符号链接**(与既有的 `apps` 同款做法)⇒ **物理上只有一份**,
+并由 `check_single_source.py` 持续盯着。
+
 ## 12. 反例与常见误用
 
 | # | 误用 | 现象 | 为什么错 | 正确做法 | 机检怎么抓 |

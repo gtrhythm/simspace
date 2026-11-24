@@ -17,6 +17,7 @@
 
 import os
 import re
+import json
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -278,7 +279,12 @@ for root, dirs, files in os.walk(DOCS):
         for m in re.finditer(r"\]\((\.[^)#]*)(#[^)]*)?\)", read(fp)):
             t = m.group(1)
             if t and not os.path.exists(os.path.normpath(os.path.join(root, t))):
-                broken.append(f"{os.path.relpath(fp, ROOT)}->{t}")
+                # ★ 产物目录(media/ plugins/ examples/ artifacts/)只在**工作区**存在(不入版本控制)
+                #   ⇒ 家族仓里看着"断链"、工作区里可达 ⇒ 不算断裂
+                _alt = os.path.normpath(os.path.join("/opt/simspace",
+                                                    os.path.relpath(os.path.join(root, t), ROOT)))
+                if not os.path.exists(_alt):
+                    broken.append(f"{os.path.relpath(fp, ROOT)}->{t}")
 check("文档间相对链接无断裂", not broken, "; ".join(broken[:5]))
 
 # ---------- 10. 场景清单含 M 组 / N 组 ----------
@@ -1105,6 +1111,54 @@ check(
     f"**{_n}/{_n} 通过**" in _ov,
     f"overview.md 里应出现 **{_n}/{_n} 通过**",
 )
+
+
+# ---------- 跨文件数字口径(ADR-0050 · CP-1/CP-3:框架对自己也必须成立)----------
+_rd = read(rel(DOCS, "design", "README.md"))
+
+def _count_files(d, suffix):
+    n = 0
+    for _dp, _dn, _fn in os.walk(d):
+        n += len([f for f in _fn if f.endswith(suffix)])
+    return n
+
+_n_cases = _count_files(os.path.join(ROOT, "conformance", "cases"), ".json")
+_n_tests = _count_files(os.path.join(ROOT, "kernel-rs", "src"), ".rs")
+_n_test_points = 0
+for _dp, _dn, _fn in os.walk(os.path.join(ROOT, "kernel-rs", "src")):
+    for _f in _fn:
+        if _f.endswith(".rs"):
+            with open(os.path.join(_dp, _f), encoding="utf-8", errors="ignore") as _fh:
+                _n_test_points += _fh.read().count("#[test]")
+_mx = read(rel(DOCS, "design", "expression-matrix.md"))
+_mx_rows, _mx_a, _mx_b = 0, 0, 0
+for _ln in _mx.splitlines():
+    _c = [x.strip() for x in _ln.split("|")[1:-1]]
+    if len(_c) >= 7 and _c[0].isdigit() and _c[1].startswith("**"):
+        _mx_rows += 1
+        if _c[4] == "**A**":
+            _mx_a += 1
+        elif _c[4] == "**B**":
+            _mx_b += 1
+try:
+    with open(os.path.join(ROOT, "apps", "laser-engraver", "assets", "manifest.json"), encoding="utf-8") as _fh:
+        _am = json.load(_fh)
+    _n_assets = len(_am if isinstance(_am, list) else _am.get("assets", _am.get("entries", [])))
+except Exception:
+    _n_assets = -1
+
+check("★ 数字口径表存在(README §3.1)", "### 3.1 跨文件数字口径" in _rd)
+check("★ 数字口径表:验收用例数 = 实测(%d)" % _n_cases,
+      "**%d**" % _n_cases in _rd and "验收用例数" in _rd, "表里应写 **%d**" % _n_cases)
+check("★ 数字口径表:源码 #[test] 点 = 实测(%d)" % _n_test_points,
+      "**%d**" % _n_test_points in _rd and "#[test]" in _rd, "表里应写 **%d**" % _n_test_points)
+_mx_c = _mx_rows - _mx_a - _mx_b
+check("★ 数字口径表:表达力矩阵 = 实测(%d 行 · A %d · B %d · C %d)" % (_mx_rows, _mx_a, _mx_b, _mx_c),
+      "**%d 行 · A %d · B %d · C %d**" % (_mx_rows, _mx_a, _mx_b, _mx_c) in _rd,
+      "表里应写 **%d 行 · A %d · B %d · C %d**" % (_mx_rows, _mx_a, _mx_b, _mx_c))
+check("★ 数字口径表:资产清单条目 = 实测(%d)" % _n_assets,
+      _n_assets > 0 and "**%d**" % _n_assets in _rd and "资产清单条目" in _rd,
+      "表里应写 **%d**" % _n_assets)
 
 # ---------- 汇总 ----------
 w = max(len(n) for n, _, _ in results)

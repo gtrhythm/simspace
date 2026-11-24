@@ -105,6 +105,8 @@
 | [`tools/init_center.py`](../../tools/init_center.py) | **接入口子**:一条命令生成中心登记 / 投影登记 / 来源表骨架;`--scan` 自动把产物里的数值变成带落点的登记;`--self-test` 自测 |
 | [`tools/check_projections.py`](../../tools/check_projections.py) | **执法机检**:9 条判据(覆盖性 / 一致性 / 单源性 / 单向性 / 判定隔离 / 格式 / 文件存在 / 非空 / **落点接地**) |
 | [`tools/check_center_provenance.py`](../../tools/check_center_provenance.py) | **出处真实性机检**:`envelope` 真读信封核对 · `solver` 真跑命令核对产物哈希(`--recompute`)· `product` 核对产物文件哈希 |
+| [`tools/migrate_to_center.py`](../../tools/migrate_to_center.py) | **迁移清单生成器**:扫描应用 ⇒ 输出 M2/M3/M4 三段可勾选清单(参数副本 / 候选产物 / 对账式断言)+ 一条接入口子命令 |
+| [`tools/check_single_source.py`](../../tools/check_single_source.py) | **「唯一一份」机检**:顶层不得分叉 · 框架重构本体必须在 git 里 · 共享子树逐文件一致 |
 
 ### 3.1 跨文件数字口径(唯一出处 · **机检守着** · ADR-0050)
 
