@@ -1490,50 +1490,51 @@ def scene_overview(fig, t, ctx):
          % (M["tip_micro"], M["tip_force"], M["stage"]["force"])),
     ], color=C_YEL)
     # 指令链路示意(2D)
-    ax2, _pw, _ph = panel(fig, [0.605, 0.115, 0.375, 0.215], face=C_PANEL2)
+    # ★ 力路面板放在**左下空区**(宽 0.56)—— 右侧窄面板装不下"5 路索 + 三条力路"
+    ax2, _pw, _ph = panel(fig, [0.018, 0.115, 0.560, 0.285], face=C_PANEL2)
     ax2.set_xlim(0, 1)
     ax2.set_ylim(0, 1)
     ax2.axis("off")
-    ax2.text(0.03, 0.93, "指令链路(只传信号,不传力)", fontsize=10, color=C_TEXT,
+    ax2.text(0.015, 0.95, "力的三条路 + 索是几根", fontsize=10.5, color=C_TEXT,
              weight="bold", va="top")
-    xs = [0.10, 0.36, 0.62, 0.88]
-    names = ["人手", "输出轴", "Bowden 索", "远端腱"]
-    cols = [C_ROSE, C_ACC, C_SW, C_OK]
-    for x, nm, c in zip(xs, names, cols):
-        ax2.add_patch(FancyBboxPatch((x - 0.085, 0.42), 0.17, 0.22,
-                                      boxstyle="round,pad=0.02", fc="#0d1117", ec=c, lw=1.1))
-        ax2.text(x, 0.53, nm, fontsize=9, color=c, ha="center", va="center")
-    for i in range(3):
-        ax2.annotate("", xy=(xs[i + 1] - 0.095, 0.53), xytext=(xs[i] + 0.095, 0.53),
-                     arrowprops=dict(arrowstyle="-|>", color=C_DIM, lw=1.3))
-    # 脉冲
-    ph = (t * 0.42) % 1.0
-    seg = min(2, int(ph * 3))
-    u = ph * 3 - seg
-    px = lerp(xs[seg] + 0.095, xs[seg + 1] - 0.095, u)
-    ax2.plot([px], [0.53], "o", color="#ffffff", ms=6, zorder=5)
-    # ★ **5 根 Bowden:每指一根**(拇/食/中/无名/小)—— 此前只画 1 根代表索
     FINGERS = [("拇", "#ff8a80"), ("食", "#ffd180"), ("中", "#9ce7a5"),
                ("无名", "#8ab4ff"), ("小", "#d7a6ff")]
+    # —— 链路行 ——
+    yb = 0.74
+    chain = [(0.075, "人手", C_ROSE), (0.235, "输出轴", C_ACC),
+             (0.66, "远端卷筒", C_SW), (0.875, "远端指节", C_OK)]
+    for x, nm, c in chain:
+        w = 0.105 if nm != "远端卷筒" else 0.125
+        ax2.add_patch(FancyBboxPatch((x - w, yb - 0.075), 2 * w, 0.15,
+                                      boxstyle="round,pad=0.015", fc="#0d1117", ec=c, lw=1.1))
+        ax2.text(x, yb, nm, fontsize=8.6, color=c, ha="center", va="center")
+    for x0, x1 in ((0.075, 0.235), (0.66, 0.875)):
+        ax2.annotate("", xy=(x1 - 0.12, yb), xytext=(x0 + 0.115, yb),
+                     arrowprops=dict(arrowstyle="-|>", color=C_DIM, lw=1.2))
+    # —— 5 根索:从输出轴到远端卷筒,每指一根 ——
     for k, (fn, fc) in enumerate(FINGERS):
-        y = 0.455 + k * 0.043
-        ax2.plot([xs[1] + 0.095, xs[2] - 0.095], [y, y], color=fc, lw=1.5, zorder=3)
-        ax2.text((xs[1] + xs[2]) / 2, y + 0.028, fn, fontsize=6.8, color=fc, ha="center")
-    ax2.text(0.03, 0.72, "**5 根 Bowden(每指一根)**,不是一根", fontsize=8.8, color=C_TEXT)
-    # ★ 三条力路(回答"力量从哪来、往哪去")
-    ax2.text(0.03, 0.395, "三条力路(别混):", fontsize=8.6, color=C_TEXT, weight="bold")
-    ax2.text(0.03, 0.335, "① 指令(5 根索):传**运动**;索张力 = 远端腱反力(随负载变化)",
-             fontsize=8.2, color=C_ROSE)
-    ax2.text(0.03, 0.275, "② 负载力(远端 5 电机出):micro 10 N / force 60 N — **力源不在手上**",
-             fontsize=8.2, color=C_OK)
-    ax2.text(0.03, 0.215, "③ 助力(穿戴端 1 套 + 5 离合轮):1.404 N·m,增益 3.78× — **只作用在主端**",
-             fontsize=8.2, color=C_ACC)
-    ax2.text(0.03, 0.155, "⚠ 若远端卷筒直接吃索:负载反力顺索回主端并放大 **8.6×**(10 N⇒86 N)⇒ 主端锁死",
-             fontsize=8.0, color=C_BAD)
-    ax2.text(0.03, 0.10, "   ⇒ 修法:远端卷筒加**单向离合** ⇒ 索上只剩 1–3 N(代价:无机械力反馈)",
-             fontsize=8.0, color=C_DIM)
-    ax2.text(0.03, 0.10, "内丝 ∅%.1f mm(钢 7×7) / 外管 ∅%.1f mm(PTFE) · 总长 %.0f mm · μ=%.2f"
-             % (M["cable_id"], M["cable_od"], M["cable_len"], M["mu"]), fontsize=8.0, color=C_DIM)
+        y = yb - 0.120 - k * 0.052
+        ax2.plot([0.345, 0.520], [y, y], color=fc, lw=1.5, zorder=3)
+        ax2.text(0.530, y, fn, fontsize=6.8, color=fc, ha="left", va="center")
+    ax2.text(0.345, yb - 0.075, "5 根 Bowden(每指一根)", fontsize=8.0, color=C_SW,
+             ha="left", va="center")
+    # —— 远端电机出负载力 ——
+    ax2.annotate("", xy=(0.875, 0.505), xytext=(0.875, 0.63),
+                 arrowprops=dict(arrowstyle="-|>", color=C_OK, lw=1.6))
+    ax2.text(0.875, 0.475, "远端电机出负载力(10/60 N)", fontsize=8.0, color=C_OK,
+             ha="center", va="top")
+    # —— 三条力路 ——
+    ax2.text(0.015, 0.335, "三条力路(别混):", fontsize=8.6, color=C_TEXT, weight="bold")
+    rows = [("①", "指令(5 根索):传运动 + 远端反力(空载 1–3 N / 负载 147 N)", C_ROSE),
+            ("②", "负载力(远端 5 电机,固件限矩 0.5/3.0 N·m)—— 力源不在手上", C_OK),
+            ("③", "助力(主端 1 套 + 5 离合轮,1.404 N·m,增益 3.78×)—— 只作用在主端", C_ACC)]
+    for i, (num, txt, c) in enumerate(rows):
+        ax2.text(0.035, 0.275 - i * 0.055, num, fontsize=8.4, color=c, weight="bold")
+        ax2.text(0.065, 0.275 - i * 0.055, txt, fontsize=8.0, color=c)
+    ax2.text(0.015, 0.095, "⚠ 现状(远端无棘轮):反力顺索回主端并放大 8.6×(远端 10 N ⇒ 主端 86 N,人上限 30 N)",
+             fontsize=7.6, color=C_BAD)
+    ax2.text(0.015, 0.040, "   ⇒ Rev B:远端卷筒侧加单向棘轮 ⇒ 索上只剩 1–3 N(代价:无机械力反馈)",
+             fontsize=7.6, color=C_DIM)
     footer(fig, "① 宏观总览:传信与承力分离 —— 臂只传指令,力由远端自己产生")
     subtitle(fig, ctx["sub"](t), "数据来源:catalog/params.json")
 
