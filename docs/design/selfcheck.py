@@ -238,9 +238,13 @@ if os.path.exists(_pf):
     check("C′ 评估给了放弃判据", "放弃判据" in _tpf)
     check("C′ 评估指到真实代码", "visual_model" in _tpf and "le_video" in _tpf)
 # ---------- 7d. 观测侧竖切实现轮:三个二进制在位 + 检查清单是实测记录 ----------
+# ★ 渲染侧的程序现在住在 **renderkit** crate 里(组件化:内核只管物理)⇒
+#   观测侧竖切二进制在位要**两个包里都查**。
 _rs_bin = rel(os.path.dirname(DOCS), "kernel-rs", "src", "bin")
+_rk_bin = rel(os.path.dirname(DOCS), "renderkit", "src", "bin")
 for _b in ("cprime_raster.rs", "frame_pack.rs", "store_roundtrip.rs"):
-    check(f"观测侧竖切二进制在位({_b})", os.path.exists(os.path.join(_rs_bin, _b)))
+    _found = os.path.exists(os.path.join(_rs_bin, _b)) or os.path.exists(os.path.join(_rk_bin, _b))
+    check(f"观测侧竖切二进制在位({_b})", _found)
 _sc = os.path.join(os.path.dirname(DOCS), "conformance", "store-checks.md")
 check("产物形态检查清单在位", os.path.exists(_sc))
 if os.path.exists(_sc):
@@ -981,7 +985,7 @@ check("SP-60 与 SP-61 有交叉引用(既有条目只做呼应)",
       "SP-60" in _req15 and "SP-61" in _req15
       and _req15.count("SP-60") >= 3 and _req15.count("SP-61") >= 3)
 
-_raster_path = rel(ROOT, "kernel-rs", "src", "bin", "cprime_raster.rs")
+_raster_path = rel(ROOT, "renderkit", "src", "bin", "cprime_raster.rs")
 if os.path.exists(_raster_path):
     _raster = read(_raster_path)
     check("光栅化器有三个观测侧旋钮(采样步长 / 相机轨迹 / 状态派生叠加)",
@@ -1058,7 +1062,7 @@ if os.path.exists(_map_path):
 else:
     check("视觉映射表存在", False, "文件不在")
 
-_raster2 = rel(ROOT, "kernel-rs", "src", "bin", "cprime_raster.rs")
+_raster2 = rel(ROOT, "renderkit", "src", "bin", "cprime_raster.rs")
 if os.path.exists(_raster2):
     _r2 = read(_raster2)
     check("光栅化器实现了视觉细节层(details / host / kind / cylinder)",
@@ -1067,7 +1071,7 @@ if os.path.exists(_raster2):
           "只影响观测" in _r2 and "像素归属宿主件" in _r2 and "不进空间定义" in _r2)
     check("细节层的校验不通过时退出码 2(不静默忽略)",
           "退出码 2" in _r2 and "不静默忽略" in _r2)
-_tex_path = rel(ROOT, "kernel-rs", "src", "bin", "cprime_tex.rs")
+_tex_path = rel(ROOT, "renderkit", "src", "tex.rs")
 if os.path.exists(_tex_path):
     _tx = read(_tex_path)
     check("程序化纹理模块有四种新纹理(brushed / wood / hex / perforated)",

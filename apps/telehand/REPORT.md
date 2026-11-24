@@ -7,9 +7,11 @@
 > 复现全部结论：
 > ```bash
 > cd /opt/simspace/apps/telehand
+> bash tools/acceptance.sh       # ★ 全量验收 + 生成 ACCEPTANCE.md（命令/日期/数字逐条）
 > bash run/run.sh all            # 生成 + 预算 + 内核实跑
 > bash tools/check_telehand.sh   # 项目级机检（C1–C6 + 装配级清单）
 > ```
+> 证据文件：[`ACCEPTANCE.md`](./ACCEPTANCE.md)（每次跑验收脚本自动重写）
 
 ---
 
@@ -92,6 +94,8 @@
 | **μ=0.18** | 手册区间，非本机实测 | 拉索测力计（近端/远端张力） |
 | **控制律** | 只写了供电/接线/保护/标定 | 下一轮：远端指位置环 + 阻抗/导纳 |
 | **视频是设计说明动画，不是实拍** | — | 画面每个数字标来源；末幕四栏标注（公式级/现场推算/待实测/未做） |
+| **采购完备化**（D02–D05） | ✅ **已补**：9 个关键件第二来源（含换料代价与重算范围）· 成本区间 **¥1339–2397**（BOM 口径，按目录 uncertainty 折算）· 7 项收窄计划 · 专利留痕 8 条（**检索本环境不可达，已如实留痕**）· 备件 14 项 ¥545 | 采购执行时按收窄计划更新 |
+| **控制律** | ✅ **已补**：四层分层与权限 · 主从映射 + **弯折角修正**（软件限位 13.1°/节）· 助力三模式 · 位置环 + **两级限矩** · 阻抗 · 七态状态机 · 延迟 ≤18 ms · 7 步标定 | 连续人机耦合仍只能实机验证（框架缺口 M1） |
 | **实验室数字孪生 L2** | ✅ **已落地**：`lab.thermal-env.bench`（成员 14 · 判据 6 · 变体 6）⇒ **36 次内核实跑 / 102 条判定记录 / 零失败**；**`--library usage`：declared 8 = called 8，两个"不一致"集合都是空** ⇒ **零新增夹具**；外部算式与内核**不一致 0 条** | 继续：L3 跨场景（供电/热/网络的共享环境） |
 
 ---
@@ -125,4 +129,6 @@
 | **装配级深化书**（每条怎么测/阈值/记录/不合格怎么办 + 尺寸链与公差） | [`docs/assembly-deepening.md`](./docs/assembly-deepening.md) |
 | 视频分镜表 | [`docs/video-plan.md`](./docs/video-plan.md) |
 | **框架侧**：库缺口台账 / 查询面 | [`docs/design/library-gap-ledger.md`](../../docs/design/library-gap-ledger.md) · [`agent-library-query-surface.md`](../../docs/design/agent-library-query-surface.md) |
+| **框架侧**：**改进路线图**（M1–M7 的候选/代价/排期 + L1–L5 队列 + 明确不做的五项） | [`docs/design/framework-improvement-roadmap.md`](../../docs/design/framework-improvement-roadmap.md) |
+| **框架侧**：M1 的提案正文 | [`docs/adr/0049-input-source-mechanism.md`](../../docs/adr/0049-input-source-mechanism.md) |
 | **第二条长线**：实验室数字孪生 | [`docs/design/lab-digital-twin.md`](../../docs/design/lab-digital-twin.md) |

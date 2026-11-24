@@ -2,7 +2,7 @@
 
 > **状态**：**设计稿**(2026-11-20 · 观测侧竖切第五轮 · "观测侧旋钮 + 多角度视频")。
 > **只写文档,不改代码** —— 实现由另一位同事在
-> [`cprime_raster.rs`](../../kernel-rs/src/bin/cprime_raster.rs)里做;本文只写**契约与判据**。
+> [`cprime_raster.rs`](../../renderkit/src/bin/cprime_raster.rs)里做;本文只写**契约与判据**。
 > **不是真源**:真源在 [`../SPACE.md`](../SPACE.md)(第一性定义)·
 > [`../REQUIREMENTS.md`](../REQUIREMENTS.md)(SP-50…SP-59)· [`../CASES.md`](../CASES.md)(W 组)·
 > [`../adr/0047-storage-layers-and-binary-record-format.md`](../adr/0047-storage-layers-and-binary-record-format.md) ·
@@ -296,7 +296,7 @@ fill 只贡献漫反射(**不投阴影**)⇒ 阴影仍由 key 决定。
 
 | # | 断言(建议写法) | 判法 | 落点 |
 |---|---|---|---|
-| **M1** | 渲染器支持 `--state-every` | grep `--state-every` 在 `kernel-rs/src/bin/cprime_raster.rs` 命中 | 文档/源码存在性 |
+| **M1** | 渲染器支持 `--state-every` | grep `--state-every` 在 `renderkit/src/bin/cprime_raster.rs` 命中 | 文档/源码存在性 |
 | **M2** | 渲染器支持 `--orbit-deg` | grep `--orbit-deg` | 同上 |
 | **M3** | 渲染器支持 `--carve-trail` | grep `--carve-trail` | 同上 |
 | **M4** | 渲染器支持 `--orbit-radius` | grep `--orbit-radius` | 同上 |

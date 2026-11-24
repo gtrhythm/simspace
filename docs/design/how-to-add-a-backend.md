@@ -86,8 +86,8 @@ fn main() -> std::process::ExitCode {
 ```
 
 ★ 仓库里的两个参考实现：
-- [`cprime_raster.rs`](../../kernel-rs/src/bin/cprime_raster.rs) —— **证据轨**（光栅化 · 定点 · 先写者胜）
-- [`cprime_studio.rs`](../../kernel-rs/src/bin/cprime_studio.rs) —— **展示轨**（光线追踪 · 多采样）
+- [`cprime_raster.rs`](../../renderkit/src/bin/cprime_raster.rs) —— **证据轨**（光栅化 · 定点 · 先写者胜）
+- [`cprime_studio.rs`](../../renderkit/src/bin/cprime_studio.rs) —— **展示轨**（光线追踪 · 多采样）
 
 ---
 

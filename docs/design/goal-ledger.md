@@ -31,7 +31,7 @@
 
 | 落地物 | 说明 |
 |---|---|
-| `kernel-rs/src/bin/export_pose.rs` | **导出器**：空间定义 + 映射表 ⇒ 交接面（位姿 / 相机 / 完整性 / 灯光 / 机位） |
+| `renderkit/src/bin/export_pose.rs` | **导出器**：空间定义 + 映射表 ⇒ 交接面（位姿 / 相机 / 完整性 / 灯光 / 机位） |
 | `kernel-rs/src/bin/verify_pose.rs` | **校验器**：9 类错误码，坏交接面必须被拒 |
 | 交接面格式 | `simspace-frame-handoff/1.0`（JSON） |
 | 内核零依赖 | `kernel-rs/Cargo.toml` 的 `[dependencies]` **为空**（ADR-0040） |
@@ -43,8 +43,8 @@
 
 | 落地物 | 说明 |
 |---|---|
-| `kernel-rs/src/bin/material_dsl/` | **校验 + lint + 断言 + 编译**（`material-dsl/1.0`） |
-| `kernel-rs/src/bin/material_dsl/core.rs` | lint 规则 **L1–L11**（含 `residual` 段三条） |
+| `renderkit/src/material/` | **校验 + lint + 断言 + 编译**（`material-dsl/1.0`） |
+| `renderkit/src/material/core.rs` | lint 规则 **L1–L11**（含 `residual` 段三条） |
 | `tools/migrate_materials_to_dsl.py` | **迁移**：旧 `materials[]` ⇒ DSL，**逐字节可证** |
 | `apps/laser-engraver/catalog/processes.json` | **工艺表**（`simspace-processes/1.0`）：金属度/粗糙度由工艺决定 |
 | `apps/laser-engraver/materials/*.material.json` | 18 份 DSL（含 `residual` 细节层、`color_source`） |
@@ -71,15 +71,15 @@
 
 | 落地物 | 说明 |
 |---|---|
-| `kernel-rs/src/bin/cprime_studio.rs` | **第二个后端**（光线追踪）⇒ A17 第一次真的跑过；**吃同一套材质**（细节层共用同一份读取代码） |
-| `kernel-rs/src/bin/alt_raster.rs` | 第三个（画家算法）⇒ 故意画错，用来证明机检抓得住错误后端 |
+| `renderkit/src/bin/cprime_studio.rs` | **第二个后端**（光线追踪）⇒ A17 第一次真的跑过；**吃同一套材质**（细节层共用同一份读取代码） |
+| `renderkit/src/bin/alt_raster.rs` | 第三个（画家算法）⇒ 故意画错，用来证明机检抓得住错误后端 |
 | `tools/make_ab_pairs.py` + `tools/summarize_ab.py` | ★ **A/B 实验台**：刺激生成 + 问卷 + 汇总（偏好/辨识两条曲线 + **分离度**） |
 | `tools/check_review_record.py` + `tools/run_legibility_review.py` | ★ **评审记录**(`simspace-review/1.0`)与**可辨识度探针**：离散读解 + 可插拔评审者 + **与判定记录物理分开** |
 | `tools/make_ab_pairs.py` + `tools/summarize_ab.py` | ★ **A/B 实验台**：刺激生成 + 问卷 + 汇总（偏好/辨识两条曲线 + **分离度**） |
 | `tools/check_image_similarity.py` | ★ **图像相似度机检**(替代像素逐字节相等)：五个指标 + 分级阈值 + **意图区** |
 | `tools/check_new_backend.sh` | ★ **后端契约的可执行验收**：任何后端一条命令验十项（布局 / 字段 / 轨声明 / **确定性枚举** / **模式自洽** / **能力词汇表** / 字节数 / 反查链 / 确定性兑现 / 判定不动） |
 | `docs/design/how-to-add-a-backend.md` | ★ **怎么加一个新后端**：两件事 + 清单七样东西 + 最小骨架 + 两条纪律 |
-| `kernel-rs/src/bin/cprime_raster.rs` | 证据轨后端（光栅化） |
+| `renderkit/src/bin/cprime_raster.rs` | 证据轨后端（光栅化） |
 | 资产层 | `simspace-mesh/1.0`（几何）/ `simspace-tex/1.0`（贴图）/ `simspace-env/1.0` + `.hdr`（环境）/ `material-dsl/1.0`（材质）/ `simspace-processes/1.0`（工艺） |
 | **行业标准入口** | `tools/import_gltf.py`（**glTF 2.0** ⇒ 几何）、`cprime_shade::env::read_radiance_hdr`（**Radiance `.hdr`**） |
 | 资产清单 | `apps/laser-engraver/assets/manifest.json`（39 条：哈希 / 许可 / 引用键 / 两栏开关） |
@@ -91,7 +91,7 @@
 
 | 落地物 | 说明 |
 |---|---|
-| `kernel-rs/src/bin/soiling_evo.rs` | **观测侧演化**：从物理驱动量 ⇒ 脏污场（带衰减 ⇒ 允许"变干净" ⇒ 非单调 ⇒ 非平稳） |
+| `renderkit/src/bin/soiling_evo.rs` | **观测侧演化**：从物理驱动量 ⇒ 脏污场（带衰减 ⇒ 允许"变干净" ⇒ 非单调 ⇒ 非平稳） |
 | **面级** | 演化律声明 `faces`（`all` / `leading` / `top`）+ `motion_axis` ⇒ 脏污落到**面**上 |
 | 渲染接入 | 渲染器按**像素法线的主轴**取那一面 ⇒ 与演化律**同一套面编号** |
 | 可视化 | `tools/make_soiling_gif.sh` + `tools/make_gif.py`（**自写** GIF89a + LZW，零依赖）⇒ `media/demo/soiling.gif` |

@@ -3,7 +3,7 @@
 > **状态**：**讨论稿**（2026-11-21）。**不是真源**，**不新增任何系统概念**。
 > 真源在 [`../SPACE.md`](../SPACE.md) · [`../REQUIREMENTS.md`](../REQUIREMENTS.md)（R1–R7 · B-1…B-6 · SP-41…SP-47）· [`../CASES.md`](../CASES.md) · [`../LESSONS.md`](../LESSONS.md)。
 > 推论坐标：本文把 [render-handoff-and-robustness.md](./render-handoff-and-robustness.md)（交接契约 · 不变量 I1–I7）· [engine-rendering-and-curriculum.md](./engine-rendering-and-curriculum.md)（引擎只当渲染后端 · E1–E3）· [visual-binding-spec.md](./visual-binding-spec.md)（可反查 · decorative）· [c-prime-rasterizer-feasibility.md](./c-prime-rasterizer-feasibility.md)（真实度旋钮顺序）里**已经拍板的结论**写成**可施工的规格**。
-> 现状参照：程序化纹理的现有实现在 [`../../kernel-rs/src/bin/cprime_tex.rs`](../../kernel-rs/src/bin/cprime_tex.rs)（棋盘 / 条纹 / 渐变 / 同心圆 / 拉丝 / 木纹 / 六角 / 冲孔，零外部资源、纯函数、确定性）。
+> 现状参照：程序化纹理的现有实现在 [`../../renderkit/src/tex.rs`](../../renderkit/src/tex.rs)（棋盘 / 条纹 / 渐变 / 同心圆 / 拉丝 / 木纹 / 六角 / 冲孔，零外部资源、纯函数、确定性）。
 >
 > **一句话**：**材质不是代码，也不是图，是一份数据。** 这份数据要能被模型生成、被机器 lint、被断言检验、并被多个后端读出同样的外观（C′ 自写求值 + 任何读 MaterialX 的后端）。
 

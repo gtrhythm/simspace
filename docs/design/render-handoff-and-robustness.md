@@ -948,8 +948,8 @@ round3（观测旋钮 · I1–I4）────────▶（不变式 · �
 
 | 本文概念 | 现有实现位置 | 备注 |
 |---|---|---|
-| 帧目录契约 | `kernel-rs/src/bin/cprime_raster.rs`（`manifest.json` + `raw/frame_%05d.rgb` + `.mask`） | `format = cprime-frames/1.0` |
-| 后端身份分离 | 同上 `renderer.name`；`kernel-rs/src/bin/alt_raster.rs` 复用同一 `format` | 后端可换的活证据 |
+| 帧目录契约 | `renderkit/src/bin/cprime_raster.rs`（`manifest.json` + `raw/frame_%05d.rgb` + `.mask`） | `format = cprime-frames/1.0` |
+| 后端身份分离 | 同上 `renderer.name`；`renderkit/src/bin/alt_raster.rs` 复用同一 `format` | 后端可换的活证据 |
 | 出处 | `cprime_raster.rs` 的 `provenance`（`space_id` / `definition_hash` / `parallelism_cost` / `occlusion` / `mask_index_convention` / `parts_without_dynamics` / `state_source` / `pixel_scale_m` / `resolution_override` / `parts_not_drawn` / `declarations_consumed`） | 已有的"自带解释"雏形 |
 | 未覆盖槽雏形 | `provenance.parts_not_drawn`（基准帧可见像素为 0 的件） | 需扩成结构化 `uncovered[]` |
 | 声明消费对账 | `provenance.declarations_consumed` | I6 的实现雏形 |
