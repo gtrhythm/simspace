@@ -324,7 +324,7 @@
 | `format` | ✅ | string | 固定 `"simspace-projection-sources/1.0"` | 判据 6 |
 | `projection` | ⬜ | string | 必须是投影登记里对应的 `id`;写了就必须一致 | 判据 6 ① |
 | `quantities` | ✅ | object | 被投影出去的量 → 来源。键 = **被投影出去的量名**(投影侧的名字,可以与中心同名) | 判据 1/2 |
-| `quantities.*.target` | ✅ | object | **这个量在投影产物里的落点**:`file`(相对**来源表所在目录**) + `pointer`(JSON Pointer);CSV 用 `{"row":<含表头的1-based行号>,"column":"<表头原文>"}`;文本类 `pointer` 传 `null`(只登记不校验值) | 判据 9 |
+| `quantities.*.target` | ✅ | object | **这个量在投影产物里的落点**:`file`(相对**来源表所在目录**)+ **三类落点**① JSON:`pointer`(JSON Pointer)② CSV:`{"row":<含表头的1-based行号>,"column":"<表头原文>"}`③ **几何产物(DXF/STL)**:`{"locator":{<几何落点>}}`(见 §11.8);文本类 `pointer` 传 `null`(只登记不校验值) | 判据 9 |
 | `quantities.<名>.value` | ✅ | number | 投影里写的那个值。必须与中心**逐位相等** | 判据 2 |
 | `quantities.<名>.dim` | ⬜ | string | 量纲;与中心不一致即红 | 判据 2 |
 | `quantities.<名>.center_quantity` | ✅ | string | **中心 `derived` 里的量名** | 判据 1 |
@@ -385,23 +385,25 @@
 
 ### 4.6 受控词汇表(两处,机检器里是常量)
 
-**投影形态 `kind`**(六选一):
+**投影形态 `kind`**(七选一):
 
 | `kind` | 含义 | 典型产物 |
 |---|---|---|
 | `physics` | 物理量汇总 | `v4-calc.json` 一类的计算汇总 |
-| `manufacture` | 制造件(下料 / 加工 / 装配) | DXF · 工艺卡 · 切料清单 |
+| `manufacture` | 制造件(下料 / 加工 / 装配)**的数值产物** | 下料清单 CSV · BOM 的数值部分 |
+| **`manufacture-cad`** | **制造件的 CAD 几何产物**(落点是几何量,见 §11.8) | DXF · STL · STEP |
 | `purchase` | 采购件(外购) | BOM · 采购清单 |
 | `document` | 文档里的数 | 参数表 · 设计说明 · README 的数字表 |
 | `visual` | 视觉与观测产物 | 图纸标注 · 渲染图 · 帧 |
 | `verification` | 验证与验收报告 | 验收台账 · 首件必测清单的机器可读部分 |
 
-**派生量来源 `source.kind`**(两选一):
+**派生量来源 `source.kind`**(三选一,详见 §11.5):
 
 | `source.kind` | 含义 |
 |---|---|
 | `envelope` | 值来自**内核信封的探针**(14 种探针见 `conformance/envelope.md` §4;常用的:`state_records` / `ledger` / `state_shards` / `graph` / `variant_hashes`) |
 | `solver` | 值来自**中心登记的求解器产物**,必须给**可复算命令 + 参数哈希** |
+| `product` | 值来自**产物文件本身**(选型 / 采购这类不是算出来的量)⇒ 登记**文件 + 文件哈希** |
 
 ### 4.7 `owner` 的写法(中心侧 ↔ 信封侧的对应)
 
@@ -836,8 +838,77 @@ python3 tools/init_center.py --app myapp --root path/to/app \
 一律**指向家族仓的符号链接**(与既有的 `apps` 同款做法)⇒ **物理上只有一份**,
 并由 `check_single_source.py` 持续盯着。
 
-## 12. 反例与常见误用
+## 11.8 CAD 投影与几何落点(v6 新增)
 
+### 11.8.1 问题:几何产物没有落点
+
+CAD 产物(DXF / STL / STEP)是**投影**,但它们不是 JSON ⇒ **没有 JSON Pointer 可指**
+⇒ 判据 9「落点接地」够不着它们 ⇒ CAD 与中心之间**少一环**:
+以前 CAD 的正确性只由应用自己的脚本(`dxf_check.py`、`verify_stl.py`)守着,
+而那些脚本比的是**中间层**(`parts.json`),不是中心 ⇒ "中心说的尺寸真的做出来了"这件事**没人机检**。
+
+### 11.8.2 解法:第三类落点 = **几何落点**
+
+落点不再只是"文件里的位置",而是"**文件里的那个几何量**":
+
+| 落点类型 | 形态 | 取到的数 |
+|---|---|---|
+| `dxf_bbox` | `{"type":"dxf_bbox","layer":"CUT","axis":"x"}` | 该层包围盒在 x/y 方向的**尺寸**(或 `min_x`/`max_x` 等边界) |
+| `dxf_count` | `{"type":"dxf_count","layer":"HOLE"}` | 该层**实体数**(可加 `r_min`/`r_max` 只数特定半径的圆) |
+| `dxf_text_count` | `{"type":"dxf_text_count"}` | 文本条数 |
+| `dxf_circle_min` / `dxf_circle_max` | `{"type":"dxf_circle_min","layer":"HOLE","attr":"d"}` | 该层圆的**最小/最大直径**(`attr` 取 `r` 或 `d`) |
+| `dxf_point` | `{"type":"dxf_point","layer":"HOLE","index":0,"axis":"x"}` | 第 `index` 个实体的**坐标** |
+| `dxf_area` / `dxf_hole_area` / `dxf_net_area` | `{"type":"dxf_net_area"}` | 轮廓面积 / 孔面积 / **净材料面积**(mm²) |
+| `stl_bbox` | `{"type":"stl_bbox","axis":"z"}` | 三维实体的**成形尺寸** |
+| `stl_triangles` / `stl_volume` | `{"type":"stl_volume"}` | 三角面数 / 体积(mm³) |
+
+⇒ 来源表里写 `{"file": "…B1-1.dxf", "locator": {"type": "dxf_bbox", "layer": "CUT", "axis": "x"}}`,
+  判据 9 就**回到 DXF 里把展开宽度取出来**,再与来源表登记值、中心派生量逐位比 ⇒
+  **CAD 里的数 == 来源表登记值 == 中心值**(三方一致,与 JSON / CSV 产物同一条判据、同一份代码路径)。
+
+- 新增投影形态 **`manufacture-cad`**(受控词汇里的一项)。
+- 新增工具:`tools/cad_geom.py`(纯标准库的 DXF / STL 读取 + `resolve(locator, path)` 统一解析)、
+  `tools/cad_summary.py`(CAD 摘要生成 + 自校)。
+- ★ 读取器**零第三方依赖**(ADR-0040 的纪律):DXF 只认 ASCII(实体类型 / 图层 / 坐标 / 半径 / 文本),
+  STL 的 ASCII 与 binary 都认;binary **流式**算包围盒与体积 ⇒ 60 MB 的件也不爆内存。
+
+### 11.8.3 CAD 摘要(`simspace-cad-summary/1.0`)
+
+CAD 摘要 = **每个 CAD 产物的全量可核对数值索引**:
+
+```json
+{"format": "simspace-cad-summary/1.0", "app": "laptop-cooler",
+ "artifacts": [
+   {"id": "cad.B1-1", "kind": "dxf", "file": "design/dxf/B1-1.dxf",
+    "hash": "sha256:…",
+    "quantities": {
+      "cad.B1-1.cut_x_mm": {"value": 690.9, "dim": "mm",
+        "locator": {"type": "dxf_bbox", "layer": "CUT", "axis": "x"}}}}]}
+```
+
+- 用途:① 人看(一张表看完某个件的全部几何量);② 机检(`cad_summary.py --verify` **逐条回产物重取**,
+  证明"摘要里的数"与"CAD 里的数"是同一个数,不是抄的);③ 与来源表互补 ——
+  **来源表只登记"中心也声明了的量"**(否则判据 1 覆盖性会红),**摘要登记全部能量出的量**。
+- 摘要不是投影登记里的产物(它是**索引**,不是投影);它是投影旁边的**证据表**。
+
+### 11.8.4 实测(laptop-cooler)
+
+- 新增第 4 条投影 `manufacture.cad`(kind=`manufacture-cad`):产物 = 4 个 DXF + 12 个 STL + 1 个 STEP,
+  来源表 `manufacture.cad.sources.json` 登记 **28 个几何量**。
+- 三方一致 ⇒ 投影机检 **9/9 全绿**(800 个登记量 / 800 个落点,其中 28 个是几何落点)。
+- **反向验证**:把 `design/dxf/B1-1.dxf` 的 CUT 轮廓 y 上界从 478.5 改成 479.5 ⇒
+  判据 9 立刻报 `产物里的值 479.5 ≠ 登记值 478.5` ⇒ **手改 CAD 会被抓住**(已还原,逐位一致)。
+
+### 11.8.5 诚实的边界
+
+| 边界 | 现状 |
+|---|---|
+| STEP 装配实体 | 只登记"文件 + 哈希"(摘要里 `kind:"step"`、无量)⇒ **不假装它有落点**;STEP 解析器还没写 |
+| STL 体积 ↔ 钣金质量 | **不等**:STL 是"若干块平板的组合"的近似体,体积≠净材料面积×板厚 ⇒ 不把体积挂到质量上(质量仍由下料单 / 净面积口径管) |
+| 几何精度 | DXF 坐标写到 0.1 mm ⇒ 几何量与中心的比较**逐位相等**的部分才登记;有差值的(如由净面积推出的质量)留给应用自己的判据(如 `dxf_check.py` ⑪ 的 1% 判据) |
+| 值的来源 | 来源表里的 `value` **必须抄中心**(CAD 是下游)⇒ 应用侧用生成器(`tools/make_cad_projection.py`)产出来源表,杜绝手抄漂移 |
+
+## 12. 反例与常见误用
 | # | 误用 | 现象 | 为什么错 | 正确做法 | 机检怎么抓 |
 |---|---|---|---|---|---|
 | **X1** | **反向回写** | 几何量出来的数塞回 `parameters.md` / 场景 JSON | 中心变成"事后对账"的受害者 ⇒ 漂移换了个地方发生 | 几何量要么**登记成派生量**(它有出处),要么**只留在投影里** | 判据 4(中心侧出现产物名 / 哈希) |
@@ -857,7 +928,7 @@ python3 tools/init_center.py --app myapp --root path/to/app \
 
 | 应用 | 中心 | 投影 | 机检结果 |
 |---|---|---|---|
-| **laptop-cooler**(家族) | `simspace/center.json`(**723 条派生量** + 7 个外购契约 + 参数真源 `center-params.json`) | 3 条(物理/制造/采购)· **772 个登记量 · 772 个落点** | 投影 **9/9** · 出处真实性 **7/7**(含 `--recompute` 真跑求解器)· 追源 330 · 采购 105 · 下料 35 · 参数 12 |
+| **laptop-cooler**(家族) | `simspace/center.json`(**723 条派生量** + 7 个外购契约 + 参数真源 `center-params.json`) | **4 条**(物理/制造/采购/**CAD**)`manufacture-cad` 含 4 DXF + 12 STL + 1 STEP)· **800 个登记量 · 800 个落点**(其中 **28 个几何落点**) | 投影 **9/9** · 出处真实性 **7/7**(含 `--recompute` 真跑求解器)· 追源 330 · 采购 105 · 下料 35 · 参数 12 · **CAD 摘要自校 258 个量全可回读** |
 | **lab-thermal**(框架自带) | `simspace/center.json`(**102 条判据见证点**,逐条真读内核信封核对) | **36 份**(每个判据信封一份)· 102 个落点 | 投影 **9/9**(含 CP-4:移开 36 个产物后判定逐字段相同)· 出处真实性 **4/4** |
 
 ⇒ ★ 两个结构完全不同的应用(一个是"物理量 + 制造 + 采购",一个是"判据证据")用**同一套机检**全绿

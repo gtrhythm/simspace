@@ -87,18 +87,30 @@
 
 ### D4 · 投影与三个格式
 
-- 投影登记:`simspace-projection/1.0`(每个应用一份;每个投影声明 `kind` ∈ `physics|manufacture|purchase|document|visual|verification`、产物文件、来源表)
+- 投影登记:`simspace-projection/1.0`(每个应用一份;每个投影声明 `kind` ∈ `physics|manufacture|manufacture-cad|purchase|document|visual|verification`、产物文件、来源表)
 - 来源表:`simspace-projection-sources/1.0`(每个投影一份;量名 → 值 + 量纲 + `center_quantity` + **`target`** = 该量在投影产物里的落点)
   ```jsonc
   "design.Q_m3_s": { "value": 0.024, "dim": "m^3/s",
     "center_quantity": "design.Q_m3_s",
     "target": { "file": "../simspace/v4-calc.json", "pointer": "/design/Q_m3_s" } }
   // CSV 产物:{"file":"../design/cutlist.csv","row":2,"column":"展开尺寸X"};文本类:pointer 为 null
+  // ★ 几何产物(DXF/STL):{"file":"../design/dxf/B1-1.dxf","locator":{"type":"dxf_bbox","layer":"CUT","axis":"x"}}
   ```
   ⇒ ★ **`target` 是 CP-3 闭环的关键**:没有它,机检只能核"来源表 ↔ 中心",核不了"产物 ↔ 中心"
   (来源表可以自证清白,而产物里那个数根本不存在)
 - 中心登记:`simspace-center/1.0`(每个应用一份;定义/信封/台账路径 + 派生量表 + 契约对象表)
 - 细则见 [`../design/center-projection.md`](../design/center-projection.md)
+
+### D4a · CAD 产物也是投影:第三类落点 = **几何落点**(2026-11-25 增补)
+
+- **问题**:DXF / STL / STEP 是投影,但它们不是 JSON ⇒ **没有 JSON Pointer 可指** ⇒ CP-3 的闭环够不着它们
+  ⇒ CAD 与中心之间少一环("中心说的尺寸真的做出来了"这件事没有机检)。
+- **解法**:落点增加第三类 —— **几何落点** `{"locator": {"type": "dxf_bbox", "layer": "CUT", "axis": "x"}}`:
+  机检**回到 CAD 文件里把那个几何量取出来**,再与来源表登记值、中心派生量逐位比
+  ⇒ 同一套判据、同一份代码路径,CAD 也满足三方一致。
+- 新增投影形态 **`manufacture-cad`**;新增工具 `tools/cad_geom.py`(零第三方依赖的 DXF/STL 读取 + 统一解析)
+  与 `tools/cad_summary.py`(CAD 摘要 `simspace-cad-summary/1.0` + 自校)。
+- ★ **零 ABI 变化 · 零新内核概念**:只是在**投影的落点语言**里多了一种说法。
 
 ### D4b · 出处的三类与"真实性"机检(2026-11-24 增补)
 

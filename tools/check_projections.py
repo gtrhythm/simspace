@@ -61,7 +61,9 @@ REGISTRY_FORMAT = "simspace-projection/1.0"
 SOURCES_FORMAT = "simspace-projection-sources/1.0"
 
 #: 投影形态的受控词汇(ADR-0050 §D4)
-PROJECTION_KINDS = ("physics", "manufacture", "purchase", "document", "visual", "verification")
+#: ★ v6:新增 manufacture-cad —— **CAD 几何产物**也是投影(它的落点是几何量,不是 JSON Pointer)
+PROJECTION_KINDS = ("physics", "manufacture", "manufacture-cad", "purchase",
+                     "document", "visual", "verification")
 
 #: 派生量的两个入口(ADR-0050 §D3):内核信封探针 / 求解器产物
 # ★ v5:第三类出处 —— product(出处是**产物文件**:选型/采购类量不是求解器算出来的)
@@ -248,6 +250,11 @@ def _same_value(a, b, tolerance):
 def _read_target(path, target):
     """按 target 取产物里的实际值 ⇒ (status, value, detail)。
     ``status`` ∈ {"ok", "missing", "error"}。
+    ★ **三类落点**(ADR-0050 §D4):
+      · JSON Pointer:``{"file":…, "pointer": "/a/b/0"}``
+      · CSV 行列    :``{"file":…, "row": 2, "column": "展开尺寸X"}``
+      · **几何落点**:``{"file": "…B1-1.dxf", "locator": {"type": "dxf_bbox", "layer": "CUT", "axis": "x"}}``
+        —— CAD 产物不是 JSON ⇒ 没有 Pointer 可指 ⇒ 只能**回到几何里把那个数取出来**。
     """
     if not isinstance(target, dict):
         return "error", None, "target 不是对象"
@@ -279,6 +286,19 @@ def _read_target(path, target):
         if column_index >= len(cells):
             return "missing", None, "落点不存在(第 %d 行没有第 %d 列)" % (row, column_index + 1)
         return "ok", cells[column_index], None
+    locator = target.get("locator")
+    if locator is not None:
+        # ---- 几何落点:{type, …} ⇒ 回 CAD 产物里把那个数取出来 ----------------
+        if not isinstance(locator, dict):
+            return "error", None, "几何落点不是对象"
+        try:
+            import cad_geom
+        except Exception as err:      # pragma: no cover - 工具目录被改动时才会发生
+            return "error", None, "几何落点不可用(导不进 cad_geom:%s)" % err
+        value, why = cad_geom.resolve(locator, str(file_path))
+        if value is None:
+            return "missing", None, "几何落点取不到值(%s)" % why
+        return "ok", value, None
     pointer = target.get("pointer")
     if pointer is None:
         return "error", None, "target 既没有 pointer 也没有 row/column"
@@ -301,6 +321,7 @@ def _read_target(path, target):
 KIND_EXTRACTORS = {
     "physics": "strict",
     "manufacture": "strict",
+    "manufacture-cad": "strict",    # CAD 几何产物:值必须是数值(几何量不藏在文本里)
     "document": "strict",
     "visual": "strict",
     "verification": "strict",
@@ -1242,6 +1263,8 @@ class Checker:
         ★ 落点格式(来源表条目新增 ``target``,必填):
           · JSON 产物:``{"file": "...", "pointer": "/a/b/0"}``(JSON Pointer)
           · CSV 产物:``{"file": "...", "row": 2, "column": "展开尺寸X"}``(row 含表头、1-based)
+          · **几何产物(DXF/STL)**:``{"file": "...B1-1.dxf", "locator": {"type": "dxf_bbox", "layer": "CUT", "axis": "x"}}``
+            —— 几何文件没有 JSON Pointer ⇒ 落点是**几何量**(bbox / 实体数 / 体积 / 三角面数…)
           · 文本类  :``{"file": "...", "pointer": null}`` ⇒ 只校验落点文件存在,值**不机器校验**
         """
         title = "落点接地"
@@ -1280,7 +1303,8 @@ class Checker:
                 if not target_file.exists():
                     problems.append("%s/%s:落点文件不存在:%s" % (pid, qname, target_file))
                     continue
-                if target.get("pointer", "") is None and "row" not in target:
+                if target.get("pointer", "") is None and "row" not in target \
+                        and "locator" not in target:
                     # 文本类:只校验"落点文件存在 + 条目已登记",值不机器校验
                     unverified += 1
                     continue
@@ -1660,6 +1684,56 @@ def _patch_json(path, mutate):
     _write_json(path, payload)
 
 
+#: 一段最小 DXF:CUT 层一条闭合轮廓(0,0)→(690.9,478.5)
+_CAD_DXF = (
+    "0\nSECTION\n2\nENTITIES\n"
+    "0\nLWPOLYLINE\n8\nCUT\n90\n4\n70\n1\n"
+    "10\n0\n20\n0\n10\n690.9\n20\n0\n10\n690.9\n20\n478.5\n10\n0\n20\n478.5\n"
+    "0\nCIRCLE\n8\nHOLE\n10\n100\n20\n100\n40\n1.5\n"
+    "0\nENDSEC\n0\nEOF\n"
+)
+
+
+def _cad_fixture(root):
+    """在"全绿"样例上加一个 **CAD 投影**(几何落点)。
+
+    ★ 用途:证明"落点"不止 JSON Pointer / CSV 行列 —— 几何产物(DXF/STL)也能当投影,
+      它的数要能**回到几何里取出来**再跟中心比。
+    """
+    fixture = _green_fixture(root)
+    proj_dir = fixture["root"] / "proj"
+    (proj_dir / "B1-1.dxf").write_text(_CAD_DXF, encoding="utf-8")
+    _patch_json(fixture["registry"], lambda doc: doc["projections"].append({
+        "id": "manufacture.cad", "kind": "manufacture-cad",
+        "files": ["B1-1.dxf"], "sources": "manufacture.cad.sources.json"}))
+    _write_json(proj_dir / "manufacture.cad.sources.json", {
+        "format": SOURCES_FORMAT,
+        "projection": "manufacture.cad",
+        "quantities": {
+            "cad.B1-1.unfold_x_mm": {
+                "value": 690.9, "dim": "mm",
+                "center_quantity": "part.B1-1.unfold_x",
+                "target": {"file": "B1-1.dxf",
+                           "locator": {"type": "dxf_bbox", "layer": "CUT", "axis": "x"}},
+            },
+            "cad.B1-1.hole_count": {
+                "value": 1, "dim": "count",
+                "center_quantity": "part.B1-1.hole_count",
+                "target": {"file": "B1-1.dxf",
+                           "locator": {"type": "dxf_count", "layer": "HOLE"}},
+            },
+        },
+    })
+    # 中心侧补上被引用的两个量
+    _patch_json(fixture["center"], lambda doc: doc["derived"].__setitem__(
+        "part.B1-1.hole_count",
+        {"value": 1, "dim": "count",
+         "source": {"kind": "envelope", "probe": "state_records",
+                    "owner": "pair:dock_duct_01", "quantity": "hole_count"},
+         "provenance": "sha256:" + "ab" * 32}))
+    return fixture
+
+
 def _suffix_collision_fixture(root):
     """产物叫 ``v.json``、中心侧有个 ``env.json`` ⇒ **不能**误报反向回写。
     ★ 这是"整词匹配"的回归样例:子串匹配会把 ``env.json`` 里的 ``v.json`` 当成命中。
@@ -1999,6 +2073,36 @@ def self_test():
                "一个都没找到(总数 %d)" % total)
         record("--scan-values:不影响退出码", _exit_code(checker.run_all()) == 0,
                "退出码 %d" % _exit_code(checker.run_all()))
+
+        # ---- ⑩ CAD 投影(几何落点):全绿 ⇒ 绿;登记值与几何不符 ⇒ 落点接地必红 ----
+        cad = _cad_fixture(root / "cad")
+        try:
+            os.chdir(cad["root"])
+            results = check_projections(cad["center"], cad["registry"], None)
+        finally:
+            os.chdir(cwd)
+        bad = [r for r in results if r.status in ("FAIL", "ERROR")]
+        record("CAD 投影:几何落点全绿 ⇒ 无 FAIL/ERROR",
+               not bad,
+               "却红了:" + "; ".join("%s %s" % (r.cid, r.detail) for r in bad))
+        record("CAD 投影:落点接地判据 PASS",
+               any(r.cid == "target_grounded" and r.status == "PASS" for r in results),
+               "落点接地不是 PASS")
+        # 缺陷:登记值改成 700 ⇒ 几何里是 690.9 ⇒ 必须被抓出来
+        _patch_json(cad["root"] / "proj" / "manufacture.cad.sources.json",
+                    lambda doc: doc["quantities"]["cad.B1-1.unfold_x_mm"].__setitem__(
+                        "value", 700.0))
+        try:
+            os.chdir(cad["root"])
+            results = check_projections(cad["center"], cad["registry"], None)
+        finally:
+            os.chdir(cwd)
+        record("CAD 投影:登记值与几何不符 ⇒ 落点接地 FAIL",
+               any(r.cid == "target_grounded" and r.status == "FAIL" for r in results),
+               "没有抓到(状态:%s)" % ",".join(
+                   "%s=%s" % (r.cid, r.status) for r in results))
+        record("CAD 投影:几何不符 ⇒ 退出码 1", _exit_code(results) == 1,
+               "退出码 %d" % _exit_code(results))
 
     # ---- 汇报 -------------------------------------------------------------
     for name, ok, message in cases:
