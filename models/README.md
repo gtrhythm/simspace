@@ -38,6 +38,21 @@ python3 tools/model_catalog.py --gaps           # 缺失物理原语清单
 其余 54 条 `supported=true`。**authority 不虚填**：只有 le.hertz_contact 有权威对拍
 （kernel-rs/src/hertz.rs · benchmark M · Ciulli 2019 / Kang 2023），其余一律 `null`。
 
+## 3b · 读集/写集的字面口径（★ `null` ≠ `[]`）
+
+| 写法 | 含义 | 例子 |
+|---|---|---|
+| `"reads": ["a","b"]` | 该模型**固定**读这两个量（**能力面**：它可能读的量） | `le.laser_heat` 读 `laser_power` `duty` … |
+| `"reads": null` | ★ **读集由空间定义声明**（这个模型**没有固定读集**） | `conf.formula`（公式与参数表写在空间里 ⇒ 读哪些量由空间逐次声明） |
+| `"reads": []` | 这个模型**一个量都不读** | `conf.setter`（通用写者：只写不读） |
+
+⇒ ★ **`null` 与 `[]` 语义不同**，不许互相顶替。
+⇒ 机检：`tools/validate/check_space_library_reads.py`（**L-11**：空间读集 ⇄ 清单读集对账；
+  `null` 条目**跳过对账但必须点名**，不许静默豁免）·
+  `tools/validate/check_library_truth.py`（三方一致；`null` 与 `[]` 在**归一**后等价 ⇒
+  `kernel-rs/src/fixtures.rs` 的 Rust 字面量 `None` 与 `[]` 不区分这两种语义 ⇒
+  **区分由清单承担**，Rust 侧保持 `Option<&[&str]>` 不动 ⇒ **C ABI 不变**）。
+
 ## 4 · 纪律（沿用 2026-12-08 立的四条，未变）
 
 1. **新的应用物理模型写在这里（先登记进 catalog.json），不写进 `kernel-rs/`**。

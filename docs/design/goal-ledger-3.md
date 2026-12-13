@@ -401,9 +401,39 @@
 
 ★ **入库取舍（派生件不进版本库，逐条登记）**：逐姿态 STEP（单份 26–115 MB）· 14 GB 逐帧信封 · 292 MB「瘦身」信封（其实没瘦）· 爆炸装配 STEP ⇒ 全部**由脚本确定性重建** ⇒ `.gitignore` 逐条写明理由；信封改为**只留 request**（22 MB，判据输入）⇒ 结论由 `docs/design/delivery/*.md` 承载。
 
+### 3ad · 2026-12-13：**L-11 库清单 ⇄ 空间读集对账**落地 · 抓到两处真缺陷 · 工作区布局归一
+
+★ **起因**：模型库清单（`models/catalog.json`）的 `reads`/`writes` 一直**没有任何机检**与空间声明（`apps/*/space/*.json` 的 `functions[].reads`）对上 ⇒ ⇒ 清单写错、空间写错、两边漂移都**不会变红** ⇒ ⇒ 能力清单就不是描述真源了。
+
+★ ★ **先审检查本身**：第一版口径是"两边必须完全相等" ⇒ ★ **这条口径本身是错的** ——「模型能力 ⊇ 空间用法」本来就正常（模型可以有可选读量）⇒ ⇒ 改成三档 + 一条例外：
+
+| 档 | 判据 | 结果 |
+|---|---|---|
+| 清单漏声明 | `空间读集 − 清单读集 − 作用域谓词读` 非空 | **红** |
+| 清单漂移（**仓库级**） | `清单读集 − ∪(所有用到该模型的空间读集)` 非空 | **红**（要么清单过期，要么这条能力从未被任何用法验证） |
+| 空间没用满能力 | `清单读集 − 空间读集` 非空 | **观察**（只统计，不红） |
+| ★ 例外：读集由空间给定 | 清单条目 `reads` 记 `null` | 跳过对账，但**必须在报告里点名**（不许静默豁免） |
+
+★ **抓到两处真缺陷（清单 ≠ 实现）**：
+1. **`heat.from_power@1.0`**（摩擦生热原语 · `kernel-rs/src/models/heat_from_power.rs`）：清单写读集 `["power","mass","specific_heat","dt"]` ⇒ **与实现不符** —— 实现读的是滑移速度 `cmd_vel`、摩擦系数 `friction_coeff`、法向力 `normal_force`、温度系量（`temp`/`temp_lag`/`temp_ref`/`mu_temp_coeff`）、`mass`、`specific_heat`；**`P = μ_eff·N·|v_slip|` 是模型内部导出的**（`dt` 由框架步长给，不是声明读）⇒ 清单的 `power`/`dt` 两条**根本不是它的输入**；写集也漏了 `temp_lag`/`friction_power`/`mu_eff` ⇒ 改成实现真相。
+2. **`le.projector_pose@1.0`**（`kernel-rs/src/le_v1.rs`）：清单读集写 `projector_temp` ⇒ **空间里没有这个量**（ADR-0061 抓过实现侧：投影头自身没有温度量，热漂移读**头那半的共享热节点 `head_temp`**）⇒ 清单的 `projector_temp` 是**过期量名** ⇒ 改成 `head_temp`（连 `conformance/fixtures.md` §9.4 的规格行与实现注释一起改）。
+
+★ **第三处不是缺陷，是口径**：声明式公式 `conf.formula` / `conf.formula_rounded` 的**读集由空间给定**（公式写在空间里）⇒ 清单里由 `[]` 改为 **`null`**（沿用 `check_library_truth.py` 既有约定"读集/写集：`null`（由空间定义声明）≡ `[]`"）⇒ ★ **`[]` 与 `null` 语义不同**：`[]` = 这个模型一个量都不读；`null` = 没有固定读集 ⇒ L-11 的负向自证里专门有一条「`null` 被偷换成 `[]` 必须变红」。
+
+★ **改一处不够 ⇒ 必须同步改两处**：`kernel-rs/src/fixtures.rs::library_manifest()` 的 **Rust 字面量**是描述面的另一份表示（`tools/model_catalog.py --validate` 与 `tools/validate/check_library_truth.py` 三方一致机检守着）⇒ ⇒ **清单与 Rust 字面量要逐字同步**；`tools/model_catalog.py` 的双向核对原来把 `null` 与 `[]` 判成漂移 ⇒ 按既有约定归一。
+
+★ **工作区布局归一（同一轮）**：`models/`（128 KB）与 `artifacts/`（1.2–1.6 GB）原本只在 `/opt/simspace`（**符号链接农场**）⇒ ⇒ 从**真仓库**路径跑总闸 ⇒ **12 项全红**（全是 `FileNotFoundError`）⇒ ⇒ 处置：① `models/` **移入真仓库并入库**（`8f6f05a`）· 农场侧改符号链接；② 门禁开头**自建** `artifacts/` 子目录（谁在哪个路径跑闸都先把它建出来）⇒ ⇒ 真仓路径复跑：**PASS=45 / FAIL=0**。
+
+★ **门禁接线**：`tools/check_all.sh` 新增一行「库清单⇄空间读集对账 L-11」⇒ 总闸 **PASS=46 / FAIL=0**。
+
+★ **诚实边界（本轮查清并登记）**：
+- Rust 字面量的 `reads: Option<&[&str]>` 的 `None` **无法区分**「一个量都不读」与「读集由空间给定」⇒ ⇒ **区分由清单承担**（清单 `null` = 空间给定 · `[]` = 不读）⇒ 三方一致机检按既有约定把 `null` 与 `[]` **归一**后比对 ⇒ **C ABI 不变**（口径写在 `models/README.md` §3b）。
+- L-11 目前只扫 `apps/*/space/*.json`（8 个空间 · 35 个函数）⇒ **conformance 的 157 个用例不在扫描范围内** ⇒ 实测：把它们扫进来会命中 7 处"多读"（`conf.setter` 的 `x`/`cyc_x`/`cyc_y`/`pair_slot`、`asm.seat_shift` 的 `not_declared`、`conf.cross_target` 的 `slot`、`conf.declared_no_read` 的 `label`）⇒ **全部是负向用例**（故意声明模型不读的量 ⇒ 内核按 ADR-0061 报 `READ_NOT_PERFORMED`）⇒ ⇒ **不是清单缺陷** ⇒ ⇒ 扩展 L-11 到 conformance 需要**先区分负向用例** ⇒ **本轮不做，登记为缺口**（读侧的真源在 ADR-0061 的运行期对账，不在清单侧）。
+- L-11 的**负向测试也进了负向测试套件**：`tools/check_checks.sh` 新增 **6j**（故意让清单漏声明一个量 ⇒ L-11 必须变红）+ 跑一遍 L-11 自己的 `--selftest`（四种漂移都要被抓到）⇒ ⇒ **这道门禁每次跑都自证有牙**。
+
 ## 4 · 续跑入口
 
 - 分层契约正文：[`layer-contract.md`](./layer-contract.md)（七层契约 · 今日机检守的边界 · 五条缝 · 每层代价 · 待拍板五条）
 - 粒度守卫：`python3 tools/validate/fidelity_guard.py`（**G1–G10**）
-- 负向测试套件：`bash tools/check_checks.sh`（含 **6g5**＝G10 的负向测试）
+- 负向测试套件：`bash tools/check_checks.sh`（含 **6g5**＝G10 的负向测试 · **6j**＝L-11 的负向测试）
 - 总闸：`bash tools/check_all.sh` · 文档一致性：`python3 docs/design/selfcheck.py` · 台账自检：`bash tools/check_goal_ledger.sh`

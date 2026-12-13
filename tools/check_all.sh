@@ -160,6 +160,10 @@ run "多模型同体体检(ADR-0057)"  python3 tools/validate/check_multi_model.
 run "多物理耦合对拍"            python3 tools/validate/benchmark_joint.py
 run "流体 0-D 气路对拍"         python3 tools/validate/benchmark_gas.py
 run "库真源三方一致"            python3 tools/validate/check_library_truth.py
+# ★ **L-11**:空间声明的读集 ⇄ 模型库清单的读集 ⇒ 清单漏声明 / 量名漂移必须变红
+#   (落地即抓到两处真缺陷:`heat.from_power` 的清单读集与实现不符、
+#    `le.projector_pose` 的清单写着一个空间里根本不存在的量名 `projector_temp`)
+run "库清单⇄空间读集对账 L-11"   python3 tools/validate/check_space_library_reads.py
 
 run "高速基线自洽"              bash tools/perf_gate.sh
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py

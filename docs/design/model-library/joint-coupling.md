@@ -244,10 +244,19 @@ pub mod heat_from_power;
 ("heat.from_power", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::heat_from_power::simspace_fx_heat_from_power),
 
 // ③ models/catalog.json 登记条目(17 字段;kind=primitive · tier=T2 · domain=thermal · scope=pair):
-//    id "heat.from_power" · version "1.0" · reads ["power","mass","specific_heat","dt"]
-//    writes ["temp","temp_rise"] · authority → benchmark_joint.py(解析闭式对照,非文献权威)
+//    id "heat.from_power" · version "1.0" · reads ["cmd_vel","friction_coeff","normal_force",
+//    "temp","temp_lag","mass","specific_heat","temp_ref","mu_temp_coeff"]
+//    writes ["temp","temp_lag","temp_rise","friction_power","mu_eff"]
+//    authority → benchmark_joint.py(解析闭式对照,非文献权威)
 //    supported_reason → "μ(T) 的系数是 derived(出处待核);一步延迟 ≠ 瞬时耦合"
 ```
+
+★ **本清单条目在 2026-12-13 被 L-11 机检改正过**:上面这段"接线清单"里写的读集
+  `["power","mass","specific_heat","dt"]` 与**实现不符**(实现是摩擦生热:读滑移速度、
+  摩擦系数、法向力、温度系量,**自己导出** `P = μ_eff·N·|v_slip|`,`dt` 由框架步长给)
+  ⇒ 写集也漏了 `temp_lag`/`friction_power`/`mu_eff`
+  ⇒ 由 `tools/validate/check_space_library_reads.py`(L-11)对账时抓到 ⇒ 清单与
+  `kernel-rs/src/fixtures.rs::library_manifest()` 同步改正为上文的实际读集/写集。
 
 ★ **接线之前,这个空间只能"装载"不能"跑"**:`heat.from_power@1.0` 未注册时,运行期会报
 "扩展 heat.from_power@1.0 没有注册"。装载期不受影响(扩展查找发生在运行期)

@@ -128,13 +128,30 @@ def validate():
     src_entries = extract_manifest_from_source()
     src_keys = {(e["id"], e["version"]): e for e in src_entries}
     cat_keys = {(e["id"], e["version"]): e for e in entries}
+
+    def norm_names(value):
+        """读集/写集归一:`null`(**由空间定义声明**)⇔ `[]` ⇒ `[]`;其余按原顺序。
+
+        ★ 口径与 `tools/validate/check_library_truth.py::norm_names` 一致
+          (读集/写集:`null`(由空间定义声明)≡ `[]`)。
+        ★ 语义差别留给 L-11 那道检查去管(它按 `null` 判「读集由空间给定」)。
+        """
+        if value is None:
+            return []
+        if isinstance(value, str):
+            return [value]
+        return [str(item) for item in value]
+
     for key, src_e in sorted(src_keys.items()):
         if key not in cat_keys:
             errs.append(f"fixtures.rs 有而目录没有: {key[0]}@{key[1]}")
         else:
             ce = cat_keys[key]
-            for f in ("kind", "scope", "reads", "writes", "summary"):
+            for f in ("kind", "scope", "summary"):
                 if ce[f] != src_e[f]:
+                    errs.append(f"{key[0]}.{key[1]}: {f} 与源码漂移")
+            for f in ("reads", "writes"):
+                if norm_names(ce[f]) != norm_names(src_e[f]):
                     errs.append(f"{key[0]}.{key[1]}: {f} 与源码漂移")
             cat_spec = ce.get("spec")
             if cat_spec != src_e["spec"]:

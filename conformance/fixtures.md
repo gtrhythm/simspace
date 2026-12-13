@@ -571,7 +571,7 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 | 项 | 内容 |
 |---|---|
 | 作用域 | **成员对**(谓词 `eq(proj_pair_role@pair, "head_projector")`)⇒ 头 × 投影头 |
-| 读集(成员级 · 两片) | 头那半:`tilt_x` `tilt_y` `head_temp` `ambient_temp` `span`;投影头那半:`projector_temp`(无 ⇒ 用 `head_temp` 代理)`proj_installed` `proj_sigma` `proj_tilt_bias` `proj_tilt_drift` |
+| 读集(成员级 · 两片) | 头那半:`tilt_x` `tilt_y` `head_temp` `ambient_temp` `span`;投影头那半:`proj_installed` `proj_sigma` `proj_tilt_bias` `proj_tilt_drift`;★ 热漂移项读的是**头那半的共享热节点 `head_temp`**(投影头自身没有温度量 —— 旧实现查 `projector_temp` ⇒ 恒回落 ambient ⇒ `proj_tilt_drift` 一项一直是 0;已按 MODEL.md §2.4 修正,见 ADR-0061) |
 | 读集(对级) | `proj_pair_role@pair` |
 | 写集(成员级) | `tilt_meas_x@member` `tilt_meas_y@member` —— **写在头那半** |
 | 语义 | ① **`proj_installed == 0`(没装投影头)⇒ `tilt_meas_x = tilt_meas_y = 0`**(姿态未知,机器不知道自己歪了);② 装了 ⇒ `tilt_meas_x = tilt_x + 噪声(σ = proj_sigma) + 偏置`,`偏置 = proj_tilt_bias + proj_tilt_drift · (head_temp − ambient_temp)`;③ `tilt_y` 同理(噪声用不同的盐值) |

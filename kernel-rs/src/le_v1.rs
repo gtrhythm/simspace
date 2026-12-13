@@ -523,15 +523,15 @@ pub unsafe extern "C" fn simspace_fx_le_gantry_tilt(
 /// ⇒ 框架的原生归属键 = 成员对(头 × 投影头)。
 ///
 /// * 读集:成员级(两片布局 —— 先头的、再投影头的)
-///   头那半:`tilt_x` `tilt_y` `ambient_temp` `span`;
-///   投影头那半:`projector_temp` `proj_installed` `proj_sigma` `proj_tilt_bias` `proj_tilt_drift`;
+///   头那半:`tilt_x` `tilt_y` `ambient_temp` `span` `head_temp`;
+///   投影头那半:`proj_installed` `proj_sigma` `proj_tilt_bias` `proj_tilt_drift`;
 /// * 写集:成员级 `tilt_meas_x` `tilt_meas_y` —— **写在头那半**(头拥有它们)。
 ///
 /// 语义(MODEL.md §2.4):
 /// ① **`proj_installed == 0`(没装投影头)⇒ `tilt_meas_x = tilt_meas_y = 0`**
 ///    (姿态未知,机器并不知道自己歪了);
 /// ② 装了 ⇒ `tilt_meas_x = tilt_x + 噪声(σ = proj_sigma) + 投影头自己的偏置`、
-///    `tilt_meas_y` 同理;偏置 = `proj_tilt_bias + proj_tilt_drift·(projector_temp − ambient_temp)`;
+///    `tilt_meas_y` 同理;偏置 = `proj_tilt_bias + proj_tilt_drift·(head_temp − ambient_temp)`;
 /// ③ 偏置里的第二项就是**投影头随机架热膨胀一起漂**的那个量 —— 它是二阶误差。
 ///
 /// ★ **这一条就是"有没有投影头"的差别**:装了 ⇒ 头知道自己歪了多少

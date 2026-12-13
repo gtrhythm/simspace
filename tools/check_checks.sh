@@ -430,6 +430,32 @@ PYEOF
 fi
 
 # ================================================================
+step "6j · 破坏**模型库清单**(漏声明一个读量)⇒ L-11 对账机检必须失败"
+# ★ L-11(`tools/validate/check_space_library_reads.py`)守的是「空间读集 ⇄ 清单读集」
+#   ⇒ 清单漏声明一个量 ⇒ 必须变红(不然这道门禁没牙)。
+CATALOG="models/catalog.json"
+backup "$CATALOG"
+python3 - "$CATALOG" <<'PYEOF'
+import json, sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as fh:
+    data = json.load(fh)
+for entry in data.get("entries", []):
+    if entry.get("id") == "conf.channel":
+        entry["reads"] = [r for r in entry.get("reads", []) if r != "fan_dp"]
+with open(path, "w", encoding="utf-8") as fh:
+    json.dump(data, fh, ensure_ascii=False, indent=1)
+PYEOF
+expect_fail "L-11 清单⇄空间读集对账" python3 tools/validate/check_space_library_reads.py
+# ★ 它的**负向自证**也必须全绿(四种故意漂移都要被抓到)。
+if python3 tools/validate/check_space_library_reads.py --selftest >"$WORK/l11_selftest.log" 2>&1; then
+  ok "L-11 的负向自证全绿(四种漂移都被抓到)"
+else
+  bad "L-11 的负向自证有失败项(见 $WORK/l11_selftest.log)"
+fi
+restore
+
+# ================================================================
 step "7 · 确认所有文件都已还原"
 dirty=0
 for file in "${TOUCHED[@]:-}"; do

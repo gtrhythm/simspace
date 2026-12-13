@@ -925,10 +925,10 @@
    "domain": "fixtures",
    "id": "conf.formula",
    "kind": "function",
-   "reads": [],
+   "reads": null,
    "scope": "declaration",
    "spec": "§8",
-   "summary": "声明式公式:场景 JSON 里直接写公式 + 参数表 + 量纲",
+   "summary": "声明式公式:场景 JSON 里直接写公式 + 参数表 + 量纲(★ 读集/写集由空间给定 ⇒ 清单里记 null)",
    "supported": true,
    "supported_reason": null,
    "tags": [
@@ -939,7 +939,7 @@
    "time_scope": null,
    "unit": "1",
    "version": "1.0",
-   "writes": []
+   "writes": null
   },
   {
    "authority": null,
@@ -949,10 +949,10 @@
    "domain": "fixtures",
    "id": "conf.formula_rounded",
    "kind": "function",
-   "reads": [],
+   "reads": null,
    "scope": "declaration",
    "spec": "§8.5",
-   "summary": "同一个公式的另一个实现(结果四舍五入到 3 位小数)—— 证明『换实现只改 impl.id』",
+   "summary": "同一个公式的另一个实现(结果四舍五入到 3 位小数)—— 证明『换实现只改 impl.id』(★ 读集/写集由空间给定 ⇒ 清单里记 null)",
    "supported": true,
    "supported_reason": null,
    "tags": [
@@ -963,7 +963,7 @@
    "time_scope": null,
    "unit": "1",
    "version": "1.0",
-   "writes": []
+   "writes": null
   },
   {
    "authority": null,
@@ -1170,11 +1170,11 @@
     "part_role",
     "tilt_x",
     "tilt_y",
-    "projector_temp"
+    "head_temp"
    ],
    "scope": "pair",
    "spec": "§9.4",
-   "summary": "投影头测头的姿态(带噪声与偏置)",
+   "summary": "投影头测头的姿态(带噪声与偏置;热漂移项读共享热节点 head_temp —— 投影头自身没有温度量)",
    "supported": true,
    "supported_reason": null,
    "tags": [
@@ -1313,11 +1313,17 @@
     "mass",
     "support_top_z",
     "load_capacity",
-    "mu_support"
+    "mu_support",
+    "foot_length",
+    "foot_edge_radius",
+    "frame_modulus",
+    "frame_poisson",
+    "top_modulus",
+    "top_poisson"
    ],
    "scope": "pair",
    "spec": null,
-   "summary": "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;⚠ 无规格:规格写在 conformance/store-checks.md)",
+   "summary": "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;★ 后 6 个读量是 L3 接触输入:脚长/脚棱圆角/机架与台面材料(空间没声明就不读,取缺省);⚠ 无规格:规格写在 conformance/store-checks.md)",
    "supported": false,
    "supported_reason": "⚠ 无规格出处(规格写在 conformance/store-checks.md;fixtures.rs 内已标注)",
    "tags": [
@@ -1333,7 +1339,15 @@
     "seat_gap",
     "bearing_margin",
     "mu_pair",
-    "bearing_violation"
+    "bearing_violation",
+    "contact_force",
+    "contact_length",
+    "curvature_a",
+    "curvature_b",
+    "modulus_a",
+    "poisson_a",
+    "modulus_b",
+    "poisson_b"
    ]
   },
   {
@@ -2009,14 +2023,19 @@
    "id": "heat.from_power",
    "kind": "function",
    "reads": [
-    "power",
+    "cmd_vel",
+    "friction_coeff",
+    "normal_force",
+    "temp",
+    "temp_lag",
     "mass",
     "specific_heat",
-    "dt"
+    "temp_ref",
+    "mu_temp_coeff"
    ],
    "scope": "pair",
    "spec": "docs/design/model-library/joint-coupling.md",
-   "summary": "摩擦生热原语(T2):ΔT = P·dt/(m·c)(固体节点集中热容;见 docs/design/model-library/joint-coupling.md)",
+   "summary": "摩擦生热原语(T2):P = μ_eff·N·|v_slip|(P 内部导出,不读外部功率)⇒ ΔT = P·dt/(m·c);μ_eff = μ₀ + β·(temp_lag − temp_ref) 一步延迟(固体节点集中热容;见 docs/design/model-library/joint-coupling.md)",
    "supported": true,
    "supported_reason": "μ(T) 系数是 derived(出处待核);一步延迟 ≠ 瞬时耦合(数值滞后+扩散);热容为集中参数(温度只升不散)",
    "tags": [
@@ -2031,7 +2050,10 @@
    "version": "1.0",
    "writes": [
     "temp",
-    "temp_rise"
+    "temp_lag",
+    "temp_rise",
+    "friction_power",
+    "mu_eff"
    ]
   },
   {
