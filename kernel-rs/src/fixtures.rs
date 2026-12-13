@@ -2189,9 +2189,9 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             scope: "pair", reads: Some(&["beam_power", "beam_dia", "feed_rate", "absorbance", "thickness", "engrave_energy", "cut_energy", "kerf_factor"]),
             writes: Some(&["energy_density", "engrave_res", "kerf", "mark_depth"]), spec: "§9.6" },
         LibraryEntry { id: "le.support_contact", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
-            summary: "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;★ 后 6 个读量是 L3 接触输入:脚长/脚棱圆角/机架与台面材料(空间没声明就不读,取缺省);⚠ 无规格:规格写在 conformance/store-checks.md)",
+            summary: "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;★ 后 6 个读量是 L3 接触输入:脚长/脚棱圆角/机架与台面材料(空间没声明就不读,取缺省);规格见 conformance/store-checks.md §41)",
             scope: "pair", reads: Some(&["base_z", "mass", "support_top_z", "load_capacity", "mu_support", "foot_length", "foot_edge_radius", "frame_modulus", "frame_poisson", "top_modulus", "top_poisson"]),
-            writes: Some(&["seat_gap", "bearing_margin", "mu_pair", "bearing_violation", "contact_force", "contact_length", "curvature_a", "curvature_b", "modulus_a", "poisson_a", "modulus_b", "poisson_b"]), spec: "" },
+            writes: Some(&["seat_gap", "bearing_margin", "mu_pair", "bearing_violation", "contact_force", "contact_length", "curvature_a", "curvature_b", "modulus_a", "poisson_a", "modulus_b", "poisson_b"]), spec: "conformance/store-checks.md" },
         // ★ **L3 接触扩展**(settings.contact 的挂载点)—— 内核里第一个真算接触力学的扩展。
         LibraryEntry { id: "le.hertz_contact", version: "1.0", kind: ext::SIMSPACE_CALL_CONTACT,
             summary: "接触扩展(L3):Hertz 线接触闭式(带宽/最大压力/最大剪应力/von Mises)· 权威对拍见 kernel-rs/src/hertz.rs",

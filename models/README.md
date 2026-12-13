@@ -8,7 +8,8 @@
 ## 1 · 这个目录是什么
 
 框架正在被推进成「**机制 + 物理模型库 + 定义语言**」。本目录是**模型库目录**：
-把住在 `kernel-rs/src/fixtures.rs` 里的全部 **61 条**模型条目（le 9 / mech 12 / asm 7 / sub 3 / conf 30）
+把住在 `kernel-rs/src/fixtures.rs` 里的全部 **77 条**模型条目（asm 7 / conf 31 / le 9 / mech 12 /
+gear 4 / sub 3 / cs 3 / contact·law·heat·gas 各 1 / 四条 T3 挂载点）
 按**物理域**组织成可查询、可组合的登记面——机制（内核 runtime/loader/records/…）与模型
 （条目）在**登记层面**分开；代码搬家（内核瘦回"机制"）仍是待拍板项（见 §4）。
 
@@ -25,18 +26,22 @@ python3 tools/model_catalog.py --gaps           # 缺失物理原语清单
 |---|---|---|
 | **T1** | **闭式**：代数式/判据/查表，一步算完，无状态推进 | 例：le.hertz_contact（Hertz 线接触闭式）、mech.spring（F=k(L−L0)）、各 criterion |
 | **T2** | **逐帧积分**：有状态量随步推进（欧拉积分/一阶滞后/状态机），精度与步长耦合 | 例：le.laser_heat（一阶滞后）、mech.revolute（半隐式欧拉）、mech.gear_ratio（last_dir 回差状态） |
-| **T3** | **需外部求解器**：闭式与逐帧都够不着，要外部数值求解（FEM/LTCA/EHL 求解器等） | **当前空档**——没有条目到这一档；档位保留，不虚填 |
-| **fixture** | **反例/夹具**：故意违约的条目，供机检与训练用，不是物理模型 | conf.* 30 条 + asm.aggregate_criterion |
+| **T3** | **需外部求解器**：闭式与逐帧都够不着，要外部数值求解（FEM/LTCA/EHL 求解器等） | **4 条挂载点**：`lubrication.ehl_film` · `impact.impact_response` · `modal.free_vibration` · `fem.structural_elastic`（**只登记 + 契约，不实现** ⇒ `supported=false` + 显式拒绝理由；见 [`docs/design/model-library/t3-mounts.md`](../docs/design/model-library/t3-mounts.md)） |
+| **fixture** | **反例/夹具**：故意违约的条目，供机检与训练用，不是物理模型 | conf.* 31 条 + asm.aggregate_criterion + sub.* 三条 |
 
 ## 3 · supported=false 的登记口径
 
-**"登记在册" ≠ "可交付"**。`supported=false` 必须带 `supported_reason`，当前三类：
+**"登记在册" ≠ "可交付"**。`supported=false` 必须带 `supported_reason`，当前 **10 条**（共 77 条）：
 1. **无规格出处**（fixtures.rs 内已标"⚠ 无规格"：conf.setter_zero · conf.pair_contact · sub.* 三条）——
    纪律第 3 条的显式登记形态；
-2. **规格在别处**（le.support_contact：规格写在 conformance/store-checks.md，与 fixtures.md 漂移）；
-3. **反例不可交付**（asm.aggregate_criterion：故意跨作用对象读，登记供机检用）。
-其余 54 条 `supported=true`。**authority 不虚填**：只有 le.hertz_contact 有权威对拍
-（kernel-rs/src/hertz.rs · benchmark M · Ciulli 2019 / Kang 2023），其余一律 `null`。
+2. **反例不可交付**（asm.aggregate_criterion：故意跨作用对象读，登记供机检用）；
+3. **T3 挂载点**（4 条：框架**显式拒绝**，不得静默给 0 —— 见上表）。
+其余 **67 条** `supported=true`。
+
+★ **authority 不虚填**：实测 **17 条**有独立权威（外部逐字可核的出处）⇒ **17/77 = 22.1%**
+（`python3 tools/model_catalog.py --authority-report` 量）；有权威的只有 1 条是**对拍**类
+（le.hertz_contact：kernel-rs/src/hertz.rs · benchmark M · Ciulli 2019 / Kang 2023），
+其余是**文档/标准型**出处。★ **"有条目" ≠ "有权威"**。
 
 ## 3b · 读集/写集的字面口径（★ `null` ≠ `[]`）
 

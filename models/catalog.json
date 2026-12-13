@@ -1322,10 +1322,10 @@
     "top_poisson"
    ],
    "scope": "pair",
-   "spec": null,
-   "summary": "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;★ 后 6 个读量是 L3 接触输入:脚长/脚棱圆角/机架与台面材料(空间没声明就不读,取缺省);⚠ 无规格:规格写在 conformance/store-checks.md)",
-   "supported": false,
-   "supported_reason": "⚠ 无规格出处(规格写在 conformance/store-checks.md;fixtures.rs 内已标注)",
+   "spec": "conformance/store-checks.md",
+   "summary": "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;★ 后 6 个读量是 L3 接触输入:脚长/脚棱圆角/机架与台面材料(空间没声明就不读,取缺省);规格见 conformance/store-checks.md §41)",
+   "supported": true,
+   "supported_reason": null,
    "tags": [
     "support",
     "seat-gap",

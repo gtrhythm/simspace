@@ -447,13 +447,14 @@ with open(path, "w", encoding="utf-8") as fh:
     json.dump(data, fh, ensure_ascii=False, indent=1)
 PYEOF
 expect_fail "L-11 清单⇄空间读集对账" python3 tools/validate/check_space_library_reads.py
-# ★ 它的**负向自证**也必须全绿(四种故意漂移都要被抓到)。
+restore
+# ★ 它的**负向自证**也必须全绿(四种故意漂移都要被抓到)⇒ ★ 必须在**已还原**的清单上跑
+#   (自证的第 0 步是"基准必须无漂移"⇒ 带着刚才的破坏跑 ⇒ 基准就不干净了)
 if python3 tools/validate/check_space_library_reads.py --selftest >"$WORK/l11_selftest.log" 2>&1; then
   ok "L-11 的负向自证全绿(四种漂移都被抓到)"
 else
   bad "L-11 的负向自证有失败项(见 $WORK/l11_selftest.log)"
 fi
-restore
 
 # ================================================================
 step "7 · 确认所有文件都已还原"

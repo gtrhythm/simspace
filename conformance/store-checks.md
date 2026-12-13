@@ -1755,7 +1755,7 @@ A17 的分量才足:**换掉画面质量,结论不动**。
 
 | 件 | 内容 |
 |---|---|
-| 行为函数 | `le.support_contact@1.0`(新):**成员对级** —— 读机架的 `base_z` `mass` 与台面的 `support_top_z` `load_capacity` `mu_support`;写对级的 `seat_gap` `bearing_margin` `bearing_violation` `mu_pair` |
+| 行为函数 | `le.support_contact@1.0`(新):**成员对级** —— 读机架的 `base_z` `mass` 与台面的 `support_top_z` `load_capacity` `mu_support`;**可选**读(空间没声明就不读、取缺省 ⇒ 老空间照旧能跑)机架那半的 `foot_length` `foot_edge_radius` `frame_modulus` `frame_poisson` 与台面那半的 `top_modulus` `top_poisson`;写对级的 `seat_gap` `bearing_margin` `bearing_violation` `mu_pair`,**可选**写(空间没声明就不写)`contact_force` `contact_length` `curvature_a` `curvature_b` `modulus_a` `poisson_a` `modulus_b` `poisson_b`(⇒ 交给 `le.hertz_contact` 算 Hertz 线接触) |
 | 对级属性 | `support_role`(owner = 这一对)⇒ 作用域谓词据此选中这一对 |
 | 判据 | `support_gap_ok`(间隙 ≤ 0.2 mm)· `support_load_ok`(承压**违规量** ≤ 0 N)⇒ **都复用通用的 `le.abs_criterion`**(不新造判据机制) |
 | 机检 | `check_soiling.sh` 第 4d 项:正常**成立** · 把台面顶面抬高 50 mm ⇒ **不成立** · 承重**成立** |

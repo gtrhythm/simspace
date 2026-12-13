@@ -17,16 +17,16 @@ python3 tools/model_catalog.py --validate
 #   [PASS] depends: 引用存在,无自环
 #   [PASS] 双向核对: fixtures.rs 67 条 ↔ 目录 69 条,逐条一致
 #   == validate: 0 项失败        （退出码 0）
-python3 tools/model_catalog.py --list          # 69 行 + 尾行 "== 69 条 / 共 69 条"
+python3 tools/model_catalog.py --list          # 77 行 + 尾行 "== 77 条 / 共 77 条"
 python3 tools/model_catalog.py --domain contact
 #   asm.preload / asm.contact_eval / asm.contact / asm.gap_criterion /
-#   le.support_contact(✗ 无规格) / le.hertz_contact / mech.finger_pad  —— 7 条 / 共 61 条
+#   le.support_contact / le.hertz_contact / mech.finger_pad  —— 10 条 / 共 77 条
 python3 tools/model_catalog.py --tier T1 --json
-python3 tools/model_catalog.py --unsupported   # 7 条,逐条给原因
+python3 tools/model_catalog.py --unsupported   # 10 条,逐条给原因
 python3 tools/model_catalog.py --gaps          # 11 条缺失物理原语
 python3 tools/model_catalog.py --id le.hertz_contact   # 单条 JSON 详情
 python3 tools/model_catalog.py --authority-report   # 权威覆盖率(2026-12-11 新增):按域分四桶 + 逐条列出
-#   有独立权威 9 条(13.0%) · 只有 spec 54 条 · 只有 derived 0 条 · 无出处 6 条   ⇒ 9/69
+#   有独立权威 17 条(22.1%) · 只有 spec 55 条 · 只有 derived 0 条 · 无出处 5 条   ⇒ 17/77
 python3 tools/model_catalog.py --validate --catalog <别的目录.json>   # 2026-12-11 新增:补丁自检(不碰共享文件)
 ```
 
@@ -54,10 +54,13 @@ fixtures.rs 找到（多一报红）；③ 逐条比对 kind/scope/reads/writes/
 | `tags` / `depends` | 检索标签 / 依赖的其它条目（引用存在性由 --validate 核对） | 人工（保守：只登记明确的） |
 
 **诚实口径**：`tier`/`domain`/`unit`/`tags`/`depends` 是**登记判定**不是源码事实——判定依据写在这里，
-有争议以 fixtures.rs 源码为准；`supported=false` 的 7 条：asm.aggregate_criterion（故意违约反面）、
-conf.setter_zero · conf.pair_contact（⚠ 无规格）、sub.* 三条（⚠ 无规格）、le.support_contact（规格在
-store-checks.md）。**没有条目虚填 authority**：2026-12-11 实测 **9 条**非 null（其余 60 条为 `null`）⇒
-覆盖率用 `--authority-report` 量（**9/69 = 13.0%**）；★ **"有条目" ≠ "有权威"**。
+有争议以 fixtures.rs 源码为准；`supported=false` 的 **10 条**：asm.aggregate_criterion（故意违约反面）、
+conf.setter_zero · conf.pair_contact（⚠ 无规格）、sub.* 三条（⚠ 无规格）、四条 T3 挂载点
+（框架**显式拒绝**，见 `model-library/t3-mounts.md`）。★ `le.support_contact` 的规格在
+`conformance/store-checks.md §41`（已把规格行补到与实现一致）⇒ 2026-12-13 起它**有规格且可交付**
+（`spec` 已填、`supported=true`）⇒ **不再算"无规格"**。**没有条目虚填 authority**：2026-12-13 实测
+**17 条**非 null（其余 60 条为 `null`）⇒ 覆盖率用 `--authority-report` 量（**17/77 = 22.1%**）；
+★ **"有条目" ≠ "有权威"**。
 
 ## 3 · 十一个域（10 物理域 + fixtures 反例域）与"已有什么/缺什么"
 
