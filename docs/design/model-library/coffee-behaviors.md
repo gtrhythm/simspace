@@ -122,7 +122,7 @@ grip_margin = μ · clamp_force / grip_need                           [无量纲
 | G-8 | ~~表达不出来~~ **已闭合(2026-12-12,task-52)**:新增故障注入输入位 `switch_jammed`(`kind:"input"`,ADR-0059 口径:只读、不可写、不进依赖图);实现口径与 budget.py `--jam` 同式(脱扣阻力 → 1e6 N)⇒ ⑧⑨ 两道闸运行期可触发(单测 `jammed_switch_trips_stall_protection`:卡死 ⇒ flip 0 · stall 1 · phase 3 · 残余力 0) | — | 闭合;`cs-actuate-i-limit-infeasible`(推不动)与 jam(卡死)是**两个不同**工况,都各有运行期证据 |
 | G-9 | 真实**电机特性**(力矩-转速曲线、温度、批次差) | 电机实测 | 直流机按 `τ = K_t·(I_limit − I_free·ω/ω_free)` 的线性摩擦地板算 |
 | G-10 | ~~`k_t` 不自洽~~ **已闭合(2026-12-12,task-52)**:属性 `k_t` 从空间定义**删除**(生成器 build_space.py 同步;行为从来不用它,一直用输出侧自洽值 `tau_stall_out/i_stall` = 0.458,与 `tools/budget.py` 同口径) | — | 闭合 |
-| G-11 | 立柱挠曲(PA12 打印件端部挠度 8.0 mm) | 见 MODEL.md §7 第 8 条 | 压不准波形面 ⇒ 越峰角度偏差未建模 |
+| G-11 | ★ **2026-12-13 更正**:梁挠曲链未进模型(**不是**「PA12 打印柱 8.0 mm」——那根件不在 BOM 里,是早期方案)⇒ 交付结构逐段结果见 layout-and-fixture.md §7(合计 0.23 mm/0.209°) | 见 MODEL.md §7 第 8 条 + 交付台账 A-5 | 越峰角度偏差**未建模**(数值取自布局稿手算)⇒ 方向已可判(乐观侧)+ 中支撑必须装 |
 
 ---
 
