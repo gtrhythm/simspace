@@ -38,13 +38,25 @@ import sys
 # ---------------------------------------------------------------- 定位 -------
 
 def find_root():
-    """从本文件往上找 simspace-root(不写死宿主绝对路径)。"""
+    """从本文件往上找 simspace-root(不写死宿主绝对路径)。
+
+    ★ 2026-12-04(标杆算例时发现):仓里有**两套等价的根路径视图**
+      (`/opt/simspace` 与 `/simspace-root/projects/simspace`)⇒ 只靠"往上找 env.sh"
+      会在其中一种视图下失败(实测:从 /opt/simspace 起找不到 env.sh)。
+      ⇒ 现在按 **环境变量 → 往上找 → 已知宿主路径** 三级回落,工具在哪都能跑。
+    """
+    env = os.environ.get("SIMSPACE_ROOT")
+    if env and os.path.isdir(env):
+        return env
     here = os.path.dirname(os.path.abspath(__file__))
     for _ in range(6):
         if os.path.isfile(os.path.join(here, "env.sh")):
             return here
         here = os.path.dirname(here)
-    raise RuntimeError("找不到 simspace-root(env.sh)")
+    for cand in ("/opt/simspace", "/simspace-root/projects/simspace"):
+        if os.path.isdir(cand):
+            return cand
+    raise RuntimeError("找不到 simspace-root(env.sh / SIMSPACE_ROOT / 已知宿主路径)")
 
 
 ROOT = find_root()

@@ -1,0 +1,55 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/g4_clearcoat_car_paint",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.55,
+      0.05,
+      0.05
+    ],
+    "base_color_b": [
+      0.55,
+      0.05,
+      0.05
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5,
+    "process": "车漆:深红底色 + 清漆(第二层 GGX · F0 = 0.04)",
+    "color_source": "material",
+    "clearcoat": 1.0,
+    "clearcoat_roughness": 0.12
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "checker",
+        "coords": "box",
+        "params": {
+          "density": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "g4_clearcoat_probe"
+  ],
+  "notes": [
+    "车漆:深红底色 + 清漆(第二层 GGX · F0 = 0.04)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-25",
+    "note": "G4 材质族的示例材质(新目录 · 不在迁移口径里 ⇒ 既有 18 份材质逐字节不变)"
+  }
+}

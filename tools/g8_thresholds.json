@@ -1,0 +1,55 @@
+{
+ "format": "simspace-g8-thresholds/1.0",
+ "note": "★ G8 对拍报告与 13n 分离度报告的**判据**(机检 14h 读它)。★ 阈值来自 2026-11-26 的实测(不是拍脑袋):每个场景的阈值写在**它自己的级别**下 —— L2 的场景按『与参考实现接近』的门槛卡,L1 的场景只卡『物理自洽』的门槛。",
+ "scenes": {
+  "cornell_box": {
+   "level": "L2",
+   "min_ssim": 0.5,
+   "max_pixel_diff_ratio": 0.7,
+   "max_histogram_l1": 1.0,
+   "min_energy_ratio": 0.8,
+   "max_energy_ratio": 1.25,
+   "max_rmse_linear": 0.15,
+   "max_rmse_linear_clipped": 0.15,
+   "why": "★ 实测:能量比 0.869 · ssim 0.587 · pixel_diff_ratio 0.434 · 直方图 L1 0.817 · 线性 RMSE 0.0761。★ 差距的来源是**间接光**(我们这一侧的 PT 在阴影区几乎不贡献)⇒ 门槛按『差得不多但确实有差』来卡。"
+  },
+  "car_paint_sphere": {
+   "level": "L2",
+   "min_ssim": 0.9,
+   "max_pixel_diff_ratio": 0.2,
+   "max_histogram_l1": 0.2,
+   "min_energy_ratio": 0.85,
+   "max_energy_ratio": 1.15,
+   "max_rmse_linear": 0.1,
+   "max_rmse_linear_clipped": 0.05,
+   "why": "★ 实测:能量比 0.895 · ssim 0.982 · pixel_diff_ratio 0.056 · 直方图 L1 0.026 · 线性 RMSE 0.0442(抗尖峰 0.0176)。★ 差距集中在**清漆的高光**上 ⇒ 大面积部分几乎一致 ⇒ 门槛卡得比 Cornell 盒紧。"
+  },
+  "crystal_sphere": {
+   "level": "L1",
+   "min_ssim": 0.2,
+   "max_pixel_diff_ratio": 1.0,
+   "max_histogram_l1": 2.0,
+   "min_energy_ratio": 0.4,
+   "max_energy_ratio": 1.6,
+   "max_rmse_linear": 5.0,
+   "max_rmse_linear_clipped": 1.0,
+   "why": "★ **L1 场景**:透射机制不同(我们=屏幕空间近似 · 参考=真折射)⇒ **不支持 L2 结论** ⇒ 门槛只卡『物理自洽』那一层(能量/峰值不荒唐)。"
+  }
+ },
+ "separation": {
+  "require_level": "L1",
+  "require_honest_labels": [
+   "模型分类器口径",
+   "不是人评口径",
+   "模型自洽性检查"
+  ],
+  "preference_must_be_absent": true,
+  "falsifiable_prediction": {
+   "factor": "metal_paint",
+   "metric": "material_unclear_rate",
+   "relation": "variant>baseline",
+   "why": "★ 可证伪的预测(计划 §3):『整场换成同一种金属漆 ⇒ 材料的可辨识度归零 ⇒ 说不清率上升』。★ 验不出来就撤下这个分类器在这个问项上的资格。"
+  },
+  "min_pairs": 8
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "format": "simspace-envelope-channels/1.0",
+ "note": "★ **信封的通道契约（P-D）** —— 信封**不是什么都装**：哪些通道留在信封里、哪些外置成存储、每个通道活多久、谁能剥。机检 `tools/validate/check_delivery_envelope.py`（R4–R6）按这张表核**交付形态**的信封。",
+ "discipline": [
+  "**必留**：判据记录（records）· 出处（provenance）· 状态（status/exit_code/…）· 签名（kernel_issued）⇒ 它们是『凭什么这么说』的最小集合。",
+  "**可剥**：事件流（events）· 执行顺序（execution_order）· 帧（probes.snapshots）⇒ 量大、逐步增长 ⇒ 外置成列式存储 ⇒ 信封里只留**指针**（通道名 + 条数 + 文件 + 哈希）。",
+  "**剥了必须留指针**：指针解析不到文件、或条数对不上 ⇒ 交付形态**无效** ⇒ 机检报红。",
+  "**不静默丢**：剥掉的通道不许凭空消失 ⇒ 指针里的 `count` 必须与存储里的条数一致。"
+ ],
+ "channels": {
+  "keep": {
+   "envelope_version": {
+    "kind": "scalar",
+    "why": "信封格式版本"
+   },
+   "status": {
+    "kind": "scalar",
+    "why": "运行状态(正常/无效/崩溃)"
+   },
+   "exit_code": {
+    "kind": "scalar",
+    "why": "进程退出码"
+   },
+   "space_id": {
+    "kind": "scalar",
+    "why": "空间标识"
+   },
+   "time": {
+    "kind": "scalar",
+    "why": "结束时刻"
+   },
+   "step": {
+    "kind": "scalar",
+    "why": "结束步号"
+   },
+   "error": {
+    "kind": "object|null",
+    "why": "结构化错误(有错时必在)"
+   },
+   "records": {
+    "kind": "array",
+    "why": "★ 判定四槽(结论/见证/依赖/未覆盖)"
+   },
+   "summary": {
+    "kind": "object",
+    "why": "本次运行的汇总"
+   },
+   "provenance": {
+    "kind": "object",
+    "why": "★ 出处(定义/参数/扩展身份/口径)"
+   },
+   "kernel_issued": {
+    "kind": "scalar",
+    "why": "★ 信封签名(内容变了就变)"
+   }
+  },
+  "strippable": {
+   "events": {
+    "kind": "array|pointer",
+    "store": "events/events.bin",
+    "manifest": "events/header.json",
+    "lifecycle": "逐步产生 · 一次运行结束即定格",
+    "why": "逐事件流(1.29M 条)⇒ 只留指针 + 列式存储",
+    "count_key": "event_count"
+   },
+   "execution_order": {
+    "kind": "array|pointer",
+    "store": "events/order.bin",
+    "manifest": "events/header.json",
+    "lifecycle": "逐步产生 · 一次运行结束即定格",
+    "why": "扩展调用顺序(39 万条)⇒ 与事件同一批存储",
+    "count_key": "order_count"
+   },
+   "probes.snapshots": {
+    "kind": "array|pointer",
+    "store": "frames/chunks/chunk_00000.bin",
+    "manifest": "frames/header.json",
+    "lifecycle": "逐步产生 · 一次运行结束即定格",
+    "why": "逐时刻帧(3 万帧)⇒ L1 形状的帧存储",
+    "count_key": "frame_count"
+   },
+   "probes.contacts": {
+    "kind": "object|pointer",
+    "lifecycle": "步末一次求值 ⇒ 一次运行定格",
+    "why": "接触证据(对级)· 体量小 ⇒ 默认可留在信封里"
+   },
+   "probes.ledger": {
+    "kind": "object|pointer",
+    "lifecycle": "逐步累计 · 一次运行结束即定格",
+    "why": "扩展调用台账/预算"
+   }
+  }
+ }
+}

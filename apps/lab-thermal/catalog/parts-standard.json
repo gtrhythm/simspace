@@ -1,0 +1,1071 @@
+{
+ "schema": "simspace-catalog/1.0",
+ "app": "lab-thermal",
+ "note": "★ 标准硬件条目(从其它 app 目录归位,带出处;不覆盖本台自己的条目)",
+ "items": [
+  {
+   "id": "adhesive-3m-vhb-4905",
+   "name": "3M VHB 4905 双面胶带(厚 1 mm,黑色)",
+   "category": "adhesive",
+   "vendor_model": "3M VHB 4905",
+   "key_specs": {
+    "thickness_mm": 1.0,
+    "width_mm": 12,
+    "length_mm": 300,
+    "peel_adhesion_n_per_12mm": 20,
+    "temperature_c": [
+     -40,
+     150
+    ],
+    "removable": "可撕除,残胶少(优于 300LPE)"
+   },
+   "unit_price_cny": 9,
+   "source_url": "https://www.3m.com/3M/en_US/categories/industrial-adhesives-tapes/vhb-tapes/",
+   "source_checked": "2026-11-22 · 域名被 Cloudflare 拦截(HTTP 403),未逐型号核对规格页;型号与厚度为 3M 公开系列常识",
+   "uncertainty": "high · **规格页未核对**;价格为行情推算;剥离力为 VHB 4905 的典型量级而非标称",
+   "notes": "支架底脚的可换粘接层。**注意**:3M 300LPE 系列会残胶,机器外壳上不要用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(adhesive)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "adhesive-3m-vhb-4905",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "adhesive-3m-vhb-5952",
+   "name": "3M VHB 5952 双面胶带(厚 1.2 mm,黑色,高粘)",
+   "category": "adhesive",
+   "vendor_model": "3M VHB 5952",
+   "key_specs": {
+    "thickness_mm": 1.2,
+    "width_mm": 12,
+    "length_mm": 300,
+    "removable": "可撕除"
+   },
+   "unit_price_cny": 13,
+   "source_url": "https://www.3m.com/3M/en_US/categories/industrial-adhesives-tapes/vhb-tapes/",
+   "source_checked": "2026-11-22 · Cloudflare 拦截(HTTP 403),未逐型号核对",
+   "uncertainty": "high · 同上",
+   "notes": "粘接力更强的版本;用于垂直面或有振动时的底脚",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(adhesive)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "adhesive-3m-vhb-5952",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "adhesive-loctite-243",
+   "name": "乐泰 243 螺纹锁固剂(中强度,可拆)",
+   "category": "adhesive",
+   "vendor_model": "Loctite 243",
+   "key_specs": {
+    "volume_ml": 20,
+    "strength": "中强度",
+    "removable": "可用力拆卸"
+   },
+   "unit_price_cny": 18,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 价格为行情;原厂规格页未核对",
+   "notes": "所有调好的螺钉上一点,防止振动松脱;注意**不要**让胶碰到硅胶垫(会脱粘)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(adhesive)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "adhesive-loctite-243",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "ball-stud-m6",
+   "name": "球头销 M6(带螺纹杆)",
+   "category": "joint",
+   "vendor_model": "通用件(国产 KF6 球头销)",
+   "key_specs": {
+    "thread": "M6",
+    "ball_d_mm": 10,
+    "swivel_deg": 12
+   },
+   "unit_price_cny": 5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 通用件",
+   "notes": "浮动压头与摇臂之间的连接件(替代方案 8 的球头)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "球头杆(轴承钢 + 球窝)",
+   "material_basis": "推断:由 id/类别词元(joint)匹配规则「ball-stud」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "ball-stud-m6",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "bearing-608zz",
+   "name": "深沟球轴承 608ZZ(8×22×7)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 608ZZ)",
+   "key_specs": {
+    "bore_d_mm": 8,
+    "outer_d_mm": 22,
+    "width_mm": 7,
+    "load_C_n": 1300,
+    "shield": "双面金属防尘盖"
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达(NSK 球轴承产品线)",
+   "uncertainty": "low · 尺寸与型号为行业标准;价格为国产件行情",
+   "notes": "曲柄轴/带轮轴主力轴承;ZZ 金属盖可承受侧向一点,比 2RS 便宜且不怕被压",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "bearing-608zz",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "bearing-625zz",
+   "name": "深沟球轴承 625ZZ(5×16×5)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 625ZZ)",
+   "key_specs": {
+    "bore_d_mm": 5,
+    "outer_d_mm": 16,
+    "width_mm": 5,
+    "load_C_n": 500
+   },
+   "unit_price_cny": 1.2,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 行业标准件",
+   "notes": "凸轮从动滚轮、压头导向轴常用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "bearing-625zz",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "bearing-626zz",
+   "name": "深沟球轴承 626ZZ(6×19×6)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 626ZZ)",
+   "key_specs": {
+    "bore_d_mm": 6,
+    "outer_d_mm": 19,
+    "width_mm": 6,
+    "load_C_n": 850
+   },
+   "unit_price_cny": 2.5,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 行业标准件",
+   "notes": "凸轮滚轮从动件推荐(方案 2):Ø19 轮径可把压力角压到 15° 以下",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "bearing-626zz",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "bearing-686zz",
+   "name": "深沟球轴承 686ZZ 6×13×5",
+   "category": "bearing",
+   "vendor_model": "通用件(HCH/NSK 686ZZ)",
+   "key_specs": {
+    "bore_mm": 6.0,
+    "outer_diameter_mm": 13.0,
+    "width_mm": 5.0,
+    "dynamic_load_N": 2200.0
+   },
+   "unit_price_cny": 1.2,
+   "source_url": "https://cn.misumi-ec.com/",
+   "source_checked": "2026-11-23 · 现货充足",
+   "uncertainty": "low",
+   "notes": "滑轮轴承、卷筒轴承、张紧轮轴承通用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "bearing-686zz",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "bearing-693zz",
+   "name": "深沟球轴承 693ZZ 3×8×4",
+   "category": "bearing",
+   "vendor_model": "通用件",
+   "key_specs": {
+    "bore_mm": 3.0,
+    "outer_diameter_mm": 8.0,
+    "width_mm": 4.0,
+    "dynamic_load_N": 950.0
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "https://cn.misumi-ec.com/",
+   "source_checked": "2026-11-23 · 现货充足",
+   "uncertainty": "low",
+   "notes": "万向节十字销端部支撑、恒力张紧器转轴",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "bearing-693zz",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "bearing-mr126",
+   "name": "薄壁轴承 MR126(6×13×4,MGN12 用)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 MR126 / 冲压外圈薄壁轴承)",
+   "key_specs": {
+    "bore_d_mm": 6,
+    "outer_d_mm": 13,
+    "width_mm": 4
+   },
+   "unit_price_cny": 3,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 型号为 MGN 滑块配套件,通用件",
+   "notes": "只有自己修 MGN 滑块时才需要;一般直接买成品滑块",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "bearing-mr126",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "circlip-4mm",
+   "name": "轴用弹性挡圈 Ø4 mm(外径 4 mm 轴用)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 DIN 471)",
+   "key_specs": {
+    "for_shaft_d_mm": 4,
+    "thickness_mm": 0.8,
+    "material": "65Mn"
+   },
+   "unit_price_cny": 0.5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · DIN 标准件",
+   "notes": "轴向限位",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "circlip-4mm",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "dowel-pin-4mm",
+   "name": "圆柱销 Ø4 × 20 mm(定位销,GB/T 119.1)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 45# 钢标准销)",
+   "key_specs": {
+    "diameter_mm": 4,
+    "length_mm": 20,
+    "material": "45# 钢",
+    "fit": "m6"
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 国标件",
+   "notes": "曲柄/带轮/摆臂与轴的**轴向定位**;配 E 圈或 M3 螺钉压紧",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "dowel-pin-4mm",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "heatset-insert-m3",
+   "name": "M3 热熔螺母(黄铜/不锈钢)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 M3 热熔螺母,长度 4 mm)",
+   "key_specs": {
+    "thread": "M3×0.5",
+    "length_mm": 4,
+    "outer_d_mm": 4.0
+   },
+   "unit_price_cny": 0.6,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 通用件",
+   "notes": "打印件的**可拆**连接:多次拆装不把打印件打裂",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "heatset-insert-m3",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "heatset-nut-m3",
+   "name": "热熔铜螺母 M3×0.5 长 4 mm",
+   "category": "fastener",
+   "vendor_model": "通用件(黄铜 M3 嵌件)",
+   "key_specs": {
+    "thread": "M3x0.5",
+    "length_mm": 4.0,
+    "outer_diameter_mm": 3.8,
+    "material": "黄铜"
+   },
+   "unit_price_cny": 0.6,
+   "source_url": "https://s.taobao.com/search?q=%E7%83%AD%E8%9E%8D%E9%93%9C%E8%9E%BA%E6%AF%8D+M3",
+   "source_checked": "2026-11-23 · 通用件",
+   "uncertainty": "low",
+   "notes": "打印件上的 M3 螺纹一律用嵌件,不用自攻",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "heatset-nut-m3",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "linear-bearing-lm8uu",
+   "name": "直线轴承 LM8UU(配 8 mm 光轴)",
+   "category": "bearing",
+   "vendor_model": "通用件(行业标准 LM8UU)",
+   "key_specs": {
+    "bore_d_mm": 8,
+    "outer_d_mm": 16,
+    "length_mm": 24,
+    "dynamic_load_C_n": 450,
+    "type": "开式,自润滑(聚四氟乙烯)"
+   },
+   "unit_price_cny": 4,
+   "source_url": "https://www.mcmaster.com/products/linear-bearings/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达(8 mm 直线轴承条目)",
+   "uncertainty": "low · 型号与尺寸为行业标准;价格为国产件行情",
+   "notes": "省料方案:Ø8 光杆 ×2 + LM8UU ×4 做滑块导向,比 MGN 便宜 5 倍,但侧向刚度低,只适合 2–5 N 的载荷",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "linear-bearing-lm8uu",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "screw-m2x6",
+   "name": "十字盘头螺钉 M2×6(不锈钢)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 304 不锈钢)",
+   "key_specs": {
+    "thread": "M2×0.4",
+    "length_mm": 6,
+    "head_d_mm": 3.8
+   },
+   "unit_price_cny": 0.12,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · ISO 标准件",
+   "notes": "打印件固定",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "screw-m2x6",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "screw-m3-m4-set",
+   "name": "内六角螺钉套件 M3/M4/M2 不锈钢",
+   "category": "fastener",
+   "vendor_model": "通用件(ISO 4762 A2-70)",
+   "key_specs": {
+    "M3x10": 12,
+    "M3x16": 8,
+    "M4x12": 10,
+    "M2x6": 12,
+    "material": "不锈钢 A2-70"
+   },
+   "unit_price_cny": 18.0,
+   "source_url": "https://s.taobao.com/search?q=%E5%86%85%E5%85%AD%E8%A7%92%E8%9E%8D%E4%B8%9D+%E5%A5%97%E4%BB%B6",
+   "source_checked": "2026-11-23 · 通用件",
+   "uncertainty": "low",
+   "notes": "装配扭矩表见 docs/manufacturing-plan.md §4.2",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "screw-m3-m4-set",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "screw-m3x10",
+   "name": "十字盘头螺钉 M3×10(不锈钢)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 304 不锈钢十字盘头)",
+   "key_specs": {
+    "thread": "M3×0.5",
+    "length_mm": 10,
+    "head_d_mm": 5.5,
+    "material": "304 不锈钢",
+    "grade": "A2-70"
+   },
+   "unit_price_cny": 0.15,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · ISO 标准件;价格为散件行情",
+   "notes": "打印件与铝件的常规连接;**靠近机器的一侧要用不锈钢**,避免锈迹染漆",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "screw-m3x10",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "screw-m4x12",
+   "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 304 不锈钢内六角)",
+   "key_specs": {
+    "thread": "M4×0.7",
+    "length_mm": 12,
+    "hex_socket_mm": 3
+   },
+   "unit_price_cny": 0.2,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · ISO 标准件",
+   "notes": "电机座、限位块固定",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "screw-m4x12",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "spring-arm-tension",
+   "name": "张紧弹簧 k=50 N/m 预压 2 N(臂节用)",
+   "category": "spring",
+   "vendor_model": "通用件(拉伸弹簧 d0.5/D5/L25)",
+   "key_specs": {
+    "k_N_per_m": 50.0,
+    "preload_N": 2.0,
+    "wire_d_mm": 0.5,
+    "outer_d_mm": 5.0,
+    "free_length_mm": 25.0
+   },
+   "unit_price_cny": 1.8,
+   "source_url": "https://s.taobao.com/search?q=%E5%BC%B9%E7%B0%A7+0.5mm+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7",
+   "source_checked": "2026-11-23 · 通用件;刚度按线径估",
+   "uncertainty": "medium · 刚度 ±10% ⇒ 影响臂节摩擦损耗,需实测",
+   "notes": "params.arm.tensioner={spring_k:50 N/m,preload:2 N};每节 1 个共 5 个",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "spring-arm-tension",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "spring-comp-d1-d8-n7",
+   "name": "压缩弹簧 线径 1.0 / 中径 8 / 有效圈 7(k≈2.8 N/mm)",
+   "category": "spring",
+   "vendor_model": "通用件(国产碳素弹簧钢丝 Compression Spring)",
+   "key_specs": {
+    "wire_d_mm": 1.0,
+    "mean_d_mm": 8,
+    "active_coils": 7,
+    "free_length_mm": 24,
+    "k_n_per_mm": 2.77,
+    "k_formula": "k = G·d⁴/(8·D³·n),G=79.3 GPa",
+    "material": "弹簧钢丝 SWOCH 或 65Mn"
+   },
+   "unit_price_cny": 1.5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达(米思有压缩弹簧系列)",
+   "uncertainty": "medium · **刚度 k 为公式推算**(实测会因端圈与热处理有 ±10% 偏差,必须做标定);价格为行情",
+   "notes": "**核心件**:串联动簧。预压 2 N + 机械限位压缩 2.0 mm ⇒ 开关受力上限 7.6 N。这是'碰到阻力就停'的力来源",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "spring-comp-d1-d8-n7",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "spring-comp-d1.1-d8-n7",
+   "name": "压缩弹簧 线径 1.1 / 中径 8 / 有效圈 7(k≈4.0 N/mm)",
+   "category": "spring",
+   "vendor_model": "通用件(国产 Compression Spring)",
+   "key_specs": {
+    "wire_d_mm": 1.1,
+    "mean_d_mm": 8,
+    "active_coils": 7,
+    "k_n_per_mm": 4.05,
+    "k_formula": "k = G·d⁴/(8·D³·n)"
+   },
+   "unit_price_cny": 1.8,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 同上",
+   "notes": "刚度更大的版本:同样的 2 mm 过行程能顶到 10 N,但更容易顶坏摇臂,只在摇臂操作力实测 >4 N 时用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "spring-comp-d1.1-d8-n7",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "spring-constant-force",
+   "name": "恒力弹簧(卷簧马达)预紧 2 N",
+   "category": "spring",
+   "vendor_model": "定制(国产卷簧马达厂)",
+   "key_specs": {
+    "force_N": 2.0,
+    "working_range_mm": 12.0,
+    "shaft_diameter_mm": 6.0,
+    "housing_diameter_mm": 16.0
+   },
+   "unit_price_cny": 36.0,
+   "source_url": "https://s.taobao.com/search?q=%E6%81%92%E5%8A%9B%E5%BC%B9%E7%B0%A7+%E5%8D%B7%E7%BC%B9%E9%A9%B1%E5%8A%A8%E5%99%A8",
+   "source_checked": "2026-11-23 · 定制件,需给预紧力与行程",
+   "uncertainty": "high · 恒力特性需实测标定(张力随行程漂移 ≤±10%);比弹簧+拉簧贵",
+   "notes": "★ params.hand.shaft.tensioner={type:constant_force,force:2.0,k:50.0}:消除指绳松弛 ⇒ 直接决定回差判据(≤0.6°);每指 1 个共 5 个",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "spring-constant-force",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "spring-ext-light",
+   "name": "拉簧(轻力,用于浮动压头预压,k≈0.5 N/mm)",
+   "category": "spring",
+   "vendor_model": "通用件(国产 Extension Spring)",
+   "key_specs": {
+    "wire_d_mm": 0.5,
+    "mean_d_mm": 4,
+    "k_n_per_mm": 0.4,
+    "free_length_mm": 15
+   },
+   "unit_price_cny": 2,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 刚度为推算",
+   "notes": "浮动压头必须**常贴**:拉簧给 0.5 N 预压,保证回程时压头不离开摇臂面",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "spring-ext-light",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "spring-linear-2nmm",
+   "name": "线性拉簧 k=2.0 N/mm(助力弹簧)",
+   "category": "spring",
+   "vendor_model": "定制(国产压缩弹簧厂,给 d/D/L/n)",
+   "key_specs": {
+    "k_N_per_mm": 2.0,
+    "preload_N": 20.0,
+    "stroke_mm": 40.0,
+    "max_force_N": 100.0,
+    "free_length_mm": 100.0,
+    "wire_d_mm": 1.2,
+    "max_outer_d_mm": 7.0,
+    "suggested_turns": 30
+   },
+   "unit_price_cny": 28.0,
+   "source_url": "https://s.taobao.com/search?q=%E8%87%AD%E7%BA%A5%E5%BC%B9%E7%B0%A7+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7",
+   "source_checked": "2026-11-23 · 按 d/D/n 定制;需写明刚度公差",
+   "uncertainty": "high · 刚度公差必须 ±5%,否则助力增益与判据 assist_gain_min 不符;交期 5–10 天",
+   "notes": "★ params.assist.spring_k=2000 N/m、预压 20 N、行程 40 mm ⇒ 最大 100 N;装在前臂助力壳体弹簧腔(内腔 Ø16)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "spring-linear-2nmm",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "wire-motor-24awg",
+   "name": "电机引线 24 AWG（双绞）",
+   "category": "wire",
+   "vendor_model": "24 AWG 硅胶线，双绞成对（降低共模辐射）",
+   "key_specs": {
+    "awg": 24,
+    "cross_section_mm2": 0.2,
+    "rated_current_a": {
+     "value": 5,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 2.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "★ 电机线必须**双绞且尽量短（<15 cm）**：换向尖峰的辐射强度与线长、环路面积成正比，直接影响 EMC。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "铁壳 + 铜绕组(复合)",
+   "material_basis": "推断:由 id/类别词元(wire)匹配规则「stepper|gearmotor|n20|motor(?!-driver)|servo」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "wire-motor-24awg",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "wire-signal-26awg",
+   "name": "信号线 26 AWG(编码器/传感)",
+   "category": "wire",
+   "vendor_model": "通用多芯屏蔽线",
+   "key_specs": {
+    "awg": 26,
+    "cores": 8,
+    "shield": "AL 箔",
+    "length_m": 2.0
+   },
+   "unit_price_cny": 10.0,
+   "source_url": "https://s.taobao.com/search?q=8%E6%A0%B8%E5%B0%8F%E7%B0%B8%E5%B1%8F%E8%97%90%E7%BA%BF",
+   "source_checked": "2026-11-23 · 按米推算",
+   "uncertainty": "low",
+   "notes": "5 路编码器 I2C + 霍尔 + 限位",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(wire)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "wire-signal-26awg",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "wire-silicone-24awg",
+   "name": "硅胶线 24 AWG(电机/供电)",
+   "category": "wire",
+   "vendor_model": "通用硅胶软线 24AWG",
+   "key_specs": {
+    "awg": 24,
+    "area_mm2": 0.2,
+    "voltage_V": 600.0,
+    "temp_C": "-60..180"
+   },
+   "unit_price_cny": 6.0,
+   "source_url": "https://s.taobao.com/search?q=%E7%A1%85%E8%83%B6%E7%BA%BF+24AWG",
+   "source_checked": "2026-11-23 · 按米推算",
+   "uncertainty": "low",
+   "notes": "电机线必须双绞且 <15 cm",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(wire)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/telehand/catalog",
+    "source_id": "wire-silicone-24awg",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  },
+  {
+   "id": "wire-silicone-26awg",
+   "name": "硅胶软线 26 AWG（多色，信号用）",
+   "category": "wire",
+   "vendor_model": "26 AWG 硅胶绝缘线（0.13 mm²）",
+   "key_specs": {
+    "awg": 26,
+    "cross_section_mm2": 0.13,
+    "rated_voltage_v": 600,
+    "max_current_a": {
+     "value": 3,
+     "status": "待核"
+    },
+    "temperature_rating_c": {
+     "value": 180,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 1.2,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "硅胶线耐热（咖啡机旁环境温度高）且柔软好布线。信号线用它。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(wire)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格",
+   "borrowed_from": {
+    "source_catalog": "apps/coffee-switch-actuator/catalog",
+    "source_id": "wire-silicone-26awg",
+    "note": "★ 标准件归位(同型号同厂商同规格页);采购时按原厂商页核对"
+   }
+  }
+ ]
+}

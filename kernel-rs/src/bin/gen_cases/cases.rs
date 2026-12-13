@@ -1091,6 +1091,37 @@ pub fn build_cases() -> Vec<Json> {
         1,
     ));
 
+    // ★ **读侧对账**(ADR-0061):声明读 X 却既不取值也不找槽 ⇒ 红。
+    //   写侧是**干净的**(那个扩展把声明写的都写了)⇒ 红的只可能是读侧。
+    let mut definition = minimal_definition(2, 10, 100, "full");
+    set_path(
+        &mut definition,
+        &["functions", "0", "impl"],
+        ident("conf.declared_no_read"),
+    );
+    set_path(
+        &mut definition,
+        &["functions", "0", "reads"],
+        quantities(&[("label", "member")]),
+    );
+    cases.push(case(
+        "runtime-read-not-performed",
+        "声明读 X 却既不取值也不找槽 ⇒ **读侧对账**报错(与写侧对偶)",
+        jobj! { "definition" => definition, "steps" => i(1) },
+        jobj! {
+            "exit_code" => i(2),
+            "status" => Json::from_str("invalid"),
+            "failure_codes" => strs(&["READ_NOT_PERFORMED"]),
+        },
+        Some(jobj! {
+            "invariant" => ints(&[5]),
+            "unit_tests" => strs(&[
+                "tests/test_step.py::StepTest::test_read_side_reconciliation_catches_unused_read",
+            ]),
+        }),
+        1,
+    ));
+
     let mut definition = minimal_definition(2, 10, 100, "full");
     set_path(
         &mut definition,

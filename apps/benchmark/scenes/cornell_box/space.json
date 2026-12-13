@@ -1,0 +1,217 @@
+{
+ "members": [
+  {
+   "id": "camera",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "camera",
+     "source": {
+      "id": "simspace.benchmark_scenes",
+      "version": "1.0"
+     }
+    },
+    "resolution_x_px": {
+     "dim": null,
+     "value": 320.0,
+     "source": {
+      "id": "simspace.benchmark_scenes",
+      "version": "1.0"
+     }
+    },
+    "resolution_y_px": {
+     "dim": null,
+     "value": 240.0,
+     "source": {
+      "id": "simspace.benchmark_scenes",
+      "version": "1.0"
+     }
+    },
+    "pixel_size_um": {
+     "dim": "m",
+     "value": 10.0,
+     "source": {
+      "id": "simspace.benchmark_scenes",
+      "version": "1.0"
+     }
+    },
+    "lens_focal_len": {
+     "dim": "m",
+     "value": 0.004396,
+     "source": {
+      "id": "simspace.benchmark_scenes",
+      "version": "1.0"
+     }
+    }
+   },
+   "note": "相机是成员(SP-43):内参在这里;外参(眼点/目标)由机位表或命令行给。"
+  },
+  {
+   "id": "floor",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {},
+   "note": "地板"
+  },
+  {
+   "id": "back_wall",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {},
+   "note": "后墙"
+  },
+  {
+   "id": "left_wall",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {},
+   "note": "左墙"
+  },
+  {
+   "id": "right_wall",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {},
+   "note": "右墙"
+  },
+  {
+   "id": "box_tall",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {},
+   "note": "高盒"
+  },
+  {
+   "id": "box_short",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "scene"
+   ],
+   "vars": {},
+   "attrs": {},
+   "note": "矮盒"
+  }
+ ],
+ "functions": [],
+ "attributes": [],
+ "criteria": [],
+ "settings": {
+  "frame": {
+   "name": "benchmark_scene",
+   "units": {
+    "length": "m"
+   }
+  },
+  "env_assumptions": [
+   {
+    "id": "inertial"
+   }
+  ],
+  "step_requests": [
+   {
+    "from": 0.0,
+    "to": 1.0,
+    "max_step": 0.5,
+    "reason": "静态场景:只需要一步(渲染器只取第 0 帧的静态几何)"
+   }
+  ],
+  "budget": {
+   "max_steps": 4,
+   "max_substeps": 64
+  },
+  "record_policy": {
+   "mode": "full",
+   "block_size": 16
+  },
+  "read_ledger": {
+   "max_entries": 8
+  },
+  "seed": 20261126,
+  "parallel": {
+   "units": 1
+  }
+ }
+}

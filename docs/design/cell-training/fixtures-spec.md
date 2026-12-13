@@ -1,7 +1,7 @@
 # 夹具扩展库规格（提案）—— `sub-v1`：训练结构 M0 竖切的三个夹具
 
 > **状态：提案规格** —— 本文件**不是** [`conformance/fixtures.md`](../../../conformance/fixtures.md) 的一部分。
-> 迁移到正式夹具库必须走既有登记流程（改 `fixtures.md` + 实现 + 116 用例全绿 + 快照 + 人工评审），
+> 迁移到正式夹具库必须走既有登记流程（改 `fixtures.md` + 实现 + 144 用例全绿 + 快照 + 人工评审），
 > 见 [`docs/design/cell-training-proposal.md`](../cell-training-proposal.md) §8。
 > 提案全文与设计依据见 [`README`](../cell-training-proposal.md)；本文件对齐 `conformance/fixtures.md`
 > 的 **§0 通用约定**（`sub.*` 全部 `1.0` · `inproc` · 一次调用处理整个作用域目标集 ·
@@ -149,5 +149,5 @@
 | 7 | `judge` 一次只评**一条**判据 ⇒ 四类判据要四次运行或靠 `all_pairs/all_members` 目标合并 | 验收编排 | M0 主判 `g ≤ g_max`（targets all_pairs），其余判据随 variants 批量跑出记录（`app-friction-memory-sweep` 形态） |
 
 > **迁移流程提醒**：以上 3 个夹具要进 `conformance/fixtures.md`，必须：实现 + 用例（预计 4–6 条）
-> + 快照 + 人工评审 + 116 用例全绿不红 + `docs/design/expression-matrix.md` 对账行 + 设计自检加项。
+> + 快照 + 人工评审 + 144 用例全绿不红 + `docs/design/expression-matrix.md` 对账行 + 设计自检加项。
 > 本目录文件只作为**提案规格**供那一轮直接取用。

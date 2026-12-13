@@ -1,0 +1,193 @@
+{
+  "app": "laser-engraver",
+  "device_default": {
+    "catalog_fasteners": [],
+    "note": "目录级外购标准件与整卡扭矩默认档;未按连接声明 ⇒ 不能当连接级紧固件用",
+    "torque_default": {
+      "note": "工程默认档(整卡通用),不是连接级扭矩声明",
+      "source": "manufacturing/process-cards/x_nut_seat.md",
+      "values": "M3=1.2 · M4=2.8 · M8=20 N·m"
+    }
+  },
+  "edges": [
+    {
+      "child": "axis_a",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.02
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "axis_x",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.02,
+        0.26
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "axis_y",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.105,
+        0.09,
+        0.23
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "axis_z",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.14,
+        0.0,
+        0.1
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "cal_target",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.095,
+        0.12,
+        0.02
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "camera",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.07,
+        0.0,
+        0.17
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "frame",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.72
+      ],
+      "parent": "bench",
+      "status": "undeclared"
+    },
+    {
+      "child": "head",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.14,
+        0.0,
+        0.13
+      ],
+      "parent": "axis_z",
+      "status": "undeclared"
+    },
+    {
+      "child": "projector",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.095,
+        0.03
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "workpiece",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.77
+      ],
+      "parent": "bench",
+      "status": "undeclared"
+    },
+    {
+      "child": "x_nut_seat",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.02,
+        0.16,
+        0.16
+      ],
+      "parent": "frame",
+      "status": "undeclared"
+    },
+    {
+      "child": "z_nut_seat",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.02,
+        0.16,
+        0.16
+      ],
+      "parent": "axis_z",
+      "status": "undeclared"
+    }
+  ],
+  "packing_rule": "declared 必须可核:真源文本同时出现该连接的父子成员与紧固型号;查不到 ⇒ 显式 undeclared(不许编型号/数量/扭矩)。设备级默认档单列,不冒充连接级声明。",
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/le-engraver.json",
+        "sha256": "0acaa7d1c4804711d95fa0e7fc14c0768541de5d1c5c443ea99936fbc37a86c2"
+      },
+      {
+        "path": "../../artifacts/laser-engraver/csg-tree.json",
+        "sha256": "6b725a51d0c02030015ab4e37af5c1a5829fc3a0d95ff4dfd979dbed3cbbac22"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "schema": "simspace-fasteners/1.0",
+  "summary": {
+    "declared": 0,
+    "edges_total": 12,
+    "undeclared": 12
+  }
+}

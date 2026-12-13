@@ -1,0 +1,62 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/bed",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.4,
+      0.43,
+      0.46
+    ],
+    "base_color_b": [
+      0.26,
+      0.28,
+      0.3
+    ],
+    "metallic": 0.0,
+    "roughness": 0.45,
+    "process": "喷漆钢板",
+    "color_source": "part"
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "perforated",
+        "coords": "box",
+        "params": {
+          "density": [
+            80.0,
+            80.0
+          ],
+          "hole_ratio": 0.32
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "bed"
+  ],
+  "notes": [
+    "床身工作台:冲孔排屑板(孔阵是真实的减重/排屑做法)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  },
+  "residual": {
+    "source": "asset://tex/detail_speckle",
+    "mode": "multiply",
+    "strength": 0.25,
+    "scale": 160.0,
+    "roughness_strength": 0.35,
+    "normal_strength": 0.5
+  }
+}

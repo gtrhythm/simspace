@@ -1,0 +1,55 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/g4_brushed_metal",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.85,
+      0.85,
+      0.88
+    ],
+    "base_color_b": [
+      0.7,
+      0.7,
+      0.74
+    ],
+    "metallic": 1.0,
+    "roughness": 0.25,
+    "process": "拉丝铝:金属度 1 · 各向异性 0.9(切线来自资产的 UV ⇒ 没有 UV 的面回落成各向同性)",
+    "color_source": "material",
+    "anisotropy": 0.9
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "brushed",
+        "coords": "box",
+        "params": {
+          "density": [
+            220.0,
+            220.0
+          ],
+          "scratch_density": 40
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "g4_brushed_probe"
+  ],
+  "notes": [
+    "拉丝铝:金属度 1 · 各向异性 0.9(切线来自资产的 UV ⇒ 没有 UV 的面回落成各向同性)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-25",
+    "note": "G4 材质族的示例材质(新目录 · 不在迁移口径里 ⇒ 既有 18 份材质逐字节不变)"
+  }
+}

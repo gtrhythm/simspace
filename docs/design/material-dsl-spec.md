@@ -331,11 +331,18 @@ for layer in structure.layers (固定顺序):
 | `metallic` | f64 | 0 | 0…1 —— ★ **已被 `--shading pbr` 消费**(金属度 ⇒ 漫反射减少 + 基色当 F0) |
 | `roughness` | f64 | 0.5 | 0…1 —— ★ **已被 `--shading pbr` 消费**(GGX 的 α = roughness²) |
 | `normal_strength` | f64 | 1 | 法线扰动强度 |
-| `anisotropy` | f64 | 0 | 各向异性强度（拉丝面的高光拉伸）—— ★ **已声明但尚未被渲染**(PBR-lite 还没有各向异性高光) |
-| `anisotropy_dir` | vec3 | ⊥ | 各向异性方向（缺省 = 该层的 `direction`） |
-| `ior` | f64 | 1.45 | 折射率（仅影响透射材质） |
+| `anisotropy` | f64 | 0 | 各向异性强度（拉丝面的高光拉伸）—— ★ **G4 已接上渲染器**(各向异性 GGX;需要**切线**⇒ 没有 UV 的面回落成各向同性) |
+| `anisotropy_dir` | vec3 | ⊥ | 各向异性方向（世界坐标的单位向量）—— ★ **G4 已接上**:给了就用它当各向异性轴;没给 ⇒ 用**资产 UV 的切线** |
+| `anisotropy_rotation` | f64 | 0 | 各向异性方向在**切空间**里绕法线的旋转角（弧度） |
+| `ior` | f64 | 1.45 | 折射率 —— ★ **G4 已接上**(透射材质的 `F0 = ((ior−1)/(ior+1))²`;必须 ≥ 1) |
+| `transmission` | f64 | 0 | 透射比例 0…1 —— ★ **G4 新增**(0 = 不透射;1 = 全透射/玻璃) |
+| `clearcoat` | f64 | 0 | 清漆强度 0…1 —— ★ **G4 新增**(第二层 GGX;车漆/塑料) |
+| `clearcoat_roughness` | f64 | 0.08 | 清漆的粗糙度 0.04…1 —— ★ **G4 新增** |
+| `sss` | f64 | 0 | 次表面强度 0…1 —— ★ **G4 新增**(★ **近似**:屏幕空间扩散,不是真 BSSRDF) |
+| `sss_radius` | f64 | 0.01 | 次表面的扩散半径（米;> 0）—— ★ **G4 新增** |
+| `absorption` | [f64;3] | ⊥ | 体积吸收系数 σ_a（RGB,1/m;每个 ≥ 0）—— ★ **G4 新增**(均质介质的 Beer 定律) |
 | `ao` | f64 | 1 | 烘焙式环境光遮蔽乘子 |
-| `emissive` | [f64;3] | ⊥ | 自发光（**永远是 `decorative`**） |
+| `emissive` | [f64;3] | ⊥ | 自发光（**永远是 `decorative`**）—— ★ **G2 已接上渲染器**:三个 **≥ 0 且有限**的数 = **辐亮度**(可 > 1)⇒ 该件变成**真实面光源**(面积光)⇒ 路径追踪对它做**显式采样 + MIS 加权**;缺省 = 不发光 |
 
 ### 6.2 纪律
 
@@ -345,6 +352,44 @@ for layer in structure.layers (固定顺序):
 | `metallic=1` 的材质 **不得**暗示任何物理属性 | 引擎文档 E3：画面暗示"这是金属" ⇒ 下游可能推断导热/电阻，而框架里**没有这个量** ⇒ 必须 `decorative` |
 | 任何 `base` 参数**不得**进入判定记录 | SP-42 / B-2 |
 | `emissive` 永远是 `decorative` | 自发光是纯观感 |
+| ★ **`base` 段的键必须全在词汇表里**(L12) | 与图案参数表(L2)同一条纪律:"多一个键就报错"—— 不许静默丢掉渲染器不认识的字段 |
+| ★ **表面层参数的值域有牙**(L13) | `transmission = 5` 这种越界必须在**校验期**被拒(不许渲出一张坏图) |
+
+### 6.2b ★ `emissive` 的渲染侧口径(G2)
+
+| 项 | 口径 |
+|---|---|
+| 取值 | 三个 **≥ 0 且有限**的数 = **辐亮度**(RGB);不是 0…1 的颜色(颜色会给出"很暗的灯") |
+| 缺省 | 字段缺省 ⇒ **不发光**(旧行为逐字节不变) |
+| 谁消费 | `renderkit/src/pt.rs` 的路径追踪:该件的三角面成为**发光面** ⇒ 面积光**显式采样(NEE)+ BRDF 采样的 MIS 加权** |
+| 分组 | **一个件 = 一个光源组**(MIS 的光源侧密度用"总面积" ⇒ 按三角面当光源会让方差爆炸) |
+| 校验 | `material_dsl validate` 报 `PARAM_OUT_OF_RANGE`(`$.base.emissive`);形态错/负数/非数 ⇒ **拒收不产出** |
+| 边界 | **双面发光**(两侧都发光);**不参与光栅化的直接光**(件本身仍按漆色画);只影响**间接光与面积光直接项** |
+
+★ 本轮**没有新增词汇**:`emissive` 早就在 §6.1 的表面层词汇表里 ⇒ 只是把它接上渲染器。
+
+### 6.2c ★ **G4 的材质族:渲染侧口径**(2026-11-25)
+
+> **推导**见 [`material-family-energy.md`](./material-family-energy.md)(能量账的公式 → 符号 → 判据)。
+
+| 字段 | 缺省 | 谁消费 | 语义与边界 |
+|---|---|---|---|
+| `transmission` | 0 | `shade.rs::shade_pbr` + `obs.rs::apply_refraction_to_frame` | 透射比例;**透射材质没有漫反射**;折射(IOR)+ 菲涅耳反射;透射项由**屏幕空间折射**补上(玻璃后面看到的东西)⇒ 需要一遍"不画透射件"的**背景帧** |
+| `ior` | 1.5 | 同上 | 折射率(≥ 1);`F0 = ((ior−1)/(ior+1))²`;**全反射** ⇒ 只剩反射 |
+| `clearcoat` | 0 | `shade.rs::shade_pbr` | 第二层 GGX(`F0 = 0.04`);底层按 `(1 − F_cc)` 缩 ⇒ 能量不重复算 |
+| `clearcoat_roughness` | 0.08 | 同上 | 清漆的粗糙度(0.04…1) |
+| `anisotropy` | 0 | 同上 + `obs.rs::triangle_tangent` | 各向异性 GGX(`α_x = α(1+a)`、`α_y = α(1−a)`);**需要切线**:资产给了 UV ⇒ 由 UV 解出切线;没给 ⇒ **回落成各向同性** |
+| `anisotropy_dir` | ⊥ | 同上 | 各向异性轴的世界坐标方向(单位向量);给了就用它,没给用 UV 切线 |
+| `anisotropy_rotation` | 0 | 同上 | 在切空间里绕法线转的角(弧度) |
+| `sss` | 0 | `obs.rs::apply_sss_to_frame` | ★ **近似**:屏幕空间扩散(把邻域的颜色混进来);**不是真 BSSRDF**;变化集中在轮廓 ⇒ 读起来像"边缘透光" |
+| `sss_radius` | 0.01 | 同上 | 扩散半径(米)⇒ 换算成像素(按每像素多少米) |
+| `absorption` | ⊥ | `obs.rs::apply_refraction_to_frame` | 介质内路程上的 Beer–Lambert 吸收(`exp(−σ_a·d)`)⇒ 染色玻璃 |
+
+★ **场景级**的体积吸收(`--volume-absorption r,g,b`)是**旋钮**不是材质字段
+  (它描述的是**场景里的大气**,不是某个件)⇒ 沿视线衰减 ⇒ 空气透视 / 雾。
+
+★ **缺省即不变**:以上每个字段的缺省都是"关" ⇒ 既有 18 份材质**一个字节都不变**
+  (机检 14d 的"证据轨不变"那条**结构性地**核对这一点)。
 
 ### 6.3 现有仓库的对应
 
@@ -425,13 +470,19 @@ for layer in structure.layers (固定顺序):
 | `source` | **资产 id 字符串**（如 `asset://tex/detail_brushed`）—— 与资产清单的 `asset_id` 同一套键；**必须能对账** |
 | `mode` | `overlay` / `multiply` / `add`（`replace` 暂未实现） |
 | `strength` | 0…1（**细节图的中灰 = 中性** ⇒ 强度 0 时完全不改基色） |
-| `scale` | 贴图密度（每米多少格）；配合**盒投影**采样（不需要 UV） |
+| `scale` | 贴图密度（每米多少格）；配合**盒投影**采样（**不需要 UV**）⇒ ★ **G3:资产给了 UV 时 `scale` 不参与**(UV 自己带尺度) |
 | `roughness_strength` | 细节图的**粗糙度**通道的调制强度（0…1；缺省 0 ⇒ 不扰动） |
+| `metallic_strength` | 细节图的**金属度**通道的调制强度（0…1；缺省 0 ⇒ 不扰动。**2026-11-24 落地**：`simspace-tex/1.0` 新增第四通道 `metallic`，128 = 中性 ⇒ 金属/粗糙工作流闭环） |
 | `normal_strength` | 细节图的**法线**通道的扰动强度（0…2；缺省 0 ⇒ 不扰动） |
+
+> ★ **G3(2026-11-25):贴图格式新增第五个通道 `height`** —— **专用高度图**(`128` = 中性 = 零位移),
+> 只给 `--displace` 用(**不参与混色**);**没有它的老贴图回落成 albedo 亮度代理**(逐字节不变)。
+> ★ 贴图的**段序固定**:`albedo | roughness | metallic | normal | height` ⇒ 加 `height` 只在**末尾**追加 ⇒ 老贴图字节不受影响。
+> ★ **DSL 词汇表没有新增字段**(`height` 是**贴图格式**的事,不是材质的事)⇒ 封闭词汇表不受影响。
 
 > ★ **实现与初稿的差异（2026-11-21，已落）**：
 > `source` 从"对象（id+version）"改成**资产 id 字符串**（与资产清单的 `asset_id` 同一套键 ⇒ 解析规则只有一条）；
-> `coords` / `channel` 两栏**暂未实现**（当前只有 albedo + 盒投影）⇒ **不用假装支持**；
+> `coords` / `channel` 两栏**暂未实现**（★ **G3:UV 坐标由**网格资产**决定,不由材质决定** —— 材质只说"用哪张图、怎么混")⇒ **不用假装支持**；
 > `license` 不在材质里写（**许可由资产清单统一管**，材质只引用 id ⇒ 不会两处写、不会打架）。
 
 ### 8.0 ★ 实现现状（2026-11-21）
@@ -443,11 +494,11 @@ for layer in structure.layers (固定顺序):
 | lint（`residual` 段） | ✅ L11：`source` 必填 · `mode` ∈ {multiply, overlay, add} · `strength` ∈ 0…1 |
 | 混合方式 | ✅ `multiply` / `overlay` / `add`；**中灰 = 中性** |
 | 细节贴图生成器 | ✅ `tools/gen_detail_texture.py`（程序化 · 可复现 · 零许可） |
-| 贴图**三通道** | ✅ `albedo` / `roughness` / `normal`（切空间法线）；贴图格式 `simspace-tex/1.0` 的头里声明 `channels`，体按 `albedo → roughness → normal` 排 |
-| 渲染应用 | ✅ 混色 · 粗糙度调制 · **盒投影切线基**下的法线扰动（只改颜色/粗糙度 ⇒ 掩码不动） |
+| 贴图**五通道**(G3) | ✅ `albedo` / `roughness` / `metallic` / `normal`（切空间法线）/ ★ **`height`**（专用高度图 · 128 = 中性 = 零位移）；贴图格式 `simspace-tex/1.0` 的头里声明 `channels`，体按 `albedo → roughness → metallic → normal → height` 排（后三个可选，缺省无；128 = 中性。**2026-11-24 落 metallic · 2026-11-25 落 height**） |
+| **UV 映射**(G3) | ✅ 网格资产可选 `uvs[]`(+ `triangle_uvs[]`)⇒ 细节层按**插值 UV** 采样（真映射）；**没有 ⇒ 盒投影回落**（逐字节不变） |
+| **各向异性过滤**(G3) | ✅ `--tex-filter aniso` ⇒ mip 层由足迹**短轴**定 + 沿**长轴**多抽样（导数是**解析梯度** ⇒ 线程数不改结果） |
+| 渲染应用 | ✅ 混色 · 粗糙度调制 · **金属度调制**（`metallic_strength`，缺省 0 ⇒ 不动）· **盒投影切线基**下的法线扰动（只改颜色/粗糙度/金属度 ⇒ 掩码不动） |
 | **mip / LOD** | ✅ 加载时生成 mip 金字塔；渲染时按"每像素覆盖多少纹素"选层 ⇒ 远处不再"沙沙响" |
-| 贴图**三通道** | ✅ `albedo` / `roughness` / `normal`（切空间法线）；贴图格式 `simspace-tex/1.0` 的头里声明 `channels`，体按 `albedo → roughness → normal` 排 |
-| 渲染应用 | ✅ 混色 · 粗糙度调制 · **盒投影切线基**下的法线扰动（只改颜色/粗糙度 ⇒ 掩码不动） |
 | 生效条件 | ✅ **独立于结构层**：材质声明了 `residual` ⇒ 即便程序化图案是"无"也走材质路径（基色取**件的基色** ⇒ 与旧路径逐字节一致） |
 | 贴图体积 | ✅ **二进制**（一行 JSON 头 + 裸 RGB）：256×256 从 900 KB → **192 KB** |
 
@@ -563,6 +614,8 @@ for layer in structure.layers (固定顺序):
 | L8 | `residual`/`env_reflect` 引用能在资产清单里查到 | `UNRESOLVED_ASSET_REF` |
 | L9 | 自证断言成立 | `ASSERTION_FAILED` |
 | L10 | `provenance` 完整（`model_generated` ⇒ 有 `generator`） | `PROVENANCE_INCOMPLETE` |
+| **L12** | ★ **G4**:`base` 段的键在**表面层封闭词汇表**里（多一个键就报错） | `UNKNOWN_PARAM` |
+| **L13** | ★ **G4**:表面层参数的**值域**（`transmission`/`clearcoat`/`anisotropy`/`sss` ∈ 0…1;`ior` ≥ 1;`clearcoat_roughness` ∈ 0.04…1;`sss_radius` > 0;`absorption` = 三个 ≥ 0 的数） | `PARAM_OUT_OF_RANGE` |
 
 > **L2 的严格性很重要**：参数表**封闭**（不多不少）意味着模型生成的材质不会"塞一个渲染器不认识的参数然后被静默忽略"——那正是"静默丢弃 = 撒谎"（§14）。
 
@@ -631,6 +684,7 @@ for layer in structure.layers (固定顺序):
 | 材质**定义**（跨应用可复用的库） | `apps/<app>/materials/` 或独立 `assets/materials/` | 由人拍板 |
 | 烘焙产物 | **不进 git**（走资产清单 + 获取脚本） | 体积 |
 | 引用键 | `material_ref` = 材质 `id` = 清单里的 `asset_id`（**三者字面相等**） | 路径是实现细节；键才是契约（与资产清单文档 §7.2 一致） |
+| ★ **G4 的新材质** | `apps/laser-engraver/materials-g4/*.material.json`（**新目录**） | ★ **不放进 `materials/`** —— 那个目录的每个文件都必须能由 `tools/migrate_materials_to_dsl.py`（映射表 + 工艺表）**逐字节复现**（`check_material_dsl.sh` 第 3b 条守着）⇒ 手写的新材质放进去会让"迁移可复现"变红 ⇒ 新目录 + 资产清单登记（45 → 50 条） |
 
 > **注意（与资产清单对齐）**：`material_ref` **不是路径**，而是**资产层键**，且必须与资产清单里的 `asset_id` **字面相等**（形状 `asset://<ns>/<name>`）——与 FHC-1 的 `geometry_ref`（`glb://machine#column_left` 那种带命名空间的 URI）同一种风格。**不允许渲染器按名字查表兜底**（那是"私藏参数"，I6）。详见 [`asset-sources-and-license-manifest.md`](./asset-sources-and-license-manifest.md) §7.2。
 

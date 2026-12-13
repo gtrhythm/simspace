@@ -1,0 +1,13 @@
+{
+  "_note": "生产包 §3 方案 B:m0.8→m1.0,z12/60 不变,变位 x₁=+0.3 / x₂=−0.3(xΣ=0 ⇒ 中心距不变)。换『尺寸』变体 —— 齿廓产物必须随之变(验收②)。",
+  "gear_module@member:motor_pinion_z12": 0.001,
+  "gear_module@member:driven_gear_z60": 0.001,
+  "gear_profile_shift@member:motor_pinion_z12": 0.3,
+  "gear_profile_shift@member:driven_gear_z60": -0.3,
+  "_note_geometry": "齿顶圆变大:小齿轮 d_a=11.2→14.6 mm,大齿轮 49.6→61.4 mm;几何随覆盖带走(与 large-500 同一模式:geom_size_* 由变体覆盖),投影器按『空间+变体』计算并逐项对账。",
+  "geom_size_x@member:motor_pinion_z12": 0.0146,
+  "geom_size_y@member:motor_pinion_z12": 0.0146,
+  "geom_size_x@member:driven_gear_z60": 0.0614,
+  "geom_size_y@member:driven_gear_z60": 0.0614,
+  "_note_clearance": "包装复核(生产包 §3.1):大齿轮齿顶 ⌀61.4 ⇒ 壳体内腔宽 70 → ≥ 80(壳体覆盖不在本变体,记入报告缺陷)。"
+}

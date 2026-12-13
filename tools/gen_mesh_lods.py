@@ -62,8 +62,10 @@ def main() -> int:
 
     doc = json.load(open(args.mesh))
     if "lods" in doc:
-        print(f"{args.mesh}:已有 lods[] ⇒ 跳过(先手工删掉再生成)")
-        return 1
+        # ★ **幂等**：已有 lods[] ⇒ **重算一遍**（不是拒绝）。
+        #   理由：它在派生链里是"网格重生成之后"的一步 ⇒ 网格会被反复重写 ⇒
+        #   这一步必须能反复跑 ⇒ 旧行为（跳过并返回 1）会让派生链**必然红**。
+        print(f"{args.mesh}:已有 lods[] ⇒ 按当前主网格重算(幂等)")
     vertices = doc["vertices"]
     triangles = [tuple(t) for t in doc["triangles"]]
     base_cells = max(4, int(len(vertices) ** (1 / 3)) * 4)
@@ -86,11 +88,13 @@ def main() -> int:
     doc["lods"] = [
         {"vertices": lod["vertices"], "triangles": lod["triangles"]} for lod in lods
     ]
-    doc["provenance"]["note"] = (
-        doc["provenance"].get("note", "") + " · LOD 链由 tools/gen_mesh_lods.py 生成(网格聚类;法线段不带 ⇒ LOD 用面法线)"
-    )
+    # ★ **幂等 ⇒ 字节稳定**：旧写法把说明**追加**在末尾 ⇒ 每跑一次就长一次 ⇒ 资产字节必漂
+    #   ⇒ 派生链不收敛（实测 A4「重生成字节漂移」就是这么来的）。⇒ 改为**去掉历史后缀再定值**。
+    _suffix = " · LOD 链由 tools/gen_mesh_lods.py 生成(网格聚类;法线段不带 ⇒ LOD 用面法线)"
+    _base = doc["provenance"].get("note", "").split(" · LOD 链由 tools/gen_mesh_lods.py 生成")[0].strip()
+    doc["provenance"]["note"] = _base + _suffix
     with open(args.mesh, "w") as fh:
-        json.dump(doc, fh, ensure_ascii=False, indent=1)
+        json.dump(doc, fh, ensure_ascii=False, indent=1, sort_keys=True)
     digest = hashlib.sha256(open(args.mesh, "rb").read()).hexdigest()
     print(
         f"写了 {args.mesh}:lods {len(lods)} 级 · sha256:{digest[:16]}…"

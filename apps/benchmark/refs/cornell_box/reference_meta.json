@@ -1,0 +1,239 @@
+{
+ "renderer": "mitsuba",
+ "mitsuba_version": "3.9.1",
+ "variant": "scalar_rgb",
+ "scene": "cornell_box",
+ "spp": 256,
+ "max_depth": 6,
+ "width": 320,
+ "height": 240,
+ "fov_x_deg": 39.99969731752769,
+ "focal_px": 439.6,
+ "eye": [
+  0.0,
+  -1.05,
+  0.12
+ ],
+ "target": [
+  0.0,
+  0.0,
+  -0.03
+ ],
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "exposure": 4.0,
+ "light_override": {
+  "direction": "0.3980148760839957,-0.5970223141259935,0.6965260331469924",
+  "irradiance": 1.0,
+  "note": "★ 覆盖项为空 ⇒ 用视觉映射表声明的光向/强度;非空 ⇒ 用**我们这一侧实际用的**光向/辐照度(声明-消费缺口的对齐办法)"
+ },
+ "parts": [
+  {
+   "part_id": "floor",
+   "center": [
+    0.0,
+    0.0,
+    -0.51
+   ],
+   "size": [
+    1.04,
+    1.04,
+    0.02
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "base_color_b": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "Cornell 盒白墙:朗伯白 · 粗糙度 0.9(镜面瓣关 ⇒ 纯漫反射)",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "back_wall",
+   "center": [
+    0.0,
+    0.51,
+    0.0
+   ],
+   "size": [
+    1.04,
+    0.02,
+    1.0
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.12,
+     0.45,
+     0.15
+    ],
+    "base_color_b": [
+     0.12,
+     0.45,
+     0.15
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "Cornell 盒绿墙:朗伯绿 · 粗糙度 0.9",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "left_wall",
+   "center": [
+    -0.51,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.02,
+    1.0,
+    1.0
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.65,
+     0.05,
+     0.05
+    ],
+    "base_color_b": [
+     0.65,
+     0.05,
+     0.05
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "Cornell 盒红墙:朗伯红 · 粗糙度 0.9",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "right_wall",
+   "center": [
+    0.51,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.02,
+    1.0,
+    1.0
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "base_color_b": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "Cornell 盒白墙:朗伯白 · 粗糙度 0.9(镜面瓣关 ⇒ 纯漫反射)",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "box_tall",
+   "center": [
+    -0.2,
+    -0.15,
+    -0.325
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.35
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "base_color_b": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "Cornell 盒白墙:朗伯白 · 粗糙度 0.9(镜面瓣关 ⇒ 纯漫反射)",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "box_short",
+   "center": [
+    0.2,
+    0.15,
+    -0.4
+   ],
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "base_color_b": [
+     0.73,
+     0.73,
+     0.73
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "Cornell 盒白墙:朗伯白 · 粗糙度 0.9(镜面瓣关 ⇒ 纯漫反射)",
+    "color_source": "material"
+   }
+  }
+ ],
+ "lights": [
+  {
+   "id": "key",
+   "kind": "directional",
+   "direction": [
+    0.25,
+    -0.55,
+    0.8
+   ],
+   "irradiance": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "note": "★ 观测侧产物:由 mitsuba 3.9.1 生成(BSD-3-Clause)。几何/材质/光/相机全部读自我们这一侧的场景文件 ⇒ 等价性由构造保证。"
+}

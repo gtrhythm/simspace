@@ -65,6 +65,22 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/rack.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -142,6 +158,38 @@
      "value": 0.3,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/power.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.12,
+       0.075,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }
@@ -227,6 +275,38 @@
      "value": 0.08,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/fan.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.45,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }
@@ -347,6 +427,38 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/exhaust_fan.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.6,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -422,6 +534,38 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/heater.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.8,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -495,6 +639,38 @@
      "value": 0.07,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/chiller.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.95,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }
@@ -669,6 +845,38 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_01_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.45,
+       0.1,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -734,6 +942,38 @@
      "value": 0.03,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_01_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_01",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.2,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }
@@ -908,6 +1148,38 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_02_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.7,
+       0.1,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -973,6 +1245,38 @@
      "value": 0.03,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_02_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_02",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.2,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }
@@ -1147,6 +1451,38 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_03_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.97,
+       0.1,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1212,6 +1548,38 @@
      "value": 0.03,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_03_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_03",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.2,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }
@@ -1364,6 +1732,38 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_04_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.2,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1429,6 +1829,178 @@
      "value": 0.03,
      "source": {
       "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_04_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_04",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.15,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   }
+  },
+  {
+   "id": "camera",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "camera",
+    "sensor"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "camera",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "resolution_x_px": {
+     "dim": null,
+     "value": 1600.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "resolution_y_px": {
+     "dim": null,
+     "value": 1200.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "pixel_size_um": {
+     "dim": null,
+     "value": 2.2,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "lens_focal_len": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "work_distance": {
+     "dim": "m",
+     "value": 1.5,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "相机本体 40×30×20 mm(工程估算);焦距 12 mm、工作距离 1.5 m(观察实验台全景);与行程无关。",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.35,
+       0.85,
+       1.55
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.attach-tree-v1",
       "version": "1.0"
      }
     }

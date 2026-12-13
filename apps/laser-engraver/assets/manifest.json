@@ -1,0 +1,970 @@
+{
+  "format": "simspace-asset-manifest/1.0",
+  "app": "laser-engraver",
+  "root": "..",
+  "created": "2026-11-21",
+  "policy": {
+    "license_allowlist": [
+      "CC0-1.0",
+      "MIT",
+      "Apache-2.0",
+      "BSD-3-Clause",
+      "CC-BY-4.0"
+    ],
+    "bytes_in_repo": "本清单里的资产都是仓库内自产的(程序化生成)⇒ 字节在仓库里;将来下载的资产默认**不进仓库**,由获取脚本 + lockfile 管",
+    "evidence_allowed": "能不能进证据轨(可反查 + 可复现)",
+    "display_allowed": "能不能进展示轨(只影响观感)"
+  },
+  "assets": [
+    {
+      "asset_id": "asset://mesh/bed",
+      "kind": "geometry",
+      "path": "assets/meshes/bed.mesh.json",
+      "sha256": "sha256:8fcdd0341030f3319fa642b06990674d07a79472bc6d8be6cad65b4459cee7e3",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/bench",
+      "kind": "geometry",
+      "path": "assets/meshes/bench.mesh.json",
+      "sha256": "sha256:77fb55d079a641a659fd46a67ce59dd5cddf29ab17f01e1788f8fc3a355df0a6",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/cal_target",
+      "kind": "geometry",
+      "path": "assets/meshes/cal_target.mesh.json",
+      "sha256": "sha256:28a68db6ba451dae1b90e84d243d32f0d554141b43634060f476463b1b8ae907",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/camera",
+      "kind": "geometry",
+      "path": "assets/meshes/camera.mesh.json",
+      "sha256": "sha256:622b35f85f3c342cbc7691e3d625f634e55d9be07ada3d1efc992bf7afaf5bf8",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/column_left",
+      "kind": "geometry",
+      "path": "assets/meshes/column_left.mesh.json",
+      "sha256": "sha256:20c839954288ddc0b4df2196b26dc352d8cb0a22b47cbaa8e9eaa530218ce9b6",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/column_right",
+      "kind": "geometry",
+      "path": "assets/meshes/column_right.mesh.json",
+      "sha256": "sha256:3e2d0eafbd8ce71bcc290ec6f31fc228ce183b58acbe802168494f91a53428a0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/laser_head",
+      "kind": "geometry",
+      "path": "assets/meshes/laser_head.mesh.json",
+      "sha256": "sha256:fdfb157b8ec1457e97554ff0cfe9e45038d42c6367267df61f05be08b0578985",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/projector",
+      "kind": "geometry",
+      "path": "assets/meshes/projector.mesh.json",
+      "sha256": "sha256:5405c47ab002c7666aa7f4a3acb364fc81d1af13476a04141e71d1c659171596",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/rotary_table",
+      "kind": "geometry",
+      "path": "assets/meshes/rotary_table.mesh.json",
+      "sha256": "sha256:9f5d873f11eadb16b074e5976c8864b51987b903824543d0b504f1d8828b302d",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/studio_floor",
+      "kind": "geometry",
+      "path": "assets/meshes/studio_floor.mesh.json",
+      "sha256": "sha256:9473c589625126ed5d0b0cc7883c822d6cd7832276ea94596cef61d2c1796255",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/uv_probe",
+      "kind": "geometry",
+      "path": "assets/meshes/uv_probe.mesh.json",
+      "sha256": "sha256:c57a65272ba3409f715eeeb2051b8d5c4ab5c909800e07eb52e97a6d9d880702",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-25",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/workpiece",
+      "kind": "geometry",
+      "path": "assets/meshes/workpiece.mesh.json",
+      "sha256": "sha256:c0fc510c7be6403c341de9c76845a96cd262463bdfce403271b059d5a9fd3cf5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/x_beam",
+      "kind": "geometry",
+      "path": "assets/meshes/x_beam.mesh.json",
+      "sha256": "sha256:9f28dc00942b23edbe55aa85cb092426f818ca6a782b7d53e05088796c40acb1",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "gltf",
+        "version": "2.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-22",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/x_nut_seat",
+      "kind": "geometry",
+      "path": "assets/meshes/x_nut_seat.mesh.json",
+      "sha256": "sha256:8b9235a49787b293f4a5efbb5a254b114ec75154c6e9d51a8180f12920d68a97",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/x_rail_a",
+      "kind": "geometry",
+      "path": "assets/meshes/x_rail_a.mesh.json",
+      "sha256": "sha256:0175de4c0ab8df067f62d895ff3a25f96e3276fa79e6909817d49fd75516d1a7",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/x_rail_b",
+      "kind": "geometry",
+      "path": "assets/meshes/x_rail_b.mesh.json",
+      "sha256": "sha256:e8b081258d58d618178f9e4b1f28a3f6d19bec8e11199e40342fb987ab60f755",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/x_screw",
+      "kind": "geometry",
+      "path": "assets/meshes/x_screw.mesh.json",
+      "sha256": "sha256:7615db5a9ae27b369c450f97653a15cc1990106400091e0d83b2cfec03bdb135",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/y_rail_left",
+      "kind": "geometry",
+      "path": "assets/meshes/y_rail_left.mesh.json",
+      "sha256": "sha256:1e0c7006b8d5042e75699cdaac951678fd92f7ba5ab46fbca8f821c06efc9ffe",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/y_rail_right",
+      "kind": "geometry",
+      "path": "assets/meshes/y_rail_right.mesh.json",
+      "sha256": "sha256:94b38a09a2b68c252bb34c195a753ea82382e0e9e33cf0109750fb4edb342a50",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/y_screw",
+      "kind": "geometry",
+      "path": "assets/meshes/y_screw.mesh.json",
+      "sha256": "sha256:c8e65ef5a9d223de715218b331c5b4e02d227802cc7032f6d997b3773efdb7a0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/z_carriage",
+      "kind": "geometry",
+      "path": "assets/meshes/z_carriage.mesh.json",
+      "sha256": "sha256:5466cefa38b6f43be837df375febf2bfa923ca1de759606800ccf2aeae8a937a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/z_mast",
+      "kind": "geometry",
+      "path": "assets/meshes/z_mast.mesh.json",
+      "sha256": "sha256:3a15b4884c292184594ace66f6b34bfd783c0cf96506b3ca1bc98b480d351b53",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/z_nut_seat",
+      "kind": "geometry",
+      "path": "assets/meshes/z_nut_seat.mesh.json",
+      "sha256": "sha256:481055601af1bd451401bb9a274e7e55cc9dbd849c763a8e8f646c3acb0660a7",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/z_screw",
+      "kind": "geometry",
+      "path": "assets/meshes/z_screw.mesh.json",
+      "sha256": "sha256:71e7000ef656d7bcce3b2dae3cd4527dd2ed7c44566a3c41b3df4b9f23f18816",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mat/bed",
+      "kind": "material",
+      "path": "materials/bed.material.json",
+      "sha256": "sha256:98b855260fc59bb86a3fb8c4d4a184261b4a9912dd13bb63643712ed779c4dbf",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/bench",
+      "kind": "material",
+      "path": "materials/bench.material.json",
+      "sha256": "sha256:8d39ed677d929ece25acac05465fb7fc43d13acd7277631d35fd37e835a439ed",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/cal_target",
+      "kind": "material",
+      "path": "materials/cal_target.material.json",
+      "sha256": "sha256:b8bd25cf02eb9b9ab2bf3652b5a9e49bffb21456198af0fd2e0a4aee18d3fab5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/camera",
+      "kind": "material",
+      "path": "materials/camera.material.json",
+      "sha256": "sha256:8e3a36ad0894625803f1e0d84e083e5221e49309e7d7925fc783f11d500c295a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/column_left",
+      "kind": "material",
+      "path": "materials/column_left.material.json",
+      "sha256": "sha256:ded18287734fd09c0001710e2e9790969105c0eed22c0020c06993c3672a43f4",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/column_right",
+      "kind": "material",
+      "path": "materials/column_right.material.json",
+      "sha256": "sha256:e6f02a0a009185dc42cfa52d0a0972d2a71e6a07f91811134a8826bc03b7f0dc",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/laser_head",
+      "kind": "material",
+      "path": "materials/laser_head.material.json",
+      "sha256": "sha256:dc9b6334a849f2aa3288184f45cabf684fa47e412cfed2b3b90f4f02f66fefb8",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/projector",
+      "kind": "material",
+      "path": "materials/projector.material.json",
+      "sha256": "sha256:1593de5c4d8bae6785d0eba887be9979937aab06988477d39e65d5e39465839e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/rotary_table",
+      "kind": "material",
+      "path": "materials/rotary_table.material.json",
+      "sha256": "sha256:5ac540d01c654a2df5f73105b675b82f34046fefe01c3458f8019624ca4dc878",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/workpiece",
+      "kind": "material",
+      "path": "materials/workpiece.material.json",
+      "sha256": "sha256:b60cd078a729194a0f08a01e33c49ab5fe5b414e7e85d9cb6e37a4e22880600c",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/x_beam",
+      "kind": "material",
+      "path": "materials/x_beam.material.json",
+      "sha256": "sha256:ac199e3db2a10bf853f73895c6bf66da546a7b15cffe58a1a73bf85ed3345b13",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/x_rail_a",
+      "kind": "material",
+      "path": "materials/x_rail_a.material.json",
+      "sha256": "sha256:0e586154819a383a227ef29d776ff78355b4f43916cb33b650f57501b73db281",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/x_rail_b",
+      "kind": "material",
+      "path": "materials/x_rail_b.material.json",
+      "sha256": "sha256:b53574bb1c15a15db207730307d0c8b2dd3b4823972c39e07d27976f99640f2d",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/x_screw",
+      "kind": "material",
+      "path": "materials/x_screw.material.json",
+      "sha256": "sha256:0be2a6a222dd9d41351fbd1fb7d518b6371764d9f62698bb7ddca21a9fe7f211",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/y_rail_left",
+      "kind": "material",
+      "path": "materials/y_rail_left.material.json",
+      "sha256": "sha256:7702f51d3cfd40da5ee2e93bf632bdd4a1cc38070d6038bedd62ee6756aca310",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/y_rail_right",
+      "kind": "material",
+      "path": "materials/y_rail_right.material.json",
+      "sha256": "sha256:da147ae31bf7c02020ddf88e54de875cc308c849c2275ce66316351bc18337fb",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/y_screw",
+      "kind": "material",
+      "path": "materials/y_screw.material.json",
+      "sha256": "sha256:d201295e9ff09516d56d72a0ce9c5345948be8a92199c251b0a6450565d52a8f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/z_carriage",
+      "kind": "material",
+      "path": "materials/z_carriage.material.json",
+      "sha256": "sha256:33d6376961f1ab8edb131b4fea28a9f1e8852cb66da86f349da41f9b47190554",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://mat/z_mast",
+      "kind": "material",
+      "path": "materials/z_mast.material.json",
+      "sha256": "sha256:d3540855537f4d8396e6cc824e8293169d2d8d187f741d2eea8bbece08e71278",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "material-dsl",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "材质 DSL(源)⇒ 编译成渲染器的材质绑定"
+    },
+    {
+      "asset_id": "asset://env/sky_procedural_01",
+      "kind": "hdri",
+      "path": "assets/env/sky_procedural_01.env.json",
+      "sha256": "sha256:1381cde294ad36e14ca2cdc8b8439c1c8484806386ed84c04ed4d8d6a243db13",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "envgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "环境贴图(程序化天空)⇒ IBL-lite 的采样源;**只影响观感**"
+    },
+    {
+      "asset_id": "asset://tex/detail_brushed",
+      "kind": "texture",
+      "path": "assets/tex/detail_brushed.tex.json",
+      "sha256": "sha256:5bf60bff9d67db636ad223781963672cb46b3e38db410eefd0e7b19fc48e8404",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "texgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "细节贴图(微观纹理)⇒ 材质 DSL 的 residual 缝"
+    },
+    {
+      "asset_id": "asset://tex/detail_bump_height",
+      "kind": "texture",
+      "path": "assets/tex/detail_bump_height.tex.json",
+      "sha256": "sha256:893a70878159f4c9b8d1221d5f0f4f9af2decbe468fbb42f90693030c6a07904",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "texgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-25",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "细节贴图(微观纹理)⇒ 材质 DSL 的 residual 缝"
+    },
+    {
+      "asset_id": "asset://tex/detail_fine",
+      "kind": "texture",
+      "path": "assets/tex/detail_fine.tex.json",
+      "sha256": "sha256:45b67dda3c93d816a9ba1f1879ab4e122ae89653c6572150c13f0545fe852437",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "texgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-25",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "细节贴图(微观纹理)⇒ 材质 DSL 的 residual 缝"
+    },
+    {
+      "asset_id": "asset://tex/detail_speckle",
+      "kind": "texture",
+      "path": "assets/tex/detail_speckle.tex.json",
+      "sha256": "sha256:9e8c969c88b4f27f89aac053e64f8e4b249025e12836d4f8ac710fbafd824048",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "texgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "细节贴图(微观纹理)⇒ 材质 DSL 的 residual 缝"
+    },
+    {
+      "asset_id": "asset://tex/uv_ramp",
+      "kind": "texture",
+      "path": "assets/tex/uv_ramp.tex.json",
+      "sha256": "sha256:97c4d5955c812a1aa0f6266712f71ca70cc2bbe8b360b78a4ee546bb9abc865d",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "texgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-25",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "细节贴图(微观纹理)⇒ 材质 DSL 的 residual 缝"
+    },
+    {
+      "asset_id": "asset://src/x_beam",
+      "kind": "library",
+      "path": "assets/src/x_beam.glb",
+      "sha256": "sha256:6819867b9f7ca1e6bd19dc90f80b5b6996458b33eb8fa47569e9bd45d2cf79f5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "gltf",
+        "version": "2.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-22",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "★ 源资产(烘焙前的原始文件)⇒ 渲染器**不吃它**,只吃 assets/meshes/*.mesh.json;许可按该源资产的原始许可填写"
+    }
+  ]
+}

@@ -647,6 +647,26 @@ pub unsafe extern "C" fn simspace_fx_declared_no_write(
     ext::SIMSPACE_OK
 }
 
+/// `conf.declared_no_read@1.0` —— 声明读 X 却**既不取值也不找槽** ⇒ `READ_NOT_PERFORMED`。
+///
+/// ★ **写侧是干净的**(把声明写的都写了)⇒ 写侧对账放行 ⇒ 红的只可能是**读侧对账**。
+/// ★ 这就是写侧 `conf.declared_no_write` 的**读侧对偶**。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_declared_no_read(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    // ★ **不碰任何读槽**(既不 `find_read` 也不 `read_value`)⇒ 读侧对账会红。
+    for index in 0..view.write_count() {
+        if write_all(&view, index, 1.0).is_err() {
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
 /// `conf.undeclared_write@1.0` —— 写没声明的量 ⇒ `UNDECLARED_WRITE`。
 #[no_mangle]
 pub unsafe extern "C" fn simspace_fx_undeclared_write(
@@ -2065,6 +2085,9 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "conf.declared_no_write", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "会犯错的扩展:声明写 X 却没写 X(写侧对账 ⇒ WRITE_NOT_PERFORMED)",
             scope: "declaration", reads: None, writes: None, spec: "§3" },
+        LibraryEntry { id: "conf.declared_no_read", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "会犯错的扩展:声明读 X 却既不取值也不找槽(读侧对账 ⇒ READ_NOT_PERFORMED)",
+            scope: "declaration", reads: None, writes: None, spec: "§3" },
         LibraryEntry { id: "conf.undeclared_write", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "会犯错的扩展:写没在写集里声明的量",
             scope: "declaration", reads: None, writes: None, spec: "§3" },
@@ -2169,6 +2192,11 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             summary: "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;⚠ 无规格:规格写在 conformance/store-checks.md)",
             scope: "pair", reads: Some(&["base_z", "mass", "support_top_z", "load_capacity", "mu_support"]),
             writes: Some(&["seat_gap", "bearing_margin", "mu_pair", "bearing_violation"]), spec: "" },
+        // ★ **L3 接触扩展**(settings.contact 的挂载点)—— 内核里第一个真算接触力学的扩展。
+        LibraryEntry { id: "le.hertz_contact", version: "1.0", kind: ext::SIMSPACE_CALL_CONTACT,
+            summary: "接触扩展(L3):Hertz 线接触闭式(带宽/最大压力/最大剪应力/von Mises)· 权威对拍见 kernel-rs/src/hertz.rs",
+            scope: "pair", reads: Some(&["contact_force", "contact_length", "curvature_a", "curvature_b", "modulus_a", "poisson_a", "modulus_b", "poisson_b"]),
+            writes: None, spec: "" },
         LibraryEntry { id: "le.abs_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:绝对值上限(|值| ≤ 阈值)",
             scope: "declaration", reads: None, writes: None, spec: "§9.7" },
@@ -2226,6 +2254,68 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "mech.ratio_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:助力增益(增益 ≥ 阈值)",
             scope: "declaration", reads: None, writes: None, spec: "§11.12" },
+        LibraryEntry { id: "gear.rotary_drive", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+            scope: "member", reads: Some(&["theta", "omega"]), writes: Some(&["theta"]), spec: "docs/design/model-library/gear-mesh.md" },
+        LibraryEntry { id: "gear.mesh_contact", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+            scope: "pair", reads: Some(&["theta", "z", "module", "pressure_angle", "profile_shift", "face_width", "young_modulus", "poisson", "drive_torque", "theta_used", "pair_role"]), writes: Some(&["mesh_phase", "contact_s", "contact_x", "contact_y", "normal_force", "rho_prime", "p_max", "eps_alpha", "contact_stiffness", "theta_used"]), spec: "docs/design/model-library/gear-mesh.md" },
+        LibraryEntry { id: "gear.mesh_ok", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+            scope: "member", reads: Some(&["eps_alpha"]), writes: Some(&[]), spec: "docs/design/model-library/gear-mesh.md" },
+        LibraryEntry { id: "gear.contact_pressure_ok", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+            scope: "member", reads: Some(&["p_max"]), writes: Some(&[]), spec: "docs/design/model-library/gear-mesh.md" },
+        LibraryEntry { id: "heat.from_power", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "摩擦生热原语(T2):ΔT = P·dt/(m·c)(固体节点集中热容;见 docs/design/model-library/joint-coupling.md)",
+            scope: "pair", reads: Some(&["power", "mass", "specific_heat", "dt"]),
+            writes: Some(&["temp", "temp_rise"]), spec: "docs/design/model-library/joint-coupling.md" },
+        // ---- 两条**库原语**的 C-ABI 入口(2026-12-12 补)----------------------
+        //
+        // ★ 这两条原先是 `kind=primitive`(**没有 extern "C"** ⇒ 挂接调不到它们):
+        //   算法内核在 `kernel-rs/src/models/{contact_stiffness,declared_law}.rs`,
+        //   现在各补了一个 C-ABI 入口 ⇒ 进注册表、进清单 ⇒ **能挂接调用**。
+        // ★ catalog 侧(`models/catalog.json`,Lead 共享文件)的 `kind` 需由 Lead
+        //   从 `primitive` 改成 `function`(`tools/model_catalog.py --validate` 核对两边一致)。
+        LibraryEntry { id: "contact.stiffness", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "接触刚度原语(库内纯函数 + C-ABI 入口):Hertz 线接触 ⇒ δ=b²/(2R′)=2F/(πE′L) ⇒ k=F/δ=πE′L/2(N/m);口径逐函数复用 kernel-rs/src/hertz.rs",
+            scope: "pair", reads: Some(&["contact_force", "contact_length", "curvature_a", "curvature_b", "modulus_a", "poisson_a", "modulus_b", "poisson_b"]),
+            writes: Some(&["contact_stiffness"]), spec: "docs/design/model-library/contact-stiffness.md" },
+        LibraryEntry { id: "law.material_energy", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "声明式公式律(库内纯函数 + C-ABI 入口):公式串(空间声明)+ 参数表(带量纲属性)⇒ 求值(零 loader 改动)",
+            scope: "member", reads: Some(&["beam_power", "absorbance", "feed_rate", "beam_dia", "thickness", "engrave_energy", "cut_energy", "kerf_factor"]),
+            writes: Some(&["energy_density", "mark_depth", "kerf"]), spec: "docs/design/model-library/declared-laws.md" },
+        LibraryEntry { id: "gas.lumped_flow", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "0-D 集总气路(T2 逐帧积分):可压缩薄板孔口流量 + 质量守恒(见 docs/design/model-library/fluids.md)",
+            scope: "pair", reads: Some(&["p_supply", "v_tank", "v_line", "temp", "a_in", "a_out", "cd_in", "cd_out", "gamma", "r_spec", "p_ref", "t_ref", "q_demand"]),
+            writes: Some(&["v_gas", "m_line", "p_tank", "m_gas", "p_line", "p_tank_lag", "p_line_lag"]), spec: "docs/design/model-library/fluids.md" },
+        // ---- 行为库 `cs-v1`(咖啡机开关执行器;2026-12-12)----------------------
+        //
+        // 契约:`apps/coffee-switch-actuator/MODEL.md` §3(行为语义)· §4(判据)· §8(口径差异登记)。
+        // 落地稿:`docs/design/model-library/coffee-behaviors.md`(做到哪一步 · derived · 显式缺口)。
+        LibraryEntry { id: "cs.actuate", version: "2.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员对级(drive×machine):力学闭环(速度环/蠕行/波形面阻力/出力上限/越峰翻档/堵转保护)",
+            scope: "pair", reads: Some(&["actuation_role", "mech", "eta_gear", "eta_mech", "rpm_free", "tau_stall_out", "pulley_r", "pitch_r", "lead",
+                "crank_r", "tongue_r", "stroke", "spring_k", "preload", "spring_travel_max", "park_lift", "clearance",
+                "v_nom", "r_arm", "i_stall", "i_free", "i_limit", "inertia", "motor_kind", "cmd_target", "span", "span_max",
+                "detent_force", "detent_force_max", "peak_width", "slope_force", "overrun", "force_break", "misfit_dx",
+                "switch_jammed"]),
+            writes: Some(&["carriage_pos", "contact_force", "switch_state", "flip_margin", "peak_force", "residual_force", "stall_flag",
+                "action_time", "damage_risk", "phase", "motor_i", "motor_omega", "stroke_needed", "stroke_available",
+                "stroke_slack", "f_cap", "force_margin", "force_margin_worst", "i_limit_set", "i_limit_ratio"]),
+            spec: "docs/design/model-library/coffee-behaviors.md" },
+        LibraryEntry { id: "cs.mount", version: "2.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员对级(bracket×machine):夹持与漆面(胶垫力/压强/变形/夹持余量)",
+            scope: "pair", reads: Some(&["mounting_role", "geom_stop", "grip_need_residual", "pad_count", "pad_k", "pad_area", "clamp_force",
+                "paint_press_limit", "mu", "grip_need"]),
+            writes: Some(&["pad_deflect", "pad_force", "pad_press", "grip_margin"]),
+            spec: "docs/design/model-library/coffee-behaviors.md" },
+        LibraryEntry { id: "cs.supply", version: "2.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "成员对级(ble×power):指令延迟/单次能耗/日均电流/续航(四项闭式)",
+            scope: "pair", reads: Some(&["supply_role", "conn_interval_ms", "app_latency_ms", "i_active", "i_sleep", "v_in", "capacity_ah",
+                "converter_eff", "i_run", "t_action", "actions_per_day"]),
+            writes: Some(&["latency", "avg_current", "battery_days", "energy_action"]),
+            spec: "docs/design/model-library/coffee-behaviors.md" },
     ]
 }
 
@@ -2256,6 +2346,7 @@ pub fn make_registry() -> Registry {
         ("conf.overreach", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_overreach),
         ("conf.cross_target", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_cross_target),
         ("conf.declared_no_write", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_declared_no_write),
+        ("conf.declared_no_read", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_declared_no_read),
         ("conf.undeclared_write", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_undeclared_write),
         ("conf.cross_target_write", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_cross_target_write),
         ("conf.crash", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_crash),
@@ -2294,6 +2385,18 @@ pub fn make_registry() -> Registry {
         ("le.axis_closed_loop", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::le_v1::simspace_fx_le_axis_closed_loop),
         // ★ **支撑关系**(机架 × 台面)—— 与 (轴,头)、(头,工件) 同一形状的第三对。
         ("le.support_contact", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::le_v1::simspace_fx_le_support_contact),
+        // ★ **L3 接触扩展**(settings.contact 的挂载点)
+        ("le.hertz_contact", "1.0", ext::SIMSPACE_CALL_CONTACT, crate::le_v1::simspace_fx_le_hertz_contact),
+        ("gas.lumped_flow", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::gas_lumped::simspace_fx_gas_lumped_flow),
+        ("heat.from_power", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::heat_from_power::simspace_fx_heat_from_power),
+        ("gear.contact_pressure_ok", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::models::gear_mesh::simspace_fx_gear_contact_pressure_ok),
+        ("gear.mesh_ok", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::models::gear_mesh::simspace_fx_gear_mesh_ok),
+        ("gear.mesh_contact", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::gear_mesh::simspace_fx_gear_mesh_contact),
+        ("gear.rotary_drive", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::gear_mesh::simspace_fx_gear_rotary_drive),
+        // ★ 两条**库原语**的 C-ABI 入口(2026-12-12 补)—— 原先 `kind=primitive`(调不到);
+        //   算法内核仍在 `kernel-rs/src/models/`,这里只加**入口**。
+        ("contact.stiffness", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::contact_stiffness::simspace_fx_contact_stiffness),
+        ("law.material_energy", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::declared_law::simspace_fx_law_material_energy),
         ("le.abs_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::le_v1::simspace_fx_le_abs_criterion),
         // ---- 行为库 `mech-v1`(TeleHand 穿戴式操纵端;§11)-------------------
         //
@@ -2313,6 +2416,12 @@ pub fn make_registry() -> Registry {
         ("mech.range_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_range_criterion),
         ("mech.fidelity_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_fidelity_criterion),
         ("mech.ratio_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_ratio_criterion),
+        // ---- 行为库 `cs-v1`(咖啡机开关执行器;2026-12-12)----------------------
+        //
+        // 契约:`apps/coffee-switch-actuator/MODEL.md` §3 · 落地稿:`docs/design/model-library/coffee-behaviors.md`。
+        ("cs.actuate", "2.0", ext::SIMSPACE_CALL_FUNCTION, crate::cs_v1::simspace_fx_cs_actuate),
+        ("cs.mount", "2.0", ext::SIMSPACE_CALL_FUNCTION, crate::cs_v1::simspace_fx_cs_mount),
+        ("cs.supply", "2.0", ext::SIMSPACE_CALL_FUNCTION, crate::cs_v1::simspace_fx_cs_supply),
     ];
     for (id, version, kind, func) in entries {
         // ★ **描述面从清单取**(单一真源 ⇒ 注册表与清单不会漂)。

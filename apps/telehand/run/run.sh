@@ -110,11 +110,19 @@ for vp in variants:
         for rec in recs:
             conc[rec.get("conclusion")] = conc.get(rec.get("conclusion"), 0) + 1
         key = (vid, c["id"])
+        # ★ `criterion_failures`:**由判定记录算出来的"不成立"**(原来 `failures` 只读
+        #   envelope.summary.failures ⇒ 恒空 ⇒ app 自己的验收脚本永远看不到判据不成立 ⇒ 假绿)。
+        #   注意:`failures` 保持原语义(**运行**失败)不动,新字段单独放判据层面的失败。
+        bad_recs = ["%s=%s" % (rec.get("criterion_id") or rec.get("criterion") or "?",
+                               rec.get("conclusion"))
+                    for rec in recs
+                    if not str(rec.get("conclusion") or "").startswith("成立")]
         summary[key] = {
             "exit_code": env.get("exit_code"), "status": env.get("status"),
             "records": len(recs), "conclusions": conc,
             "error": (env.get("error") or {}).get("reason"),
             "failures": [f.get("code") for f in ((env.get("summary") or {}).get("failures") or [])],
+            "criterion_failures": bad_recs,
         }
         (out / ("%s.%s.envelope.json" % (vid, c["id"]))).write_text(
             json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")

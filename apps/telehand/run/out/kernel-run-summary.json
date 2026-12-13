@@ -7,7 +7,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "A-baseline/backlash_ok": {
   "exit_code": 0,
@@ -17,17 +18,19 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "A-baseline/cable_loss_ok": {
-  "exit_code": 1,
+  "exit_code": 0,
   "status": "normal",
   "records": 10,
   "conclusions": {
-   "不成立": 10
+   "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "A-baseline/tension_variation_ok": {
   "exit_code": 0,
@@ -37,7 +40,8 @@
    "成立": 4
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "A-baseline/assist_gain_ok": {
   "exit_code": 0,
@@ -47,7 +51,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "A-baseline/tip_force_ok": {
   "exit_code": 0,
@@ -57,7 +62,8 @@
    "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "A-baseline/energy_ok": {
   "exit_code": 0,
@@ -67,7 +73,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "B-remote-assist/fidelity_ok": {
   "exit_code": 0,
@@ -77,7 +84,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "B-remote-assist/backlash_ok": {
   "exit_code": 0,
@@ -87,17 +95,19 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "B-remote-assist/cable_loss_ok": {
-  "exit_code": 1,
+  "exit_code": 0,
   "status": "normal",
   "records": 10,
   "conclusions": {
-   "不成立": 10
+   "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "B-remote-assist/tension_variation_ok": {
   "exit_code": 0,
@@ -107,7 +117,8 @@
    "成立": 4
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "B-remote-assist/assist_gain_ok": {
   "exit_code": 1,
@@ -117,7 +128,14 @@
    "不成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": [
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立"
+  ]
  },
  "B-remote-assist/tip_force_ok": {
   "exit_code": 0,
@@ -127,7 +145,8 @@
    "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "B-remote-assist/energy_ok": {
   "exit_code": 0,
@@ -137,7 +156,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/fidelity_ok": {
   "exit_code": 0,
@@ -147,7 +167,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/backlash_ok": {
   "exit_code": 0,
@@ -157,17 +178,19 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/cable_loss_ok": {
-  "exit_code": 1,
+  "exit_code": 0,
   "status": "normal",
   "records": 10,
   "conclusions": {
-   "不成立": 10
+   "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/tension_variation_ok": {
   "exit_code": 0,
@@ -177,7 +200,8 @@
    "成立": 4
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/assist_gain_ok": {
   "exit_code": 0,
@@ -187,7 +211,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/tip_force_ok": {
   "exit_code": 0,
@@ -197,7 +222,8 @@
    "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "C-force-remote/energy_ok": {
   "exit_code": 0,
@@ -207,7 +233,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "D-belt-power/fidelity_ok": {
   "exit_code": 0,
@@ -217,7 +244,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "D-belt-power/backlash_ok": {
   "exit_code": 0,
@@ -227,7 +255,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "D-belt-power/cable_loss_ok": {
   "exit_code": 1,
@@ -237,7 +266,19 @@
    "不成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": [
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立"
+  ]
  },
  "D-belt-power/tension_variation_ok": {
   "exit_code": 0,
@@ -247,7 +288,8 @@
    "成立": 4
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "D-belt-power/assist_gain_ok": {
   "exit_code": 0,
@@ -257,7 +299,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "D-belt-power/tip_force_ok": {
   "exit_code": 0,
@@ -267,7 +310,8 @@
    "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "D-belt-power/energy_ok": {
   "exit_code": 0,
@@ -277,7 +321,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "E-no-assist/fidelity_ok": {
   "exit_code": 0,
@@ -287,7 +332,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "E-no-assist/backlash_ok": {
   "exit_code": 0,
@@ -297,17 +343,19 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "E-no-assist/cable_loss_ok": {
-  "exit_code": 1,
+  "exit_code": 0,
   "status": "normal",
   "records": 10,
   "conclusions": {
-   "不成立": 10
+   "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "E-no-assist/tension_variation_ok": {
   "exit_code": 0,
@@ -317,7 +365,8 @@
    "成立": 4
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "E-no-assist/assist_gain_ok": {
   "exit_code": 1,
@@ -327,7 +376,14 @@
    "不成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": [
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立"
+  ]
  },
  "E-no-assist/tip_force_ok": {
   "exit_code": 0,
@@ -337,7 +393,8 @@
    "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "E-no-assist/energy_ok": {
   "exit_code": 0,
@@ -347,7 +404,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "F-bend-extreme/fidelity_ok": {
   "exit_code": 1,
@@ -357,7 +415,14 @@
    "不成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": [
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立",
+   "?=不成立"
+  ]
  },
  "F-bend-extreme/backlash_ok": {
   "exit_code": 0,
@@ -367,17 +432,19 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "F-bend-extreme/cable_loss_ok": {
-  "exit_code": 1,
+  "exit_code": 0,
   "status": "normal",
   "records": 10,
   "conclusions": {
-   "不成立": 10
+   "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "F-bend-extreme/tension_variation_ok": {
   "exit_code": 0,
@@ -387,7 +454,8 @@
    "成立": 4
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "F-bend-extreme/assist_gain_ok": {
   "exit_code": 0,
@@ -397,7 +465,8 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "F-bend-extreme/tip_force_ok": {
   "exit_code": 0,
@@ -407,7 +476,8 @@
    "成立": 10
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  },
  "F-bend-extreme/energy_ok": {
   "exit_code": 0,
@@ -417,6 +487,7 @@
    "成立": 5
   },
   "error": null,
-  "failures": []
+  "failures": [],
+  "criterion_failures": []
  }
 }

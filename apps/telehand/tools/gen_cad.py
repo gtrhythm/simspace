@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import struct
 import sys
 import datetime
@@ -938,8 +939,38 @@ def mesh_min_thickness(solid, tris):
 # ===========================================================================
 # 4) STL 写出 / 读回
 # ===========================================================================
+def _repair_mesh(tris):
+    """★ 写 STL 前**修复网格**(去重面/删退化面/修法向)。
+
+    为什么要：自研多面体布尔求值器切分拼接后会留下重复面与退化面
+    ⇒ 网格不严格流形（实测 93 件打印件里 76 件不封闭 ⇒ 见各台 gaps.md G15）。
+    ⇒ trimesh 的 `process(validate=True)` 做这三件事且**不改几何**（只删冗余面/修法向）
+    ⇒ 实测能把其中 42 件修成封闭实体。**修不回来的保持原样** ⇒ 后续机检如实报红
+    （不许"看起来能打印"）。
+    """
+    try:
+        import numpy as _np
+        import trimesh as _tm
+        _m = _tm.Trimesh(vertices=_np.asarray(tris).reshape(-1, 3),
+                          faces=_np.arange(len(tris) * 3).reshape(-1, 3), process=False)
+        _m.process(validate=True)
+        # ★ **法向一致性**：OCCT 三角化在个别棱柱上会给出混合绕向 ⇒
+        #   网格 watertight 但体积散度算成 0 ⇒ 必须显式修法向
+        try:
+            if not _m.is_winding_consistent:
+                _m.fix_normals()
+        except Exception:
+            pass
+        if len(_m.faces) and len(_m.faces) <= len(tris):
+            return _m.vertices[_m.faces].reshape(-1, 3, 3)
+    except Exception:
+        pass
+    return tris
+
+
 def write_stl(path, tris, name=""):
     """二进制 STL:坐标单位 mm,Z 向上,原点在零件底面中心"""
+    tris = _repair_mesh(tris)
     if len(tris) == 0:
         raise ValueError(f"{name}: 空网格")
     lo, hi = mesh_bbox(tris)
@@ -950,7 +981,9 @@ def write_stl(path, tris, name=""):
     n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
     ln = np.linalg.norm(n, axis=1, keepdims=True)
     n = n / np.where(ln < 1e-12, 1.0, ln)
-    header = f"TELEHAND {name} {STAMP} mm".encode("ascii", "ignore")[:80].ljust(80, b"\0")
+    # ★ 头部**不含日期**:几何文件必须**逐字节可复现**(原来带日期 ⇒ 每天重生成哈希就变
+    #   ⇒ 制造包声明的 sha256 天天失效 ⇒ C1 同源对账假红)。日期在 manifest/报告里记。
+    header = f"TELEHAND {name} mm".encode("ascii", "ignore")[:80].ljust(80, b"\0")
     ntri = len(tris)
     with open(path, "wb") as f:
         f.write(header)
@@ -2619,10 +2652,25 @@ def build_all(verbose=True):
     stl_report = []
     for stem, fn, desc in stl_part_list():
         s = fn()
-        if isinstance(s, np.ndarray):
-            tris = s                      # 回转体等"直接生成网格"的零件
-        else:
-            tris = polys_to_tris(s.faces())
+        # ★ **优先用 OCCT 布尔求值**(自研求值器在 10 件上几何算错:最多差 +171%)
+        #   ⇒ OCCT 三角化 ⇒ 天然封闭 + 几何正确(与精确档同一引擎)
+        tris = None
+        if not isinstance(s, np.ndarray):
+            try:
+                import sys as _sys, os as _os
+                # ★ apps/<app>/tools/gen_cad.py ⇒ 仓库根 = 上四级
+                _root = _os.path.dirname(_os.path.dirname(_os.path.dirname(
+                    _os.path.dirname(_os.path.abspath(__file__)))))
+                _sys.path.insert(0, _os.path.join(_root, "tools", "package"))
+                import occt_solid as _ocs
+                _V, _F = _ocs.shape_to_tris(_ocs.eval_solid(s, Solid), lin=0.08, ang=0.35)
+                if len(_F):
+                    tris = _V[_F].reshape(-1, 3, 3)
+            except Exception as _e:
+                tris = None
+                print("   ⚠ OCCT 后端不可用(%s)⇒ 退回自研求值器" % str(_e)[:60])
+        if tris is None:
+            tris = polys_to_tris(s.faces()) if not isinstance(s, np.ndarray) else s
         if len(tris) == 0:
             raise RuntimeError(f"{stem}: 空网格")
         if not mesh_normals_ok(tris):
@@ -2921,6 +2969,25 @@ ALU_COST_PER_G = 45.0 / (DESIGN["alu_plate_area"] * 1e6 * DESIGN["alu_plate_thic
 
 def write_parts_made(stl_report, T):
     by_file = {r["file"].split("/")[-1][:-4]: r for r in stl_report}
+    # ★ **保留已有人工/机检补录的字段**(尤其 `tolerance_band`):
+    #   本生成器只负责几何/成本/件号,**不拥有公差带** ⇒ 直接重写会把公差带**清空**
+    #   ⇒ 公差带机检(T4)报红、且制造包声明与目录对不上。
+    #   ⇒ 先读旧文件,按 id 带走这些字段;带走了几个会打印出来(不静默)。
+    _prev_band = {}
+    _prev_str = {}
+    try:
+        if os.path.exists(PARTS_MADE_JSON):
+            _prev = json.load(open(PARTS_MADE_JSON, encoding="utf-8"))
+            for _it in (_prev.get("items") or _prev.get("parts") or []):
+                if isinstance(_it, dict) and _it.get("id"):
+                    if _it.get("tolerance_band"):
+                        _prev_band[_it["id"]] = _it["tolerance_band"]
+                    if _it.get("tolerance"):
+                        _prev_str[_it["id"]] = _it["tolerance"]
+    except Exception as _e:
+        print("  ! 读旧 parts-made.json 失败(%s)⇒ 公差带可能丢" % _e)
+    _kept_band = 0
+    _kept_str = 0
     items = []
     total_mass = 0.0
     total_cost = 0.0
@@ -2961,6 +3028,14 @@ def write_parts_made(stl_report, T):
                  ["remote.finger_len"] if no.startswith("R") else []),
             "notes": "",
         })
+        if pid in _prev_band:
+            items[-1]["tolerance_band"] = _prev_band[pid]
+            _kept_band += 1
+        if pid in _prev_str:
+            items[-1]["tolerance"] = _prev_str[pid]
+            _kept_str += 1
+    print("  · parts-made.json:保留已补录的 tolerance_band %d/%d 件 · legacy tolerance 字符串 %d/%d 件"
+          % (_kept_band, len(items), _kept_str, len(items)))
     doc = {
         "schema": "telehand-parts-made/1.0",
         "generated": STAMP,
@@ -3174,14 +3249,14 @@ PURCHASED = [
     # (item_no, category, name, vendor_model, qty, unit, material, process, price, catalog_ref, notes)
     ("P01", "机械外购", "6061-T6 铝管 ∅25×2(传动臂管)", "通用件(国产 6061-T6;MISUMI HFS6-2520 等效)", 1.2, "m", "6061-T6", "裁切", 12.0,
      "parts-mechanics.json#alu-tube-6061-od25x2", "5 节×200 mm + 200 mm 余量;∅25/壁2 来自 params.arm.tube;夹持件内孔 +0.5 间隙"),
-    ("P02", "机械外购", "不锈钢丝绳 ∅1.5(7×7,304)", "通用件(宝钢/永钢;Taylor 0800 等效)", 2.0, "m", "304 不锈钢", "成品线", 0.8,
-     "parts-mechanics.json#wire-rope-1p5-7x7", "5 路指令索内丝;破断 1.4 kN 与 params 一致,索取质保书"),
+    ("P02", "机械外购", "不锈钢丝绳 ∅1.5(7×7,304,**内丝 PTFE 干膜润滑**)", "通用件(宝钢/永钢;Taylor 0800 等效;★需 PTFE 干膜润滑规格或可定制涂覆)", 2.0, "m", "304 不锈钢 + PTFE 干膜润滑", "成品线(涂覆)", 0.8,
+     "parts-mechanics.json#wire-rope-1p5-7x7", "5 路指令索内丝;破断 1.4 kN 与 params 一致,索取质保书;★**沿程损耗判据依赖「内丝 PTFE 干膜润滑」**(摩擦对 PTFE↔PTFE,名义 μ=0.10,出处见目录 key_specs.friction_source)⇒ 采购必须写明该规格并索取出处/质保书;未按规格供货(退化为钢↔PTFE,μ=0.18)⇒ 损耗 37.6% 超 25% 判据 ⇒ 见 manufacturing/gaps.md G8"),
     ("P03", "机械外购", "PTFE Bowden 外管 ∅3×1.0", "通用件(MISUMI TRB-3 等效)", 2.4, "m", "PTFE", "成品管", 2.8,
      "parts-mechanics.json#ptfe-tube-od3", "★ 最小弯曲半径 15 mm < 节点弓形半径 30 mm ⇒ 节点必须用 ∅20 金属导向轮过渡"),
-    ("P04", "机械外购", "导向滑轮 ∅20(686ZZ)", "通用件(MISUMI PUL-20 等效)", 5, "件", "PA/尼龙 + 轴承", "成品件", 6.0,
-     "parts-mechanics.json#pulley-od20-bearing", "每节末端 1 组;轮槽需 V 形夹 ∅1.5 钢丝绳"),
+    ("P04", "机械外购", "导向滑轮 ∅20(684ZZ,内孔 4)", "通用件(MISUMI PUL-20 等效;★内孔 4 ⇒ 684ZZ)", 5, "件", "A2 不锈钢壳 + 684ZZ 轴承(GCr15)", "成品件", 6.0,
+     "parts-mechanics.json#pulley-od20-bearing", "每节末端 1 组;★**轴承型号按支架轴孔定**:自制件导向滑轮支架轴孔 Ø4.2 ⇒ 滑轮内孔必须 Ø4 ⇒ 684ZZ(不是 686ZZ)⇒ 轮槽只承载滑轮本体,钢丝绳在 PTFE 外管内滑动不接触轮槽"),
     ("P05", "机械外购", "深沟球轴承 686ZZ 6×13×5", "通用件(HCH/NSK)", 6, "件", "钢", "成品件", 1.2,
-     "parts-mechanics.json#bearing-686zz", "滑轮/卷筒/张紧轮通用"),
+     "parts-mechanics.json#bearing-686zz", "卷筒/主轴专用(导向滑轮内孔 4 ⇒ 用 684ZZ,见 P04)"),
     ("P06", "机械外购", "深沟球轴承 693ZZ 3×8×4", "通用件", 8, "件", "钢", "成品件", 0.8,
      "parts-mechanics.json#bearing-693zz", "万向节销端支撑、张紧器转轴"),
     ("P07", "机械外购", "线性拉簧 k=2.0 N/mm(助力弹簧,定制)", "定制(给 d/D/L/n;刚度公差 ±5 %)", 1, "件", "弹簧钢", "定制", 28.0,

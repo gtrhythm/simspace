@@ -1,0 +1,30 @@
+{
+ "note": "配合声明（公差带进模型）。口径：ISO 286-2(轴/孔)+ GB/T 197 螺纹牙侧带。**未声明的配合对 = 模型按刚性处理且未登记** ⇒ 门禁会报。",
+ "fits": [
+  {
+   "id": "master_shaft_drum_on_shaft",
+   "shaft_member": "master_shaft_thumb",
+   "hole_member": "shaft_drum_thumb",
+   "nominal_mm": 34.0,
+   "shaft_class": "h6",
+   "hole_class": "H7",
+   "source": "ISO 286-2 Ø34 H7/h6(**滑动配合**:绳鼓在输出轴上滑动,非压装);绳鼓 Ø34×16 见 assets/meshes/shaft_drum_thumb.mesh.json 声明",
+   "shaft_band": {
+    "nominal_mm": 34.0,
+    "lower_mm": -0.016,
+    "upper_mm": 0.0,
+    "class": "h6",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅34 h6(轴);配合 master_shaft_drum_on_shaft"
+   },
+   "hole_band": {
+    "nominal_mm": 34.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.025,
+    "class": "H7",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅34 H7(孔);配合 master_shaft_drum_on_shaft"
+   }
+  }
+ ]
+}

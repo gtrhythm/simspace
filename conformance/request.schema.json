@@ -1,0 +1,66 @@
+{
+ "format": "simspace-request/1.0",
+ "note": "★ **请求(request)的通道契约** —— P-B：把『哪些通道、什么类型、哪些必填』从**事实约定**变成**可核的 schema**。 ★ 2026-12-07 增补 `variants` 通道：由 R1–R3 机检**当场抓到**（批量导出的请求带这个通道 ⇒ 此前没被任何契约记录）。",
+ "discipline": [
+  "顶层 = **白名单**：出现未列的顶层键 ⇒ **报错**（与 J-13『未知字段必须报错』同一条纪律）。",
+  "**段内开放**：通道内部不校验白名单（definition/params/judge 是数据，字段由各自真源定义）⇒ 未知段内字段**接受但记录**。",
+  "通道是**可选**的：装了什么探针/要不要接触证据，取决于那次运行要什么 ⇒ **必填只有四条**（space_id / definition / steps / params）。"
+ ],
+ "channels": {
+  "space_id": {
+   "type": "string",
+   "required": true,
+   "meaning": "空间标识（信封回显）"
+  },
+  "definition": {
+   "type": "object",
+   "required": true,
+   "meaning": "**最终定义**：空间定义 + 变体/CLI 覆盖后的结果（运行期真源）"
+  },
+  "steps": {
+   "type": "integer",
+   "required": true,
+   "meaning": "推进步数"
+  },
+  "params": {
+   "type": "object",
+   "required": true,
+   "meaning": "变体覆盖（量名 ⇒ 值）"
+  },
+  "judge": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": false,
+   "meaning": "要判的**判据 id** 与**作用对象**（判定请求）"
+  },
+  "probes": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "required": false,
+   "items": "string",
+   "meaning": "要采的探针（ledger / snapshots / contacts / performance …）"
+  },
+  "contacts": {
+   "type": [
+    "boolean",
+    "null"
+   ],
+   "required": false,
+   "meaning": "要不要**接触证据**（内核的 contacts 动作 ⇒ 信封里带 probes.contacts）"
+  },
+  "variants": {
+   "type": [
+    "array",
+    "null"
+   ],
+   "required": false,
+   "items": "object",
+   "meaning": "**批量变体清单**（每项 {id, params}）⇒ 一次请求跑一批（导出器把清单带在请求里 ⇒ 批量台账可回放）",
+   "shape": "每项：{id: string, params: object}"
+  }
+ }
+}

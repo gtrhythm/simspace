@@ -1,0 +1,42 @@
+{
+  "note": "★ **真源一致性对账表**：同一个量在**两个真源**里各有一个值 ⇒ 必须对得上（或显式登记为「已知不一致·待确认」）。机检 `tools/validate/check_source_agreement.py`（门禁项「真源一致性 P7」）。★ 基准：长度一律折算成 **m** 再比；`scale` 是原值到 m 的换算。",
+  "checks": [
+    {
+      "id": "lead_screw_vs_nut",
+      "quantity": "丝杠导程(lead)",
+      "a": {
+        "file": "variants/screw.json",
+        "key": "lead@member:axis_z",
+        "unit": "m/rev"
+      },
+      "b": {
+        "file": "catalog/parts.json",
+        "part_id": "nut-antibacklash-t8",
+        "field": "specs.lead_mm_per_rev",
+        "scale": 0.001,
+        "unit": "m/rev"
+      },
+      "tol_m": 1e-6,
+      "status": "must_agree"
+    },
+    {
+      "id": "backlash_screw_vs_antibacklash_nut",
+      "quantity": "反向间隙(backlash)",
+      "a": {
+        "file": "variants/screw.json",
+        "key": "backlash@member:axis_z",
+        "unit": "m"
+      },
+      "b": {
+        "file": "catalog/parts.json",
+        "part_id": "nut-antibacklash-t8",
+        "field": "specs.backlash_mm",
+        "scale": 0.001,
+        "unit": "m"
+      },
+      "tol_m": 1e-6,
+      "status": "known_mismatch",
+      "reason": "Benchmark B6 行 id **S2i**：变体模型写 **50 µm**、目录抗间隙螺母标称 **20 µm** ⇒ 差 30 µm。**谁是合同真值待人确认**（确认前按较保守的 50 µm 判 ⇒ 机器**只够 G3 档**、过不了 G2/G1/G0）。⇒ 已登记在 catalog/fidelity.json 的 known_uncovered。"
+    }
+  ]
+}

@@ -976,6 +976,12 @@ fn main() -> std::process::ExitCode {
                 Vec::new()
             }
         };
+        // ★ **只扫请求文件**(`*.request.json`)：同目录里还有**信封**(`*.envelope.json`)
+        //   ⇒ 它们本来就没有 `definition` 键 ⇒ 以前这项会**必然 FAIL**(而没人跑它 ⇒ 没人看见)。
+        let files: Vec<PathBuf> = files
+            .into_iter()
+            .filter(|p| p.to_string_lossy().ends_with(".request.json"))
+            .collect();
         for path in &files {
             let request = match read_json(path, "请求产物") {
                 Ok(value) => value,

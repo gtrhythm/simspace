@@ -1,0 +1,53 @@
+{
+ "format": "material-dsl/1.0",
+ "id": "asset://mat/bench_crystal_floor",
+ "version": "1.0.0",
+ "base": {
+  "base_color": [
+   0.62,
+   0.62,
+   0.63
+  ],
+  "base_color_b": [
+   0.62,
+   0.62,
+   0.63
+  ],
+  "metallic": 0.0,
+  "roughness": 0.85,
+  "process": "地面:朗伯 · 粗糙度 0.85",
+  "color_source": "material"
+ },
+ "structure": {
+  "layers": [
+   {
+    "id": "base_pattern",
+    "pattern": "checker",
+    "coords": "box",
+    "params": {
+     "density": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "bindings": [
+  "floor"
+ ],
+ "notes": [
+  "水晶球场景的地面"
+ ],
+ "provenance": {
+  "kind": "procedural",
+  "source": {
+   "id": "gen_benchmark_scenes",
+   "version": "1.0"
+  },
+  "license": "CC0-1.0",
+  "author": "human",
+  "created": "2026-11-26",
+  "note": "G8 标准测试场景的材质(程序化生成 · 逐字节可复现)"
+ }
+}

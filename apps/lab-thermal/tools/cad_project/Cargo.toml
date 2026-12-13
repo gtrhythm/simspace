@@ -1,0 +1,19 @@
+[package]
+name = "lab-thermal-cad-project"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.70"
+description = "P2-lab · F_cad —— lab-thermal 制造级几何投影(从 geom_* 属性只读投影;出处 = 内核 canonical_hash)"
+publish = false
+
+# ★ 独立小包:不进根工作区(根 workspace.members 不动 —— 写域纪律);
+#   通过路径依赖单向引用 simspace-kernel(内核不知道本工具存在)。
+[workspace]
+
+[dependencies]
+# 第一方路径依赖(ADR-0040 零第三方):只用内核的 json 解析 + canonical 出处算式。
+simspace-kernel = { path = "../../../../kernel-rs" }
+
+[[bin]]
+name = "lab-thermal-cad-project"
+path = "src/main.rs"

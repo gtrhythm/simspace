@@ -1102,17 +1102,6 @@ if os.path.exists(_store_checks_path):
 else:
     check("store-checks.md 存在", False, "文件不在")
 
-# ---------- 17. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
-# (放在最后:它数的是**全部**检查项)
-_n = len(results) + 1  # 加上本项自己
-_ov = read(rel(DOCS, "design", "overview.md"))
-check(
-    f"overview.md 记录的自检项数与实际一致({_n})",
-    f"**{_n}/{_n} 通过**" in _ov,
-    f"overview.md 里应出现 **{_n}/{_n} 通过**",
-)
-
-
 # ---------- 跨文件数字口径(ADR-0050 · CP-1/CP-3:框架对自己也必须成立)----------
 _rd = read(rel(DOCS, "design", "README.md"))
 
@@ -1159,6 +1148,17 @@ check("★ 数字口径表:表达力矩阵 = 实测(%d 行 · A %d · B %d · C 
 check("★ 数字口径表:资产清单条目 = 实测(%d)" % _n_assets,
       _n_assets > 0 and "**%d**" % _n_assets in _rd and "资产清单条目" in _rd,
       "表里应写 **%d**" % _n_assets)
+
+# ---------- 17. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
+# (放在最后:它数的是**全部**检查项)
+_n = len(results) + 1  # 加上本项自己
+_ov = read(rel(DOCS, "design", "overview.md"))
+check(
+    f"overview.md 记录的自检项数与实际一致({_n})",
+    f"**{_n}/{_n} 通过**" in _ov,
+    f"overview.md 里应出现 **{_n}/{_n} 通过**",
+)
+
 
 # ---------- 汇总 ----------
 w = max(len(n) for n, _, _ in results)

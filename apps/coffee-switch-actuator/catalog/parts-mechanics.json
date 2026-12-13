@@ -1,0 +1,2189 @@
+{
+ "catalog_version": "1.0",
+ "catalog_id": "coffee-switch-actuator.parts-mechanics",
+ "updated": "2026-11-22",
+ "scope": "仅机械件(传动/接合/导向/紧固/胶垫/材料/拉索/磁件)。电机、驱动电路、蓝牙模块不在本表,见 motor-scout / elec-scout 的目录。",
+ "companion_doc": "research/mechanism-options.md",
+ "currency": "CNY",
+ "price_basis": "unit_price_cny = 单件含税市场均价(2026-11 淘宝/1688/立创/米思行情推算),不是厂商报价;标称件(HIWIN/THK/McMaster/MISUMI)按其公开零售价折算人民币,并已标注推算口径。",
+ "field_spec": {
+  "id": "稳定短 id,供仿真空间引用",
+  "name": "中文品名",
+  "category": "分类 id(见 categories 列表)",
+  "vendor_model": "厂商 + 型号(真实型号优先;无单一厂商者写'通用件/行业标准')",
+  "key_specs": "关键规格,键名带单位后缀(_mm/_n/_nm/_deg/_cny/_pct ...)",
+  "unit_price_cny": "单件参考价(元),标称或推算,见 uncertainty",
+  "source_url": "规格出处 URL",
+  "source_checked": "核对日期 + 核对到什么程度",
+  "uncertainty": "low | medium | high + 原因",
+  "notes": "在本机构里用在哪、选型约束、坑",
+  "tolerance": "公差声明;缺 ⇒ \"未声明(目录未给)\"(M3:真公差带/配合链未建模)",
+  "surface_treatment": "表面处理;缺 ⇒ \"未声明(目录未给)\"",
+  "make_or_buy": "自制 | 外购(M3 制造信息轨)"
+ },
+ "categories": [
+  {
+   "id": "linear_guide",
+   "name": "直线导轨 / 导向"
+  },
+  {
+   "id": "lead_screw",
+   "name": "丝杠 / 螺母"
+  },
+  {
+   "id": "bearing",
+   "name": "轴承 / 衬套"
+  },
+  {
+   "id": "belt_drive",
+   "name": "同步带 / 带轮"
+  },
+  {
+   "id": "gear",
+   "name": "齿轮 / 减速"
+  },
+  {
+   "id": "joint",
+   "name": "关节 / 浮动接头"
+  },
+  {
+   "id": "spring",
+   "name": "弹簧"
+  },
+  {
+   "id": "pad_soft",
+   "name": "软垫 / 胶垫 / 缓冲"
+  },
+  {
+   "id": "adhesive",
+   "name": "胶粘 / 涂剂"
+  },
+  {
+   "id": "material",
+   "name": "板材 / 线材 / 打印料"
+  },
+  {
+   "id": "fastener",
+   "name": "紧固件"
+  },
+  {
+   "id": "cable_pull",
+   "name": "拉索 / 线缆"
+  },
+  {
+   "id": "magnet",
+   "name": "磁件"
+  },
+  {
+   "id": "consumable",
+   "name": "耗材 / 辅助"
+  }
+ ],
+ "items": [
+  {
+   "id": "rail-mgn12h",
+   "name": "微型直线导轨 MGN12H(导轨条)",
+   "category": "linear_guide",
+   "vendor_model": "上银 HIWIN MGN12H(国产等效:MGN12 / HGR12 级)",
+   "key_specs": {
+    "rail_width_mm": 12,
+    "rail_height_mm": 8,
+    "available_length_mm": [
+     50,
+     100,
+     150,
+     200,
+     300,
+     400
+    ],
+    "accuracy_grade": "普通级(P)",
+    "note": "本机构行程仅 6.5 mm,100 mm 段即够;若 20–30 mm 安装宽度放不下 27 mm 的 MGN12 滑块宽度,改用 MGN9"
+   },
+   "unit_price_cny": 18,
+   "source_url": "https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达(MG 系列微型线轨条目)",
+   "uncertainty": "medium · 价格为 100 mm 段行情推算,非厂商报价;长度/等级按系列常见配置",
+   "notes": "方案 B/C 的导轨选型之一。宽度 12 mm + 滑块 27 mm 是硬约束,必须复核 §8-Q3 的允许突出量",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "MGN12H 直线导轨(轴承钢)",
+   "material_basis": "推断:由 id/类别词元(linear_guide)匹配规则「rail-mgn12h」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "block-mgn12h",
+   "name": "微型直线导轨滑块 MGN12H",
+   "category": "linear_guide",
+   "vendor_model": "上银 HIWIN MGN12H",
+   "key_specs": {
+    "block_width_mm": 27,
+    "block_length_mm": 32.5,
+    "hole_spacing_mm": 25,
+    "load_C_n": 500,
+    "load_C0_n": 1080,
+    "rolling_bearing": "MR126(4 滚珠,1 循环)"
+   },
+   "unit_price_cny": 28,
+   "source_url": "https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达",
+   "uncertainty": "medium · 载荷为 MG 系列典型值推算,未逐型号核对数据表",
+   "notes": "本机构实际载荷 < 10 N,强度过剩;若空间不够应换 MGN9 而非换更小的",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "MGN12H 滑块(轴承钢 + 铝壳)",
+   "material_basis": "推断:由 id/类别词元(linear_guide)匹配规则「block-mgn12h」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "block-mgn9h",
+   "name": "微型直线导轨滑块 MGN9H(窄型)",
+   "category": "linear_guide",
+   "vendor_model": "上银 HIWIN MGN9H",
+   "key_specs": {
+    "block_width_mm": 20,
+    "block_length_mm": 30,
+    "hole_spacing_mm": 21,
+    "load_C_n": 340,
+    "load_C0_n": 720
+   },
+   "unit_price_cny": 22,
+   "source_url": "https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达",
+   "uncertainty": "medium · 载荷为 MG 系列典型值推算",
+   "notes": "**针对 20–30 mm 安装宽度的首选**:20 mm 宽的滑块能塞进 25 mm 宽的支架腿",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "MGN9H 滑块(轴承钢 + 铝壳)",
+   "material_basis": "推断:由 id/类别词元(linear_guide)匹配规则「block-mgn9h」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "linear-bearing-lm8uu",
+   "name": "直线轴承 LM8UU(配 8 mm 光轴)",
+   "category": "bearing",
+   "vendor_model": "通用件(行业标准 LM8UU)",
+   "key_specs": {
+    "bore_d_mm": 8,
+    "outer_d_mm": 16,
+    "length_mm": 24,
+    "dynamic_load_C_n": 450,
+    "type": "开式,自润滑(聚四氟乙烯)"
+   },
+   "unit_price_cny": 4,
+   "source_url": "https://www.mcmaster.com/products/linear-bearings/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达(8 mm 直线轴承条目)",
+   "uncertainty": "low · 型号与尺寸为行业标准;价格为国产件行情",
+   "notes": "省料方案:Ø8 光杆 ×2 + LM8UU ×4 做滑块导向,比 MGN 便宜 5 倍,但侧向刚度低,只适合 2–5 N 的载荷",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "shaft-8mm-1000",
+   "name": "冷拉光轴 Ø8 × 1000 mm",
+   "category": "linear_guide",
+   "vendor_model": "通用件(国产冷拉圆钢)",
+   "key_specs": {
+    "diameter_mm": 8,
+    "length_mm": 1000,
+    "tolerance": "h6",
+    "material": "45# 钢"
+   },
+   "unit_price_cny": 12,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达(米思有光轴/圆棒系列)",
+   "uncertainty": "medium · 价格为 1 m 行情推算,未绑定具体米思型号页",
+   "notes": "作导轨杆 / 曲柄销料 / 压头导向销料;h6 是为了滑块不打滑",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   }
+  },
+  {
+   "id": "leadscrew-t8x2",
+   "name": "T8×2 梯形丝杠(单头 2 mm 导程)",
+   "category": "lead_screw",
+   "vendor_model": "通用件(国产 T8 梯形丝杠;同类:THK TR 系列)",
+   "key_specs": {
+    "major_d_mm": 8,
+    "lead_mm": 2,
+    "length_mm": 300,
+    "lead_angle_deg": 4.55,
+    "self_locking": "临界(需 μ>0.08,钢/黄铜 μ≈0.1)",
+    "axial_play_mm": 0.1
+   },
+   "unit_price_cny": 28,
+   "source_url": "https://www.thk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商首页可达;梯形丝杠系列在 THK 站内,具体型号页未逐一核对",
+   "uncertainty": "medium · 导程角按 atan(lead/(π·d)) 推算;价格为国产件行情",
+   "notes": "方案 4 的丝杠。6.5 mm 行程需转 3.25 圈;选 ×2 而非 ×4 是为了提高自锁裕度(λ 从 9.04° 降到 4.55°)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "material_basis": "推断:由 id/类别词元(lead_screw)匹配规则「lead_screw|ballscrew」;厂商规格页为准",
+   "process": "车削/滚轧(按厂商规格)"
+  },
+  {
+   "id": "leadscrew-t8x1",
+   "name": "T8×1 梯形丝杠(单头,自锁最好)",
+   "category": "lead_screw",
+   "vendor_model": "通用件(国产 T8 梯形丝杠)",
+   "key_specs": {
+    "major_d_mm": 8,
+    "lead_mm": 1,
+    "lead_angle_deg": 2.28,
+    "self_locking": "是(需 μ>0.04,裕度大)",
+    "length_mm": 300
+   },
+   "unit_price_cny": 28,
+   "source_url": "https://www.thk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商首页可达",
+   "uncertainty": "medium · 导程角为公式推算",
+   "notes": "若必须断电保持且不用蜗杆,选它:1 mm 导程自锁裕度最大;代价是 6.5 mm 要转 6.5 圈,慢",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "material_basis": "推断:由 id/类别词元(lead_screw)匹配规则「lead_screw|ballscrew」;厂商规格页为准",
+   "process": "车削/滚轧(按厂商规格)"
+  },
+  {
+   "id": "nut-t8-antibacklash",
+   "name": "T8 消隙(防间隙)梯形螺母",
+   "category": "lead_screw",
+   "vendor_model": "米思 MISUMI / 国产 T8×1-×4 消隙螺母",
+   "key_specs": {
+    "thread": "Tr8×2(可配 Tr8×1/×4)",
+    "axial_play_mm": 0.05,
+    "length_mm": 24
+   },
+   "unit_price_cny": 16,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 型号为系列规格,未绑定米思具体料号",
+   "notes": "本机构不需要消隙(§2.5 开关自定位),用普通螺母即可;消隙件只在未来改成'精确定位'需求时才需要",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "material_basis": "推断:由 id/类别词元(lead_screw)匹配规则「lead_screw|ballscrew」;厂商规格页为准",
+   "process": "车削/滚轧(按厂商规格)"
+  },
+  {
+   "id": "ballscrew-sfu1605",
+   "name": "滚珠丝杠 SFU1605(带预压螺母)",
+   "category": "lead_screw",
+   "vendor_model": "上银 HIWIN SFU1605 / 国产 SFU1605",
+   "key_specs": {
+    "major_d_mm": 16,
+    "lead_mm": 5,
+    "length_mm": 200,
+    "axial_play_mm": 0.01,
+    "self_locking": "否(滚珠丝杠必须反向驱动才能回退)"
+   },
+   "unit_price_cny": 130,
+   "source_url": "https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达(滚珠螺杆条目)",
+   "uncertainty": "medium · 精度等级按常规 C5/C7 预压型推算,未逐型号核对",
+   "notes": "精度过剩且不自锁,本项目不推荐;列出以备'行程要拉到 50 mm 以上'的改型",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "material_basis": "推断:由 id/类别词元(lead_screw)匹配规则「lead_screw|ballscrew」;厂商规格页为准",
+   "process": "车削/滚轧(按厂商规格)"
+  },
+  {
+   "id": "support-bk15",
+   "name": "丝杠固定座 BK15(带锁紧螺母)",
+   "category": "lead_screw",
+   "vendor_model": "通用件(国产 BK15 / FK15 固定座)",
+   "key_specs": {
+    "screw_d_mm": 8,
+    "shaft_d_mm": 15,
+    "lock_screw": "M4"
+   },
+   "unit_price_cny": 25,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 通用件,价格为行情推算",
+   "notes": "丝杠两端都要;同轴度靠这两个座,装歪会卡滞",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "material_basis": "推断:由 id/类别词元(lead_screw)匹配规则「lead_screw|ballscrew」;厂商规格页为准",
+   "process": "车削/滚轧(按厂商规格)"
+  },
+  {
+   "id": "bearing-608zz",
+   "name": "深沟球轴承 608ZZ(8×22×7)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 608ZZ)",
+   "key_specs": {
+    "bore_d_mm": 8,
+    "outer_d_mm": 22,
+    "width_mm": 7,
+    "load_C_n": 1300,
+    "shield": "双面金属防尘盖"
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达(NSK 球轴承产品线)",
+   "uncertainty": "low · 尺寸与型号为行业标准;价格为国产件行情",
+   "notes": "曲柄轴/带轮轴主力轴承;ZZ 金属盖可承受侧向一点,比 2RS 便宜且不怕被压",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "bearing-625zz",
+   "name": "深沟球轴承 625ZZ(5×16×5)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 625ZZ)",
+   "key_specs": {
+    "bore_d_mm": 5,
+    "outer_d_mm": 16,
+    "width_mm": 5,
+    "load_C_n": 500
+   },
+   "unit_price_cny": 1.2,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 行业标准件",
+   "notes": "凸轮从动滚轮、压头导向轴常用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "bearing-626zz",
+   "name": "深沟球轴承 626ZZ(6×19×6)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 626ZZ)",
+   "key_specs": {
+    "bore_d_mm": 6,
+    "outer_d_mm": 19,
+    "width_mm": 6,
+    "load_C_n": 850
+   },
+   "unit_price_cny": 2.5,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 行业标准件",
+   "notes": "凸轮滚轮从动件推荐(方案 2):Ø19 轮径可把压力角压到 15° 以下",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "bearing-mr126",
+   "name": "薄壁轴承 MR126(6×13×4,MGN12 用)",
+   "category": "bearing",
+   "vendor_model": "通用件(国产 MR126 / 冲压外圈薄壁轴承)",
+   "key_specs": {
+    "bore_d_mm": 6,
+    "outer_d_mm": 13,
+    "width_mm": 4
+   },
+   "unit_price_cny": 3,
+   "source_url": "https://www.nsk.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 型号为 MGN 滑块配套件,通用件",
+   "notes": "只有自己修 MGN 滑块时才需要;一般直接买成品滑块",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "material_basis": "推断:由 id/类别词元(bearing)匹配规则「bearing|pulley-od」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "belt-gt2-6mm",
+   "name": "同步带 GT2 / S2M(齿距 2 mm,宽 6 mm)",
+   "category": "belt_drive",
+   "vendor_model": "三星皮带 MITSUBOSHI SUPER TORQUE S(2M)",
+   "key_specs": {
+    "pitch_mm": 2,
+    "width_mm": 6,
+    "length_mm": 3000,
+    "tension": "静态 3–8 N 推荐"
+   },
+   "unit_price_cny": 15,
+   "source_url": "https://product.mitsuboshi.com/",
+   "source_checked": "2026-11-22 · 厂商站(产品线入口);具体 3 m 规格页未逐一核对",
+   "uncertainty": "medium · 齿距/宽度为系列标称,价格为行情推算",
+   "notes": "方案 5 主选:3 m 一卷够用 10 台以上;齿距小 → 同样的带轮直径行程更长",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "belt-gt3-9mm",
+   "name": "同步带 GT3 / S3M(齿距 3 mm,宽 9 mm)",
+   "category": "belt_drive",
+   "vendor_model": "三星皮带 MITSUBOSHI SUPER TORQUE S(3M)",
+   "key_specs": {
+    "pitch_mm": 3,
+    "width_mm": 9,
+    "length_mm": 3000
+   },
+   "unit_price_cny": 18,
+   "source_url": "https://product.mitsuboshi.com/",
+   "source_checked": "2026-11-22 · 厂商站(产品线入口)",
+   "uncertainty": "medium · 同上",
+   "notes": "若需要更大拉力或更长的 2 m 行程选它;本项目 6.5 mm 行程用 GT2 即可",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "pulley-gt2-16t",
+   "name": "同步带轮 GT2-16T(带宽 6 mm 型)",
+   "category": "belt_drive",
+   "vendor_model": "通用件(GT2 齿形带轮,铝/钢)",
+   "key_specs": {
+    "teeth": 16,
+    "pitch_mm": 2,
+    "pitch_diameter_mm": 10.19,
+    "pitch_radius_mm": 5.09,
+    "stroke_per_rev_mm": 32,
+    "bore_mm": 5
+   },
+   "unit_price_cny": 6,
+   "source_url": "https://product.mitsuboshi.com/",
+   "source_checked": "2026-11-22 · 厂商站(产品线入口)",
+   "uncertainty": "medium · 节圆直径按 m=z·p/π 公式推算(正确),价格为行情",
+   "notes": "**关键数字**:16T ⇒ 每转 32 mm;6.5 mm 行程只需转 0.20 转(73°),所以要配减速比或用大齿数轮",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "pulley-gt2-20t",
+   "name": "同步带轮 GT2-20T(带宽 6 mm 型)",
+   "category": "belt_drive",
+   "vendor_model": "通用件(GT2 齿形带轮)",
+   "key_specs": {
+    "teeth": 20,
+    "pitch_mm": 2,
+    "pitch_diameter_mm": 12.73,
+    "pitch_radius_mm": 6.37,
+    "stroke_per_rev_mm": 40
+   },
+   "unit_price_cny": 7,
+   "source_url": "https://product.mitsuboshi.com/",
+   "source_checked": "2026-11-22 · 厂商站(产品线入口)",
+   "uncertainty": "medium · 同上",
+   "notes": "半径大 → 同样扭矩出更大力(力 ∝ 1/r_p),推荐主选",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "pulley-gt3-20t",
+   "name": "同步带轮 GT3-20T(带宽 9 mm 型)",
+   "category": "belt_drive",
+   "vendor_model": "通用件(GT3 齿形带轮)",
+   "key_specs": {
+    "teeth": 20,
+    "pitch_mm": 3,
+    "pitch_diameter_mm": 19.1,
+    "pitch_radius_mm": 9.55,
+    "stroke_per_rev_mm": 60
+   },
+   "unit_price_cny": 8,
+   "source_url": "https://product.mitsuboshi.com/",
+   "source_checked": "2026-11-22 · 厂商站(产品线入口)",
+   "uncertainty": "medium · 同上",
+   "notes": "节圆半径 9.55 mm ⇒ 同样 0.05 N·m 输出扭矩能出 4.7 N,正好落在本机构 4–7 N 的需求窗口",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "spur-gear-m1-z20",
+   "name": "直齿轮 模数 1 / 齿数 20 / 孔径 5 mm",
+   "category": "gear",
+   "vendor_model": "米思 MISUMI / 国产 45# 钢或 45# 铝直齿轮",
+   "key_specs": {
+    "module_mm": 1,
+    "teeth": 20,
+    "pitch_diameter_mm": 20,
+    "face_width_mm": 10,
+    "bore_mm": 5
+   },
+   "unit_price_cny": 8,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 系列规格,未绑定具体料号",
+   "notes": "方案 3 用;齿条-齿轮 x = r_p·φ = 10·φ,r_p=10 mm ⇒ φ=0.65 rad(37°) 对应 6.5 mm 行程",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(齿轮;厂商规格可 POM)",
+   "material_basis": "推断:由 id/类别词元(gear)匹配规则「worm-gear|spur-gear|gear-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "rack-m1",
+   "name": "齿条 模数 1(铝,带安装孔)",
+   "category": "gear",
+   "vendor_model": "米思 MISUMI / 国产模数 1 齿条",
+   "key_specs": {
+    "module_mm": 1,
+    "length_mm": 500,
+    "height_mm": 10,
+    "accuracy": "6 级"
+   },
+   "unit_price_cny": 20,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 同上",
+   "notes": "不优先:本项目不需要定位精度(mechanism-options.md §2.5),且齿条-齿轮噪声大",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(齿条)",
+   "material_basis": "推断:由 id/类别词元(gear)匹配规则「rack-m1|ft-2025」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "worm-gear-wga-1-40",
+   "name": "蜗轮蜗杆 模数 1 / 蜗轮 40 齿(青铜蜗轮)",
+   "category": "gear",
+   "vendor_model": "米思 MISUMI WGA 系列 / 国产 JW 系列",
+   "key_specs": {
+    "module_mm": 1,
+    "worm_threads": 1,
+    "wheel_teeth": 40,
+    "wheel_pitch_diameter_mm": 40,
+    "lead_angle_deg": 4.49,
+    "self_locking": "是(需 μ>0.079;钢/青铜 μ≈0.05–0.10,裕度小,建议配滚动轴承)",
+    "efficiency_pct": 30
+   },
+   "unit_price_cny": 180,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "high · 自锁判据 λ 与效率为公式/经验推算,实际自锁裕度取决于润滑油与温升,必须实测",
+   "notes": "方案 A 的核心件:**唯一天然断电自锁**的选项;但 30% 效率 ⇒ 发热与耗电;建议直接买成品减速箱而不是自己配蜗杆副",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "45# 钢(齿轮;厂商规格可 POM)",
+   "material_basis": "推断:由 id/类别词元(gear)匹配规则「worm-gear|spur-gear|gear-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "planetary-gearbox-nema14-1-10",
+   "name": "行星减速箱 NEMA14 1:10(输出扭矩约 1 N·m)",
+   "category": "gear",
+   "vendor_model": "通用件(国产 NEMA14 行星减速箱)",
+   "key_specs": {
+    "ratio": 10,
+    "input": "NEMA14",
+    "output_torque_nm": 1.0,
+    "output_shaft_d_mm": 5,
+    "max_speed_rpm": 300
+   },
+   "unit_price_cny": 45,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "high · 输出扭矩随电机与批次波动大,购买时按'额定输出扭矩'而非'峰值'选",
+   "notes": "本机构需要的是**限幅到 0.003–0.05 N·m** 的输出扭矩;行星箱用来把电机转速降下来,力由电流限幅控制而不是靠齿比",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "行星减速箱(钢 + 工程塑) + 电机(复合)",
+   "material_basis": "推断:由 id/类别词元(gear)匹配规则「planetary-gearbox|gearbox」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "coupling-jm5",
+   "name": "梅花型弹性联轴器 JM5(夹紧式)",
+   "category": "gear",
+   "vendor_model": "通用件(国产 JM/JH 梅花联轴器)",
+   "key_specs": {
+    "bore_mm": 5,
+    "max_torque_nm": 0.35,
+    "max_speed_rpm": 12000
+   },
+   "unit_price_cny": 15,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 通用件",
+   "notes": "夹紧式可吸收 0.2 mm 的同轴度误差;若电机轴与传动轴不共线,联轴器会先打滑报废",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "联轴器(铝合金)",
+   "material_basis": "推断:由 id/类别词元(gear)匹配规则「coupling-jm|coupling」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "rod-end-kf08",
+   "name": "杆端球头(单杆端)KF08 / M8",
+   "category": "joint",
+   "vendor_model": "米思 MISUMI PS 杆端轴承 / 国产 KF08",
+   "key_specs": {
+    "thread": "M8×1.25",
+    "bore_d_mm": 8,
+    "outer_d_mm": 14,
+    "ball_d_mm": 11.9,
+    "angular_swivel_deg": 10,
+    "static_load_C0_n": 1180,
+    "radial_float_mm": 0.05
+   },
+   "unit_price_cny": 14,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 摆角 ±10°/静载为型号典型值,具体厂商差异较大",
+   "notes": "**必选件**(mechanism-options.md §4.8):连杆小头用它,吃角度误差与侧向力,防止机构憋死",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "鱼眼杆端(轴承钢)",
+   "material_basis": "推断:由 id/类别词元(joint)匹配规则「rod-end-kf|rod-end」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "rod-end-kf10",
+   "name": "杆端球头 KF10 / M10",
+   "category": "joint",
+   "vendor_model": "米思 MISUMI PS / 国产 KF10",
+   "key_specs": {
+    "thread": "M10×1.25",
+    "bore_d_mm": 10,
+    "outer_d_mm": 17,
+    "angular_swivel_deg": 10,
+    "static_load_C0_n": 2000
+   },
+   "unit_price_cny": 20,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 同上",
+   "notes": "压头力较大(≤7.6 N)时用 KF08 已足;KF10 留作升级",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "鱼眼杆端(轴承钢)",
+   "material_basis": "推断:由 id/类别词元(joint)匹配规则「rod-end-kf|rod-end」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "ball-stud-m6",
+   "name": "球头销 M6(带螺纹杆)",
+   "category": "joint",
+   "vendor_model": "通用件(国产 KF6 球头销)",
+   "key_specs": {
+    "thread": "M6",
+    "ball_d_mm": 10,
+    "swivel_deg": 12
+   },
+   "unit_price_cny": 5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 通用件",
+   "notes": "浮动压头与摇臂之间的连接件(替代方案 8 的球头)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "球头杆(轴承钢 + 球窝)",
+   "material_basis": "推断:由 id/类别词元(joint)匹配规则「ball-stud」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "spring-comp-d1-d8-n7",
+   "name": "压缩弹簧 线径 1.0 / 中径 8 / 有效圈 7(k≈2.8 N/mm)",
+   "category": "spring",
+   "vendor_model": "通用件(国产碳素弹簧钢丝 Compression Spring)",
+   "key_specs": {
+    "wire_d_mm": 1.0,
+    "mean_d_mm": 8,
+    "active_coils": 7,
+    "free_length_mm": 24,
+    "k_n_per_mm": 2.77,
+    "k_formula": "k = G·d⁴/(8·D³·n),G=79.3 GPa",
+    "material": "弹簧钢丝 SWOCH 或 65Mn"
+   },
+   "unit_price_cny": 1.5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达(米思有压缩弹簧系列)",
+   "uncertainty": "medium · **刚度 k 为公式推算**(实测会因端圈与热处理有 ±10% 偏差,必须做标定);价格为行情",
+   "notes": "**核心件**:串联动簧。预压 2 N + 机械限位压缩 2.0 mm ⇒ 开关受力上限 7.6 N。这是'碰到阻力就停'的力来源",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "spring-comp-d1.1-d8-n7",
+   "name": "压缩弹簧 线径 1.1 / 中径 8 / 有效圈 7(k≈4.0 N/mm)",
+   "category": "spring",
+   "vendor_model": "通用件(国产 Compression Spring)",
+   "key_specs": {
+    "wire_d_mm": 1.1,
+    "mean_d_mm": 8,
+    "active_coils": 7,
+    "k_n_per_mm": 4.05,
+    "k_formula": "k = G·d⁴/(8·D³·n)"
+   },
+   "unit_price_cny": 1.8,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 同上",
+   "notes": "刚度更大的版本:同样的 2 mm 过行程能顶到 10 N,但更容易顶坏摇臂,只在摇臂操作力实测 >4 N 时用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "spring-ext-light",
+   "name": "拉簧(轻力,用于浮动压头预压,k≈0.5 N/mm)",
+   "category": "spring",
+   "vendor_model": "通用件(国产 Extension Spring)",
+   "key_specs": {
+    "wire_d_mm": 0.5,
+    "mean_d_mm": 4,
+    "k_n_per_mm": 0.4,
+    "free_length_mm": 15
+   },
+   "unit_price_cny": 2,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 刚度为推算",
+   "notes": "浮动压头必须**常贴**:拉簧给 0.5 N 预压,保证回程时压头不离开摇臂面",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "leaf-steel-301-0p5",
+   "name": "弹簧钢片 301 / 0.5 × 10 mm(弹性指/压头)",
+   "category": "spring",
+   "vendor_model": "通用件(国产 SUS301 弹簧钢片)",
+   "key_specs": {
+    "thickness_mm": 0.5,
+    "width_mm": 10,
+    "yield_strength_mpa": 930,
+    "E_gpa": 206,
+    "beam_stiffness_note": "b=10,t=0.5,L=40 ⇒ k=3EI/L³=1.0 N/mm,端部挠度 4 mm@4 N"
+   },
+   "unit_price_cny": 9,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 挠度/刚度为公式推算(δ=FL³/3EI),实测受残余应力影响",
+   "notes": "弹性指方案唯一能用的材料:**打印件(PETG/PA12)会蠕变**,3 N 持续载荷下刚度随时间下降 ⇒ 冲不过卡榫",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "65Mn 弹簧钢",
+   "material_basis": "推断:由 id/类别词元(spring)匹配规则「spring」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "silicone-bumper-6x6x3",
+   "name": "自粘硅胶减震脚 6×6×3 mm(邵氏 50A)",
+   "category": "pad_soft",
+   "vendor_model": "通用件 / Kegi 风格自粘硅胶脚(中文市场\"硅胶减震垫\")",
+   "key_specs": {
+    "size_mm": [
+     6,
+     6,
+     3
+    ],
+    "hardness_shore_a": 50,
+    "adhesive": "压敏胶(丙烯酸)",
+    "compressible_pct": 30,
+    "temp_range_c": [
+     -40,
+     200
+    ]
+   },
+   "unit_price_cny": 0.6,
+   "source_url": "https://www.mcmaster.com/products/silicone-bumpers/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达(Silicone Bumpers 品类)",
+   "uncertainty": "medium · 硬度/尺寸为市场常见规格,价格为 10 只装摊薄价;国产件邵氏硬度偏差可达 ±10",
+   "notes": "**漆面保护的第一选择**:支架底脚与机器的一切接触点都垫它。整包(10 只)约 ¥6,可作为磨损件更换",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "硅胶",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「silicone-」;厂商规格页为准",
+   "process": "模压(按厂商规格)"
+  },
+  {
+   "id": "silicone-cushion-30x20x3",
+   "name": "硅胶减震垫片 30×20×3 mm(邵氏 50A)",
+   "category": "pad_soft",
+   "vendor_model": "通用件(裁切型硅胶垫)",
+   "key_specs": {
+    "size_mm": [
+     30,
+     20,
+     3
+    ],
+    "hardness_shore_a": 50,
+    "compressible_pct": 35
+   },
+   "unit_price_cny": 3,
+   "source_url": "https://www.mcmaster.com/products/silicone-bumpers/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商分类页可达",
+   "uncertainty": "medium · 价格为裁切件行情推算",
+   "notes": "支架底脚的大面积垫:面积大 ⇒ 压强低 ⇒ 漆面无印迹。接触压强目标 < 0.05 MPa",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "硅胶",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「silicone-」;厂商规格页为准",
+   "process": "模压(按厂商规格)"
+  },
+  {
+   "id": "silicone-tube-4x2",
+   "name": "硅胶管 内径 4 / 外径 6 mm(套杆端防磨)",
+   "category": "pad_soft",
+   "vendor_model": "通用件(硅胶管/硅胶套管)",
+   "key_specs": {
+    "id_mm": 4,
+    "od_mm": 6,
+    "hardness_shore_a": 50,
+    "length_mm": 1000
+   },
+   "unit_price_cny": 0.4,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 尺寸为市场通用规格,价格按米推算",
+   "notes": "套在压杆/连杆可能磨到漆面或塑料的部位;也可当弹性衬套(自润滑,替代铜套)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "硅胶",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「silicone-」;厂商规格页为准",
+   "process": "模压(按厂商规格)"
+  },
+  {
+   "id": "pu-foam-poron-4701-30",
+   "name": "PU 泡棉片 Poron 4701-30(厚 2 mm,填缝/垫平)",
+   "category": "pad_soft",
+   "vendor_model": "Rogers / 国产 PORON 4701-30 等效",
+   "key_specs": {
+    "thickness_mm": 2,
+    "density_kg_per_m3": 480,
+    "compression_set_pct": 10,
+    "sheet_mm": [
+     300,
+     300,
+     2
+    ]
+   },
+   "unit_price_cny": 14,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达;PORON 原厂规格页未逐一核对",
+   "uncertainty": "medium · 泡棉牌号与压缩永久变形按 Poron 4701 系列经验值;价格为国产等效片材",
+   "notes": "**跨机壳缝隙用**(缝隙 ≤2 mm 时底脚要骑缝,泡棉填平);也用来垫曲面。不能用它在主承力路径(会压陷)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PU 泡棉/胶辊(Poron 4701 等)",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「pu-foam|poron|pu-roller」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tpe-pad-2mm",
+   "name": "TPE 垫片 2 mm(贴漆面不留痕)",
+   "category": "pad_soft",
+   "vendor_model": "通用件(国产 TPE 弹性体垫)",
+   "key_specs": {
+    "thickness_mm": 2,
+    "hardness_shore_a": 60,
+    "sheet_mm": [
+     300,
+     200,
+     2
+    ]
+   },
+   "unit_price_cny": 7,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 硬度/残留物为国产 TPE 经验值;贴漆面不留痕是 TPE 相对 VHB 的优势",
+   "notes": "若用户不接受 VHB 的残胶,底脚改用自粘 TPE 垫(撕除后无痕)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "TPE",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「tpe-pad」;厂商规格页为准",
+   "process": "模压(按厂商规格)"
+  },
+  {
+   "id": "pu-roller-6mm",
+   "name": "PU 滚轮 Ø6 × 12 mm(压头滚动接触)",
+   "category": "pad_soft",
+   "vendor_model": "通用件(聚氨酯滚轮/惰轮)",
+   "key_specs": {
+    "diameter_mm": 6,
+    "width_mm": 12,
+    "hardness_shore_a": 80,
+    "bearing": "两粒 3×6 滚珠或 608 改"
+   },
+   "unit_price_cny": 2.5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 尺寸为常见规格;轴承配置需按实际孔径选",
+   "notes": "压头接触形式的优选:**滚动接触零刮擦**,且能吸收摇臂 ±18° 的角度变化;优于硅胶垫(会拖刮)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PU 泡棉/胶辊(Poron 4701 等)",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「pu-foam|poron|pu-roller」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "felt-pad",
+   "name": "毛毡垫 1 mm(防滑/防噪垫)",
+   "category": "pad_soft",
+   "vendor_model": "通用件(工业毛毡)",
+   "key_specs": {
+    "thickness_mm": 1,
+    "sheet_mm": [
+     300,
+     200,
+     1
+    ]
+   },
+   "unit_price_cny": 5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 通用耗材",
+   "notes": "支架底脚与机器之间的**减振垫**,吸掉电机运转的嗡嗡声传到面板",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "毛毡",
+   "material_basis": "推断:由 id/类别词元(pad_soft)匹配规则「felt-pad|felt」;厂商规格页为准",
+   "process": "模切(按厂商规格)"
+  },
+  {
+   "id": "adhesive-3m-vhb-4905",
+   "name": "3M VHB 4905 双面胶带(厚 1 mm,黑色)",
+   "category": "adhesive",
+   "vendor_model": "3M VHB 4905",
+   "key_specs": {
+    "thickness_mm": 1.0,
+    "width_mm": 12,
+    "length_mm": 300,
+    "peel_adhesion_n_per_12mm": 20,
+    "temperature_c": [
+     -40,
+     150
+    ],
+    "removable": "可撕除,残胶少(优于 300LPE)"
+   },
+   "unit_price_cny": 9,
+   "source_url": "https://www.3m.com/3M/en_US/categories/industrial-adhesives-tapes/vhb-tapes/",
+   "source_checked": "2026-11-22 · 域名被 Cloudflare 拦截(HTTP 403),未逐型号核对规格页;型号与厚度为 3M 公开系列常识",
+   "uncertainty": "high · **规格页未核对**;价格为行情推算;剥离力为 VHB 4905 的典型量级而非标称",
+   "notes": "支架底脚的可换粘接层。**注意**:3M 300LPE 系列会残胶,机器外壳上不要用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(adhesive)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "adhesive-3m-vhb-5952",
+   "name": "3M VHB 5952 双面胶带(厚 1.2 mm,黑色,高粘)",
+   "category": "adhesive",
+   "vendor_model": "3M VHB 5952",
+   "key_specs": {
+    "thickness_mm": 1.2,
+    "width_mm": 12,
+    "length_mm": 300,
+    "removable": "可撕除"
+   },
+   "unit_price_cny": 13,
+   "source_url": "https://www.3m.com/3M/en_US/categories/industrial-adhesives-tapes/vhb-tapes/",
+   "source_checked": "2026-11-22 · Cloudflare 拦截(HTTP 403),未逐型号核对",
+   "uncertainty": "high · 同上",
+   "notes": "粘接力更强的版本;用于垂直面或有振动时的底脚",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(adhesive)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "adhesive-loctite-243",
+   "name": "乐泰 243 螺纹锁固剂(中强度,可拆)",
+   "category": "adhesive",
+   "vendor_model": "Loctite 243",
+   "key_specs": {
+    "volume_ml": 20,
+    "strength": "中强度",
+    "removable": "可用力拆卸"
+   },
+   "unit_price_cny": 18,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 价格为行情;原厂规格页未核对",
+   "notes": "所有调好的螺钉上一点,防止振动松脱;注意**不要**让胶碰到硅胶垫(会脱粘)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(adhesive)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "screw-m3x10",
+   "name": "十字盘头螺钉 M3×10(不锈钢)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 304 不锈钢十字盘头)",
+   "key_specs": {
+    "thread": "M3×0.5",
+    "length_mm": 10,
+    "head_d_mm": 5.5,
+    "material": "304 不锈钢",
+    "grade": "A2-70"
+   },
+   "unit_price_cny": 0.15,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · ISO 标准件;价格为散件行情",
+   "notes": "打印件与铝件的常规连接;**靠近机器的一侧要用不锈钢**,避免锈迹染漆",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "screw-m2x6",
+   "name": "十字盘头螺钉 M2×6(不锈钢)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 304 不锈钢)",
+   "key_specs": {
+    "thread": "M2×0.4",
+    "length_mm": 6,
+    "head_d_mm": 3.8
+   },
+   "unit_price_cny": 0.12,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · ISO 标准件",
+   "notes": "打印件固定",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "screw-m4x12",
+   "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 304 不锈钢内六角)",
+   "key_specs": {
+    "thread": "M4×0.7",
+    "length_mm": 12,
+    "hex_socket_mm": 3
+   },
+   "unit_price_cny": 0.2,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · ISO 标准件",
+   "notes": "电机座、限位块固定",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "heatset-insert-m3",
+   "name": "M3 热熔螺母(黄铜/不锈钢)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 M3 热熔螺母,长度 4 mm)",
+   "key_specs": {
+    "thread": "M3×0.5",
+    "length_mm": 4,
+    "outer_d_mm": 4.0
+   },
+   "unit_price_cny": 0.6,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 通用件",
+   "notes": "打印件的**可拆**连接:多次拆装不把打印件打裂",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "dowel-pin-4mm",
+   "name": "圆柱销 Ø4 × 20 mm(定位销,GB/T 119.1)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 45# 钢标准销)",
+   "key_specs": {
+    "diameter_mm": 4,
+    "length_mm": 20,
+    "material": "45# 钢",
+    "fit": "m6"
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 国标件",
+   "notes": "曲柄/带轮/摆臂与轴的**轴向定位**;配 E 圈或 M3 螺钉压紧",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "circlip-4mm",
+   "name": "轴用弹性挡圈 Ø4 mm(外径 4 mm 轴用)",
+   "category": "fastener",
+   "vendor_model": "通用件(国产 DIN 471)",
+   "key_specs": {
+    "for_shaft_d_mm": 4,
+    "thickness_mm": 0.8,
+    "material": "65Mn"
+   },
+   "unit_price_cny": 0.5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · DIN 标准件",
+   "notes": "轴向限位",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "A2-70 不锈钢",
+   "material_basis": "推断:由 id/类别词元(fastener)匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-petg-filament",
+   "name": "PETG 打印线材 1.75 mm(原型件)",
+   "category": "material",
+   "vendor_model": "Bambu Lab / Prusament / 国产 PETG",
+   "key_specs": {
+    "E_gpa": 2.0,
+    "density_kg_per_m3": 1270,
+    "tensile_strength_mpa": 50,
+    "filament_d_mm": 1.75,
+    "recommended_nozzle_c": 240,
+    "creep": "低(但仍高于 PA12)"
+   },
+   "unit_price_cny": 60,
+   "source_url": "https://www.bambulab.com/",
+   "source_checked": "2026-11-22 · 厂商站入口可达;具体牌号材料表未逐页核对",
+   "uncertainty": "medium · E/密度按 PETG 手册区间取值;价格为 1 kg 行情",
+   "notes": "支架、压头座、限位块用 PETG;**不要**用来做受持续拉力的弹簧件(会蠕变)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-pa12-filament",
+   "name": "PA12 尼龙打印线材 1.75 mm(受力件/凸轮)",
+   "category": "material",
+   "vendor_model": "Bambu Lab / Intamsys / 国产 PA12",
+   "key_specs": {
+    "E_gpa": 1.8,
+    "density_kg_per_m3": 1010,
+    "tensile_strength_mpa": 45,
+    "creep": "明显优于 PETG",
+    "moisture_uptake_pct": 0.7,
+    "note": "打印前需 70–80 ℃ 烘干 8–12 h"
+   },
+   "unit_price_cny": 220,
+   "source_url": "https://www.bambulab.com/",
+   "source_checked": "2026-11-22 · 厂商站入口可达;牌号数据按手册区间",
+   "uncertainty": "medium · 牌号差异大(国产 PA12 拉伸强度可能低 20%);价格为 1 kg 行情",
+   "notes": "**凸轮、连杆、齿轮**用 PA12(抗蠕变、耐磨);注意吸湿后尺寸变大 0.5–1%,关键配合要留余量",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-pa-cf-filament",
+   "name": "PA-CF 碳纤增强尼龙 1.75 mm(量产受力件)",
+   "category": "material",
+   "vendor_model": "Bambu Lab / 国产 PA-CF",
+   "key_specs": {
+    "E_gpa": 2.6,
+    "density_kg_per_m3": 1100,
+    "tensile_strength_mpa": 70,
+    "note": "需 hardened 喷嘴,会磨损铝挤出面"
+   },
+   "unit_price_cny": 180,
+   "source_url": "https://www.bambulab.com/",
+   "source_checked": "2026-11-22 · 厂商站入口可达",
+   "uncertainty": "medium · 牌号差异大;价格为 1 kg 行情",
+   "notes": "量产版支架/连杆;刚度比 PA12 高 40%,同样载荷下挠度小",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-alu-plate-6061-3mm",
+   "name": "铝板 6061-T6 厚 3 mm(电机座/限位块)",
+   "category": "material",
+   "vendor_model": "米思 MISUMI / 国产 6061 铝板",
+   "key_specs": {
+    "thickness_mm": 3,
+    "E_gpa": 69,
+    "yield_mpa": 276,
+    "sheet_mm": [
+     200,
+     100,
+     3
+    ]
+   },
+   "unit_price_cny": 45,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 材料性能为手册标称;价格为余料行情",
+   "notes": "激光切割 + 打字;比打印件刚度高、重量低,适合电机座(电机 42 mm 见方,打印件会晃)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-acrylic-3mm",
+   "name": "亚克力板 3 mm(激光切割连杆/治具)",
+   "category": "material",
+   "vendor_model": "国产 PMMA 板",
+   "key_specs": {
+    "thickness_mm": 3,
+    "E_gpa": 3.2,
+    "note": "激光切割边缘脆,受力件慎用"
+   },
+   "unit_price_cny": 12,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 材料性能为手册标称",
+   "notes": "只做连杆/工装/模板,**不做**长期受力的弹簧件(亚克力有应力开裂)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-mdf-3mm",
+   "name": "中密度板 MDF 3 mm(激光切割试模/治具)",
+   "category": "material",
+   "vendor_model": "通用件(激光切割常用)",
+   "key_specs": {
+    "thickness_mm": 3,
+    "note": "强度低,只做工装"
+   },
+   "unit_price_cny": 3,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 通用耗材",
+   "notes": "便宜,适合做 1:1 纸样/间隙检查模板",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-steel-304-1mm",
+   "name": "不锈钢板 304 厚 1 mm(压头弹片/护板)",
+   "category": "material",
+   "vendor_model": "国产 304 不锈钢板",
+   "key_specs": {
+    "thickness_mm": 1,
+    "E_gpa": 193,
+    "yield_mpa": 205
+   },
+   "unit_price_cny": 22,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 材料性能为手册标称",
+   "notes": "薄板冲压弹性压头 / 贴机器的防护板(但仍需垫硅胶隔离)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "material-pom-sheet",
+   "name": "POM 板 5 mm(低摩擦衬套/滑块)",
+   "category": "material",
+   "vendor_model": "米思 MISUMI / 国产 POM",
+   "key_specs": {
+    "thickness_mm": 5,
+    "E_gpa": 2.8,
+    "friction_coefficient": 0.15,
+    "note": "自润滑,适合做导轨衬套"
+   },
+   "unit_price_cny": 30,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 材料性能为手册标称",
+   "notes": "替代铜套:低摩擦、无需润滑,消除方案 1 的\"侧隙蹭导轨\"异响",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "6061-T6 铝合金(板材)",
+   "material_basis": "推断:由 id/类别词元(material)匹配规则「material|^alu-plate|^plate」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "cable-bowden-1p5",
+   "name": "Bowden 拉索(内线 Ø1.5 mm / 外皮 Ø2 mm,不锈钢)",
+   "category": "cable_pull",
+   "vendor_model": "通用件(自行车变速/刹车线改装拉索)",
+   "key_specs": {
+    "inner_d_mm": 1.5,
+    "outer_d_mm": 2.0,
+    "breaking_load_n": 400,
+    "linear_density_g_per_m": 6,
+    "note": "输出端需配端头(压接或卷绕)"
+   },
+   "unit_price_cny": 5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达(米思有控制电缆系列)",
+   "uncertainty": "medium · 价格为自行车线改装的行情;米思控制电缆(带护套+端头)更贵约 ¥25/m",
+   "notes": "方案 C:面板只留一个 25 g 小支架,电机可装在机器任何位置 ⇒ **漆面接触面最小**。单向 ⇒ 必须配回位弹簧",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(cable_pull)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "cable-control-misumi",
+   "name": "控制电缆(带护套与端头,Ø2.5 mm)",
+   "category": "cable_pull",
+   "vendor_model": "米思 MISUMI 控制电缆",
+   "key_specs": {
+    "outer_d_mm": 2.5,
+    "min_bend_radius_mm": 40,
+    "note": "成品带端头,省工"
+   },
+   "unit_price_cny": 25,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 价格为系列行情,长度按米",
+   "notes": "若不想自己压端头,直接买成品;外壳摩擦使回程迟滞,靠回位弹簧力 > 摩擦力",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(cable_pull)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "cable-end-ferrule",
+   "name": "拉索端头(压接式,Ø2 mm 专用)",
+   "category": "cable_pull",
+   "vendor_model": "通用件(自行车线端帽)",
+   "key_specs": {
+    "for_inner_d_mm": 1.5,
+    "length_mm": 10
+   },
+   "unit_price_cny": 1.5,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 通用件",
+   "notes": "拉索与压头连接的必备件;不压接而是缠绕固定会滑脱",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(cable_pull)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "magnet-n35-8x3",
+   "name": "钕铁硼磁铁 N35 Ø8×3 mm(镀镍)",
+   "category": "magnet",
+   "vendor_model": "通用件(国产 N35 钕铁硼)",
+   "key_specs": {
+    "remanence_br_t": 1.23,
+    "size_mm": [
+     8,
+     3
+    ],
+    "pull_force_estimate_n": 6.1,
+    "pull_force_formula": "F ≈ B²A/(2μ₀),B≈0.45·Br(接触面估算)",
+    "temp_limit_c": 80
+   },
+   "unit_price_cny": 3,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "high · **吸力为估算**(接触面磁场按 0.45·Br 假设,实际 3–8 N);吸/放不对称,不可靠",
+   "notes": "**方案 9 已判定不可行**:普通机械摇臂无法被磁铁驱动(运动方向不对)。仅在用户同意'在摇臂外贴一片铁磁推片'时才用",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "NdFeB N35 磁铁",
+   "material_basis": "推断:由 id/类别词元(magnet)匹配规则「magnet-n35|magnet」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "consumable-lubricant-grease",
+   "name": "锂基润滑脂(导轨/齿面)",
+   "category": "consumable",
+   "vendor_model": "通用件(美孚 EP2 / 国产锂基脂)",
+   "key_specs": {
+    "note": "少量即可;硅胶垫与 VHB 处**禁止**上油"
+   },
+   "unit_price_cny": 12,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "low · 通用耗材",
+   "notes": "只涂导轨/齿面/轴承;**油会污染硅胶垫并让 VHB 脱粘**",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(consumable)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "consumable-print-service",
+   "name": "3D 打印代工(PA12,按克计价)",
+   "category": "consumable",
+   "vendor_model": "国内打印服务(如 3D 打印服务商 SLS/MJF)",
+   "key_specs": {
+    "price_cny_per_kg": 180,
+    "tolerance_mm": 0.2,
+    "min_layer_mm": 0.1
+   },
+   "unit_price_cny": 180,
+   "source_url": "https://www.intamsys.com/",
+   "source_checked": "2026-11-22 · 厂商站入口可达;具体服务报价未核对",
+   "uncertainty": "high · 服务报价随批量与材料波动大,本数值为经验区间中值",
+   "notes": "自制件成本基准:一个支架+压头座总重约 60–90 g ⇒ PA12 打印约 ¥11–16/台;PETG FDM 自打约 ¥2/台",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "打印耗材(PLA/PA-CF,按服务)",
+   "material_basis": "推断:由 id/类别词元(consumable)匹配规则「consumable-print|print-service」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "consumable-silicone-adhesive",
+   "name": "硅胶专用粘接剂(免粘接自粘硅胶脚备用)",
+   "category": "consumable",
+   "vendor_model": "通用件(硅酮结构胶/中性固化胶)",
+   "key_specs": {
+    "cure_time_h": 24,
+    "note": "会渗到机器表面,慎用;优先自粘背胶"
+   },
+   "unit_price_cny": 15,
+   "source_url": "https://www.misumi-ec.com/",
+   "source_checked": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "uncertainty": "medium · 通用耗材",
+   "notes": "**最后手段**;会留下不可逆的胶痕,与'不损伤漆面'冲突",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "按条目名称(润滑/胶粘剂)",
+   "material_basis": "推断:由 id/类别词元(consumable)匹配规则「adhesive|grease|loctite」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "pulley-htd5m-40t",
+   "name": "HTD-5M 同步带轮 40 齿(钢芯/铝)",
+   "category": "belt_drive",
+   "vendor_model": "通用件(HTD-5M 40T);铝制 Ø27.5 mm 级",
+   "key_specs": {
+    "teeth": 40,
+    "pitch_mm": 5.0,
+    "pitch_diameter_mm": 63.66,
+    "belt_length_per_rev_mm": 200.0,
+    "outer_diameter_mm": 64.0,
+    "bore_mm": 5.0,
+    "note": "★ HTD-5M(节距 5 mm):40T ⇒ 分度圆 Ø63.66、带长/转 200 mm。★ **但 r_p=31.83 mm 太大**:装到 NEMA17 上每安培只有 3.05 N ⇒ 拨不动 7 N 的脱扣阻力 ⇒ 本项目**不要用 40T**;力窗口要求 r_p ∈ [10.6, 13.8] mm"
+   },
+   "unit_price_cny": 12,
+   "source_url": "https://www.gt2belt.com/",
+   "source_checked": "2026-11-22 · 通用件规格按 HTD-5M 标准推算(齿距 5 mm,40T 分度圆 Ø63.66 mm)",
+   "uncertainty": "medium · 价格为 1688/淘宝行情推算;不同厂家的轮径与齿形有差异",
+   "notes": "★ 本轮新增(drive-scout):16T/20T 带轮在 7~12 N 小力窗口下会不失步 ⇒ 改 40T。1:1 同步 ⇒ 80 mm/rev;★ 注意:这是 HTD-5M(节距 5 mm),不是 GT2(节距 2 mm)——GT2 的 40T 轮会小一圈",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "belt-htd5m-5mm-steel-core",
+   "name": "HTD-5M 同步带 5 mm 宽(钢芯)",
+   "category": "belt_drive",
+   "vendor_model": "通用件(HTD-5M 钢芯)",
+   "key_specs": {
+    "pitch_mm": 5.0,
+    "width_mm": 5.0,
+    "tension_spec_n": 40,
+    "elongation_pct": 0.15,
+    "note": "★ 必须钢芯:玻纤芯在 40 N 张紧下的伸长 0.238 mm,超出 0.05 mm 的位置重复性预算"
+   },
+   "unit_price_cny": 18,
+   "source_url": "https://www.gt2belt.com/",
+   "source_checked": "2026-11-22 · 规格按 HTD-5M 标准推算",
+   "uncertainty": "medium · 价格随长度变化(按 1 m 估)",
+   "notes": "跨距 ~200 mm ⇒ 实际需 2×200+包角 ≈ 450 mm;建议买 600 mm 一段;★ 同上:HTD-5M,不是 GT2",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "pulley-htd5m-20t",
+   "name": "HTD-5M 同步带轮 20 齿(孔 8 mm)",
+   "category": "belt_drive",
+   "vendor_model": "通用件(HTD-5M 20T, 孔 8 mm)",
+   "key_specs": {
+    "teeth": 20,
+    "pitch_mm": 5.0,
+    "pitch_diameter_mm": 31.83,
+    "belt_length_per_rev_mm": 100.0,
+    "bore_mm": 8.0,
+    "note": "★ HTD-5M 20T ⇒ 分度圆 Ø31.83、**带长/转 100 mm**。★ GT2 的 20T 才是 40 mm/rev —— **别混**;r_p=15.9 mm 略大于力窗口上沿 13.8 mm"
+   },
+   "unit_price_cny": 9,
+   "source_url": "https://www.gt2belt.com/",
+   "source_checked": "2026-11-22 · HTD-5M 标准参数(节距 5 mm;20T 分度圆 Ø31.83 mm)",
+   "uncertainty": "medium · 价格为 1688/淘宝行情推算",
+   "notes": "布局稿的默认传动用它做 2:1 减速的从动轮(40T 电机端 → 20T 丝杠端)",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "pulley-htd5m-16t",
+   "name": "HTD-5M 同步带轮 16 齿(孔 5 mm)★ 力窗口正解",
+   "category": "belt_drive",
+   "vendor_model": "通用件(HTD-5M 16T, 孔 5 mm, 铝)",
+   "key_specs": {
+    "teeth": 16,
+    "pitch_mm": 5.0,
+    "pitch_diameter_mm": 25.46,
+    "radius_mm": 12.73,
+    "belt_length_per_rev_mm": 80.0,
+    "outer_diameter_mm": 26.0,
+    "bore_mm": 5.0,
+    "force_per_amp_n_per_a": 7.63,
+    "note": "★ r_p=12.73 mm ⇒ 落在力窗口要求的 r_p ∈ [10.6, 13.8] 内;与 GT2-40T(节距 2 mm)**几何等价**(同 r、同 80 mm/rev),但 16T 更小更便宜"
+   },
+   "unit_price_cny": 8,
+   "source_url": "https://www.gt2belt.com/",
+   "source_checked": "2026-11-22 · HTD-5M 标准参数(节距 5 mm;16T 分度圆 Ø25.46 mm)",
+   "uncertainty": "medium · 价格为 1688/淘宝行情推算",
+   "notes": "★ mfg-scout 指出:40T 装 NEMA17 拨不动(每安培只有 3.05 N)⇒ 采购这一档",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "material_basis": "推断:由 id/类别词元(belt_drive)匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+   "process": "按厂商规格"
+  }
+ ],
+ "notes_on_completeness": "['本表覆盖 mechanism-options.md 中 §5 三个组合方案(A 保守 / B 均衡 / C 省料)所需的全部机械件。', '电机、步进驱动器、MCU、蓝牙模块不在本表(见 motor-scout / elec-scout)。', \"带 source_checked 中标注 'Cloudflare 拦截' 或 '未逐型号核对' 的条目,采购前请用厂商/经销商页面复核规格。\", '价格均为 2026-11 的中国市场行情推算,批量采购与旺季会有 ±30% 波动。']"
+}

@@ -67,6 +67,52 @@ pub struct Light {
     pub area_angle_deg: f64,
     /// 面积光的方向采样数(1…8;1 = 旧行为)。方向取自**固定 Poisson 盘** ⇒ 逐字节可复现。
     pub area_samples: u32,
+    /// ★★ **光深度图的重心坐标口径**(G8.5 定档 · G8.6 改缺省):
+    ///   · `Fixed`(**缺省**)= 修正后的口径(权重按顶点归位)⇒ 深度值是对的 ⇒ 阴影的几何是对的;
+    ///   · `Legacy` = 旧口径 ⇒ **只**用来复现"修复前的旧字节"(权重是**轮转**的:
+    ///     w0=w_C · w1=w_A · w2=w_B ⇒ 深度插值到错的顶点上 ⇒ 阴影大面积错乱)。
+    ///   ★ **为什么缺省是 `fixed`**:缺省路径必须是对的 —— 交付一个"默认把阴影渲错"的
+    ///     渲染器,等于交付一个错的渲染器。G8.5 为了保全证据轨字节而"缺省保持 legacy",
+    ///     那是**当时**的权宜;G8.6 的裁决是**默认必须是正确的**,并把因此受影响的
+    ///     基线**显式、有据、可追溯地**刷新(见 `conformance/store-checks.md` §71)。
+    ///   ★ `legacy` **保留**(不是删掉):它是"复现旧字节"的档,用于复现旧证据与做对照。
+    pub weights: ShadowWeights,
+}
+
+/// ★★ **光深度图的重心坐标口径**(G8.5 定档 · G8.6 改缺省)—— 见 [`Light::weights`]。
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum ShadowWeights {
+    /// 旧口径(**权重被轮转** ⇒ 阴影几何是错的)⇒ 只用于复现旧字节;**不是**缺省。
+    Legacy,
+    /// 修正后的口径(权重按顶点归位)⇒ **缺省**。
+    Fixed,
+}
+
+impl Default for ShadowWeights {
+    /// ★ **缺省 = `Fixed`**(G8.6 的裁决:默认必须是正确的)。
+    ///   `Legacy` 保留为"复现旧字节"的档 ⇒ 显式 `--shadow-weights legacy` 仍然可用。
+    fn default() -> ShadowWeights {
+        ShadowWeights::Fixed
+    }
+}
+
+impl ShadowWeights {
+    /// 从命令行/字符串解析(不认识的口径 ⇒ 返回 `None` ⇒ 调用方报错 ⇒ 不许悄悄回落)。
+    pub fn parse(text: &str) -> Option<ShadowWeights> {
+        match text {
+            "legacy" => Some(ShadowWeights::Legacy),
+            "fixed" => Some(ShadowWeights::Fixed),
+            _ => None,
+        }
+    }
+
+    /// 字符串形式(写进出处/机检报告)。
+    pub fn as_str(self) -> &'static str {
+        match self {
+            ShadowWeights::Legacy => "legacy",
+            ShadowWeights::Fixed => "fixed",
+        }
+    }
 }
 
 impl Default for Light {
@@ -85,6 +131,7 @@ impl Default for Light {
             pcf_radius: 1.5,
             area_angle_deg: 0.0,
             area_samples: 1,
+            weights: ShadowWeights::default(),
         }
     }
 }
@@ -187,6 +234,35 @@ impl LightDepthMap {
 /// **第二遍几何**:从光视角把三角形渲成一张深度图(纯函数;固定遍历序 ⇒ 逐字节可复现)。
 ///
 /// ★ 正交投影 ⇒ 深度在光平面上是**线性**的 ⇒ 不需要透视校正。
+
+/// ★★ **重心坐标**(G8.5 修 bug 时抽出来的纯函数)⇒ 可以**直接单测**。
+///
+/// ★ **按顶点归位**:返回 `(w_A, w_B, w_C)` —— P = w_A·A + w_B·B + w_C·C。
+///   旧写法算的是 `cross(B−A, P−A)/area` ⇒ 那其实是 **C 的权重**
+///   (P=A 时为 0、P=C 时为 1)⇒ 三个权重被**轮转**了(旧: w0=w_C · w1=w_A · w2=w_B)
+///   ⇒ 深度被**插值到错误的顶点上** ⇒ 光深度图里的深度是乱的 ⇒ 阴影大面积错乱
+///   (G8 的跨实现对拍实测:Cornell 盒几乎整幅被判成"在阴影里")。
+///   正确的重心坐标:w_A = cross(B−P, C−P)/area · w_B = cross(C−P, A−P)/area · w_C = 1−w_A−w_B。
+/// ★ **这条是 `fixed` 口径的实现**(缺省)⇒ `legacy` 分支是"复现旧字节"的那一份。
+///
+/// ★ 点在三角形外 ⇒ 返回 `None`(调用方跳过该纹素)。
+fn barycentric(
+    pa: [f64; 3],
+    pb: [f64; 3],
+    pc: [f64; 3],
+    sx: f64,
+    sy: f64,
+    area: f64,
+) -> Option<(f64, f64, f64)> {
+    let w_a = ((pb[0] - sx) * (pc[1] - sy) - (pb[1] - sy) * (pc[0] - sx)) / area;
+    let w_b = ((pc[0] - sx) * (pa[1] - sy) - (pc[1] - sy) * (pa[0] - sx)) / area;
+    let w_c = 1.0 - w_a - w_b;
+    if w_a < 0.0 || w_b < 0.0 || w_c < 0.0 {
+        return None;
+    }
+    Some((w_a, w_b, w_c))
+}
+
 /// ★ 只保留**最近**的遮挡体(深度更小者胜)—— 与主渲染器的"先写者胜"同一口径。
 pub fn build_light_depth_map(triangles: &[Tri], light: &Light) -> LightDepthMap {
     let mut map = LightDepthMap::empty(light.resolution, light.ortho_scale);
@@ -221,13 +297,26 @@ pub fn build_light_depth_map(triangles: &[Tri], light: &Light) -> LightDepthMap 
             let sy = (ty as f64 + 0.5) / resolution as f64 * 2.0 - 1.0;
             for tx in x0..=x1 {
                 let sx = (tx as f64 + 0.5) / resolution as f64 * 2.0 - 1.0;
-                let w0 = ((pb[0] - pa[0]) * (sy - pa[1]) - (pb[1] - pa[1]) * (sx - pa[0])) / area;
-                let w1 = ((pc[0] - pb[0]) * (sy - pb[1]) - (pc[1] - pb[1]) * (sx - pb[0])) / area;
-                let w2 = 1.0 - w0 - w1;
-                if w0 < 0.0 || w1 < 0.0 || w2 < 0.0 {
-                    continue;
-                }
-                let depth = w0 * pa[2] + w1 * pb[2] + w2 * pc[2];
+                // ★★ **重心坐标口径**(G8.5 定档 · G8.6 改缺省):
+                //   `fixed`(**缺省**)= 权重按顶点归位 ⇒ 深度值是对的 ⇒ 阴影几何是对的;
+                //   `legacy` = 旧写法(权重轮转)⇒ 只用来复现修复前的旧字节(不是缺省)。
+                let depth = match light.weights {
+                    ShadowWeights::Legacy => {
+                        let w0 = ((pb[0] - pa[0]) * (sy - pa[1]) - (pb[1] - pa[1]) * (sx - pa[0])) / area;
+                        let w1 = ((pc[0] - pb[0]) * (sy - pb[1]) - (pc[1] - pb[1]) * (sx - pb[0])) / area;
+                        let w2 = 1.0 - w0 - w1;
+                        if w0 < 0.0 || w1 < 0.0 || w2 < 0.0 {
+                            continue;
+                        }
+                        w0 * pa[2] + w1 * pb[2] + w2 * pc[2]
+                    }
+                    ShadowWeights::Fixed => {
+                        let Some((w_a, w_b, w_c)) = barycentric(pa, pb, pc, sx, sy, area) else {
+                            continue;
+                        };
+                        w_a * pa[2] + w_b * pb[2] + w_c * pc[2]
+                    }
+                };
                 let index = ty * resolution + tx;
                 if depth < map.depths[index] {
                     map.depths[index] = depth;
@@ -817,5 +906,41 @@ mod area_tests {
         // 确定性:再调一次逐位相同。
         let again = area_directions(&light);
         assert_eq!(many, again);
+    }
+
+    /// ★★ **G8.5 回归测试**:重心坐标必须**按顶点归位**。
+    /// 旧实现把权重**轮转**了(w0=w_C · w1=w_A · w2=w_B)⇒ 光深度图里的深度
+    /// 插值到了错误的顶点上 ⇒ 阴影大面积错乱(G8 的跨实现对拍实测:
+    /// Cornell 盒几乎整幅被判成"在阴影里")。
+    #[test]
+    fn barycentric_weights_are_assigned_to_the_right_vertex() {
+        // 一个**倾斜**的三角形(三个顶点的深度各不相同 ⇒ 权重轮转一定会露出来)。
+        let pa = [0.0, 0.0, 0.2];
+        let pb = [1.0, 0.0, 0.5];
+        let pc = [0.0, 1.0, 0.9];
+        let area = (pb[0] - pa[0]) * (pc[1] - pa[1]) - (pb[1] - pa[1]) * (pc[0] - pa[0]);
+        // ★ 顶点本身:权重必须是 (1,0,0) / (0,1,0) / (0,0,1)。
+        let at_a = barycentric(pa, pb, pc, pa[0], pa[1], area).expect("A 在三角形内");
+        assert!((at_a.0 - 1.0).abs() < 1.0e-12, "A 的权重应是 1,得到 {at_a:?}");
+        assert!(at_a.1.abs() < 1.0e-12 && at_a.2.abs() < 1.0e-12, "A 的其它权重应为 0:{at_a:?}");
+        let at_b = barycentric(pa, pb, pc, pb[0], pb[1], area).expect("B 在三角形内");
+        assert!((at_b.1 - 1.0).abs() < 1.0e-12, "B 的权重应是 1,得到 {at_b:?}");
+        assert!(at_b.0.abs() < 1.0e-12 && at_b.2.abs() < 1.0e-12, "B 的其它权重应为 0:{at_b:?}");
+        let at_c = barycentric(pa, pb, pc, pc[0], pc[1], area).expect("C 在三角形内");
+        assert!((at_c.2 - 1.0).abs() < 1.0e-12, "C 的权重应是 1,得到 {at_c:?}");
+        assert!(at_c.0.abs() < 1.0e-12 && at_c.1.abs() < 1.0e-12, "C 的其它权重应为 0:{at_c:?}");
+        // ★ 重心 ⇒ 插值出的点必须等于原点。
+        let (sx, sy) = (0.25, 0.35);
+        let w = barycentric(pa, pb, pc, sx, sy, area).expect("内点");
+        assert!((w.0 + w.1 + w.2 - 1.0).abs() < 1.0e-12, "权重和应为 1:{w:?}");
+        let px = w.0 * pa[0] + w.1 * pb[0] + w.2 * pc[0];
+        let py = w.0 * pa[1] + w.1 * pb[1] + w.2 * pc[1];
+        assert!((px - sx).abs() < 1.0e-12 && (py - sy).abs() < 1.0e-12, "反解的点不对");
+        // ★ 深度插值必须落在**该点自身**的深度上(权重轮转的话这里会错)。
+        let depth = w.0 * pa[2] + w.1 * pb[2] + w.2 * pc[2];
+        let plane = 0.2 + (sx - 0.0) * (0.5 - 0.2) + (sy - 0.0) * (0.9 - 0.2);
+        assert!((depth - plane).abs() < 1.0e-12, "深度插值错位:{depth} vs {plane}");
+        // ★ 三角形外的点 ⇒ None。
+        assert!(barycentric(pa, pb, pc, 2.0, 2.0, area).is_none(), "外点不该有权重");
     }
 }

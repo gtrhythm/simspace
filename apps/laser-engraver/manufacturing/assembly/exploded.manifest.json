@@ -1,0 +1,272 @@
+{
+  "app": "laser-engraver",
+  "members": [
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.076696,
+        0.997054
+      ],
+      "explode_mm": 24.0,
+      "member": "axis_x",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        160.0,
+        138.159284,
+        283.929308
+      ],
+      "world_center_mm": [
+        160.0,
+        140.0,
+        260.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        -0.391244,
+        0.335352,
+        0.857011
+      ],
+      "explode_mm": 24.0,
+      "member": "axis_y",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        45.610145,
+        258.048448,
+        250.568255
+      ],
+      "world_center_mm": [
+        55.0,
+        250.0,
+        230.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        -0.813733,
+        0.0,
+        0.581238
+      ],
+      "explode_mm": 24.0,
+      "member": "axis_z",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        0.470397,
+        160.0,
+        113.949717
+      ],
+      "world_center_mm": [
+        20.0,
+        160.0,
+        100.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "explode_mm": 24.0,
+      "member": "axis_a",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        160.0,
+        160.0,
+        44.0
+      ],
+      "world_center_mm": [
+        160.0,
+        160.0,
+        20.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.707107,
+        0.707107,
+        0.0
+      ],
+      "explode_mm": 12.0,
+      "member": "frame",
+      "parent": "bench",
+      "world_center_exploded_mm": [
+        168.485281,
+        168.485281,
+        0.0
+      ],
+      "world_center_mm": [
+        160.0,
+        160.0,
+        0.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.732793,
+        0.0,
+        0.680451
+      ],
+      "explode_mm": 36.0,
+      "member": "head",
+      "parent": "axis_z",
+      "world_center_exploded_mm": [
+        186.380566,
+        160.0,
+        254.49624
+      ],
+      "world_center_mm": [
+        160.0,
+        160.0,
+        230.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.38075,
+        0.0,
+        0.924678
+      ],
+      "explode_mm": 24.0,
+      "member": "camera",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        239.137995,
+        160.0,
+        192.192274
+      ],
+      "world_center_mm": [
+        230.0,
+        160.0,
+        170.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        0.953583,
+        0.301131
+      ],
+      "explode_mm": 24.0,
+      "member": "projector",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        160.0,
+        277.885984,
+        37.227153
+      ],
+      "world_center_mm": [
+        160.0,
+        255.0,
+        30.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        -0.61547,
+        0.777436,
+        0.129573
+      ],
+      "explode_mm": 24.0,
+      "member": "cal_target",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        50.228711,
+        298.65847,
+        23.109745
+      ],
+      "world_center_mm": [
+        65.0,
+        280.0,
+        20.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.690451,
+        0.690451,
+        0.215766
+      ],
+      "explode_mm": 12.0,
+      "member": "workpiece",
+      "parent": "bench",
+      "world_center_exploded_mm": [
+        168.285412,
+        168.285412,
+        52.589191
+      ],
+      "world_center_mm": [
+        160.0,
+        160.0,
+        50.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.088045,
+        0.704361,
+        0.704361
+      ],
+      "explode_mm": 24.0,
+      "member": "x_nut_seat",
+      "parent": "frame",
+      "world_center_exploded_mm": [
+        182.113082,
+        336.904657,
+        176.904657
+      ],
+      "world_center_mm": [
+        180.0,
+        320.0,
+        160.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.088045,
+        0.704361,
+        0.704361
+      ],
+      "explode_mm": 36.0,
+      "member": "z_nut_seat",
+      "parent": "axis_z",
+      "world_center_exploded_mm": [
+        43.169623,
+        345.356986,
+        285.356986
+      ],
+      "world_center_mm": [
+        40.0,
+        320.0,
+        260.0
+      ]
+    }
+  ],
+  "preview": {
+    "note": "包围盒示意图(可看件名与层次),不是渲染",
+    "png": "exploded.png",
+    "svg": "exploded.svg"
+  },
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/le-engraver.json",
+        "sha256": "0acaa7d1c4804711d95fa0e7fc14c0768541de5d1c5c443ea99936fbc37a86c2"
+      },
+      {
+        "path": "../../artifacts/laser-engraver/csg-tree.json",
+        "sha256": "6b725a51d0c02030015ab4e37af5c1a5829fc3a0d95ff4dfd979dbed3cbbac22"
+      },
+      {
+        "path": "../../artifacts/laser-engraver/assembly.step",
+        "sha256": "484e1ff733cfe62b47da5b4d35c346cdafdaca3bfde4a21aeaed5dab37c91476"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "rule": "每成员沿装配轴(父→子方向,世界系)外推 12mm × 树深;step 层级装配(NAUO + 外推 Location)",
+  "schema": "simspace-exploded/1.0"
+}

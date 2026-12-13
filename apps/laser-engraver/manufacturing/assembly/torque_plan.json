@@ -1,0 +1,311 @@
+{
+ "schema": "simspace-torque-plan/1.0",
+ "app": "laser-engraver",
+ "note": "★ 工程默认档的建议(**待确认**)⇒ 不等于已确认的扭矩;不编型号;catalog_candidates 只引用目录里真实存在的条目",
+ "catalog_fasteners": [
+  {
+   "id": "nut-antibacklash-t8",
+   "name": "T8 四头抗间隙螺母",
+   "thread": null,
+   "specs": {},
+   "source": {
+    "doc": "米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/",
+    "accessed": "2026-11-14"
+   }
+  },
+  {
+   "id": "fastener-tnut-m5",
+   "name": "T 型槽螺母 M5(弹簧滚珠型)",
+   "thread": null,
+   "specs": {},
+   "source": {
+    "doc": "米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/",
+    "accessed": "2026-11-14"
+   }
+  },
+  {
+   "id": "fastener-shcs-m4x20",
+   "name": "内六角圆柱头螺钉 ISO 4762 M4×20",
+   "thread": null,
+   "specs": {},
+   "source": {
+    "doc": "McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/",
+    "accessed": "2026-11-14"
+   }
+  },
+  {
+   "id": "fastener-heatinsert-m3",
+   "name": "黄铜热熔螺母 M3",
+   "thread": null,
+   "specs": {},
+   "source": {
+    "doc": "McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/",
+    "accessed": "2026-11-14"
+   }
+  },
+  {
+   "id": "fastener-lhx-m3",
+   "name": "内六角扳手(对边 3 mm)",
+   "thread": null,
+   "specs": {},
+   "source": {
+    "doc": "McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/",
+    "accessed": "2026-11-14"
+   }
+  }
+ ],
+ "rows": [
+  {
+   "parent": "frame",
+   "child": "axis_a",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "axis_x",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "axis_y",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "axis_z",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "cal_target",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "camera",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "bench",
+   "child": "frame",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "axis_z",
+   "child": "head",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "projector",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "bench",
+   "child": "workpiece",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "frame",
+   "child": "x_nut_seat",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "axis_z",
+   "child": "z_nut_seat",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "fastener-lhx-m3"
+   ],
+   "primary_candidate": "fastener-lhx-m3",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  }
+ ]
+}

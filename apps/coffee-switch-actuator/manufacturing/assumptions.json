@@ -1,0 +1,99 @@
+{
+ "format": "simspace-delivery-assumptions/1.0",
+ "app": "coffee-switch-actuator",
+ "note": "本台账登记**结论所依赖的建模假定** ⇒ 交付报告里的「成立」= **在这些前提下成立**，不是无条件的成立。★ 每条都要带出处；方向未知的**必须**给出兜办法（实测/验收项）。",
+ "direction_legend": {
+  "optimistic": "算出的结论**偏乐观**（真机更差）⇒ 制造方加安全系数即可兜住",
+  "conservative": "算出的结论**偏保守**（真机更好）⇒ 安全侧",
+  "unknown": "★ **方向未知** ⇒ **不能靠安全系数兜** ⇒ 必须实测或加验收项"
+ },
+ "assumptions": [
+  {
+   "id": "A-1",
+   "assumption": "摩擦系数**不随温度变**",
+   "value": "μ = **0.8 常量**",
+   "source": "`space/cs-actuator.json` → `members[2].attrs.mu`（source `cs-v1@2.0`）",
+   "affects": [
+    "grip_ok"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真机 μ(T) 随温度**下降** ⇒ 实机夹持余量比算出的更小",
+   "action": "夹持余量按**实机工作温度**加安全系数"
+  },
+  {
+   "id": "A-2",
+   "assumption": "胶垫**只按线性弹性**（无滞回/蠕变）",
+   "value": "`pad_deflect` 线性弹性",
+   "source": "`cs-v1` 行为库；缺口 G-4",
+   "affects": [
+    "grip_ok",
+    "action_time_ok"
+   ],
+   "direction": "optimistic",
+   "direction_note": "卸载路径的残余变形被低估 ⇒ 残余夹持力偏乐观（幅度未知）",
+   "action": "夹持力按**加载-卸载**工况加系数"
+  },
+  {
+   "id": "A-3",
+   "assumption": "波形面阻力是**唯象曲线**（无摩擦/爬坡/抬起机构接触）",
+   "value": "F = F_slope + (F_detent − F_slope)·max(0, 1 − d/d_peak)",
+   "source": "`cs-v1`；缺口 G-7",
+   "affects": [
+    "flip_ok",
+    "force_margin_ok"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真实接触的摩擦/爬坡只会**增大**所需力 ⇒ 力窗口偏乐观",
+   "action": "力窗口按**最小脱扣阻力**工况加系数"
+  },
+  {
+   "id": "A-4",
+   "assumption": "电机按**线性摩擦地板**算（无转矩-转速饱和/温漂/批次差）",
+   "value": "τ = K_t·(I_limit − I_free·ω/ω_free)",
+   "source": "`cs-v1`；缺口 G-9",
+   "affects": [
+    "i_limit_ok",
+    "出力相关判据"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真机低速/高温下出力**更小** ⇒ 算出的出力偏乐观",
+   "action": "电流上限按**最低电池电压 + 高温**折算"
+  },
+  {
+   "id": "A-5",
+   "assumption": "**立柱刚度不进模型**（45 mm PA12 打印柱端部挠度约 8.0 mm；铝 15×5 只要 0.027 mm）",
+   "value": "不建模",
+   "source": "传动稿算值（`apps/coffee-switch-actuator/MODEL.md` §7 第 8 条）；缺口 G-11",
+   "affects": [
+    "越峰角度偏差"
+   ],
+   "direction": "unknown",
+   "direction_note": "挠曲使实际压入角**偏大或偏小**取决于接触先后 ⇒ 方向判不出来",
+   "action": "★ 二选一：换成**铝型材立柱**，或**在验收里加「实际越峰角度」实测项**"
+  },
+  {
+   "id": "A-6",
+   "assumption": "电池按**标称容量**算（无内阻/自放电/温度效应）",
+   "value": "`battery_days` = 标称容量口径",
+   "source": "`cs-v1`；缺口 G-6",
+   "affects": [
+    "续航与电池选型（不影响判据结论）"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真机续航**短于**算出的",
+   "action": "电池选型按**保守天数**走"
+  },
+  {
+   "id": "A-7",
+   "assumption": "BLE「**动作期间活跃**」",
+   "value": "`i_active` 真读真用（已闭合 G-5），全天真实占空比曲线无权威数据",
+   "source": "`cs-v1`；缺口 G-5 残留部分",
+   "affects": [
+    "续航估算（不影响判据结论）"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真实占空比未知 ⇒ 续航大概率短于算出的（未核）",
+   "action": "续航按**保守占空比**估"
+  }
+ ]
+}

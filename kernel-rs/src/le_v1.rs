@@ -574,7 +574,17 @@ pub unsafe extern "C" fn simspace_fx_le_projector_pose(
     // 写集里出现的量(名字 → 写槽)
     let tilt_x = read_slot(&view, "tilt_x");
     let tilt_y = read_slot(&view, "tilt_y");
-    let projector_temp = read_slot(&view, "projector_temp");
+    // ★ **热节点只有一个**(`head_temp`)—— MODEL.md §7「取舍 T3」:
+    //   机架与投影头的温升用**等效热阻/时间常数**折进**头**的这一个节点
+    //   ⇒ 投影头的温度漂移修正读的是**头那半的 `head_temp`**,不是投影头自己的温度。
+    //
+    // ★ **旧实现查的是 `projector_temp` —— 而空间里根本没有这个量**
+    //   (投影头成员没有温度量)⇒ `read_slot` 返回 None ⇒ 回落 `ambient`
+    //   ⇒ `own_bias = bias + drift·(ambient − ambient) = bias`
+    //   ⇒ **`proj_tilt_drift` 这一项一直是 0**(死物理)。
+    //   ⇒ 该缺陷由 **ADR-0061 的读侧对账**抓出(声明了 `head_temp` 却从没读过它)。
+    //   ⇒ MODEL.md §2.4 的语义写的也是 `proj_tilt_drift·(head_temp − ambient_temp)`。
+    let thermal_node_temp = read_slot(&view, "head_temp");
 
     let write_meas_x = write_slot(&view, "tilt_meas_x");
     let write_meas_y = write_slot(&view, "tilt_meas_y");
@@ -648,8 +658,10 @@ pub unsafe extern "C" fn simspace_fx_le_projector_pose(
             }
         } else {
             // ② 姿态测量(= 真值 + 噪声 + 投影头自己的偏置)
-            let projector_temperature = match projector_temp {
-                Some(read) => match view.read_value(read, proj_at) {
+            //    ★ 偏置 = `proj_tilt_bias + proj_tilt_drift·(head_temp − ambient_temp)`
+            //      (MODEL.md §2.4)—— 温度取**共享热节点**(头那半)。
+            let projector_temperature = match thermal_node_temp {
+                Some(read) => match view.read_value(read, head_at) {
                     Ok(value) => value,
                     Err(code) => return code,
                 },
@@ -882,6 +894,16 @@ pub unsafe extern "C" fn simspace_fx_le_support_contact(
         Some(slot) => slot,
         None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
     };
+
+    // ---- L3 接触输入(★**可选**:没声明就用缺省 ⇒ 老空间照旧能跑) ----
+    //   机架那一半:脚长 / 脚棱圆角 / 机架材料;台面那一半:台面材料。
+    //   ⇒ 脚棱圆角与平面台面构成**线接触**(1/R' = κ_a + κ_b,带号)。
+    let foot_length_slot = read_slot(&view, "foot_length");
+    let foot_radius_slot = read_slot(&view, "foot_edge_radius");
+    let frame_modulus_slot = read_slot(&view, "frame_modulus");
+    let frame_poisson_slot = read_slot(&view, "frame_poisson");
+    let top_modulus_slot = read_slot(&view, "top_modulus");
+    let top_poisson_slot = read_slot(&view, "top_poisson");
     let write_gap = match write_slot(&view, "seat_gap") {
         Some(slot) => slot,
         None => return ext::SIMSPACE_ERR_UNDECLARED_WRITE,
@@ -898,6 +920,16 @@ pub unsafe extern "C" fn simspace_fx_le_support_contact(
         Some(slot) => slot,
         None => return ext::SIMSPACE_ERR_UNDECLARED_WRITE,
     };
+
+    // ---- L3 接触输入的**对级写槽**(可选:空间没声明就不写) ----
+    let write_contact_force = write_slot(&view, "contact_force");
+    let write_contact_length = write_slot(&view, "contact_length");
+    let write_curvature_a = write_slot(&view, "curvature_a");
+    let write_curvature_b = write_slot(&view, "curvature_b");
+    let write_modulus_a = write_slot(&view, "modulus_a");
+    let write_poisson_a = write_slot(&view, "poisson_a");
+    let write_modulus_b = write_slot(&view, "modulus_b");
+    let write_poisson_b = write_slot(&view, "poisson_b");
 
     // ★ 标准重力(m/s²)—— 承压 = 质量 × g。
     const GRAVITY: f64 = 9.806_65;
@@ -934,6 +966,34 @@ pub unsafe extern "C" fn simspace_fx_le_support_contact(
             Err(code) => return code,
         };
 
+        // ---- L3 接触输入(缺省:脚长 0 / 无圆角 ⇒ 平面-平面 ⇒ 扩展会报"不可判") ----
+        let mut contact_inputs = [0.0f64; 6];
+        let input_slots = [
+            foot_length_slot,
+            foot_radius_slot,
+            frame_modulus_slot,
+            frame_poisson_slot,
+            top_modulus_slot,
+            top_poisson_slot,
+        ];
+        for (index, slot) in input_slots.iter().enumerate() {
+            let at = if index < 4 { frame_at } else { support_at };
+            let value = match slot {
+                Some(slot) => match view.read_value(*slot, at) {
+                    Ok(value) => value,
+                    Err(code) => return code,
+                },
+                None => 0.0,
+            };
+            contact_inputs[index] = value;
+        }
+        let foot_length = contact_inputs[0];
+        let foot_edge_radius = contact_inputs[1];
+        let frame_modulus = contact_inputs[2];
+        let frame_poisson = contact_inputs[3];
+        let top_modulus = contact_inputs[4];
+        let top_poisson = contact_inputs[5];
+
         // ① 间隙(m):台面顶面高于机架底面 = 悬空。
         let gap = support_top_z - base_z;
         // ② 承压裕度(N):台面承重 − 机器自重。
@@ -946,6 +1006,34 @@ pub unsafe extern "C" fn simspace_fx_le_support_contact(
             || view.write_value(write_margin, target, margin).is_err()
             || view.write_value(write_violation, target, violation).is_err()
             || view.write_value(write_mu, target, mu).is_err()
+        {
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+
+        // ★ **L3 接触输入**:法向力 = 机架自重;接触长度 = 脚长;
+        //   曲率:脚棱圆角(带号)与**平面台面**(κ=0);材料:机架与台面。
+        //   ⇒ `le.hertz_contact` 扩展据此算 Hertz 线接触(见 kernel-rs/src/hertz.rs)。
+        let contact_force = mass * GRAVITY;
+        let curvature_a = if foot_edge_radius > 0.0 {
+            1.0 / foot_edge_radius
+        } else {
+            0.0
+        };
+        let curvature_b = 0.0;   // 台面顶面 = 平面
+        let mut write_opt = |slot: Option<usize>, value: f64| -> bool {
+            match slot {
+                Some(slot) => view.write_value(slot, target, value).is_ok(),
+                None => true,   // 空间没声明 ⇒ 不写(不算错)
+            }
+        };
+        if !write_opt(write_contact_force, contact_force)
+            || !write_opt(write_contact_length, foot_length)
+            || !write_opt(write_curvature_a, curvature_a)
+            || !write_opt(write_curvature_b, curvature_b)
+            || !write_opt(write_modulus_a, frame_modulus)
+            || !write_opt(write_poisson_a, frame_poisson)
+            || !write_opt(write_modulus_b, top_modulus)
+            || !write_opt(write_poisson_b, top_poisson)
         {
             return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
         }
@@ -1447,6 +1535,148 @@ pub unsafe extern "C" fn simspace_fx_le_abs_criterion(
                 "margin" => Json::from_f64(margin),
                 "margin_saturated" => Json::Bool(false),
             },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+// ---- le.hertz_contact@1.0 —— 接触扩展(L3) ---------------------------------
+
+/// `le.hertz_contact@1.0` —— **接触扩展**（`settings.contact` 的挂载点）：
+/// 对每个候选对做 **Hertz 线接触**闭式计算 ⇒ 接触带宽 / 最大压力 / 最大剪应力 / von Mises。
+///
+/// ★ **这是内核里第一个真正算接触力学的扩展**（以前只有"间隙/承载"这种**装配事实**）。
+///
+/// * 读集（每个候选对一组）：`contact_force`(N) · `contact_length`(m) ·
+///   `curvature_a`/`curvature_b`(1/m，**带号**) · `modulus_a`/`modulus_b`(Pa) ·
+///   `poisson_a`/`poisson_b`(-)
+/// * 口径：**外切** `1/R' = κ_a + κ_b`（带号曲率 ⇒ 内凹座自动变号）；
+///   相对曲率为 0（平面-平面）⇒ Hertz 线接触**退化** ⇒ 报 `unresolved`（**不编数**）。
+/// * 物理与**权威值**的对拍在 [`crate::hertz`]（MDPI 开放论文 + AmesWeb，见那里的单元测试）。
+///   ⇒ 本扩展只做「读槽 → 调纯核 → 出 contacts」，物理**不在这里**。
+///
+/// ★ **诚实边界**：本扩展**只算接触力学**；接触结果**不进判据链**
+///   （`settings.contact` 路径的扩展**没有写槽**）⇒ 结论仍只能从信封的接触证据里读。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_le_hertz_contact(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let force_slot = match read_slot(&view, "contact_force") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let length_slot = match read_slot(&view, "contact_length") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let curv_a_slot = match read_slot(&view, "curvature_a") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let curv_b_slot = match read_slot(&view, "curvature_b") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let modulus_a_slot = match read_slot(&view, "modulus_a") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let poisson_a_slot = match read_slot(&view, "poisson_a") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let modulus_b_slot = match read_slot(&view, "modulus_b") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+    let poisson_b_slot = match read_slot(&view, "poisson_b") {
+        Some(slot) => slot,
+        None => return ext::SIMSPACE_ERR_UNDECLARED_READ,
+    };
+
+    let slots = [
+        force_slot,
+        length_slot,
+        curv_a_slot,
+        curv_b_slot,
+        modulus_a_slot,
+        poisson_a_slot,
+        modulus_b_slot,
+        poisson_b_slot,
+    ];
+
+    // ---- 写槽(可选)：空间声明了 `settings.contact.writes` ⇒ 结果**落成状态量** ⇒ 判据读得到 ----
+    let write_p_max = write_slot(&view, "contact_p_max");
+    let write_contact_width = write_slot(&view, "contact_width");
+    let write_tau_max = write_slot(&view, "contact_tau_max");
+    let write_von_mises = write_slot(&view, "contact_von_mises");
+    let mut contacts: Vec<Json> = Vec::new();
+    for target in 0..view.target_count() {
+        let mut values = [0.0f64; 8];
+        for (index, slot) in slots.iter().enumerate() {
+            values[index] = match view.read_value(*slot, target) {
+                Ok(value) => value,
+                Err(code) => return code,
+            };
+        }
+        match crate::hertz::hertz_line_contact_point(
+            values[0],
+            values[1],
+            values[2],
+            values[3],
+            values[4],
+            values[5],
+            values[6],
+            values[7],
+        ) {
+            Ok(point) => {
+                // ★ 先把结果写进**声明的写槽** ⇒ 内核随后把它们落成状态量。
+                let mut put = |slot: Option<usize>, value: f64| -> bool {
+                    match slot {
+                        Some(slot) => view.write_value(slot, target, value).is_ok(),
+                        None => true,
+                    }
+                };
+                put(write_p_max, point.p_max);
+                put(write_contact_width, point.contact_width);
+                put(write_tau_max, point.tau_max);
+                put(write_von_mises, point.von_mises);
+                let mut detail = Json::obj();
+                detail.set("normal_force", Json::from_f64(point.normal_force));
+                detail.set("contact_length", Json::from_f64(point.contact_length));
+                detail.set("relative_radius", Json::from_f64(point.relative_radius));
+                detail.set("reduced_modulus", Json::from_f64(point.reduced_modulus));
+                detail.set("contact_half_width", Json::from_f64(point.contact_half_width));
+                detail.set("contact_width", Json::from_f64(point.contact_width));
+                detail.set("contact_area", Json::from_f64(point.contact_area));
+                detail.set("p_max", Json::from_f64(point.p_max));
+                detail.set("tau_max", Json::from_f64(point.tau_max));
+                detail.set("tau_max_depth", Json::from_f64(point.tau_max_depth));
+                detail.set("von_mises", Json::from_f64(point.von_mises));
+                let mut entry = Json::obj();
+                entry.set("target", Json::from_i64(target as i64));
+                entry.set("point", detail);
+                entry.set("unresolved", Json::Bool(false));
+                contacts.push(entry);
+            }
+            Err(reason) => {
+                // ★ 算不出来 ⇒ **报 unresolved**（不编数）⇒ 内核会把它算进"不可判"的接触。
+                let mut detail = Json::obj();
+                detail.set("reason", Json::from_str(&reason));
+                let mut entry = Json::obj();
+                entry.set("target", Json::from_i64(target as i64));
+                entry.set("point", detail);
+                entry.set("unresolved", Json::Bool(true));
+                contacts.push(entry);
+            }
+        }
+    }
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "contacts" => Json::Arr(contacts),
         },
     );
     ext::SIMSPACE_OK

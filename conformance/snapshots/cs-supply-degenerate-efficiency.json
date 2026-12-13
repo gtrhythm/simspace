@@ -1,0 +1,327 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.0005,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "target": "ble+power",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 actuation_role@pair 不属于 ble+power"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "target": "bracket+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 actuation_role@pair 不属于 bracket+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "ble+power",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 mounting_role@pair 不属于 ble+power"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "drive+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 mounting_role@pair 不属于 drive+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "bracket+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 supply_role@pair 不属于 bracket+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "drive+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 supply_role@pair 不属于 drive+machine"
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "targets": [
+          "drive_machine"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "targets": [
+          "bracket_machine"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "targets": [
+          "ble_power"
+        ]
+      }
+    },
+    {
+      "kind": "failure",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "ble+power",
+        "category": "definition",
+        "code": "BAD_RESULT",
+        "reason": "变换效率必须为正(否则单次能耗算不出来)"
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "criterion": "battery_days_ok",
+        "target": "ble_power",
+        "conclusion": "判不了"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "actuate",
+      "target": "drive_machine"
+    },
+    {
+      "function": "mount",
+      "target": "bracket_machine"
+    }
+  ],
+  "exit_code": 2,
+  "kernel_issued": "175c08104203535d1c595c4a5a575f1851154540534940531a5319015b4612595a571502585d40150d0910110302571a5c5c420b010d490d1716415649420017",
+  "probes": {},
+  "provenance": {
+    "definition_id": "coffee-switch-actuator",
+    "extensions": [
+      {
+        "id": "cs.actuate",
+        "version": "2.0"
+      },
+      {
+        "id": "cs.mount",
+        "version": "2.0"
+      },
+      {
+        "id": "cs.supply",
+        "version": "2.0"
+      },
+      {
+        "id": "conf.min_criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "29e606120653ea8e8e0fa90e22bbb9a4f7c0befe8197d9cd557755fe73b7b772",
+    "parallel": {
+      "units": 1
+    },
+    "params": {
+      "converter_eff@member:power": 0.0
+    },
+    "params_hash": "e8f159404fe71e7bbd433ed526ba4b5d48e4cd711455784ef7bfed3e3c50f11c",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261122,
+    "space_id": "coffee-switch-actuator",
+    "step_sequence": []
+  },
+  "records": [
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.0,
+        "target": "ble_power",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "battery_days_ok",
+        "parameters": {
+          "threshold": {
+            "value": 30.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.min_criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "action_time_ok",
+          "avg_current_ok",
+          "cap_safe",
+          "flip_ok",
+          "force_margin_ok",
+          "grip_ok",
+          "i_limit_ok",
+          "latency_ok",
+          "no_stall",
+          "paint_ok",
+          "reset_clean",
+          "stroke_ok"
+        ],
+        "unsatisfied_step_requests": [
+          "窗口内没有数据"
+        ],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "coffee-switch-actuator",
+  "status": "invalid",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 200000,
+      "max_substeps": 10000000
+    },
+    "budget_used": {
+      "extension_calls": 2,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.00206
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 1,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {
+      "battery_days_ok": {
+        "不成立": 0,
+        "判不了": 1,
+        "成立": 0
+      }
+    },
+    "degradations": [],
+    "failure_classes": {
+      "definition/BAD_RESULT": 1,
+      "definition/EMPTY_WINDOW": 1
+    },
+    "failures": [
+      {
+        "category": "definition",
+        "code": "BAD_RESULT",
+        "location": "reads/converter_eff",
+        "reason": "变换效率必须为正(否则单次能耗算不出来)",
+        "witness": null,
+        "suggestion": "把 converter_eff 设成真实的变换效率(0…1)",
+        "detail": null
+      },
+      {
+        "category": "definition",
+        "code": "EMPTY_WINDOW",
+        "location": "criteria/battery_days_ok",
+        "reason": "判据的窗口 final 内没有 battery_days@pair 的数据",
+        "witness": null,
+        "suggestion": null,
+        "detail": null
+      }
+    ],
+    "next_hint": "有 1 条判不了:先看第四槽的未覆盖声明",
+    "status": "invalid",
+    "uncovered_count": 13
+  },
+  "time": 0.0
+}

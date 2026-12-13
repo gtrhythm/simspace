@@ -1,0 +1,53 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/x_screw",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.52,
+      0.53,
+      0.55
+    ],
+    "base_color_b": [
+      0.4,
+      0.41,
+      0.43
+    ],
+    "metallic": 1.0,
+    "roughness": 0.2,
+    "process": "不锈钢",
+    "color_source": "material"
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "stripe",
+        "coords": "box",
+        "params": {
+          "density": [
+            2.0,
+            24.0
+          ]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "x_screw"
+  ],
+  "notes": [
+    "X 丝杠:螺纹的条纹暗示(滚珠丝杠的旋向纹)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  }
+}

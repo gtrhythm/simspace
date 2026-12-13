@@ -65,6 +65,7 @@ const RENDERER_CAPABILITIES: &str = r#"{
   "asset_formats": ["simspace-mesh/1.0", "simspace-tex/1.0", "simspace-env/1.0", "radiance-hdr"],
   "gi": false,
   "displacement": false,
+  "brdf_energy": ["legacy"],
   "post": []
 }"#;
 /// ★ 声明逐字节可复现(光追采样是**固定**的 ⇒ 同样输入同样输出)⇒ 会被机检验证。

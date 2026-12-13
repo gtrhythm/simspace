@@ -1,0 +1,728 @@
+{
+  "stl": [
+    {
+      "file": "stl/finger-30.stl",
+      "desc": "⑪压指本体 L=30(总长 40 = 压指座 10 + 本体)",
+      "tris": 228,
+      "bbox": [
+        20.0,
+        12.0,
+        30.0
+      ],
+      "zmin": 0.0,
+      "zmax": 30.0,
+      "volume_mm3": 1982.5,
+      "nonmanifold_edges": 0,
+      "edges": 342,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/finger-35.stl",
+      "desc": "⑪压指本体 L=35(总长 45 = 压指座 10 + 本体)",
+      "tris": 228,
+      "bbox": [
+        20.0,
+        12.0,
+        35.0
+      ],
+      "zmin": 0.0,
+      "zmax": 35.0,
+      "volume_mm3": 2732.5,
+      "nonmanifold_edges": 0,
+      "edges": 342,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/finger-40.stl",
+      "desc": "⑪压指本体 L=40(总长 50 = 压指座 10 + 本体)",
+      "tris": 228,
+      "bbox": [
+        20.0,
+        12.0,
+        40.0
+      ],
+      "zmin": 0.0,
+      "zmax": 40.0,
+      "volume_mm3": 3482.5,
+      "nonmanifold_edges": 0,
+      "edges": 342,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/finger-seat.stl",
+      "desc": "⑫a 压指座(M8×1 预压调节 + 装滑架)",
+      "tris": 276,
+      "bbox": [
+        24.0,
+        18.0,
+        10.0
+      ],
+      "zmin": 0.0,
+      "zmax": 10.0,
+      "volume_mm3": 2644.48,
+      "nonmanifold_edges": 0,
+      "edges": 414,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/lateral-seat.stl",
+      "desc": "⑫b 侧向弹性座(2 mm 机械限位)",
+      "tris": 224,
+      "bbox": [
+        16.0,
+        26.0,
+        14.0
+      ],
+      "zmin": 0.0,
+      "zmax": 14.0,
+      "volume_mm3": 3987.24,
+      "nonmanifold_edges": 0,
+      "edges": 336,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/carriage.stl",
+      "desc": "⑩滑架(横杆)",
+      "tris": 192,
+      "bbox": [
+        30.0,
+        43.0,
+        25.5
+      ],
+      "zmin": 0.0,
+      "zmax": 25.5,
+      "volume_mm3": 13716.2,
+      "nonmanifold_edges": 0,
+      "edges": 288,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/limit-block-1.stl",
+      "desc": "限位块 档1(12×6 腰形孔 ±5)",
+      "tris": 188,
+      "bbox": [
+        20.0,
+        12.0,
+        10.0
+      ],
+      "zmin": 0.0,
+      "zmax": 10.0,
+      "volume_mm3": 1769.48,
+      "nonmanifold_edges": 0,
+      "edges": 282,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/limit-block-2.stl",
+      "desc": "限位块 档2(12×6 腰形孔 ±5)",
+      "tris": 204,
+      "bbox": [
+        20.0,
+        12.0,
+        10.0
+      ],
+      "zmin": 0.0,
+      "zmax": 10.0,
+      "volume_mm3": 1769.03,
+      "nonmanifold_edges": 0,
+      "edges": 306,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/limit-block-3.stl",
+      "desc": "限位块 档3(12×6 腰形孔 ±5)",
+      "tris": 220,
+      "bbox": [
+        20.0,
+        12.0,
+        10.0
+      ],
+      "zmin": 0.0,
+      "zmax": 10.0,
+      "volume_mm3": 1768.58,
+      "nonmanifold_edges": 0,
+      "edges": 330,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/motor-mount.stl",
+      "desc": "电机座(抱箍 + 底板)",
+      "tris": 436,
+      "bbox": [
+        44.0,
+        44.213,
+        14.0
+      ],
+      "zmin": 0.0,
+      "zmax": 14.0,
+      "volume_mm3": 5731.42,
+      "nonmanifold_edges": 0,
+      "edges": 654,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/electronics-box.stl",
+      "desc": "电路仓(打印盒)",
+      "tris": 84,
+      "bbox": [
+        40.0,
+        45.0,
+        40.0
+      ],
+      "zmin": 0.0,
+      "zmax": 40.0,
+      "volume_mm3": 18832.0,
+      "nonmanifold_edges": 0,
+      "edges": 126,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    },
+    {
+      "file": "stl/lift-cam.stl",
+      "desc": "⑭抬起凸轮(斜坡 3,抬起 1.5)",
+      "tris": 40,
+      "bbox": [
+        12.0,
+        18.0,
+        1.5
+      ],
+      "zmin": 0.0,
+      "zmax": 1.5,
+      "volume_mm3": 217.66,
+      "nonmanifold_edges": 0,
+      "edges": 60,
+      "manifold": true,
+      "checks": {
+        "file_len_ok": true,
+        "origin_at_bottom": true,
+        "volume_ok": true
+      }
+    }
+  ],
+  "dxf": [
+    {
+      "file": "dxf/clamp-base.dxf",
+      "desc": "① 夹持脊底板(铝 6061 3 mm)",
+      "entities": 32,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 13,
+        "CIRCLE": 2,
+        "TEXT": 5,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 13,
+      "contours": 13,
+      "contours_expected": 13,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 2,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 16.43,
+      "contour_area_max": 8968.632,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/motor-plate.dxf",
+      "desc": "⑲ 电机安装板(铝 6061 3 mm)",
+      "entities": 26,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 11,
+        "TEXT": 3,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 11,
+      "contours": 11,
+      "contours_expected": 11,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 8.944,
+      "contour_area_max": 3478.141,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/rail-support-rear.dxf",
+      "desc": "⑨b 导轨支撑座·后(铝 3 mm,竖孔±5/横孔±2)",
+      "entities": 20,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 5,
+        "LINE": 1,
+        "TEXT": 2,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 5,
+      "contours": 5,
+      "contours_expected": 5,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 1,
+      "stray_on_CUT_layer": 1,
+      "contour_area_min": 8.944,
+      "contour_area_max": 937.943,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/rail-support-mid.dxf",
+      "desc": "⑨c 导轨支撑座·中 U 形(铝 3 mm,竖孔±5)",
+      "entities": 21,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 7,
+        "TEXT": 2,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 7,
+      "contours": 7,
+      "contours_expected": 7,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 57.758,
+      "contour_area_max": 137.5,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/rear-hook.dxf",
+      "desc": "①b 后缘挂钩(铝 2 mm,两片折弯)",
+      "entities": 20,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 6,
+        "TEXT": 2,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 6,
+      "contours": 6,
+      "contours_expected": 6,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 52.65,
+      "contour_area_max": 552.038,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/left-edge-clip.dxf",
+      "desc": "①c 左缘挂扣(铝 2 mm,两片折弯)",
+      "entities": 17,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 4,
+        "TEXT": 1,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 4,
+      "contours": 4,
+      "contours_expected": 4,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 21.031,
+      "contour_area_max": 985.943,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-finger-30.dxf",
+      "desc": "⑪压指-柱塞段/弹簧腔段截面(PA-CF 3 mm)",
+      "kind": "flat-cut-profile",
+      "entities": 19,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 4,
+        "TEXT": 3,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 4,
+      "contours": 4,
+      "contours_expected": 4,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 52.471,
+      "contour_area_max": 148.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-finger-35.dxf",
+      "desc": "⑪压指-柱塞段/弹簧腔段截面(PA-CF 3 mm)",
+      "kind": "flat-cut-profile",
+      "entities": 19,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 4,
+        "TEXT": 3,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 4,
+      "contours": 4,
+      "contours_expected": 4,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 52.471,
+      "contour_area_max": 148.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-finger-40.dxf",
+      "desc": "⑪压指-柱塞段/弹簧腔段截面(PA-CF 3 mm)",
+      "kind": "flat-cut-profile",
+      "entities": 19,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 4,
+        "TEXT": 3,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 4,
+      "contours": 4,
+      "contours_expected": 4,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 52.471,
+      "contour_area_max": 148.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-limit-block-1.dxf",
+      "desc": "限位块1 截面 20×12(腰形孔 16×6.2)",
+      "kind": "flat-cut-profile",
+      "entities": 16,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 2,
+        "TEXT": 2,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 2,
+      "contours": 2,
+      "contours_expected": 2,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 90.457,
+      "contour_area_max": 240.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-limit-block-2.dxf",
+      "desc": "限位块2 截面 20×12(腰形孔 16×6.2)",
+      "kind": "flat-cut-profile",
+      "entities": 17,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 2,
+        "TEXT": 3,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 2,
+      "contours": 2,
+      "contours_expected": 2,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 90.457,
+      "contour_area_max": 240.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-limit-block-3.dxf",
+      "desc": "限位块3 截面 20×12(腰形孔 16×6.2)",
+      "kind": "flat-cut-profile",
+      "entities": 18,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 2,
+        "TEXT": 4,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 2,
+      "contours": 2,
+      "contours_expected": 2,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 90.457,
+      "contour_area_max": 240.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-lateral-seat.dxf",
+      "desc": "⑫b侧向弹性座 截面 16×26(Ø8.2/让位孔)",
+      "kind": "flat-cut-profile",
+      "entities": 18,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 4,
+        "TEXT": 2,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 4,
+      "contours": 4,
+      "contours_expected": 4,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 52.471,
+      "contour_area_max": 416.0,
+      "bad_radius": 0
+    },
+    {
+      "file": "dxf/profile-finger-seat.dxf",
+      "desc": "⑫a压指座 截面 24×18(Ø14 插口/M8/M4×2)",
+      "kind": "flat-cut-profile",
+      "entities": 18,
+      "by_type": {
+        "SECTION": 3,
+        "ENDSEC": 3,
+        "TABLE": 2,
+        "LTYPE": 1,
+        "ENDTAB": 2,
+        "POLYLINE": 5,
+        "TEXT": 1,
+        "EOF": 1
+      },
+      "layers": [
+        "CUT",
+        "ENGRAVE"
+      ],
+      "closed_polylines": 5,
+      "contours": 5,
+      "contours_expected": 5,
+      "all_closed": true,
+      "degenerate_polylines": 0,
+      "stray_line_arc_circle": 0,
+      "stray_on_CUT_layer": 0,
+      "contour_area_min": 15.032,
+      "contour_area_max": 432.0,
+      "bad_radius": 0
+    }
+  ],
+  "summary": {
+    "stl_count": 12,
+    "dxf_count": 14,
+    "nonmanifold_total": 0,
+    "all_dxf_contours_closed": true,
+    "strict_manifold": false,
+    "stl_nonmanifold_total": 0,
+    "dxf_closed_ok": true,
+    "slice_ready": {
+      "laser_cutting": [
+        "dxf/clamp-base.dxf",
+        "dxf/motor-plate.dxf",
+        "dxf/rail-support-rear.dxf",
+        "dxf/rail-support-mid.dxf",
+        "dxf/rear-hook.dxf",
+        "dxf/left-edge-clip.dxf",
+        "dxf/profile-finger-30.dxf",
+        "dxf/profile-finger-35.dxf",
+        "dxf/profile-finger-40.dxf",
+        "dxf/profile-limit-block-1.dxf",
+        "dxf/profile-limit-block-2.dxf",
+        "dxf/profile-limit-block-3.dxf",
+        "dxf/profile-lateral-seat.dxf",
+        "dxf/profile-finger-seat.dxf"
+      ],
+      "flat_cut_profiles": [
+        "dxf/profile-finger-30.dxf",
+        "dxf/profile-finger-35.dxf",
+        "dxf/profile-finger-40.dxf",
+        "dxf/profile-limit-block-1.dxf",
+        "dxf/profile-limit-block-2.dxf",
+        "dxf/profile-limit-block-3.dxf",
+        "dxf/profile-lateral-seat.dxf",
+        "dxf/profile-finger-seat.dxf"
+      ],
+      "stl_3d_print": [
+        "stl/finger-30.stl",
+        "stl/finger-35.stl",
+        "stl/finger-40.stl",
+        "stl/finger-seat.stl",
+        "stl/lateral-seat.stl",
+        "stl/carriage.stl",
+        "stl/limit-block-1.stl",
+        "stl/limit-block-2.stl",
+        "stl/limit-block-3.stl",
+        "stl/motor-mount.stl",
+        "stl/electronics-box.stl",
+        "stl/lift-cam.stl"
+      ],
+      "stl_3d_print_needs_repair": []
+    },
+    "frozen_at": "2026-12-10",
+    "note": "nonmanifold_edges > 0 的件:旧 CSG 内核(切碎+形心判定)留下重合面(同一条边被 ≥3 个面共用),不是 T 型接缝;网格闭合、体积正确、切片软件可自动修复;彻底修复需改成『按零件直接构造网格』(脚本内已有 sweep_region/prism_mesh_direct 原型)"
+  }
+}

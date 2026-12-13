@@ -54,6 +54,12 @@ def entry(asset_id: str, kind: str, path: str, app_root: str, note: str) -> dict
     source = read_source(full)
     provenance = source.get("provenance", {})
     license_id = provenance.get("license", "CC0-1.0")
+    # ★ 真源派生的件(STL 包围盒 / DXF 外廓)⇒ 清单条目里**写清**它到底是什么:
+    #   "包络盒代表"还是"外廓板件(真几何)" + 真源文件 + 真源体积。
+    #   (不写 ⇒ 清单只说"真几何资产",读者会把包络盒当真件 ⇒ 口径骗人。)
+    derived = provenance.get("derived_from") or {}
+    if derived.get("summary"):
+        note = "%s · %s" % (note, derived["summary"])
     return {
         "asset_id": asset_id,
         "kind": kind,

@@ -1,0 +1,591 @@
+{
+ "assembly_member_count": 16,
+ "assembly_solid_count": 18,
+ "degenerate_triangles_skipped": 0,
+ "geometry_sources": {
+  "_rule": "envelope 只剩真无形件(L4;覆盖机检 N10 只减不增;逐成员 uncovered 在 assembly.uncovered)",
+  "asset": 5,
+  "csg": 3,
+  "envelope": 10
+ },
+ "members": [
+  {
+   "member_id": "drive",
+   "geometry_source": "asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=925cdb6218916732ac3098848892b5169e0cc83a2c2f4e6cf73a410ffc58c88e)",
+   "color_rgb": [
+    0.62,
+    0.63,
+    0.65
+   ],
+   "solid_count": 1,
+   "solid_faces": 48,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "drive",
+     "faces": 48,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "bracket",
+    "frame": "mount",
+    "offset_m": [
+     -0.005,
+     -0.0035,
+     0.02
+    ],
+    "world_center_mm": [
+     30.0,
+     136.5,
+     65.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "machine",
+   "geometry_source": "asset-mesh(assets/meshes/machine_body.mesh.json; sha256=8ae822823fb4da52f946e93a4e2afddb2b1f28a2855a8dc77607a0a2201c26ab)",
+   "color_rgb": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "solid_count": 1,
+   "solid_faces": 8748,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "machine",
+     "faces": 8748,
+     "faceted": "true",
+     "solid_kind": "SHELL_BASED_SURFACE_MODEL(开放壳)"
+    }
+   ]
+  },
+  {
+   "member_id": "bracket",
+   "geometry_source": "csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)",
+   "color_rgb": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "solid_count": 3,
+   "solid_faces": 58,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "bracket_leaf0",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    },
+    {
+     "name": "bracket_leaf1",
+     "faces": 26,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    },
+    {
+     "name": "bracket_leaf2",
+     "faces": 26,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "machine",
+    "frame": "flush+z:0",
+    "offset_m": [
+     -0.115,
+     -0.01,
+     0.195
+    ],
+    "world_center_mm": [
+     35.0,
+     140.0,
+     45.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "camera",
+   "geometry_source": "asset-mesh(assets/meshes/camera_body.mesh.json; sha256=0878af37a7ef9b423e6a8af9bf7256e8f7b380c2f5ccb9853dfef83df013d950)",
+   "color_rgb": [
+    0.15,
+    0.15,
+    0.18
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "camera",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "bracket",
+    "frame": "mount",
+    "offset_m": [
+     -0.005,
+     -0.175,
+     0.0525
+    ],
+    "world_center_mm": [
+     30.0,
+     -35.0,
+     97.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "ble",
+   "geometry_source": "asset-mesh(assets/meshes/ble_board.mesh.json; sha256=94b6e7d46dc7c6cf9755eb25435d79b6542c8267dfb1b78a565ef7303a98fbcc)",
+   "color_rgb": [
+    0.1,
+    0.35,
+    0.2
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "ble",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "machine",
+    "frame": "flush+z:45",
+    "offset_m": [
+     -0.125,
+     0.1225,
+     0.1965
+    ],
+    "world_center_mm": [
+     25.0,
+     272.5,
+     46.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "power",
+   "geometry_source": "asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=936bbc8b3ced5ff0d60fc6b1d0552271d935ef5afde17c0238dbb82072ee04ab)",
+   "color_rgb": [
+    0.2,
+    0.2,
+    0.22
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "power",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "machine",
+    "frame": "flush+z:0",
+    "offset_m": [
+     0.0,
+     0.1,
+     0.165
+    ],
+    "world_center_mm": [
+     150.0,
+     250.0,
+     15.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "finger_30",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "finger_30",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1115,
+     -0.0395
+    ],
+    "world_center_mm": [
+     30.0,
+     25.0,
+     25.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "finger_35",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "finger_35",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1115,
+     -0.037
+    ],
+    "world_center_mm": [
+     30.0,
+     25.0,
+     28.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "finger_40",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.5,
+    0.55,
+    0.62
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "finger_40",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1115,
+     -0.0345
+    ],
+    "world_center_mm": [
+     30.0,
+     25.0,
+     30.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "finger_seat",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.6,
+    0.58,
+    0.52
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "finger_seat",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1115,
+     -0.0195
+    ],
+    "world_center_mm": [
+     30.0,
+     25.0,
+     45.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "lateral_seat",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "lateral_seat",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "finger_seat",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     0.0,
+     -0.012
+    ],
+    "world_center_mm": [
+     30.0,
+     25.0,
+     33.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "lift_cam",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "lift_cam",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "bracket",
+    "frame": "mount",
+    "offset_m": [
+     -0.005,
+     -0.125,
+     -0.03375
+    ],
+    "world_center_mm": [
+     30.0,
+     15.0,
+     11.25
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "limit_block_1",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.5,
+    0.55,
+    0.62
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "limit_block_1",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1265,
+     -0.0015
+    ],
+    "world_center_mm": [
+     30.0,
+     10.0,
+     63.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "limit_block_2",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.6,
+    0.58,
+    0.52
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "limit_block_2",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1315,
+     -0.0015
+    ],
+    "world_center_mm": [
+     30.0,
+     5.0,
+     63.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "limit_block_3",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "limit_block_3",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "drive",
+    "frame": "mount",
+    "offset_m": [
+     0.0,
+     -0.1365,
+     -0.0015
+    ],
+    "world_center_mm": [
+     30.0,
+     0.0,
+     63.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "motor_mount",
+   "geometry_source": "envelope(box)",
+   "color_rgb": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "solid_count": 1,
+   "solid_faces": 6,
+   "faceted": "false",
+   "solids": [
+    {
+     "name": "motor_mount",
+     "faces": 6,
+     "faceted": "false",
+     "solid_kind": "MANIFOLD_SOLID_BREP(解析)"
+    }
+   ],
+   "placement": {
+    "parent": "bracket",
+    "frame": "mount",
+    "offset_m": [
+     -0.005,
+     0.119,
+     0.0185
+    ],
+    "world_center_mm": [
+     30.0,
+     259.0,
+     63.5
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  }
+ ],
+ "note": "装配索引(P7-L4b):member_count/solid_count 并记(CSG 成员按叶子拆 solid);面片化资产 = FACETED_BREP;解析件 = MANIFOLD_SOLID_BREP;颜色逐成员(AP214 STYLED_ITEM/COLOUR_RGB)",
+ "provenance": {
+  "assembly_index_canonical_sha256": "4e375e140e5747cb775474e7be03e2924d3fd87eb23853157aa7d90764890948",
+  "projector": "simspace.mesh_export/1.0"
+ },
+ "schema": "simspace-assembly-index/1.0"
+}

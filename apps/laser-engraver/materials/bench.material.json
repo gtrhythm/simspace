@@ -1,0 +1,54 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/bench",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.56,
+      0.44,
+      0.3
+    ],
+    "base_color_b": [
+      0.4,
+      0.3,
+      0.2
+    ],
+    "metallic": 0.0,
+    "roughness": 0.62,
+    "process": "木台面",
+    "color_source": "part"
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "wood",
+        "coords": "box",
+        "params": {
+          "density": [
+            6.0,
+            4.0
+          ],
+          "rings_per_cell": 8
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "bench"
+  ],
+  "notes": [
+    "工作台台面:木纹贴面(程序化)· 钢制台架"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  }
+}

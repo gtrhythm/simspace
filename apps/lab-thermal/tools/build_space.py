@@ -53,6 +53,32 @@ PARAMS_PATH = os.path.join(APP, "catalog", "params.json")
 
 SRC = {"id": "lab-thermal.scenario", "version": "1.0"}
 
+def _member_asset_map():
+    """member_id → assets/meshes/<part_id>.mesh.json(经 catalog/visual-map.json 的 part→member 映射)。
+    ★ 资产文件名用 part_id,成员名用 member_id ⇒ 必须经视觉绑定表换算(不猜、不发明映射)。"""
+    import os as _os
+    app_dir = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    vm_path = _os.path.join(app_dir, "catalog", "visual-map.json")
+    out = {}
+    try:
+        with open(vm_path, encoding="utf-8") as fh:
+            vm = json.load(fh)
+    except Exception:
+        return out
+    for part in vm.get("parts", []):
+        mid = part.get("member_id")
+        pid = part.get("part_id")
+        if not mid or not pid or mid in out:
+            continue
+        rel = f"assets/meshes/{pid}.mesh.json"
+        if _os.path.isfile(_os.path.join(app_dir, rel)):
+            out[mid] = rel
+    return out
+
+
+_ASSET_MESH = _member_asset_map()
+
+
 
 def conf(name: str, version: str = "1.0") -> dict:
     return {"id": name, "version": version}
@@ -80,6 +106,18 @@ def build_members(p: dict) -> list:
         out = {}
         for name, (value, dim) in attrs.items():
             out[name] = {"dim": dim, "value": value, "source": SRC}
+        # 逐实体绑定(spec f-assembly-spec §6):mapping = geom_shape 的封闭族(box 兜底)
+        if "geom_shape" in out:
+            out["geometry.mapping"] = {
+                "dim": None, "value": out["geom_shape"]["value"], "source": SRC,
+            }
+
+            # ★ P8-A:资产层绑定 —— **几何的唯一真源在资产层**(渲染读 assets/meshes/*.mesh.json,
+            #   CAD 投影读同一份 ⇒ 同源可对账)。有同名资产才绑;没有 ⇒ 保留原 mapping(包络/CSG)兜底。
+            _rel = _ASSET_MESH.get(mid)
+            if _rel:
+                out["geometry.asset_mesh"] = {"dim": None, "value": _rel, "source": SRC}
+                out["geometry.mapping"] = {"dim": None, "value": "asset-mesh", "source": SRC}
         vars_out = {}
         for name, (dim, value) in (variables or {}).items():
             vars_out[name] = {"dim": dim, "value": value}
@@ -207,6 +245,25 @@ def build_members(p: dict) -> list:
                 "geom_size_z": (0.03, "m"),
             },
         )
+    # 相机(SP-43:相机是成员;★ 只带**渲染向**参数 —— 本场景没有任何物理函数读它,
+    #   不存在 visual-binding-spec §2.2 的 cam_sigma 类物理向参数 ⇒ 无重复声明风险)
+    member(
+        "camera",
+        ["camera", "sensor"],
+        {
+            "part_role": ("camera", None),
+            "resolution_x_px": (1600.0, None),
+            "resolution_y_px": (1200.0, None),
+            "pixel_size_um": (2.2, None),
+            "lens_focal_len": (0.012, "m"),
+            "work_distance": (1.5, "m"),
+            "geom_shape": ("box", None),
+            "geom_size_x": (0.04, "m"),
+            "geom_size_y": (0.03, "m"),
+            "geom_size_z": (0.02, "m"),
+            "geom_note": ("相机本体 40×30×20 mm(工程估算);焦距 12 mm、工作距离 1.5 m(观察实验台全景);与行程无关。", None),
+        },
+    )
     return members
 
 

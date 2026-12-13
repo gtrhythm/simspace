@@ -1,0 +1,916 @@
+{
+ "anchor_convention": {
+  "base": "历史口径(P4b 前用;全表已不再使用,保留仅为对照 visual-binding-spec §2.3)",
+  "center": "offset = 件中心相对成员原点的偏移(P4b 起全表唯一口径)"
+ },
+ "dynamics": [
+  {
+   "along": "y",
+   "driver": {
+    "name": "carriage_pos",
+    "owner": "drive_machine",
+    "owner_kind": "pair",
+    "target_id": "drive"
+   },
+   "note": "carriage_pos(m,0=谷底=复位位,正=向机器外/前 ⇒ 世界 −Y ⇒ scale=−1);行程 ±15 mm(D14 总 30);基准位已对准谷底 Y=25 ⇒ 状态量直接是世界坐标增量",
+   "part_id": "rail_carriage",
+   "reference": 0.0,
+   "scale": -1.0
+  },
+  {
+   "along": "y",
+   "driver": {
+    "name": "carriage_pos",
+    "owner": "drive_machine",
+    "owner_kind": "pair",
+    "target_id": "drive"
+   },
+   "note": "横杆装在滑架上 ⇒ 与滑架同一个自由度",
+   "part_id": "cross_bar",
+   "reference": 0.0,
+   "scale": -1.0
+  },
+  {
+   "along": "y",
+   "driver": {
+    "name": "carriage_pos",
+    "owner": "drive_machine",
+    "owner_kind": "pair",
+    "target_id": "drive"
+   },
+   "note": "压指装在横杆上 ⇒ 同一自由度;park_lift 的 1.5 mm 抬起是 Z 向微量,当前 dynamics 只支持平移单轴 ⇒ 未覆盖(登记)",
+   "part_id": "finger",
+   "reference": 0.0,
+   "scale": -1.0
+  }
+ ],
+ "dynamics_note": "★ SP-53 应用侧声明:哪个状态量驱动哪个件、沿哪个世界轴。定位用状态记录既有归属键(owner_kind/owner/target_id/name),平移量 =(状态值 − reference)× scale。★ 未声明件按静态几何画;压指的 Z 向抬起(park_lift)与波形面上的绕峰姿态是未覆盖槽(单轴平移声明表达不了)。",
+ "fits": [
+  {
+   "a": "power",
+   "b": "machine",
+   "gap_mm": 0.0,
+   "note": "适配器坐在机器顶面(归位后):包络底面 z=0 == machine 顶面 z=0,xy 完全落在顶面内",
+   "tolerance_mm": 1.0,
+   "type": "face-contact"
+  }
+ ],
+ "lights": [
+  {
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "depth_bias": 0.0015,
+   "direction": [
+    0.4,
+    -0.6,
+    0.7
+   ],
+   "id": "key",
+   "intensity": 1.0,
+   "kind": "directional",
+   "note": "主光:从上方偏前照 ⇒ 波形面与压指接触区有阴影可辨;阴影只改亮度不改掩码",
+   "ortho_scale": 1.2,
+   "pcf_radius": 4.0,
+   "pcf_taps": 8,
+   "resolution": 2048,
+   "shadow": true
+  },
+  {
+   "color": [
+    0.82,
+    0.88,
+    1.0
+   ],
+   "depth_bias": 0.002,
+   "direction": [
+    -0.55,
+    -0.35,
+    0.45
+   ],
+   "id": "fill",
+   "intensity": 0.35,
+   "kind": "directional",
+   "note": "补光:偏冷色,把暗部从纯黑里拉出来;不投影",
+   "ortho_scale": 1.2,
+   "resolution": 1024,
+   "shadow": false
+  }
+ ],
+ "map_version": "1.2",
+ "members": [
+  {
+   "member_id": "machine",
+   "note": "本体由 machine_body/switch_housing/switch_rocker 覆盖;machine_body 即成员包络(第一条 = 布局载体)",
+   "own_part": false
+  },
+  {
+   "member_id": "drive",
+   "note": "第一条 zz_layout_drive_envelope(kind=assembly,渲染排最后)是布局载体 = 成员包络(X15..45 / Y-20..293 / Z40..90);本体由 guide_rail/rail_carriage/cross_bar/finger/drive_motor/drive_pulley/belt_loop 覆盖",
+   "own_part": false
+  },
+  {
+   "member_id": "bracket",
+   "note": "第一条 zz_layout_bracket_envelope(kind=assembly,渲染排最后)是布局载体 = 成员包络(X0..70 / Y-20..300 / Z0..90,P4b 修正后);本体由 ridge_base/立柱/悬臂/电机板/电路仓/胶垫覆盖",
+   "own_part": false
+  },
+  {
+   "member_id": "camera",
+   "note": "相机是成员(SP-43 · Q4),本体自己画(camera_body,装在悬臂前端顶面);渲染向参数在成员属性上",
+   "own_part": true
+  },
+  {
+   "member_id": "ble",
+   "note": "本体即装配件 ble_board(装在电路仓顶面,即成员包络),不重复画",
+   "own_part": false
+  },
+  {
+   "member_id": "power",
+   "note": "本体即装配件 power_adapter(★ P4b 归位:坐在机器顶面右后区,即成员包络),不重复画",
+   "own_part": false
+  }
+ ],
+ "note": "成员 ↔ 装配件映射表(P2-coffee · F_render;P5 挂接树修订)。★ 布局口径(v1.2,全表 anchor=center,offset = 件中心相对成员原点的偏移;布局稿坐标系:X 左→右,Y 前→后,Z=0 机器顶面)。★ 成员级布局已改由**挂接树**声明(space 成员属性 geometry.placement={parent,frame,offset},f-assembly-spec §8;P4b 的『文件序第一条 part 当成员位姿』借道形态与 1 mm³ 布局锚随挂接树**退役**,G-8 收口):machine=根(绝对,世界位取本表第一条 part 的包络中心 [150,150,-150]mm);bracket/power 挂 machine(flush+z:0 贴合间隙 0);drive/camera 挂 bracket(mount);ble 挂 machine(mount)。渲染侧不受影响(逐件 anchor 画)。★ 尺寸来源:coffee-switch-actuator.layout(布局稿/gen_cad PARTS)与 coffee-switch-actuator.parts(catalog/parts-*)。★ 悬浮度对账:p2-check step 6b 以挂接树逐边贴合(与引擎 N8b 同口径)守着;fits 段保留给 mesh-export N7 成员级包含对账。★ 本空间没有尺寸型变体 ⇒ 无 variants 段;传动形态差异按基准档 belt 画(未覆盖,已登记)。",
+ "parts": [
+  {
+   "anchor": "center",
+   "color": [
+    0.32,
+    0.3,
+    0.28
+   ],
+   "kind": "assembly",
+   "member_id": "machine",
+   "note": "咖啡机机身:纵深 300(D1)×宽度 300 占位(D2);★ 顶面 = z0 平面(机身 z∈[-300,0],中心 -150 —— P4b 修正:此前 base+offset 写法被装配消费端按中心解释 ⇒ 悬浮 150 mm)",
+   "offset": [
+    0.15,
+    0.15,
+    -0.15
+   ],
+   "part_id": "machine_body",
+   "role": "target",
+   "size": [
+    0.3,
+    0.3,
+    0.3
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.85,
+    0.83,
+    0.78
+   ],
+   "kind": "assembly",
+   "member_id": "machine",
+   "note": "波动开关座:孔 21×13(D5),离前缘 25/离左缘 30(D3/D4),波形面高出顶面 6(D6)——z∈[0,6]",
+   "offset": [
+    0.03,
+    0.025,
+    0.003
+   ],
+   "part_id": "switch_housing",
+   "role": "target",
+   "size": [
+    0.021,
+    0.013,
+    0.006
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.9,
+    0.55,
+    0.15
+   ],
+   "kind": "assembly",
+   "member_id": "machine",
+   "note": "拨杆:坐在波形面上(z∈[6,10]);峰距 8~10(D8)/峰谷差 2(D9)由 drive 的压指蹭过,几何以包络表达",
+   "offset": [
+    0.03,
+    0.025,
+    0.008
+   ],
+   "part_id": "switch_rocker",
+   "role": "target",
+   "size": [
+    0.019,
+    0.0035,
+    0.004
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "夹持脊底座:铝 6061 3 mm(§5.3.2),X0..45 / Y100..300(§2/§0.1);底面贴机器顶面(z=0),落点全在后侧,前 100 mm 留空(D17)",
+   "offset": [
+    0.0225,
+    0.2,
+    0.0015
+   ],
+   "part_id": "ridge_base",
+   "role": "structure",
+   "size": [
+    0.045,
+    0.2,
+    0.003
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.36,
+    0.38
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "硅胶垫 P1:A50 Ø14×3(D19),Y=115 ≥ 110;底面贴脊面(z=3),不伤漆(C 组约束)",
+   "offset": [
+    0.01,
+    0.115,
+    0.0045
+   ],
+   "part_id": "ridge_pad_front",
+   "role": "structure",
+   "size": [
+    0.014,
+    0.014,
+    0.003
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.36,
+    0.38
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "硅胶垫 P2:A50 Ø14×3(D19),Y=200 ≥ 110;底面贴脊面",
+   "offset": [
+    0.01,
+    0.2,
+    0.0045
+   ],
+   "part_id": "ridge_pad_rear",
+   "role": "structure",
+   "size": [
+    0.014,
+    0.014,
+    0.003
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.42,
+    0.45,
+    0.48
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "立柱:铝方管 20×20×2,§3.3 Z0..67.5,Y210..220;底面贴机器顶面",
+   "offset": [
+    0.03,
+    0.215,
+    0.03375
+   ],
+   "part_id": "column",
+   "role": "structure",
+   "size": [
+    0.02,
+    0.01,
+    0.0675
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.42,
+    0.45,
+    0.48
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "悬臂:铝方管 20×20×2,§3.3 Z67.5..87.5(坐在立柱顶),Y-20..215(D15/D16:越过前缘 20)",
+   "offset": [
+    0.03,
+    0.0975,
+    0.0775
+   ],
+   "part_id": "cantilever_arm",
+   "role": "structure",
+   "size": [
+    0.02,
+    0.235,
+    0.02
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.47,
+    0.5
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "电机板:3 mm 板,§4.2 X0..70 / Y=222 / Z40..90(成员包络的最高点)",
+   "offset": [
+    0.035,
+    0.222,
+    0.065
+   ],
+   "part_id": "motor_plate",
+   "role": "structure",
+   "size": [
+    0.07,
+    0.003,
+    0.05
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.25,
+    0.26,
+    0.28
+   ],
+   "kind": "assembly",
+   "member_id": "bracket",
+   "note": "电路仓:X5..45 / Y250..295 / Z5..45(壁 2.5);内装 ble_board 与驱动/采样电路",
+   "offset": [
+    0.025,
+    0.2725,
+    0.025
+   ],
+   "part_id": "elec_box",
+   "role": "structure",
+   "size": [
+    0.04,
+    0.045,
+    0.04
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.15,
+    0.15,
+    0.18
+   ],
+   "kind": "own",
+   "member_id": "camera",
+   "note": "★ P4b 归位:装在悬臂前端顶面(悬臂顶 z=87.5 ⇒ 相机 z∈[87.5,107.5];前端 Y-20 ⇒ 相机 y∈[-50,-20] 贴悬臂前端面),俯拍开关工作区(工作距离 0.11 m);镜头内参是成员渲染向属性,不在这里重复声明",
+   "offset": [
+    0.03,
+    -0.035,
+    0.0975
+   ],
+   "part_id": "camera_body",
+   "role": "sensing",
+   "size": [
+    0.04,
+    0.03,
+    0.02
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.cs-v1",
+    "version": "2.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.1,
+    0.35,
+    0.2
+   ],
+   "kind": "assembly",
+   "member_id": "ble",
+   "note": "ESP32-C3-MINI 载板(catalog/parts-electronics.json esp32-c3-mini-1),贴在电路仓顶面 z=45(z∈[45,48]);★ role 词汇表缺口:通信件暂标 structure(已登记 ledger)",
+   "offset": [
+    0.025,
+    0.2725,
+    0.0465
+   ],
+   "part_id": "ble_board",
+   "role": "structure",
+   "size": [
+    0.018,
+    0.036,
+    0.003
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.parts",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.2,
+    0.2,
+    0.22
+   ],
+   "kind": "assembly",
+   "member_id": "power",
+   "note": "★ P4b 归位(收 G-3):9 V/2 A 适配器坐在机器顶面右后区(X122.5..177.5 / Y227.5..272.5 / Z0..30)——不再放到『机身外 z=-0.30 的虚空』;避开夹持脊(X0..45)与电路仓;外接示意位",
+   "offset": [
+    0.15,
+    0.25,
+    0.015
+   ],
+   "part_id": "power_adapter",
+   "role": "structure",
+   "size": [
+    0.055,
+    0.045,
+    0.03
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.parts",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.62,
+    0.63,
+    0.65
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "直线导轨 MGN12H:轨宽 12/轨高 8(catalog/parts-mechanics.json rail-mgn12h);轴线 X=30 / Z=63.5(§3.3 ⇒ z∈[59.5,67.5]);有效长 235 + 越前缘 20(D15/D16)",
+   "offset": [
+    0.03,
+    0.0975,
+    0.0635
+   ],
+   "part_id": "guide_rail",
+   "role": "motion",
+   "size": [
+    0.012,
+    0.235,
+    0.008
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.parts",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.35,
+    0.1
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "滑架:X15..45(§5.3.2)长 40,Z51..76.5(D12/§3.3);★ 基准位 = 谷底:开关波形面中心 Y=25(离前缘 D3)⇒ carriage_pos=0 时滑架/横杆/压指对准开关(dynamics ±15 mm = D14 总行程)",
+   "offset": [
+    0.03,
+    0.025,
+    0.06375
+   ],
+   "part_id": "rail_carriage",
+   "role": "motion",
+   "size": [
+    0.03,
+    0.04,
+    0.0255
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.8,
+    0.45,
+    0.1
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "横杆:下表面高出波形面 45(D11 ⇒ z=6+45=51 ⇒ 杆 z∈[51,61]);基准位谷底 Y=25;★ 随 carriage_pos 动",
+   "offset": [
+    0.03,
+    0.025,
+    0.056
+   ],
+   "part_id": "cross_bar",
+   "role": "motion",
+   "size": [
+    0.03,
+    0.012,
+    0.01
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.2,
+    0.2,
+    0.22
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "弹性压指:截面 12×12(§7.2)+ 指座;悬垂 z∈[10.5,51],指垫底面 10.5 = 拨杆顶 10 + clearance 0.5(空间定义 clearance=0.0005 m ⇒ 谷底悬停间隙 0.5 mm,声明贴合);基准位谷底 Y=25;★ 随 carriage_pos 动",
+   "offset": [
+    0.03,
+    0.025,
+    0.03075
+   ],
+   "part_id": "finger",
+   "role": "motion",
+   "size": [
+    0.012,
+    0.012,
+    0.0405
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.3,
+    0.31,
+    0.33
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "驱动电机(基准档 = N20 蜗杆减速 30:1,变体 A):Pololu 37D 包络 Ø37×68(§4.2,Y225..293,轴线 Z=63.5);变体换电机/传动不换画法(未覆盖,见 note 顶部)",
+   "offset": [
+    0.03,
+    0.259,
+    0.0635
+   ],
+   "part_id": "drive_motor",
+   "role": "motion",
+   "size": [
+    0.037,
+    0.068,
+    0.037
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.parts",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.56,
+    0.58
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "从动带轮盘:GT2 节圆 Ø63.66(16T ⇒ 32 mm/rev),Z 轴线 63.5 ⇒ z∈[31.5,95.16]",
+   "offset": [
+    0.052,
+    0.2272,
+    0.06333
+   ],
+   "part_id": "drive_pulley",
+   "role": "motion",
+   "size": [
+    0.037,
+    0.011,
+    0.037
+   ],
+   "size_note": "轨道G(task-35):声明随形态更新 —— 皮带轮为盘件(轴 y),包络 [外径,厚,外径];外径 37 mm / 厚 11 mm 取自原声明的实际件尺寸,孔径 = 0.45×外径(工程常规)",
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.15,
+    0.15,
+    0.16
+   ],
+   "kind": "assembly",
+   "member_id": "drive",
+   "note": "同步带(基准档 GT2):电机与从动轮之间的环带包络(示意,X30..52);带不动、滑架动",
+   "offset": [
+    0.041,
+    0.0975,
+    0.0635
+   ],
+   "part_id": "belt_loop",
+   "role": "motion",
+   "size": [
+    0.006,
+    0.24,
+    0.01
+   ],
+   "source": {
+    "id": "coffee-switch-actuator.layout",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "kind": "own",
+   "member_id": "finger_30",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-finger-30",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "kind": "own",
+   "member_id": "finger_35",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-finger-35",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.5,
+    0.55,
+    0.62
+   ],
+   "kind": "own",
+   "member_id": "finger_40",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-finger-40",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.6,
+    0.58,
+    0.52
+   ],
+   "kind": "own",
+   "member_id": "finger_seat",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-finger-seat",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "kind": "own",
+   "member_id": "lateral_seat",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-lateral-seat",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "kind": "own",
+   "member_id": "lift_cam",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-lift-cam",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.5,
+    0.55,
+    0.62
+   ],
+   "kind": "own",
+   "member_id": "limit_block_1",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-limit-block-1",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.6,
+    0.58,
+    0.52
+   ],
+   "kind": "own",
+   "member_id": "limit_block_2",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-limit-block-2",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.55,
+    0.57,
+    0.6
+   ],
+   "kind": "own",
+   "member_id": "limit_block_3",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-limit-block-3",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "base",
+   "color": [
+    0.62,
+    0.6,
+    0.55
+   ],
+   "kind": "own",
+   "member_id": "motor_mount",
+   "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "part_id": "made-motor-mount",
+   "role": "structure",
+   "size": null,
+   "source": {
+    "id": "catalog/parts-made.json",
+    "version": "1.0"
+   }
+  }
+ ],
+ "roles": {
+  "decorative": "只画,不进物理结论",
+  "motion": "运动件",
+  "sensing": "传感器",
+  "structure": "承载结构",
+  "target": "靶标/工件"
+ }
+}

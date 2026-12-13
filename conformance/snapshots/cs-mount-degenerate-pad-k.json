@@ -1,0 +1,323 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.0005,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "target": "ble+power",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 actuation_role@pair 不属于 ble+power"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "target": "bracket+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 actuation_role@pair 不属于 bracket+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "ble+power",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 mounting_role@pair 不属于 ble+power"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "drive+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 mounting_role@pair 不属于 drive+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "bracket+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 supply_role@pair 不属于 bracket+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "drive+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 supply_role@pair 不属于 drive+machine"
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "targets": [
+          "drive_machine"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "targets": [
+          "bracket_machine"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "targets": [
+          "ble_power"
+        ]
+      }
+    },
+    {
+      "kind": "failure",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "bracket+machine",
+        "category": "definition",
+        "code": "BAD_RESULT",
+        "reason": "胶垫承压面积与刚度必须为正"
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "criterion": "paint_ok",
+        "target": "bracket_machine",
+        "conclusion": "判不了"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "actuate",
+      "target": "drive_machine"
+    }
+  ],
+  "exit_code": 2,
+  "kernel_issued": "115d0b45145100044f08531659075a495a16404d5d1c45524b571b000111155a0a5d15000e0e45155b5843435656011d0e04160c535f4b50404314551541084a",
+  "probes": {},
+  "provenance": {
+    "definition_id": "coffee-switch-actuator",
+    "extensions": [
+      {
+        "id": "cs.actuate",
+        "version": "2.0"
+      },
+      {
+        "id": "cs.mount",
+        "version": "2.0"
+      },
+      {
+        "id": "cs.supply",
+        "version": "2.0"
+      },
+      {
+        "id": "conf.min_criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "c31af6e23fe2e4d4c7493c5feee8129e63a602a1b9b4ea7a1d9b8c9ea3e504aa",
+    "parallel": {
+      "units": 1
+    },
+    "params": {
+      "pad_k@member:bracket": 0.0
+    },
+    "params_hash": "07a20127c2907629814e1754a5599ac9a86846fdfeb6e3cc650e59c5df162e8b",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261122,
+    "space_id": "coffee-switch-actuator",
+    "step_sequence": []
+  },
+  "records": [
+    {
+      "conclusion": "判不了",
+      "witness": {
+        "time": 0.0,
+        "target": "bracket_machine",
+        "quantity": "(未判定)",
+        "mode": "",
+        "value": null,
+        "threshold": null,
+        "margin": null,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "paint_ok",
+        "parameters": {
+          "threshold": {
+            "dim": "Pa",
+            "value": 200000.0
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {}
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "action_time_ok",
+          "avg_current_ok",
+          "battery_days_ok",
+          "cap_safe",
+          "flip_ok",
+          "force_margin_ok",
+          "grip_ok",
+          "i_limit_ok",
+          "latency_ok",
+          "no_stall",
+          "reset_clean",
+          "stroke_ok"
+        ],
+        "unsatisfied_step_requests": [
+          "窗口内没有数据"
+        ],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "coffee-switch-actuator",
+  "status": "invalid",
+  "step": 0,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 200000,
+      "max_substeps": 10000000
+    },
+    "budget_used": {
+      "extension_calls": 1,
+      "steps": 0,
+      "time": 0.0,
+      "wall_seconds": 0.001625
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 1,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {
+      "paint_ok": {
+        "不成立": 0,
+        "判不了": 1,
+        "成立": 0
+      }
+    },
+    "degradations": [],
+    "failure_classes": {
+      "definition/BAD_RESULT": 1,
+      "definition/EMPTY_WINDOW": 1
+    },
+    "failures": [
+      {
+        "category": "definition",
+        "code": "BAD_RESULT",
+        "location": "reads/pad_area",
+        "reason": "胶垫承压面积与刚度必须为正",
+        "witness": null,
+        "suggestion": "检查 pad_area(㎡)与 pad_k(N/m)的取值",
+        "detail": null
+      },
+      {
+        "category": "definition",
+        "code": "EMPTY_WINDOW",
+        "location": "criteria/paint_ok",
+        "reason": "判据的窗口 full 内没有 pad_press@pair 的数据",
+        "witness": null,
+        "suggestion": null,
+        "detail": null
+      }
+    ],
+    "next_hint": "有 1 条判不了:先看第四槽的未覆盖声明",
+    "status": "invalid",
+    "uncovered_count": 13
+  },
+  "time": 0.0
+}

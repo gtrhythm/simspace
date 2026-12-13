@@ -178,7 +178,7 @@ $ simspace-kernel --library search 空气动力学 ; echo "退出码:$?"
 
 # ④ 机读清单 + 指纹(两次跑相同 ⇒ 可复核)
 $ simspace-kernel --library manifest --json | python3 -c "import json,sys; print(json.load(sys.stdin)['manifest_hash'])"
-3740f31faf75794f1f0552ef71e7a3c8c095b867486b854fcb240444b5cd25f7
+<以 `--library manifest --json` 的 `manifest_hash` 实测为准(库在长,指纹会变)>
 
 # ⑤ 注册表 ⇄ 清单 对账(漂移**如实列出**,退出码 0)
 $ simspace-kernel --library check
@@ -200,7 +200,7 @@ $ simspace-kernel --library check
 {
   "format": "simspace-library/1.0",
   "count": 60,
-  "manifest_hash": "3740f31f…",     // 规范化 JSON 的 SHA-256
+  "manifest_hash": "<以 `--library manifest --json` 的 `manifest_hash` 实测为准(库在长,指纹会变)>…",     // 规范化 JSON 的 SHA-256
   "entries": [
     {
       "id": "mech.gear_ratio",
@@ -373,7 +373,7 @@ called              : ['mech.gear_ratio@1.0', 'mech.ratio_criterion@1.0']
 | 1 | 内核单测 | `cargo test --release --manifest-path kernel-rs/Cargo.toml` | **全绿**(lib 32 + conformance 6 + 各 bin) |
 | 2 | 验收套件(既有快照逐字节不变) | `kernel-rs/target/release/conformance` | **144/144**(新增前 131/131) |
 | 3 | 注册表 ⇄ 清单对账 | `simspace-kernel --library check` | `ok: true` · `problems: []` · `spec_drift: 6 条` |
-| 4 | 清单指纹可复现 | `simspace-kernel --library manifest --json` | `3740f31faf75794f1f0552ef71e7a3c8c095b867486b854fcb240444b5cd25f7`(两次跑相同) |
+| 4 | 清单指纹可复现 | `simspace-kernel --library manifest --json` | `<以 `--library manifest --json` 的 `manifest_hash` 实测为准(库在长,指纹会变)>`(两次跑相同) |
 | 5 | 查不到**不报错** | `simspace-kernel --library search 空气动力学` | 退出码 **0** |
 | 6 | 调用台账四段齐 | `simspace-kernel --library usage --request <f>` | `declared`/`called`/`declared_but_unused`/`called_but_undeclared` 齐 |
 | 7 | **"声明了却没用"可判定** | 同上(加一条**作用域里没有目标**的函数) | `declared_but_unused: ["mech.spring@1.0"]` ⇒ **可判定** ✓(见 §4.5) |

@@ -71,8 +71,10 @@ fi
 # ---- 1 · 目录契约 ----
 if [ -f "$WORK/a/manifest.json" ]; then ok "目录契约:manifest.json 在"; else bad "缺 manifest.json"; fi
 rgb_count=$(ls "$WORK/a/raw" 2>/dev/null | grep -c '\.rgb$' || true)
+exr_count=$(ls "$WORK/a/raw" 2>/dev/null | grep -c '\.exr$' || true)
 mask_count=$(ls "$WORK/a/raw" 2>/dev/null | grep -c '\.mask$' || true)
-[ "$rgb_count" -ge 1 ] && ok "帧体存在($rgb_count 个 .rgb)" || bad "没有 .rgb 帧体"
+frame_count=$((rgb_count + exr_count))
+[ "$frame_count" -ge 1 ] && ok "帧体存在($rgb_count 个 .rgb + $exr_count 个 .exr)" || bad "没有帧体(.rgb / .exr)"
 [ "$mask_count" -ge 1 ] && ok "掩码存在($mask_count 个 .mask)" || bad "没有 .mask 掩码"
 
 # ---- 2/3/5 · 清单字段 + 反查链 ----
@@ -131,7 +133,7 @@ if contract_11:
             "color_management": {"none", "srgb"},
             "brdf_energy": {"legacy", "split"},
             "aa": {"none", "ssaa2", "multisample"},
-            "tone_mapping": {"none", "reinhard", "aces"},
+            "tone_mapping": {"none", "reinhard", "aces", "aces-og"},
             "geometry": {"box", "prism", "cylinder", "mesh"},
             "asset_formats": {
                 "simspace-mesh/1.0", "simspace-tex/1.0", "simspace-env/1.0",
@@ -181,7 +183,12 @@ mask_ids = {part.get("mask_id") for part in parts if isinstance(part, dict)}
 width = camera.get("resolution_x_px")
 height = camera.get("resolution_y_px")
 rgb_files = sorted(f for f in os.listdir(raw_dir) if f.endswith(".rgb"))
+exr_files = sorted(f for f in os.listdir(raw_dir) if f.endswith(".exr"))
 mask_files = sorted(f for f in os.listdir(raw_dir) if f.endswith(".mask"))
+# ★ **G5:帧体格式有两种**(rgb8 = 8bit sRGB · exr = 线性 HDR half float)
+#   ⇒ 帧体长度按**帧表声明的 pixel_format** 算,而不是写死 RGB8。
+frames = manifest.get("frames") or []
+declared = frames[0].get("pixel_format") if frames else None
 if rgb_files and mask_files:
     with open(os.path.join(raw_dir, rgb_files[0]), "rb") as fh:
         rgb = fh.read()
@@ -194,6 +201,10 @@ if rgb_files and mask_files:
             problems.append(f"帧体 {len(rgb)} 字节 ≠ {expect_rgb}(宽×高×3)")
         if len(mask) != expect_mask:
             problems.append(f"掩码 {len(mask)} 字节 ≠ {expect_mask}(宽×高×2)")
+    if declared is not None and declared not in ("rgb8", "rgb16f"):
+        problems.append(f"frames[].pixel_format = {declared!r} 不认识(只认识 rgb8 / rgb16f)")
+    if declared == "rgb16f" and not exr_files:
+        problems.append("帧表声明 rgb16f(HDR)但 raw/ 里没有 .exr 帧体")
     unknown = set()
     for index in range(0, len(mask) - 1, 2):
         value = mask[index] | (mask[index + 1] << 8)

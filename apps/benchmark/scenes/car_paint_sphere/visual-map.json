@@ -1,0 +1,94 @@
+{
+ "map_version": "1.0",
+ "note": "★ **G8 标准测试场景的视觉映射表**(程序化生成 · CC0-1.0)。约定与 `apps/laser-engraver/catalog/visual-map.json` 一致:(1) size 单位米(length);(2) offset 的含义由 anchor 决定(这里一律 center);(3) color 是 sRGB 0–1(渲染器按色彩管理解码成线性反照率);(4) 几何数值来自 `tools/gen_benchmark_scenes.py`;(5) 每个件都是自己成员的本��(kind=own)。",
+ "roles": {
+  "structure": "承载结构",
+  "motion": "运动件",
+  "sensing": "传感器",
+  "target": "靶标/工件",
+  "decorative": "只画,不进物理结论",
+  "support": "支撑物",
+  "light": "面光源(自发光)"
+ },
+ "anchor_convention": {
+  "center": "offset = 件中心相对成员原点的偏移(本表全部用这个)",
+  "base": "offset = 件底面相对成员 z=0 平面的偏移"
+ },
+ "members": [
+  {
+   "member_id": "camera",
+   "own_part": false,
+   "note": "相机是成员,本体不画(它不是几何件)"
+  },
+  {
+   "member_id": "sphere",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  }
+ ],
+ "parts": [
+  {
+   "part_id": "sphere",
+   "member_id": "sphere",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "color": [
+    0.55,
+    0.05,
+    0.05
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "车漆球(半径 0.25 m · 网格资产)"
+  }
+ ],
+ "variants": {},
+ "dynamics": [],
+ "dynamics_note": "静态场景:没有动力学声明。",
+ "lights": [
+  {
+   "id": "key",
+   "kind": "directional",
+   "direction": [
+    0.42,
+    -0.58,
+    0.7
+   ],
+   "intensity": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shadow": false,
+   "ortho_scale": 1.5,
+   "depth_bias": 0.0015,
+   "resolution": 2048,
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "★ 主光(平行光 · 强度 1.0 · 不投影)"
+  }
+ ],
+ "materials": [],
+ "materials_note": "★ 材质走**材质 DSL**(新路径)⇒ 本段留空;旧路径的 `materials[]` 不与新路径混用。",
+ "details": {
+  "note": "本表没有细节层(细节层是**装配件**级的子几何,基准场景不需要)。",
+  "items": []
+ },
+ "scene_note": "车漆球(孤球 · 黑背景 · 单主光)—— L2(带实现差异的保留)"
+}

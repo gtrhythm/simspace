@@ -42,3 +42,17 @@ kernel-rs/target/
 renderkit/target/
 target/
 .review/
+
+# ★ 动态 CAD 交付包(2026-12-13):逐姿态 STEP 是**派生件**(单份 26–115 MB)⇒ 不进版本库
+#   ⇒ 留 animation.glb / manifest.json / preview / motion-manifest / tree_*.json
+#   ⇒ 重建命令写在每个包的 README.md 里(确定性)⇒ 不丢信息
+apps/*/run/out/dynamic-cad/motion/pose_*.step
+# ★ 逐帧信封(体积大 + 含运行期时间戳)⇒ 同样可由 request+space 确定性重跑复现
+apps/*/run/out/*.envelope.json
+# ★ 292 MB 的"瘦身信封"其实没瘦(逐帧快照全量)⇒ 派生件 ⇒ 不进版本库
+apps/*/run/out/*.slim.json
+# ★ 爆炸装配 STEP(单份 27–120 MB)⇒ 由 tools/package/build_order_package.py 确定性重建
+apps/*/manufacturing/assembly/exploded.step
+
+# ★ 构建中间目录(构建结束会自删,中断时会残留)⇒ 不进版本库
+apps/*/run/out/dynamic-cad/_work/

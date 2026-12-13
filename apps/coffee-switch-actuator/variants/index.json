@@ -1,0 +1,13 @@
+{
+ "A-belt-n20-slide": "A(推荐基线):N20 蜗杆减速 30:1 + GT2 同步带 16T(32 mm/rev)+ 滑块横杆 + 弹性压指(带抬起复位)",
+ "B-rack-n20-slide": "B:同一只 N20 + 齿条齿轮(小齿轮 r8 ⇒ 50 mm/rev)—— 无滑动、刚度好,但要防齿隙",
+ "C-screw-stepper-slide": "C:T8 丝杠(导程 8 mm)+ 42 步进 + 行星 —— 自锁、可数步,但慢",
+ "D-screw-n20-slide": "D:同一只 N20 直流电机 + T8 丝杠 —— 检验限流电流能不能低到把力压进窗口",
+ "E-crank-n20-slide": "E:曲柄 r8(旋转 → 小位移)—— 检验 20+ mm 行程要求下它是否出局",
+ "F-servo-rack-slide": "F:微型舵机 + 齿条 —— 最省事,但舵机的力上限不由软件说了算",
+ "G-belt-n20-nolift": "G:同 A,但复位位**不抬起压指** —— 检验'停在谷底是否还压着开关'",
+ "H-belt-n20-misfit-max": "H:容差压力测试:A + 最大安装误差(横向 1.5 mm / 高 2 mm / 倾 0.05 rad)",
+ "J-belt-stepper40t-slide": "J:Pololu #2267 NEMA17 步进 + GT2-40T 钢芯同步带(80 mm/rev)+ MGN12H —— 力的分辨率最好(步进电流直接决定力矩)",
+ "K-belt2to1-screw-stepper": "K:布局稿的默认传动 —— 步进 + HTD-5M 2:1 同步带 + T8×2 丝杠(合成导程 4 mm/电机转)",
+ "I-belt-n20-off": "I:同 A,指令=关(往机器内/后)—— 两个方向都要成立"
+}

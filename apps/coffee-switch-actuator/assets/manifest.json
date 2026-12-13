@@ -1,0 +1,640 @@
+{
+  "format": "simspace-asset-manifest/1.0",
+  "app": "coffee-switch-actuator",
+  "root": "..",
+  "created": "2026-11-21",
+  "policy": {
+    "license_allowlist": [
+      "CC0-1.0",
+      "MIT",
+      "Apache-2.0",
+      "BSD-3-Clause",
+      "CC-BY-4.0"
+    ],
+    "bytes_in_repo": "本清单里的资产都是仓库内自产的(程序化生成)⇒ 字节在仓库里;将来下载的资产默认**不进仓库**,由获取脚本 + lockfile 管",
+    "evidence_allowed": "能不能进证据轨(可反查 + 可复现)",
+    "display_allowed": "能不能进展示轨(只影响观感)"
+  },
+  "assets": [
+    {
+      "asset_id": "asset://mesh/belt_loop",
+      "kind": "geometry",
+      "path": "assets/meshes/belt_loop.mesh.json",
+      "sha256": "sha256:0f6d66fcc517fdbfc9fd1a8a3ee749817d5487a9c30c273d825276907737b341",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/ble_board",
+      "kind": "geometry",
+      "path": "assets/meshes/ble_board.mesh.json",
+      "sha256": "sha256:94b6e7d46dc7c6cf9755eb25435d79b6542c8267dfb1b78a565ef7303a98fbcc",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/camera_body",
+      "kind": "geometry",
+      "path": "assets/meshes/camera_body.mesh.json",
+      "sha256": "sha256:0878af37a7ef9b423e6a8af9bf7256e8f7b380c2f5ccb9853dfef83df013d950",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/cantilever_arm",
+      "kind": "geometry",
+      "path": "assets/meshes/cantilever_arm.mesh.json",
+      "sha256": "sha256:d63313f418ac527ec325df1b37ca58512b61e0a36636f30d894d87c8759a195e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/column",
+      "kind": "geometry",
+      "path": "assets/meshes/column.mesh.json",
+      "sha256": "sha256:4bf96475bd17c463b32e9681b503730638b11bc249b6dcb2bb41fcfec2e3d070",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/cross_bar",
+      "kind": "geometry",
+      "path": "assets/meshes/cross_bar.mesh.json",
+      "sha256": "sha256:9506443fde25d4865ab9abbaa64ae826cfe56d215e1e032e7052c1d6861e1e91",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/drive_motor",
+      "kind": "geometry",
+      "path": "assets/meshes/drive_motor.mesh.json",
+      "sha256": "sha256:dbb7f2a1cf0b77cf5fb2612c4ffec796594039b0886cd8443ff4df987391f95a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/drive_pulley",
+      "kind": "geometry",
+      "path": "assets/meshes/drive_pulley.mesh.json",
+      "sha256": "sha256:50d8d7692587405dcd8e40bb62419891db568a8ba67b26be5aac2dec3aee6c3b",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/elec_box",
+      "kind": "geometry",
+      "path": "assets/meshes/elec_box.mesh.json",
+      "sha256": "sha256:0bb3f70a9266656d24bb9a04d34d66b1fdcfa336bd413d8a8be722dde3168164",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/finger",
+      "kind": "geometry",
+      "path": "assets/meshes/finger.mesh.json",
+      "sha256": "sha256:293c04b29c139925559774f8184ee44a3300e15f630c92ae683634f17f448ce4",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/guide_rail",
+      "kind": "geometry",
+      "path": "assets/meshes/guide_rail.mesh.json",
+      "sha256": "sha256:925cdb6218916732ac3098848892b5169e0cc83a2c2f4e6cf73a410ffc58c88e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/machine_body",
+      "kind": "geometry",
+      "path": "assets/meshes/machine_body.mesh.json",
+      "sha256": "sha256:8ae822823fb4da52f946e93a4e2afddb2b1f28a2855a8dc77607a0a2201c26ab",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/made-finger-30",
+      "kind": "geometry",
+      "path": "assets/meshes/made-finger-30.mesh.json",
+      "sha256": "sha256:e6af3218678f3ddbb64ea4bb1814074d5defd018b2ab3a0e6353b27b2e70cc3c",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/finger-30.stl",
+        "source_sha256": "sha256:580b95b666d5a6f877386671dc7d919b4acb72e364b51176a817910d686af324",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/finger-30.stl 的**顶点包围盒** 20.0×12.0×30.0 mm;资产层只给外廓,真源网格体积 1982.5 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/finger-30.stl 的**顶点包围盒** 20.0×12.0×30.0 mm;资产层只给外廓,真源网格体积 1982.5 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-finger-35",
+      "kind": "geometry",
+      "path": "assets/meshes/made-finger-35.mesh.json",
+      "sha256": "sha256:8a3da450bd0588167ecaeddb527b127e1185ab1591e5b368a859da3892ba9b91",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/finger-35.stl",
+        "source_sha256": "sha256:17ee02e837916873a6b700718f8342c67bcf6e954c0cd892f951cb2ab03c23c2",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/finger-35.stl 的**顶点包围盒** 20.0×12.0×35.0 mm;资产层只给外廓,真源网格体积 2732.5 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/finger-35.stl 的**顶点包围盒** 20.0×12.0×35.0 mm;资产层只给外廓,真源网格体积 2732.5 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-finger-40",
+      "kind": "geometry",
+      "path": "assets/meshes/made-finger-40.mesh.json",
+      "sha256": "sha256:faf00a6aa6c5acfbd682b41b2ebf830a86af0271cc96834186cb4e6877f90c5c",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/finger-40.stl",
+        "source_sha256": "sha256:9e7d788668f6ea934c970d01eb285f45f82d20a434a214953de65d274331c5db",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/finger-40.stl 的**顶点包围盒** 20.0×12.0×40.0 mm;资产层只给外廓,真源网格体积 3482.5 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/finger-40.stl 的**顶点包围盒** 20.0×12.0×40.0 mm;资产层只给外廓,真源网格体积 3482.5 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-finger-seat",
+      "kind": "geometry",
+      "path": "assets/meshes/made-finger-seat.mesh.json",
+      "sha256": "sha256:c97d12560fd4e044622aaab75648c5e995eb15785c7146bbb5c8562628cc7ee9",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/finger-seat.stl",
+        "source_sha256": "sha256:94e93161a32a6760ba1641cbf25a66b8d6af024d11806eed6df59827727f16e1",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/finger-seat.stl 的**顶点包围盒** 24.0×18.0×10.0 mm;资产层只给外廓,真源网格体积 2644.5 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/finger-seat.stl 的**顶点包围盒** 24.0×18.0×10.0 mm;资产层只给外廓,真源网格体积 2644.5 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-lateral-seat",
+      "kind": "geometry",
+      "path": "assets/meshes/made-lateral-seat.mesh.json",
+      "sha256": "sha256:77b49b403888f7df149eb5bc56193f01a632403eb32c644e9fb4a4b8668af209",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/lateral-seat.stl",
+        "source_sha256": "sha256:b4756a5c7cbfed4de05f21521fb79992275ab6563df914038dc10f42a2c3363b",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/lateral-seat.stl 的**顶点包围盒** 16.0×26.0×14.0 mm;资产层只给外廓,真源网格体积 3987.2 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/lateral-seat.stl 的**顶点包围盒** 16.0×26.0×14.0 mm;资产层只给外廓,真源网格体积 3987.2 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-lift-cam",
+      "kind": "geometry",
+      "path": "assets/meshes/made-lift-cam.mesh.json",
+      "sha256": "sha256:244b04649914828683442f95f1181d53df04b6d67a6e731f6e206ffa3a3699b5",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/lift-cam.stl",
+        "source_sha256": "sha256:93f3826269b128f242767658472d95b0d2c046c6a9e31de07a6a660e62ab40ed",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/lift-cam.stl 的**顶点包围盒** 12.0×18.0×1.5 mm;资产层只给外廓,真源网格体积 217.7 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/lift-cam.stl 的**顶点包围盒** 12.0×18.0×1.5 mm;资产层只给外廓,真源网格体积 217.7 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-limit-block-1",
+      "kind": "geometry",
+      "path": "assets/meshes/made-limit-block-1.mesh.json",
+      "sha256": "sha256:9a80436f09660b552ec0c6d5a948301f91431b338e700c7377dc2139cb3814e9",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/limit-block-1.stl",
+        "source_sha256": "sha256:0f0b47c1509cdf6a1a25033ddac26767825be740037d1d1ee501c46ab5fed2e1",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/limit-block-1.stl 的**顶点包围盒** 20.0×12.0×10.0 mm;资产层只给外廓,真源网格体积 1769.5 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/limit-block-1.stl 的**顶点包围盒** 20.0×12.0×10.0 mm;资产层只给外廓,真源网格体积 1769.5 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-limit-block-2",
+      "kind": "geometry",
+      "path": "assets/meshes/made-limit-block-2.mesh.json",
+      "sha256": "sha256:982b334c5ce086a746c9401933f2ba932f95d0bf903b3d9541161b65b50a0f2a",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/limit-block-2.stl",
+        "source_sha256": "sha256:1ed1db49f6064837f618ab0ad7ac1712d8406bf8b144be61fcb1fcbf8f1609a0",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/limit-block-2.stl 的**顶点包围盒** 20.0×12.0×10.0 mm;资产层只给外廓,真源网格体积 1769.0 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/limit-block-2.stl 的**顶点包围盒** 20.0×12.0×10.0 mm;资产层只给外廓,真源网格体积 1769.0 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-limit-block-3",
+      "kind": "geometry",
+      "path": "assets/meshes/made-limit-block-3.mesh.json",
+      "sha256": "sha256:320b451edee2a5c1efcfa770a7e28642985ef993d491b925fb6360cd2fd9095a",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/limit-block-3.stl",
+        "source_sha256": "sha256:738436042535c12dc5ff6e02f2bdb3b0ab56e7ad1a06cc5494ee2854eccf1ab7",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/limit-block-3.stl 的**顶点包围盒** 20.0×12.0×10.0 mm;资产层只给外廓,真源网格体积 1768.6 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/limit-block-3.stl 的**顶点包围盒** 20.0×12.0×10.0 mm;资产层只给外廓,真源网格体积 1768.6 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-motor-mount",
+      "kind": "geometry",
+      "path": "assets/meshes/made-motor-mount.mesh.json",
+      "sha256": "sha256:21e0793a5db28ac5d34c2ad1594b5bdbd8f009450e0e480c4971af321491b000",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/motor-mount.stl",
+        "source_sha256": "sha256:7b864630b5499cfb71e47523e95cd7376c36975b49e7c18d2e14af2e3395cb0d",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/motor-mount.stl 的**顶点包围盒** 44.0×44.2×14.0 mm;资产层只给外廓,真源网格体积 5731.4 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/motor-mount.stl 的**顶点包围盒** 44.0×44.2×14.0 mm;资产层只给外廓,真源网格体积 5731.4 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/motor_plate",
+      "kind": "geometry",
+      "path": "assets/meshes/motor_plate.mesh.json",
+      "sha256": "sha256:cce1d9aa8114d857b83dcdce8861525ded063fa5182f753f6a5f6c0579d4d8f5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/power_adapter",
+      "kind": "geometry",
+      "path": "assets/meshes/power_adapter.mesh.json",
+      "sha256": "sha256:936bbc8b3ced5ff0d60fc6b1d0552271d935ef5afde17c0238dbb82072ee04ab",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/rail_carriage",
+      "kind": "geometry",
+      "path": "assets/meshes/rail_carriage.mesh.json",
+      "sha256": "sha256:f766dd26188cf3dd6a0d269eeb2acf2c2f067b19e9cc7c3a2c9a1f72f0aa341f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/ridge_base",
+      "kind": "geometry",
+      "path": "assets/meshes/ridge_base.mesh.json",
+      "sha256": "sha256:06308dd42730265a2c77472808e90910a48139c0a8ac1eac6819f988b264fd74",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/ridge_pad_front",
+      "kind": "geometry",
+      "path": "assets/meshes/ridge_pad_front.mesh.json",
+      "sha256": "sha256:48ec0352830ff9c5a9280a9afbad22cacb367adcaa84e778beb4ac15d9fc44c0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/ridge_pad_rear",
+      "kind": "geometry",
+      "path": "assets/meshes/ridge_pad_rear.mesh.json",
+      "sha256": "sha256:4f192ccbe35be40245d439f3a4bb9451123e81e898811b35a361ca4ddab943c1",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/switch_housing",
+      "kind": "geometry",
+      "path": "assets/meshes/switch_housing.mesh.json",
+      "sha256": "sha256:61176c60006f3b22afce438db83ffe8fcbbb09403b8e708e11263343ac117900",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/switch_rocker",
+      "kind": "geometry",
+      "path": "assets/meshes/switch_rocker.mesh.json",
+      "sha256": "sha256:69194aa319d510876b4f3978119c5bd20b0cf6cd82fe23a62960dca76bced0f2",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    }
+  ]
+}

@@ -1,0 +1,332 @@
+{
+  "app": "coffee-switch-actuator",
+  "members": [
+    {
+      "axis_unit_world": [
+        -0.239114,
+        -0.16738,
+        0.956456
+      ],
+      "explode_mm": 24.0,
+      "member": "drive",
+      "parent": "bracket",
+      "world_center_exploded_mm": [
+        24.261263,
+        132.482884,
+        87.954949
+      ],
+      "world_center_mm": [
+        30.0,
+        136.5,
+        65.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.231539,
+        0.926158,
+        0.297694
+      ],
+      "explode_mm": 12.0,
+      "member": "bracket",
+      "parent": "machine",
+      "world_center_exploded_mm": [
+        37.778473,
+        151.113892,
+        48.572322
+      ],
+      "world_center_mm": [
+        35.0,
+        140.0,
+        45.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        -0.027356,
+        -0.957468,
+        0.28724
+      ],
+      "explode_mm": 24.0,
+      "member": "camera",
+      "parent": "bracket",
+      "world_center_exploded_mm": [
+        29.343451,
+        -57.979228,
+        104.393768
+      ],
+      "world_center_mm": [
+        30.0,
+        -35.0,
+        97.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.090068,
+        0.981745,
+        0.167527
+      ],
+      "explode_mm": 12.0,
+      "member": "ble",
+      "parent": "machine",
+      "world_center_exploded_mm": [
+        26.08082,
+        284.280935,
+        48.510325
+      ],
+      "world_center_mm": [
+        25.0,
+        272.5,
+        46.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.513816,
+        0.85636,
+        0.051382
+      ],
+      "explode_mm": 12.0,
+      "member": "power",
+      "parent": "machine",
+      "world_center_exploded_mm": [
+        156.165794,
+        260.276323,
+        15.616579
+      ],
+      "world_center_mm": [
+        150.0,
+        250.0,
+        15.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.9426,
+        -0.333925
+      ],
+      "explode_mm": 36.0,
+      "member": "finger_30",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -8.933582,
+        13.478686
+      ],
+      "world_center_mm": [
+        30.0,
+        25.0,
+        25.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.949108,
+        -0.314951
+      ],
+      "explode_mm": 36.0,
+      "member": "finger_35",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -9.16789,
+        16.661777
+      ],
+      "world_center_mm": [
+        30.0,
+        25.0,
+        28.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.955315,
+        -0.295591
+      ],
+      "explode_mm": 36.0,
+      "member": "finger_40",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -9.391329,
+        19.858737
+      ],
+      "world_center_mm": [
+        30.0,
+        25.0,
+        30.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.985049,
+        -0.172273
+      ],
+      "explode_mm": 36.0,
+      "member": "finger_seat",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -10.461772,
+        39.298165
+      ],
+      "world_center_mm": [
+        30.0,
+        25.0,
+        45.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "explode_mm": 48.0,
+      "member": "lateral_seat",
+      "parent": "finger_seat",
+      "world_center_exploded_mm": [
+        30.0,
+        25.0,
+        -14.5
+      ],
+      "world_center_mm": [
+        30.0,
+        25.0,
+        33.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        -0.038588,
+        -0.96471,
+        -0.260472
+      ],
+      "explode_mm": 24.0,
+      "member": "lift_cam",
+      "parent": "bracket",
+      "world_center_exploded_mm": [
+        29.073878,
+        -8.153041,
+        4.998679
+      ],
+      "world_center_mm": [
+        30.0,
+        15.0,
+        11.25
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.99993,
+        -0.011857
+      ],
+      "explode_mm": 36.0,
+      "member": "limit_block_1",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -25.997469,
+        63.073153
+      ],
+      "world_center_mm": [
+        30.0,
+        10.0,
+        63.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.999935,
+        -0.011406
+      ],
+      "explode_mm": 36.0,
+      "member": "limit_block_2",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -30.997658,
+        63.08938
+      ],
+      "world_center_mm": [
+        30.0,
+        5.0,
+        63.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        -0.99994,
+        -0.010988
+      ],
+      "explode_mm": 36.0,
+      "member": "limit_block_3",
+      "parent": "drive",
+      "world_center_exploded_mm": [
+        30.0,
+        -35.997827,
+        63.104419
+      ],
+      "world_center_mm": [
+        30.0,
+        0.0,
+        63.5
+      ]
+    },
+    {
+      "axis_unit_world": [
+        -0.041482,
+        0.98728,
+        0.153485
+      ],
+      "explode_mm": 24.0,
+      "member": "motor_mount",
+      "parent": "bracket",
+      "world_center_exploded_mm": [
+        29.004424,
+        282.694718,
+        67.183633
+      ],
+      "world_center_mm": [
+        30.0,
+        259.0,
+        63.5
+      ]
+    }
+  ],
+  "preview": {
+    "note": "包围盒示意图(可看件名与层次),不是渲染",
+    "png": "exploded.png",
+    "svg": "exploded.svg"
+  },
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/cs-actuator.json",
+        "sha256": "620a0c54f4f3c7eae38d570a581a844b892bfa0f04408e68bc179008c378fd8d"
+      },
+      {
+        "path": "../../artifacts/coffee-switch-actuator/csg-tree.json",
+        "sha256": "7f506e28256ea237af99762abc8589fd60c809cce03bc36506e5e39fcb684ee4"
+      },
+      {
+        "path": "../../artifacts/coffee-switch-actuator/assembly.step",
+        "sha256": "e1f2a83c1d930ab10e93ab62319649b66330f40017943c49fca42262cf070692"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "rule": "每成员沿装配轴(父→子方向,世界系)外推 12mm × 树深;step 层级装配(NAUO + 外推 Location)",
+  "schema": "simspace-exploded/1.0"
+}

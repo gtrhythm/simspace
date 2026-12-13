@@ -684,6 +684,33 @@ round3（观测旋钮 · I1–I4）────────▶（不变式 · �
 
 现有已用名：`cprime`、`alt_raster`；将来可以是 `blender`、`ue5`、任何自定义。
 
+### 8.2.1 ★ 帧体格式：`rgb8`（缺省）与 `exr`（G5 · 线性 HDR）
+
+> ★ **帧契约 1.1 是加法** ⇒ 新增一种**帧体格式**不改契约版本号；
+> **证据轨的帧体与字段一个字都不动**（`pixel_format = "rgb8"` · `bytes_per_channel = 1`）。
+
+| 档 | 帧体文件 | `pixel_format` | `bytes_per_channel` | 数值域 | 帧表**额外**字段 |
+|---|---|---|---|---|---|
+| `rgb8`（**缺省** · 证据轨） | `raw/frame_%05d.rgb` | `rgb8` | 1 | **显示域**（色调映射 + sRGB 编码之后）· 0…1 | 无 |
+| `exr`（G5 · HDR） | `raw/frame_%05d.exr` | `rgb16f` | 2 | **线性辐亮度**（**不 encode** · 只存线性 + 曝光）· 0…65504 | `color_space = "linear-srgb"` · `exposure` · `container = "openexr-scanline-half"` |
+
+**容器**：OpenEXR 的**扫描线 · 无压缩**子集（ZIP 容器 + `chlist` 三个 half 通道 B/G/R）⇒
+**自写写码器 + 自写读回器**（`renderkit/src/hdr.rs`）⇒ 零第三方依赖；
+**读侧只支持我们自己写的那一种**（不读别人的 EXR）。
+
+**掩码与深度**：`raw/frame_%05d.mask`（u16 件号）**一个字节都不变** ⇒
+HDR 帧体与 8bit 帧体的掩码**逐字节相同**（反查链不破）。
+
+**消费方怎么读**：
+1. 看 `frames[].pixel_format`（**不要**假设 `rgb8`）；
+2. `rgb16f` ⇒ 读 `.exr` ⇒ 拿到的值是**线性**的 ⇒ 要显示就自己过一遍显示变换
+   （色调映射 + sRGB 编码）⇒ 帧表里的 `exposure` 告诉你场景曝光是多少；
+3. `rgb8` ⇒ 老的读法一个字不用改。
+
+⇒ ★ **验收**：`tools/check_new_backend.sh` **认识这两种格式**（按帧表的
+`pixel_format` 决定怎么算帧体长度）；`tools/check_render_quality.sh` 的 **14e** 守着
+数值域 / 能量 / 往返 / 掩码不动 / 确定性。
+
 ### 8.3 未覆盖槽（`provenance.uncovered`）
 
 ```json

@@ -1,0 +1,1632 @@
+{
+  "format": "simspace-asset-manifest/1.0",
+  "app": "telehand",
+  "root": "..",
+  "created": "2026-11-21",
+  "policy": {
+    "license_allowlist": [
+      "CC0-1.0",
+      "MIT",
+      "Apache-2.0",
+      "BSD-3-Clause",
+      "CC-BY-4.0"
+    ],
+    "bytes_in_repo": "本清单里的资产都是仓库内自产的(程序化生成)⇒ 字节在仓库里;将来下载的资产默认**不进仓库**,由获取脚本 + lockfile 管",
+    "evidence_allowed": "能不能进证据轨(可反查 + 可复现)",
+    "display_allowed": "能不能进展示轨(只影响观感)"
+  },
+  "assets": [
+    {
+      "asset_id": "asset://mesh/arm_guide_1",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_guide_1.mesh.json",
+      "sha256": "sha256:2a7ed3e7e391297f33333e850280fbb6fbbaf9007438cf8f317b9347b1bffc97",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_guide_2",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_guide_2.mesh.json",
+      "sha256": "sha256:6e98ab29b0f6778ca5f58b9c67622244e4e6289a87633163348ceaa4506d2241",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_guide_3",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_guide_3.mesh.json",
+      "sha256": "sha256:f9935c058382a6c3a26298c8a20f34485ef6815189e026da0247ad29a1b15609",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_guide_4",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_guide_4.mesh.json",
+      "sha256": "sha256:7f6690dcedca32b4a041faaf5d81f0f1955ccbb29af6b20abe3c63d0257bc61e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_guide_5",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_guide_5.mesh.json",
+      "sha256": "sha256:6fb0eefad5fa2e9a0477c01581129cbc74b365a0e8ea994cd628961b15a6aaea",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_joint_1",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_joint_1.mesh.json",
+      "sha256": "sha256:576158e8f6a45bcffa9a602b15d8067e846dbd452e5ee09471fde5bf2b8a92cf",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_joint_2",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_joint_2.mesh.json",
+      "sha256": "sha256:a139d3672cba3baf37e5a07be3e6d74ce51933851e60aac939dc1c9f7ce435ad",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_joint_3",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_joint_3.mesh.json",
+      "sha256": "sha256:1aefc775a86efa49e7b2d9ec6b6eda60e3bcc4b8a31c41df0b8567910b97e3e5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_joint_4",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_joint_4.mesh.json",
+      "sha256": "sha256:7368d3ddbefc361709a85609dd61b3ba9f4e5efa5aea4afa0dd22924a71c8854",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tensioner_1",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tensioner_1.mesh.json",
+      "sha256": "sha256:ccb0bdfcfdaee797f56fe562ced4b04c8b3e0aa02ba6933f17ad002ef4cd6206",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tensioner_2",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tensioner_2.mesh.json",
+      "sha256": "sha256:ee4aaf02651b6a460d1ebde9ea96095a983917916d254c14b869696c2a406ec9",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tensioner_3",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tensioner_3.mesh.json",
+      "sha256": "sha256:36713d1e0c2ec48c83161812358f698690276c28ec46054ffb57934d6e0b1541",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tensioner_4",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tensioner_4.mesh.json",
+      "sha256": "sha256:b1033ef2230999c8a7c0b4f9339e346338c79d397f1dd9d6f234db11bc99fa39",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tensioner_5",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tensioner_5.mesh.json",
+      "sha256": "sha256:696d37c17217aab69fda69b5776b41c8704890208e40795400e088bc0924735c",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tube_1",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tube_1.mesh.json",
+      "sha256": "sha256:0f6614c5c42f6a201d2ed6e95967a08c6cb9ae8ebdc4ee99d08cb9c664103682",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tube_2",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tube_2.mesh.json",
+      "sha256": "sha256:ffc45bca65ec03aecaac70b4286c6d34192b10b68e394628e2edaf6bd9b33a92",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tube_3",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tube_3.mesh.json",
+      "sha256": "sha256:2f59b7afc7752876662ea99794e6adcb6d17bbee07b331e5091800c8bfaa25d0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tube_4",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tube_4.mesh.json",
+      "sha256": "sha256:1e35924d550b855c7fb6c5d9c3b8083be4c2ccd6e8157d454fc0150f290dc7b0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/arm_tube_5",
+      "kind": "geometry",
+      "path": "assets/meshes/arm_tube_5.mesh.json",
+      "sha256": "sha256:8cd24e2731a98ccf7c909933d5cdd838834fd8f83ddc58a9e3bb43054f703091",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/assist_motor_body",
+      "kind": "geometry",
+      "path": "assets/meshes/assist_motor_body.mesh.json",
+      "sha256": "sha256:c24fa2efea5ec574f04a085ab5aff2ed11234500cc73cc16679afcf636174b0e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/assist_spring_coil",
+      "kind": "geometry",
+      "path": "assets/meshes/assist_spring_coil.mesh.json",
+      "sha256": "sha256:033f35f2cedb95e0665dd50dee4abd9f0d945dacd6782f2bb7a21b27b1e9df46",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/camera_body",
+      "kind": "geometry",
+      "path": "assets/meshes/camera_body.mesh.json",
+      "sha256": "sha256:04d7e926406156379ef924495cabbf1d450525edbeec3db80547134be8cf8fa4",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/camera_palm_body",
+      "kind": "geometry",
+      "path": "assets/meshes/camera_palm_body.mesh.json",
+      "sha256": "sha256:9aee27f029d574e653481c2e1787333d05ec91851d04dada0a6bcdcb1f1dde2f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/camera_wrist_body",
+      "kind": "geometry",
+      "path": "assets/meshes/camera_wrist_body.mesh.json",
+      "sha256": "sha256:e9318ec7d1d71b5b7e314c0cd3f10b5735f075e8f0c7d05e66717b5f7abb1509",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/clutch_housing",
+      "kind": "geometry",
+      "path": "assets/meshes/clutch_housing.mesh.json",
+      "sha256": "sha256:bc94b0772c24d6070c01c2a1a0053955c72b2c26b5ce650ce4b148e54222ec2f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/encoder_index",
+      "kind": "geometry",
+      "path": "assets/meshes/encoder_index.mesh.json",
+      "sha256": "sha256:8d2d2d95e6acf04842868e4932a2213facac41e05c4639734e3cc240e3304ed0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/encoder_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/encoder_middle.mesh.json",
+      "sha256": "sha256:39b6d1741a090bb08a1fddcd6e664554a7c2dd2564c6cb232418656896c9871f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/encoder_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/encoder_pinky.mesh.json",
+      "sha256": "sha256:8e0b92a33aa1a2424896ecefb9fdd36989059e5d0fa66b715a2fc01ffde1dc5d",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/encoder_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/encoder_ring.mesh.json",
+      "sha256": "sha256:83b5ee2d7556fdccdd1d93006766a96aca43a78ae3bff0718fc5ef0db8952633",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/encoder_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/encoder_thumb.mesh.json",
+      "sha256": "sha256:dc9991d09d8179845143af3b775cb7d10dcf887291d341f5a017506fc1c5333a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_pulley_index",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_pulley_index.mesh.json",
+      "sha256": "sha256:0b2c7979c26186a7d00f6ca57bb5081231a428e34443a90332c181a68a7dc30b",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_pulley_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_pulley_middle.mesh.json",
+      "sha256": "sha256:ea65667b9eb30ca9d836f26b3434400bef0755427f67f22738228ad24515ee1e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_pulley_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_pulley_pinky.mesh.json",
+      "sha256": "sha256:d601af741280b7735655b0089057b85f5680125879161ca17ffc92e09338036f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_pulley_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_pulley_ring.mesh.json",
+      "sha256": "sha256:db121b3961852c0b44b12c8bac0dfad61df5b1300f1bc3d2f730e7ae0a176994",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_pulley_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_pulley_thumb.mesh.json",
+      "sha256": "sha256:eb5a9d678f287296614494f8fd16b036731fae1228cb7228faed9e1a40843882",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_shell_index",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_shell_index.mesh.json",
+      "sha256": "sha256:db0cd68eea02efe323976d44ad62c3d760357740208acdc7edb37468c66e1f01",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_shell_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_shell_middle.mesh.json",
+      "sha256": "sha256:10d57198cdc4603c15e6000eb93c7034c1d284dbab56b3287190a795c14e7386",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_shell_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_shell_pinky.mesh.json",
+      "sha256": "sha256:f6fc1a616b2de54b80a92409960d018e13daaebd602c4406b300c55ea2beee48",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_shell_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_shell_ring.mesh.json",
+      "sha256": "sha256:e60299e77e1a1554489f7acf0c913fb92b8673839a49dd63310d52ce621515b1",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/glove_shell_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/glove_shell_thumb.mesh.json",
+      "sha256": "sha256:9e7e2d1cfa1dfb2f3bd2913dd7a591ee45218019a00c9521bf73fc5cba300b69",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/made-assist-plate",
+      "kind": "geometry",
+      "path": "assets/meshes/made-assist-plate.mesh.json",
+      "sha256": "sha256:dd83ac78e27ab9afd6c2132f5e375661d1bc1d45b77f95ed56a391fa6921168c",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "dxf-outer-contour",
+        "id": "meshgen",
+        "kind": "外廓板件(真几何)",
+        "source_file": "media/dxf/assist-plate.dxf",
+        "source_sha256": "sha256:1489561a8b8fc1aeb68219b5155ebd749487e3f7b8e26c16cb353c12b2be0e32",
+        "summary": "板件真几何(几何 = catalog 真源 media/dxf/assist-plate.dxf 的**外廓闭合环** 34.0×118.0 mm,圆角 r=6.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 板件真几何(几何 = catalog 真源 media/dxf/assist-plate.dxf 的**外廓闭合环** 34.0×118.0 mm,圆角 r=6.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)"
+    },
+    {
+      "asset_id": "asset://mesh/made-master-backplate",
+      "kind": "geometry",
+      "path": "assets/meshes/made-master-backplate.mesh.json",
+      "sha256": "sha256:3e82ce3f9b3ea533235417291944c8f4469d5dba2515b1bbc5849eb812163f74",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "dxf-outer-contour",
+        "id": "meshgen",
+        "kind": "外廓板件(真几何)",
+        "source_file": "media/dxf/master-backplate.dxf",
+        "source_sha256": "sha256:34b54c9db47063d7ec926c2ed3fd3f93e7be3550e3ac933c9ac82257ce461fb2",
+        "summary": "板件真几何(几何 = catalog 真源 media/dxf/master-backplate.dxf 的**外廓闭合环** 132.0×92.0 mm,圆角 r=8.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 板件真几何(几何 = catalog 真源 media/dxf/master-backplate.dxf 的**外廓闭合环** 132.0×92.0 mm,圆角 r=8.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)"
+    },
+    {
+      "asset_id": "asset://mesh/made-master-palm-plate",
+      "kind": "geometry",
+      "path": "assets/meshes/made-master-palm-plate.mesh.json",
+      "sha256": "sha256:32eb222b0fbff69f367d1c8fd1318d2e3439ce18abeac3f389cdd7618f9ed801",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/master-palm-plate.stl",
+        "source_sha256": "sha256:5a9d90d04b1c44c57906a6a018b7bf833ee08f6060e316cbdc9ac0e9be1abfe6",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/master-palm-plate.stl 的**顶点包围盒** 132.0×104.0×10.0 mm;资产层只给外廓,真源网格体积 44123.5 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/master-palm-plate.stl 的**顶点包围盒** 132.0×104.0×10.0 mm;资产层只给外廓,真源网格体积 44123.5 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-motor-plate",
+      "kind": "geometry",
+      "path": "assets/meshes/made-motor-plate.mesh.json",
+      "sha256": "sha256:6049136c80b8932d6c475231873dc216d1f675897c702f171fba9eb65539cc80",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "dxf-outer-contour",
+        "id": "meshgen",
+        "kind": "外廓板件(真几何)",
+        "source_file": "media/dxf/motor-plate.dxf",
+        "source_sha256": "sha256:9d7060842847b36145a729b2ad025d7a0ffb37e83176d6c9fdeb3c6bd3e9d8b6",
+        "summary": "板件真几何(几何 = catalog 真源 media/dxf/motor-plate.dxf 的**外廓闭合环** 92.0×34.0 mm,圆角 r=5.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 板件真几何(几何 = catalog 真源 media/dxf/motor-plate.dxf 的**外廓闭合环** 92.0×34.0 mm,圆角 r=5.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)"
+    },
+    {
+      "asset_id": "asset://mesh/made-remote-backplate",
+      "kind": "geometry",
+      "path": "assets/meshes/made-remote-backplate.mesh.json",
+      "sha256": "sha256:6d085d0cf1cc08ab386c520ec8dabf88035e38b4d07a11fdc4db1b88aeef1e84",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "dxf-outer-contour",
+        "id": "meshgen",
+        "kind": "外廓板件(真几何)",
+        "source_file": "media/dxf/remote-backplate.dxf",
+        "source_sha256": "sha256:5138d14e1858b5a168d52772e407df7817c7601957f736a0e08fb06374660eb2",
+        "summary": "板件真几何(几何 = catalog 真源 media/dxf/remote-backplate.dxf 的**外廓闭合环** 108.0×66.0 mm,圆角 r=7.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 板件真几何(几何 = catalog 真源 media/dxf/remote-backplate.dxf 的**外廓闭合环** 108.0×66.0 mm,圆角 r=7.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)"
+    },
+    {
+      "asset_id": "asset://mesh/made-remote-palm-plate",
+      "kind": "geometry",
+      "path": "assets/meshes/made-remote-palm-plate.mesh.json",
+      "sha256": "sha256:957f6bce7c2a2d2f0b76704412a89f7d9047314edadc20b99cc084256cc5e95e",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "stl-vertex-bbox",
+        "id": "meshgen",
+        "kind": "包络盒代表",
+        "source_file": "media/stl/remote-palm-plate.stl",
+        "source_sha256": "sha256:04deae2f2f25a46323020e4200356c06636f590c2490a534931d2012eeac90b0",
+        "summary": "包络盒代表(几何 = catalog 真源 media/stl/remote-palm-plate.stl 的**顶点包围盒** 109.0×108.0×10.0 mm;资产层只给外廓,真源网格体积 53241.9 mm³)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 包络盒代表(几何 = catalog 真源 media/stl/remote-palm-plate.stl 的**顶点包围盒** 109.0×108.0×10.0 mm;资产层只给外廓,真源网格体积 53241.9 mm³)"
+    },
+    {
+      "asset_id": "asset://mesh/made-wrist-bracket",
+      "kind": "geometry",
+      "path": "assets/meshes/made-wrist-bracket.mesh.json",
+      "sha256": "sha256:37d495848ed448fe6d98b5c7edaace33514ba81d62e23dbddd0a0f72ee53dc69",
+      "license": "CC0-1.0",
+      "source": {
+        "derivation": "dxf-outer-contour",
+        "id": "meshgen",
+        "kind": "外廓板件(真几何)",
+        "source_file": "media/dxf/wrist-bracket.dxf",
+        "source_sha256": "sha256:6795e35ae63dc9067c467b0653194820d6713547c10b0d86cb55f8b23f8941dc",
+        "summary": "板件真几何(几何 = catalog 真源 media/dxf/wrist-bracket.dxf 的**外廓闭合环** 70.0×32.0 mm,圆角 r=5.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心) · 板件真几何(几何 = catalog 真源 media/dxf/wrist-bracket.dxf 的**外廓闭合环** 70.0×32.0 mm,圆角 r=5.0 mm;板厚 3.0 mm 取自 catalog 材料规格;体积按实心外廓计,孔未扣)"
+    },
+    {
+      "asset_id": "asset://mesh/object_block",
+      "kind": "geometry",
+      "path": "assets/meshes/object_block.mesh.json",
+      "sha256": "sha256:e96dc9f250d9f20c1254988e1e8482a0fb451a5291a9b6b50634d3b33d587edc",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/pad_index",
+      "kind": "geometry",
+      "path": "assets/meshes/pad_index.mesh.json",
+      "sha256": "sha256:02cb70e198f29761905b831b61bf9a919ac1f96db10368469953274af674c6a9",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/pad_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/pad_middle.mesh.json",
+      "sha256": "sha256:a8e98b66c8bf017b6613f3d263009ed4f2802e956ed397fa281b5cfbd198d88d",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/pad_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/pad_pinky.mesh.json",
+      "sha256": "sha256:3ffa39879b658e852b8f4b8488e99789634dd80ee839d49b818dfe845801570a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/pad_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/pad_ring.mesh.json",
+      "sha256": "sha256:81072b994130c67e3df9999dbcd2326b94c92c2c51adbae5a9552e4fbbec8d95",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/pad_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/pad_thumb.mesh.json",
+      "sha256": "sha256:4237f970f67e6b9085f25b7984ed8c94f0e81475eede45d16f4b484edd0b32b5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_finger_index",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_finger_index.mesh.json",
+      "sha256": "sha256:ee0154faec2fc30b42deb8091dd7facfb7bca66ba1d5dbc32347a64d3e3c33e2",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_finger_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_finger_middle.mesh.json",
+      "sha256": "sha256:d6f83c90c4c56a94600d01f2f50abeee2c5b1dff13168a3418c74740e72fa01a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_finger_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_finger_pinky.mesh.json",
+      "sha256": "sha256:af52e705cb337424a832b995d1d0ace03884663d3b573efc4680c1f2f365309f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_finger_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_finger_ring.mesh.json",
+      "sha256": "sha256:11f18424138e0ec1165cd974f1e19b49c80f6ad6b290039f8455068905f37aba",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_finger_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_finger_thumb.mesh.json",
+      "sha256": "sha256:3e9a9fbfdabe1c52ae8598427d13acdbc9f9f4f2418c87db0e17262f57226b53",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_link_index",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_link_index.mesh.json",
+      "sha256": "sha256:f2f9a15a42766bc09ca5e0e9e243b5d5214e69fd2b6b33497dbd53b76cc4def6",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_link_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_link_middle.mesh.json",
+      "sha256": "sha256:c3685933673fe98336000b424031113ea7ae754ef2e8a8431f214bb33d2fb957",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_link_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_link_pinky.mesh.json",
+      "sha256": "sha256:8721202c3cee34e36d95728131799927610b6e8d42c1e027e27a7c07a8ac57b0",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_link_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_link_ring.mesh.json",
+      "sha256": "sha256:a8ead7a4c7b3a6cd903fcd6a3cacbfa8b389d54dd1c2ed90e4828e01f157487f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_link_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_link_thumb.mesh.json",
+      "sha256": "sha256:05ea00cccebd317716d6fa89dd112067624f1cb5708f0b029fdf05fdfb724ed1",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_motor_index",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_motor_index.mesh.json",
+      "sha256": "sha256:1c4908611b158eb47ed39dea3ff638fb35cd4bb5ab73a7f4f77cf5c87f64fefe",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_motor_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_motor_middle.mesh.json",
+      "sha256": "sha256:18330140031737c87fe0fb504c1e2e20bc03fedda67406a1ceedf8685acb661c",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_motor_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_motor_pinky.mesh.json",
+      "sha256": "sha256:27e2a0c41b7ffd4f1183405e6e34a5907de96ec09706d9afc1b7789b8423b2b6",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_motor_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_motor_ring.mesh.json",
+      "sha256": "sha256:4412a455b9c1f0fd4ac23eb2691216d96d7e834468bb090f7c9e5588a545bce5",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_motor_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_motor_thumb.mesh.json",
+      "sha256": "sha256:763794585d529db9cbb40bbbb6cd27a20e3edcbefa970298c0caa612386998c2",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_spool_index",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_spool_index.mesh.json",
+      "sha256": "sha256:200fd3623bffb449b69cc8b97c60c80f8c2e9fdc070ca85e1e36dea25db21942",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_spool_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_spool_middle.mesh.json",
+      "sha256": "sha256:3fe1106cdfaf758045e4b134d103d79e0290c43febb8efd5f10e497adda9b29f",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_spool_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_spool_pinky.mesh.json",
+      "sha256": "sha256:3bf847e5100269be08702d67684abf31e08d98551d285f6440a708fd9b2a187c",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_spool_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_spool_ring.mesh.json",
+      "sha256": "sha256:2c19c78b0ac3b9b7d74050d3ceb6595c43bfb63e916a553699e42ab23d744dd4",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/remote_spool_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/remote_spool_thumb.mesh.json",
+      "sha256": "sha256:352349cc88b538f1b1c43187dc21d05ef6c608187fd40e44df041859ff508c47",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/shaft_drum_index",
+      "kind": "geometry",
+      "path": "assets/meshes/shaft_drum_index.mesh.json",
+      "sha256": "sha256:38afda3f0778e60700b3b8d8b16b8bb8033890eec15f09c4988a838e2ee75690",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/shaft_drum_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/shaft_drum_middle.mesh.json",
+      "sha256": "sha256:11b8a5a4eb12fdb2c9b2f136e56b5e4c62241409d88a59fc4f5d42bd74e1d2dd",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/shaft_drum_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/shaft_drum_pinky.mesh.json",
+      "sha256": "sha256:c3cf17e450f5f0f39c0e2c32d33d51e6328401492e233a3bcaa1b18cd0003d0b",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/shaft_drum_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/shaft_drum_ring.mesh.json",
+      "sha256": "sha256:ac067caa669af66ab198258aaeaaa60c2318960b02396e012c9d09743440686b",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/shaft_drum_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/shaft_drum_thumb.mesh.json",
+      "sha256": "sha256:a30a2513e8d8a613ba3dac5eadf5042873e875e0d235e17082d5849c7e5a17a8",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/tendon_sheath_index",
+      "kind": "geometry",
+      "path": "assets/meshes/tendon_sheath_index.mesh.json",
+      "sha256": "sha256:e240ed087104428851a823446ec3c16fc8d905e091774d6c7df67593d09b51fc",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/tendon_sheath_middle",
+      "kind": "geometry",
+      "path": "assets/meshes/tendon_sheath_middle.mesh.json",
+      "sha256": "sha256:3695c4dc38b1e79504909e7018f966ecb4ff88044b0fcdd6bdc4739111868c00",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/tendon_sheath_pinky",
+      "kind": "geometry",
+      "path": "assets/meshes/tendon_sheath_pinky.mesh.json",
+      "sha256": "sha256:94c98b2d0e0fd68a01c5725a5879b84cd1d4975d330651baef14bcc768172640",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/tendon_sheath_ring",
+      "kind": "geometry",
+      "path": "assets/meshes/tendon_sheath_ring.mesh.json",
+      "sha256": "sha256:5e8786529336dc68b19faa9adb206d6bb8e2075c3ecdf0d35e18b5f5dd18c687",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/tendon_sheath_thumb",
+      "kind": "geometry",
+      "path": "assets/meshes/tendon_sheath_thumb.mesh.json",
+      "sha256": "sha256:337d4111cad568daa456199eb41a97ff935b296b2bc25324404028ef6555f56a",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    }
+  ]
+}

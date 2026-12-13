@@ -1,0 +1,243 @@
+{
+ "schema": "simspace-loss-sensitivity/1.0",
+ "app": "telehand",
+ "criterion": "cable_loss_ok",
+ "target_frac": 0.25,
+ "current": {
+  "mu": 0.18,
+  "segments": 5,
+  "wrap_deg_per_seg": 30.0,
+  "beta_deg": 150.0,
+  "loss_frac": 0.3757715663514303,
+  "gap_pp": 12.577156635143027,
+  "mu_design": 0.1,
+  "loss_frac_at_mu_design": 0.23033458750676017,
+  "model": "budget.capstan: 1 − e^{−μβ}(+extra_loss)"
+ },
+ "options": [
+  {
+   "lever": "线缆摩擦系数 μ",
+   "from": 0.18,
+   "to": 0.10988645728709208,
+   "note": "μ ≤ 0.110 ⇒ 损耗 ≤ 25%（现值 0.18 ⇒ 37.6%） ★ **各变体需要的 μ 不一样** —— 最严的是 0.053 ⇒ 若选那个变体,μ=0.10 **不够**(同步带路径多一段损耗) ⇒ **全部 9 条判据成立**（基线变体）",
+   "achievable_hint": "目录里 `friction_coef_design=0.10`（乐观工况）⇒ 用它算得 23.0% ⇒ **已达标**",
+   "full_budget": {
+    "loss_frac": 0.25,
+    "criteria_total": 9,
+    "criteria_failed": [],
+    "per_variant_failed": {
+     "A-baseline": [],
+     "B-remote-assist": [
+      "assist_gain_ok"
+     ],
+     "C-force-remote": [],
+     "D-belt-power": [
+      "cable_loss_ok"
+     ],
+     "E-no-assist": [
+      "assist_gain_ok"
+     ],
+     "F-bend-extreme": [
+      "fidelity_ok",
+      "bend_limit_ok"
+     ]
+    },
+    "baseline_per_variant_failed": {
+     "A-baseline": [
+      "cable_loss_ok"
+     ],
+     "B-remote-assist": [
+      "cable_loss_ok",
+      "assist_gain_ok"
+     ],
+     "C-force-remote": [
+      "cable_loss_ok"
+     ],
+     "D-belt-power": [
+      "cable_loss_ok"
+     ],
+     "E-no-assist": [
+      "cable_loss_ok",
+      "assist_gain_ok"
+     ],
+     "F-bend-extreme": [
+      "fidelity_ok",
+      "cable_loss_ok",
+      "bend_limit_ok"
+     ]
+    },
+    "newly_failed_vs_baseline": [],
+    "verdict": "**全部 9 条判据成立**（基线变体）"
+   },
+   "mu_needed_worst_variant": 0.053194190874695776,
+   "_idx": 1
+  },
+  {
+   "lever": "臂内总包角 β（段数 × 每节包角）",
+   "from_deg": 150.0,
+   "to_deg": 91.5720477392434,
+   "note": "β ≤ 91.6° ⇒ 损耗 ≤ 25%（现值 150° ⇒ 37.6%）⇒ 例如 3 段×30° ⇒ 24.6% ⇒ **派生量,不是可改的参数** ⇒ 用下面第 3/4 条的具体做法",
+   "full_budget": {
+    "verdict": "**派生量,不是可改的参数** ⇒ 用下面第 3/4 条的具体做法",
+    "criteria_total": null,
+    "criteria_failed": null,
+    "loss_frac": null
+   },
+   "_idx": 2
+  },
+  {
+   "lever": "每节包角（段数不变）",
+   "from_deg_per_seg": 30.0,
+   "to_deg_per_seg": 18.31440954784868,
+   "note": "每节包角 ≤ 18.3°（5 段不变 ⇒ β ≤ 91.6°）⇒ 损耗 ≤ 25% ⇒ **全部 9 条判据成立**（基线变体） ★ 这是**几何变更**(导轮包角 30°→18.3° ⇒ 导轮与索路要重做) ⇒ 臂长不变(仍是 5 段 1.0 m)⇒ 比改段数轻",
+   "full_budget": {
+    "loss_frac": 0.25,
+    "criteria_total": 9,
+    "criteria_failed": [],
+    "per_variant_failed": {
+     "A-baseline": [],
+     "B-remote-assist": [
+      "assist_gain_ok"
+     ],
+     "C-force-remote": [],
+     "D-belt-power": [
+      "cable_loss_ok"
+     ],
+     "E-no-assist": [
+      "assist_gain_ok"
+     ],
+     "F-bend-extreme": [
+      "fidelity_ok",
+      "bend_limit_ok"
+     ]
+    },
+    "baseline_per_variant_failed": {
+     "A-baseline": [
+      "cable_loss_ok"
+     ],
+     "B-remote-assist": [
+      "cable_loss_ok",
+      "assist_gain_ok"
+     ],
+     "C-force-remote": [
+      "cable_loss_ok"
+     ],
+     "D-belt-power": [
+      "cable_loss_ok"
+     ],
+     "E-no-assist": [
+      "cable_loss_ok",
+      "assist_gain_ok"
+     ],
+     "F-bend-extreme": [
+      "fidelity_ok",
+      "cable_loss_ok",
+      "bend_limit_ok"
+     ]
+    },
+    "newly_failed_vs_baseline": [],
+    "verdict": "**全部 9 条判据成立**（基线变体）"
+   },
+   "_idx": 3
+  },
+  {
+   "lever": "臂段数（每节包角不变）",
+   "from": 5,
+   "to": 3,
+   "note": "3 段×30° ⇒ 损耗 24.6%（现 5 段 ⇒ 37.6%） ⇒ **全部 9 条判据成立**（基线变体） ★ 这是**几何变更 + 行程缩水**(5→3 段 ⇒ 臂 1.0→0.6 m) ⇒ 比减包角重",
+   "full_budget": {
+    "loss_frac": 0.24628678804353277,
+    "criteria_total": 9,
+    "criteria_failed": [],
+    "per_variant_failed": {
+     "A-baseline": [],
+     "B-remote-assist": [
+      "assist_gain_ok"
+     ],
+     "C-force-remote": [],
+     "D-belt-power": [
+      "cable_loss_ok"
+     ],
+     "E-no-assist": [
+      "assist_gain_ok"
+     ],
+     "F-bend-extreme": [
+      "fidelity_ok",
+      "bend_limit_ok"
+     ]
+    },
+    "baseline_per_variant_failed": {
+     "A-baseline": [
+      "cable_loss_ok"
+     ],
+     "B-remote-assist": [
+      "cable_loss_ok",
+      "assist_gain_ok"
+     ],
+     "C-force-remote": [
+      "cable_loss_ok"
+     ],
+     "D-belt-power": [
+      "cable_loss_ok"
+     ],
+     "E-no-assist": [
+      "cable_loss_ok",
+      "assist_gain_ok"
+     ],
+     "F-bend-extreme": [
+      "fidelity_ok",
+      "cable_loss_ok",
+      "bend_limit_ok"
+     ]
+    },
+    "newly_failed_vs_baseline": [],
+    "verdict": "**全部 9 条判据成立**（基线变体）"
+   },
+   "_idx": 4
+  }
+ ],
+ "mu_needed_per_variant": {
+  "A-baseline": {
+   "loss_now": 0.3757715663514303,
+   "loss_at_mu_design": 0.23033458750676017,
+   "mu_needed": 0.1098864568583667,
+   "passes_at_mu_design": true,
+   "note": ""
+  },
+  "B-remote-assist": {
+   "loss_now": 0.3757715663514303,
+   "loss_at_mu_design": 0.23033458750676017,
+   "mu_needed": 0.1098864568583667,
+   "passes_at_mu_design": true,
+   "note": ""
+  },
+  "C-force-remote": {
+   "loss_now": 0.3757715663514303,
+   "loss_at_mu_design": 0.23033458750676017,
+   "mu_needed": 0.1098864568583667,
+   "passes_at_mu_design": true,
+   "note": ""
+  },
+  "D-belt-power": {
+   "loss_now": 0.49577156635143027,
+   "loss_at_mu_design": 0.35033458750676016,
+   "mu_needed": 0.053194190874695776,
+   "passes_at_mu_design": false,
+   "note": "用**该变体自己的完整预算**算(有些变体多一段损耗)"
+  },
+  "E-no-assist": {
+   "loss_now": 0.3757715663514303,
+   "loss_at_mu_design": 0.23033458750676017,
+   "mu_needed": 0.1098864568583667,
+   "passes_at_mu_design": true,
+   "note": ""
+  },
+  "F-bend-extreme": {
+   "loss_now": 0.3757715663514303,
+   "loss_at_mu_design": 0.23033458750676017,
+   "mu_needed": 0.1098864568583667,
+   "passes_at_mu_design": true,
+   "note": ""
+  }
+ }
+}

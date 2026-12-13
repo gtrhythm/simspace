@@ -13,22 +13,23 @@ set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-LEDGER="docs/design/goal-ledger.md"
+LEDGERS=("docs/design/goal-ledger.md" "docs/design/goal-ledger-2.md")   # ★ 多册台账都要被自检
 FAIL=0
 ok()  { echo "  ✓ $1"; }
 bad() { echo "  ✗ $1"; FAIL=1; }
 
-if [ ! -f "$LEDGER" ]; then
-  echo "⛔ 没有台账:$LEDGER" >&2
+for L in "${LEDGERS[@]}"; do
+if [ ! -f "$L" ]; then
+  echo "⛔ 没有台账:$L" >&2
   exit 2
 fi
 
 echo "== 1 · 台账引用的脚本/文件必须存在"
 # 从台账里抽出所有 `path/形式` 的引用(粗筛:反引号里的、看起来像路径的)。
 missing=0
-for ref in $(python3 - "$LEDGER" <<'PYEOF'
+for ref in $(python3 - "${LEDGERS[@]}" <<'PYEOF'
 import re, sys
-text = open(sys.argv[1], encoding="utf-8").read()
+text = "".join(open(f, encoding="utf-8").read() for f in sys.argv[1:])
 refs = set()
 for match in re.findall(r"`([A-Za-z0-9_./-]+\.(?:rs|py|sh|json|md|toml|glb|gif))`", text):
     refs.add(match)
@@ -94,3 +95,4 @@ else
   echo "❌ 台账自检有失败项"
   exit 1
 fi
+done

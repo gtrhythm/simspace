@@ -25,6 +25,32 @@
         "noise_ratio": [1.35, 1.60],
         "hist_distance": [0.12, 0.20]
       }
+    },
+    "g7_adaptive": {
+      "reference": "media/demo/quality/refs/g7_uniform_ref_320x240.rgb",
+      "width": 320,
+      "height": 240,
+      "note": "★ **G7 自适应采样的对照**:参照图 = 同一场景 **256 遍**均匀采样的高样本渲染(**不带** --denoise ⇒ 与均匀/自适应这条路同域)。",
+      "thresholds": {
+        "pixel_diff_ratio": [0.05, 0.08],
+        "ssim": [0.99, 0.97],
+        "sharpness_ratio": [0.95, 0.90],
+        "noise_ratio": [1.15, 1.30],
+        "hist_distance": [0.06, 0.10]
+      }
+    },
+    "g7_denoise": {
+      "reference": "media/demo/quality/refs/g7_denoise_ref_320x240.rgb",
+      "width": 320,
+      "height": 240,
+      "note": "★ **G7 降噪的对照**:参照图 = 同一场景 **256 遍**的**高样本**渲染(线性为准 · 半径 0 = 同管线无滤波)⇒ 与被测的 8 遍降噪图同口径。",
+      "thresholds": {
+        "pixel_diff_ratio": [0.08, 0.12],
+        "ssim": [0.99, 0.97],
+        "sharpness_ratio": [0.99, 0.96],
+        "noise_ratio": [1.10, 1.25],
+        "hist_distance": [0.08, 0.12]
+      }
     }
   }
 }

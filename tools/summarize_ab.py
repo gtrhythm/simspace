@@ -45,6 +45,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="A/B 实验汇总")
     parser.add_argument("--experiment", required=True, help="实验目录")
     parser.add_argument("--answers", nargs="*", default=None, help="答案文件(可多个)")
+    parser.add_argument(
+        "--blind-key",
+        default=None,
+        help="★ 盲化换位表(`tools/make_ab_blind.py` 写在主档案侧的那份)⇒ "
+             "把盲视图里的 A/B 计数**按换位表折回**到'基准 vs 变体'的口径",
+    )
     args = parser.parse_args()
 
     manifest_path = os.path.join(args.experiment, "pairs.json")
@@ -64,6 +70,14 @@ def main() -> int:
 
     reviewers = load_answers(answer_files)
     pairs = manifest["pairs"]
+    # ★ **盲化换位**:盲视图里 "A" 可能其实是变体 ⇒ 按换位表折回。
+    #   不给 `--blind-key` ⇒ 行为与从前**一模一样**(缺省即不变)。
+    swap = {}
+    if args.blind_key:
+        with open(args.blind_key, encoding="utf-8") as fh:
+            key = json.load(fh)
+        for entry in key["pairs"]:
+            swap[entry["index"]] = entry
 
     # 每个变体的累计
     preference = defaultdict(lambda: {"B": 0, "A": 0, "一样": 0})
@@ -78,11 +92,23 @@ def main() -> int:
             total += 1
             factor = pair["factor"]
             choice = str(item.get("preference", "")).strip()
-            if choice in ("A", "B", "一样"):
-                preference[factor][choice] += 1
-            else:
-                continue
+            # ★ **折回**:盲视图的 A/B 与"基准/变体"可能相反 ⇒ 交换计数与读解侧。
+            entry = swap.get(index)
+            swapped = bool(entry is not None and entry.get("swapped"))
+            if swapped:
+                choice = {"A": "B", "B": "A", "一样": "一样"}.get(choice, choice)
+                item = dict(item)
+                item["plausibility_b"], item["plausibility_a"] = (
+                    item.get("plausibility_a"), item.get("plausibility_b"))
+                item["material_b"], item["material_a"] = (
+                    item.get("material_a"), item.get("material_b"))
+                item["cleanliness_b"], item["cleanliness_a"] = (
+                    item.get("cleanliness_a"), item.get("cleanliness_b"))
             # ★ 辨识指标:B 侧"像渲染/明显是CG"的比例 + "说不清"的比例
+            #   ★ **G8.5**:辨识计数与偏好计数**分开**——
+            #   分类器**只分类不拟合偏好** ⇒ 偏好那一栏可以没有
+            #   (没有真人就没有偏好数据)⇒ 但**辨识侧的读解照样要计数**
+            #   (旧写法把两者绑在一起 ⇒ 偏好一缺,辨识侧的数也全被丢掉)。
             plausibility_b = str(item.get("plausibility_b", ""))
             material_b = str(item.get("material_b", ""))
             legibility[factor]["total"] += 1
@@ -90,6 +116,10 @@ def main() -> int:
                 legibility[factor]["cg"] += 1
             if material_b == "说不清" or plausibility_b == "说不清":
                 legibility[factor]["unclear"] += 1
+            if choice in ("A", "B", "一样"):
+                preference[factor][choice] += 1
+            else:
+                continue
 
     print(f"实验 {manifest['name']}(场景 {manifest['scene']})· 评审 {len(reviewers)} 人 · 有效回答 {total} 条")
     print()
@@ -134,6 +164,18 @@ def main() -> int:
     best = max(separations, key=lambda item: item[2] - abs(item[1]))
     separation = best[2] - abs(best[1])
     print()
+    # ★★ **G8.5:偏好数据缺失 ⇒ "分离度"不可计算**。
+    #   分类器**只分类不拟合偏好**(计划 §3)· 本轮**没有真人** ⇒ 偏好那一栏是空的。
+    #   ⇒ "偏好偏移 = 0"**不是**"偏好没变",而是**没有偏好数据**⇒ 绝不能在这里
+    #   打印"辨识层与偏好层分得开"(那是拿空数据当基准 ⇒ 结论是假的)。
+    preference_total = sum(sum(preference[factor].values()) for factor in preference)
+    if preference_total == 0:
+        print("★ **偏好数据缺失**(没有真人 · 分类器只分类不拟合偏好)⇒")
+        print("   ⇒ **『辨识层 vs 偏好层』的分离度本轮不可计算**;"
+              "上面的『偏好偏移 +0.00』是**没有数据**,不是『偏好没变』。")
+        print("   ⇒ 只报**辨识侧**的读解偏移(那一列是真的)。")
+        print("   ⇒ 要出分离度,得有人(或单独的偏好适配器)答偏好那一栏(§2.2:人不可为 0)。")
+        return 0
     if total < 10:
         print(f"⚠ 样本只有 {total} 条 ⇒ 先别下结论(目标 ≥30 对 ×5 人)")
     elif separation >= 0.2:

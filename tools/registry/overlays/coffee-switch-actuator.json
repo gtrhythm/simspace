@@ -1,0 +1,1082 @@
+{
+ "schema": "simspace-projection-registry-review/1.0",
+ "app": "coffee-switch-actuator",
+ "created": "2026-11-29",
+ "author": "p2-lab(task-25)",
+ "spec": "docs/design/projection-registry-spec.md",
+ "provenance": {
+  "space_sha256": "sha256:c76bffe8233aafe1e11f935ba384c58d12f12a2c3fe9abafd25cd839f571439c",
+  "visual_map_sha256": "sha256:049ec462738a9d1c8b5d7d6a4d6bbbf783a563866d82c1a5ae68bdf04fa43fbe",
+  "assets_manifest_sha256": "sha256:36d7b3c58edf7930a03eddadf2f5b4322165c3577e542f505885e5617eba5045",
+  "csg_tree_path": "artifacts/coffee-switch-actuator/csg-tree.json",
+  "base_registry": "artifacts/coffee-switch-actuator/projection-registry.json"
+ },
+ "targets": [
+  "cad-step",
+  "cad-dxf",
+  "cad-bom",
+  "gcode",
+  "render",
+  "mesh-stl",
+  "csg-tree",
+  "external-validation"
+ ],
+ "rationale_overrides": {
+  "ble|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图(所有设备适用)",
+   "evidence": [
+    "catalog/parts-*.json 为 BOM 真源",
+    "csg-tree.json members[ble].geometry_source = asset-mesh(assets/meshes/ble_board.mesh.json; sha256=1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d)"
+   ]
+  },
+  "ble|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 ble 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[ble].geometry_source = asset-mesh(assets/meshes/ble_board.mesh.json; sha256=1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d)"
+   ]
+  },
+  "ble|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 ble 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[ble].geometry_source = asset-mesh(assets/meshes/ble_board.mesh.json; sha256=1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d)"
+   ]
+  },
+  "ble|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[ble].geometry_source = asset-mesh(assets/meshes/ble_board.mesh.json; sha256=1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d)"
+   ]
+  },
+  "ble|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 ble 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[ble].geometry_source = asset-mesh(assets/meshes/ble_board.mesh.json; sha256=1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d)"
+   ]
+  },
+  "ble|render": {
+   "code": "has-geometric-source",
+   "text": "成员 ble 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[ble].geometry_source = asset-mesh(assets/meshes/ble_board.mesh.json; sha256=1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d)"
+   ]
+  },
+  "bracket|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图(所有设备适用)",
+   "evidence": [
+    "catalog/parts-*.json 为 BOM 真源",
+    "csg-tree.json members[bracket].geometry_source = csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)"
+   ]
+  },
+  "bracket|cad-dxf": {
+   "code": "target-applicable",
+   "text": "bracket 的装配件 motor_plate 有零件级 2D 下料轮廓",
+   "evidence": [
+    "apps/coffee-switch-actuator/catalog/visual-map.json parts[motor_plate].member_id=bracket",
+    "artifacts/coffee-switch-actuator/dxf/motor-plate.dxf(ezdxf ✓)"
+   ]
+  },
+  "bracket|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 bracket 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=csg",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bracket].geometry_source = csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)"
+   ]
+  },
+  "bracket|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 bracket 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=csg",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bracket].geometry_source = csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)"
+   ]
+  },
+  "bracket|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[bracket].geometry_source = csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)"
+   ]
+  },
+  "bracket|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 bracket 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=csg",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bracket].geometry_source = csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)"
+   ]
+  },
+  "bracket|render": {
+   "code": "has-geometric-source",
+   "text": "成员 bracket 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=csg",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bracket].geometry_source = csg(geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)"
+   ]
+  },
+  "camera|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图(所有设备适用)",
+   "evidence": [
+    "catalog/parts-*.json 为 BOM 真源",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera_body.mesh.json; sha256=24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9)"
+   ]
+  },
+  "camera|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera_body.mesh.json; sha256=24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9)"
+   ]
+  },
+  "camera|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera_body.mesh.json; sha256=24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9)"
+   ]
+  },
+  "camera|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera_body.mesh.json; sha256=24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9)"
+   ]
+  },
+  "camera|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera_body.mesh.json; sha256=24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9)"
+   ]
+  },
+  "camera|render": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera_body.mesh.json; sha256=24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9)"
+   ]
+  },
+  "drive|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图(所有设备适用)",
+   "evidence": [
+    "catalog/parts-*.json 为 BOM 真源",
+    "csg-tree.json members[drive].geometry_source = asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094)"
+   ]
+  },
+  "drive|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 drive 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[drive].geometry_source = asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094)"
+   ]
+  },
+  "drive|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 drive 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[drive].geometry_source = asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094)"
+   ]
+  },
+  "drive|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[drive].geometry_source = asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094)"
+   ]
+  },
+  "drive|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 drive 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[drive].geometry_source = asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094)"
+   ]
+  },
+  "drive|render": {
+   "code": "has-geometric-source",
+   "text": "成员 drive 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[drive].geometry_source = asset-mesh(assets/meshes/guide_rail.mesh.json; sha256=a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094)"
+   ]
+  },
+  "machine|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图(所有设备适用)",
+   "evidence": [
+    "catalog/parts-*.json 为 BOM 真源",
+    "csg-tree.json members[machine].geometry_source = asset-mesh(assets/meshes/machine_body.mesh.json; sha256=163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275)"
+   ]
+  },
+  "machine|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 machine 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[machine].geometry_source = asset-mesh(assets/meshes/machine_body.mesh.json; sha256=163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275)"
+   ]
+  },
+  "machine|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 machine 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[machine].geometry_source = asset-mesh(assets/meshes/machine_body.mesh.json; sha256=163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275)"
+   ]
+  },
+  "machine|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[machine].geometry_source = asset-mesh(assets/meshes/machine_body.mesh.json; sha256=163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275)"
+   ]
+  },
+  "machine|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 machine 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[machine].geometry_source = asset-mesh(assets/meshes/machine_body.mesh.json; sha256=163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275)"
+   ]
+  },
+  "machine|render": {
+   "code": "has-geometric-source",
+   "text": "成员 machine 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[machine].geometry_source = asset-mesh(assets/meshes/machine_body.mesh.json; sha256=163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275)"
+   ]
+  },
+  "power|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图(所有设备适用)",
+   "evidence": [
+    "catalog/parts-*.json 为 BOM 真源",
+    "csg-tree.json members[power].geometry_source = asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb)"
+   ]
+  },
+  "power|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 power 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power].geometry_source = asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb)"
+   ]
+  },
+  "power|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 power 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power].geometry_source = asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb)"
+   ]
+  },
+  "power|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[power].geometry_source = asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb)"
+   ]
+  },
+  "power|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 power 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power].geometry_source = asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb)"
+   ]
+  },
+  "power|render": {
+   "code": "has-geometric-source",
+   "text": "成员 power 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power].geometry_source = asset-mesh(assets/meshes/power_adapter.mesh.json; sha256=d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb)"
+   ]
+  }
+ },
+ "export_spec_overrides": {
+  "ble|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/bom.json",
+    "artifacts/coffee-switch-actuator/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;catalog/parts-*.json 四份为真源",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "ble|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/ble_board.mesh.json sha256:1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ble_board'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.step",
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid 3 / 索引 8(差异 = 退化面丢弃,task-21 口径),几何有效=True(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "ble|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/ble_board.mesh.json sha256:1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ble_board'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](6/6),bracket=csg 其余 asset-mesh",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "ble|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/ble_board.mesh.json sha256:1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ble_board'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py coffee-switch-actuator ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "ble|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/ble_board.mesh.json sha256:1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ble_board'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/mesh/ble.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: stl 6 件可解析(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "ble|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/ble_board.mesh.json sha256:1c408501ca3945d3417b85de12bde81a6cb9e025fe8906d99757059728220a7d · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ble_board'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 + 掩码(p2-coffee 机检含悬浮度/逐边贴合)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bracket|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/bom.json",
+    "artifacts/coffee-switch-actuator/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;catalog/parts-*.json 四份为真源",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "bracket|cad-dxf": {
+   "mode": "contour-2d",
+   "mapping": "dxf(板件轮廓族,p3-dxf)",
+   "source": "geometry.extrude-dxf 绑定(轮廓 = 板件 2D 素线;LINE/ARC/POLYLINE,mm)",
+   "placement": "轮廓是板件局部 2D(下料平面);3D 位姿见挂接树",
+   "appearance": "不适用(轮廓无外观)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/dxf/motor-plate.dxf"
+   ],
+   "verification": {
+    "assert": "ezdxf: motor-plate.dxf 实体数/范围 ✓(validate_external.py);其余板件 ezdxf ✓",
+    "result": "PASS"
+   }
+  },
+  "bracket|cad-step": {
+   "mode": "boolean-leaves",
+   "mapping": "csg(geo-kernel 原语/布尔;参数引用带量纲属性)",
+   "source": "geometry.csg 表达式树(geo-kernel SDF;geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ridge_base'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.step",
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid 3 / 索引 8(差异 = 退化面丢弃,task-21 口径),几何有效=True(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bracket|csg-tree": {
+   "mode": "boolean-leaves",
+   "mapping": "csg(geo-kernel 原语/布尔;参数引用带量纲属性)",
+   "source": "geometry.csg 表达式树(geo-kernel SDF;geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ridge_base'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](6/6),bracket=csg 其余 asset-mesh",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bracket|external-validation": {
+   "mode": "boolean-leaves",
+   "mapping": "csg(geo-kernel 原语/布尔;参数引用带量纲属性)",
+   "source": "geometry.csg 表达式树(geo-kernel SDF;geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ridge_base'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py coffee-switch-actuator ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bracket|mesh-stl": {
+   "mode": "boolean-leaves",
+   "mapping": "csg(geo-kernel 原语/布尔;参数引用带量纲属性)",
+   "source": "geometry.csg 表达式树(geo-kernel SDF;geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ridge_base'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/mesh/bracket.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: stl 6 件可解析(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bracket|render": {
+   "mode": "boolean-leaves",
+   "mapping": "csg(geo-kernel 原语/布尔;参数引用带量纲属性)",
+   "source": "geometry.csg 表达式树(geo-kernel SDF;geo-kernel SDF;resolution=48;Σ参数引用带量纲属性)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['ridge_base'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 + 掩码(p2-coffee 机检含悬浮度/逐边贴合)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/bom.json",
+    "artifacts/coffee-switch-actuator/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;catalog/parts-*.json 四份为真源",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "camera|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera_body.mesh.json sha256:24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.step",
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid 3 / 索引 8(差异 = 退化面丢弃,task-21 口径),几何有效=True(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera_body.mesh.json sha256:24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](6/6),bracket=csg 其余 asset-mesh",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera_body.mesh.json sha256:24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py coffee-switch-actuator ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera_body.mesh.json sha256:24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/mesh/camera.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: stl 6 件可解析(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera_body.mesh.json sha256:24cfdc438342637ae1884f302c1ee2ba64df27a2a4c05469efea2f32de4bb4f9 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 + 掩码(p2-coffee 机检含悬浮度/逐边贴合)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "drive|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/bom.json",
+    "artifacts/coffee-switch-actuator/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;catalog/parts-*.json 四份为真源",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "drive|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/guide_rail.mesh.json sha256:a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['guide_rail'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.step",
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid 3 / 索引 8(差异 = 退化面丢弃,task-21 口径),几何有效=True(validate_external.py ✓) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "drive|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/guide_rail.mesh.json sha256:a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['guide_rail'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](6/6),bracket=csg 其余 asset-mesh",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "drive|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/guide_rail.mesh.json sha256:a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['guide_rail'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py coffee-switch-actuator ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "drive|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/guide_rail.mesh.json sha256:a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['guide_rail'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/mesh/drive.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: stl 6 件可解析(validate_external.py ✓) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "drive|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/guide_rail.mesh.json sha256:a6e556f5d679e2a2e1e5ae25605f26f7d9c40bbdd3c3319bf5f310521966d094 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['guide_rail'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 + 掩码(p2-coffee 机检含悬浮度/逐边贴合) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "machine|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/bom.json",
+    "artifacts/coffee-switch-actuator/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;catalog/parts-*.json 四份为真源",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "machine|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/machine_body.mesh.json sha256:163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['machine_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.step",
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid 3 / 索引 8(差异 = 退化面丢弃,task-21 口径),几何有效=True(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "machine|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/machine_body.mesh.json sha256:163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['machine_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](6/6),bracket=csg 其余 asset-mesh",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "machine|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/machine_body.mesh.json sha256:163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['machine_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py coffee-switch-actuator ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "machine|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/machine_body.mesh.json sha256:163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['machine_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/mesh/machine.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: stl 6 件可解析(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "machine|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/machine_body.mesh.json sha256:163534c7b56c8319af1e4cedb77ed62d42643b062cc5851291c08be3d2dda275 · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['machine_body'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 + 掩码(p2-coffee 机检含悬浮度/逐边贴合)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/bom.json",
+    "artifacts/coffee-switch-actuator/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;catalog/parts-*.json 四份为真源",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "power|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power_adapter.mesh.json sha256:d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power_adapter'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.step",
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid 3 / 索引 8(差异 = 退化面丢弃,task-21 口径),几何有效=True(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power_adapter.mesh.json sha256:d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power_adapter'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](6/6),bracket=csg 其余 asset-mesh",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power_adapter.mesh.json sha256:d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power_adapter'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py coffee-switch-actuator ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power_adapter.mesh.json sha256:d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power_adapter'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/mesh/power.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: stl 6 件可解析(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power_adapter.mesh.json sha256:d2abcb481082d6ddbfe2a38afbfc80537794cacf6f3fa3509a28c53ebfb03abb · license CC0-1.0(manifest apps/coffee-switch-actuator/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power_adapter'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/coffee-switch-actuator/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 + 掩码(p2-coffee 机检含悬浮度/逐边贴合)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  }
+ },
+ "verification_notes": {},
+ "corrections": [
+  {
+   "member_id": "drive",
+   "target": "cad-dxf",
+   "from_decision": "yes",
+   "from_code": "has-geometric-source",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "成员本体无 2D 轮廓产物;其余板件是 catalog made-* 零件级(非成员 visual-map part)",
+    "evidence": [
+     "artifacts/coffee-switch-actuator/dxf/{clamp-base,left-edge-clip,rail-support-mid,rail-support-rear,rear-hook}.dxf 属零件级(visual-map 无对应 part ⇒ 不属任何成员)",
+     "成员本体几何 = asset-mesh/csg(csg-tree.json)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "machine",
+   "target": "cad-dxf",
+   "from_decision": "yes",
+   "from_code": "has-geometric-source",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "成员本体无 2D 轮廓产物;其余板件是 catalog made-* 零件级(非成员 visual-map part)",
+    "evidence": [
+     "artifacts/coffee-switch-actuator/dxf/{clamp-base,left-edge-clip,rail-support-mid,rail-support-rear,rear-hook}.dxf 属零件级(visual-map 无对应 part ⇒ 不属任何成员)",
+     "成员本体几何 = asset-mesh/csg(csg-tree.json)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from_decision": "yes",
+   "from_code": "has-geometric-source",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "成员本体无 2D 轮廓产物;其余板件是 catalog made-* 零件级(非成员 visual-map part)",
+    "evidence": [
+     "artifacts/coffee-switch-actuator/dxf/{clamp-base,left-edge-clip,rail-support-mid,rail-support-rear,rear-hook}.dxf 属零件级(visual-map 无对应 part ⇒ 不属任何成员)",
+     "成员本体几何 = asset-mesh/csg(csg-tree.json)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "ble",
+   "target": "cad-dxf",
+   "from_decision": "yes",
+   "from_code": "has-geometric-source",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "成员本体无 2D 轮廓产物;其余板件是 catalog made-* 零件级(非成员 visual-map part)",
+    "evidence": [
+     "artifacts/coffee-switch-actuator/dxf/{clamp-base,left-edge-clip,rail-support-mid,rail-support-rear,rear-hook}.dxf 属零件级(visual-map 无对应 part ⇒ 不属任何成员)",
+     "成员本体几何 = asset-mesh/csg(csg-tree.json)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "power",
+   "target": "cad-dxf",
+   "from_decision": "yes",
+   "from_code": "has-geometric-source",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "成员本体无 2D 轮廓产物;其余板件是 catalog made-* 零件级(非成员 visual-map part)",
+    "evidence": [
+     "artifacts/coffee-switch-actuator/dxf/{clamp-base,left-edge-clip,rail-support-mid,rail-support-rear,rear-hook}.dxf 属零件级(visual-map 无对应 part ⇒ 不属任何成员)",
+     "成员本体几何 = asset-mesh/csg(csg-tree.json)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "drive",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "coffee-switch-actuator 无加工能力(开关/按压动力学)",
+    "evidence": [
+     "apps/coffee-switch-actuator/space/cs-actuator.json functions = 开关/按压动力学族,无 le_v1 刀路词汇",
+     "apps/coffee-switch-actuator/MODEL.md 功能节:拨动开关动作,非加工"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "machine",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "coffee-switch-actuator 无加工能力(开关/按压动力学)",
+    "evidence": [
+     "apps/coffee-switch-actuator/space/cs-actuator.json functions = 开关/按压动力学族,无 le_v1 刀路词汇",
+     "apps/coffee-switch-actuator/MODEL.md 功能节:拨动开关动作,非加工"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "bracket",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "coffee-switch-actuator 无加工能力(开关/按压动力学)",
+    "evidence": [
+     "apps/coffee-switch-actuator/space/cs-actuator.json functions = 开关/按压动力学族,无 le_v1 刀路词汇",
+     "apps/coffee-switch-actuator/MODEL.md 功能节:拨动开关动作,非加工"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "coffee-switch-actuator 无加工能力(开关/按压动力学)",
+    "evidence": [
+     "apps/coffee-switch-actuator/space/cs-actuator.json functions = 开关/按压动力学族,无 le_v1 刀路词汇",
+     "apps/coffee-switch-actuator/MODEL.md 功能节:拨动开关动作,非加工"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "ble",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "coffee-switch-actuator 无加工能力(开关/按压动力学)",
+    "evidence": [
+     "apps/coffee-switch-actuator/space/cs-actuator.json functions = 开关/按压动力学族,无 le_v1 刀路词汇",
+     "apps/coffee-switch-actuator/MODEL.md 功能节:拨动开关动作,非加工"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "power",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "coffee-switch-actuator 无加工能力(开关/按压动力学)",
+    "evidence": [
+     "apps/coffee-switch-actuator/space/cs-actuator.json functions = 开关/按压动力学族,无 le_v1 刀路词汇",
+     "apps/coffee-switch-actuator/MODEL.md 功能节:拨动开关动作,非加工"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  }
+ ],
+ "no_absence_evidence": "no 项成员在产物里确实不存在由 R3 机检断言(该成员不在对应产物实体表/掩码/行集)"
+}

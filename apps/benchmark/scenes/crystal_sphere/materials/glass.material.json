@@ -1,0 +1,55 @@
+{
+ "format": "material-dsl/1.0",
+ "id": "asset://mat/bench_crystal_glass",
+ "version": "1.0.0",
+ "base": {
+  "base_color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "base_color_b": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "metallic": 0.0,
+  "roughness": 0.03,
+  "process": "光学玻璃:透射 1.0 · 折射率 1.5 · 粗糙度 0.03",
+  "color_source": "material",
+  "transmission": 1.0,
+  "ior": 1.5
+ },
+ "structure": {
+  "layers": [
+   {
+    "id": "base_pattern",
+    "pattern": "checker",
+    "coords": "box",
+    "params": {
+     "density": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "bindings": [
+  "sphere"
+ ],
+ "notes": [
+  "水晶球(玻璃)—— ★ 我们这一侧是**屏幕空间折射近似**"
+ ],
+ "provenance": {
+  "kind": "procedural",
+  "source": {
+   "id": "gen_benchmark_scenes",
+   "version": "1.0"
+  },
+  "license": "CC0-1.0",
+  "author": "human",
+  "created": "2026-11-26",
+  "note": "G8 标准测试场景的材质(程序化生成 · 逐字节可复现)"
+ }
+}

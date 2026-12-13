@@ -1,0 +1,48 @@
+{
+ "format": "simspace-delivery-assumptions/1.0",
+ "app": "laser-engraver",
+ "note": "本台账登记**结论所依赖的建模假定** ⇒ 交付报告里的「成立」= **在这些前提下成立**，不是无条件的成立。★ 每条都要带出处；方向未知的**必须**给出兜办法（实测/验收项）。",
+ "direction_legend": {
+  "optimistic": "算出的结论**偏乐观**（真机更差）⇒ 制造方加安全系数即可兜住",
+  "conservative": "算出的结论**偏保守**（真机更好）⇒ 安全侧",
+  "unknown": "★ **方向未知** ⇒ **不能靠安全系数兜** ⇒ 必须实测或加验收项"
+ },
+ "assumptions": [
+  {
+   "id": "A-1",
+   "assumption": "**齿侧间隙对传动的影响未建模**",
+   "value": "公差带仅覆盖配合件",
+   "source": "`apps/laser-engraver/catalog/fidelity.json` `known_uncovered`；`tools/validate/fit_chain.py`",
+   "affects": [
+    "传动/定位相关判据"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真实间隙 ⇒ 回差与定位误差**大于**模型给定值",
+   "action": "定位重复性按**公差链叠加**加系数"
+  },
+  {
+   "id": "A-2",
+   "assumption": "**变位极限表未内置**（DIN 3967 的 x_min(z) 极限表未接入）",
+   "value": "变位设计只能按解析式近似（x=0.3 算例已逐项对拍一致）",
+   "source": "`apps/laser-engraver/catalog/fidelity.json` `known_uncovered`（Benchmark B2）",
+   "affects": [
+    "变位设计结论"
+   ],
+   "direction": "unknown",
+   "direction_note": "解析式近似相对极限表**可能越界也可能保守** ⇒ 方向判不出来",
+   "action": "★ **验收加「齿根/齿顶实际余量」实测项**，或接入 DIN 3967 极限表"
+  },
+  {
+   "id": "A-3",
+   "assumption": "**齿面接触应力是 L2 包络近似**",
+   "value": "包络（不含应力集中）",
+   "source": "`apps/laser-engraver/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "tooth_contact_stress"
+   ],
+   "direction": "optimistic",
+   "direction_note": "包络**不含齿根应力集中** ⇒ 实际接触应力更高",
+   "action": "按**齿根应力**加系数（不按包络值）"
+  }
+ ]
+}

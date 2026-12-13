@@ -81,22 +81,28 @@ pub fn read_detail_asset(path: &std::path::Path) -> Result<tex::DetailTexture, S
     let mut roughness_len = 0usize;
     let mut metallic_len = 0usize;
     let mut normal_len = 0usize;
+    // ★ **height 通道**(G3):**可选**;老贴图没有它 ⇒ 一个字节都不变(缺省即不变)。
+    let mut height_len = 0usize;
     for channel in &channels {
         match channel.as_str() {
             "albedo" => {}
             "roughness" => roughness_len = pixels,
             "metallic" => metallic_len = pixels,
             "normal" => normal_len = pixels * 3,
+            // ★ 专用高度图(真位移的入口;128 = 中性 = 零位移)。
+            "height" => height_len = pixels,
             other => {
                 return Err(format!(
-                    "{}:未知通道 {other:?}(只认识 albedo / roughness / metallic / normal)",
+                    "{}:未知通道 {other:?}(只认识 albedo / roughness / metallic / normal / height)",
                     path.display()
                 ))
             }
         }
     }
     let albedo_len = pixels * 3;
-    let expected = albedo_len + roughness_len + metallic_len + normal_len;
+    // ★ **段序固定**:`albedo | roughness | metallic | normal | height`
+    //   ⇒ 加 height 只在**末尾**追加 ⇒ 老贴图的字节布局不受影响。
+    let expected = albedo_len + roughness_len + metallic_len + normal_len + height_len;
     let body = &bytes[newline + 1..];
     if body.len() != expected {
         return Err(format!(
@@ -124,15 +130,29 @@ pub fn read_detail_asset(path: &std::path::Path) -> Result<tex::DetailTexture, S
     };
     let normal = if normal_len > 0 {
         let mut out: Vec<[u8; 3]> = Vec::with_capacity(pixels);
-        for chunk in body[albedo_len + roughness_len + metallic_len..].chunks_exact(3) {
+        for chunk in body[albedo_len + roughness_len + metallic_len
+            ..albedo_len + roughness_len + metallic_len + normal_len]
+            .chunks_exact(3)
+        {
             out.push([chunk[0], chunk[1], chunk[2]]);
         }
         Some(out)
     } else {
         None
     };
+    // ★ **height 段在最后**(老贴图没有 ⇒ None ⇒ 位移回落成旧的亮度代理)。
+    let height_map = if height_len > 0 {
+        Some(
+            body[albedo_len + roughness_len + metallic_len + normal_len
+                ..albedo_len + roughness_len + metallic_len + normal_len + height_len]
+                .to_vec(),
+        )
+    } else {
+        None
+    };
     tex::DetailTexture::with_channels(width, height, data, roughness, normal)
         .and_then(|texture| texture.with_metallic(metallic))
+        .and_then(|texture| texture.with_height(height_map))
         .map_err(|err| format!("{}:{}", path.display(), err))
 }
 
@@ -236,6 +256,272 @@ pub struct MaterialDsl {
     pub provenance: Json,
     pub unknown: Vec<String>,
     pub raw: Json,
+    /// ★ **自发光辐亮度**(G2):`base.emissive` = 三个 ≥ 0 的数(RGB 辐亮度)。
+    pub emission: Option<[f64; 3]>,
+    /// ★ **G4 的材质族参数**(透射 / 清漆 / 各向异性 / SSS / 体积吸收)。
+    ///   缺省 = **全部关** ⇒ 旧行为**逐字节不变**。
+    pub fx: crate::shade::MaterialFx,
+    /// ★ **各向异性的方向提示**(G4):`base.anisotropy_dir` = 世界坐标的单位向量。
+    ///   缺省 = `None` ⇒ 用**资产 UV 的切线**(G3)当各向异性轴。
+    pub anisotropy_dir: Option<[f64; 3]>,
+}
+
+// =============================================================================
+// ★ **G4:表面层封闭词汇表**(新增字段必须同时进这里 + lint + 规格文档)
+// =============================================================================
+
+/// ★ **`base` 段的封闭词汇表**(规格 §6.1 + §6.2c)。
+///
+/// ★ **封闭 = 多一个键就报错**(不许静默忽略)—— 这正是"模型生成的材质能被信任"的
+///   最低条件(与图案参数表 L2 同一条纪律)。
+pub const BASE_VOCABULARY: &[&str] = &[
+    // —— 基础色与 PBR(在册)——
+    "base_color",
+    "base_color_b",
+    "metallic",
+    "roughness",
+    "normal_strength",
+    "ao",
+    "process",
+    "color_source",
+    // —— 自发光(G2)——
+    "emissive",
+    // —— 各向异性(G4:`anisotropy` 早就在册,本轮接上渲染器)——
+    "anisotropy",
+    "anisotropy_dir",
+    "anisotropy_rotation",
+    // —— 透射 / 折射(G4)——
+    "transmission",
+    "ior",
+    // —— 清漆(G4)——
+    "clearcoat",
+    "clearcoat_roughness",
+    // —— 次表面(G4;近似)——
+    "sss",
+    "sss_radius",
+    // —— 体积吸收(G4;均质介质)——
+    "absorption",
+];
+
+/// ★ **取一个 0…1 的比例**(不在区间 ⇒ 报错)。
+fn ratio_field(
+    base: &Json,
+    key: &str,
+    path: &str,
+    issues: &mut Vec<Issue>,
+) -> Option<f64> {
+    let value = base.get(key)?;
+    match value.as_f64() {
+        Some(number) if number.is_finite() && (0.0..=1.0).contains(&number) => Some(number),
+        Some(number) => {
+            issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.{key}"),
+                format!("必须落在 0…1,实际 {number}"),
+            ));
+            None
+        }
+        None => {
+            issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.{key}"),
+                "必须是一个数",
+            ));
+            None
+        }
+    }
+}
+
+/// ★ **解析 G4 的表面层参数** ⇒ `MaterialFx`(+ 各向异性方向)。
+///
+/// ★ **缺省即不变**:每个字段缺省 ⇒ 对应的 `MaterialFx` 字段保持"关" ⇒
+///   渲染路径整段跳过 ⇒ 既有 18 份材质**逐字节不变**。
+fn parse_fx(
+    base: &Json,
+    path: &str,
+    issues: &mut Vec<Issue>,
+) -> (crate::shade::MaterialFx, Option<[f64; 3]>) {
+    let mut fx = crate::shade::MaterialFx::default();
+    // —— 透射 ——
+    if let Some(value) = ratio_field(base, "transmission", path, issues) {
+        fx.transmission = value;
+    }
+    // —— 折射率(≥ 1)——
+    if let Some(value) = base.get("ior") {
+        match value.as_f64() {
+            Some(number) if number.is_finite() && number >= 1.0 => fx.ior = number,
+            Some(number) => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.ior"),
+                format!("折射率必须 ≥ 1,实际 {number}"),
+            )),
+            None => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.ior"),
+                "折射率必须是一个数",
+            )),
+        }
+    }
+    // —— 清漆 ——
+    if let Some(value) = ratio_field(base, "clearcoat", path, issues) {
+        fx.clearcoat = value;
+    }
+    if let Some(value) = base.get("clearcoat_roughness") {
+        match value.as_f64() {
+            Some(number) if number.is_finite() && (0.04..=1.0).contains(&number) => {
+                fx.clearcoat_roughness = number
+            }
+            Some(number) => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.clearcoat_roughness"),
+                format!("清漆粗糙度必须落在 0.04…1,实际 {number}"),
+            )),
+            None => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.clearcoat_roughness"),
+                "清漆粗糙度必须是一个数",
+            )),
+        }
+    }
+    // —— 各向异性 ——
+    if let Some(value) = ratio_field(base, "anisotropy", path, issues) {
+        fx.anisotropy = value;
+    }
+    if let Some(value) = base.get("anisotropy_rotation") {
+        match value.as_f64() {
+            Some(number) if number.is_finite() => fx.anisotropy_rotation = number,
+            Some(number) => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.anisotropy_rotation"),
+                format!("必须是有限的数(弧度),实际 {number}"),
+            )),
+            None => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.anisotropy_rotation"),
+                "必须是有限的数(弧度)",
+            )),
+        }
+    }
+    // —— 各向异性方向(世界坐标的单位向量;缺省 ⇒ 用 UV 切线)——
+    let anisotropy_dir = match base.get("anisotropy_dir") {
+        None | Some(Json::Null) => None,
+        Some(value) => {
+            let values = value.as_arr().filter(|items| items.len() == 3);
+            match values {
+                Some(values) => {
+                    let mut direction = [0.0_f64; 3];
+                    let mut sum = 0.0_f64;
+                    for (index, item) in values.iter().enumerate() {
+                        let number = item.as_f64().unwrap_or(0.0);
+                        direction[index] = number;
+                        sum += number * number;
+                    }
+                    if (sum - 1.0).abs() > 1.0e-6 {
+                        issues.push(Issue::new(
+                            "DIRECTION_NOT_UNIT",
+                            &format!("{path}:$.base.anisotropy_dir"),
+                            format!("方向向量必须单位化(模长 {sum:.9})"),
+                        ));
+                        None
+                    } else {
+                        Some(direction)
+                    }
+                }
+                None => {
+                    issues.push(Issue::new(
+                        "TYPE_ERROR",
+                        &format!("{path}:$.base.anisotropy_dir"),
+                        "各向异性方向必须是三个数",
+                    ));
+                    None
+                }
+            }
+        }
+    };
+    // —— 次表面(近似)——
+    if let Some(value) = ratio_field(base, "sss", path, issues) {
+        fx.sss = value;
+    }
+    if let Some(value) = base.get("sss_radius") {
+        match value.as_f64() {
+            Some(number) if number.is_finite() && number > 0.0 => fx.sss_radius = number,
+            Some(number) => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.sss_radius"),
+                format!("扩散半径必须为正(米),实际 {number}"),
+            )),
+            None => issues.push(Issue::new(
+                "PARAM_OUT_OF_RANGE",
+                &format!("{path}:$.base.sss_radius"),
+                "扩散半径必须是一个正数(米)",
+            )),
+        }
+    }
+    // —— 体积吸收(均质介质;σ_a 单位 1/m)——
+    if let Some(value) = base.get("absorption") {
+        let values = value.as_arr().filter(|items| items.len() == 3);
+        match values {
+            Some(values) => {
+                let mut sigma = [0.0_f64; 3];
+                let mut ok = true;
+                for (index, item) in values.iter().enumerate() {
+                    match item.as_f64() {
+                        Some(number) if number.is_finite() && number >= 0.0 => sigma[index] = number,
+                        Some(number) => {
+                            ok = false;
+                            issues.push(Issue::new(
+                                "PARAM_OUT_OF_RANGE",
+                                &format!("{path}:$.base.absorption[{index}]"),
+                                format!("吸收系数必须 ≥ 0(1/m),实际 {number}"),
+                            ));
+                        }
+                        None => {
+                            ok = false;
+                            issues.push(Issue::new(
+                                "PARAM_OUT_OF_RANGE",
+                                &format!("{path}:$.base.absorption[{index}]"),
+                                "吸收系数必须是一个 ≥ 0 的数(1/m)",
+                            ));
+                        }
+                    }
+                }
+                if ok {
+                    fx.absorption = sigma;
+                }
+            }
+            None => {
+                issues.push(Issue::new(
+                    "TYPE_ERROR",
+                    &format!("{path}:$.base.absorption"),
+                    "吸收系数必须是三个数(RGB,单位 1/m)",
+                ));
+            }
+        }
+    }
+    // ★ 各向异性方向提示(有它 ⇒ 用它;没有 ⇒ 用资产 UV 的切线)。
+    fx.anisotropy_dir = anisotropy_dir;
+    (fx, anisotropy_dir)
+}
+
+
+/// ★ **解析 `base.emissive`**(G2)⇒ `(辐亮度, 错误信息)`。
+///
+/// ★ **词法封闭**:材质 DSL 的表面层词汇表里 `emissive` 早就在册(§6.1)⇒ 本轮
+///   **不新增词汇**,只是把它接上渲染器(自发光 = 该件变成真实面光源)。
+/// ★ 取值:三个 **≥ 0 且有限**的数(辐亮度 ⇒ 可以 > 1;颜色只给 0…1 的会是"很暗的灯")。
+fn parse_emission(value: &Json) -> Result<[f64; 3], String> {
+    let values = match value.as_arr() {
+        Some(values) if values.len() == 3 => values,
+        _ => return Err("emissive 必须是三个数(RGB 辐亮度)".to_string()),
+    };
+    let mut radiance = [0.0_f64; 3];
+    for (channel, item) in values.iter().enumerate() {
+        match item.as_f64() {
+            Some(number) if number >= 0.0 && number.is_finite() => radiance[channel] = number,
+            _ => return Err("emissive 的每个分量必须是一个 ≥ 0 的有限数".to_string()),
+        }
+    }
+    Ok(radiance)
 }
 
 /// 解析一份 DSL。
@@ -355,6 +641,23 @@ pub fn parse_dsl(value: &Json, path: &str, issues: &mut Vec<Issue>) -> Option<Ma
         })
         .unwrap_or_default();
     let provenance = value.get("provenance").cloned().unwrap_or_else(Json::obj);
+    // ★ **自发光**(G2):`base.emissive` ⇒ 解析失败就**报错**(不静默回落成"不发光")。
+    let emission = match base.get("emissive") {
+        None | Some(Json::Null) => None,
+        Some(raw) => match parse_emission(raw) {
+            Ok(emission) => Some(emission),
+            Err(message) => {
+                issues.push(Issue::new(
+                    "PARAM_OUT_OF_RANGE",
+                    &format!("{path}:$.base.emissive"),
+                    message,
+                ));
+                None
+            }
+        },
+    };
+    // ★ **G4 的表面层参数**(透射 / 清漆 / 各向异性 / SSS / 体积吸收)。
+    let (fx, anisotropy_dir) = parse_fx(&base, path, issues);
     Some(MaterialDsl {
         id,
         version,
@@ -365,6 +668,9 @@ pub fn parse_dsl(value: &Json, path: &str, issues: &mut Vec<Issue>) -> Option<Ma
         provenance,
         unknown,
         raw: value.clone(),
+        emission,
+        fx,
+        anisotropy_dir,
     })
 }
 
@@ -568,6 +874,20 @@ pub fn lint(dsl: &MaterialDsl, path: &str, issues: &mut Vec<Issue>) {
                     "PARAM_OUT_OF_RANGE",
                     &format!("{path}:$.residual.strength"),
                     format!("强度必须落在 0…1,实际 {strength}"),
+                ));
+            }
+        }
+    }
+
+    // L12 · ★ **`base` 段的封闭词汇表**(G4):多一个键就报错(不许静默忽略)。
+    //   与图案参数表(L2)同一条纪律:"模型生成的材质不会被渲染器悄悄丢掉一个字段"。
+    if let Some(items) = dsl.base.as_obj() {
+        for (key, _) in items {
+            if !BASE_VOCABULARY.contains(&key.as_str()) {
+                issues.push(Issue::new(
+                    "UNKNOWN_PARAM",
+                    &format!("{path}:$.base.{key}"),
+                    format!("base 段没有这个字段 {key}(表面层词汇表封闭)"),
                 ));
             }
         }
@@ -817,6 +1137,10 @@ pub fn compile_to_materials(dsl: &MaterialDsl, path: &str, issues: &mut Vec<Issu
             roughness,
             residual: residual_of(dsl),
             color_source: color_source.clone(),
+            // ★ **自发光**(G2)随材质进渲染绑定 ⇒ 该件变成"真实面光源"。
+            emission: dsl.emission,
+            // ★ **G4 的材质族参数**(缺省全关 ⇒ 旧行为逐字节不变)。
+            fx: dsl.fx,
         })
         .collect()
 }
@@ -856,6 +1180,9 @@ pub fn check_assertions(dsl: &MaterialDsl, path: &str, issues: &mut Vec<Issue>) 
         residual: None,
         color_source: "material".to_string(),
         roughness: 0.5,
+        emission: None,
+        // ★ **G4 的材质族参数**:断言用的采样材质不带新特性(全关)。
+        fx: crate::shade::MaterialFx::default(),
     };
     for (index, item) in list.iter().enumerate() {
         let base = format!("{path}:$.assertions[{index}]");

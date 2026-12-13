@@ -135,6 +135,10 @@ fn run() -> Result<std::process::ExitCode, Fail> {
     let mut targets: String = "all_pairs".to_string();
     // CLI 快捷开关 ⇒ 属性覆盖(与变体文件同一套机制)
     let mut cli_overrides: Vec<(String, Json)> = Vec::new();
+    // ★ 探针(可配)：默认只要台账;要**帧**(逐时间步的成员量)就加 snapshots
+    //   ⇒ 帧现在可以被单独落成 L1 形状的帧存储(tools/package/sim_frames.py),
+    //     不必再把几十万帧塞在 JSON 信封里。
+    let mut probes: Vec<String> = vec!["ledger".to_string()];
 
     let mut index = 0;
     while index < args.len() {
@@ -151,6 +155,14 @@ fn run() -> Result<std::process::ExitCode, Fail> {
                 if let Some(path) = next() {
                     variants.push(PathBuf::from(path));
                 }
+            }
+            "--probes" => {
+                let text = next().ok_or_else(|| Fail::plain("--probes 后面要有列表(逗号分隔)"))?;
+                probes = text
+                    .split(',')
+                    .map(|x| x.trim().to_string())
+                    .filter(|x| !x.is_empty())
+                    .collect();
             }
             "--batch" => {
                 if let Some(path) = next() {
@@ -325,6 +337,26 @@ fn run() -> Result<std::process::ExitCode, Fail> {
             ("steps".to_string(), Json::from_i64(steps)),
             ("params".to_string(), params.clone()),
         ];
+        // ★ 空间声明了 `settings.contact` ⇒ **接触证据**必须进信封
+        //   (两处都要:① 请求带 `contacts: true`(内核才会求接触) ② 探针列表带 `contacts`(信封才会带它))
+        if definition
+            .get("settings")
+            .and_then(|settings| settings.get("contact"))
+            .is_some()
+            && !probes.iter().any(|p| p == "contacts")
+        {
+            probes.push("contacts".to_string());
+        }
+        // ★ 空间声明了 `settings.contact` ⇒ 请求里**要接触证据**
+        //   (内核的 `contacts` 动作是**按需**的:请求不带 `contacts: true` ⇒ 信封里就没有 contacts 段)
+        //   ⇒ 这里让"空间声明了接触"与"请求要接触证据"**始终一致**。
+        if definition
+            .get("settings")
+            .and_then(|settings| settings.get("contact"))
+            .is_some()
+        {
+            request.push(("contacts".to_string(), Json::Bool(true)));
+        }
         if let Some(id) = &criterion {
             // ★ `targets` 三种写法:`all_pairs` / `all_members` / **显式标识数组**。
             //   其它字符串不接受 ⇒ 逗号分隔的写法在这里**转成数组**。
@@ -347,6 +379,11 @@ fn run() -> Result<std::process::ExitCode, Fail> {
                 },
             ));
         }
+        // ★ 探针(默认 ledger;加 snapshots 才带帧)—— 非批量路径也要带
+        request.push((
+            "probes".to_string(),
+            Json::Arr(probes.iter().map(|p| Json::from_str(p.as_str())).collect()),
+        ));
         // ★ **批量**(变体清单)⇒ 走批量路径,结果进 `ledger` 探针。
         //   批量文件长这样: `[{"id": "p2", "params": {"laser_power@member:head": 2.0}}, …]`
         if let Some(path) = &batch_path {
@@ -396,7 +433,7 @@ fn run() -> Result<std::process::ExitCode, Fail> {
             request.push(("variants".to_string(), Json::Arr(list)));
             request.push((
                 "probes".to_string(),
-                Json::Arr(vec![Json::from_str("ledger")]),
+                Json::Arr(probes.iter().map(|p| Json::from_str(p.as_str())).collect()),
             ));
         }
         let request = Json::Obj(request);

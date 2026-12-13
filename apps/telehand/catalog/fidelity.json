@@ -1,0 +1,479 @@
+{
+ "app": "telehand",
+ "coverage": {
+  "backlash": "L4+",
+  "cable_loss": "L1+",
+  "gear_contact": "L3+",
+  "joint_friction": "L3+",
+  "pad_contact": "L3+",
+  "tendon_tension": "L1+",
+  "tip_force": "L1+"
+ },
+ "coverage_tables": {
+  "telehand-chain": {
+   "defect_phenomena": {
+    "D1": "gear_contact",
+    "D2": "pad_contact"
+   },
+   "levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "note": "遥操作手『现象 × 级别』覆盖表(粒度=现象集合轴,不是精度轴);**真源声明**,工具只读",
+   "rows": [
+    [
+     "绳张力/指尖力",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "绳路摩擦损失",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "齿面/绳鼓接触",
+     "不可见",
+     "不可见",
+     "近似",
+     "可见",
+     "可见"
+    ],
+    [
+     "指尖垫接触",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见",
+     "可见"
+    ],
+    [
+     "间隙链/装配公差",
+     "不可见",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见"
+    ]
+   ]
+  }
+ },
+ "criteria_requirements": {
+  "assist_gain_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "tendon_tension"
+   ],
+   "reason": "助力增益=弹簧/电机力矩÷张力 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "assist_spring_run",
+    "motor_run"
+   ]
+  },
+  "backlash_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "backlash"
+   ],
+   "reason": "判据量 backlash_deg 是**集中参数**(成对回差),L1 即可判;但**制造级间隙链**(公差/装配)属 L4,当前不可判 ⇒ 已登记在 known_uncovered",
+   "requires_level": "L1",
+   "scope_units": [
+    "master_transmission"
+   ]
+  },
+  "cable_loss_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "cable_loss"
+   ],
+   "reason": "摩擦损失=系数式(集中参数) ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "tendon_run",
+    "arm_bend_loss"
+   ]
+  },
+  "energy_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "tip_force"
+   ],
+   "reason": "能耗=各环节功率的集中累加 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "motor_run"
+   ]
+  },
+  "tension_variation_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "tendon_tension"
+   ],
+   "reason": "张力波动=绳路长度差与摩擦的集中算式 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "tendon_run"
+   ]
+  },
+  "tip_force_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "tip_force"
+   ],
+   "reason": "指尖力=绳张力×几何半径 ⇒ L1 可见;但力链上的**接触成立**仍是假定",
+   "requires_level": "L1",
+   "scope_units": [
+    "master_cable",
+    "finger_tendon"
+   ]
+  }
+ },
+ "functions": {
+  "arm_bend_loss_run": {
+   "base": {
+    "assumes": [
+     "弯曲摩擦为系数"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "接触压力分布(L3)",
+     "导向件磨损(L4)"
+    ]
+   },
+   "scope_units": [
+    "arm_chain"
+   ]
+  },
+  "arm_joint_run": {
+   "base": {
+    "assumes": [
+     "理想转动副"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "轴承接触力学(L3)",
+     "关节柔性"
+    ]
+   },
+   "scope_units": [
+    "arm_joint_1"
+   ]
+  },
+  "assist_spring_run": {
+   "base": {
+    "assumes": [
+     "弹簧线性",
+     "助力可与主驱叠加"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "弹簧疲劳(L4)"
+    ]
+   },
+   "scope_units": [
+    "assist_spring"
+   ]
+  },
+  "freeze_budget": {
+   "base": {
+    "assumes": [
+     "冻结=静态预算分配"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "摩擦热耦合"
+    ]
+   },
+   "scope_units": [
+    "master_shaft_thumb",
+    "remote_motor_thumb"
+   ]
+  },
+  "master_clutch": {
+   "base": {
+    "assumes": [
+     "离合状态为开关量"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "摩擦片接触应力(L3)",
+     "热衰退"
+    ]
+   },
+   "scope_units": [
+    "master_clutch"
+   ]
+  },
+  "master_transmission": {
+   "base": {
+    "assumes": [
+     "绳传动比为常数",
+     "无滑移"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "绳弹性/动态",
+     "离合摩擦过程(L3)"
+    ]
+   },
+   "scope_units": [
+    "master_cable"
+   ]
+  },
+  "motor_run": {
+   "base": {
+    "assumes": [
+     "电机力矩=常量×占空"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "电机动态/温升"
+    ]
+   },
+   "scope_units": [
+    "remote_motor_thumb"
+   ]
+  },
+  "pad_contact_run": {
+   "base": {
+    "assumes": [
+     "接触成立(不判接触力学)",
+     "摩擦系数=默认档"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "接触应力/压强分布(L3)",
+     "材料变形"
+    ]
+   },
+   "scope_units": [
+    "pad_object"
+   ]
+  },
+  "tendon_run": {
+   "base": {
+    "assumes": [
+     "张力沿绳路守恒(摩擦为系数)",
+     "绳路长度固定"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "绳股间摩擦",
+     "绳弹性伸长"
+    ]
+   },
+   "scope_units": [
+    "cable_thumb",
+    "master_cable"
+   ]
+  }
+ },
+ "known_uncovered": [
+  "backlash(齿侧间隙对回差的影响):L4 未建模(公差带仅覆盖配合件)",
+  "gear_contact/pad_contact 的真实接触力学:L3 未建模",
+  "backlash_ok(backlash_deg 集中参数)在 **L4 制造间隙链**下不可判:公差/装配叠加未建模 ⇒ 结论只覆盖'模型给定的回差参数'",
+  "arm_bend_loss_run(绳路弯曲摩擦)与 motor_run 的**动态/热**耦合未建模:系数为静态标定",
+  "历史发现 · 已闭合（2026-12-10：派生链补 `made_source` 算子后，网格 bbox 与成员声明尺寸逐轴相等） ⇒ P-made-assist-plate: 件 made-assist-plate(助力模块安装板)⇒ **已补仿真:新增独立成员 plate_assist**(几何 34×118×3 mm 取自 media/dxf/assist-plate.dxf 外廓 rrect(-17,0,17,118);质量 30.71 g = 净切割面积 3791.9 mm² × 3 mm × ρ2700 kg/m³(apps/telehand/tools/gen_cad.py DESIGN.alu_density))⇒ 该件不再「运行期不建模」;★ 证据边界:本件 catalog `file` 指向 **.dxf**(非 STL)⇒ tools/validate/check_part_ownership.py 的 part_bounds_from_catalog() 按二进制 STL 解析该文本 ⇒ 兜底几何比较对本件**不可评**(报「装不进」是工具侧限制)⇒ 几何改由 DXF 外廓(ezdxf 解析)核对",
+  "历史发现 · 已闭合（2026-12-10：派生链补 `made_source` 算子后，网格 bbox 与成员声明尺寸逐轴相等） ⇒ P-made-master-backplate: 件 made-master-backplate(穿戴端掌板铝背板)⇒ **已补仿真:新增独立成员 plate_master_back**(几何 132×92×3 mm 取自 media/dxf/master-backplate.dxf 外廓 rrect(-52,-14,80,78);质量 91.00 g = 净切割面积 11234.7 mm² × 3 mm × ρ2700)⇒ 与打印掌板 made-master-palm-plate **叠合**(gen_cad.py dxf_master_backplate 注释)⇒ 是独立件而非掌板的一部分 ⇒ 独立成员;★ 同上:DXF 件的兜底几何比较不可评(工具按二进制 STL 解析 .dxf)",
+  "P-made-master-palm-plate: 件 made-master-palm-plate(穿戴端掌板(平板 + 走线槽 + 腕带座))⇒ **已补仿真:新增独立成员 plate_master_palm**(几何 132×104×10 mm 取自 media/stl/master-palm-plate.stl 包围盒;质量 48.54 g 取自 catalog volume_mm3=44123.5 ⇒ ρ1.10 g/cm³=1100 kg/m³)⇒ **该件的几何比较由机检真跑过**(装得进 ⇒ 无差异)",
+  "历史发现 · 已闭合（2026-12-10：派生链补 `made_source` 算子后，网格 bbox 与成员声明尺寸逐轴相等） ⇒ P-made-motor-plate: 件 made-motor-plate(远端电机安装板)⇒ **已补仿真:新增独立成员 plate_motor**(几何 92×34×3 mm 取自 media/dxf/motor-plate.dxf 外廓 rrect(-W/2,0,W/2,34)、W=motor_box_w=92;质量 6.53 g = 净切割面积 805.6 mm² × 3 mm × ρ2700)⇒ ★ 附登记发现:DXF 内 5 个 Ø23 电机法兰孔的 X(-22/0/22/44/66)**超出板外廓** X(-46..46)⇒ 生成器与板外形不自洽(catalog 未改,登记为发现);★ DXF 件的兜底几何比较不可评(工具侧限制)",
+  "历史发现 · 已闭合（2026-12-10：派生链补 `made_source` 算子后，网格 bbox 与成员声明尺寸逐轴相等） ⇒ P-made-remote-backplate: 件 made-remote-backplate(远端掌板铝背板)⇒ **已补仿真:新增独立成员 plate_remote_back**(几何 108×66×3 mm 取自 media/dxf/remote-backplate.dxf 外廓 rrect(-34,-10,74,56);质量 56.40 g = 净切割面积 6963.0 mm² × 3 mm × ρ2700)⇒ 与打印掌板 made-remote-palm-plate 叠合 ⇒ 独立件 ⇒ 独立成员;★ DXF 件的兜底几何比较不可评(工具侧限制)",
+  "P-made-remote-palm-plate: 件 made-remote-palm-plate(远端掌板)⇒ **已补仿真:新增独立成员 plate_remote_palm**(几何 109×108×10 mm 取自 media/stl/remote-palm-plate.stl 包围盒;质量 58.57 g 取自 catalog volume_mm3=53241.9 ⇒ ρ1100 kg/m³)⇒ 该件的几何比较由机检真跑过(装得进 ⇒ 无差异)",
+  "P-made-tension-sensor-mount: 件 made-tension-sensor-mount(拉力传感器座(弹簧片 + 霍尔))⇒ **已补仿真:并入父件 arm_tensioner_1 的子特征**(判定器 R5+R6:几何包含证据=件包围盒装得进该成员,余量 0.022 m)⇒ 该件在仿真里由父件承载 ⇒ 不再是「运行期不建模」",
+  "历史发现 · 已闭合（2026-12-10：派生链补 `made_source` 算子后，网格 bbox 与成员声明尺寸逐轴相等） ⇒ P-made-wrist-bracket: 件 made-wrist-bracket(腕带铝支架)⇒ **已补仿真:新增独立成员 bracket_wrist**(几何 70×32×3 mm 取自 media/dxf/wrist-bracket.dxf 外廓 rrect(-30,-16,40,16);质量 17.23 g = 净切割面积 2127.1 mm² × 3 mm × ρ2700)⇒ ★ DXF 件的兜底几何比较不可评(工具侧限制)",
+  "P-made-remote-coupler-a-index: 件 made-remote-coupler-a-index 与 made-remote-coupler-b-index 共用运行期成员 remote_link_index ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-b-index: 件 made-remote-coupler-b-index 与 made-remote-coupler-a-index 共用运行期成员 remote_link_index ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-a-middle: 件 made-remote-coupler-a-middle 与 made-remote-coupler-b-middle 共用运行期成员 remote_link_middle ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-b-middle: 件 made-remote-coupler-b-middle 与 made-remote-coupler-a-middle 共用运行期成员 remote_link_middle ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-a-pinky: 件 made-remote-coupler-a-pinky 与 made-remote-coupler-b-pinky 共用运行期成员 remote_link_pinky ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-b-pinky: 件 made-remote-coupler-b-pinky 与 made-remote-coupler-a-pinky 共用运行期成员 remote_link_pinky ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-a-ring: 件 made-remote-coupler-a-ring 与 made-remote-coupler-b-ring 共用运行期成员 remote_link_ring ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-b-ring: 件 made-remote-coupler-b-ring 与 made-remote-coupler-a-ring 共用运行期成员 remote_link_ring ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-a-thumb: 件 made-remote-coupler-a-thumb 与 made-remote-coupler-b-thumb 共用运行期成员 remote_link_thumb ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-remote-coupler-b-thumb: 件 made-remote-coupler-b-thumb 与 made-remote-coupler-a-thumb 共用运行期成员 remote_link_thumb ⇒ 运行期**不区分**这些件 ⇒ 差异未建模",
+  "P-made-shaft-tower-index: 件 made-shaft-tower-index(STL 真源)装不进成员 master_shaft_index ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现",
+  "P-made-shaft-tower-middle: 件 made-shaft-tower-middle(STL 真源)装不进成员 master_shaft_middle ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现",
+  "P-made-shaft-tower-pinky: 件 made-shaft-tower-pinky(STL 真源)装不进成员 master_shaft_pinky ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现",
+  "P-made-shaft-tower-ring: 件 made-shaft-tower-ring(STL 真源)装不进成员 master_shaft_ring ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现",
+  "P-made-shaft-tower-thumb: 件 made-shaft-tower-thumb(STL 真源)装不进成员 master_shaft_thumb ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现",
+  "本 app 的**基线工况**(A-baseline.assist_gain_ok)在内核 20 步内 **418 个声明量逐帧全不变** ⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何与状态都是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 lab(状态动)/laser(几何动)不同"
+ ],
+ "levels": {
+  "L0": "机构级:整体工作正常(全假定)",
+  "L1": "尺寸级:尺寸/包络/集中参数;接触与细节为假定",
+  "L2": "几何级:真几何面;接触仍为假定",
+  "L3": "接触级:接触/流场力学为结果",
+  "L4": "制造级:公差/配合/表面进入模型"
+ },
+ "members": {
+  "arm_joint_1": {
+   "assumes": [
+    "关节为理想转动副",
+    "关节摩擦为系数"
+   ],
+   "coverage": [
+    "joint_friction"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "转动副几何"
+  },
+  "cable_thumb": {
+   "assumes": [
+    "绳不可伸长",
+    "绳-鼓轮/绳-导向均为无滑移",
+    "绳摩擦损失为系数"
+   ],
+   "coverage": [
+    "tendon_tension",
+    "cable_loss"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "绳路长度 + 张力传递"
+  },
+  "master_shaft_thumb": {
+   "assumes": [
+    "绳与鼓轮接触无滑移",
+    "绳弹性忽略",
+    "齿面接触用包络"
+   ],
+   "coverage": [
+    "tendon_tension",
+    "cable_loss",
+    "tip_force"
+   ],
+   "invariants": {
+    "geom_size_x": 0.034,
+    "geom_size_z": 0.016
+   },
+   "invariants_note": "绳鼓 Ø34×16mm(真源 geom_size_x/z;齿轮参数在 laser 的 gear-train-A 空间,不在本 app)",
+   "level": "L1",
+   "projection": "包络 + 传动比"
+  },
+  "pad_thumb": {
+   "assumes": [
+    "接触成立(不判接触力学)",
+    "摩擦系数取默认档"
+   ],
+   "coverage": [
+    "pad_contact"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "接触面积包络"
+  },
+  "remote_motor_thumb": {
+   "assumes": [
+    "电机输出力矩为常量×占空",
+    "减速比固定"
+   ],
+   "coverage": [
+    "tip_force",
+    "tendon_tension"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "力矩→绳张力(传动比)"
+  }
+ },
+ "model_level": "L1",
+ "model_level_reason": "空间里的绳传动/齿轮为尺寸与包络;绳弹性、齿面接触为假定",
+ "note": "★ 粒度声明:见 docs/design/fidelity-levels-and-cross-level-invariants.md。 ★ **v2.0**:新增 relations(关系级基座)/ functions(函数级基座)/ coverage_tables(覆盖表进真源)⇒ G6(基座自洽)/G8(跨级结论一致)/G9(整台下界)对本台同样生效。",
+ "parts_ownership_note": "件→成员归属: 共 28 条, 已由 simspace:simulation-decided 判定 (member=22 · family=5 · subpart=1 · none=0) ⇒ **无待人工确认项**; 原则「不能出现没有仿真的零件」⇒ none 必须为 0; 同成员多件、几何装不进等**发现**已在本表点名(编号 P-<part_id>)。",
+ "relations": {
+  "arm_chain": {
+   "assumes": [
+    "导向为刚性",
+    "关节间隙忽略"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "arm_seg_1",
+    "arm_joint_1",
+    "arm_guide_1"
+   ],
+   "projection": "连杆运动学"
+  },
+  "assist_spring": {
+   "assumes": [
+    "弹簧线性",
+    "助力与主传动可叠加"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "assist_spring",
+    "remote_motor_thumb"
+   ],
+   "projection": "并联助力(线性弹簧 + 电机)"
+  },
+  "finger_tendon": {
+   "assumes": [
+    "手指关节为转动副",
+    "关节柔性忽略"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "hand_finger_thumb",
+    "glove_link_thumb",
+    "master_shaft_thumb"
+   ],
+   "projection": "张力→指尖力(半径×角度)"
+  },
+  "master_cable": {
+   "assumes": [
+    "绳与鼓轮无滑移",
+    "绳弹性忽略",
+    "张力沿绳路不变(摩擦为系数)"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "master_shaft_thumb",
+    "cable_thumb",
+    "remote_spool_thumb"
+   ],
+   "projection": "绳传动比(绳鼓半径比)"
+  },
+  "master_clutch": {
+   "assumes": [
+    "离合为开关状态",
+    "摩擦片接触为假定"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "master_shaft_thumb",
+    "clutch"
+   ],
+   "projection": "状态量(接合/分离)"
+  },
+  "pad_object": {
+   "assumes": [
+    "接触成立(不判接触力学)",
+    "摩擦系数取默认档"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "pad_thumb",
+    "object"
+   ],
+   "projection": "接触包络 + 摩擦系数"
+  }
+ },
+ "schema": "simspace-fidelity-decl/2.0"
+}

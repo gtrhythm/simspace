@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""把交付物**一键同步**到外部目录，并生成**可核验的清单**。
+
+> 交付目录：`/simspace-root/export/simspace-deliverables-20261127/`
+> 之前是每轮手敲一串 `cp` ⇒ 容易漏、也没法核验。⇒ 本工具：
+> ① 按固定映射表同步（工具源码 / 文档 / 四台的下单包 / 采购清单 / 制造信息）
+> ② 生成 `MANIFEST.sha256`（逐文件哈希）⇒ 收件方可核验
+> ③ 生成根 `README.md`（这个目录是什么、每块是什么、怎么核验、还差什么）
+> ④ **逐文件比对**同步前后是否一致 ⇒ 不一致就报红（不许"看起来同步了"）
+
+用法:
+  python3 tools/package/sync_export.py [--export <目录>] [--check-only]
+"""
+import argparse
+import hashlib
+import os
+import shutil
+import sys
+
+ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+DEFAULT_EXPORT = "/simspace-root/export/simspace-deliverables-20261127"
+APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+NAME = {"telehand": "遥操作手", "coffee-switch-actuator": "咖啡机开关执行器",
+        "lab-thermal": "热学实验台", "laser-engraver": "激光雕刻机"}
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def copy_tree(src, dst):
+    """增量拷贝:只拷**内容不同**的文件(逐文件比哈希)⇒ 大目录(artifacts 446MB)不白搬。"""
+    os.makedirs(dst, exist_ok=True)
+    for dirpath, _dn, fn in os.walk(src):
+        rel = os.path.relpath(dirpath, src)
+        d = os.path.join(dst, rel) if rel != "." else dst
+        os.makedirs(d, exist_ok=True)
+        for f in fn:
+            a = os.path.join(dirpath, f)
+            b = os.path.join(d, f)
+            try:
+                if os.path.exists(b) and os.path.getsize(a) == os.path.getsize(b) and sha(a) == sha(b):
+                    continue
+            except OSError:
+                pass
+            shutil.copy2(a, b)
+
+
+def build_plan():
+    """⇒ [(源, 目标相对路径)]"""
+    plan = []
+    for f in sorted(os.listdir(os.path.join(ROOT, "tools", "package"))):
+        if f.endswith(".py"):
+            plan.append((os.path.join("tools", "package", f), os.path.join("tools-src", "package", f)))
+    for f in ("check_selected_variant.py", "check_geometry_determinism.py",
+              "check_physical_closure.py", "validate_external.py"):
+        p = os.path.join(ROOT, "tools", "validate", f)
+        if os.path.exists(p):
+            plan.append((os.path.join("tools", "validate", f), os.path.join("tools-src", "validate", f)))
+    for f in ("apply_fix.py", "loss_sensitivity.py", "fix_options.py", "budget.py"):
+        p = os.path.join(ROOT, "apps", "telehand", "tools", f)
+        if os.path.exists(p):
+            plan.append((os.path.join("apps", "telehand", "tools", f), os.path.join("tools-src", f)))
+    for f in ("build_process_cards.py", "check_process_cards.sh"):
+        p = os.path.join(ROOT, "tools", "process-cards", f)
+        if os.path.exists(p):
+            plan.append((os.path.join("tools", "process-cards", f), os.path.join("tools-src", f)))
+    for f in ("check_all.sh",):
+        plan.append((os.path.join("tools", f), os.path.join("tools-src", f)))
+    # ★ **动态 CAD 交付包**(2026-12-13):带材质/色彩/细节的动画 GLB + 多姿态 STEP + 渲染预览
+    #   ⇒ 外部拿到的不只是"静态图纸",还有"**会动、带材质**"的可打开产物。
+    #   ⇒ ★ **四台设备各一套**(2026-12-13):交付口径是"每台一套" ⇒ 只导 laser 不够
+    #   ⇒ 按 app 分目录导出(dynamic-cad/<app>/…)⇒ 外部拿到的是四套,可逐台打开。
+    for app in ("telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"):
+        dcad = os.path.join(ROOT, "apps", app, "run", "out", "dynamic-cad")
+        if not os.path.isdir(dcad):
+            continue
+        for root, _dirs, files in os.walk(dcad):
+            for fn in sorted(files):
+                src_abs = os.path.join(root, fn)
+                src_rel = os.path.relpath(src_abs, ROOT)
+                sub = os.path.relpath(src_abs, dcad)
+                plan.append((src_rel, os.path.join("dynamic-cad", app, sub)))
+    for f in ("m7-acceptance-report.md", "manufacturing-package-spec.md",
+              "coffee-transmission-options.md", "README.md",
+              # ★ 本轮的框架侧成果(标杆对拍/台账/公差累积/事件存储)也要进交付目录
+              #   ⇒ 外部拿到的不只是"机器"，还有"我们凭什么这么算"。
+              "benchmark-cases.md", "event-store.md", "tolerance-stackup.md",
+              "goal-ledger-2.md", "framework-improvement-roadmap.md"):
+        p = os.path.join(ROOT, "docs", "design", f)
+        if os.path.exists(p):
+            plan.append((os.path.join("docs", "design", f), os.path.join("docs-design", f)))
+    bench_dir = os.path.join(ROOT, "docs", "design", "benchmarks")
+    if os.path.isdir(bench_dir):
+        for f in sorted(os.listdir(bench_dir)):
+            if f.endswith(".md"):
+                plan.append((os.path.join("docs", "design", "benchmarks", f),
+                             os.path.join("docs-design", "benchmarks", f)))
+    for f in sorted(os.listdir(os.path.join(ROOT, "docs", "design", "delivery"))):
+        if f.endswith(".md"):
+            plan.append((os.path.join("docs", "design", "delivery", f),
+                         os.path.join("docs-design", "delivery", f)))
+    for app in APPS:
+        plan.append((os.path.join("apps", app, "manufacturing", "gaps.md"),
+                     os.path.join("apps-manufacturing", app, "manufacturing", "gaps.md")))
+        plan.append((os.path.join("apps", app, "manufacturing", "package.json"),
+                     os.path.join("apps-manufacturing", app, "manufacturing", "package.json")))
+        for f in ("selected_variant.json", "variant_usage.json", "part_members.json",
+                  "parts-made.json", "parts-mechanics.json", "parts-standard.json", "parts-gauge.json"):
+            p = os.path.join(ROOT, "apps", app, "catalog", f)
+            if os.path.exists(p):
+                plan.append((os.path.join("apps", app, "catalog", f),
+                             os.path.join("apps-manufacturing", app, "catalog", f)))
+        plan.append((os.path.join("artifacts", "order-packages", app),
+                     os.path.join("order-packages", app)))
+        plan.append((os.path.join("artifacts", "purchase-orders", app),
+                     os.path.join("purchase-orders", app)))
+    # 仿真产物/资产/渲染/登记表(交付里最"重"的一块 ⇒ 增量拷)
+    for sub, dst in (("artifacts", "artifacts"), ("assets", "assets"),
+                     ("renders", "renders"), ("registry", "registry")):
+        p = os.path.join(ROOT, sub)
+        if os.path.isdir(p):
+            plan.append((sub, dst))
+    return plan
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--export", default=DEFAULT_EXPORT)
+    ap.add_argument("--check-only", action="store_true")
+    args = ap.parse_args()
+    EXP = args.export
+    if not args.check_only:
+        for d in ("tools-src/package", "tools-src/validate", "docs-design/delivery",
+                  "apps-manufacturing", "order-packages", "purchase-orders",
+                  "dynamic-cad", "dynamic-cad/telehand", "dynamic-cad/coffee-switch-actuator",
+                  "dynamic-cad/lab-thermal", "dynamic-cad/laser-engraver"):
+            os.makedirs(os.path.join(EXP, d), exist_ok=True)
+    plan = build_plan()
+    n_ok = n_bad = 0
+    for src_rel, dst_rel in plan:
+        src = os.path.join(ROOT, src_rel)
+        dst = os.path.join(EXP, dst_rel)
+        if not os.path.exists(src):
+            continue
+        if not args.check_only:
+            if os.path.isdir(src):
+                copy_tree(src, dst)
+            else:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(src, dst)
+        # 核验
+        if os.path.isdir(src):
+            same = os.path.isdir(dst)
+            if same:
+                for dirpath, _dn, fn in os.walk(src):
+                    for f in fn:
+                        a = os.path.join(dirpath, f)
+                        b = a.replace(src, dst, 1)
+                        if not os.path.exists(b) or sha(a) != sha(b):
+                            same = False
+                            break
+        else:
+            same = os.path.exists(dst) and sha(src) == sha(dst)
+        if same:
+            n_ok += 1
+        else:
+            n_bad += 1
+            print("  ✗ %s ⇒ %s" % (src_rel, dst_rel))
+    # 清单 + 根 README
+    if not args.check_only:
+        rows = []
+        for dirpath, _dn, fn in os.walk(EXP):
+            for f in fn:
+                p = os.path.join(dirpath, f)
+                rel = os.path.relpath(p, EXP)
+                if rel in ("MANIFEST.sha256",):
+                    continue
+                rows.append((rel, sha(p)))
+        rows.sort()
+        with open(os.path.join(EXP, "MANIFEST.sha256"), "w", encoding="utf-8") as fh:
+            for rel, h in rows:
+                fh.write("%s  %s\n" % (h, rel))
+        L = ["# 交付目录 · simspace-deliverables", "",
+             "四台设备（遥操作手 / 咖啡机开关执行器 / 热学实验台 / 激光雕刻机）的**可下单制造包**与配套源码。",
+             "", "## 目录地图", "",
+             "| 路径 | 是什么 |", "|---|---|",
+             "| `order-packages/<app>/` | **下单包**：逐件 STL/DXF + BOM + 采购清单 + 工艺卡 + 装配速查 + `verify.json` 逐件哈希核验 |",
+             "| `purchase-orders/<app>/` | 采购清单（逐件状态：可下单 / 缺什么） |",
+             "| `apps-manufacturing/<app>/` | 制造信息（package.json / gaps.md / 目录快照） |",
+             "| `apps-manufacturing/<app>/catalog/part_members.json` | **件→装配成员归属表**（逐件一行 · `confirmed:true` 才生效） |",
+             "| `docs-design/m7-acceptance-report.md` | **验收报告**（从产物生成，数字权威） |",
+             "| `docs-design/delivery/current-state.md` | **续跑入口**：当前状态 · 待办 · 工具地图 · 纪律 |",
+             "| `docs-design/manufacturing-package-spec.md` | 制造包规范与 M 链 |",
+             "| `docs-design/benchmark-cases.md` + `docs-design/benchmarks/` | **标杆对拍对照表**：用业界权威值（KHK/JIS · THK/ISO 3408-3 · Springer · MDPI）给框架打靶 ⇒ 我们算什么、算得准不准、哪里不行 |",
+             "| `docs-design/event-store.md` | **事件存储（列式）**：信封瘦身与事件流列式化的形状与实测 |",
+             "| `docs-design/tolerance-stackup.md` | **公差累积（stack-up）**：机器级蒙特卡洛与数据缺口 |",
+             "| `artifacts/delivery/<app>/` | **交付形态**：信封只留**判据与出处**（311 KB），事件流/执行顺序/帧外置成列式存储 + 指针可解析（P-D）|",
+             "| `tools-src/` | 生成与校验这套东西的全部工具（可复跑） |",
+             "", "## 怎么核验", "",
+             "```bash",
+             "cd " + EXP,
+             "sha256sum -c MANIFEST.sha256      # 逐文件核验",
+             "python3 tools-src/package/sync_export.py --check-only   # 与真源比对",
+             "```",
+             "", "## 还差什么（诚实边界）", "",
+             "见 `docs-design/delivery/current-state.md` 与各台 `apps-manufacturing/<app>/manufacturing/gaps.md`。",
+             "**未完成的是人的动作**（选型 / 签字 / 采购数据 / 实物实测），不是机器缺口。", ""]
+        with open(os.path.join(EXP, "README.md"), "w", encoding="utf-8") as fh:
+            fh.write("\n".join(L))
+    print("导出目录 %s：一致 %d · 不一致 %d" % (EXP, n_ok, n_bad))
+    return 0 if n_bad == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

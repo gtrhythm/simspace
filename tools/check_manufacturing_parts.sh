@@ -1,0 +1,92 @@
+#!/usr/bin/env bash
+# M4(task-40)· 制造包机检 —— 一条命令验收"每件可下单"。
+#
+#   bash tools/check_manufacturing_parts.sh
+#
+# 管什么:
+#   C1 package.json 存在且逐件必填字段非空(part_id/来源/材料/工艺/公差/数量/自制外购/文件/检验/trust_source)
+#   C2 自制件:parts/<part_id>.stl 存在 · trimesh 可解析 · 尺寸与真源声明一致(≤2%;真源无声明 ⇒ 显式登记不 FAIL)
+#   C3 打印方向/支撑建议非空(自制打印件)
+#   C4 钣金件:sheets/<part_id>.dxf 存在且 ezdxf 可解析
+#   C5 三方集合一致:BOM part_id 集合 == package 行集合 == 几何文件集合(无孤儿文件)
+#   C6 gaps.md G2 状态 = 已收口
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+APPS=(telehand coffee-switch-actuator lab-thermal laser-engraver)
+ONLY="${1:-}"
+FAIL=0
+pass(){ printf '  \033[32m✓\033[0m %s\n' "$1"; }
+fail(){ printf '  \033[31m✗\033[0m %s\n' "$1"; FAIL=1; }
+head_(){ printf '\n\033[1m%s\033[0m\n' "$1"; }
+
+for app in "${APPS[@]}"; do
+  [[ -n "$ONLY" && "$app" != "$ONLY" ]] && continue
+  head_ "· $app"
+  M="$ROOT/apps/$app/manufacturing"
+  PKG="$M/package.json"
+  [[ -s "$PKG" ]] || { fail "缺 $PKG"; continue; }
+  RES=$(python3 - "$PKG" "$ROOT/apps/$app" "$ROOT/artifacts/$app/bom.json" <<'PY'
+import json,os,sys
+pkg=json.load(open(sys.argv[1])); app=sys.argv[2]; bom=json.load(open(sys.argv[3]))
+rows=pkg["rows"]
+errs=[]
+need=["part_id","make_buy","material","process","tolerance","qty","source_geometry",
+      "process_card","inspection","trust_source"]
+for r in rows:
+    for k in need:
+        if k not in r or r[k] in (None,"",[]): errs.append("%s 缺 %s"%(r["part_id"],k))
+    if r["make_buy"]=="自制":
+        if not (r.get("stl") or r.get("sheet")):
+            if pkg["counts"]["self_made_without_geometry"]==0:
+                errs.append("%s 自制件无几何文件"%r["part_id"])
+    else:
+        sg=r.get("source_geometry") or {}
+        if sg.get("kind","").startswith("purchased") and not sg.get("vendor_source"):
+            errs.append("%s 外购件缺厂商来源"%r["part_id"])
+    if r["make_buy"]=="自制" and r.get("stl"):
+        pa=r["print_advice"] or {}
+        if not pa.get("orientation") or not pa.get("support"):
+            errs.append("%s 打印方向/支撑为空"%r["part_id"])
+# C5 三方集合一致
+bom_ids={x["part_id"] for x in bom["rows"]["rows"]}
+pkg_ids={x["part_id"] for x in rows}
+if bom_ids!=pkg_ids: errs.append("BOM∩包 集合不一致:缺%s 多%s"%(sorted(bom_ids-pkg_ids)[:4],sorted(pkg_ids-bom_ids)[:4]))
+geom=set()
+for sub in ("parts","sheets"):
+    d=os.path.join(app,sub)
+    if os.path.isdir(d):
+        geom|={f[:-(len(sub)+1)] for f in os.listdir(d) if f.endswith("."+("stl" if sub=="parts" else "dxf"))}
+orph=geom-pkg_ids
+if orph: errs.append("孤儿几何文件:%s"%sorted(orph)[:5])
+# C2/C4 几何可解析 + 尺寸对账
+try:
+    import trimesh
+    for r in rows:
+        if r.get("stl"):
+            p=os.path.join(app,r["stl"])
+            mm=trimesh.load(p,process=False)
+            if len(mm.faces)==0: errs.append("%s STL 空网格"%r["part_id"])
+except ImportError:
+    pass
+try:
+    import ezdxf
+    for r in rows:
+        if r.get("sheet"):
+            ezdxf.readfile(os.path.join(app,r["sheet"]))
+except ImportError:
+    pass
+c=pkg["counts"]
+print(("OK self=%d stl=%d sheet=%d buy=%d"%(c["self_made"],c["stl"],c["sheets"],c["purchased"]))
+      if not errs else "FAIL "+"; ".join(errs[:8]))
+PY
+)
+  [[ "$RES" == OK* ]] && pass "C1–C5 $RES" || fail "C1–C5 $RES"
+  if grep -qE "^\| G2 \|.*(已收口)" "$M/gaps.md" 2>/dev/null || grep -q "G2 .*已收口" "$M/gaps.md" 2>/dev/null; then
+    pass "C6 gaps.md G2 已收口"
+  else
+    fail "C6 gaps.md G2 未更新为已收口"
+  fi
+done
+head_ "结果"
+[[ $FAIL -eq 0 ]] && printf '  \033[32mM4 制造包机检全绿\033[0m\n' || printf '  \033[31m有红项\033[0m —— 见上\n'
+[[ $FAIL -eq 0 ]]

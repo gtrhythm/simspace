@@ -8,6 +8,12 @@
 //! 顶层五段(白名单,**段内开放**):
 //! `members` · `functions` · `attributes` · `criteria` · `settings`
 //! ⇒ 出现白名单以外的顶层段 ⇒ 装载期报错。
+//!
+//! ★ **输入源**(M1 · [ADR-0059](../../docs/adr/0059-input-source-slot.md)):
+//! **顶层段不加**(五段白名单是契约,`conformance/snapshots/` 逐字钉着它)
+//! ⇒ 输入源写在**属性条目**里,用**可选**的 `kind: "input"` 标注
+//! ⇒ **不写 `kind` 的属性行为逐字不变**(纯增 · 零破坏)。
+//! 语义:外部给定 · 只读 · **不需要写者** · 能进读集 · 不参与依赖图。
 
 use std::collections::{HashMap, HashSet};
 
@@ -28,6 +34,11 @@ pub const TOP_LEVEL_SECTIONS: [&str; 5] = [
     "settings",
 ];
 
+/// **输入源**的标注值(属性条目上的 `kind` 字段)—— ADR-0059。
+///
+/// `kind: "input"` ⇒ 这个量是**输入源**:外部给定、只读、不需要写者。
+pub const INPUT_SOURCE_KIND: &str = "input";
+
 pub fn load_space(
     definition: &Json,
     registry: &Registry,
@@ -37,6 +48,7 @@ pub fn load_space(
         registry,
         names: NameTable::default(),
         diagnostics: Vec::new(),
+        input_sources: HashSet::new(),
     };
     loader.load(definition, space_id)
 }
@@ -234,6 +246,11 @@ struct Loader<'a> {
     registry: &'a Registry,
     names: NameTable,
     diagnostics: Vec<Json>,
+    /// **输入源**的量键集合(ADR-0059)—— 装载期用来判"写了输入源"。
+    ///
+    /// ★ **只在装载期用**:`QuantityDecl` 没有新增字段(不动数据模型 ⇒ 既有空间逐字不变)
+    /// ⇒ 输入源在**运行期**与属性同形(只读常量)。⇒ "输入 vs 常量"的区分落在**定义层**。
+    input_sources: HashSet<QuantityKey>,
 }
 
 /// 装载过程中的中间产物。
@@ -318,7 +335,7 @@ impl<'a> Loader<'a> {
         for env in &settings.env_assumptions {
             env_map.insert(env.id.clone(), env.clone());
         }
-        let (members, member_index) = self.parse_members(&members_raw, &env_map)?;
+        let (mut members, member_index) = self.parse_members(&members_raw, &env_map)?;
         let mut env_assumptions = settings.env_assumptions.clone();
         for env in env_assumptions.iter_mut() {
             let mut accepted: Vec<String> = members
@@ -332,8 +349,30 @@ impl<'a> Loader<'a> {
 
         let (quantities, quantity_index, pairs, pair_members, pair_lookup) =
             self.parse_quantities(&members, &member_index, &members_raw, &attributes_raw)?;
-        let (functions, function_index) = self.parse_functions(root, &quantity_index)?;
+        let (mut functions, mut function_index) = self.parse_functions(root, &quantity_index)?;
         let (criteria, criterion_index) = self.parse_criteria(root)?;
+
+        // ★ **装载期执行挂接**(第四层:零件接口 / 类型)
+        //   成员声明了类型 ⇒ 按绑定表**自动生成**函数声明 ⇒ 与手写函数**合并**进同一张表。
+        //   ⇒ 合并之后,依赖图 / 写者唯一 / 层冲突的**既有检查照常生效**
+        //     (写同一个量 ⇒ `DUPLICATE_WRITER` 必红 · 成环 ⇒ `DEPENDENCY_CYCLE` 必红)。
+        //   ⇒ 不写 `type` 的成员**不挂任何东西** ⇒ **现有空间逐字节不变**;
+        //     空间还可以用 `settings.auto_attach: false` 整个关掉。
+        let attached = self.attach_functions(
+            raw_settings,
+            &members_raw,
+            &mut members,
+            &member_index,
+            &quantities,
+            &quantity_index,
+            &pairs,
+            &pair_members,
+            &functions,
+        )?;
+        for function in attached {
+            function_index.insert(function.id.clone(), functions.len() as u32);
+            functions.push(function);
+        }
 
         // 5) 命名与作用域:重名 ⇒ 确定诊断
         self.build_names(&members, &functions, &criteria)?;
@@ -342,7 +381,14 @@ impl<'a> Loader<'a> {
         self.check_function_sets(&functions, &quantity_index, &quantities)?;
         self.check_criterion_sets(&criteria, &quantity_index, &quantities)?;
         let graph = DependencyGraph::build(&functions, &self.names)?;
-        self.check_writers(&functions, &quantities)?;
+        // ★ **接触扩展的写集也算"写者"**：接触结果落成状态量 ⇒ 那些对级量有写者
+        //   （否则装载期会报 NO_WRITER ⇒ 声明了也写不进去）。
+        let contact_writes: Vec<QuantityKey> = settings
+            .contact
+            .as_ref()
+            .map(|spec| spec.writes.clone())
+            .unwrap_or_default();
+        self.check_writers(&functions, &quantities, &contact_writes)?;
         let violations = graph.layer_violations(&functions);
         if let Some((f1, f2, common)) = violations.first() {
             let names: Vec<String> = common
@@ -720,9 +766,14 @@ impl<'a> Loader<'a> {
                     value.get("reads").cloned().unwrap_or(Json::Arr(Vec::new())),
                     "settings/contact/reads",
                 )?;
+                let writes = self.parse_quantity_list(
+                    value.get("writes").cloned().unwrap_or(Json::Arr(Vec::new())),
+                    "settings/contact/writes",
+                )?;
                 Some(ContactSpec {
                     r#impl: implementation,
                     reads,
+                    writes,
                 })
             }
         };
@@ -1066,6 +1117,18 @@ impl<'a> Loader<'a> {
                             "成员变量声明必须是对象",
                         ));
                     }
+                    // ★ **成员变量不许标成输入源**(ADR-0059):变量 = 状态 = 有唯一写者;
+                    //   输入源 = 外部给定的只读量 ⇒ 二者互斥 ⇒ 标错了就当场报错(不静默忽略)。
+                    if decl_raw.get("kind").is_some() {
+                        return Err(definition_error(
+                            "BAD_VALUE",
+                            &format!("{}/kind", where_),
+                            "成员变量不能标成输入源",
+                        )
+                        .with_suggestion(
+                            "输入源是外部给定的只读量(写在属性条目上);成员变量要有唯一写者",
+                        ));
+                    }
                     let (owner, mode, target_id) = self.parse_owner(
                         decl_raw.get("owner"),
                         Some(&mid),
@@ -1152,6 +1215,8 @@ impl<'a> Loader<'a> {
                         members,
                     )?;
                     let source = self.parse_source(decl_raw.get("source"), &where_)?;
+                    // ★ **输入源标注**(ADR-0059):`kind: "input"` ⇒ 外部给定的只读量。
+                    let is_input = parse_attr_kind(decl_raw.get("kind"), &where_)?;
                     let value = decl_raw
                         .get("value")
                         .and_then(Value::from_json)
@@ -1175,6 +1240,9 @@ impl<'a> Loader<'a> {
                     quantities[qid as usize].owners.push(owner);
                     if mode == Mode::Pair {
                         self.register_pair(&mut pairs, &owner, target_id.as_deref(), &where_)?;
+                    }
+                    if is_input {
+                        self.input_sources.insert(key);
                     }
                 }
             }
@@ -1211,6 +1279,8 @@ impl<'a> Loader<'a> {
             self.check_new_instance(&mut seen_owners, key, owner, &where_, members)?;
             let dim = self.parse_dim(item.get("dim"), &format!("{}/dim", where_))?;
             let source = self.parse_source(item.get("source"), &where_)?;
+            // ★ **输入源标注**(ADR-0059):`kind: "input"` ⇒ 外部给定的只读量。
+            let is_input = parse_attr_kind(item.get("kind"), &where_)?;
             let value = item
                 .get("value")
                 .and_then(Value::from_json)
@@ -1234,6 +1304,9 @@ impl<'a> Loader<'a> {
             quantities[qid as usize].owners.push(owner);
             if mode == Mode::Pair {
                 self.register_pair(&mut pairs, &owner, target_id.as_deref(), &where_)?;
+            }
+            if is_input {
+                self.input_sources.insert(key);
             }
         }
 
@@ -2102,12 +2175,20 @@ impl<'a> Loader<'a> {
         &self,
         functions: &[FunctionDecl],
         quantities: &[QuantityDecl],
+        contact_writes: &[QuantityKey],
     ) -> Result<()> {
         let mut writers: HashMap<QuantityKey, Vec<String>> = HashMap::new();
         for function in functions {
             for qkey in &function.writes {
                 writers.entry(*qkey).or_default().push(function.id.clone());
             }
+        }
+        // ★ 接触扩展(`settings.contact`)也是写者 ⇒ 接触结果能落成状态量。
+        for qkey in contact_writes {
+            writers
+                .entry(*qkey)
+                .or_default()
+                .push("settings/contact".to_string());
         }
         let mut ids: Vec<usize> = (0..quantities.len()).collect();
         ids.sort_by_key(|index| (quantities[*index].key.name, quantities[*index].key.mode));
@@ -2195,6 +2276,28 @@ impl<'a> Loader<'a> {
                             self.names.get(qkey.name),
                             qkey.mode.as_str()
                         ),
+                    )
+                    .with_detail(crate::jobj! {
+                        "quantity" => Json::from_str(&format!(
+                            "{}@{}", self.names.get(qkey.name), qkey.mode.as_str()
+                        )),
+                    }));
+                }
+                // ★ **输入源不可被写**(ADR-0059):输入源是**外部给定**的量
+                //   ⇒ 它不是"某个行为写的量" ⇒ 任何行为写它都是错的 ⇒ 装载期必红。
+                //   (落点在 `ATTRIBUTE_WRITE` **之前** ⇒ 输入源报的是**更具体**的码。)
+                if self.input_sources.contains(qkey) {
+                    return Err(definition_error(
+                        "INPUT_SOURCE_WRITE",
+                        &format!("functions/{}/writes", function.id),
+                        format!(
+                            "输入源只读,不能写:{}@{}",
+                            self.names.get(qkey.name),
+                            qkey.mode.as_str()
+                        ),
+                    )
+                    .with_suggestion(
+                        "输入源是外部给定的量;要让它随行为变化,就把它声明成成员变量(有唯一写者)",
                     )
                     .with_detail(crate::jobj! {
                         "quantity" => Json::from_str(&format!(
@@ -2431,9 +2534,770 @@ impl<'a> Loader<'a> {
         }
         Ok(())
     }
+
+    // ==================================================================
+    // 装载期执行挂接(第四层:零件接口 / 类型层)
+    // ==================================================================
+    //
+    // ★ **这一节解决什么**:ADR-0055 的零件接口/类型层原本是**数据 + 机检**
+    //   ⇒「零件声明类型 ⇒ 库条目自动挂上」只是**示意**,零件仍要手写 `functions[]`。
+    //   ⇒ 本节把它变成**装载期真的执行**:成员**声明了类型** ⇒ 查绑定表
+    //   (`crate::interfaces::BINDINGS`,`models/interfaces.json` 的 Rust 孪生)
+    //   ⇒ 按该类型可用的库条目**自动生成函数声明**(作用域 / 谓词 / 读写集
+    //   按「接口需求」填)⇒ 与空间里**手写**的函数**合并**进同一张表。
+    //
+    // ★ **纪律(不可绕过)**:
+    //   - **不改扩展 C ABI / 不改三动作与装载两阶段的既有语义**:
+    //     挂接只是**装载期多生成几条函数声明** ⇒ 运行期调用协议一字未动;
+    //   - **ADR-0057 的两条硬边界照常生效**(挂接**不绕过**):
+    //     写集不相交即可共存 · **写同一个量 ⇒ `DUPLICATE_WRITER` 必红**
+    //     · **成环 ⇒ `DEPENDENCY_CYCLE` 必红**
+    //     ⇒ 因为生成的函数与手写函数**合并进同一张表** ⇒ 依赖图 / 写者唯一
+    //     的既有检查**照常**跑在合并后的表上;
+    //   - **默认不改变任何现有空间的行为**:不写 `type` 的成员**不挂任何东西**;
+    //     空间还可以用 `settings.auto_attach: false` 整个关掉。
+    //
+    // ★ **挂接的判据(缺一即红 —— 不做"静默少挂")**:
+    //   - 类型 id 必须在接口表里(否则 `UNKNOWN_PART_TYPE`);
+    //   - 绑定表里的条目必须在库清单里、且必须是**函数**(否则 `ATTACH_ENTRY_MISSING`);
+    //   - 成员级条目:声明该类型的**每个成员**都必须拥有该条目的全部成员级量
+    //     (否则 `ATTACH_INTERFACE_INCOMPLETE` ⇒ 点名缺哪个量);
+    //   - 对级条目:空间里必须存在**满足接口需求的成员对**
+    //     (否则 `ATTACH_NO_TARGET_PAIR` ⇒ 点名缺哪个量);
+    //   - 与手写函数**写集重叠** ⇒ `DUPLICATE_WRITER`(点名是哪个已有函数)。
+
+    /// 挂接开关的设置键(空间级):`settings.auto_attach`。
+    ///
+    /// * 缺省 ⇒ **开**(但只有**声明了类型**的成员才会挂东西 ⇒ 现有空间不受影响);
+    /// * `false` ⇒ **关**(整个空间不挂接)。
+    pub const AUTO_ATTACH_KEY: &str = "auto_attach";
+
+    /// 自动挂接生成的函数 id 前缀(便于人一眼看出"这条函数是挂接来的")。
+    pub const ATTACH_ID_PREFIX: &str = "attach.";
+
+    /// 挂接给声明类型的成员加的**分组标记**(谓词 `in_group` 用它圈定作用对象)。
+    pub const ATTACH_GROUP_PREFIX: &str = "attach:";
+
+    /// 装载期执行挂接:返回**新生成**的函数声明(手写的不动)。
+    #[allow(clippy::too_many_arguments)]
+    fn attach_functions(
+        &mut self,
+        raw_settings: &Json,
+        members_raw: &[Json],
+        members: &mut Vec<Member>,
+        member_index: &HashMap<String, u32>,
+        quantities: &[QuantityDecl],
+        quantity_index: &HashMap<QuantityKey, u32>,
+        pairs: &HashMap<OwnerKey, String>,
+        pair_members: &[(u32, u32)],
+        hand_written: &[FunctionDecl],
+    ) -> Result<Vec<FunctionDecl>> {
+        // ---- 0) 开关 --------------------------------------------------------
+        let enabled = match raw_settings.get(Loader::AUTO_ATTACH_KEY) {
+            None | Some(Json::Null) => true,
+            Some(Json::Bool(flag)) => *flag,
+            Some(_) => {
+                return Err(definition_error(
+                    "BAD_VALUE",
+                    &format!("settings/{}", Loader::AUTO_ATTACH_KEY),
+                    "auto_attach 必须是布尔值(true / false)",
+                ))
+            }
+        };
+        if !enabled {
+            return Ok(Vec::new());
+        }
+
+        // ---- 1) 收集类型承诺(一个成员可承诺**多个类型**;每个类型可只承诺**部分条目**)--
+        let mut declarations: Vec<TypeDeclaration> = Vec::new();
+        for item in members_raw.iter() {
+            let member_id = match item.get("id").and_then(|v| v.as_str()) {
+                Some(id) => id.to_string(),
+                None => continue,
+            };
+            let promises = match declared_part_types(item, &member_id)? {
+                Some(list) => list,
+                None => continue,
+            };
+            let member = match member_index.get(&member_id) {
+                Some(index) => *index,
+                None => continue,
+            };
+            for promise in promises {
+                let type_id = promise.type_id;
+                if !crate::interfaces::is_known_type(&type_id) {
+                    let mut known: Vec<String> = crate::interfaces::INTERFACES
+                        .iter()
+                        .map(|itf| itf.id.to_string())
+                        .collect();
+                    known.sort();
+                    return Err(definition_error(
+                        "UNKNOWN_PART_TYPE",
+                        &format!("members/{}/type", member_id),
+                        format!("未知的零件类型:{}", type_id),
+                    )
+                    .with_suggestion(format!("类型表只有:{}", known.join(", ")))
+                    .with_detail(crate::jobj! {
+                        "member" => Json::from_str(&member_id),
+                        "type" => Json::from_str(&type_id),
+                        "known" => Json::Arr(known.iter().map(|k| Json::from_str(k)).collect()),
+                    }));
+                }
+                // ★ 承诺的条目必须**属于这个类型**(否则红:不许承诺类型表里没有的条目)
+                if let Some(entries) = &promise.entries {
+                    let known: Vec<String> = crate::interfaces::bindings_for(&type_id)
+                        .iter()
+                        .map(|binding| binding.ref_text())
+                        .collect();
+                    for entry in entries {
+                        if !known.iter().any(|item| item == entry) {
+                            return Err(definition_error(
+                                "ATTACH_ENTRY_UNKNOWN",
+                                &format!("members/{}/type", member_id),
+                                format!(
+                                    "类型 {} 没有绑定条目 {} ⇒ 不能承诺它",
+                                    type_id, entry
+                                ),
+                            )
+                            .with_suggestion(format!(
+                                "类型 {} 可承诺的条目:{}",
+                                type_id,
+                                known.join(", ")
+                            ))
+                            .with_detail(crate::jobj! {
+                                "member" => Json::from_str(&member_id),
+                                "type" => Json::from_str(&type_id),
+                                "entry" => Json::from_str(entry),
+                                "known" => Json::Arr(known.iter().map(|k| Json::from_str(k)).collect()),
+                            }));
+                        }
+                    }
+                }
+                // 同一个成员对同一个类型只承诺一次(重复写不改变语义)
+                if declarations
+                    .iter()
+                    .any(|declaration| declaration.member == member && declaration.type_id == type_id)
+                {
+                    continue;
+                }
+                declarations.push(TypeDeclaration {
+                    member,
+                    member_id: member_id.clone(),
+                    type_id,
+                    entries: promise.entries,
+                });
+            }
+        }
+        if declarations.is_empty() {
+            return Ok(Vec::new());
+        }
+
+        // ---- 2) 按类型分组(声明顺序 ⇒ 报错顺序稳定)------------------------
+        let mut type_order: Vec<String> = Vec::new();
+        for declaration in &declarations {
+            if !type_order.contains(&declaration.type_id) {
+                type_order.push(declaration.type_id.clone());
+            }
+        }
+
+        // ---- 3) 逐类型逐条目生成函数声明 ------------------------------------
+        let mut generated: Vec<FunctionDecl> = Vec::new();
+        for type_id in &type_order {
+            for binding in crate::interfaces::bindings_for(type_id) {
+                // ★ **承诺了该条目的成员**(ADR-0060):承诺整个类型 ⇒ 全部条目;
+                //   只承诺部分条目 ⇒ 只有列出的条目挂得到。
+                let members_of_type: Vec<u32> = declarations
+                    .iter()
+                    .filter(|declaration| &declaration.type_id == type_id)
+                    .filter(|declaration| match &declaration.entries {
+                        None => true,
+                        Some(entries) => entries.iter().any(|item| item == &binding.ref_text()),
+                    })
+                    .map(|declaration| declaration.member)
+                    .collect();
+                if members_of_type.is_empty() {
+                    // 没人承诺这个条目 ⇒ 不生成函数(不生成"空挂接")
+                    continue;
+                }
+                let entry = match crate::fixtures::library_entry(binding.entry_id, binding.entry_version) {
+                    Some(entry) => entry,
+                    None => {
+                        return Err(definition_error(
+                            "ATTACH_ENTRY_MISSING",
+                            &format!("members/{}/type", type_id),
+                            format!(
+                                "类型 {} 绑定的库条目 {}@{} 不在库清单里",
+                                type_id, binding.entry_id, binding.entry_version
+                            ),
+                        )
+                        .with_detail(crate::jobj! {
+                            "type" => Json::from_str(type_id),
+                            "entry" => Json::from_str(&binding.ref_text()),
+                        }))
+                    }
+                };
+                if entry.kind != crate::ext::SIMSPACE_CALL_FUNCTION {
+                    return Err(definition_error(
+                        "ATTACH_ENTRY_KIND",
+                        &format!("members/{}/type", type_id),
+                        format!(
+                            "类型 {} 绑定的库条目 {}@{} 不是函数(不能挂接)",
+                            type_id, binding.entry_id, binding.entry_version
+                        ),
+                    ));
+                }
+                let function = match entry.scope {
+                    "member" => self.attach_member_function(
+                        type_id,
+                        &entry,
+                        &members_of_type,
+                        members,
+                        quantities,
+                        quantity_index,
+                    )?,
+                    "pair" => self.attach_pair_function(
+                        type_id,
+                        &entry,
+                        &members_of_type,
+                        &declarations,
+                        members,
+                        quantities,
+                        quantity_index,
+                        pairs,
+                        pair_members,
+                    )?,
+                    other => {
+                        return Err(definition_error(
+                            "ATTACH_ENTRY_SCOPE",
+                            &format!("members/{}/type", type_id),
+                            format!(
+                                "类型 {} 绑定的库条目 {}@{} 的作用域是 {},不能挂接(只支持 member / pair)",
+                                type_id, binding.entry_id, binding.entry_version, other
+                            ),
+                        ))
+                    }
+                };
+                // ★ 与**手写**函数写集重叠 ⇒ `DUPLICATE_WRITER`(点名是哪个已有函数)
+                if let Some(conflict) = find_write_conflict(&function, hand_written) {
+                    return Err(definition_error(
+                        "DUPLICATE_WRITER",
+                        &format!("functions/{}", function.id),
+                        format!(
+                            "自动挂接的函数({} · 类型 {})与空间里手写的函数 {} 写同一个量 {}@{}",
+                            function.id,
+                            type_id,
+                            conflict.0,
+                            self.names.get(conflict.1.name),
+                            conflict.1.mode.as_str()
+                        ),
+                    )
+                    .with_suggestion("写者唯一(ADR-0057):要合并贡献请折进一个函数 + 一步延迟")
+                    .with_detail(crate::jobj! {
+                        "attached_function" => Json::from_str(&function.id),
+                        "type" => Json::from_str(type_id),
+                        "handwritten_function" => Json::from_str(conflict.0),
+                        "quantity" => Json::from_str(&format!(
+                            "{}@{}",
+                            self.names.get(conflict.1.name),
+                            conflict.1.mode.as_str()
+                        )),
+                    }));
+                }
+                generated.push(function);
+            }
+        }
+        Ok(generated)
+    }
+
+    /// **成员级**条目 ⇒ 生成一条 member 作用域的函数声明。
+    #[allow(clippy::too_many_arguments)]
+    fn attach_member_function(
+        &mut self,
+        type_id: &str,
+        entry: &crate::fixtures::LibraryEntry,
+        members_of_type: &[u32],
+        members: &mut Vec<Member>,
+        quantities: &[QuantityDecl],
+        quantity_index: &HashMap<QuantityKey, u32>,
+    ) -> Result<FunctionDecl> {
+        let where_ = format!("members/{}/type", type_id);
+        // ---- 读集 / 写集(归属模式来自**类型量表**)---------------------------
+        let reads = self.attach_quantity_list(type_id, entry.reads.unwrap_or(&[]), &where_)?;
+        let writes = self.attach_quantity_list(type_id, entry.writes.unwrap_or(&[]), &where_)?;
+        // ---- 接口需求:声明该类型的每个成员都必须拥有这些量 -----------------
+        for member in members_of_type {
+            for qkey in reads.iter().chain(writes.iter()) {
+                let owner = OwnerKey::member(*member);
+                if !owns_quantity(quantities, quantity_index, *qkey, &owner) {
+                    let text = format!(
+                        "{}@{}",
+                        self.names.get(qkey.name),
+                        qkey.mode.as_str()
+                    );
+                    let member_id = members[*member as usize].id.clone();
+                    return Err(definition_error(
+                        "ATTACH_INTERFACE_INCOMPLETE",
+                        &format!("members/{}/vars", member_id),
+                        format!(
+                            "成员 {} 声明了类型 {},但没有声明量 {} ⇒ 条目 {}@{} 的接口需求不满足",
+                            member_id,
+                            type_id,
+                            text,
+                            entry.id,
+                            entry.version
+                        ),
+                    )
+                    .with_suggestion("补齐该量(成员变量或属性),或去掉这个类型的声明")
+                    .with_detail(crate::jobj! {
+                        "member" => Json::from_str(&member_id),
+                        "type" => Json::from_str(type_id),
+                        "entry" => Json::from_str(&format!("{}@{}", entry.id, entry.version)),
+                        "quantity" => Json::from_str(&text),
+                    }));
+                }
+                // 写集里的量必须是**成员变量**(属性只读)
+                if writes.contains(qkey) {
+                    if let Some(qid) = quantity_index.get(qkey) {
+                        if quantities[*qid as usize].is_attribute {
+                            let text = format!(
+                                "{}@{}",
+                                self.names.get(qkey.name),
+                                qkey.mode.as_str()
+                            );
+                            let member_id = members[*member as usize].id.clone();
+                            return Err(definition_error(
+                                "ATTACH_INTERFACE_INCOMPLETE",
+                                &format!("members/{}/attrs", member_id),
+                                format!(
+                                    "条目 {}@{} 要写 {},但它在成员 {} 上是属性(只读)",
+                                    entry.id, entry.version, text, member_id
+                                ),
+                            ));
+                        }
+                    }
+                }
+            }
+        }
+        // ---- 谓词:只作用在**承诺了该条目**的成员上 -------------------------
+        //   ★ 分组名带**条目 id**(ADR-0060):同一个类型里,承诺不同条目的成员
+        //     必须落进**不同的组** ⇒ 否则"只承诺部分条目"会串味。
+        let group = format!("{}{}.{}", Loader::ATTACH_GROUP_PREFIX, type_id, entry.id);
+        for member in members_of_type {
+            let member_id = members[*member as usize].id.clone();
+            if !members[*member as usize].groups.contains(&group) {
+                members[*member as usize].groups.push(group.clone());
+            }
+            let _ = member_id;
+        }
+        let predicate = crate::jobj! {
+            "op" => Json::from_str("in_group"),
+            "group" => Json::from_str(&group),
+        };
+        let scope_raw = crate::jobj! {
+            "kind" => Json::from_str("member"),
+            "predicate" => predicate,
+        };
+        let scope = self.parse_scope(&scope_raw, &format!("{}/scope", where_))?;
+        self.build_attached_function(type_id, entry, scope, reads, writes, quantity_index)
+    }
+
+    /// **对级**条目 ⇒ 生成一条 pair 作用域的函数声明(作用在满足接口需求的成员对上)。
+    #[allow(clippy::too_many_arguments)]
+    fn attach_pair_function(
+        &mut self,
+        type_id: &str,
+        entry: &crate::fixtures::LibraryEntry,
+        members_of_type: &[u32],
+        declarations: &[TypeDeclaration],
+        members: &mut Vec<Member>,
+        quantities: &[QuantityDecl],
+        quantity_index: &HashMap<QuantityKey, u32>,
+        pairs: &HashMap<OwnerKey, String>,
+        pair_members: &[(u32, u32)],
+    ) -> Result<FunctionDecl> {
+        let where_ = format!("members/{}/type", type_id);
+        let reads = self.attach_quantity_list(type_id, entry.reads.unwrap_or(&[]), &where_)?;
+        let writes = self.attach_quantity_list(type_id, entry.writes.unwrap_or(&[]), &where_)?;
+        // ---- 候选成员对:空间里已声明的成员对(含声明该类型的成员)----------
+        let mut candidates: Vec<OwnerKey> = pairs
+            .keys()
+            .copied()
+            .filter(|owner| owner.mode == Mode::Pair)
+            .collect();
+        candidates.sort_by_key(|owner| {
+            let (a, b) = pair_members[owner.index as usize];
+            (members[a as usize].id.clone(), members[b as usize].id.clone())
+        });
+        let mut qualifying: Vec<OwnerKey> = Vec::new();
+        let mut rejected: Vec<(String, Vec<String>)> = Vec::new();
+        for owner in candidates {
+            let (a, b) = pair_members[owner.index as usize];
+            if !members_of_type.contains(&a) && !members_of_type.contains(&b) {
+                continue; // 这对成员与该类型无关 ⇒ 不是它的作用对象
+            }
+            let mut missing: Vec<String> = Vec::new();
+            for qkey in reads.iter().chain(writes.iter()) {
+                let owned = match qkey.mode {
+                    Mode::Pair => owns_quantity(quantities, quantity_index, *qkey, &owner),
+                    // 对级函数读成员级量 ⇒ **两片布局**(两半各一个槽)⇒ 至少一半拥有即可
+                    Mode::Member => {
+                        owns_quantity(quantities, quantity_index, *qkey, &OwnerKey::member(a))
+                            || owns_quantity(quantities, quantity_index, *qkey, &OwnerKey::member(b))
+                    }
+                };
+                if !owned {
+                    missing.push(format!(
+                        "{}@{}",
+                        self.names.get(qkey.name),
+                        qkey.mode.as_str()
+                    ));
+                }
+            }
+            if missing.is_empty() {
+                qualifying.push(owner);
+            } else {
+                let text = format!(
+                    "{}+{}",
+                    members[a as usize].id, members[b as usize].id
+                );
+                rejected.push((text, missing));
+            }
+        }
+        if qualifying.is_empty() {
+            let mut detail_pairs: Vec<Json> = Vec::new();
+            for (text, missing) in &rejected {
+                detail_pairs.push(crate::jobj! {
+                    "pair" => Json::from_str(text),
+                    "missing" => Json::Arr(missing.iter().map(|m| Json::from_str(m)).collect()),
+                });
+            }
+            let mut owned: Vec<String> = Vec::new();
+            for declaration in declarations {
+                if &declaration.type_id == type_id && members_of_type.contains(&declaration.member) {
+                    owned.push(declaration.member_id.clone());
+                }
+            }
+            return Err(definition_error(
+                "ATTACH_NO_TARGET_PAIR",
+                &where_,
+                format!(
+                    "类型 {} 绑定的对级条目 {}@{} 在空间里**没有满足接口需求的成员对**",
+                    type_id, entry.id, entry.version
+                ),
+            )
+            .with_suggestion("给这对成员声明该条目要的对级量,或去掉这个类型的声明")
+            .with_detail(crate::jobj! {
+                "type" => Json::from_str(type_id),
+                "entry" => Json::from_str(&format!("{}@{}", entry.id, entry.version)),
+                "members" => Json::Arr(owned.iter().map(|m| Json::from_str(m)).collect()),
+                "pairs" => Json::Arr(detail_pairs),
+            }));
+        }
+        // ---- 谓词:「拥有这些对级量」的成员对才是作用对象 --------------------
+        //   (谓词读的量必须在读集里 ⇒ 取该条目的**对级读集**;
+        //    "拥有"用 `ne null` 表达:值非空 ⇒ 成立;不拥有 ⇒ 读不到 ⇒ 跳过。)
+        let mut args: Vec<Json> = Vec::new();
+        for qkey in reads.iter() {
+            if qkey.mode != Mode::Pair {
+                continue;
+            }
+            let read_spec = crate::jobj! {
+                "name" => Json::from_str(self.names.get(qkey.name)),
+                "mode" => Json::from_str("pair"),
+            };
+            args.push(crate::jobj! {
+                "op" => Json::from_str("ne"),
+                "read" => read_spec,
+                "value" => Json::Null,
+            });
+        }
+        let predicate = match args.len() {
+            0 => crate::jobj! { "op" => Json::from_str("always") },
+            1 => args.remove(0),
+            _ => crate::jobj! {
+                "op" => Json::from_str("and"),
+                "args" => Json::Arr(args),
+            },
+        };
+        let scope_raw = crate::jobj! {
+            "kind" => Json::from_str("pair"),
+            "predicate" => predicate,
+        };
+        let scope = self.parse_scope(&scope_raw, &format!("{}/scope", where_))?;
+        let _ = members;
+        self.build_attached_function(type_id, entry, scope, reads, writes, quantity_index)
+    }
+
+    /// 条目的量名列表 ⇒ **类型量表**给出的归属模式(并检查归属自洽)。
+    fn attach_quantity_list(
+        &mut self,
+        type_id: &str,
+        names: &[&str],
+        where_: &str,
+    ) -> Result<Vec<QuantityKey>> {
+        let mut out: Vec<QuantityKey> = Vec::new();
+        for name in names {
+            let scope = match crate::interfaces::quantity_scope(type_id, name) {
+                Some(scope) => scope,
+                None => {
+                    return Err(definition_error(
+                        "ATTACH_INTERFACE_MISMATCH",
+                        where_,
+                        format!("条目要用的量 {} 不在类型 {} 的量表里", name, type_id),
+                    ))
+                }
+            };
+            let mode = Mode::parse(scope).unwrap_or(Mode::Member);
+            let key = QuantityKey {
+                name: self.names.intern(name),
+                mode,
+            };
+            if !out.contains(&key) {
+                out.push(key);
+            }
+        }
+        Ok(out)
+    }
+
+    /// 组装一条**挂接生成**的函数声明。
+    fn build_attached_function(
+        &mut self,
+        type_id: &str,
+        entry: &crate::fixtures::LibraryEntry,
+        scope: Scope,
+        reads: Vec<QuantityKey>,
+        writes: Vec<QuantityKey>,
+        quantity_index: &HashMap<QuantityKey, u32>,
+    ) -> Result<FunctionDecl> {
+        let id = format!(
+            "{}{}.{}",
+            Loader::ATTACH_ID_PREFIX,
+            entry.id,
+            type_id
+        );
+        let read_qids: Vec<u32> = reads
+            .iter()
+            .filter_map(|qkey| quantity_index.get(qkey).copied())
+            .collect();
+        let write_qids: Vec<u32> = writes
+            .iter()
+            .filter_map(|qkey| quantity_index.get(qkey).copied())
+            .collect();
+        Ok(FunctionDecl {
+            id,
+            r#impl: ImplRef {
+                id: entry.id.to_string(),
+                version: entry.version.to_string(),
+                deployment: "inproc".to_string(),
+            },
+            scope,
+            reads,
+            writes,
+            read_qids,
+            write_qids,
+            time_scope: Vec::new(),
+            res: None,
+            step_req: None,
+            failure_policy: "abort".to_string(),
+            params: Json::obj(),
+        })
+    }
+
+}
+
+/// 一条**类型声明**:某个成员声明了某个零件类型。
+struct TypeDeclaration {
+    /// 成员下标。
+    member: u32,
+    /// 成员 id(报错时点名)。
+    member_id: String,
+    /// 类型 id。
+    type_id: String,
+    /// ★ **承诺的条目**(ADR-0060):`None` = 承诺该类型的**全部**条目;
+    /// `Some(list)` = 只承诺**列出的**那些条目(`id@version` 文本)。
+    entries: Option<Vec<String>>,
+}
+
+/// 成员对**某个类型**的承诺(ADR-0060)。
+struct TypePromise {
+    /// 类型 id。
+    type_id: String,
+    /// 承诺的条目(`id@version`);`None` = 该类型的**全部**条目。
+    entries: Option<Vec<String>>,
+}
+
+/// 成员是否**拥有**某个量(归属键 → 量)。
+fn owns_quantity(
+    quantities: &[QuantityDecl],
+    quantity_index: &HashMap<QuantityKey, u32>,
+    qkey: QuantityKey,
+    owner: &OwnerKey,
+) -> bool {
+    match quantity_index.get(&qkey) {
+        Some(qid) => quantities[*qid as usize].owners.contains(owner),
+        None => false,
+    }
+}
+
+/// 两条函数写集是否重叠 ⇒ 返回(已有函数 id, 重叠的量)。
+fn find_write_conflict<'a>(
+    attached: &FunctionDecl,
+    hand_written: &'a [FunctionDecl],
+) -> Option<(&'a str, QuantityKey)> {
+    for function in hand_written {
+        for qkey in &function.writes {
+            if attached.writes.contains(qkey) {
+                return Some((function.id.as_str(), *qkey));
+            }
+        }
+    }
+    None
+}
+
+/// 成员声明的类型(**成员级 `type` 字段**)。
+///
+/// ★ **只认成员级的 `type`** —— **不认 `attrs.type`**:
+///   `attrs` 是**开放的属性命名空间**,仓库里已有成员用它记别的东西
+///   (`apps/telehand/space/telehand.json` 的三个相机成员写的是 `attrs.type = "rgb"`
+///   —— 相机类型,不是零件接口类型)⇒ 占用 `attrs.type` 会**破坏既有空间**。
+///   ⇒ 声明写法:**成员级** `"type": "rotary_axis"`。
+///
+/// ★ 两个写法(成员级 / 属性级)给的是**同一个意思**;都写且不一致 ⇒ 报错(不猜哪个对)。
+/// 成员声明的**类型承诺**(ADR-0060)。
+///
+/// ★ 三种写法(纯增 ⇒ 旧写法逐字不变):
+///
+/// | 写法 | 含义 |
+/// |---|---|
+/// | `"type": "rotary_axis"` | 一个类型 ⇒ 承诺该类型的**全部**条目(旧口径) |
+/// | `"type": ["rotary_axis", "heat_source"]` | **多个类型** ⇒ 承诺集合 = 各类型全部条目的并集(ADR-0057 形态 A 的**声明侧**) |
+/// | `"type": {"rotary_axis": ["gear.rotary_drive"]}` | 类型 + **只承诺列出的条目**(缺口 ⑨ 的补法) |
+///
+/// ⇒ 返回 `None` = 该成员**没声明类型**(⇒ 什么都不挂)。
+fn declared_part_types(item: &Json, member_id: &str) -> Result<Option<Vec<TypePromise>>> {
+    let raw = match item.get("type") {
+        None | Some(Json::Null) => return Ok(None),
+        Some(value) => value,
+    };
+    let where_ = format!("members/{}/type", member_id);
+    match raw {
+        Json::Str(text) => Ok(Some(vec![TypePromise {
+            type_id: text.clone(),
+            entries: None,
+        }])),
+        Json::Arr(items) => {
+            if items.is_empty() {
+                return Err(definition_error(
+                    "BAD_VALUE",
+                    &where_,
+                    "type 数组是空的 ⇒ 要么不写 type,要么至少写一个类型",
+                ));
+            }
+            let mut out: Vec<TypePromise> = Vec::new();
+            for entry in items {
+                let text = match entry.as_str() {
+                    Some(text) => text,
+                    None => {
+                        return Err(definition_error(
+                            "BAD_VALUE",
+                            &where_,
+                            "type 数组的每一项都必须是字符串(类型 id)",
+                        ))
+                    }
+                };
+                out.push(TypePromise {
+                    type_id: text.to_string(),
+                    entries: None,
+                });
+            }
+            Ok(Some(out))
+        }
+        Json::Obj(items) => {
+            let mut out: Vec<TypePromise> = Vec::new();
+            for (type_id, value) in items {
+                let list = match value.as_arr() {
+                    Some(list) => list,
+                    None => {
+                        return Err(definition_error(
+                            "BAD_VALUE",
+                            &where_,
+                            format!(
+                                "type 对象里 {} 的值必须是数组(要承诺的条目 id@version)",
+                                type_id
+                            ),
+                        ))
+                    }
+                };
+                if list.is_empty() {
+                    return Err(definition_error(
+                        "BAD_VALUE",
+                        &where_,
+                        format!(
+                            "type 对象里 {} 的条目列表是空的 ⇒ 要么不声明这个类型,要么至少承诺一个条目",
+                            type_id
+                        ),
+                    ));
+                }
+                let mut entries: Vec<String> = Vec::new();
+                for entry in list {
+                    let text = match entry.as_str() {
+                        Some(text) => text,
+                        None => {
+                            return Err(definition_error(
+                                "BAD_VALUE",
+                                &where_,
+                                format!("type 对象里 {} 的条目引用必须是字符串(id@version)", type_id),
+                            ))
+                        }
+                    };
+                    if !entries.iter().any(|item| item == text) {
+                        entries.push(text.to_string());
+                    }
+                }
+                out.push(TypePromise {
+                    type_id: type_id.clone(),
+                    entries: Some(entries),
+                });
+            }
+            Ok(Some(out))
+        }
+        _ => Err(definition_error(
+            "BAD_VALUE",
+            &where_,
+            "type 必须是字符串(类型 id) / 字符串数组(多个类型) / 对象(类型 → 要承诺的条目)",
+        )),
+    }
 }
 
 // ---- 辅助 -------------------------------------------------------------------
+
+/// ★ **输入源标注**(ADR-0059)—— 属性条目上的**可选** `kind` 字段。
+///
+/// | `kind` | 含义 |
+/// |---|---|
+/// | 不写 | 普通属性(装配/选型常量)—— **旧口径,行为逐字不变** |
+/// | `"input"` | **输入源**:外部给定、**只读**、**不需要写者**、能进读集、不参与依赖图 |
+/// | 其它值 | 报错(`BAD_VALUE`)—— 不静默忽略 |
+///
+/// ⇒ 返回 `true` = 这是**输入源**。
+fn parse_attr_kind(raw: Option<&Json>, where_: &str) -> Result<bool> {
+    let raw = match raw {
+        None | Some(Json::Null) => return Ok(false),
+        Some(value) => value,
+    };
+    let text = raw.as_str().unwrap_or("");
+    if text == INPUT_SOURCE_KIND {
+        return Ok(true);
+    }
+    Err(
+        definition_error("BAD_VALUE", &format!("{}/kind", where_), format!("未知的 kind:{}", text))
+            .with_suggestion(format!(
+                "kind 只能是 {:?}(= 输入源);不写就是普通属性",
+                INPUT_SOURCE_KIND
+            ))
+            .with_detail(crate::jobj! { "kind" => Json::from_str(text) }),
+    )
+}
 
 fn array_of(raw: &Json, key: &str, where_: &str) -> Result<Vec<Json>> {
     match raw.get(key) {
@@ -2628,5 +3492,892 @@ mod tests {
                 .expect_err("坏键必须被拒");
             assert_eq!(err.code, "OVERRIDE_BAD_KEY", "键 {}", key);
         }
+    }
+
+    // ==================================================================
+    // 输入源(ADR-0059)
+    // ==================================================================
+
+    /// 一条**最小空间定义**:一个成员 `m0`(一个变量 `slot`)+ 一个属性 `limit`。
+    ///
+    /// | 参数 | 含义 |
+    /// |---|---|
+    /// | `kind` | 属性条目上的 `kind` 字段(`None` / `"input"` / 其它值) |
+    /// | `writes_limit` | 行为是否**试图写** `limit` |
+    /// | `kind_on_var` | 是否把 `kind` 标在**成员变量**上(标错 ⇒ 必红) |
+    fn input_source_space(
+        kind: Option<&str>,
+        writes_limit: bool,
+        kind_on_var: bool,
+    ) -> Json {
+        let mut attr_items: Vec<(String, Json)> = vec![
+            ("name".to_string(), Json::from_str("limit")),
+            (
+                "owner".to_string(),
+                crate::jobj! { "member" => Json::from_str("m0") },
+            ),
+            ("dim".to_string(), Json::from_str("m")),
+            ("value".to_string(), Json::from_f64(1.0)),
+        ];
+        if let Some(kind) = kind {
+            attr_items.push(("kind".to_string(), Json::from_str(kind)));
+        }
+        attr_items.push((
+            "source".to_string(),
+            crate::jobj! {
+                "id" => Json::from_str("conf.src"),
+                "version" => Json::from_str("1.0"),
+            },
+        ));
+
+        let mut var_items: Vec<(String, Json)> =
+            vec![("dim".to_string(), Json::from_str("m"))];
+        if kind_on_var {
+            var_items.push(("kind".to_string(), Json::from_str(INPUT_SOURCE_KIND)));
+        }
+        var_items.push(("value".to_string(), Json::from_f64(0.0)));
+
+        let mut writes: Vec<Json> = vec![crate::jobj! {
+            "name" => Json::from_str("slot"),
+            "mode" => Json::from_str("member"),
+        }];
+        if writes_limit {
+            writes.push(crate::jobj! {
+                "name" => Json::from_str("limit"),
+                "mode" => Json::from_str("member"),
+            });
+        }
+
+        crate::jobj! {
+            "members" => Json::Arr(vec![crate::jobj! {
+                "id" => Json::from_str("m0"),
+                "pose" => crate::jobj! {
+                    "position" => Json::Arr(vec![
+                        Json::from_f64(0.0), Json::from_f64(0.0), Json::from_f64(0.0)
+                    ]),
+                },
+                "env_accept" => Json::Arr(vec![Json::from_str("inertial")]),
+                "vars" => Json::Obj(vec![(
+                    "slot".to_string(),
+                    Json::Obj(var_items),
+                )]),
+                "attrs" => Json::Obj(vec![(
+                    "label".to_string(),
+                    crate::jobj! {
+                        "dim" => Json::Null,
+                        "value" => Json::from_str("x"),
+                        "source" => crate::jobj! {
+                            "id" => Json::from_str("conf.src"),
+                            "version" => Json::from_str("1.0"),
+                        },
+                    },
+                )]),
+            }]),
+            "functions" => Json::Arr(vec![crate::jobj! {
+                "id" => Json::from_str("setter"),
+                "impl" => crate::jobj! {
+                    "id" => Json::from_str("conf.setter"),
+                    "version" => Json::from_str("1.0"),
+                },
+                "scope" => crate::jobj! {
+                    "kind" => Json::from_str("member"),
+                    "predicate" => crate::jobj! { "op" => Json::from_str("always") },
+                },
+                "reads" => Json::Arr(vec![crate::jobj! {
+                    "name" => Json::from_str("limit"),
+                    "mode" => Json::from_str("member"),
+                }]),
+                "writes" => Json::Arr(writes),
+                "time_scope" => Json::from_str("always"),
+                "failure_policy" => Json::from_str("abort"),
+            }]),
+            "attributes" => Json::Arr(vec![Json::Obj(attr_items)]),
+            "criteria" => Json::Arr(Vec::new()),
+            "settings" => crate::jobj! {
+                "frame" => crate::jobj! {
+                    "name" => Json::from_str("conf_frame"),
+                    "units" => crate::jobj! { "length" => Json::from_str("m") },
+                },
+                "env_assumptions" => Json::Arr(vec![crate::jobj! {
+                    "id" => Json::from_str("inertial"),
+                }]),
+                "step_requests" => Json::Arr(vec![crate::jobj! {
+                    "from" => Json::from_f64(0.0),
+                    "to" => Json::from_f64(1.0),
+                    "max_step" => Json::from_f64(0.1),
+                    "reason" => Json::from_str("调用方"),
+                }]),
+                "budget" => crate::jobj! {
+                    "max_steps" => Json::from_i64(10),
+                    "max_substeps" => Json::from_i64(100),
+                },
+                "record_policy" => crate::jobj! {
+                    "mode" => Json::from_str("full"),
+                    "block_size" => Json::from_i64(8),
+                },
+                "read_ledger" => crate::jobj! { "max_entries" => Json::from_i64(16) },
+                "seed" => Json::from_i64(1),
+                "parallel" => crate::jobj! { "units" => Json::from_i64(1) },
+            },
+        }
+    }
+
+    /// 装载一个定义 ⇒ 期望**失败** ⇒ 给出错误码(`Space` 不实现 `Debug` ⇒ 不能用 `expect_err`)。
+    fn load_error_code(definition: &Json) -> String {
+        let registry = crate::fixtures::make_registry();
+        match load_space(definition, &registry, "test") {
+            Ok(_) => panic!("这条定义本该装载失败"),
+            Err(err) => err.code,
+        }
+    }
+
+    /// ★ **输入源能进读集、不需要写者、不参与依赖图**(ADR-0059)。
+    ///
+    /// 旧口径下"只被读、没被写的量"要么是属性(只读常量)、要么报 `NO_WRITER` ⇒
+    /// **没有"外部给定、不是任何行为算出来的量"这个位置** ⇒ 这就是 M1 的缺口。
+    #[test]
+    fn input_source_is_readable_without_a_writer() {
+        let definition = input_source_space(Some(INPUT_SOURCE_KIND), false, false);
+        let registry = crate::fixtures::make_registry();
+        let space = load_space(&definition, &registry, "test").expect("输入源空间必须能装载");
+        // 读集解析成功 ⇒ 不再报 `UNDECLARED_READ`。
+        let limit = space.names.lookup("limit").expect("量 limit 已声明");
+        let key = QuantityKey {
+            name: limit,
+            mode: Mode::Member,
+        };
+        assert!(
+            space.quantity_index.contains_key(&key),
+            "输入源必须在量的索引里(读集要能引用它)"
+        );
+        // **没有写者**(它不是"某个行为写的量")⇒ 不参与"一个量一个写者"的竞争。
+        assert!(
+            !space.graph.writers.contains_key(&key),
+            "输入源不在依赖图的写者表里 ⇒ 不参与依赖图"
+        );
+        // 值在只读常量的槽里(运行期与属性同形)。
+        let decl = &space.quantities[space.quantity_index[&key] as usize];
+        assert!(decl.is_attribute, "输入源在运行期是只读常量");
+    }
+
+    /// ★ **输入源不可被写**(写了要红)—— 装载期必红,码比属性更具体。
+    #[test]
+    fn writing_an_input_source_is_rejected() {
+        let definition = input_source_space(Some(INPUT_SOURCE_KIND), true, false);
+        let registry = crate::fixtures::make_registry();
+        let code = load_error_code(&definition);
+        assert_eq!(code, "INPUT_SOURCE_WRITE", "码:{}", code);
+    }
+
+    /// **普通属性(没有 `kind`)的行为逐字不变**:写它仍然报 `ATTRIBUTE_WRITE`。
+    #[test]
+    fn writing_a_plain_attribute_still_reports_attribute_write() {
+        let definition = input_source_space(None, true, false);
+        let registry = crate::fixtures::make_registry();
+        let code = load_error_code(&definition);
+        assert_eq!(code, "ATTRIBUTE_WRITE", "码:{}", code);
+    }
+
+    /// 写了 `kind` 但值不认识 ⇒ 报错(不静默忽略)。
+    #[test]
+    fn unknown_kind_is_rejected() {
+        let definition = input_source_space(Some("output"), false, false);
+        let registry = crate::fixtures::make_registry();
+        let code = load_error_code(&definition);
+        assert_eq!(code, "BAD_VALUE", "码:{}", code);
+    }
+
+    /// **成员变量不许标成输入源**(变量 = 状态 = 有唯一写者;输入源 = 只读)。
+    #[test]
+    fn input_kind_on_a_member_variable_is_rejected() {
+        let definition = input_source_space(Some(INPUT_SOURCE_KIND), false, true);
+        let registry = crate::fixtures::make_registry();
+        let code = load_error_code(&definition);
+        assert_eq!(code, "BAD_VALUE", "码:{}", code);
+    }
+
+    /// **不写 `kind` 的属性逐字不变**:普通属性照常能装载。
+    #[test]
+    fn plain_attribute_behaviour_is_unchanged() {
+        let definition = input_source_space(None, false, false);
+        let registry = crate::fixtures::make_registry();
+        let space = load_space(&definition, &registry, "test").expect("普通属性空间必须能装载");
+        assert_eq!(space.quantities.len(), 3, "三个量:slot · label · limit");
+    }
+
+    // ==================================================================
+    // 装载期执行挂接(第四层)
+    // ==================================================================
+
+    /// 仓库里**现有的全部空间定义**(挂接必须对它们**零影响**)。
+    const EXISTING_SPACES: [&str; 8] = [
+        "../apps/coffee-switch-actuator/space/cs-actuator.json",
+        "../apps/lab-thermal/space/lab-thermal.json",
+        "../apps/laser-engraver/space/gear-train-A-mesh.json",
+        "../apps/laser-engraver/space/gear-train-A.json",
+        "../apps/laser-engraver/space/joint-friction-heat.json",
+        "../apps/laser-engraver/space/le-engraver.json",
+        "../apps/laser-engraver/space/le-material-law.json",
+        "../apps/telehand/space/telehand.json",
+    ];
+
+    /// 读一个空间定义文件(仓库根的相对路径)。
+    fn read_space(relative: &str) -> Json {
+        let text = std::fs::read_to_string(relative)
+            .unwrap_or_else(|err| panic!("读不到空间定义 {}:{}", relative, err));
+        crate::json::parse(&text).expect("空间定义必须是合法 JSON")
+    }
+
+    /// 把 `settings.auto_attach` 设成 `false`(**装载期挂接开关**)。
+    fn set_auto_attach(definition: &mut Json, flag: bool) {
+        let mut settings = match definition.get("settings") {
+            Some(value) => value.clone(),
+            None => panic!("空间定义没有 settings 段"),
+        };
+        let items = match settings.as_obj_mut() {
+            Some(items) => items,
+            None => panic!("settings 段必须是对象"),
+        };
+        let mut found = false;
+        for (key, value) in items.iter_mut() {
+            if key == "auto_attach" {
+                *value = Json::Bool(flag);
+                found = true;
+            }
+        }
+        if !found {
+            items.push(("auto_attach".to_string(), Json::Bool(flag)));
+        }
+        definition.set("settings", settings);
+    }
+
+    /// 删掉某个成员的某个属性(测试用)。
+    fn drop_member_attr(definition: &mut Json, member_id: &str, attr: &str) {
+        let members = match definition.get("members") {
+            Some(Json::Arr(items)) => items.clone(),
+            _ => panic!("空间定义没有 members 段"),
+        };
+        let mut out: Vec<Json> = Vec::new();
+        for mut member in members {
+            if member.get("id").and_then(|v| v.as_str()) == Some(member_id) {
+                if let Some(Json::Obj(attrs)) = member.get("attrs").cloned() {
+                    let kept: Vec<(String, Json)> =
+                        attrs.into_iter().filter(|(key, _)| key != attr).collect();
+                    member.set("attrs", Json::Obj(kept));
+                }
+            }
+            out.push(member);
+        }
+        definition.set("members", Json::Arr(out));
+    }
+
+    /// 改某个成员声明的类型(测试用)。
+    fn set_member_type(definition: &mut Json, member_id: &str, type_id: &str) {
+        set_member_type_json(definition, member_id, Json::from_str(type_id));
+    }
+
+    /// 改某个成员声明的类型(测试用):`type_json` 可以是**字符串 / 数组 / 对象**(ADR-0060)。
+    fn set_member_type_json(definition: &mut Json, member_id: &str, type_json: Json) {
+        let members = match definition.get("members") {
+            Some(Json::Arr(items)) => items.clone(),
+            _ => panic!("空间定义没有 members 段"),
+        };
+        let mut out: Vec<Json> = Vec::new();
+        for mut member in members {
+            if member.get("id").and_then(|v| v.as_str()) == Some(member_id) {
+                member.set("type", type_json.clone());
+            }
+            out.push(member);
+        }
+        definition.set("members", Json::Arr(out));
+    }
+
+    /// 造一个**成员变量**条目(测试用)。
+    fn var(dim: &str, value: f64) -> Json {
+        crate::jobj! {
+            "dim" => Json::from_str(dim),
+            "value" => Json::from_f64(value),
+        }
+    }
+
+    /// 造一个**成员属性**条目(测试用;属性只读 ⇒ 输入量用属性)。
+    fn attr(dim: &str, value: f64) -> Json {
+        crate::jobj! {
+            "dim" => Json::from_str(dim),
+            "value" => Json::from_f64(value),
+            "source" => crate::jobj! {
+                "id" => Json::from_str("test.parts"),
+                "version" => Json::from_str("1.0"),
+            },
+        }
+    }
+
+    /// 造一个**挂在成员对上的变量**条目(测试用)。
+    fn var_on_pair(dim: &str, value: f64, pair: &[&str], id: &str) -> Json {
+        crate::jobj! {
+            "owner" => crate::jobj! {
+                "pair" => Json::Arr(pair.iter().map(|m| Json::from_str(m)).collect()),
+                "id" => Json::from_str(id),
+            },
+            "dim" => Json::from_str(dim),
+            "value" => Json::from_f64(value),
+        }
+    }
+
+    /// 造一个**挂在成员对上的属性**条目(测试用;对级输入量用属性)。
+    fn attr_on_pair(dim: &str, value: f64, pair: &[&str], id: &str) -> Json {
+        crate::jobj! {
+            "owner" => crate::jobj! {
+                "pair" => Json::Arr(pair.iter().map(|m| Json::from_str(m)).collect()),
+                "id" => Json::from_str(id),
+            },
+            "dim" => Json::from_str(dim),
+            "value" => Json::from_f64(value),
+            "source" => crate::jobj! {
+                "id" => Json::from_str("test.parts"),
+                "version" => Json::from_str("1.0"),
+            },
+        }
+    }
+
+    /// 造一个**多类型**的最小空间(ADR-0060 测试用):
+    /// 一个成员同时承诺 `rotary_axis` 与 `heat_source`(两个类型的**全部**条目)。
+    fn multi_type_space() -> Json {
+        // ---- 成员级量:rotary_axis(theta/omega)+ heat_source(12 个) ----------
+        // ★ 写者唯一的口径:**被写的量是变量**、**只读的量是属性**。
+        let mut shaft_vars: Vec<(String, Json)> = Vec::new();
+        for (name, dim) in [
+            ("theta", "1"),
+            ("head_temp", "K"),
+            ("beam_power", "W"),
+            ("tilt_x", "1"),
+            ("tilt_y", "1"),
+        ] {
+            shaft_vars.push((name.to_string(), var(dim, 1.0)));
+        }
+        let mut shaft_attrs: Vec<(String, Json)> = Vec::new();
+        for (name, dim) in [
+            ("omega", "s^-1"),
+            ("laser_power", "W"),
+            ("duty", "1"),
+            ("thermal_res", "K/W"),
+            ("thermal_tau", "s"),
+            ("ambient_temp", "K"),
+            ("derate_start", "K"),
+            ("derate_span", "K"),
+            ("tilt_coef", "K^-1"),
+        ] {
+            shaft_attrs.push((name.to_string(), attr(dim, 1.0)));
+        }
+        // ---- 对级量:mech.motor 的 7 个读量(属性)+ 4 个写量(变量)-------------
+        let mut motor_vars: Vec<(String, Json)> = Vec::new();
+        for (name, dim) in [
+            ("motor_torque", "N*m"),
+            ("motor_current", "A"),
+            ("motor_omega_actual", "s^-1"),
+            ("motor_stalled", "1"),
+        ] {
+            motor_vars.push((
+                name.to_string(),
+                var_on_pair(dim, 0.0, &["shaft", "motor_body"], "motor_pair"),
+            ));
+        }
+        let mut motor_attrs: Vec<(String, Json)> = Vec::new();
+        for (name, dim) in [
+            ("motor_omega", "s^-1"),
+            ("motor_voltage", "kg*m^2/(A*s^3)"),
+            ("motor_kv", "kg*m^2/(A*s^2)"),
+            ("motor_r", "kg*m^2/(A^2*s^3)"),
+            ("limit_current", "A"),
+            ("stall_torque", "N*m"),
+            ("gear_ratio", "1"),
+        ] {
+            motor_attrs.push((
+                name.to_string(),
+                attr_on_pair(dim, 1.0, &["shaft", "motor_body"], "motor_pair"),
+            ));
+        }
+        // ---- 成员 ----------------------------------------------------------
+        let shaft = crate::jobj! {
+            "id" => Json::from_str("shaft"),
+            "type" => Json::Arr(vec![Json::from_str("rotary_axis"), Json::from_str("heat_source")]),
+            "pose" => crate::jobj! {
+                "position" => Json::Arr(vec![Json::from_f64(0.0), Json::from_f64(0.0), Json::from_f64(0.0)]),
+            },
+            "vars" => Json::Obj(shaft_vars),
+            "attrs" => Json::Obj(shaft_attrs),
+        };
+        let motor_body = crate::jobj! {
+            "id" => Json::from_str("motor_body"),
+            "pose" => crate::jobj! {
+                "position" => Json::Arr(vec![Json::from_f64(0.1), Json::from_f64(0.0), Json::from_f64(0.0)]),
+            },
+            "vars" => Json::Obj(motor_vars),
+            "attrs" => Json::Obj(motor_attrs),
+        };
+        crate::jobj! {
+            "members" => Json::Arr(vec![shaft, motor_body]),
+            "functions" => Json::Arr(Vec::new()),
+            "attributes" => Json::Arr(Vec::new()),
+            "criteria" => Json::Arr(Vec::new()),
+            "settings" => crate::jobj! {
+                "frame" => crate::jobj! {
+                    "name" => Json::from_str("multi_type"),
+                    "units" => crate::jobj! { "length" => Json::from_str("m") },
+                },
+                "env_assumptions" => Json::Arr(Vec::new()),
+                "step_requests" => Json::Arr(vec![crate::jobj! {
+                    "from" => Json::from_f64(0.0),
+                    "to" => Json::from_f64(1.0),
+                    "max_step" => Json::from_f64(0.1),
+                    "reason" => Json::from_str("多类型挂接测试"),
+                }]),
+                "budget" => crate::jobj! {
+                    "max_steps" => Json::from_i64(10),
+                    "max_substeps" => Json::from_i64(100),
+                },
+                "record_policy" => crate::jobj! {
+                    "mode" => Json::from_str("full"),
+                    "block_size" => Json::from_i64(16),
+                },
+                "read_ledger" => crate::jobj! { "max_entries" => Json::from_i64(32) },
+            },
+        }
+    }
+
+    /// 装载结果的**指纹**(成员 / 分组 / 量 / 函数 / 判据)⇒ **逐字段**可比。
+    fn fingerprint(space: &Space) -> String {
+        let mut out = String::new();
+        for member in &space.members {
+            out.push_str(&format!(
+                "member {} groups={:?} pose={:?}\n",
+                member.id, member.groups, member.pose.position
+            ));
+        }
+        for decl in &space.quantities {
+            out.push_str(&format!(
+                "quantity {}@{} attr={} owners={:?} dim={:?}\n",
+                space.names.get(decl.key.name),
+                decl.key.mode.as_str(),
+                decl.is_attribute,
+                decl.owners,
+                decl.dim_text
+            ));
+        }
+        for function in &space.functions {
+            out.push_str(&format!(
+                "function {} impl={}@{} scope={} reads={:?} writes={:?}\n",
+                function.id,
+                function.r#impl.id,
+                function.r#impl.version,
+                function.scope.kind.as_str(),
+                function
+                    .reads
+                    .iter()
+                    .map(|q| format!("{}@{}", space.names.get(q.name), q.mode.as_str()))
+                    .collect::<Vec<_>>(),
+                function
+                    .writes
+                    .iter()
+                    .map(|q| format!("{}@{}", space.names.get(q.name), q.mode.as_str()))
+                    .collect::<Vec<_>>(),
+            ));
+        }
+        for criterion in &space.criteria {
+            out.push_str(&format!("criterion {}\n", criterion.id));
+        }
+        out
+    }
+
+    /// ★ **现有空间逐字段不变**:挂接开着与**挂接关掉**(`settings.auto_attach: false`)
+    ///   装出来的空间**必须完全一样** ⇒ 挂接对没有类型声明的空间是**空操作**。
+    ///
+    /// ★ 口径:两个空间**都装不上**(预先就坏的)时,断言**错误码与原因也一模一样**
+    ///   ⇒ 挂接没有改变任何东西(既有缺陷照旧,不掩盖也不新增)。
+    #[test]
+    fn existing_spaces_are_byte_for_byte_unchanged_by_the_attach() {
+        let registry = crate::fixtures::make_registry();
+        for path in EXISTING_SPACES {
+            let raw = read_space(path);
+            let mut off = raw.clone();
+            set_auto_attach(&mut off, false);
+            let with_attach = load_space(&raw, &registry, "existing");
+            let without = load_space(&off, &registry, "existing");
+            match (with_attach, without) {
+                (Ok(a), Ok(b)) => {
+                    assert_eq!(
+                        fingerprint(&a),
+                        fingerprint(&b),
+                        "空间 {}:挂接开关改变了装载结果 ⇒ 现有空间的行为变了",
+                        path
+                    );
+                    assert!(
+                        !a.functions
+                            .iter()
+                            .any(|f| f.id.starts_with(Loader::ATTACH_ID_PREFIX)),
+                        "空间 {} 不该有挂接生成的函数(它没声明类型)",
+                        path
+                    );
+                }
+                (Err(a), Err(b)) => {
+                    assert_eq!(a.code, b.code, "空间 {}:挂接改变了装载结果", path);
+                    assert_eq!(a.reason, b.reason, "空间 {}:挂接改变了装载结果", path);
+                }
+                (a, b) => panic!(
+                    "空间 {}:挂接开关改变了装载结果(一成一败):{:?} / {:?}",
+                    path,
+                    a.err().map(|e| e.code),
+                    b.err().map(|e| e.code)
+                ),
+            }
+        }
+    }
+
+    /// ★ **样例空间**:只声明了类型 ⇒ 装载后**自动**挂上 `gear.rotary_drive` 与 `mech.motor`。
+    #[test]
+    fn the_sample_space_gets_its_physics_attached() {
+        let registry = crate::fixtures::make_registry();
+        let raw = read_space("../apps/laser-engraver/demos/auto-attach-axis.json");
+        let space = load_space(&raw, &registry, "auto-attach-axis")
+            .expect("样例空间必须能装载");
+        let ids: Vec<&str> = space.functions.iter().map(|f| f.id.as_str()).collect();
+        assert!(
+            ids.contains(&"attach.gear.rotary_drive.rotary_axis"),
+            "应当挂上 gear.rotary_drive,实得 {:?}",
+            ids
+        );
+        assert!(
+            ids.contains(&"attach.mech.motor.rotary_axis"),
+            "应当挂上 mech.motor,实得 {:?}",
+            ids
+        );
+        assert_eq!(space.functions.len(), 2, "样例空间只有两条挂接函数");
+        // 成员级那条:读 theta/omega,写 theta
+        let drive = space
+            .function("attach.gear.rotary_drive.rotary_axis")
+            .expect("挂接的驱动函数");
+        assert_eq!(drive.scope.kind, Mode::Member);
+        let reads: Vec<String> = drive
+            .reads
+            .iter()
+            .map(|q| space.quantity_text(q))
+            .collect();
+        let writes: Vec<String> = drive
+            .writes
+            .iter()
+            .map(|q| space.quantity_text(q))
+            .collect();
+        assert_eq!(reads, vec!["theta@member".to_string(), "omega@member".to_string()]);
+        assert_eq!(writes, vec!["theta@member".to_string()]);
+        // 对级那条:读 7 个电机量,写 4 个电机量
+        let motor = space
+            .function("attach.mech.motor.rotary_axis")
+            .expect("挂接的电机函数");
+        assert_eq!(motor.scope.kind, Mode::Pair);
+        assert_eq!(motor.reads.len(), 7);
+        assert_eq!(motor.writes.len(), 4);
+        // 承诺了条目的成员被加进了**挂接分组**(谓词靠它圈定作用对象)
+        // ★ 分组名带**条目 id**(ADR-0060):承诺不同条目的成员落进不同的组。
+        let spindle = space
+            .member_index
+            .get("spindle")
+            .map(|index| &space.members[*index as usize])
+            .expect("spindle 成员");
+        assert!(
+            spindle
+                .groups
+                .iter()
+                .any(|g| g == "attach:rotary_axis.gear.rotary_drive"),
+            "承诺了 gear.rotary_drive 的成员应当被加进对应挂接分组,实得 {:?}",
+            spindle.groups
+        );
+    }
+
+    /// 造一个**只含一个成员**的最小空间(ADR-0060 测试用):
+    /// 成员的 `type` 由调用方给,成员级量由 `vars` 给(名字 + 量纲)。
+    fn minimal_space_with_type(type_json: Json, vars: &[(&str, &str)], attrs: &[(&str, &str)]) -> Json {
+        let mut items: Vec<(String, Json)> = Vec::new();
+        for (name, dim) in vars {
+            items.push((name.to_string(), var(dim, 0.0)));
+        }
+        let mut attr_items: Vec<(String, Json)> = Vec::new();
+        for (name, dim) in attrs {
+            attr_items.push((name.to_string(), attr(dim, 1.0)));
+        }
+        let member = crate::jobj! {
+            "id" => Json::from_str("shaft"),
+            "type" => type_json,
+            "pose" => crate::jobj! {
+                "position" => Json::Arr(vec![Json::from_f64(0.0), Json::from_f64(0.0), Json::from_f64(0.0)]),
+            },
+            "vars" => Json::Obj(items),
+            "attrs" => Json::Obj(attr_items),
+        };
+        crate::jobj! {
+            "members" => Json::Arr(vec![member]),
+            "functions" => Json::Arr(Vec::new()),
+            "attributes" => Json::Arr(Vec::new()),
+            "criteria" => Json::Arr(Vec::new()),
+            "settings" => crate::jobj! {
+                "env_assumptions" => Json::Arr(Vec::new()),
+                "step_requests" => Json::Arr(Vec::new()),
+                "budget" => crate::jobj! { "max_steps" => Json::from_i64(1) },
+                "record_policy" => crate::jobj! {
+                    "mode" => Json::from_str("full"),
+                    "block_size" => Json::from_i64(16),
+                },
+                "read_ledger" => crate::jobj! { "max_entries" => Json::from_i64(8) },
+            },
+        }
+    }
+
+    /// ★ **多类型声明**(ADR-0060):一个成员可以同时承诺**多个类型**。
+    ///
+    /// ★ 口径:承诺集合 = 各类型**全部**条目的并集 ⇒ 每个类型各自挂自己的函数;
+    ///   "写者唯一""依赖无环"等既有检查照常跑在合并后的表上。
+    #[test]
+    fn a_member_can_declare_several_types() {
+        let registry = crate::fixtures::make_registry();
+        let raw = multi_type_space();
+        let space =
+            load_space(&raw, &registry, "multi-type").expect("多类型空间必须能装载");
+        let ids: Vec<&str> = space.functions.iter().map(|f| f.id.as_str()).collect();
+        for expected in [
+            "attach.gear.rotary_drive.rotary_axis",
+            "attach.mech.motor.rotary_axis",
+            "attach.le.laser_heat.heat_source",
+            "attach.le.gantry_tilt.heat_source",
+        ] {
+            assert!(
+                ids.contains(&expected),
+                "应当挂上 {},实得 {:?}",
+                expected,
+                ids
+            );
+        }
+    }
+
+    /// ★ **只承诺部分条目**(ADR-0060 · 缺口 ⑨ 的补法):
+    ///   `{"rotary_axis": ["gear.rotary_drive@1.0"]}` ⇒ 只挂那一条;
+    ///   同类型的其它条目(mech.motor)**不挂**,**也不要求**它的接口量
+    ///   (本空间压根没有电机量,却装得上 ⇒ 证明"没承诺 = 不要")。
+    #[test]
+    fn a_member_can_promise_only_some_entries() {
+        let registry = crate::fixtures::make_registry();
+        let raw = minimal_space_with_type(
+            crate::jobj! {
+                "rotary_axis" => Json::Arr(vec![Json::from_str("gear.rotary_drive@1.0")]),
+            },
+            &[("theta", "1")],
+            &[("omega", "s^-1")],
+        );
+        let space =
+            load_space(&raw, &registry, "subset").expect("只承诺一条的空间必须能装载");
+        let ids: Vec<&str> = space.functions.iter().map(|f| f.id.as_str()).collect();
+        assert!(
+            ids.contains(&"attach.gear.rotary_drive.rotary_axis"),
+            "承诺的那一条应当被挂上,实得 {:?}",
+            ids
+        );
+        assert!(
+            !ids.contains(&"attach.mech.motor.rotary_axis"),
+            "没承诺的条目不该被挂上,实得 {:?}",
+            ids
+        );
+    }
+
+    /// ★ **承诺类型表里没有的条目 ⇒ 红**(`ATTACH_ENTRY_UNKNOWN`)。
+    #[test]
+    fn an_entry_outside_the_type_is_red() {
+        let registry = crate::fixtures::make_registry();
+        let raw = minimal_space_with_type(
+            crate::jobj! {
+                "rotary_axis" => Json::Arr(vec![Json::from_str("contact.stiffness@1.0")]),
+            },
+            &[("theta", "1")],
+            &[("omega", "s^-1")],
+        );
+        let err = match load_space(&raw, &registry, "subset-bad") {
+            Ok(_) => panic!("承诺了不属于该类型的条目 ⇒ 应当报红"),
+            Err(err) => err,
+        };
+        assert_eq!(err.code, "ATTACH_ENTRY_UNKNOWN", "实得 {}", err.code);
+    }
+
+    /// ★ **空的承诺列表 ⇒ 红**(`BAD_VALUE`):要么不声明这个类型,要么至少承诺一条。
+    #[test]
+    fn an_empty_promise_list_is_red() {
+        let registry = crate::fixtures::make_registry();
+        let raw = minimal_space_with_type(
+            crate::jobj! {
+                "rotary_axis" => Json::Arr(Vec::new()),
+            },
+            &[("theta", "1")],
+            &[("omega", "s^-1")],
+        );
+        let err = match load_space(&raw, &registry, "subset-empty") {
+            Ok(_) => panic!("空的承诺列表 ⇒ 应当报红"),
+            Err(err) => err,
+        };
+        assert_eq!(err.code, "BAD_VALUE", "实得 {}", err.code);
+    }
+
+    /// ★ **空的类型数组 ⇒ 红**(`BAD_VALUE`):要么不写 `type`,要么至少写一个类型
+    ///   (不许"写了个空数组却什么都没挂"——那是静默少挂)。
+    #[test]
+    fn an_empty_type_array_is_red() {
+        let registry = crate::fixtures::make_registry();
+        let raw = minimal_space_with_type(
+            Json::Arr(Vec::new()),
+            &[("theta", "1")],
+            &[("omega", "s^-1")],
+        );
+        let err = match load_space(&raw, &registry, "empty-types") {
+            Ok(_) => panic!("空的类型数组 ⇒ 应当报红"),
+            Err(err) => err,
+        };
+        assert_eq!(err.code, "BAD_VALUE", "实得 {}", err.code);
+    }
+
+    /// ★ **关掉挂接** ⇒ 不再生成任何挂接函数。
+    ///
+    /// ★ 口径:样例空间里的成员变量(theta 等)**本来就靠挂接来的函数写**
+    ///   ⇒ 关掉挂接后它**装不上**(NO_WRITER)—— 那正说明"挂接没发生"。
+    ///   ⇒ 这里另用一条**最小空间**(声明了类型但没有成员变量):
+    ///   开着 ⇒ 报 `ATTACH_INTERFACE_INCOMPLETE`(接口需求不满足);
+    ///   关着 ⇒ 装得上且**一条函数都没有** ⇒ 开关真的关掉了挂接。
+    #[test]
+    fn auto_attach_can_be_switched_off() {
+        let registry = crate::fixtures::make_registry();
+        let raw = read_space("../apps/laser-engraver/demos/auto-attach-axis.json");
+        let mut off = raw.clone();
+        set_auto_attach(&mut off, false);
+        let err = match load_space(&off, &registry, "auto-attach-axis") {
+            Ok(_) => panic!("关掉挂接后样例空间不该装得上(它的变量靠挂接来的函数写)"),
+            Err(err) => err,
+        };
+        assert_eq!(
+            err.code, "NO_WRITER",
+            "关掉挂接 ⇒ 报'没有写者'(说明挂接没发生),实得 {}",
+            err.code
+        );
+        // 最小空间:声明了类型、但没有成员变量
+        let minimal = crate::json::parse(
+            r#"{
+              "members": [
+                {"id": "spindle", "type": "rotary_axis",
+                 "pose": {"position": [0.0, 0.0, 0.0]}}
+              ],
+              "functions": [],
+              "attributes": [],
+              "criteria": [],
+              "settings": {
+                "env_assumptions": [],
+                "step_requests": [],
+                "budget": {"max_steps": 1},
+                "record_policy": {"mode": "full", "block_size": 16},
+                "read_ledger": {"max_entries": 8}
+              }
+            }"#,
+        )
+        .expect("最小空间是合法 JSON");
+        // 开着 ⇒ 接口需求不满足 ⇒ 红
+        let err = match load_space(&minimal, &registry, "minimal") {
+            Ok(_) => panic!("开着挂接时,接口需求不满足必须报红"),
+            Err(err) => err,
+        };
+        assert_eq!(err.code, "ATTACH_INTERFACE_INCOMPLETE", "码:{}", err.code);
+        // 关着 ⇒ 装得上,且一条函数都没有
+        let mut minimal_off = minimal;
+        set_auto_attach(&mut minimal_off, false);
+        let space = load_space(&minimal_off, &registry, "minimal").expect("关掉挂接后应当装得上");
+        assert!(
+            space.functions.is_empty(),
+            "关掉挂接 ⇒ 一条函数都不该有,实得 {:?}",
+            space.functions.iter().map(|f| &f.id).collect::<Vec<_>>()
+        );
+    }
+
+    /// ★ **冲突必红**:类型声明挂上来的函数与**手写**函数写同一个量 ⇒ `DUPLICATE_WRITER`
+    ///   (点名是哪个已有函数)。
+    #[test]
+    fn attach_conflicting_with_a_handwritten_function_is_red() {
+        let registry = crate::fixtures::make_registry();
+        let mut raw = read_space("../apps/laser-engraver/demos/auto-attach-axis.json");
+        // 手写一条也写 theta@member 的函数 ⇒ 与挂接的 gear.rotary_drive 撞车
+        let mut functions = match raw.get("functions") {
+            Some(Json::Arr(items)) => items.clone(),
+            _ => Vec::new(),
+        };
+        {
+            let items = &mut functions;
+            let manual = crate::jobj! {
+                "id" => Json::from_str("manual_drive"),
+                "impl" => crate::jobj! {
+                    "id" => Json::from_str("gear.rotary_drive"),
+                    "version" => Json::from_str("1.0"),
+                },
+                "scope" => crate::jobj! { "kind" => Json::from_str("member") },
+                "reads" => Json::Arr(vec![
+                    crate::jobj! { "name" => Json::from_str("theta"), "mode" => Json::from_str("member") },
+                ]),
+                "writes" => Json::Arr(vec![
+                    crate::jobj! { "name" => Json::from_str("theta"), "mode" => Json::from_str("member") },
+                ]),
+            };
+            items.push(manual);
+        }
+        raw.set("functions", Json::Arr(functions));
+        let err = match load_space(&raw, &registry, "auto-attach-axis") {
+            Ok(_) => panic!("写集重叠必须报红"),
+            Err(err) => err,
+        };
+        assert_eq!(err.code, "DUPLICATE_WRITER", "码:{}", err.code);
+        assert!(
+            err.reason.contains("manual_drive"),
+            "必须点名是哪个已有函数,实得:{}",
+            err.reason
+        );
+        assert!(
+            err.reason.contains("attach.gear.rotary_drive.rotary_axis"),
+            "必须点名是挂接来的函数,实得:{}",
+            err.reason
+        );
+    }
+
+    /// ★ **接口需求不满足必红**:声明了类型却没声明该条目要的量 ⇒ `ATTACH_INTERFACE_INCOMPLETE`。
+    #[test]
+    fn incomplete_interface_is_red() {
+        let registry = crate::fixtures::make_registry();
+        let mut raw = read_space("../apps/laser-engraver/demos/auto-attach-axis.json");
+        // 把 spindle 的 omega 属性删掉 ⇒ gear.rotary_drive 的接口需求不满足
+        drop_member_attr(&mut raw, "spindle", "omega");
+        let err = match load_space(&raw, &registry, "auto-attach-axis") {
+            Ok(_) => panic!("接口需求不满足必须报红"),
+            Err(err) => err,
+        };
+        assert_eq!(
+            err.code, "ATTACH_INTERFACE_INCOMPLETE",
+            "码:{} · 原因:{}",
+            err.code, err.reason
+        );
+        assert!(
+            err.reason.contains("omega"),
+            "必须点名缺哪个量,实得:{}",
+            err.reason
+        );
+    }
+
+    /// ★ **未知类型必红**:声明了接口表里没有的类型 ⇒ `UNKNOWN_PART_TYPE`。
+    #[test]
+    fn unknown_part_type_is_red() {
+        let registry = crate::fixtures::make_registry();
+        let mut raw = read_space("../apps/laser-engraver/demos/auto-attach-axis.json");
+        set_member_type(&mut raw, "spindle", "no_such_type");
+        let err = match load_space(&raw, &registry, "auto-attach-axis") {
+            Ok(_) => panic!("未知类型必须报红"),
+            Err(err) => err,
+        };
+        assert_eq!(err.code, "UNKNOWN_PART_TYPE", "码:{}", err.code);
     }
 }

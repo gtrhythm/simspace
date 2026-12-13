@@ -143,6 +143,20 @@ pub struct Resolver {
     pub write_text: Vec<*const *const c_char>,
     pub write_text_len: Vec<usize>,
     pub write_mask: u64,
+    /// ★ **读侧对账掩码**(ADR-0061):第 i 位 = 第 i 条**声明读**被消费过。
+    ///
+    /// 由 `simspace_ctx_read_value` / `simspace_ctx_read_text` 置位 ⇒
+    /// 扩展**只能**经 ctx API 取数 ⇒ 内核**必然**看得见它读了什么。
+    /// ⇒ 与 `write_mask` 对称:**声明读 X 必须真读 X**。
+    ///
+    /// ★ 这是**内核侧 Rust 结构**(由 `SimspaceCallCtx.resolver` 指向)⇒
+    ///   **扩展 C ABI 一字未改**。
+    pub read_mask: u64,
+    /// ★ **读侧「解析位」掩码**(ADR-0061):第 i 位 = 第 i 条声明读**被解析过槽**。
+    ///
+    /// ⇒ "用到"= **取过值**(read_mask) **或** **解析过槽**(resolve_mask)——
+    ///   后者让**条件读**(只在某个分支里取值)不算"声明了没用"。
+    pub resolve_mask: u64,
     /// 每个目标的**第一个**成员(C 字符串)
     pub member_a: *const CString,
     /// 每个目标的**第二个**成员(C 字符串;成员级作用域为空)
@@ -167,6 +181,8 @@ impl Resolver {
             write_text: Vec::new(),
             write_text_len: Vec::new(),
             write_mask: 0,
+            read_mask: 0,
+            resolve_mask: 0,
             member_a: std::ptr::null(),
             member_b: std::ptr::null(),
             target_count: 0,
@@ -513,6 +529,8 @@ pub unsafe extern "C" fn simspace_ctx_read_value(
     if target_index as usize >= resolver.read_num_len[read_index as usize] {
         return SIMSPACE_ERR_NO_WINDOW_DATA;
     }
+    // ★ 读侧对账(ADR-0061):这一条**声明读**被消费了 ⇒ 置位。
+    resolver.read_mask |= 1u64 << read_index;
     *out = *resolver.read_num[read_index as usize].add(target_index as usize);
     SIMSPACE_OK
 }
@@ -540,6 +558,9 @@ pub unsafe extern "C" fn simspace_ctx_read_text(
     if target_index as usize >= resolver.read_text_len[read_index as usize] {
         return SIMSPACE_ERR_NO_WINDOW_DATA;
     }
+    // ★ 读侧对账(ADR-0061):**即使该位置"没有值"也算已消费** ——
+    //   扩展已经就这个读槽做了分支判断(ADR-0044「缺席 ≠ 空串」)⇒ 它**用上了**这个读。
+    resolver.read_mask |= 1u64 << read_index;
     let ptr = *resolver.read_text[read_index as usize].add(target_index as usize);
     if ptr.is_null() {
         // 该位置**没有值** ⇒ "读不到"(不是空串)
@@ -674,13 +695,24 @@ impl<'a> ExtView<'a> {
     }
 
     /// 找读槽的下标(按名字)—— **不分配**。
+    ///
+    /// ★ **读侧对账**(ADR-0061):找到 ⇒ 置「**解析位**」——
+    ///   扩展**声明了要用**这个量(哪怕取值在分支里)⇒ 算"用到"。
+    ///   这让**条件读**不会被误判成"声明了没用"(见 ADR-0061 后果 ②)。
     pub fn find_read(&self, name: &str) -> Option<usize> {
-        (0..self.read_count()).find(|i| {
+        let found = (0..self.read_count()).find(|i| {
             unsafe {
                 let item = &*self.ctx.reads.add(*i);
                 c_ptr_eq(item.name, name)
             }
-        })
+        });
+        if let Some(index) = found {
+            // ★ 解析位:这是**内核侧**状态 ⇒ 不改 C ABI。
+            if let Some(resolver) = unsafe { resolver_of(self.ctx) } {
+                resolver.resolve_mask |= 1u64 << index;
+            }
+        }
+        found
     }
 
     /// 找写槽的下标(按名字)—— **不分配**。
@@ -890,6 +922,10 @@ pub struct CallResult {
     pub status: i32,
     pub result: Option<Json>,
     pub write_mask: u64,
+    /// ★ **读侧对账掩码**(ADR-0061):第 i 位 = 第 i 条声明读**被取过值**。
+    pub read_mask: u64,
+    /// ★ **读侧「解析位」掩码**(ADR-0061):第 i 位 = 第 i 条声明读**被解析过槽**。
+    pub resolve_mask: u64,
     pub message: Option<String>,
     /// 扩展给出的结构化错误(可选)
     pub error: Option<Json>,
@@ -1335,6 +1371,8 @@ fn gather(state: &StateStore, plan: &SlotPlan, slot: &mut SlotData) {
 /// 调用一次扩展(内核侧)。返回 `(状态码, 结果 JSON, 写掩码)`。
 pub fn invoke(registration: &Registration, call: &mut PreparedCall) -> CallResult {
     call.resolver.write_mask = 0;
+    call.resolver.read_mask = 0;
+    call.resolver.resolve_mask = 0;
     let mut outcome = SimspaceOutcome::default();
     let resolver_ptr: *mut Resolver = &mut call.resolver;
     let ctx = SimspaceCallCtx {
@@ -1399,12 +1437,19 @@ pub fn invoke(registration: &Registration, call: &mut PreparedCall) -> CallResul
         }
     };
     let write_mask = unsafe { (*resolver_ptr).write_mask } | outcome.write_mask;
+    // ★ **读侧对账**(ADR-0061):读**只能**经 ctx API ⇒ 内核**必然**看得见。
+    //   ⇒ 与写侧对称:声明读集 − 实际消费集 = 未消费集(运行期由 `runtime.rs` 对账)。
+    let read_mask = unsafe { (*resolver_ptr).read_mask };
+    // ★ 「解析位」:扩展**找过**这个读槽 ⇒ 算"声明了要用"(条件读不算空头支票)。
+    let resolve_mask = unsafe { (*resolver_ptr).resolve_mask };
 
     CallResult {
         status,
         result: result.0,
         result_parse_error: result.1,
         write_mask,
+        read_mask,
+        resolve_mask,
         message,
         error,
     }

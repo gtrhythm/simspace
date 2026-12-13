@@ -1,0 +1,398 @@
+{
+ "schema": "simspace-fastener-decision/1.0",
+ "app": "lab-thermal",
+ "note": "★ 本表**不含任何编造的紧固件**：候选池只列目录里确实存在的条目;每条连接列出必须由工程决定的项与连接级核算还缺的数据。",
+ "pool": [
+  {
+   "id": "heatset-insert-m3",
+   "name": "M3 热熔螺母(黄铜/不锈钢)",
+   "catalog_file": "parts-standard.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M3×0.5",
+    "length_mm": 4
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "嵌件/螺母"
+  },
+  {
+   "id": "heatset-nut-m3",
+   "name": "热熔铜螺母 M3×0.5 长 4 mm",
+   "catalog_file": "parts-standard.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M3x0.5",
+    "length_mm": 4.0,
+    "material": "黄铜"
+   },
+   "source": "2026-11-23 · 通用件",
+   "kind": "嵌件/螺母"
+  },
+  {
+   "id": "screw-m2x6",
+   "name": "十字盘头螺钉 M2×6(不锈钢)",
+   "catalog_file": "parts-standard.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M2×0.4",
+    "length_mm": 6
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "标准件"
+  },
+  {
+   "id": "screw-m3-m4-set",
+   "name": "内六角螺钉套件 M3/M4/M2 不锈钢",
+   "catalog_file": "parts-standard.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "material": "不锈钢 A2-70"
+   },
+   "source": "2026-11-23 · 通用件",
+   "kind": "套件(规格待选)"
+  },
+  {
+   "id": "screw-m3x10",
+   "name": "十字盘头螺钉 M3×10(不锈钢)",
+   "catalog_file": "parts-standard.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M3×0.5",
+    "length_mm": 10,
+    "material": "304 不锈钢",
+    "grade": "A2-70"
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "标准件"
+  },
+  {
+   "id": "screw-m4x12",
+   "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+   "catalog_file": "parts-standard.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M4×0.7",
+    "length_mm": 12
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "标准件"
+  }
+ ],
+ "pool_count": 6,
+ "edges": [
+  {
+   "parent": "rack_01",
+   "child": "camera",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "camera",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "chiller_01",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "chiller",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_01",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "dev_01_box",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_02",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "dev_02_box",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_03",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "dev_03_box",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_04",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "dev_04_box",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "exhaust_fan_01",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "exhaust_fan",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "fan_01",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "fan",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "heater_01",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "heater",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "rack_01",
+   "child": "power_01",
+   "parent_material": "6063-T5 铝型材 + 3 mm 铝板",
+   "child_material": "整机/模块(复合;厂商规格为准)",
+   "parent_part": "rack",
+   "child_part": "power",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "dev_01",
+   "child": "sensor_01",
+   "parent_material": "整机/模块(复合;厂商规格为准)",
+   "child_material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "parent_part": "dev_01_box",
+   "child_part": "sensor_01_probe",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "dev_02",
+   "child": "sensor_02",
+   "parent_material": "整机/模块(复合;厂商规格为准)",
+   "child_material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "parent_part": "dev_02_box",
+   "child_part": "sensor_02_probe",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "dev_03",
+   "child": "sensor_03",
+   "parent_material": "整机/模块(复合;厂商规格为准)",
+   "child_material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "parent_part": "dev_03_box",
+   "child_part": "sensor_03_probe",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "dev_04",
+   "child": "sensor_04",
+   "parent_material": "整机/模块(复合;厂商规格为准)",
+   "child_material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "parent_part": "dev_04_box",
+   "child_part": "sensor_04_probe",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  }
+ ],
+ "counts": {
+  "edges_total": 14,
+  "declared": 0,
+  "to_decide": 14,
+  "pool_available": 6
+ }
+}

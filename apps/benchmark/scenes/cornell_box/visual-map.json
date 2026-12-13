@@ -1,0 +1,254 @@
+{
+ "map_version": "1.0",
+ "note": "★ **G8 标准测试场景的视觉映射表**(程序化生成 · CC0-1.0)。约定与 `apps/laser-engraver/catalog/visual-map.json` 一致:(1) size 单位米(length);(2) offset 的含义由 anchor 决定(这里一律 center);(3) color 是 sRGB 0–1(渲染器按色彩管理解码成线性反照率);(4) 几何数值来自 `tools/gen_benchmark_scenes.py`;(5) 每个件都是自己成员的本��(kind=own)。",
+ "roles": {
+  "structure": "承载结构",
+  "motion": "运动件",
+  "sensing": "传感器",
+  "target": "靶标/工件",
+  "decorative": "只画,不进物理结论",
+  "support": "支撑物",
+  "light": "面光源(自发光)"
+ },
+ "anchor_convention": {
+  "center": "offset = 件中心相对成员原点的偏移(本表全部用这个)",
+  "base": "offset = 件底面相对成员 z=0 平面的偏移"
+ },
+ "members": [
+  {
+   "member_id": "camera",
+   "own_part": false,
+   "note": "相机是成员,本体不画(它不是几何件)"
+  },
+  {
+   "member_id": "floor",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  },
+  {
+   "member_id": "back_wall",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  },
+  {
+   "member_id": "left_wall",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  },
+  {
+   "member_id": "right_wall",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  },
+  {
+   "member_id": "box_tall",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  },
+  {
+   "member_id": "box_short",
+   "own_part": true,
+   "note": "静态场景:本体就是这一个件"
+  }
+ ],
+ "parts": [
+  {
+   "part_id": "floor",
+   "member_id": "floor",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    1.04,
+    1.04,
+    0.02
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    -0.51
+   ],
+   "color": [
+    0.73,
+    0.73,
+    0.73
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "地面(白)· 顶面 z = -0.5"
+  },
+  {
+   "part_id": "back_wall",
+   "member_id": "back_wall",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    1.04,
+    0.02,
+    1.0
+   ],
+   "offset": [
+    0.0,
+    0.51,
+    0.0
+   ],
+   "color": [
+    0.12,
+    0.45,
+    0.15
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "后墙(绿)· 内面 y = 0.5"
+  },
+  {
+   "part_id": "left_wall",
+   "member_id": "left_wall",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    0.02,
+    1.0,
+    1.0
+   ],
+   "offset": [
+    -0.51,
+    0.0,
+    0.0
+   ],
+   "color": [
+    0.65,
+    0.05,
+    0.05
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "左墙(红)· 内面 x = -0.5"
+  },
+  {
+   "part_id": "right_wall",
+   "member_id": "right_wall",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    0.02,
+    1.0,
+    1.0
+   ],
+   "offset": [
+    0.51,
+    0.0,
+    0.0
+   ],
+   "color": [
+    0.73,
+    0.73,
+    0.73
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "右墙(白)· 内面 x = 0.5"
+  },
+  {
+   "part_id": "box_tall",
+   "member_id": "box_tall",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    0.2,
+    0.2,
+    0.35
+   ],
+   "offset": [
+    -0.2,
+    -0.15,
+    -0.325
+   ],
+   "color": [
+    0.73,
+    0.73,
+    0.73
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "高盒(白)· 坐在地面上"
+  },
+  {
+   "part_id": "box_short",
+   "member_id": "box_short",
+   "kind": "own",
+   "role": "structure",
+   "anchor": "center",
+   "size": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "offset": [
+    0.2,
+    0.15,
+    -0.4
+   ],
+   "color": [
+    0.73,
+    0.73,
+    0.73
+   ],
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "矮盒(白)· 坐在地面上"
+  }
+ ],
+ "variants": {},
+ "dynamics": [],
+ "dynamics_note": "静态场景:没有动力学声明。",
+ "lights": [
+  {
+   "id": "key",
+   "kind": "directional",
+   "direction": [
+    0.25,
+    -0.55,
+    0.8
+   ],
+   "intensity": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "shadow": true,
+   "ortho_scale": 2.0,
+   "depth_bias": 0.0015,
+   "resolution": 2048,
+   "source": {
+    "id": "simspace.benchmark_scenes",
+    "version": "1.0"
+   },
+   "note": "★ 主光(平行光 · 强度 1.0)。**为什么不是天花板面光源**:我们这一侧的路径追踪**主命中点不做 NEE**(直接光归光栅路径)⇒ 面光源会**两边都算**(重复计光)⇒ 平行光没有这个问题。这条偏离经典 Cornell 盒的地方写进等价性表。"
+  }
+ ],
+ "materials": [],
+ "materials_note": "★ 材质走**材质 DSL**(新路径)⇒ 本段留空;旧路径的 `materials[]` 不与新路径混用。",
+ "details": {
+  "note": "本表没有细节层(细节层是**装配件**级的子几何,基准场景不需要)。",
+  "items": []
+ },
+ "scene_note": "Cornell 盒(标准基色 · 单面光源 · 灯在视锥外)—— L2 对拍主场景"
+}

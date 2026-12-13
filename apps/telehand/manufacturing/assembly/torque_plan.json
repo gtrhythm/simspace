@@ -1,0 +1,1772 @@
+{
+ "schema": "simspace-torque-plan/1.0",
+ "app": "telehand",
+ "note": "★ 工程默认档的建议(**待确认**)⇒ 不等于已确认的扭矩;不编型号;catalog_candidates 只引用目录里真实存在的条目",
+ "catalog_fasteners": [
+  {
+   "id": "screw-m3-m4-set",
+   "name": "内六角螺钉套件 M3/M4/M2 不锈钢",
+   "thread": null,
+   "specs": {
+    "material": "不锈钢 A2-70"
+   },
+   "source": "https://s.taobao.com/search?q=%E5%86%85%E5%85%AD%E8%A7%92%E8%9E%8D%E4%B8%9D+%E5%A5%97%E4%BB%B6"
+  },
+  {
+   "id": "heatset-nut-m3",
+   "name": "热熔铜螺母 M3×0.5 长 4 mm",
+   "thread": "M3x0.5",
+   "specs": {
+    "thread": "M3x0.5",
+    "length_mm": 4.0,
+    "material": "黄铜"
+   },
+   "source": "https://s.taobao.com/search?q=%E7%83%AD%E8%9E%8D%E9%93%9C%E8%9E%BA%E6%AF%8D+M3"
+  }
+ ],
+ "rows": [
+  {
+   "parent": "arm_seg_1",
+   "child": "arm_guide_1",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_2",
+   "child": "arm_guide_2",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_3",
+   "child": "arm_guide_3",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_4",
+   "child": "arm_guide_4",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_5",
+   "child": "arm_guide_5",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_1",
+   "child": "arm_joint_1",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_2",
+   "child": "arm_joint_2",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_3",
+   "child": "arm_joint_3",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_4",
+   "child": "arm_joint_4",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "arm_seg_1",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_joint_1",
+   "child": "arm_seg_2",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_joint_2",
+   "child": "arm_seg_3",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_joint_3",
+   "child": "arm_seg_4",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_joint_4",
+   "child": "arm_seg_5",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_1",
+   "child": "arm_tensioner_1",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_2",
+   "child": "arm_tensioner_2",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_3",
+   "child": "arm_tensioner_3",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_4",
+   "child": "arm_tensioner_4",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "arm_seg_5",
+   "child": "arm_tensioner_5",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "assist_motor",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "assist_spring",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "bracket_wrist",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "cable_index",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "cable_middle",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "cable_pinky",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "cable_ring",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "cable_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "camera",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "camera_palm",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "camera_wrist",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "clutch",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "master_shaft_index",
+   "child": "encoder_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "master_shaft_middle",
+   "child": "encoder_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "master_shaft_pinky",
+   "child": "encoder_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "master_shaft_ring",
+   "child": "encoder_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "master_shaft_thumb",
+   "child": "encoder_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "hand_finger_index",
+   "child": "glove_link_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "hand_finger_middle",
+   "child": "glove_link_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "hand_finger_pinky",
+   "child": "glove_link_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "hand_finger_ring",
+   "child": "glove_link_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "hand_finger_thumb",
+   "child": "glove_link_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "hand_finger_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "hand_finger_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "hand_finger_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "hand_finger_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "hand_finger_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "glove_link_index",
+   "child": "master_shaft_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "glove_link_middle",
+   "child": "master_shaft_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "glove_link_pinky",
+   "child": "master_shaft_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "glove_link_ring",
+   "child": "master_shaft_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "glove_link_thumb",
+   "child": "master_shaft_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "object",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_finger_index",
+   "child": "pad_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_finger_middle",
+   "child": "pad_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_finger_pinky",
+   "child": "pad_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_finger_ring",
+   "child": "pad_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_finger_thumb",
+   "child": "pad_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "plate_assist",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "plate_master_back",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "plate_master_palm",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "plate_motor",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "plate_remote_back",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "plate_remote_palm",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_finger_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_finger_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_finger_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_finger_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_finger_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_index",
+   "child": "remote_link_index",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_middle",
+   "child": "remote_link_middle",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_pinky",
+   "child": "remote_link_pinky",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_ring",
+   "child": "remote_link_ring",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_thumb",
+   "child": "remote_link_thumb",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_motor_index",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_motor_middle",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_motor_pinky",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_motor_ring",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "remote_motor_thumb",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_index",
+   "child": "remote_spool_index",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_middle",
+   "child": "remote_spool_middle",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_pinky",
+   "child": "remote_spool_pinky",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_ring",
+   "child": "remote_spool_ring",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "remote_motor_thumb",
+   "child": "remote_spool_thumb",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "primary_candidate": "screw-m3-m4-set",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/y_rail_right",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.42,
+      0.43,
+      0.46
+    ],
+    "base_color_b": [
+      0.33,
+      0.34,
+      0.36
+    ],
+    "metallic": 1.0,
+    "roughness": 0.25,
+    "process": "裸钢",
+    "color_source": "material",
+    "anisotropy": 0.6
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "brushed",
+        "coords": "box",
+        "params": {
+          "density": [
+            15.0,
+            40.0
+          ],
+          "scratch_density": 40
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "y_rail_right"
+  ],
+  "notes": [
+    "Y 直线导轨:磨削过的工作面"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  },
+  "assertions": [
+    {
+      "type": "anisotropy_present",
+      "min": 0.5
+    },
+    {
+      "type": "density",
+      "layer": "base_pattern",
+      "expect": [
+        15.0,
+        40.0
+      ]
+    }
+  ],
+  "residual": {
+    "source": "asset://tex/detail_brushed",
+    "mode": "overlay",
+    "strength": 0.35,
+    "scale": 220.0,
+    "roughness_strength": 0.55,
+    "normal_strength": 0.8
+  }
+}

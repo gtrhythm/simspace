@@ -13,6 +13,7 @@
 pub mod canonical;
 pub mod contact;
 pub mod criteria;
+pub mod cs_v1;
 pub mod definitions;
 pub mod envelope;
 pub mod errors;
@@ -20,6 +21,9 @@ pub mod ext;
 pub mod fixtures;
 pub mod formula;
 pub mod graph;
+pub mod hertz;
+pub mod models;
+pub mod interfaces;
 pub mod json;
 pub mod laser;
 pub mod le_v1;

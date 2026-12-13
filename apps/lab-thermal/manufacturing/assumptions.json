@@ -1,0 +1,60 @@
+{
+ "format": "simspace-delivery-assumptions/1.0",
+ "app": "lab-thermal",
+ "note": "本台账登记**结论所依赖的建模假定** ⇒ 交付报告里的「成立」= **在这些前提下成立**，不是无条件的成立。★ 每条都要带出处；方向未知的**必须**给出兜办法（实测/验收项）。",
+ "direction_legend": {
+  "optimistic": "算出的结论**偏乐观**（真机更差）⇒ 制造方加安全系数即可兜住",
+  "conservative": "算出的结论**偏保守**（真机更好）⇒ 安全侧",
+  "unknown": "★ **方向未知** ⇒ **不能靠安全系数兜** ⇒ 必须实测或加验收项"
+ },
+ "assumptions": [
+  {
+   "id": "A-1",
+   "assumption": "风机/排气机**效率曲线与背压为拟合/未建模**",
+   "value": "拟合曲线",
+   "source": "`apps/lab-thermal/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "排气余量结论"
+   ],
+   "direction": "unknown",
+   "direction_note": "拟合曲线相对真机**可能高估也可能低估** ⇒ 方向判不出来",
+   "action": "★ **验收加「实际排气流量」实测项**"
+  },
+  {
+   "id": "A-2",
+   "assumption": "**安装面导热链未建模**",
+   "value": "mount_thermal_path 未建模",
+   "source": "`apps/lab-thermal/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "温升相关判据"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真实安装面的接触热阻**大于**理想 ⇒ 实际温升更高",
+   "action": "温升按**加装导热垫/压紧**的实装条件加系数"
+  },
+  {
+   "id": "A-3",
+   "assumption": "传感器**贴装接触热阻未建模**",
+   "value": "传感器一致性结论不含接触热阻项",
+   "source": "`apps/lab-thermal/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "传感器一致性"
+   ],
+   "direction": "optimistic",
+   "direction_note": "接触热阻使各传感器读数**更分散** ⇒ 一致性结论偏乐观",
+   "action": "按**实装（带垫片/压紧）**一致性验收"
+  },
+  {
+   "id": "A-4",
+   "assumption": "**流场细节/局部涡流未建模**",
+   "value": "L1 均匀流场",
+   "source": "`apps/lab-thermal/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "流量分布相关判据"
+   ],
+   "direction": "optimistic",
+   "direction_note": "实际流场更不均 ⇒ 局部换热更差",
+   "action": "按**最不利位置**验收"
+  }
+ ]
+}

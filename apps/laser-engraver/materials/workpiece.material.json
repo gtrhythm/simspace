@@ -1,0 +1,54 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/workpiece",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.8,
+      0.68,
+      0.45
+    ],
+    "base_color_b": [
+      0.64,
+      0.52,
+      0.33
+    ],
+    "metallic": 0.0,
+    "roughness": 0.55,
+    "process": "工程塑料",
+    "color_source": "material"
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "wood",
+        "coords": "box",
+        "params": {
+          "density": [
+            12.0,
+            12.0
+          ],
+          "rings_per_cell": 8
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "workpiece"
+  ],
+  "notes": [
+    "工件板材:木板纹(待雕刻的胶合板/木料)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  }
+}

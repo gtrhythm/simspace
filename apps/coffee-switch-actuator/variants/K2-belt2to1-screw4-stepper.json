@@ -1,0 +1,19 @@
+{
+  "mech@member:drive": "screw",
+  "motor_kind@member:drive": "stepper",
+  "gear_ratio@member:drive": 2.0,
+  "lead@member:drive": 0.008,
+  "tau_stall_out@member:drive": 0.62,
+  "rpm_free@member:drive": 200.0,
+  "eta_gear@member:drive": 0.85,
+  "eta_mech@member:drive": 0.4,
+  "stroke@member:drive": 0.03,
+  "spring_k@member:drive": 4000.0,
+  "preload@member:drive": 1.5,
+  "spring_travel_max@member:drive": 0.002,
+  "park_lift@member:drive": 0.001,
+  "i_stall@member:drive": 1.7,
+  "i_free@member:drive": 0.05,
+  "cmd_target@member:drive": 1.0,
+  "_note": "K2:整改试验(未达标)—— 自 K 改 T8×4 丝杠(4mm/转 ⇒ 8mm/电机转):**堵转已消除**(空载 13.3→26.7 mm/s · 到位 2.02→1.01s · flip 成功),但**总动作时间 2.74s 仍 > 1.5s 判据** ⇒ 丝杠家族的问题是固定回位相位,与速度无关 ⇒ 结论见 docs/design/coffee-transmission-decision.md"
+}

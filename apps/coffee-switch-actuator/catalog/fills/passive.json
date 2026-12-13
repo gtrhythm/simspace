@@ -1,0 +1,27 @@
+{
+ "schema": "simspace-catalog-fill/1.0",
+ "app": "coffee-switch-actuator",
+ "class": "passive",
+ "note": "★ 填 defaults 即可整类生效(逐件例外写 items_override);字段空字符串 = 不改。字段含义:material 材料 · material_basis 材料依据 · vendor_model 厂商型号 · unit_price_cny 单价(元) · lead_time_days 交期(天) · alt_source 备选来源 · gauge 检验量具 · print_time_h 打印工时(h)",
+ "fields": [
+  "alt_source",
+  "lead_time_days",
+  "source_url"
+ ],
+ "defaults": {
+  "alt_source": "",
+  "lead_time_days": "",
+  "source_url": ""
+ },
+ "items": [
+  "cap-y-10nf-1kv",
+  "common-mode-choke-act45b-101",
+  "electrolytic-470uf-25v",
+  "ferrite-bead-blm21pg221",
+  "fuse-resettable-1a1",
+  "mlcc-100nf-50v-x7r",
+  "ss54-schottky",
+  "tvs-smaj-5v"
+ ],
+ "items_override": {}
+}

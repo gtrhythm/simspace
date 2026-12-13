@@ -1,0 +1,294 @@
+{
+  "app": "lab-thermal",
+  "device_default": {
+    "catalog_fasteners": [
+      {
+        "catalog_file": "parts-standard.json",
+        "id": "heatset-insert-m3",
+        "kind": "嵌件/螺母",
+        "material": "A2-70 不锈钢",
+        "name": "M3 热熔螺母(黄铜/不锈钢)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 4,
+          "thread": "M3×0.5"
+        }
+      },
+      {
+        "catalog_file": "parts-standard.json",
+        "id": "heatset-nut-m3",
+        "kind": "嵌件/螺母",
+        "material": "A2-70 不锈钢",
+        "name": "热熔铜螺母 M3×0.5 长 4 mm",
+        "source": "2026-11-23 · 通用件",
+        "specs": {
+          "length_mm": 4.0,
+          "material": "黄铜",
+          "thread": "M3x0.5"
+        }
+      },
+      {
+        "catalog_file": "parts-standard.json",
+        "id": "screw-m2x6",
+        "kind": "标准件",
+        "material": "A2-70 不锈钢",
+        "name": "十字盘头螺钉 M2×6(不锈钢)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 6,
+          "thread": "M2×0.4"
+        }
+      },
+      {
+        "catalog_file": "parts-standard.json",
+        "id": "screw-m3-m4-set",
+        "kind": "套件(规格待选)",
+        "material": "A2-70 不锈钢",
+        "name": "内六角螺钉套件 M3/M4/M2 不锈钢",
+        "source": "2026-11-23 · 通用件",
+        "specs": {
+          "material": "不锈钢 A2-70"
+        }
+      },
+      {
+        "catalog_file": "parts-standard.json",
+        "id": "screw-m3x10",
+        "kind": "标准件",
+        "material": "A2-70 不锈钢",
+        "name": "十字盘头螺钉 M3×10(不锈钢)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "grade": "A2-70",
+          "length_mm": 10,
+          "material": "304 不锈钢",
+          "thread": "M3×0.5"
+        }
+      },
+      {
+        "catalog_file": "parts-standard.json",
+        "id": "screw-m4x12",
+        "kind": "标准件",
+        "material": "A2-70 不锈钢",
+        "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 12,
+          "thread": "M4×0.7"
+        }
+      }
+    ],
+    "note": "目录级外购标准件与整卡扭矩默认档;未按连接声明 ⇒ 不能当连接级紧固件用",
+    "torque_default": {
+      "note": "工程默认档(整卡通用),不是连接级扭矩声明",
+      "source": "manufacturing/process-cards/rack.md",
+      "values": "M3=1.2 · M4=2.8 · M8=20 N·m"
+    }
+  },
+  "edges": [
+    {
+      "child": "camera",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.35,
+        0.85,
+        1.55
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "chiller_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.95,
+        0.4,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "dev_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.45,
+        0.1,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "dev_02",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.7,
+        0.1,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "dev_03",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.97,
+        0.1,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "dev_04",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.2,
+        0.4,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "exhaust_fan_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.6,
+        0.4,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "fan_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.45,
+        0.4,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "heater_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.8,
+        0.4,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "power_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.12,
+        0.075,
+        0.9
+      ],
+      "parent": "rack_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "sensor_01",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "parent": "dev_01",
+      "status": "undeclared"
+    },
+    {
+      "child": "sensor_02",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "parent": "dev_02",
+      "status": "undeclared"
+    },
+    {
+      "child": "sensor_03",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "parent": "dev_03",
+      "status": "undeclared"
+    },
+    {
+      "child": "sensor_04",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.15,
+        0.0
+      ],
+      "parent": "dev_04",
+      "status": "undeclared"
+    }
+  ],
+  "packing_rule": "declared 必须可核:真源文本同时出现该连接的父子成员与紧固型号;查不到 ⇒ 显式 undeclared(不许编型号/数量/扭矩)。设备级默认档单列,不冒充连接级声明。",
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/lab-thermal.json",
+        "sha256": "a8e8140109afa64dc0e1667edb99e2f88de83011e5cf8a6a702f90d43a56eb2d"
+      },
+      {
+        "path": "../../artifacts/lab-thermal/csg-tree.json",
+        "sha256": "056a555fdd6ff1494eb4350dcaf6120544a9c0729eb82d10871f71da52fb9ec9"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "schema": "simspace-fasteners/1.0",
+  "summary": {
+    "declared": 0,
+    "edges_total": 14,
+    "undeclared": 14
+  }
+}

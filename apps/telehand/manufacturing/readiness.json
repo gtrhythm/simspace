@@ -1,0 +1,790 @@
+{
+ "schema": "simspace-order-readiness/1.0",
+ "app": "telehand",
+ "rows": [
+  {
+   "part_id": "camera-openmv-h4",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "camera-openmv-h7",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "conn-jst-xh",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "conn-xt60",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "driver-tb6612",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "heatshrink-kit",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "mcu-esp32-c3",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "power-12v3a",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "power-24v5a",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "sensor-hall-tension",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "wire-signal-26awg",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "wire-silicone-24awg",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-arm-joint-plate",
+   "member_id": "arm_joint_1",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-arm-tensioner-seat",
+   "member_id": "arm_tensioner_1",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-assist-housing",
+   "member_id": "assist_motor",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-assist-plate",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-cable-clip",
+   "member_id": "cable_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-camera-mount-palm",
+   "member_id": "camera_palm",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-camera-mount-wrist",
+   "member_id": "camera_wrist",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-clutch-housing",
+   "member_id": "clutch",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-clutch-link-rod",
+   "member_id": "clutch",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-finger-pad-hard",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-finger-pad-soft",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-guide-pulley-bracket",
+   "member_id": "arm_guide_1",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-joint-yoke",
+   "member_id": "arm_joint_1",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-master-backplate",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-master-palm-plate",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-motor-box",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-motor-plate",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-backplate",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-a-index",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-a-middle",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-a-pinky",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-a-ring",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-a-thumb",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-b-index",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-b-middle",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-b-pinky",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-b-ring",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-coupler-b-thumb",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-dist-index",
+   "member_id": "remote_finger_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-dist-middle",
+   "member_id": "remote_finger_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-dist-pinky",
+   "member_id": "remote_finger_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-dist-ring",
+   "member_id": "remote_finger_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-dist-thumb",
+   "member_id": "remote_finger_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-mid-index",
+   "member_id": "remote_link_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-mid-middle",
+   "member_id": "remote_link_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-mid-pinky",
+   "member_id": "remote_link_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-mid-ring",
+   "member_id": "remote_link_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-mid-thumb",
+   "member_id": "remote_link_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-prox-index",
+   "member_id": "remote_finger_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-prox-middle",
+   "member_id": "remote_finger_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-prox-pinky",
+   "member_id": "remote_finger_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-prox-ring",
+   "member_id": "remote_finger_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-link-prox-thumb",
+   "member_id": "remote_finger_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-remote-palm-plate",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-drum-index",
+   "member_id": "master_shaft_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-drum-middle",
+   "member_id": "master_shaft_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-drum-pinky",
+   "member_id": "master_shaft_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-drum-ring",
+   "member_id": "master_shaft_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-drum-thumb",
+   "member_id": "master_shaft_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-housing",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-tower-index",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-tower-middle",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-tower-pinky",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-tower-ring",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-shaft-tower-thumb",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-distal-index",
+   "member_id": "hand_finger_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-distal-middle",
+   "member_id": "hand_finger_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-distal-pinky",
+   "member_id": "hand_finger_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-distal-ring",
+   "member_id": "hand_finger_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-distal-thumb",
+   "member_id": "hand_finger_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-middle-index",
+   "member_id": "hand_finger_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-middle-middle",
+   "member_id": "hand_finger_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-middle-pinky",
+   "member_id": "hand_finger_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-middle-ring",
+   "member_id": "hand_finger_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-middle-thumb",
+   "member_id": "hand_finger_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-proximal-index",
+   "member_id": "hand_finger_index",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-proximal-middle",
+   "member_id": "hand_finger_middle",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-proximal-pinky",
+   "member_id": "hand_finger_pinky",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-proximal-ring",
+   "member_id": "hand_finger_ring",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-sleeve-proximal-thumb",
+   "member_id": "hand_finger_thumb",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-tension-sensor-mount",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-tensioner-seat",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-tube-clamp",
+   "member_id": "arm_seg_1",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-wrist-bracket",
+   "member_id": null,
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "made-wrist-strap",
+   "member_id": "camera_wrist",
+   "make_buy": "自制",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "alu-plate-6061-3mm",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "alu-tube-6061-od25x2",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "band-htd3m",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "bearing-686zz",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "bearing-693zz",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "filament-pa-cf",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "filament-tpu-95a",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "heatset-nut-m3",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "lithium-grease",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "loctite-243",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "ptfe-tube-od3",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "pulley-od20-bearing",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "rope-2mm",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "screw-m3-m4-set",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "shaft-6h8-steel",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "silicone-pad-a50",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "spring-arm-tension",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "spring-constant-force",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "spring-linear-2nmm",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "wire-rope-1p5-7x7",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "drum-assist-10",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "encoder-as5600",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "gearmotor-12v-100-assist",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "gearmotor-n20-12v-30",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "spool-remote-8",
+   "member_id": null,
+   "make_buy": "外购·不打印",
+   "ready": true,
+   "gaps": []
+  }
+ ]
+}

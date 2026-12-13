@@ -1,0 +1,122 @@
+{
+  "format": "simspace-ab-answers/1.0",
+  "experiment": "g8_ab_multicam_multimaterial-model",
+  "reviewer": {
+    "kind": "vlm",
+    "id": "g8-model-classifier",
+    "model": "MiniMax-M3.1-Flash",
+    "model_version": "g8.5-session",
+    "prompt_version": "legibility-v1"
+  },
+  "note": "★ **模型分类器口径**(本轮没有真人)。★ 分类器**只分类不拟合偏好** ⇒ **没有** preference 答案 ⇒ 偏好曲线与『辨识 vs 偏好』的分离度**不可计算**。",
+  "answers": [
+    {
+      "pair": 1,
+      "material_a": "喷漆钢板",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 2,
+      "material_a": "喷漆钢板",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 3,
+      "material_a": "说不清",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 4,
+      "material_a": "喷漆钢板",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 5,
+      "material_a": "喷漆钢板",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 6,
+      "material_a": "喷漆钢板",
+      "material_b": "说不清",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 7,
+      "material_a": "木",
+      "material_b": "木",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 8,
+      "material_a": "木",
+      "material_b": "木",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 9,
+      "material_a": "说不清",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 10,
+      "material_a": "喷漆钢板",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 11,
+      "material_a": "喷漆钢板",
+      "material_b": "喷漆钢板",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    },
+    {
+      "pair": 12,
+      "material_a": "喷漆钢板",
+      "material_b": "说不清",
+      "cleanliness_a": "崭新",
+      "cleanliness_b": "崭新",
+      "plausibility_a": "像渲染",
+      "plausibility_b": "像渲染"
+    }
+  ]
+}

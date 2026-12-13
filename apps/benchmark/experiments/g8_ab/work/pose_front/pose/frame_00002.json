@@ -1,0 +1,464 @@
+{
+  "format": "simspace-frame-handoff/1.0",
+  "step": 2,
+  "time_s": 0.004,
+  "space_id": "le-engraver",
+  "definition_hash": "sha256:5c340f9c0ed8944ec4f57df3b5192e456739c0fb5ad45925fe6296bd8a9c809d",
+  "state_hash": "sha256:6e2a7d521366dd8fde533aeb55d63b7381b5604882b7aaa2c89bb7e09bfd0c56",
+  "completeness": {
+    "status": "complete",
+    "missing_parts": [],
+    "degenerate_parts": [],
+    "notes": []
+  },
+  "parts": [
+    {
+      "part_id": "bed",
+      "member_id": "frame",
+      "geometry_ref": "box://le-engraver#bed",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          0.01
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "bench",
+      "member_id": "bench",
+      "geometry_ref": "box://le-engraver#bench",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          -0.36
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "cal_target",
+      "member_id": "cal_target",
+      "geometry_ref": "box://le-engraver#cal_target",
+      "pose": {
+        "position": [
+          0.065,
+          0.28,
+          0.0225
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "camera",
+      "member_id": "camera",
+      "geometry_ref": "box://le-engraver#camera",
+      "pose": {
+        "position": [
+          0.23,
+          0.16,
+          0.2
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "column_left",
+      "member_id": "frame",
+      "geometry_ref": "box://le-engraver#column_left",
+      "pose": {
+        "position": [
+          0.02,
+          0.16,
+          0.185
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "column_right",
+      "member_id": "frame",
+      "geometry_ref": "box://le-engraver#column_right",
+      "pose": {
+        "position": [
+          0.3,
+          0.16,
+          0.185
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "laser_head",
+      "member_id": "head",
+      "geometry_ref": "box://le-engraver#laser_head",
+      "pose": {
+        "position": [
+          0.06001599759889603,
+          0.06001599759889603,
+          0.218015997598896
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "projector",
+      "member_id": "projector",
+      "geometry_ref": "box://le-engraver#projector",
+      "pose": {
+        "position": [
+          0.16,
+          0.255,
+          0.28
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "rotary_table",
+      "member_id": "axis_a",
+      "geometry_ref": "box://le-engraver#rotary_table",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          0.035
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false,
+      "notes": [
+        "成员 axis_a 的 geom_shape=cylinder ⇒ 渲染几何按**多面体近似**(法线按面;近似已声明)"
+      ]
+    },
+    {
+      "part_id": "studio_floor",
+      "member_id": "(装饰件)",
+      "geometry_ref": "box://le-engraver#studio_floor",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          -0.01
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": true
+    },
+    {
+      "part_id": "workpiece",
+      "member_id": "workpiece",
+      "geometry_ref": "box://le-engraver#workpiece",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          0.051500000000000004
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "x_beam",
+      "member_id": "frame",
+      "geometry_ref": "box://le-engraver#x_beam",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          0.245
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "x_rail_a",
+      "member_id": "axis_x",
+      "geometry_ref": "box://le-engraver#x_rail_a",
+      "pose": {
+        "position": [
+          0.16,
+          0.14,
+          0.275
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "x_rail_b",
+      "member_id": "axis_x",
+      "geometry_ref": "box://le-engraver#x_rail_b",
+      "pose": {
+        "position": [
+          0.16,
+          0.18,
+          0.275
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "x_screw",
+      "member_id": "axis_x",
+      "geometry_ref": "box://le-engraver#x_screw",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          0.194
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "y_rail_left",
+      "member_id": "axis_y",
+      "geometry_ref": "box://le-engraver#y_rail_left",
+      "pose": {
+        "position": [
+          0.055,
+          0.25,
+          0.245
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "y_rail_right",
+      "member_id": "axis_y",
+      "geometry_ref": "box://le-engraver#y_rail_right",
+      "pose": {
+        "position": [
+          0.265,
+          0.25,
+          0.245
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "y_screw",
+      "member_id": "axis_y",
+      "geometry_ref": "box://le-engraver#y_screw",
+      "pose": {
+        "position": [
+          0.265,
+          0.25,
+          0.269
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "z_carriage",
+      "member_id": "head",
+      "geometry_ref": "box://le-engraver#z_carriage",
+      "pose": {
+        "position": [
+          0.06001599759889603,
+          0.06001599759889603,
+          0.363015997598896
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    },
+    {
+      "part_id": "z_mast",
+      "member_id": "frame",
+      "geometry_ref": "box://le-engraver#z_mast",
+      "pose": {
+        "position": [
+          0.16,
+          0.16,
+          0.40499999999999997
+        ],
+        "orientation": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "visible": true,
+      "decorative": false
+    }
+  ],
+  "camera": {
+    "member_id": "camera",
+    "intrinsics": {
+      "resolution_x_px": 1600,
+      "resolution_y_px": 1200,
+      "pixel_size_um": 2.2,
+      "lens_focal_len_m": 0.012
+    },
+    "extrinsics": {
+      "eye": [
+        0.25367894728419116,
+        -3.5250052632421247,
+        1.025942105178928
+      ],
+      "target": [
+        0.15367894728419115,
+        0.17499473675787539,
+        0.07594210517892802
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "light": {
+    "key": {
+      "direction": [
+        0.35,
+        -0.72,
+        0.6
+      ],
+      "intensity": 2.2
+    },
+    "fill": {
+      "direction": [
+        -0.3,
+        -0.62,
+        0.45
+      ],
+      "weight": 0.8
+    }
+  },
+  "shot": "front"
+}

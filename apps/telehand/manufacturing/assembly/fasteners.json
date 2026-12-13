@@ -1,0 +1,1141 @@
+{
+  "app": "telehand",
+  "device_default": {
+    "catalog_fasteners": [
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "screw-m3-m4-set",
+        "kind": "套件(规格待选)",
+        "material": "A2-70 不锈钢",
+        "name": "内六角螺钉套件 M3/M4/M2 不锈钢",
+        "source": "2026-11-23 · 通用件",
+        "specs": {
+          "material": "不锈钢 A2-70"
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "heatset-nut-m3",
+        "kind": "嵌件/螺母",
+        "material": "A2-70 不锈钢",
+        "name": "热熔铜螺母 M3×0.5 长 4 mm",
+        "source": "2026-11-23 · 通用件",
+        "specs": {
+          "length_mm": 4.0,
+          "material": "黄铜",
+          "thread": "M3x0.5"
+        }
+      }
+    ],
+    "note": "目录级外购标准件与整卡扭矩默认档;未按连接声明 ⇒ 不能当连接级紧固件用",
+    "torque_default": {
+      "note": "工程默认档(整卡通用),不是连接级扭矩声明",
+      "source": "manufacturing/process-cards/made-arm-joint-plate.md",
+      "values": "M3=1.2 · M4=2.8 · M8=20 N·m"
+    }
+  },
+  "edges": [
+    {
+      "child": "arm_guide_1",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "parent": "arm_seg_1",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_guide_2",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "parent": "arm_seg_2",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_guide_3",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "parent": "arm_seg_3",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_guide_4",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "parent": "arm_seg_4",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_guide_5",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.025
+      ],
+      "parent": "arm_seg_5",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_joint_1",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_seg_1",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_joint_2",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_seg_2",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_joint_3",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_seg_3",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_joint_4",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_seg_4",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_seg_1",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.15,
+        0.1
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_seg_2",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_joint_1",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_seg_3",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_joint_2",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_seg_4",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_joint_3",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_seg_5",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.0,
+        0.0
+      ],
+      "parent": "arm_joint_4",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_tensioner_1",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "arm_seg_1",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_tensioner_2",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "arm_seg_2",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_tensioner_3",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "arm_seg_3",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_tensioner_4",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "arm_seg_4",
+      "status": "undeclared"
+    },
+    {
+      "child": "arm_tensioner_5",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "arm_seg_5",
+      "status": "undeclared"
+    },
+    {
+      "child": "assist_motor",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.02,
+        0.32,
+        0.05
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "assist_spring",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.04,
+        0.32,
+        0.05
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "bracket_wrist",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.075,
+        0.0
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "cable_index",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.16999999999999998,
+        0.055,
+        0.175
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "cable_middle",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.09999999999999998,
+        0.055,
+        0.175
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "cable_pinky",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.040000000000000036,
+        0.055,
+        0.175
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "cable_ring",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.02999999999999997,
+        0.055,
+        0.175
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "cable_thumb",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.24,
+        0.055,
+        0.175
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "camera",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.32,
+        0.66,
+        0.1
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "camera_palm",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.1,
+        0.7,
+        0.006
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "camera_wrist",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.25,
+        0.66,
+        0.1
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "clutch",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.32,
+        0.05
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "encoder_index",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.045,
+        -0.015
+      ],
+      "parent": "master_shaft_index",
+      "status": "undeclared"
+    },
+    {
+      "child": "encoder_middle",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.045,
+        -0.015
+      ],
+      "parent": "master_shaft_middle",
+      "status": "undeclared"
+    },
+    {
+      "child": "encoder_pinky",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.045,
+        -0.015
+      ],
+      "parent": "master_shaft_pinky",
+      "status": "undeclared"
+    },
+    {
+      "child": "encoder_ring",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.045,
+        -0.015
+      ],
+      "parent": "master_shaft_ring",
+      "status": "undeclared"
+    },
+    {
+      "child": "encoder_thumb",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.045,
+        -0.015
+      ],
+      "parent": "master_shaft_thumb",
+      "status": "undeclared"
+    },
+    {
+      "child": "glove_link_index",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.045,
+        0.0,
+        -0.0325
+      ],
+      "parent": "hand_finger_index",
+      "status": "undeclared"
+    },
+    {
+      "child": "glove_link_middle",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.045,
+        0.0,
+        -0.0325
+      ],
+      "parent": "hand_finger_middle",
+      "status": "undeclared"
+    },
+    {
+      "child": "glove_link_pinky",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.045,
+        0.0,
+        -0.0325
+      ],
+      "parent": "hand_finger_pinky",
+      "status": "undeclared"
+    },
+    {
+      "child": "glove_link_ring",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.045,
+        0.0,
+        -0.0325
+      ],
+      "parent": "hand_finger_ring",
+      "status": "undeclared"
+    },
+    {
+      "child": "glove_link_thumb",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.045,
+        0.0,
+        -0.0325
+      ],
+      "parent": "hand_finger_thumb",
+      "status": "undeclared"
+    },
+    {
+      "child": "hand_finger_index",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.16999999999999998,
+        0.0,
+        0.0425
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "hand_finger_middle",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.09999999999999998,
+        0.0,
+        0.0425
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "hand_finger_pinky",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.040000000000000036,
+        0.0,
+        0.0425
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "hand_finger_ring",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.02999999999999997,
+        0.0,
+        0.0425
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "hand_finger_thumb",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.24,
+        0.0,
+        0.0425
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "master_shaft_index",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.045,
+        -0.06,
+        0.01
+      ],
+      "parent": "glove_link_index",
+      "status": "undeclared"
+    },
+    {
+      "child": "master_shaft_middle",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.045,
+        -0.06,
+        0.01
+      ],
+      "parent": "glove_link_middle",
+      "status": "undeclared"
+    },
+    {
+      "child": "master_shaft_pinky",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.045,
+        -0.06,
+        0.01
+      ],
+      "parent": "glove_link_pinky",
+      "status": "undeclared"
+    },
+    {
+      "child": "master_shaft_ring",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.045,
+        -0.06,
+        0.01
+      ],
+      "parent": "glove_link_ring",
+      "status": "undeclared"
+    },
+    {
+      "child": "master_shaft_thumb",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.045,
+        -0.06,
+        0.01
+      ],
+      "parent": "glove_link_thumb",
+      "status": "undeclared"
+    },
+    {
+      "child": "object",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.8,
+        0.04
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "pad_index",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.0405
+      ],
+      "parent": "remote_finger_index",
+      "status": "undeclared"
+    },
+    {
+      "child": "pad_middle",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.045500000000000006
+      ],
+      "parent": "remote_finger_middle",
+      "status": "undeclared"
+    },
+    {
+      "child": "pad_pinky",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.035500000000000004
+      ],
+      "parent": "remote_finger_pinky",
+      "status": "undeclared"
+    },
+    {
+      "child": "pad_ring",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.043
+      ],
+      "parent": "remote_finger_ring",
+      "status": "undeclared"
+    },
+    {
+      "child": "pad_thumb",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.033
+      ],
+      "parent": "remote_finger_thumb",
+      "status": "undeclared"
+    },
+    {
+      "child": "plate_assist",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.32,
+        0.0285
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "plate_master_back",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.0,
+        -0.0025
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "plate_master_palm",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.0,
+        0.005
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "plate_motor",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.6,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "plate_remote_back",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.7,
+        -0.0025
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "plate_remote_palm",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.1,
+        0.7,
+        0.005
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_finger_index",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.16999999999999998,
+        0.7,
+        0.0375
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_finger_middle",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.09999999999999998,
+        0.7,
+        0.0425
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_finger_pinky",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.040000000000000036,
+        0.7,
+        0.0325
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_finger_ring",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.02999999999999997,
+        0.7,
+        0.04
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_finger_thumb",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.24,
+        0.7,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_link_index",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "remote_motor_index",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_link_middle",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "remote_motor_middle",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_link_pinky",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "remote_motor_pinky",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_link_ring",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "remote_motor_ring",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_link_thumb",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.035,
+        0.0
+      ],
+      "parent": "remote_motor_thumb",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_motor_index",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.16999999999999998,
+        0.6,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_motor_middle",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.09999999999999998,
+        0.6,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_motor_pinky",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.040000000000000036,
+        0.6,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_motor_ring",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.02999999999999997,
+        0.6,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_motor_thumb",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.24,
+        0.6,
+        0.03
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_spool_index",
+      "fastener": null,
+      "frame": "shaft-x:3",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.035,
+        0.0
+      ],
+      "parent": "remote_motor_index",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_spool_middle",
+      "fastener": null,
+      "frame": "shaft-x:3",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.035,
+        0.0
+      ],
+      "parent": "remote_motor_middle",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_spool_pinky",
+      "fastener": null,
+      "frame": "shaft-x:3",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.035,
+        0.0
+      ],
+      "parent": "remote_motor_pinky",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_spool_ring",
+      "fastener": null,
+      "frame": "shaft-x:3",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.035,
+        0.0
+      ],
+      "parent": "remote_motor_ring",
+      "status": "undeclared"
+    },
+    {
+      "child": "remote_spool_thumb",
+      "fastener": null,
+      "frame": "shaft-x:3",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.035,
+        0.0
+      ],
+      "parent": "remote_motor_thumb",
+      "status": "undeclared"
+    }
+  ],
+  "packing_rule": "declared 必须可核:真源文本同时出现该连接的父子成员与紧固型号;查不到 ⇒ 显式 undeclared(不许编型号/数量/扭矩)。设备级默认档单列,不冒充连接级声明。",
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/telehand.json",
+        "sha256": "c20df296f13ef65685f4479fb889bf7c4b825dd11e96c0b2476b7acb06842d2a"
+      },
+      {
+        "path": "../../artifacts/telehand/csg-tree.json",
+        "sha256": "db83732256771e6342c495e3a754792b6e40376a8762705b7de60fe94497a518"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "schema": "simspace-fasteners/1.0",
+  "summary": {
+    "declared": 0,
+    "edges_total": 83,
+    "undeclared": 83
+  }
+}

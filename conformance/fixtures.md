@@ -162,6 +162,7 @@
 | `conf.overreach@1.0` | 读集:空 · 写集:`slot@member` | 用 `get_slot` 要一个**没声明**的量(`label@member`) | `UNDECLARED_READ` | `definition` |
 | `conf.cross_target@1.0` | 读集:声明的**第一个读槽**(成员级) · 写集:声明的写槽 | 要读**另一个成员**(`m_other`)的同一个量 | `CROSS_TARGET_READ` | `definition` |
 | `conf.declared_no_write@1.0` | 读集:空 · 写集:`slot@member` | **什么都不写** | `WRITE_NOT_PERFORMED` | `definition` |
+| `conf.declared_no_read@1.0` | 读集:`label@member` · 写集:`slot@member` | 把声明写的都写了,但**既不取读的值也不找读槽** ⇒ 读侧对账红(ADR-0061) | `READ_NOT_PERFORMED` | `definition` |
 | `conf.undeclared_write@1.0` | 读集:空 · 写集:`slot@member` | 用 `set_slot` 写一个**没声明**的量(`label@member`) | `UNDECLARED_WRITE` | `definition` |
 | `conf.cross_target_write@1.0` | 读集:空 · 写集:`slot@member` | 用 `set_slot` 写**别的目标**的 `slot@member` | `CROSS_TARGET_WRITE` | `definition` |
 | `conf.crash@1.0` | 读集:空 · 写集:`slot@member` | 直接崩(返回崩溃状态) | `EXTENSION_ERROR` | `crash` |
@@ -694,7 +695,7 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 |---|---|---|
 | 任何**不在上表**的 `kind` | **本轮不认** | 渲染器**明确跳过并提示**(不静默);**不判 FAIL**(那是应用侧的将来事) |
 
-> ⇒ 出处:渲染器的光源收集处(`kernel-rs/src/bin/cprime_raster.rs` 的 `collect_lights`):
+> ⇒ 出处:渲染器的光源收集处(`renderkit/src/bin/cprime_raster.rs` 的 `collect_lights`):
 > 只有 `directional` 会进渲染,别的 `kind` 会打印"本轮不认"并跳过。
 > ⇒ 机检:`kernel-rs/src/bin/visual_audit.rs` 的判据 ⑭ 会把不认的 `kind` **显式提示出来**(WARN 级)。
 
@@ -714,7 +715,7 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 
 > ⚠ **`auto` 不是绑定层的取值**:`auto` 只是**命令行层**的值
 > (`--texture auto` = "用绑定表里这件的纹理"),**不能**写进 `materials[].texture`。
-> ⇒ 出处:纹理解析(`kernel-rs/src/bin/cprime_tex.rs` 的 `Texture::parse`)
+> ⇒ 出处:纹理解析(`renderkit/src/tex.rs` 的 `Texture::parse`)
 > —— 绑定层的合法取值就是上表这五个;`--texture` 的命令行取值另有 `none` / `auto` 两个。
 > ⇒ **绑定表里的 `texture` 取值必须落在本表;校验在渲染器侧**(本轮不做绑定表侧的机检)——
 > 但它**不是没人管**:本表就是它的出处。
@@ -1100,3 +1101,275 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 
 > ★ 这 13 条用例与 13 份快照在 `../conformance/cases/` 与 `../conformance/snapshots/`;
 > **既有 131 条用例与快照逐字节不变**(新行为 = 新条目)。
+
+---
+
+## §12 行为库 `cs-v1`(咖啡机开关执行器)
+
+> **一句话**:这一节是**咖啡机开关执行器**三个行为(`cs.actuate@2.0` / `cs.mount@2.0` /
+> `cs.supply@2.0`)的规格 —— **力学闭环**、**夹持与漆面**、**指令与电**,
+> 在框架里**怎么算、算到什么数、什么时候算不出来**,写在这里。
+>
+> | 件 | 路径 |
+> |---|---|
+> | 实现 | [`../kernel-rs/src/cs_v1.rs`](../kernel-rs/src/cs_v1.rs)(三个 `simspace_fx_cs_*`) |
+> | 注册 | [`../kernel-rs/src/fixtures.rs`](../kernel-rs/src/fixtures.rs)(`("cs.actuate","2.0")` 等三条) |
+> | 契约 | [`../apps/coffee-switch-actuator/MODEL.md`](../apps/coffee-switch-actuator/MODEL.md) §3(行为语义)· §4(判据)· §7(诚实的边界) |
+> | 落地稿 | [`../docs/design/model-library/coffee-behaviors.md`](../docs/design/model-library/coffee-behaviors.md)(做到哪一步 · **11 条显式登记的缺口** · 对拍) |
+>
+> ★ **为什么这一节在框架的规格文件里**:行为库的 id / 版本 / 作用域 / 读写集 / 语义 /
+> **精确数值** / **失败分类**都在这里 —— 与 `asm.*`/`conf.*`/`le.*`/`mech.*` 同一套规矩
+> ([`README.md`](./README.md) §8 纪律 2)。
+>
+> ★ **不新增任何系统概念**:六类词汇 / 三动作 / 四槽 / 归属键两条**一字未动**;
+> 新行为 = **新夹具**(新注册项 + 规格 + 用例 + 快照),照 `le.*`/`mech.*` 先例。
+>
+> ★ **编号说明**:任务单里写的是「§10」—— 本文件的 §10(`visual-map` 词汇)与 §11(`mech-v1`)
+> **已被占用** ⇒ 咖啡机这一节落在 **§12**;**既有小节编号一字未改**(不动别人的交叉引用)。
+>
+> ★ **本节是"照实现写的"**(2026-12-12 补写):实现先于规格(逆序)⇒ 规格按**实现的真实语义**写,
+> 并把**实现没有的物理**逐条登记成缺口(§12.5)—— ★ **不许把缺口写成"支持"**。
+
+### 12.0 通用约定
+
+| 项 | 约定 |
+|---|---|
+| 版本 | 全部 **`2.0`**(与 `asm.*`/`conf.*`/`le.*`/`mech.*` 的 `1.0` 不同 —— 咖啡机这三个是第二版语义) |
+| 部署形态 | 全部 `inproc`(进程内) |
+| 作用域 | **全部 `pair`(成员对级)** —— 框架的归属键只有成员级与成员对级两种 |
+| 谓词 | 每个行为**一个专属角色量**(MODEL.md §8.4):`actuation_role@pair = "actuation"`(对 `drive_machine`)· `mounting_role@pair = "mounting"`(对 `bracket_machine`)· `supply_role@pair = "supply"`(对 `ble_power`) |
+| 时间作用域 | 三条都是 **`always`**(每个步都跑一遍) |
+| 一次调用 | 处理**整个作用域目标集**(ADR-0040 §2) |
+| 成员对的两片 | 成员对按 **id 字典序**规范(`cs_v1.rs:98–110`)⇒ 本库三个对**恰好都是字典序在前的一半在前**:`ble`/`bracket`/`drive` 是半 0,`power`/`machine`/`machine` 是半 1 |
+| 数值 | IEEE-754 双精度;写出的每个值都必须是**有限数**(ADR-0041)⇒ 不有限 ⇒ `NON_FINITE_VALUE`,**那次写不生效** |
+| 失败通道 | 行为用 ABI 的错误通道回报 ⇒ 内核把它映射成**结构化错误**(码/位置/原因/建议/细节) |
+
+**失败分类**(统一口径;**不新增错误码**):
+
+| 码 | 何时 | 责任方 | 出处 |
+|---|---|---|---|
+| `BAD_RESULT` | 参数非法(算不出来) | **行为**(本节实现) | `cs_v1.rs:250/260/270`(supply)· `408/418/428`(mount)· `996/1065/1075`(actuate) |
+| `NON_FINITE_VALUE` | 算出来的数不是有限数(ADR-0041) | **行为** | `cs_v1.rs:113–123` |
+| `UNDECLARED_READ` / `UNDECLARED_WRITE` | 读集/写集里少一个量 | **定义**(调用方) | `cs_v1.rs:87–96` |
+| `INPUT_SOURCE_WRITE` | 行为要写**输入源** | **定义** | 装载期(ADR-0059)⇒ 见 §12.4 |
+
+> ★ `BAD_RESULT` 与 `UNDECLARED_*` 的区别:**前者是"行为算不了",后者是"定义写错了"** ——
+> 前者由行为返回结构化错误,后者由内核的写侧对账与能力通道产生。
+>
+> ★ **算不了 ⇒ 判据落「判不了」而不是「不成立」**:行为返回 `BAD_RESULT` ⇒ 该步的写**不生效**
+> ⇒ 判据窗口里**没有数据** ⇒ 内核再报一条 `EMPTY_WINDOW` ⇒ 判定记录落 **判不了**
+> (见证点 `quantity = "(未判定)"`、`value = null`)⇒ **不是**"不成立"。见 §12.4 与用例
+> `cs-actuate-degenerate-illegal-param` / `cs-mount-degenerate-pad-k` / `cs-supply-degenerate-efficiency`。
+
+### 12.1 `cs.supply@2.0` —— 成员对级(`ble` × `power`):指令与电
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 `ble_power`(谓词 `supply_role@pair = "supply"`) |
+| 读集(实现**真读**) | 成员级 · 半 0(`ble`):`conn_interval_ms` `app_latency_ms` `i_sleep`;半 1(`power`):`v_in` `i_run` `t_action` `actions_per_day` `capacity_ah` `converter_eff`(`cs_v1.rs:154–189`) |
+| 读集(落库定义**声明**、实现**不读**) | `supply_role` `latency` `avg_current` `battery_days` `protocol` **`i_active`** `v_logical` `v_motor` `v_logic` ⇒ ★ `i_active` 就是 **G-5** 的现场 |
+| 写集(对级) | `latency` `energy_action` `avg_current` `battery_days`(`cs_v1.rs:192–208`) |
+| `params` | 无 |
+| 时间作用域 | `always` |
+| 失败 | `converter_eff ≤ 0` ⇒ `BAD_RESULT`(`reads/converter_eff`)· `capacity_ah ≤ 0` ⇒ `BAD_RESULT`(`reads/capacity_ah`)· `i_run`/`t_action`/`actions_per_day` 任一 < 0 ⇒ `BAD_RESULT`(`reads/i_run`) |
+
+**语义**(逐条与 MODEL.md §3.3、`tools/budget.py` 的 `supply()` 同式):
+
+| 步 | 算式 | 出处 |
+|---|---|---|
+| ① | `latency = (conn_interval_ms + app_latency_ms) / 1000` [s] | `cs_v1.rs:282` |
+| ② | `energy_action = v_in · i_run · t_action / converter_eff` [J] | `cs_v1.rs:284` |
+| ③ | `avg_current = i_run · t_action · actions_per_day / 86400 + i_sleep` [A] | `cs_v1.rs:286` |
+| ④ | `battery_days = capacity_ah / avg_current / 24` [天] | `cs_v1.rs:288` |
+
+> ★ **精确数值**(标称参数:`conn = 30 ms`、`app = 120 ms`、`v_in = 9 V`、`i_run = 0.45 A`、
+> `t_action = 0.6 s`、`actions_per_day = 12`、`capacity_ah = 2 Ah`、`converter_eff = 0.85`、
+> `i_sleep = 2e-5 A`、`i_active = 0.015 A`):
+> `latency = **0.15**` s · `energy_action = **2.8588235294117643**` J ·
+> `avg_current = **5.874999999999999e-05**` A(58.75 µA)· `battery_days = **1418.4397163120568**` 天。
+>
+> ★ **G-5 已闭合(2026-12-12)**:日均电流**含** BLE 活动期项
+> (`i_active · t_action · per_day / 86400` = 1.25 µA)。
+> ★ **诚实边界**:那 1.25 µA 用的建模选择是"**BLE 动作期间活跃**" ——
+> **不是实测占空比曲线**(真实 BLE 功耗曲线仍是已登记缺口 G-5 的残余部分)。
+> ★ 旧值 `avg_current = 0.0000575` / `battery_days = 1449.2753623188407`(无活动期项)**已作废**。
+
+### 12.2 `cs.mount@2.0` —— 成员对级(`bracket` × `machine`):夹持与漆面
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 `bracket_machine`(谓词 `mounting_role@pair = "mounting"`) |
+| 读集(实现**真读**) | 成员级 · 半 0(`bracket`):`pad_count` `pad_k` `pad_area` `clamp_force` `paint_press_limit` `mu` `grip_need`(`cs_v1.rs:329–356`) |
+| 读集(落库定义**声明**、实现**不读**) | `mounting_role` `pad_deflect` `pad_force` `pad_press` `grip_margin` **`geom_stop`** **`grip_need_residual`** `adj_x` `adj_z` `self_weight` `surface_paint` ⇒ ★ 后两个是 **G-2(D3)** 的现场 |
+| 写集(对级) | `pad_deflect` `pad_force` `pad_press` `grip_margin`(`cs_v1.rs:359–374`) |
+| `params` | 无 |
+| 时间作用域 | `always` |
+| 失败 | `paint_press_limit ≤ 0` ⇒ `BAD_RESULT`(`reads/paint_press_limit`)· `pad_area ≤ 0` **或** `pad_k ≤ 0` ⇒ `BAD_RESULT`(`reads/pad_area`)· `grip_need ≤ 0` ⇒ `BAD_RESULT`(`reads/grip_need`) |
+
+**语义**(逐条与 MODEL.md §3.2、`tools/budget.py` 的 `mounting()` 同式):
+
+| 步 | 算式 | 出处 |
+|---|---|---|
+| ① | `pad_force = clamp_force / max(pad_count, 1)` [N] | `cs_v1.rs:440` |
+| ② | `pad_press = pad_force / pad_area` [Pa] | `cs_v1.rs:442` |
+| ③ | `pad_deflect = pad_force / pad_k` [m] | `cs_v1.rs:444` |
+| ④ | `grip_margin = mu · clamp_force / grip_need_residual`(★ 有几何限位档)`或 / grip_need`(保守档) | `cs_v1.rs` |
+
+> ★ **精确数值**(标称参数:`clamp_force = 12 N`、`pad_count = 2`、`pad_area = 1.5e-4 m²`、
+> `pad_k = 60 N/m`、`mu = 0.8`、`grip_need = 11.4 N`、`geom_stop = 1`、`grip_need_residual = 2.5 N`):
+> `pad_force = **6.0**` N · `pad_press = **40000.0**` Pa · `pad_deflect = **0.1**` m ·
+> `grip_margin = **3.8400000000000007**`。
+>
+> ★ **G-2(D3) 已闭合(2026-12-12)**:④ 现在**真读** `geom_stop` 与 `grip_need_residual` ⇒
+> **有几何限位 ⇒ 摩擦只需兜住残余反力 2.5 N** ⇒ 余量 3.84 ≥ 1 ⇒ C8 判**成立**。
+> ★ 保守档 `grip_need = 11.4 N` ⇒ `0.8421052631578948` **仍可算**(无几何限位时走这一档)，
+> 但**不再是本空间的默认口径**。⇒ 旧的"两个口径结论相反"已消。
+>
+> ★ **缺口 G-4**:③ 只按**线性弹性**算 ⇒ 胶垫的**滞回/蠕变**没有权威数据 ⇒ 不建模。
+
+### 12.3 `cs.actuate@2.0` —— 成员对级(`drive` × `machine`):力学闭环(一次动作的整段评估)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 `drive_machine`(谓词 `actuation_role@pair = "actuation"`) |
+| 读集(实现**真读**) | 成员级 · 半 0(`drive`):文本 `mech` `motor_kind`;数值 `eta_gear` `eta_mech` `rpm_free` `tau_stall_out` `pulley_r` `pitch_r` `lead` `crank_r` `tongue_r` `stroke` `spring_k` `preload` `spring_travel_max` `park_lift` `clearance` `v_nom` `r_arm` `i_stall` `i_free` `i_limit` `inertia` `cmd_target`(`cs_v1.rs:885–923`);半 1(`machine`):`span` `detent_force` `peak_width` `slope_force` `overrun` `force_break` `misfit_dx`(`cs_v1.rs:924–939`) |
+| 读集(落库定义**声明**、实现**不读**) | `actuation_role` 与 17 个自己写的对级量 · `gear_ratio` **`k_t`** `self_lock` **`span_max`** **`detent_force_max`** `offset_front` `offset_left` `bar_height` `machine_depth` `keepout_front` `misfit_dz` `misfit_tilt` ⇒ ★ `span_max`/`detent_force_max` 是 **G-1(D2)** 的现场,`k_t` 是 **G-10** 的现场 |
+| 写集(对级,17 个) | `carriage_pos` `contact_force` `switch_state` `flip_margin` `peak_force` `residual_force` `stall_flag` `action_time` `damage_risk` `phase` `motor_i` `motor_omega` `stroke_needed` `stroke_available` `f_cap` `force_margin` `i_limit_set`(`cs_v1.rs:942–967`) |
+| `params` | `ramp_s`(默认 **0.05** s)· `stall_hold_ms`(默认 **60** ms)· `timeout_s`(默认 **1.5** s)· `stall_omega_frac`(默认 **0.15**)(`cs_v1.rs:970–985`) |
+| 时间作用域 | `always` |
+| 内部积分 | `dt = 0.0002 s`、上限 `4 s`(与 `tools/budget.py` 的 `simulate()` 同口径)(`cs_v1.rs:48–51`) |
+| 失败 | `mech` ∉ {`belt` `rack` `screw` `crank` `sector` `tongue`} ⇒ `BAD_RESULT`(`reads/mech`)· `stroke ≤ 0` **或** `inertia ≤ 0` ⇒ `BAD_RESULT`(`reads/stroke`)· `span ≤ 0` **或** `detent_force ≤ 0` **或** `force_break ≤ 0` ⇒ `BAD_RESULT`(`reads/span`) |
+
+**逐步语义**(MODEL.md §3.1 的 ①–⑨;一次调用 = **一整段动作**:接近 → 越峰翻档 → 回谷底):
+
+| 步 | 做什么 | 出处 |
+|---|---|---|
+| ① | **速度环 + 蠕行**:正常段半速接近;离峰还有 `peak_width` 时降到 **12%** 速度蠕行 | `cs_v1.rs:690–705` |
+| ② | **波形面阻力**:`F(x) = F_slope + (F_detent − F_slope)·max(0, 1 − d/d_peak)`(`d` = 到最近一个峰的距离) | `cs_v1.rs:598–604` · `707–716` |
+| ③ | **电机**:直流 `τ = K_t'·(I_limit − I_free·ω/ω_free)`(摩擦地板);步进/舵机:恒扭矩 + 限流 | `cs_v1.rs:718–724` |
+| ④ | **传动**:`x(θ)` 与**力臂** `m(θ)`(同步带/齿条 `m=r` · 丝杠 `m=L/2π` · 曲柄 `m=r·cosθ`) | `cs_v1.rs:541–560` · `726–732` |
+| ⑤ | **出力上限**:`F_cap = min(η_gear·η_mech·τ_max/m_min, preload + k·限动簧)` | `cs_v1.rs:633–641` |
+| ⑥ | **实际接触力**:`F = min(波形面阻力, 机构出力, 机械封顶)` | `cs_v1.rs:734–737` |
+| ⑦ | **越峰翻档**:滑块越过峰**且**力到门槛(`≥ 0.9·detent_force`)⇒ 状态翻转 ⇒ 固件立刻回谷底 | `cs_v1.rs:751–756` |
+| ⑧ | **三道保护**:限流(力上限)· 行程终点(机械限位)· 堵转/超时 | `cs_v1.rs:743–749` · `793–798` |
+| ⑨ | **堵转判据**:"电流被顶在限流值上"(`I_dem ≥ 0.95·I_limit`)**而且**"滑架没在动"(`|Δx|/dt < stall_omega_frac × 指令速度`) | `cs_v1.rs:761–790` |
+
+**派生量**(脚本没有、运行期有的):
+
+| 量 | 口径 | 出处 |
+|---|---|---|
+| `stroke_needed` | `2·(span/2 + peak_width/2 + overrun + |misfit_dx|)` —— ★ 用**标称** `span` | `cs_v1.rs:643–645` |
+| `i_limit_set` | 反解限流电流(把出力上限顶到力窗口中点)—— ★ 用**标称** `detent_force` | `cs_v1.rs:647–654` |
+| `f_cap` | 见 ⑤ | `cs_v1.rs:636–641` |
+| `force_margin` | `(f_cap − detent_force) / detent_force` | `cs_v1.rs:837–841` |
+| `damage_risk` | `peak_force / force_break` | `cs_v1.rs:1089–1093` |
+| `residual_force` | 抬起(`park_lift > 0`)⇒ **0**;否则 ⇒ `slope_force` | `cs_v1.rs:819–826` |
+| `switch_state` | 翻档且方向为负 ⇒ **1**(关位);否则 **0** | `cs_v1.rs:828` |
+| `phase` | 0 待命 · 1 动作中 · 2 完成 · 3 堵转保护 | `cs_v1.rs:849–854` |
+| `motor_i` | 正常结束 ⇒ **0**(电机停);靠堵转/超时收尾 ⇒ 那一刻的**需求电流** | `cs_v1.rs:810–817` |
+
+> ★ **精确数值**(标称参数:同步带 `pulley_r = 5.1 mm` · `rpm_free = 200` · `η_gear = 0.8` ·
+> `η_mech = 0.7` · `tau_stall_out = 0.55` · `i_stall = 1.2` · `i_free = 0.12` ·
+> `i_limit = 0.6` · `v_nom = 9` · `r_arm = 7.5` · `inertia = 2e-4` · `stroke = 30 mm` ·
+> `spring_k = 4000` · `preload = 1.5` · `spring_travel_max = 2 mm` · `park_lift = 1 mm` ·
+> `clearance = 0.5 mm` · `cmd_target = 1`;机器:`span = 18 mm` · `detent_force = 3.5 N` ·
+> `peak_width = 2 mm` · `slope_force = 0.5 N` · `overrun = 1 mm` · `force_break = 20 N` ·
+> `misfit_dx = 1.5 mm`):
+>
+> | 量 | 值 |
+> |---|---|
+> | `flip_margin` | **1.0**(越峰翻档成立) |
+> | `f_cap` | **9.5** N(机械封顶 `preload + k·限动簧` = 1.5 + 4000×0.002) |
+> | `peak_force` | **3.4929201458792503** N |
+> | `action_time` | **0.6881999999999568** s |
+> | `phase` / `stall_flag` / `residual_force` | **2** / **0** / **0** |
+> | `damage_risk` | **0.1746460072939625** |
+> | `force_margin` | **0.1875**(★ G-1 闭合后按最坏 `detent_force_max = 8 N` 算;旧值 1.7142857142857142 是按标称 3.5 N 的) |
+> | `stroke_needed` / `stroke_available` | **0.027** m / **0.03** m(★ 按最坏 `span_max = 20 mm`;旧值 0.024999999999999998 是按标称 18 mm 的) |
+> | `i_limit_set` | **0.19468671721861106** A(★ 按最坏 `detent_force_max`;旧值 0.12877315933200037 是按标称的) |
+>
+> ★ **缺口 G-1(D2) 在这两个数里看得见**:按**最坏** `span_max = 20 mm` 算,`stroke_needed` 会是
+> **0.027 m** ⇒ C2 判**不成立**;按**最坏** `detent_force_max = 8 N` 算,`i_limit_set` 会是
+> **0.1947 A** ⇒ C10 判**成立**。⇒ **读集里声明了这两个量,实现不用它们** ⇒ 运行期结论与
+> `tools/budget.py` 的**声明组/设计流程组**不同(落地稿 §2 的 D2)。
+
+### 12.4 判据三态与见证点要求
+
+| 项 | 要求 |
+|---|---|
+| 三态 | **成立 / 不成立 / 判不了** —— 框架既有,`cs-v1` **不新增**第四个结论词 |
+| 谁产结论 | 判据(`conf.criterion` 判 ≤ · `conf.min_criterion` 判 ≥)读 `cs-v1` 写出的对级量 ⇒ 四槽判定记录 |
+| 见证点 | `{quantity, mode, value, threshold, margin, margin_saturated, dimension, time, target}` —— ★ **必须指向一个量**;退化时 `quantity = "(未判定)"`、`value = null` |
+| ★ **方向** | MODEL.md §4 的意图:**C1/C4/C8/C10 是「≥」**(越峰成功 · 出力余量 · 夹持余量 · 限流电流)⇒ 用 `conf.min_criterion`;**C2/C3/C5/C6/C7/C9 是「≤」** ⇒ 用 `conf.criterion`。⇒ **方向搞错过一次**(落地稿 §4)⇒ **这一条写进规格** |
+| ★ **退化 ⇒ 判不了** | 行为返回 `BAD_RESULT` ⇒ 写**不生效** ⇒ 判据窗口**没有数据** ⇒ 内核再报 `EMPTY_WINDOW` ⇒ 结论 **判不了**、退出码 **2** ⇒ ★ **不是**"不成立" |
+| ★ **参数合法但物理上做不到 ⇒ 不成立** | 例如 `i_limit = 0`(推不动):行为**判得了** ⇒ 堵转保护(`stall_flag = 1` · `phase = 3`)⇒ 越峰判据落 **不成立**、退出码 **1** ⇒ ★ **不要**把它写成"判不了" |
+| 输入源 | `actions_per_day`(使用强度假设)与 `app_latency_ms`(App 侧延迟假设)带 `kind: "input"` ⇒ 外部给定 · 只读 · **不许被写** ⇒ 任何行为写它 ⇒ **装载期** `INPUT_SOURCE_WRITE`(ADR-0059)⇒ **不是**运行期的"不成立" |
+
+### 12.5 ★ 已知缺口(11 条 —— **不支持**什么,写清楚)
+
+> **纪律**:算不出来的**不用假实现糊过去** —— 登记成缺口,并写清"缺什么权威/机理"。
+> ★ 下面每一条**都是"不支持"**,不是"支持"(编号沿用落地稿 §3 的 G-1…G-11)。
+
+| # | 缺口 | 缺什么 | 后果(实测) |
+|---|---|---|---|
+| **G-1** | **D2**:最坏跨度 `span_max` 与最坏脱扣阻力 `detent_force_max` **不在实现的读集里**(落库定义声明了,实现不读) | 读集本身(空间定义 ⇒ Lead 决策) | 行程预算与力窗口**只能按标称算** ⇒ `stroke_needed = 0.025`(不是 0.027)· `i_limit_set = 0.1288`(不是 0.1947)⇒ **连带 C2 / C10 的结论与 `tools/budget.py` 不同**(用例 `cs-actuate-stroke-nominal-span`) |
+| **G-2** | **D3**:几何限位标志 `geom_stop` 与残余反力 `grip_need_residual` **不在实现的读集里** | 读集本身 | 夹持余量只能按**保守档**算 ⇒ `grip_margin = 0.842` ⇒ **C8 判不成立**(按几何限位档应是 3.84 ⇒ 成立)⇒ **口径差异**(用例 `cs-mount-grip-not-met`) |
+| **G-3** | 真实 **μ(T)**(摩擦系数随温度) | 实验数据 | 夹持余量按**常温常系数**算(μ = 0.8 常量)⇒ 高温/低温工况**不覆盖** |
+| **G-4** | 胶垫的**滞回/蠕变**(加载-卸载不同路径) | 实验数据 | `pad_deflect` 只按**线性弹性**算 ⇒ 卸载残留变形**不建模** |
+| **G-5** | **BLE 占空比 / 真实功耗曲线**(`i_active` 声明在读集里但**没进模型**) | 真实 BLE 功耗曲线 | `avg_current` 只按"动作期摊到一天 + 睡眠电流"算 ⇒ **真实续航偏乐观** |
+| **G-6** | **电池内阻 / 自放电 / 温度效应** | 电芯实测数据 | `battery_days` 只按**标称容量**算(理想)⇒ 真实续航**偏乐观** |
+| **G-7** | **压指与波形面的接触力学**(摩擦、爬坡、抬起机构) | 实验/仿真权威 | 波形面阻力是**唯象曲线**(`F_slope + (F_detent − F_slope)·max(0, 1 − d/d_peak)`)⇒ **无摩擦、无爬坡** ⇒ 真实接触力**不覆盖** |
+| **G-8** | **"开关卡死"(堵转演练)在空间里表达不出来** | 空间定义缺"波形面阻力无限大"的输入(脚本有 `--jam`) | ★ **精确边界**(实测):**"开关卡死"这个工况**运行期**没有输入** ⇒ 脚本的 `--jam` 演练**无对应运行期证据**;但**"驱动推不动"**(`i_limit` 不足 ⇒ 电流顶在限流上且滑架没动)**可以**表达 ⇒ **堵转闸能被触发**(用例 `cs-actuate-i-limit-infeasible`:`stall_flag = 1` · `phase = 3` · `motor_i = 1.2`) |
+| **G-9** | 真实**电机特性**(力矩-转速曲线、温度、批次差) | 电机实测 | 直流机按 `τ = K_t'·(I_limit − I_free·ω/ω_free)` 的**线性摩擦地板**算 ⇒ 真实特性**不覆盖** |
+| **G-10** | 属性 `k_t`(0.0125 N·m/A)是**电机侧**常数,与减速后的**输出侧不自洽**(输出侧应为 `tau_stall_out / i_stall` = 0.458 N·m/A) | 定义一致性(Lead 决策) | 行为**不用** `k_t`,改用输出侧自洽值(`cs_v1.rs:632–635`)⇒ 属性与算式的关系**待登记** |
+| **G-11** | **立柱挠曲**(PA12 打印件端部挠度 8.0 mm) | 见 MODEL.md §7 第 8 条 | 压不准波形面 ⇒ **越峰角度偏差不建模** |
+
+### 12.6 精确数值汇总(手算逐位可复核)
+
+> ★ **2026-12-12 刷新**(G-1/G-2/G-5 真读之后):下表的数值**全部按最坏值口径 / 几何限位档 / 含 BLE 活动期项**重算。
+> 旧值(`avg_current=0.0000575` · `battery_days=1449.2753623188407` · `grip_margin=0.8421052631578948` ·
+> `stroke_needed=0.024999999999999998` · `i_limit_set=0.12877315933200037`)**已作废** ——
+> 那是"声明了但没读"的旧口径留下的数。
+> 下列值与 `conformance/snapshots/` **逐位一致**(机器证据)。
+
+| 条目 | 输入 | 输出(精确值) |
+|---|---|---|
+| `cs.supply` | `conn = 30`、`app = 120`、`v_in = 9`、`i_run = 0.45`、`t_action = 0.6`、`per_day = 12`、`cap = 2`、`eff = 0.85`、`i_sleep = 2e-5`、`i_active = 0.015` | `latency = **0.15**` · `energy_action = **2.8588235294117643**` · `avg_current = **5.874999999999999e-05**`(★ 含 BLE 活动期项 `i_active·t_action·per_day/86400` = 1.25 µA)· `battery_days = **1418.4397163120568**` |
+| `cs.mount` | `clamp = 12`、`count = 2`、`area = 1.5e-4`、`k = 60`、`mu = 0.8`、`need = 11.4`、`geom_stop ≥ 0.5`、`residual = 2.5` | `pad_force = **6.0**` · `pad_press = **40000.0**` · `pad_deflect = **0.1**` · `grip_margin = **3.8400000000000007**`(★ 几何限位档 `μ·clamp/grip_need_residual`;保守档 `0.8421052631578948` 已不适用) |
+| `cs.actuate`(正常) | 见 §12.3 的标称参数(**按 `span_max` / `detent_force_max`**) | `flip_margin = **1.0**` · `f_cap = **9.5**` · `peak_force = **3.4929201458792503**` · `action_time = **0.6881999999999568**` · `stroke_needed = **0.027**`(★ 按最坏 `span_max`)· `i_limit_set = **0.19468671721861106**`(★ 按最坏 `detent_force_max = 8 N`)· `force_margin = **0.1875**` |
+| `cs.actuate`(`i_limit = 0`) | 同上,只把 `i_limit` 覆盖成 0 | `stall_flag = **1.0**` · `phase = **3.0**` · `motor_i = **1.2**` · `f_cap = **0.0**` · `carriage_pos = **-0.015**` · `flip_margin = **0.0**` · 越峰判据 **不成立** |
+
+### 12.7 钉住它们的用例
+
+| 用例 | 钉住什么 | 判据三态 |
+|---|---|---|
+| `cs-actuate-flip-success` | 正常工况:越峰**成立** + 见证点(quantity/value/threshold/margin)+ 状态量(`f_cap` 9.5 · `peak_force` · `action_time` · `phase` 2 · `stall_flag` 0 · `residual_force` 0 …) | **成立** |
+| `cs-actuate-stroke-nominal-span` | ★ **G-1(D2) 的后果**:`stroke_needed = 0.027`(按最坏 `span_max`)=> C2 **不成立**(见证点 0.027 / 阈值 0.025 / margin −0.002) | **不成立** |
+| `cs-actuate-degenerate-illegal-param` | 退化:`stroke = 0` ⇒ `BAD_RESULT`(`reads/stroke`)+ `EMPTY_WINDOW` ⇒ **判不了** | **判不了** |
+| `cs-actuate-i-limit-infeasible` | 边界:`i_limit = 0` ⇒ 堵转保护(`stall_flag = 1` · `phase = 3` · `motor_i = 1.2`)⇒ 越峰 **不成立** · 退出码 1 | **不成立** |
+| `cs-mount-clamp-and-paint` | 正常工况:胶垫力/压强/压缩量/夹持余量四项 + 漆面判据**成立** + 见证点 | **成立** |
+| `cs-mount-grip-not-met` | ★ **G-2(D3) 的后果**:几何限位档 ⇒ `grip_margin = 3.84 ≥ 1` ⇒ C8 **成立** | **成立** |
+| `cs-mount-degenerate-pad-k` | 退化:`pad_k = 0` ⇒ `BAD_RESULT`(`reads/pad_area`)⇒ **判不了** | **判不了** |
+| `cs-supply-closed-form` | 正常工况:四项闭式(延迟/能耗/日均电流/续航)+ 续航判据**成立** + 见证点(★ G-5:日均电流**含** BLE 活动期项) | **成立** |
+| `cs-supply-degenerate-efficiency` | 退化:`converter_eff = 0` ⇒ `BAD_RESULT`(`reads/converter_eff`)⇒ **判不了** | **判不了** |
+| `cs-actuate-input-source-write` | 装载期:给 `cs.actuate` 的写集塞输入源 ⇒ `INPUT_SOURCE_WRITE` | ——(装载期红,**不是**"不成立") |
+| `cs-mount-input-source-write` | 装载期:同上(给 `cs.mount`)⇒ `INPUT_SOURCE_WRITE` | ——(装载期红) |
+| `cs-supply-input-source-write` | 装载期:同上(给 `cs.supply`)⇒ `INPUT_SOURCE_WRITE` | ——(装载期红) |
+
+> ★ **G-8(开关卡死)** 的新输入位 `machine.switch_jammed`(`kind:"input"` · ADR-0059)⇒
+> ⑧⑨ 两道闸(堵转/超时)**运行期可触发** ⇒ 由 `cs_v1.rs` 的单测
+> `jammed_switch_trips_stall_protection` 实证(卡死 ⇒ flip 0 · stall 1 · phase 3 · 残余力 0)。
+
+> ★ 这 **12** 条用例与 **12** 份快照在 `./cases/` 与 `./snapshots/`;
+> **既有 144 条用例与快照逐字节不变**(新行为 = 新条目)。
+>
+> ★ **用例里的空间是"缩减空间"**:落库定义
+> ([`../apps/coffee-switch-actuator/space/cs-actuator.json`](../apps/coffee-switch-actuator/space/cs-actuator.json))
+> 的 **16 个成员**里,只有 `drive` `machine` `bracket` `ble` `power` **5 个**参与这三个行为
+> ⇒ 用例只带这 5 个成员(其余 11 个是几何件)⇒ **读集 / 写集 / 判据 / 阈值与落库定义逐条一致**,
+> **数值逐位相同**(用例的期望值是手写的,再与内核实测对账 —— 对不上就不发文件)。
+>
+> ★ **这 12 条用例是手写的**(不是 `gen_cases` 生成的):本轮的写域不含
+> [`../kernel-rs/src/bin/gen_cases.rs`](../kernel-rs/src/bin/gen_cases.rs) ⇒ **登记为偏差**,
+> 待 Lead 决定是否把它们并进生成器。
+

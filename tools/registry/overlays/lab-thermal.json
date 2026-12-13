@@ -1,0 +1,2627 @@
+{
+ "schema": "simspace-projection-registry-review/1.0",
+ "app": "lab-thermal",
+ "created": "2026-11-29",
+ "author": "p2-lab(task-25)",
+ "spec": "docs/design/projection-registry-spec.md",
+ "provenance": {
+  "space_sha256": "sha256:4c9962ecfe540ca0837cd78d0316a6500676253b6219bf5a6038f422903f8755",
+  "visual_map_sha256": "sha256:055dd12896c587065d9399c46753c7d676890bf5c1e96a9d7b41eb8bd62cebcc",
+  "assets_manifest_sha256": "sha256:598ea6aacade5b45ae9cfa944959c4c87e9804394a8e7a74bab8fefb7a42a17e",
+  "csg_tree_path": "artifacts/lab-thermal/csg-tree.json",
+  "base_registry": "artifacts/lab-thermal/projection-registry.json"
+ },
+ "targets": [
+  "cad-step",
+  "cad-dxf",
+  "cad-bom",
+  "gcode",
+  "render",
+  "mesh-stl",
+  "csg-tree",
+  "external-validation"
+ ],
+ "rationale_overrides": {
+  "camera|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "camera|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d)"
+   ]
+  },
+  "camera|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d)"
+   ]
+  },
+  "camera|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d)"
+   ]
+  },
+  "camera|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d)"
+   ]
+  },
+  "camera|render": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d)"
+   ]
+  },
+  "chiller_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "chiller_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 chiller_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[chiller_01].geometry_source = asset-mesh(assets/meshes/chiller.mesh.json; sha256=61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff)"
+   ]
+  },
+  "chiller_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 chiller_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[chiller_01].geometry_source = asset-mesh(assets/meshes/chiller.mesh.json; sha256=61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff)"
+   ]
+  },
+  "chiller_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[chiller_01].geometry_source = asset-mesh(assets/meshes/chiller.mesh.json; sha256=61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff)"
+   ]
+  },
+  "chiller_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 chiller_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[chiller_01].geometry_source = asset-mesh(assets/meshes/chiller.mesh.json; sha256=61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff)"
+   ]
+  },
+  "chiller_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 chiller_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[chiller_01].geometry_source = asset-mesh(assets/meshes/chiller.mesh.json; sha256=61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff)"
+   ]
+  },
+  "dev_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "dev_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_01].geometry_source = asset-mesh(assets/meshes/dev_01_box.mesh.json; sha256=06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a)"
+   ]
+  },
+  "dev_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_01].geometry_source = asset-mesh(assets/meshes/dev_01_box.mesh.json; sha256=06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a)"
+   ]
+  },
+  "dev_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[dev_01].geometry_source = asset-mesh(assets/meshes/dev_01_box.mesh.json; sha256=06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a)"
+   ]
+  },
+  "dev_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_01].geometry_source = asset-mesh(assets/meshes/dev_01_box.mesh.json; sha256=06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a)"
+   ]
+  },
+  "dev_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_01].geometry_source = asset-mesh(assets/meshes/dev_01_box.mesh.json; sha256=06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a)"
+   ]
+  },
+  "dev_02|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "dev_02|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_02 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_02].geometry_source = asset-mesh(assets/meshes/dev_02_box.mesh.json; sha256=17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64)"
+   ]
+  },
+  "dev_02|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_02 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_02].geometry_source = asset-mesh(assets/meshes/dev_02_box.mesh.json; sha256=17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64)"
+   ]
+  },
+  "dev_02|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[dev_02].geometry_source = asset-mesh(assets/meshes/dev_02_box.mesh.json; sha256=17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64)"
+   ]
+  },
+  "dev_02|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_02 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_02].geometry_source = asset-mesh(assets/meshes/dev_02_box.mesh.json; sha256=17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64)"
+   ]
+  },
+  "dev_02|render": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_02 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_02].geometry_source = asset-mesh(assets/meshes/dev_02_box.mesh.json; sha256=17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64)"
+   ]
+  },
+  "dev_03|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "dev_03|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_03 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_03].geometry_source = asset-mesh(assets/meshes/dev_03_box.mesh.json; sha256=baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb)"
+   ]
+  },
+  "dev_03|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_03 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_03].geometry_source = asset-mesh(assets/meshes/dev_03_box.mesh.json; sha256=baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb)"
+   ]
+  },
+  "dev_03|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[dev_03].geometry_source = asset-mesh(assets/meshes/dev_03_box.mesh.json; sha256=baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb)"
+   ]
+  },
+  "dev_03|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_03 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_03].geometry_source = asset-mesh(assets/meshes/dev_03_box.mesh.json; sha256=baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb)"
+   ]
+  },
+  "dev_03|render": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_03 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_03].geometry_source = asset-mesh(assets/meshes/dev_03_box.mesh.json; sha256=baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb)"
+   ]
+  },
+  "dev_04|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "dev_04|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_04 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_04].geometry_source = asset-mesh(assets/meshes/dev_04_box.mesh.json; sha256=74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836)"
+   ]
+  },
+  "dev_04|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_04 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_04].geometry_source = asset-mesh(assets/meshes/dev_04_box.mesh.json; sha256=74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836)"
+   ]
+  },
+  "dev_04|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[dev_04].geometry_source = asset-mesh(assets/meshes/dev_04_box.mesh.json; sha256=74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836)"
+   ]
+  },
+  "dev_04|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_04 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_04].geometry_source = asset-mesh(assets/meshes/dev_04_box.mesh.json; sha256=74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836)"
+   ]
+  },
+  "dev_04|render": {
+   "code": "has-geometric-source",
+   "text": "成员 dev_04 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[dev_04].geometry_source = asset-mesh(assets/meshes/dev_04_box.mesh.json; sha256=74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836)"
+   ]
+  },
+  "exhaust_fan_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "exhaust_fan_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 exhaust_fan_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[exhaust_fan_01].geometry_source = asset-mesh(assets/meshes/exhaust_fan.mesh.json; sha256=a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2)"
+   ]
+  },
+  "exhaust_fan_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 exhaust_fan_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[exhaust_fan_01].geometry_source = asset-mesh(assets/meshes/exhaust_fan.mesh.json; sha256=a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2)"
+   ]
+  },
+  "exhaust_fan_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[exhaust_fan_01].geometry_source = asset-mesh(assets/meshes/exhaust_fan.mesh.json; sha256=a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2)"
+   ]
+  },
+  "exhaust_fan_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 exhaust_fan_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[exhaust_fan_01].geometry_source = asset-mesh(assets/meshes/exhaust_fan.mesh.json; sha256=a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2)"
+   ]
+  },
+  "exhaust_fan_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 exhaust_fan_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[exhaust_fan_01].geometry_source = asset-mesh(assets/meshes/exhaust_fan.mesh.json; sha256=a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2)"
+   ]
+  },
+  "fan_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "fan_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 fan_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[fan_01].geometry_source = asset-mesh(assets/meshes/fan.mesh.json; sha256=08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb)"
+   ]
+  },
+  "fan_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 fan_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[fan_01].geometry_source = asset-mesh(assets/meshes/fan.mesh.json; sha256=08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb)"
+   ]
+  },
+  "fan_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[fan_01].geometry_source = asset-mesh(assets/meshes/fan.mesh.json; sha256=08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb)"
+   ]
+  },
+  "fan_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 fan_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[fan_01].geometry_source = asset-mesh(assets/meshes/fan.mesh.json; sha256=08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb)"
+   ]
+  },
+  "fan_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 fan_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[fan_01].geometry_source = asset-mesh(assets/meshes/fan.mesh.json; sha256=08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb)"
+   ]
+  },
+  "heater_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "heater_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 heater_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[heater_01].geometry_source = asset-mesh(assets/meshes/heater.mesh.json; sha256=04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63)"
+   ]
+  },
+  "heater_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 heater_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[heater_01].geometry_source = asset-mesh(assets/meshes/heater.mesh.json; sha256=04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63)"
+   ]
+  },
+  "heater_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[heater_01].geometry_source = asset-mesh(assets/meshes/heater.mesh.json; sha256=04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63)"
+   ]
+  },
+  "heater_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 heater_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[heater_01].geometry_source = asset-mesh(assets/meshes/heater.mesh.json; sha256=04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63)"
+   ]
+  },
+  "heater_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 heater_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[heater_01].geometry_source = asset-mesh(assets/meshes/heater.mesh.json; sha256=04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63)"
+   ]
+  },
+  "power_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "power_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 power_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power_01].geometry_source = asset-mesh(assets/meshes/power.mesh.json; sha256=76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f)"
+   ]
+  },
+  "power_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 power_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power_01].geometry_source = asset-mesh(assets/meshes/power.mesh.json; sha256=76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f)"
+   ]
+  },
+  "power_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[power_01].geometry_source = asset-mesh(assets/meshes/power.mesh.json; sha256=76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f)"
+   ]
+  },
+  "power_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 power_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power_01].geometry_source = asset-mesh(assets/meshes/power.mesh.json; sha256=76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f)"
+   ]
+  },
+  "power_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 power_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[power_01].geometry_source = asset-mesh(assets/meshes/power.mesh.json; sha256=76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f)"
+   ]
+  },
+  "rack_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "rack_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 rack_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[rack_01].geometry_source = asset-mesh(assets/meshes/rack.mesh.json; sha256=d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083)"
+   ]
+  },
+  "rack_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 rack_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[rack_01].geometry_source = asset-mesh(assets/meshes/rack.mesh.json; sha256=d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083)"
+   ]
+  },
+  "rack_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[rack_01].geometry_source = asset-mesh(assets/meshes/rack.mesh.json; sha256=d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083)"
+   ]
+  },
+  "rack_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 rack_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[rack_01].geometry_source = asset-mesh(assets/meshes/rack.mesh.json; sha256=d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083)"
+   ]
+  },
+  "rack_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 rack_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[rack_01].geometry_source = asset-mesh(assets/meshes/rack.mesh.json; sha256=d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083)"
+   ]
+  },
+  "sensor_01|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "sensor_01|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_01 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_01].geometry_source = asset-mesh(assets/meshes/sensor_01_probe.mesh.json; sha256=65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69)"
+   ]
+  },
+  "sensor_01|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_01 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_01].geometry_source = asset-mesh(assets/meshes/sensor_01_probe.mesh.json; sha256=65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69)"
+   ]
+  },
+  "sensor_01|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[sensor_01].geometry_source = asset-mesh(assets/meshes/sensor_01_probe.mesh.json; sha256=65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69)"
+   ]
+  },
+  "sensor_01|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_01 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_01].geometry_source = asset-mesh(assets/meshes/sensor_01_probe.mesh.json; sha256=65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69)"
+   ]
+  },
+  "sensor_01|render": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_01 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_01].geometry_source = asset-mesh(assets/meshes/sensor_01_probe.mesh.json; sha256=65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69)"
+   ]
+  },
+  "sensor_02|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "sensor_02|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_02 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_02].geometry_source = asset-mesh(assets/meshes/sensor_02_probe.mesh.json; sha256=da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794)"
+   ]
+  },
+  "sensor_02|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_02 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_02].geometry_source = asset-mesh(assets/meshes/sensor_02_probe.mesh.json; sha256=da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794)"
+   ]
+  },
+  "sensor_02|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[sensor_02].geometry_source = asset-mesh(assets/meshes/sensor_02_probe.mesh.json; sha256=da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794)"
+   ]
+  },
+  "sensor_02|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_02 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_02].geometry_source = asset-mesh(assets/meshes/sensor_02_probe.mesh.json; sha256=da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794)"
+   ]
+  },
+  "sensor_02|render": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_02 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_02].geometry_source = asset-mesh(assets/meshes/sensor_02_probe.mesh.json; sha256=da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794)"
+   ]
+  },
+  "sensor_03|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "sensor_03|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_03 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_03].geometry_source = asset-mesh(assets/meshes/sensor_03_probe.mesh.json; sha256=eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419)"
+   ]
+  },
+  "sensor_03|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_03 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_03].geometry_source = asset-mesh(assets/meshes/sensor_03_probe.mesh.json; sha256=eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419)"
+   ]
+  },
+  "sensor_03|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[sensor_03].geometry_source = asset-mesh(assets/meshes/sensor_03_probe.mesh.json; sha256=eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419)"
+   ]
+  },
+  "sensor_03|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_03 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_03].geometry_source = asset-mesh(assets/meshes/sensor_03_probe.mesh.json; sha256=eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419)"
+   ]
+  },
+  "sensor_03|render": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_03 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_03].geometry_source = asset-mesh(assets/meshes/sensor_03_probe.mesh.json; sha256=eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419)"
+   ]
+  },
+  "sensor_04|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 以 --map-as-bom(映射表 parts[] 为真源,无采购目录)",
+   "evidence": [
+    "artifacts/lab-thermal/bom.json + bom.csv(p3-bom 产物)",
+    "缺口 G-lab-bom-1:无采购目录,bom 以 visual-map parts[] 为真源(honest_bounds ⑤)"
+   ]
+  },
+  "sensor_04|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_04 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_04].geometry_source = asset-mesh(assets/meshes/sensor_04_probe.mesh.json; sha256=79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d)"
+   ]
+  },
+  "sensor_04|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_04 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_04].geometry_source = asset-mesh(assets/meshes/sensor_04_probe.mesh.json; sha256=79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d)"
+   ]
+  },
+  "sensor_04|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[sensor_04].geometry_source = asset-mesh(assets/meshes/sensor_04_probe.mesh.json; sha256=79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d)"
+   ]
+  },
+  "sensor_04|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_04 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_04].geometry_source = asset-mesh(assets/meshes/sensor_04_probe.mesh.json; sha256=79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d)"
+   ]
+  },
+  "sensor_04|render": {
+   "code": "has-geometric-source",
+   "text": "成员 sensor_04 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[sensor_04].geometry_source = asset-mesh(assets/meshes/sensor_04_probe.mesh.json; sha256=79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d)"
+   ]
+  }
+ },
+ "export_spec_overrides": {
+  "camera|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "camera|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/camera.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:cd96f9299ffd9847dc52ce0b88de87aaa7e3f26f878ee50da7a58cc95ee7342d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "chiller_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "chiller_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/chiller.mesh.json sha256:61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['chiller'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "chiller_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/chiller.mesh.json sha256:61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['chiller'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "chiller_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/chiller.mesh.json sha256:61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['chiller'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "chiller_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/chiller.mesh.json sha256:61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['chiller'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/chiller_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "chiller_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/chiller.mesh.json sha256:61a90fe5c55b54f6b8044f41bb344a1ba026f4e45f87738b5acea752ab13a7ff · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['chiller'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "dev_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_01_box.mesh.json sha256:06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_01_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_01_box.mesh.json sha256:06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_01_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_01_box.mesh.json sha256:06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_01_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_01_box.mesh.json sha256:06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_01_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/dev_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_01_box.mesh.json sha256:06f48fe9fc68dde00f87231223b43ad259992dd193c09454a1efc9386821e06a · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_01_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_02|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "dev_02|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_02_box.mesh.json sha256:17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_02_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_02|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_02_box.mesh.json sha256:17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_02_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_02|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_02_box.mesh.json sha256:17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_02_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_02|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_02_box.mesh.json sha256:17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_02_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/dev_02.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_02|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_02_box.mesh.json sha256:17b651c1e34d7ef2e7fb3920771ad699997bacfea6f59f31938de5dde7d8fc64 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_02_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_03|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "dev_03|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_03_box.mesh.json sha256:baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_03_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_03|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_03_box.mesh.json sha256:baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_03_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_03|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_03_box.mesh.json sha256:baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_03_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_03|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_03_box.mesh.json sha256:baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_03_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/dev_03.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_03|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_03_box.mesh.json sha256:baddf47498c7fe8e544a65afbd5be4f3f26147c0632626ff144210daaeef5bcb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_03_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_04|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "dev_04|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_04_box.mesh.json sha256:74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_04_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_04|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_04_box.mesh.json sha256:74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_04_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_04|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_04_box.mesh.json sha256:74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_04_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_04|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_04_box.mesh.json sha256:74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_04_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/dev_04.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "dev_04|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/dev_04_box.mesh.json sha256:74765307c206491d84940aedbb396231a2ef51382c48f24fe5aa62333dd10836 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['dev_04_box'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "exhaust_fan_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "exhaust_fan_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/exhaust_fan.mesh.json sha256:a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['exhaust_fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "exhaust_fan_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/exhaust_fan.mesh.json sha256:a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['exhaust_fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "exhaust_fan_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/exhaust_fan.mesh.json sha256:a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['exhaust_fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "exhaust_fan_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/exhaust_fan.mesh.json sha256:a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['exhaust_fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/exhaust_fan_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "exhaust_fan_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/exhaust_fan.mesh.json sha256:a2b80a8cf7a4ce18b482f08b0dde921e414a1c9e731482fe7d9c54f0d30d29b2 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['exhaust_fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "fan_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "fan_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/fan.mesh.json sha256:08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "fan_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/fan.mesh.json sha256:08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "fan_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/fan.mesh.json sha256:08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "fan_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/fan.mesh.json sha256:08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/fan_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "fan_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/fan.mesh.json sha256:08570ef019d2b51bd300627470b5215d27b39877af9d733c47203dbcb3298cfb · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['fan'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "heater_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "heater_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/heater.mesh.json sha256:04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['heater'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "heater_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/heater.mesh.json sha256:04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['heater'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "heater_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/heater.mesh.json sha256:04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['heater'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "heater_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/heater.mesh.json sha256:04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['heater'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/heater_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "heater_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/heater.mesh.json sha256:04c35d6b4e6e8aca1569cace5c100159aba1b757c436565ce36d4cda91dd6e63 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['heater'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "power_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power.mesh.json sha256:76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power.mesh.json sha256:76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power.mesh.json sha256:76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power.mesh.json sha256:76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/power_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "power_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/power.mesh.json sha256:76db473b79dd73b6226c20f7f36ad5f807c436474e2852fffa3cbf9d4a04247f · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['power'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "rack_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "rack_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rack.mesh.json sha256:d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rack'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "rack_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rack.mesh.json sha256:d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rack'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "rack_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rack.mesh.json sha256:d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rack'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "rack_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rack.mesh.json sha256:d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rack'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/rack_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "rack_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rack.mesh.json sha256:d97580a17fa1b3ba136639b277813dde38986e14db221f6e7eca201564e24083 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rack'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_01|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "sensor_01|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_01_probe.mesh.json sha256:65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_01_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_01|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_01_probe.mesh.json sha256:65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_01_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_01|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_01_probe.mesh.json sha256:65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_01_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_01|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_01_probe.mesh.json sha256:65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_01_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/sensor_01.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_01|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_01_probe.mesh.json sha256:65c567ecdbf4fba59aaa4c72b0abfdaba879e348f8f789c515f060b11e699b69 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_01_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_02|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "sensor_02|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_02_probe.mesh.json sha256:da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_02_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_02|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_02_probe.mesh.json sha256:da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_02_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_02|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_02_probe.mesh.json sha256:da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_02_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_02|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_02_probe.mesh.json sha256:da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_02_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/sensor_02.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_02|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_02_probe.mesh.json sha256:da5bf97518ad705a78e6fd261efbf4c3cf0cdee2b6726fd33a13574b9e236794 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_02_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_03|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "sensor_03|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_03_probe.mesh.json sha256:eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_03_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_03|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_03_probe.mesh.json sha256:eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_03_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_03|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_03_probe.mesh.json sha256:eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_03_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_03|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_03_probe.mesh.json sha256:eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_03_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/sensor_03.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_03|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_03_probe.mesh.json sha256:eefaa88a8dab3156b7d2304dad76a1cc99214041b8109d64ce0bf0409699c419 · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_03_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_04|cad-bom": {
+   "mode": "analytic-solid",
+   "mapping": "bom(零件配置合并视图,p3-bom)",
+   "source": "catalog/parts-*.json + visual-map(sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现)",
+   "appearance": "不适用(表格视图)",
+   "outputs": [
+    "artifacts/lab-thermal/bom.json",
+    "artifacts/lab-thermal/bom.csv"
+   ],
+   "verification": {
+    "assert": "数量对账:p3-check ① 过;--map-as-bom(无采购目录,缺口 G-lab-bom-1 已登记)",
+    "result": "PASS(p3-check ①)"
+   }
+  },
+  "sensor_04|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_04_probe.mesh.json sha256:79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_04_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.step",
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT 断言通过(validate_external.py ✓);成员 15/15 asset-mesh(csg-tree.json)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_04|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_04_probe.mesh.json sha256:79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_04_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[](15/15),geometry_source=asset-mesh(rack=型材框架/fan=风机构造器)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_04|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_04_probe.mesh.json sha256:79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_04_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "validate_external.py lab-thermal ✓",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_04|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_04_probe.mesh.json sha256:79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_04_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/mesh/sensor_04.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/lab-thermal/mesh/ 15 件 stl == 成员数(validate_external.py ✓)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "sensor_04|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/sensor_04_probe.mesh.json sha256:79e3ca3a4c181dc489c0b049f90128a6cf847b4b79df40f31ebe880457e4dd4d · license CC0-1.0(manifest apps/lab-thermal/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['sensor_04_probe'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/lab-thermal/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧 1600×1200 + 掩码反查链(p2-check.sh L4 ✓;遮挡件留痕)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  }
+ },
+ "verification_notes": {},
+ "corrections": [
+  {
+   "member_id": "rack_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "rack_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "power_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "power_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "fan_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "fan_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "exhaust_fan_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "exhaust_fan_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "heater_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "heater_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "chiller_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "chiller_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_01",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_01",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_02",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_02",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_02",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_02",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_03",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_03",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_03",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_03",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_04",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "dev_04",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_04",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "sensor_04",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "热学实验台,无板件下料需求",
+    "evidence": [
+     "apps/lab-thermal/catalog/params.json meta:热学台场景;无板件 catalog",
+     "artifacts/lab-thermal/ 无 dxf/ 目录"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "无加工能力(热学工况)",
+    "evidence": [
+     "apps/lab-thermal/space/lab-thermal.json functions = fan_curve/channel/air_flow/fan_force/cross_heat/exhaust_margin/sensor_deviation/power_headroom(热学族,无刀路)"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  }
+ ],
+ "no_absence_evidence": "no 项成员在产物里确实不存在由 R3 机检断言(该成员不在对应产物实体表/掩码/行集)"
+}

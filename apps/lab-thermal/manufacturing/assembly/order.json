@@ -1,0 +1,241 @@
+{
+  "app": "lab-thermal",
+  "process_card_alignment": {
+    "aligned": 0,
+    "members_with_cards": 0,
+    "mismatched": [],
+    "rule": "成员有工艺卡 ⇒ 卡内必须含装配工序(与 order 的装配步骤同一件一序)"
+  },
+  "provenance": {
+    "fasteners_file": {
+      "path": "assembly/fasteners.json",
+      "sha256": "cb15cba5da957e240be0c3d9ace7f234876c974c937002a18ca3180335a33d8f"
+    },
+    "inputs": [
+      {
+        "path": "space/lab-thermal.json",
+        "sha256": "a8e8140109afa64dc0e1667edb99e2f88de83011e5cf8a6a702f90d43a56eb2d"
+      },
+      {
+        "path": "../../artifacts/lab-thermal/csg-tree.json",
+        "sha256": "056a555fdd6ff1494eb4350dcaf6120544a9c0729eb82d10871f71da52fb9ec9"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "rule": "挂接树拓扑序(先装父后装子);连接紧固件已声明者带工具/扭矩,未声明者显式标未声明",
+  "schema": "simspace-assembly-order/1.0",
+  "steps": [
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": null,
+      "member": "rack_01",
+      "parent": null,
+      "prerequisites": [],
+      "step": 1,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "camera",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 2,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "chiller_01",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 3,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "dev_01",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 4,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "sensor_01",
+      "parent": "dev_01",
+      "prerequisites": [
+        4
+      ],
+      "step": 5,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "dev_02",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 6,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "sensor_02",
+      "parent": "dev_02",
+      "prerequisites": [
+        6
+      ],
+      "step": 7,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "dev_03",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 8,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "sensor_03",
+      "parent": "dev_03",
+      "prerequisites": [
+        8
+      ],
+      "step": 9,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "dev_04",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 10,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "sensor_04",
+      "parent": "dev_04",
+      "prerequisites": [
+        10
+      ],
+      "step": 11,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "exhaust_fan_01",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 12,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "fan_01",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 13,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "heater_01",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 14,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    },
+    {
+      "action": "install",
+      "checkpoint": "挂接边对账:贴合间隙 == 声明值(f-assembly-spec N8b 口径);复合后 bbox 对账(mesh-export N8 系列)",
+      "fastener": null,
+      "frame": "base",
+      "member": "power_01",
+      "parent": "rack_01",
+      "prerequisites": [
+        1
+      ],
+      "step": 15,
+      "tool": "未声明(该连接紧固件未声明 ⇒ 工具未定)",
+      "torque_nm": null
+    }
+  ]
+}

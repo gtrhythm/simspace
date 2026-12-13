@@ -1,0 +1,26 @@
+{
+  "envelope_version": "1.0",
+  "error": {
+    "category": "definition",
+    "code": "INPUT_SOURCE_WRITE",
+    "detail": {
+      "quantity": "actions_per_day@member"
+    },
+    "location": "functions/mount/writes",
+    "reason": "输入源只读,不能写:actions_per_day@member",
+    "suggestion": "输入源是外部给定的量;要让它随行为变化,就把它声明成成员变量(有唯一写者)",
+    "witness": null
+  },
+  "events": [],
+  "execution_order": [],
+  "exit_code": 2,
+  "kernel_issued": "445d0c10115405511c5f044b085d5e4b59114542011843071b504f5c5046410d585a1a510a56424a5d54164754545649590047575009185b431546561442521e",
+  "probes": {},
+  "provenance": {},
+  "records": [],
+  "space_id": "coffee-switch-actuator",
+  "status": "invalid",
+  "step": 0,
+  "summary": {},
+  "time": 0.0
+}

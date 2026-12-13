@@ -1,0 +1,96 @@
+{
+  "format": "simspace-soiling-law/1.0",
+  "note": "I1 第一版演化律:驱动量只用**现成状态**(位置/速度/机械误差/光功率)⇒ 不需要逐步接触(P0-2 的结论)。观感后果只影响渲染,不进任何判定记录。",
+  "channels": [
+    {
+      "id": "wear",
+      "part_id": "laser_head",
+      "driver": {
+        "owner": "axis_x",
+        "owner_kind": "member",
+        "target_id": "axis_x",
+        "name": "cmd_vel"
+      },
+      "rate": 150.0,
+      "gain": 1.0,
+      "saturation": 1.0,
+      "decay": 0.0,
+      "look": {
+        "color": [
+          0.42,
+          0.43,
+          0.45
+        ],
+        "roughness_delta": -0.12,
+        "mix": 0.7
+      },
+      "note": "机械误差驱动 ⇒ **迎着运动方向的面**被磨(权重 1.0),**顶面**落少量浮尘(权重 0.2) ⇒ 多面 + 权重 ⇒ 物理高值区与脏污高值区**不重合** ⇒ 召回率(MP-1a)有鉴别力",
+      "faces": [
+        {
+          "rule": "leading",
+          "weight": 1.0
+        },
+        {
+          "rule": "top",
+          "weight": 0.2
+        }
+      ],
+      "motion_axis": "x"
+    },
+    {
+      "id": "wear",
+      "part_id": "x_screw",
+      "driver": {
+        "owner": "axis_x+head",
+        "owner_kind": "pair",
+        "target_id": "head_x",
+        "name": "err_abs"
+      },
+      "rate": 400.0,
+      "gain": 20.0,
+      "saturation": 1.0,
+      "decay": 0.0,
+      "look": {
+        "color": [
+          0.48,
+          0.47,
+          0.46
+        ],
+        "roughness_delta": -0.08,
+        "mix": 0.5
+      },
+      "note": "误差(err_abs)驱动 ⇒ 丝杠磨损与误差同向(增量-驱动量秩相关可测)",
+      "faces": "leading",
+      "motion_axis": "x"
+    },
+    {
+      "id": "oil",
+      "part_id": "workpiece",
+      "driver": {
+        "owner": "head",
+        "owner_kind": "member",
+        "target_id": "head",
+        "name": "beam_power"
+      },
+      "rate": 0.5,
+      "gain": 1.0,
+      "saturation": 0.6,
+      "decay": 0.02,
+      "look": {
+        "color": [
+          0.16,
+          0.14,
+          0.12
+        ],
+        "roughness_delta": -0.1,
+        "mix": 0.6
+      },
+      "note": "光功率驱动 ⇒ **顶面**积烟尘(面级);**带衰减** ⇒ 允许「变干净」(非单调 ⇒ 非平稳);**每 25 步擦一次**(清洁事件 ⇒ 观测侧的非平稳性来源)",
+      "faces": "top",
+      "clean": {
+        "every": 25,
+        "factor": 0.45
+      }
+    }
+  ]
+}

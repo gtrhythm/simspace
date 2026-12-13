@@ -1,0 +1,430 @@
+{
+ "schema": "simspace-fastener-decision/1.0",
+ "app": "coffee-switch-actuator",
+ "note": "★ 本表**不含任何编造的紧固件**：候选池只列目录里确实存在的条目;每条连接列出必须由工程决定的项与连接级核算还缺的数据。",
+ "pool": [
+  {
+   "id": "leadscrew-t8x2",
+   "name": "T8×2 梯形丝杠(单头 2 mm 导程)",
+   "catalog_file": "parts-mechanics.json",
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "specs": {
+    "length_mm": 300
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商首页可达;梯形丝杠系列在 THK 站内,具体型号页未逐一核对",
+   "kind": "标准件"
+  },
+  {
+   "id": "leadscrew-t8x1",
+   "name": "T8×1 梯形丝杠(单头,自锁最好)",
+   "catalog_file": "parts-mechanics.json",
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "specs": {
+    "length_mm": 300
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商首页可达",
+   "kind": "标准件"
+  },
+  {
+   "id": "nut-t8-antibacklash",
+   "name": "T8 消隙(防间隙)梯形螺母",
+   "catalog_file": "parts-mechanics.json",
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "specs": {
+    "thread": "Tr8×2(可配 Tr8×1/×4)",
+    "length_mm": 24
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "嵌件/螺母"
+  },
+  {
+   "id": "screw-m3x10",
+   "name": "十字盘头螺钉 M3×10(不锈钢)",
+   "catalog_file": "parts-mechanics.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M3×0.5",
+    "length_mm": 10,
+    "material": "304 不锈钢",
+    "grade": "A2-70"
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "标准件"
+  },
+  {
+   "id": "screw-m2x6",
+   "name": "十字盘头螺钉 M2×6(不锈钢)",
+   "catalog_file": "parts-mechanics.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M2×0.4",
+    "length_mm": 6
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "标准件"
+  },
+  {
+   "id": "screw-m4x12",
+   "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+   "catalog_file": "parts-mechanics.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M4×0.7",
+    "length_mm": 12
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "标准件"
+  },
+  {
+   "id": "heatset-insert-m3",
+   "name": "M3 热熔螺母(黄铜/不锈钢)",
+   "catalog_file": "parts-mechanics.json",
+   "material": "A2-70 不锈钢",
+   "specs": {
+    "thread": "M3×0.5",
+    "length_mm": 4
+   },
+   "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+   "kind": "嵌件/螺母"
+  }
+ ],
+ "pool_count": 7,
+ "edges": [
+  {
+   "parent": "machine",
+   "child": "ble",
+   "parent_material": "6061-T6 铝板(钣金折弯)",
+   "child_material": "",
+   "parent_part": "made-rear-hook",
+   "child_part": "",
+   "frame": "flush+z:45",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "machine",
+   "child": "bracket",
+   "parent_material": "6061-T6 铝板(钣金折弯)",
+   "child_material": "铝 6061-T6 3 mm",
+   "parent_part": "made-rear-hook",
+   "child_part": "made-motor-plate",
+   "frame": "flush+z:0",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "bracket",
+   "child": "camera",
+   "parent_material": "铝 6061-T6 3 mm",
+   "child_material": "",
+   "parent_part": "made-motor-plate",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "bracket",
+   "child": "drive",
+   "parent_material": "铝 6061-T6 3 mm",
+   "child_material": "PA-CF(碳纤增强尼龙)",
+   "parent_part": "made-motor-plate",
+   "child_part": "made-carriage",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_30",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_35",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_40",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_seat",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "finger_seat",
+   "child": "lateral_seat",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "bracket",
+   "child": "lift_cam",
+   "parent_material": "铝 6061-T6 3 mm",
+   "child_material": "",
+   "parent_part": "made-motor-plate",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "limit_block_1",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "limit_block_2",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "drive",
+   "child": "limit_block_3",
+   "parent_material": "PA-CF(碳纤增强尼龙)",
+   "child_material": "",
+   "parent_part": "made-carriage",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "bracket",
+   "child": "motor_mount",
+   "parent_material": "铝 6061-T6 3 mm",
+   "child_material": "",
+   "parent_part": "made-motor-plate",
+   "child_part": "",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "machine",
+   "child": "power",
+   "parent_material": "6061-T6 铝板(钣金折弯)",
+   "child_material": "",
+   "parent_part": "made-rear-hook",
+   "child_part": "",
+   "frame": "flush+z:0",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  }
+ ],
+ "counts": {
+  "edges_total": 15,
+  "declared": 0,
+  "to_decide": 15,
+  "pool_available": 7
+ }
+}

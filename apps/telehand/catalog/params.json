@@ -135,9 +135,10 @@
     "cable": {
       "inner_diameter": 0.0015,
       "outer_diameter": 0.003,
-      "material": "steel 7x7",
-      "friction_coef": 0.18,
-      "friction_coef_design": 0.1,
+      "material": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
+      "friction_coef": 0.1,
+      "friction_coef_design": 0.04,
+      "friction_coef_unlubricated": 0.18,
       "stretch_k": 2000000.0,
       "total_length": 1.15,
       "pre_tension": 2.0,
@@ -349,13 +350,18 @@
     },
     "arm.cable.friction_coef": {
       "level": "B",
-      "source": "PTFE 外管 + 钢内丝,干摩擦 0.18",
-      "note": "手册级;设计值另见 friction_coef_design"
+      "source": "规格化摩擦对 = 内丝 PTFE 干膜润滑 ↔ PTFE 管内壁;The Engineering ToolBox (2004) Friction - Coefficients for Common Materials and Surfaces 表「PTFE | PTFE | Clean and Dry | μ=0.04(静/动)」⇒ 取 2.5× 保守裕度(装配污染/涂层磨损)⇒ 0.10;https://www.engineeringtoolbox.com/friction-coefficients-d_778.html(2026-12-03 访问)",
+      "note": "**判据用名义值**;β=150°(5 节×30°)⇒ 沿程损耗 23.0% ≤ 25% ⇒ 达标(裕度 2.0 pt)· 对应目录条目 wire-rope-1p5-7x7 的 surface_treatment(内丝 PTFE 干膜润滑)· 规格落地见 manufacturing/gaps.md G8"
     },
     "arm.cable.friction_coef_design": {
-      "level": "C",
-      "source": "UHMW/滚轮导向时的目标值 0.10",
-      "note": "0.18 时沿程损耗 37.6% ⇒ 超 25% 判据;0.10 时 23.1% ⇒ 达标。待实测"
+      "level": "B",
+      "source": "同表 PTFE|PTFE 标称 μ=0.04(乐观下界对照)",
+      "note": "乐观工况 μ=0.04 ⇒ 损耗 10.2%;**判据不以本值为准**"
+    },
+    "arm.cable.friction_coef_unlubricated": {
+      "level": "B",
+      "source": "The Engineering ToolBox (2004) 同表「PTFE | Steel | Clean and Dry | μ=0.05–0.20」上界;未润滑钢内丝↔PTFE 管的退化工况",
+      "note": "退化对照值(涂层缺失/未按规格供货时):β=150° ⇒ 损耗 37.6% ⇒ 超判据 ⇒ 该工况必须靠降低包角(每节 30°→18.3°,β=91.5°)兜底 ⇒ 见 manufacturing/gaps.md G8 与 fix_options C 方案"
     },
     "arm.cable.stretch_k": {
       "level": "B",

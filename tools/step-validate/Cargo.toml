@@ -1,0 +1,20 @@
+# step-validate · STEP(AP214)结构自洽校验器(P6-L3 · task-19)
+# ★ 自研:实体引用完整性 · 拓扑闭环 · 单位/坐标口径 · 与 csg-tree.json 逐实体对账。
+# ★ 仅 std(simspace-kernel 依赖仅用于 canonical 出处)。
+[package]
+name = "step-validate"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace STEP 结构自洽校验器(自研;非 OCCT 级互操作证明)"
+license = "MIT"
+
+[dependencies]
+simspace-kernel = { path = "../../kernel-rs" }
+geo-kernel = { path = "../geo-kernel" }
+
+[workspace]
+
+[[bin]]
+name = "step-validate"
+path = "src/main.rs"

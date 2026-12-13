@@ -1,0 +1,380 @@
+# 目标达成台账 · 第三册（分层契约落成机检）
+
+> **目标**：把 [`layer-contract.md`](./layer-contract.md) 从**文档**落成**机检** —— 让"层与层之间的边界"今天就能自己变红，而不是靠默契。
+> **纪律**：① 每条断言带出处（文件 · 错误码 · 门禁项 · handbook 的场景 id）；② 做不到的显式登记；③ **先审检查本身，再决定改代码还是改检查**。
+
+---
+
+## 1 · 这一轮的五条缝与它们的状态
+
+| 编号 | 缝 | 状态 | 落地物 | 守它的机检 | 缺口 |
+|---|---|---|---|---|---|
+| **P-A** | 粒度声明（L6）↔ 空间定义（L3/L5）**没有差集机检** | ✅ **已落** | `tools/validate/fidelity_guard.py` **G10**；laser 的 `support_hertz_contact` 补 `carrier: support_contact` | **G10**（门禁项「粒度覆盖守卫 G1–G9」现含 G10）+ 负向测试 `tools/check_checks.sh` 6g5 | ①b 的覆盖缺口（空间有而没声明的函数）**四台实测都是 0** ⇒ 暂无缺口；一旦出现 ⇒ 必须写 `functions_coverage_note`（含数字）否则红 |
+| **P-B** | 请求语言（definition/params/steps/judge/probes/contacts/variants）**没有 schema** | ✅ **已落（2026-12-07）** | `conformance/request.schema.json`（顶层白名单·段内开放）+ `tools/validate/check_request_schema.py`（R1–R3） | 门禁项「**请求通道契约 R1–R3**」+ 负向测试 `check_checks.sh` 6g6 | ★ 机检**当场抓到**批量导出的 `variants` 通道**从未被任何契约记录** ⇒ 已补进 schema；coffee 无落盘请求（显式跳过） |
+| **P-C** | 物理模型（L2）"准备输入"要不要单列一层 | ✅ **已定（2026-12-07 · 自查后更正）** | 契约补两条边界（见 layer-contract §4 P-C） | 运行期 `QUANTITY_NOT_OWNED` + conformance 用例 `contact-does-not-write-state` | ★ **我原先的判断有误**：`le.support_contact` 的作用域与它写的 8 个量**同属 (bench, frame) 对** ⇒ **合规**；真正的边界是**跨作用域写**，而它**只在运行期**拦 ⇒ 契约里写实即可（**零代码**） |
+| **P-D** | 信封（L5）混装（事件 1.29M 条 + 执行顺序 39 万 + 帧 3 万 ⇒ **787 MB**，而判定证据只有几十 KB） | ✅ **已落（2026-12-07）** | `conformance/envelope-channels.json`（**通道契约**）+ `tools/package/build_delivery.py` + `tools/validate/check_delivery_envelope.py`（R4–R6） | 门禁项「**交付形态 R4–R6**」+ 负向测试 6g7（篡改存储 ⇒ sha256 不符 ⇒ 红） | ★ 剥掉的通道只留**指针**（条数+文件+sha256）⇒ 证据不丢、可复核；实测 telehand **1.97 MB ⇒ 24 KB** |
+| **P-E** | 两套目录真源（`space/` 运行期 vs `catalog/` 制造·粒度·部件） | ◐ **第一步已落（2026-12-07）· 差异机检等前置** | `tools/validate/check_part_ownership.py`（**P-E1**）+ 四台的 `parts_ownership_note` 登记 | 门禁项「**归属覆盖缺口 P-E1**」 | ★ 实测前置**一个**：**件→装配成员归属四台已确认 0 件**（coffee 10 待确认 · telehand 28 待确认 · laser/lab 0 件）⇒ **没有可比对象** ⇒ 差异机检**还不能落地**；★ **几何真值不缺**（件的几何在 `assets/meshes/<part_id>.mesh.json`，不在 catalog 行里 ⇒ 归属一旦确认，**「件 vs 成员」立刻可校**）⇒ P-E1 先让缺口可见：逐台报**可比性前置**（归属已确认 ∧ 两侧几何都在），今天都是 **0 件**。原句：|
+
+---
+
+## 2 · P-A 的实测与修法（本轮实证，不自说自话）
+
+★ **先量，再改**：四台的**空间函数 vs 粒度声明函数**差集实测 ——
+
+| app | 空间函数 | 粒度声明 | 未声明 | 声明了但空间没有 |
+|---|---|---|---|---|
+| telehand | 9 | 9 | 0 | 0 |
+| coffee-switch-actuator | 3 | 3 | 0 | 0 |
+| lab-thermal | 8 | 8 | 0 | 0 |
+| **laser-engraver** | 7 | **8** | 0 | **1**（`support_hertz_contact`） |
+
+★ 那一个正是本轮上一任务（L3 接触挂载）留下的：**粒度层多声明了一个"机制"，空间里却没有对应行为** ⇒
+  **没有任何机检拦它** ⇒ 这就是 P-A 的实证。
+
+★ **修法（不是"删掉声明"，那会把 L3 的能力藏起来）**：
+  ① 粒度声明里给 `support_hertz_contact` 补 **`carrier: "support_contact"`**（它由空间里的 `support_contact` 承载）
+  —— **两个条目共享一个空间行为**（`support_contact` 同时产出 L1 装配事实与 L3 接触输入）⇒ 显式写出这层关系；
+  ② **G10** 成文：
+  - **①a** 声明的函数**必须**在空间里有同名函数，**或**显式写 `carrier` 指向存在的空间行为 ⇒ 否则红；
+  - **①b** 空间里有而没声明的函数 ⇒ 要写 `functions_coverage_note`（**含实测个数**）⇒ 否则红 ⇒
+    **覆盖缺口不许假装齐了**（四台当前实测 0 ⇒ 暂无缺口）。
+  ③ **负向测试**（`tools/check_checks.sh` 6g5）：把 `carrier` 改成不存在的行为 ⇒ G10 必须报红，**且报的是预期那条**。
+
+---
+
+## 3 · 方法纪律（本项目已经踩过两次的坑，写在这里免得再踩）
+
+1. **先审检查本身，再决定改代码还是改检查**：
+   - 坑①：标杆算例的两个门禁项被嵌进另一个项的 `bash -c` 块里 ⇒ 子 shell 里 `run` 不存在 ⇒ **门禁项根本没跑**却显示绿；
+   - 坑②：conformance 早就红了（内核加 `kernel_issued` 后快照集没跟上 ⇒ 0/144），而检查写着"失败就跳过" ⇒ **没人看见**。
+   ⇒ 落法：门禁项自检（`tools/validate/check_gate_script.py` G1/G2）+ 每加一个检查都要**负向测试**。
+2. **门禁跑的是预编译二进制** ⇒ 源码改了没人重建 ⇒ **验的是旧代码** ⇒ 门禁第一项固定是"重建 release 二进制"。
+   ★ **2026-12-07 修正（本轮又踩了一次同一个坑，但更深一层）**：重建只覆盖了 **kernel-rs** 一个 crate，
+   而渲染侧的 `export_pose` / `cprime_*` 在 **renderkit** crate 里 ⇒ **共享 target 目录也会让它们留在旧版本**
+   ⇒ 现象：`check_backends` / `check_pose_handoff` / `check_render_quality` / `check_soiling` **四个机检同时变红**，
+   而错误是 `NO_WRITER`（**旧二进制不认识新的接触写集**）⇒ **看起来像代码坏了，其实是二进制旧了**
+   ⇒ 修法：门禁的重建项改为 **两个 crate 都重建** ⇒ 四项机检恢复全绿。
+   ⇒ **教训升级**：上一次只修了 kernel-rs ⇒ 说明"重建"这件事本身**要有清单**（哪个 crate 的产物被门禁用到）。
+3. **新增通道/段落可能打破老扫描器的前提**（帧扫描器曾把下一个数组的对象当成"帧"吞进来）⇒ 扫描器必须**自己认数组边界**。
+
+---
+
+## 3b · 本轮的诚实缺口：**负向测试套件被一个前置机检挡住**
+
+★ 现象：`bash tools/check_checks.sh`（负向测试套件）**拒绝运行** ⇒ 报「前置失败:`tools/check_render_quality.sh` 现在就不绿」。
+  ⇒ 它有**四个前置**（`check_pose_handoff` / `check_render_quality` / `check_soiling` / `check_backends`）。
+
+★ **先审检查本身（本轮纪律）**，逐个查：
+| 前置 | 状态 | 归因 |
+|---|---|---|
+| `check_pose_handoff` | ✅ 绿 | — |
+| `check_soiling` | ✅ 绿 | — |
+| `check_backends` | ✅ 绿（**修好后**） | ★ **真因**：门禁的重建项**只重建 `kernel-rs`** ⇒ 渲染侧 `renderkit` 的 `export_pose` 留在旧版本 ⇒ 报 `NO_WRITER`（看着像代码坏了，其实是**二进制旧了**）⇒ 重建项已改为**两个 crate 都重建** |
+| `check_render_quality` | ❌ 仍红 | ★ **本轮把根因查清了（两条互不相同）**：① **13v LOD 链** ⇒ 根因是 **`apps/laser-engraver/assets/meshes/bench.mesh.json` 没有 `lods[]` 段** ⇒ 渲染器（`renderkit/src/obs.rs` 确实支持 LOD 链 `mesh_lods`）无 LOD 可用 ⇒ **回落主网格** ⇒ 远机位与 lod off **逐字节相同** ⇒ 13v 必红；★ 而 LOD 生成器 `tools/gen_mesh_lods.py` **不在任何管线里**（手动工具）⇒ 资产一旦被重生成就会**再丢** ⇒ 修法两条：① 给 bench 生成 lods（**会改资产指纹 ⇒ 要传播到 BOM/订单包**）② 把 LOD 生成**纳入派生刷新链**。② **参照图漂移**（hero 指纹 / legacy 路径 / 累积帧）⇒ 疑与 2026-12-05 的空间改动有关（帧多带了对级量 ⇒ 渲染输入变了 ⇒ 参照图过期）⇒ 需要像 G8.6 那次「**显式刷新**」一样处理（刷新要写明原因）⇒ **两条都不在本目标范围** ⇒ **登记为待办，不拿它冒充本目标的成果** |
+
+★ 后果与处置：**负向套件跑不了** ⇒ 本轮新增的两条负向测试**已手工验证有牙**：
+  - **6g5**（G10）：把 `carrier` 改成不存在的行为 ⇒ `fidelity_guard.py` **退出码 1** 且**命中预期那条**（含 `carrier` 字样）⇒ 还原后退出码 0；
+  - **6g6**（R1）：给请求加一个顶层白名单外的通道 `not_a_channel` ⇒ `check_request_schema.py --file` **报红并点名**该通道 ⇒ 符合预期。
+  ⇒ **待办**：① 修/刷新 `check_render_quality` 的 13v 与参照图（**不在本目标**）⇒ ② 之后重跑整套负向套件。
+
+
+### 3c · 本轮的一个结论：**P-E 只差"人确认归属"这一件事**
+
+★ 实测链条：件的几何真值在 `assets/meshes/<part_id>.mesh.json`（**不在** catalog 件行里）⇒ 归属一旦确认，
+  **「件 vs 成员」立刻可校**（几何比较逻辑已写好并带 `--selftest`：件装不进成员 ⇒ 抓住）。
+  ⇒ 唯一缺的是**人的决定**（telehand 28 件 + coffee 10 件的归属）⇒ **机器替不了**。
+
+★ 本轮另有一件值得留档的**工具链缺陷**（与分层契约同源）：**门禁只重建一个 crate** ⇒ 渲染侧二进制留在旧版本
+  ⇒ 四个机检同时红（错误是 `NO_WRITER` ⇒ 看着像代码坏了）⇒ 已修（两个 crate 都重建）。
+  ⇒ 教训：**"重建"要有清单**（哪些 crate 的产物被门禁用到）⇒ 否则同类事故会复发。
+
+
+### 3d · 资产漂移的根因（2026-12-07 查实）：**程序化资产生成器不是字节稳定的**
+
+★ 现象：末跑总闸时 **CAD 位姿一致性 P1–P4** 与 **动态 CAD 产物 D1–D5** 同时红，错误是
+  `mesh-export:frame:mesh.json SHA-256 不匹配(实际 … 不在 assets/manifest.json 中)`。
+
+★ **审检查本身**（本轮纪律）后的三步归因：
+  1. 报错指向**资产字节锁**：mesh-export 装载成员网格时要求该文件的 sha256 **出现在 `assets/manifest.json` 里**；
+  2. 盘上的 `assets/meshes/bed.mesh.json` 与清单登记的哈希**对不上**，而清单里的哈希是 **2026-11-21** 建的 ⇒ **清单早已过期**；
+  3. ★ **真因**：`tools/gen_mesh_parts.py`（精确档会**重生成**网格资产）**不是字节稳定的** ——
+     实测**同一次调用两次生成，得到不同字节**（内容逐字段相同、**键序不同**）⇒ 根因是 **Python 的 hash 随机化**
+     ⇒ 设 `PYTHONHASHSEED=0` 后两次生成**完全一致** ⇒ 证实。
+
+★ 修法（两处，缺一不可）：
+  ① **生成器字节稳定**：`json.dump(..., sort_keys=True)` ⇒ 与 hash 随机化无关 ⇒ 资产不再漂移；
+  ② **清单跟着网格走**：在 `tools/validate/exact-check.sh` 的精确档之后**立刻重建资产清单**
+     （`tools/build_asset_manifest.py --app … --created 2026-11-21`，日期固定 ⇒ 可复现）
+     ⇒ 清单永远与盘上的字节一致 ⇒ **"资产字节锁"不再误报**。
+
+★ 教训：**"检查红了"的第一嫌疑是"输入漂了"，不是"代码坏了"** —— 本轮连续第三次是这类
+  （前两次：门禁只重建一个 crate / 帧扫描器不认数组边界）⇒ ⇒ **派生链（生成器→清单→门禁）必须端到端可复现**。
+
+
+### 3e · 负向测试套件的**实测耗时**（2026-12-07）
+
+★ 现象：`bash tools/check_checks.sh` 在 **90 分钟**超时（EXIT=124）⇒ 只跑到第 6 步（"破坏资产 ⇒ 整套渲染质量机检也必须失败"）。
+  ⇒ 原因：① **前置**要跑五套机检（其中 `check_render_quality` ~30 min、`check_backends` ~25 min）
+  ⇒ ② 其中若干负向步骤**本身**还要**整套重跑**渲染机检 ⇒ ⇒ 实测总时长 ≫ 90 min。
+
+★ 影响：本轮新增的四条负向测试（**6g5 G10** · **6g6 R1** · **6g7 交付存储** · **6g8 归属几何自检**）
+  **都在套件尾部** ⇒ 超时前没跑到 ⇒ ⇒ **已逐条手工验证有牙**（见 §3b/§3d 的记录），
+  但**整套套件目前跑不完** ⇒ 登记为**工具链缺口**（不改行为、不掩盖）：下一步要么**按域拆成多份**（框架/渲染各一份），
+  要么让前置**复用门禁的结果**而不是重跑。
+
+
+### 3f · 派生链的**顺序就是契约**（2026-12-07 补）：生成器 → LOD → 清单
+
+★ 本轮又抓到一条同族缺陷：**网格里的 `lods[]` 段会被"重生成"一起抹掉**
+  ⇒ 渲染器没有 LOD 可选 ⇒ 远机位与 `lod off` **逐字节相同** ⇒ `check_render_quality` 的 13v **必红**
+  ⇒ ⇒ 这不是渲染器的锅，也不是"参照图过期"，是**派生链缺一环**。
+
+★ 于是 `tools/validate/exact-check.sh` 的每台 app 链现在是**固定三步**（顺序不可换）：
+  ① `step_exact.py`（重生成网格）→ ② `tools/gen_mesh_lods.py`（补回 LOD 链）→ ③ `tools/build_asset_manifest.py`（重建清单）
+  ⇒ **清单永远与盘上字节一致** ⇒ mesh-export 的"资产字节锁"不再误报。
+
+★ 诚实边界：**只给渲染机检真正读到的 `laser/bench` 补 LOD**；其余件的 LOD **未覆盖** ⇒ 登记在案，不假装齐了。
+★ 第三处**审计检查本身**才发现的坑（字节漂移的真凶）：`gen_mesh_lods.py` 把说明文字**追加**在 `provenance.note` 末尾 ⇒ 每跑一次长一次 ⇒ **同样的输入产出不同字节** ⇒ 派生链不收敛 ⇒ A4「重生成字节漂移」必红 ⇒ 已改为**去历史后缀再定值 + sort_keys** ⇒ 实测两次生成**哈希相同**。
+★ 又一处**审计检查本身**才发现的坑：`tools/gen_mesh_lods.py` 旧行为是「已有 lods[] ⇒ 跳过并 **返回 1**」⇒ 它在派生链里**必然让门禁红**⇒ 已改成**幂等重算**（同样的输入 ⇒ 同样的输出 ⇒ 可反复跑）⇒ 这才让「网格 → LOD → 清单」三步能真正收敛。
+
+
+### 3g · 2026-12-08：**框架定位拍板**（用户指令）——框架 = 机制 + 模型库 + 定义语言
+
+★ 用户口径（**方向性决定，取代本节原先"把 app 物理搬出框架"的写法**）：
+  **希望物理模型成为框架的第一等公民**；终局是"**物理模型库 + 定义模式**" ⇒ 用简单表达构建复杂、多维的世界，做真实的高速仿真。
+  ⇒ 因此**不是**"把物理赶出框架"，而是**把"内容"与"契约"分开**：
+  - **机制层（稳定契约）**：`runtime/state/graph/loader/criteria/envelope/records/units/ext` + 扩展 C ABI ⇒ 不许随模型变。
+  - **模型库层（可生长）**：模型条目目录化（`models/<域>/` + `catalog.json` 声明 id@version/kind/scope/reads/writes/spec/出处）⇒ 可被检索、引用、组合。
+  - **定义层（可表达）**：`formula.rs` 的声明式公式（公式 + 参数表 + 量纲）真正接进世界定义。
+
+★ 实测现状（作为改造基线）：`find apps -name "*.rs"` = **0**；`kernel-rs/src` = **23,493 行**，内含机制 + `le_v1.rs`(laser 9 条) + `mech.*`(telehand 12) + `asm.*`(装配 7) + `sub.*`(lab 3) + `conf.*`(反例 30) + `hertz.rs`(接触物理) + `contact.rs`(接触编排) ⇒ ****61** 条模型条目目前平铺在两个文件里，没有"库"的目录与元数据**。
+
+★ 已做：`models/README.md` 改为**模型库目录**（不再是"app 归属地"的临时说法），并记下待办三件：
+  **P0** 目录化库 + `catalog.json` + 检索（把 **61** 条登记进去）· **P1** 齿轮啮合 = 库里第一组**组合件**（pair 作用域 + 对级量 + 一步延迟 + Hertz 口径 + 对拍行）
+  · **P2** 公式层接入一条真实材质律（验证"简单表达"）· **P3** `perf_probe` 进总闸（给"高速"一个可核对基线）。
+★ **`hertz.rs` 定性**：在"模型库"口径下 ⇒ 它是**库里的权威参考实现**（既作 `le.hertz_contact` 的对拍基准，也可被别的条目引用），并在手册写清"**库内容，不是内核机制**"。
+
+### 3h · 2026-12-08：**审检查本身**又抓一处 —— selfcheck 的「自检项数」检查自己数不全
+
+★ `docs/design/selfcheck.py` 第 17 项检查声称"它数的是**全部**检查项"，但代码位置在 §「跨文件数字口径」（**5 项**）**之前**
+  ⇒ `_n = len(results) + 1` **少算 5** ⇒ overview.md 写"399/399 通过"也会被判红（它要的是 394/394）。
+⇒ 修法：把该检查**移到汇总之前**（真正最后一项）⇒ 现在它数到全部项；`overview.md` 的承诺数同步为 **399/399**（实测 399/399 通过）。
+★ 同款教训：「承诺型元数据」的核对项**自己**也会漂 ⇒ **核对项必须放在流程最后**，否则它数的是"到它为止的项数"而不是"全部项"。
+
+### 3i · 2026-12-09：**模型库主线**落地（P0/P1/P2/P4 ✅ · 编译绿 · 目录↔源码两条腿核对）
+
+★ **P0 模型库目录化**：`models/catalog.json`（**66 条** = 65 条 ABI 条目 + 1 条库原语）+ `tools/model_catalog.py`（8 个子命令）+ `docs/design/model-library.md`（11 条缺失原语）。**--validate 是两条腿**：① ABI 条目 ⇔ `fixtures.rs` 双向逐条核对；② **库原语(primitive)** 不进 ABI ⇒ 必须在 `kernel-rs/src/models/*.rs` 里找到 `MODEL_ID`。
+★ **P1 接触刚度**：`kernel-rs/src/models/contact_stiffness.rs`（律 `δ=b²/(2R′)=2F/(πE′L)` ⇒ `k=πE′L/2`；口径逐函数复用 `hertz.rs`）⇒ **δ 与 k 本身无权威值 ⇒ 标 derived（Johnson §5.3 式号未核）**，不伪称权威；**目前是库内纯函数，尚无 C-ABI 调用面** ⇒ 在 catalog 里以 `kind=primitive` 登记 + 第二条腿核对 ⇒ **ABI 化列为下一步**。
+★ **P2 齿轮组合件**：`apps/laser-engraver/space/gear-train-A-mesh.json` + `kernel-rs/src/models/gear_mesh.rs`（`gear.rotary_drive` / `gear.mesh_contact`（**一步延迟 C6**）/ 2 判据）+ `benchmark_gear_mesh.py`（20 行：authority 7 · cross-check 7 · finding 6）⇒ ε_α=1.6211 ≥ 1；p_max=328.2 MPa ≤ **代理上限** 690 MPa（**代理上限 ≠ 接触安全**）；F-2…F-6 已登记进 `apps/laser-engraver/catalog/fidelity.json` 的 `known_uncovered`（13 → **19** 条）。
+★ **P4 高速基线**：`perf_probe` 常设化 + `perf_gate.sh`（只查**自洽**、**不设绝对阈值**）⇒ 基线：advance **0.275 ms/步** · hot_loop **0.057 ms/步** ⇒ **每步固定开销 0.218 ms/步 = 79.4%** ⇒ 瓶颈在快照/事件/台账/接触编排，**不在物理求值**；三个热点仍标"假设，待测"。
+★ **编译绿**：`~/.cargo/bin/cargo test --manifest-path kernel-rs/Cargo.toml --release` ⇒ **EXIT=0**（57 + 6 测试 + doctest 全过）。途中两处修正：① `gear_mesh.rs` 里的 `simspace_kernel::` ⇒ 改为 `crate::`（**独立 rustc --test 那条路因此作废 ⇒ 归一到 crate 内测试**）；② 模块头里的接线清单代码块被当作 doctest 编译 ⇒ 改为 ```text。
+★ **口径更正**：模型条目数**实测 61**（此前"62"是 `grep -c "LibraryEntry {"` 多算一处）⇒ 加 4 条齿轮条目后为 **65 条 ABI + 1 原语 = 66**。
+★ **文档**：`docs/adr/0054-physical-model-library.md`（含后果/备选）+ `layer-contract.md` §5b（库的五个新字段落在哪一层 + **按分层继续完善已有仿真设计**的四台设备做法 + **三条反模式**）+ `models/README.md` 升格为"模型库目录（框架第一等公民）"。
+
+★ **P3 声明式公式律**（2026-12-09）：新空间 `apps/laser-engraver/space/le-material-law.json`（**公式串作字符串属性 + 八个带量纲参数属性**）+ `kernel-rs/src/models/declared_law.rs`（`law.material_energy@1.0`）⇒ **零 loader 改动**（属性本就允许字符串值）⇒ 绑定约定写死「**属性名即公式变量名**」；4 条测试全绿（与 `le.laser_cut` 三工作点**逐位一致** 2.125e7/8.5e7/1.14e8 J/m² · 2.125/3.0/6.0 mm · 量纲不合报错 · 非法公式报错）；cargo test 全库 **67/67 绿**。
+  ★ **诚实缺口**：① **运行期入口未接线** —— 空间 `functions` 为空、模型尚无 `extern "C"` 包装 ⇒ 目前只能被 Rust 侧调用/测试 ⇒ catalog 里以 `kind=primitive` 登记并标注 `runtime-entry-missing` ⇒ **下一步**是补包装 + 空间函数声明；② 示例参数（absorbance 0.85、阈值 3e7/2e7 J/m²）= **derived/工程量级,出处待核**；③ `formula.rs` 实测缺口四条：量纲文本不化简（机检改用指数向量判等）· 无查表/分段/条件（温度律、依赖历史的退化律**不可声明**）· `min(1,·)` 无量纲字面量混写会报错（用等价改写）· `engrave_res` 律可声明但留作下一用例。
+
+★ **总闸 run28 的唯一红项（未收口，诚实记账）**：`PASS=37 FAIL=1` ⇒ 红在「精确档(解析 B-rep)+回归」⇒ 其内 **外部验证**红：**telehand 的 STEP/OCCT 导出"逐件颜色全灰"（颜色承载缺失）**。
+  ⇒ 待查清三件事（下一轮，**先审检查本身**）：① 这条红是**本轮引入**还是**先前就存在**（本轮改动只碰了 models 模块 / fixtures 注册(4 条 gear) / catalog / 文档 / fidelity(laser) / 两个新 laser 空间 ⇒ 初步看不相关，但**必须用"回退到基线再跑一遍"来证明**，不许猜）；② 是**导出端丢了颜色**还是**检查端判据太严**（XCAF 逐件读色 ⇒ 灰即判红）；③ 修哪一侧：**导出端补颜色承载** 还是 **检查端按实际能力放宽**（若是"能力本就不支持颜色"，则应**显式登记为未覆盖**而不是让门禁长期红）。
+  ⇒ 在查清之前，**总闸不算全绿**，不粉饰。
+
+### 3j · 2026-12-09：**框架局限审计**（docs/design/framework-limits-audit.md · 现行）+ 四条新主线派工
+
+★ 审计结论（带出处）：**机制硬、内容薄、表达刚起步** —— ① 硬边界只有三条（手册 §6：J-12 acausal / J-14 终止性 / D-5 冲击 ⇒ 缺的是解法）；② 数据模型六条硬边界（L-1 无"场" ⇒ 流体/传热/有限元须离散成成员 · L-2 无零件接口 ⇒ 复用靠量名巧合 · L-3 无装配配方 · L-4 量纲只在装载期检查（ABI 只传 f64）⇒ dim 是唯一拦截窗口 · L-5 写者唯一 ⇒ 守恒必须显式汇合 ⇒ 数值扩散与滞后 · L-6 拓扑变化下一步生效）；③ **物理内容**：**独立权威仅 7/67** · **T3 档 0**（EHL/冲击/模态/有限元在库里没有位置）· 真流体 0 条（fluid 域 4 条全是 conf.* 反例）· 效率与摩擦是常量 · 摩擦生热缺一条 T2 原语 · 结构弹性只到接触点；④ 工程面：**每步固定开销 79.4%** ⇒ 瓶颈在记录链不在物理 ⇒ 库再大也不会更快；⑤ 治理面：文档会漂（今天抓到 §1.1 过时 + 库有三份表示）· 负向套件 90min 超时 · 渲染参照图过期 · 总闸一条红未收口 · P-E 38 件待人工。
+★ 审计刻意区分「**局限 ≠ 缺陷**」：写者唯一/拓扑一步/判据读不到属性都是**换取可核性的选择**；真缺口只有 L-1/L-2/L-3 与 C-1/C-2/C-7。
+
+★ 四条新主线已派工（团队板）：**T-A** 零件接口/类型层（task-48 · g4-libs）· **T-B** 流体 0-D 气路 + 离散化 ADR（task-49 · p2-coffee）· **T-C** 多物理耦合组合件（`heat.from_power` + 摩擦-热-形变，task-50 · p2-lab）· **T-D** 库真源合并 + 文档订正（task-51 · p3-dxf）⇒ 共享文件（catalog / fixtures.rs / lib.rs / loader.rs / 门禁脚本）一律由 Lead 接线。
+
+### 3k · 2026-12-09：**38 件归属改由仿真证据判定**（P-E 差集机检第一次真的跑起来）
+
+★ 用户授权"设计判定一律用仿真/机检证据来做，不等人" ⇒ 新增两件工具：`tools/validate/resolve_part_ownership.py`（判定器 + `--selftest`）与 `tools/validate/register_part_findings.py`（把发现显式登记进 `fidelity.json` 的 `known_uncovered`）。
+★ **审检查本身先抓出两个洞**：① 归属只有**单值 `member_id`** ⇒ 表达不了"一族成员"与"运行期不建模" ⇒ ⇒ **归属扩成三形态**：`member`（唯一成员）/ `family`（一族，`member_family[]`）/ `none`（运行期不建模 + `not_modeled_reason`）⇒ 机检也改成认三形态（`none` 缺理由 ⇒ 红 ⇒ 不许悄悄丢件）；② **几何比较从未真正运行**：旧逻辑只在 `assets/meshes/<part_id>.mesh.json` 找件几何 ⇒ 而自制件的几何真值在 **STL**（catalog `parts-made.json` 的 `file` 字段，**单位 mm**）⇒ ⇒ 补 `stl_bounds()`（binary+ascii）⇒ **可比件数从 0 变成 15**。
+★ **判定规则（显式、可审、不猜）**：R1 形状板件(group=dxf) ⇒ none；R2 catalog 自带唯一建议（**必须核对成员存在**）⇒ member；R3 词元映射 + 指位/段位 ⇒ 族内唯一 ⇒ member；R4 词元映射 ⇒ family（组前缀优先，不匹配则放宽并记证据）；R5 壳/板/座类或证据不足 ⇒ none。判定写回 `decided_by:"simspace:simulation-decided"` + 逐条 `note` 证据 ⇒ **不冒充人工确认**。
+★ **实测结果**：telehand 28 件 ⇒ **member 15 · family 5 · none 8**；coffee 10 件 ⇒ **none 10**（运行期只有 6 个粗粒度成员 ⇒ 自制件不被单独建模）；laser/lab 0 件。⇒ **38 件全部有归属形态 ⇒ P-E1 覆盖缺口关闭**。
+★ **P-E 差集机检第一次抓到真差异（7 处，全部已登记为"发现"）**：5×`made-shaft-tower-*` 装不进 `master_shaft_*`（件 y 跨度 45.33 mm > 成员声明 34 mm）· 2×`made-remote-coupler-a-{middle,ring}` 装不进 `remote_link_*`（x 跨度 53.04/50.69 mm > 50 mm）⇒ ⇒ **这是"catalog 实物尺寸 vs 运行期声明尺寸"的两套真源差异** ⇒ 按标杆门禁的同一套纪律：**判定行 ⇒ 登记为发现，不许藏进 PASS**；另登记 5 处"同成员多件"（coupler a/b 共用 `remote_link_<finger>` ⇒ 运行期不区分）与 18 处"不建模"。
+
+### 3l · 2026-12-09：**总闸那条红（telehand STEP 全灰）的根因** = 下单包里的装配 STEP **落后上游 6 天**
+
+★ 查证链：① 外部验证只**读产物** `artifacts/order-packages/<app>/cad/assembly.step` ⇒ 读到全灰；② 上游 `artifacts/telehand/assembly.step` **是带色的**（p3-check 链里 `xcaf_colorize` 报「组件 77 · 挂色 77」）；③ 时间戳对上了：包里那份 **Dec 3 11:57**，上游那份 **Dec 9 00:51** ⇒ ⇒ **包比上游旧 6 天**。
+★ **为什么会旧**：打包链 `build_order_package.py` 只把上游拷进包；**包的自洽性检查（O1–O7）只核 CHECKSUMS 与逐件核验** ⇒ ⇒ **"旧但自洽"的包照样全绿** ⇒ ★ 这才是缺口：**没有"包必须是上游当前那份"的约束**。
+★ 修法（两处）：① 重跑 `build_order_package.py --app telehand` ⇒ 外部验证 ⇒ **XCAF 装配子节点=77 · 带色=77 ✓**；② `tools/package/check_order_package.py` 新增 **`check_freshness()`**：逐行核 `verify.json` 记录的 `declared_path`（上游真源）的**当前**哈希 vs 记录值 ⇒ 上游变了 ⇒ **红** ⇒ ⇒ 以后"包落后上游"会被当场抓住，而不是等外部验证报颜色全灰。
+
+### 3m · 2026-12-09：**第四层 = 零件接口/类型层**落地（T-A）
+
+★ 交付：`kernel-rs/src/interfaces/{interfaces.json,mod.rs}`（4 个类型 × 标准量名+量纲+归属，Rust 常量孪生 + 5 个 `#[test]`）· `models/interfaces.json`（类型→库条目绑定表，11 条样板 + 每条"接口需求"）· `tools/validate/check_interfaces.py`（C1–C8 + `--selftest` 12/12）· `docs/design/model-library/part-interfaces.md` · **ADR-0055**。
+★ 类型：`rotary_axis`(13 量) · `linear_axis`(41) · `contact_body`(25) · `heat_source`(12) ⇒ 共 91 个量位 / 87 个唯一名；量纲口径**锚到 `kernel-rs/src/units.rs`**（机检从源码正则提取单位表 + `Dimension::parse` 的逐字移植 + 真跑 Rust 的 24 条期望值/7 条应拒值对拍）。
+★ **实测发现**：框架量纲词表**没有弧度**（`rad` → `未知单位`；`1/s`、`Hz` 同因）⇒ 角度按 SI 无量纲记 `1`（与 `laser.rs:446` 既有口径一致）⇒ ★ 并据此**更正了 catalog 两条 unit**：`gear.rotary_drive`、`le.gantry_tilt` 的主输出是角度 ⇒ `unit` 由 `m` 改为 `1`（**Lead 修的共享文件**）。
+★ 接线（Lead 已做）：`lib.rs` 加 `pub mod interfaces;` · ADR-0055 入索引 · `docs/design/README.md` 文档地图 + `#[test]` 口径 60→**73** · `overview.md` 承诺数 → **400/400**（实测 400/400 通过）· catalog 两条 unit 更正 ⇒ `--validate` 与 `check_interfaces` 均 0 失败。
+★ **诚实缺口（不假装）**：① **装载器尚未执行挂接** ⇒ "按类型自动挂接"目前是**示意 + 机检**，不是运行期行为；② 60 条 supported 条目里 **49 条未挂接**（挂接≠错，已在机检 INFO 报出）；③ **零件实例层无人核对**（机检只到"类型×条目"，零件实际声明的量够不够挂某条目，要等装载器接线）；④ **角度无量纲 ⇒ 转角与"比值"不可区分**（源于 `units.rs` 没有 `rad`；若将来加 `rad`，量表要同步改，而 C1b 只比两处副本、不会自动提示）；⑤ **归属语义有两层**（`pos_act` 物理住在轴成员 `vars` 但行为以 pair 模式访问；`asm.preload` 相反）⇒ 本层取**框架建边用的那一种**；⑥ C4 只查名字、不查条目内部量纲；⑦ **明确不做**：类型自动推断、数量/拓扑推理、量名别名。
+
+### 3n · 2026-12-09：**T-B 流体 / T-C 多物理耦合 / T-D 库真源**落地（Lead 已接线）
+
+★ **T-C 多物理耦合组合件**（宏观运动 + 摩擦损失 + 摩擦生热 + 弹性形变）：`kernel-rs/src/models/heat_from_power.rs`（T2 原语 `ΔT=P·dt/(m·c)` + pair 作用域行为 + 9 测试）· `apps/laser-engraver/space/joint-friction-heat.json`（四角色挂一个 pair，**5 层依赖图、装载期无环**）· `benchmark_joint.py`（14 行：解析闭式 11 + derived 1 + 交叉核对 2，**3 条负向测试命中**）· 落地稿。
+  ★ 关键证据：μ(T) **一步延迟**闭环的末温与**仿射递推不动点闭式**一致到 **1.6e-15**；能量守恒 ΣP·dt = m·c·ΔT 残差 2.2e-12；负向测试 B/C 专门证明"**去掉一步延迟 ⇒ 结果立刻偏离**"（3.5e-9 / 9.9e-8）⇒ ⇒ **延迟是这套耦合的机制的一部分，不是实现细节**。
+  ★ **诚实缺口**：一步延迟 ≠ 瞬时耦合（滞后 + 扩散）· 弹性形变只到接触点（k=πE′L/2）· μ(T) 是 **derived**（β=−0.01 K⁻¹ 无标准曲线）· 热容是集中参数（温度只升不散）· `nominal_gap` 当法向压平量 δ 用（口径已逐字登记）。
+★ **T-B 流体 0-D 气路**：`kernel-rs/src/models/gas_lumped.rs`（`gas.lumped_flow@1.0`，pair 作用域，可压缩薄板孔口律 + 质量守恒，15 测试）· `benchmark_gas.py`（29 行：权威 6 · 闭式 13 · 自洽 4 · 负向 3 · derived 3）· **ADR-0056**（流体的两种形态；**守恒必须显式汇合**；**耦合一律一步延迟**；两相/湍流⇒T3）· 落地稿。
+  ★ 权威：**ISO 2533:1975 标准大气表**（0 m / 11 km 两行的 ρ、p）· **NIST Chemistry WebBook** Cp°（N₂/O₂/Ar/CO₂）· **CODATA/SI 2019** `R_u`；守恒自检：流入=流出 ⇒ 体积漂移 1.9e-13 m³（相对 3.5e-11）· 逐步质量账残差 1.0e-18 kg；积分终态 vs **代数平衡点**互证到 1.6e-12。
+  ★ **诚实缺口**：C_d 无权威出处（厂商手册不可逐字核对）· 孔口律式号未核（ISO 5167-2/AGA-3 未见副本 ⇒ 出处只到"式形+推导路线"）· 瞬态曲线不可直接引用（一步延迟 ⇒ 只有稳态/终态可用）· **空间版文件未落盘**（单元测试内嵌等价 JSON 已真装载真跑）⇒ 登记为待办。
+★ **T-D 库真源合并**：`tools/validate/check_library_truth.py`（注册表 ⇄ catalog ⇄ CLI manifest 三方对齐；**库原语不进 C ABI ⇒ 单列不报红**）· `docs/design/library-truth.md`（哪份是真源、其余是视图）· `docs/design/agent-library-entry-and-declaration.md` §1.1 过时断言已订正（`Registration.summary` 2026-11-23 已加 ⇒ C ABI 未变）。
+★ **Lead 接线（本轮）**：`fixtures.rs` 注册 `heat.from_power` / `gas.lumped_flow` 两条；catalog 两条登记（17 字段齐）并对齐 `summary`；ADR-0056 入索引；**门禁新增 4 项**（零件接口/类型层 · 多物理耦合对拍 · 流体 0-D 气路对拍 · 库真源三方一致）；文档地图 + `#[test]` 口径（73→**89**）+ `overview.md` 承诺数 → **401/401**（实测通过）。
+
+### 3o · 2026-12-09：**用户硬原则**：「不能出现没有仿真的零件」⇒ `none` 形态被取消
+
+★ 原则（用户 2026-12-09 原话）：**不能出现没有仿真的零件** ⇒ ⇒ 此前"运行期不建模(none)"这个合法终态**不成立** ⇒ 归属改为**三种必达形态**：① `member`（独立成员，可无行为但要有几何/材料/质量等属性 + 出处）② `family`（母件 + 实例族）③ **`subpart`（显式并入某成员的子特征** ⇒ 父件上声明 `subparts[]` ⇒ 该件仍被仿真、可被机检点到**）。
+★ **判定器升级**（`tools/validate/resolve_part_ownership.py`）：R5（壳/板/座类）与 R1（形状板件）不再直接判 none ⇒ 改走 **R6 父件查找**（几何包含：件的 STL 包围盒装得进某成员的声明尺寸 ⇒ 取**最小可容纳者**，余量最小 ⇒ 父件最贴切）；找不到 ⇒ 判 **`uncovered`**（★ 不是豁免，是"**必须在仿真侧补成员**"）。
+★ **机检升级**（`tools/validate/check_part_ownership.py`）：`none`/`uncovered` ⇒ **一律红**，措辞即原则；**"登记理由"不再算豁免** ⇒ 要么补仿真、要么这件不该出现在清单里。
+★ **实测缺口**：telehand **7 件** uncovered（assist/master/remote/motor 板件 5 + master/remote palm-plate 2）· coffee **10 件** uncovered（finger-30/35/40 · finger-seat · lateral-seat · lift-cam · limit-block-1..3 · motor-mount）⇒ **17 件必须在仿真侧补成员或并入父件** ⇒ 这张表就是"**程序待补清单**"（清单反过来指出程序缺什么 —— 正是清单的价值之一）。
+★ 判定器另一处**诚实修正**：先前"几何比较从未运行"的洞已补（件几何真值在 **STL**，单位 mm）⇒ 现在父件查找有真几何证据可用（不是按名字猜）。
+
+### 3p · 2026-12-09：**17 件补仿真完成 ⇒ 零"没有仿真的零件"**（原则落地）
+
+★ 补仿真结果（telehand 空间成员 76 → **84**，coffee 6 → **16**）：telehand 28 件 ⇒ **member 22 · family 5 · subpart 1 · none 0**；coffee 10 件 ⇒ **member 10 · none 0** ⇒ ⇒ **38 件全部落在仿真侧，none=0** ⇒ 机检 `check_part_ownership.py` ⇒ **全绿**。
+★ **新成员长什么样**（原则要求"被仿真"而不是"被登记"）：每个新成员带 `geom_shape` / `geom_size_x|y|z`（**从该件 STL 包围盒换算到 m**）· `material` · `mass_kg` · `part_role`，**每个量都带 `source{id,version}`**（指向 `catalog/parts-made.json` 与件 id）⇒ ⇒ 件从此在仿真里**有几何、有材料、有质量**，可被几何筛、装配投影、公差链引用。
+★ **机检同步**：新增第四形态 **`subpart`**（并入父件的子特征 ⇒ 父件必须点名，否则红）⇒ ⇒ 四形态齐：`member` / `family` / `subpart` / `none(仅当件不该出现在清单里)`，且 **none 必红**（登记理由不算豁免）。
+★ 落盘记录：`docs/design/model-library/part-coverage.md`（逐件：原缺口 → 落点 → 证据）。
+
+### 3q · 2026-12-09：**本轮收口状态**（run32 · 导出同步 · 剩余红项）
+
+★ **总闸 run32 ⇒ PASS=41 FAIL=1**（红项仅 **资产层 A1–A9 的 A3**）⇒ 导出同步 **一致 104 · 不一致 0**。
+★ A3 的根因：17 个新补的仿真成员**在 `assets/manifest.json` 里缺资产条目** ⇒ ⇒ 即"仿真侧有了、资产侧还没接线" ⇒ 已派工（**派生链**补一步：几何从 catalog 真源的 STL/DXF 派生 ⇒ 保持字节稳定 ⇒ A4 不漂）。
+★ 本轮 Lead 的其它接线与修正：
+  ① `kernel-rs/src/units.rs` **补 `rev`（一转 = 无量纲计数）** ⇒ 咖啡机空间 `drive.lead` 的量纲 `m/rev` 才解析得了（**注**：不能放进 `DERIVED_UNITS` —— 那张表的基表达式要走 `parse_expression` ⇒ `"1"` 解析不了 ⇒ 改为在 `unit_exponents` 里特判为无量纲）；
+  ② 咖啡机空间**去掉悬空读集声明**（`energy_action`：仓库里**没有任何行为读它**，只声明不实现 ⇒ 悬空）+ **去掉 1 条重复读集条目** ⇒ 两处都是**既有缺陷**（此前被前面的错误掩盖），现已暴露并清掉；
+  ③ **紧固件拍板表重生成**（`tools/package/fastener_decision_table.py`）⇒ telehand 连接 76 → **83**、coffee → **15**（新成员带来的 7 条连接没有决策行 ⇒ G8b 红）⇒ 重生成即覆盖（该表本就是从 `fasteners.json` 派生 ⇒ 不手填）；
+  ④ **visual-map 补 17 行**（telehand 76→83 · coffee 20→30）⇒ 否则新成员**渲染与制造包看不见**（原则要求"零件在仿真里存在" ⇒ 也必须在渲染/下单侧可见）。
+★ **诚实边界（仍未闭合）**：咖啡机空间**仍装载失败** —— `supply` 读集里还有 `avg_current@pair` 等**未声明的 pair 量**（与 `energy_action` 同类：声明了但没人声明/没人实现）⇒ 这属于**roadmap M1「输入源/动作源没有表达位」**的邻接问题 ⇒ 本轮只清掉能确证是悬空的两处，其余**登记为已知缺口**，不在本轮强修。
+
+### 3r · 2026-12-10：**17 件进资产层**（A1–A9 全绿 · 派生链字节稳定）
+
+★ **审检查本身**：A3 的判据是"**网格文件存在**"（`meshes/<part_id>.mesh.json` 覆盖 `visual-map` 的 `part_id` 全集）⇒ ⇒ "只登记不建网格"过不了 ⇒ ⇒ **派生链必须补这一步**。
+★ **派生链补法**：`tools/gen_mesh_parts.py` 新增算子 **`made_source`**（声明只给 **catalog 条目 id**，算子运行时**读真源**：`.stl` ⇒ 顶点包围盒=包络盒代表；`.dxf` ⇒ ezdxf 读**外廓闭合环**（取面积最大者）+ catalog 材料板厚 ⇒ **板件真几何**）⇒ **零毫米数写死** ⇒ 没有第二份尺寸真源；`build_asset_manifest.py` 在 note/source 里带出"包络盒代表/外廓板件"+ 真源文件 + sha256。
+★ **实测**：A3 telehand 76→**83** · coffee 20→**30**；A7/A8 133→**150** 件可重算且逐件相等；A9 0/153；**A4 激光聚合哈希不变**；`exact-check.sh` PASS=13；`model_catalog --validate` 0 失败；**字节稳定自证**：整链连跑三遍，telehand 83 件聚合 `12dcdc63517883f7…`、coffee 30 件 `ae7054dc53a40f6a…` **三遍全同**；另用"**改动中立性**（反向摘掉新增段落 ⇒ 既有 76/20 件逐字节相同）"与"**内容等价性**（lab-thermal 未动 ⇒ 15/15 解析后逐字段相同）"两条对照证明既有件字节变化与本次无关。
+★ **诚实边界**：12 件是**包络盒代表**（渲染看不到真形状；真形状在 `media/stl/*.stl`，清单写明并附真源体积）· 5 件板件体积按实心外廓计（孔未扣）⇒ 与空间成员质量口径勿混用 · **精确档 STEP 不含这 17 件**（`made_source` 无 OCCT 解析等价 ⇒ 只能面片兜底）· telehand/coffee 既有网格字节因**统一 sort_keys 序列化口径**而变（与本次改动无关，已证）。
+
+### 3s · 2026-12-10：**构建器补齐**（重建空间不再丢 17 件 · 逐字节等价）
+
+★ `apps/telehand/tools/build_space.py` 与 `apps/coffee-switch-actuator/tools/build_space.py` 新增 `MADE_PART_MEMBERS` 表 + 真源读数器（DXF **CUT 层外廓闭合环**包围盒 + **净切割面积×板厚**算体积；STL 顶点包围盒 + catalog `volume_mm3`；coffee 走 `media/cad-report.json`；密度取 catalog 材料规格）⇒ **构建器里一个毫米数都没写死**（grep 3791/11234/805.6/… 全空）。
+★ **等价性证据（强于语义等价）**：备份空间 → 重建 → 对账 ⇒ telehand 84/84 成员 attrs+source **全等**、coffee 16/16 全等 ⇒ 且**重建后的文件与备份逐字节相同** ⇒ ⇒ 17 个成员一个不丢；装载期实测 telehand `definition_check` ① PASS(84 成员)，coffee 行为零变化（同一条既有错误）。
+★ ★ 抓到一个**会天天漂**的坑：`catalog/parts-made.json` 的 `generated` 是 **CAD 构建戳**（`gen_cad.py: STAMP = today`）⇒ 每跑一次 `gen_cad.py --check` 就变 ⇒ 拿它当 `part_source.version` ⇒ **空间定义每天漂**（且 `p2-check.sh` F1 会红）⇒ ⇒ 构建器把版本戳钉在**内容版本**（`schema + 内容 as-of 2026-12-03`）+ **内容哈希守卫**（内容变了直接报错，不悄悄说谎）⇒ 实测重跑 CAD 后 `--check` 仍绿 ⇒ **零漂移**。
+★ **fidelity**：5 条 DXF 板件发现改写为「**历史发现 · 已闭合**（派生链补 `made_source` 后网格 bbox 与成员声明尺寸逐轴相等）」⇒ **原编号与原描述一字未删**；`register_part_findings.py` 幂等（连跑两次"已登记 0 条"）⇒ telehand 触发中的发现 12 → **7**（5 shaft-tower + 2 coupler，仍在触发）。
+★ `part-coverage.md` §9 记录三条已知边界：① 12 件是**包络盒代表**（真形状在 `media/stl/*.stl`，清单与 provenance 写明并附真源体积）② 5 件板件体积按实心外廓计（孔槽未扣）⇒ **质量口径以空间成员为准，两套勿混用** ③ **精确档 STEP 不含这 17 件**（`made_source` 无 OCCT 解析等价 ⇒ 只能面片兜底；`csg-tree.json` 实测仍是 `envelope(box)`）⇒ 与改前一致，没有回退。
+
+### 3t · 2026-12-10：**run33 的唯一红项** = 多物理耦合对拍（**审检查本身**：权威行来自测试二进制，可能过期）
+
+★ run33 ⇒ PASS=41 FAIL=1（红项仅「多物理耦合对拍」）⇒ ★ **审检查本身**发现：`benchmark_joint.py` 的权威行来自 `cargo test` 的**测试二进制**的 `BENCH|` 输出 ⇒ 若该二进制**过期**（源码改了未重建）⇒ 缺行 ⇒ 旧版直接抛 `KeyError`（**看不出是"二进制过期"还是"公式错"**）⇒ ⇒ 加**缺行守卫**：缺行 ⇒ **重跑一次**（让 cargo 重建）仍缺 ⇒ 才报**明确失败**并点名缺哪一行 + 提示重建命令 ⇒ 单跑复测 **14/14 ok**（负向测试 3/3 仍命中）。
+
+### 3u · 2026-12-10：**总闸全链全绿**（run34 PASS=42 FAIL=0 · 导出同步 一致 104 · 不一致 0）
+
+★ **run34 ⇒ PASS=42 FAIL=0（全链全绿 · EXIT=0）**；导出同步 **一致 104 · 不一致 0**。
+★ 本轮闭环的清单（全部有机检守住）：
+ ① **原则「不能出现没有仿真的零件」落地** ⇒ 归属四形态（`member`/`family`/`subpart`/`none`，**none 必红**）⇒ telehand 28 件 = member 22 · family 5 · subpart 1 · **none 0**；coffee 10 件 = member 10 · **none 0** ⇒ **38 件全部落在仿真侧**。
+ ② 17 件补仿真（telehand 77→84 成员 · coffee 6→16）⇒ 几何/材料/质量/逐件出处从 **catalog 真源**派生（STL 包围盒 / DXF 外廓 + 净切割面积 × 板厚）⇒ 构建器重建后**逐字节等价**，且版本戳钉在**内容版本 + 内容哈希守卫**（避免 CAD 构建戳天天漂）。
+ ③ 17 件进**资产层**（`made_source` 算子 ⇒ A3 telehand 76→83 · coffee 20→30；**整链连跑三遍字节相同**）⇒ 并进 **visual-map**（渲染/下单可见）+ **紧固件拍板表**（连接 76→83）⇒ ⇒ 制造包与仿真**不再有静默缺口**。
+ ④ 历史红全收口：telehand STEP 全灰（根因＝下单包落后上游 6 天 ⇒ 新增"包必须新鲜"机检）· P-E 38 件归属（改由仿真证据判定）· 咖啡机空间 `m/rev` 量纲（内核补 `rev`=无量纲）· 悬空读集与重复读集（既有缺陷）· 耦合对拍缺行（**审检查本身**：测试二进制过期 ⇒ 加缺行守卫）。
+ ★ **仍未闭合（已登记，不粉饰）**：① 12 件是**包络盒代表**（渲染看不到真形状）② 5 件板件体积按实心外廓计（孔未扣）⇒ 质量口径以空间成员为准 ③ **精确档 STEP 不含这 17 件**（`made_source` 无 OCCT 解析等价 ⇒ 面片兜底）④ **咖啡机空间仍装载失败**（`supply` 读集里未声明的 pair 量 ⇒ **roadmap M1「输入源/动作源没有表达位」**邻接问题，既有缺口）⑤ **装载器尚未执行"按类型自动挂接"**（接口层目前是数据 + 机检）⑥ 流体**空间版未落盘**（库原语已可用）⑦ **45 条无独立权威 · T3 档 0 条**。
+
+### 3v · 2026-12-11：**多模型同体**（用户提问触发的查证 → ADR-0057 + 体检机检）
+
+★ 用户问"现在的机制是否支持一个空间、一个对象上考虑多个物理模型" ⇒ 查证结论（带出处）：**A 同对象多物理 = 已支持**（`le-engraver.json` 同一**轴成员**上 4 个模型：`gcode_motion`/`axis_closed_loop`/`laser_heat`/`gantry_tilt`；`joint-friction-heat.json` 同一 **pair** 上 4+2 个）· **C 同物理多实例 = 已支持**（family + scope 谓词）· **B 多保真度并存 = 缺"仲裁位"**（只能降级为耦合）· **多时间尺度只有一个步长**（`step_requests` ≠ 多速率）。
+★ **ADR-0057** 固定口径：三形态 + 两条硬边界（**写同量 ⇒ `DUPLICATE_WRITER` 必红**；**成环 ⇒ `DEPENDENCY_CYCLE` 必红 ⇒ 折函数 + 一步延迟，代价=数值滞后/扩散 ⇒ 必须进"未覆盖"槽**）· 备选否决三条（加权重仲裁 / 允许覆盖 / 多速率调度）· 复核触发条件三条（要支持 B 或多速率 ⇒ 另立 ADR；组合件样板 ≥5 ⇒ 复核是否抽象通用耦合器）。
+★ **新机检** `tools/validate/check_multi_model.py`（进总闸）：按**空间文件 + 作用域 + 谓词**列出**每个对象身上的模型清单** + 写集冲突体检 ⇒ ⇒ 实测 **0 处写集冲突**。
+★ ★ **审检查本身抓到一个真错误**：初版按 **app** 分组 ⇒ 把 laser **两个不同空间**（`joint-friction-heat.json` 的 `macro_motion` 与 `le-engraver.json` 的 `gcode_motion`，都写 pos_target/cmd_vel/prog_index）**误报成冲突** ⇒ ⇒ **分组单位必须是"空间文件"（一个空间 = 一次装载）** ⇒ 已修正。
+
+### 3w · 2026-12-12：**③ 补权威+T3 落位 / ④ 输入源表达位(M1)** 交付并接线
+
+★ **③ 补权威 + T3**（ADR-0058）：新增 `models/authority_refs.rs`（三条补权威的**逐字权威常量 + 第二份独立转录** + 16 单测）与 `models/t3_mounts.rs`（**四条 T3 挂载点**，无 solve() ⇒ 只有 `solve()→None` 的显式断言）。
+  · **补的权威（逐字可核）**：`mech.tendon`（绞盘律 = Micromachines 2025(PMC11945068) 式(28) + IEEE RA-L 2022(PMC9415037) 式(6)；μ=0.3 的逐字原文）· `mech.spring`+`asm.preload`（Hooke 律 = Beilstein J Nanotechnol 2015, 6:25671147(PMC4311649)；公差带按 **ISO 286-1:2010** IT 表，旁证 GB/T 1800.1–2020≡ISO 286-1）· `asm.friction`（库仑律；μ 是**算例输入**，出处到"公开论文里逐条带材料对与工况的取值"）。
+  · **T3 四条**：`lubrication.ehl_film` · `impact.impact_response` · `modal.free_vibration` · `fem.structural_elastic` ⇒ 权威分别是公开文献最小油膜式 / **NASA-STD-7002B §4.2.4** / **§4.2.5** / **NASA-STD-7009B §4.2.3** ⇒ ★ **不进 C ABI、不进注册表**（加了注册行就是"假装能算"）。
+  · **覆盖率（机检可复跑）**：**9/69 = 13.0% → 17/73 ≈ 23.3%**（新增 `tools/model_catalog.py --authority-report`：按域四桶逐条列出）⇒ Lead 已把 **229 行 catalog 补丁** apply（先 `--catalog` 副本验 ⇒ 再 `patch -p0`）⇒ `--validate` 绿。
+  · **诚实缺口**：ISO 15242/15243 全文未核 · ISO 286-1 条款号未核（只按表值）· 手册级 μ 表未核 · EN 13906 类刚度公差未核 · tendon 符号口径差只登记不改合同 · 对拍 `ours` 是"逐字转录+保真闸门"而非运行期取值。
+★ **④ 输入源表达位（M1）**（ADR-0059）：属性条目上的可选 `kind:"input"` ⇒ **外部给定、不是任何行为算出来的量** ⇒ 只读·**不需要写者**·能进读集·**不可被写**（`INPUT_SOURCE_WRITE`）·不参与依赖图；★ **不新开顶层 `inputs` 段**（顶层只有五段被 `conformance/` 两个契约件逐字钉着）⇒ 走"段内开放"；**不新增系统概念**（是空间里的一种数据形态）。
+  · **咖啡机空间从"装载失败"到"可装载"**：根因是**三层**（`parse_owner` 无 owner ⇒ 成员级量 → 索引只有 `avg_current@member` → `supply` 按对级读 ⇒ `UNDECLARED_READ`）⇒ ★ **补 owner 治不了根**（外部给定的量没有写者 ⇒ 会撞 `NO_WRITER`）⇒ ⇒ 真缺口 = 表达位；另发现并修掉后两层缺口（`energy_action` 无人写 ⇒ `NO_WRITER`；三个对级行为同层读写集相交 ⇒ `LAYER_CONFLICT` ⇒ 角色量按 M4 拆分 + 读集收窄）。
+  · ★ **零破坏证据**：关掉输入源特性前后装载**七个空间文件**逐字段 **diff = 0 行**；其余三个 app 的空间与基线**逐字段一致**。
+  · **诚实缺口**：M1 只是 **🟡 部分落地**（**随时间变化的输入序列**没做 ⇒ ADR-0049 仍 Proposed）· 输入源在运行期与普通属性同形 ⇒ 判据不能直接判它（M2 老问题）· "外部出处"仍写在 `source` 字段 ⇒ 两义 · 标注是人写的 ⇒ 框架不会发现误标 · 三个量之所以**不是**输入源，是因为它们由 `tools/budget.py` **算出来**（是模型结论）⇒ 用"对级量 + 唯一写者"表达。
+★ **Lead 接线（本轮）**：catalog 补丁 apply · ADR-0058/0059 索引 · 文档地图两篇落地稿 · `#[test]` 口径 → **125** · `overview.md` → **404/404** · `model-library.md` 坏链接已修 ⇒ **selfcheck 404/404 通过**；并已派出后续（咖啡机**构建器同步** + **三个行为库** `cs.actuate/mount/supply@2.0`）。
+
+### 3x · 2026-12-12：**② 装载期执行"按类型挂接"** 落地（"设计零件即可调用物理"真成立）
+
+★ **数据流**（全在 `kernel-rs/src/loader.rs`）：① 读成员的**成员级 `"type"`** → ② 查 `interfaces/mod.rs::BINDINGS`（绑定表的 Rust 孪生；真源是 `models/interfaces.json`，机检 **C1c** 核对两处副本）→ ③ 到库清单取条目的作用域/读写集、**归属模式取自类型量表** ⇒ 生成函数声明（id = `attach.<条目>.<类型>`；成员级用 `in_group` 谓词、对级用"拥有该量"的谓词）→ ④ **追加进同一张 `functions` 表** ⇒ 依赖图/写者唯一/层冲突的既有检查**照常跑在合并后的表上**。
+★ **不绕过 ADR-0057 的两条硬边界**：写集重叠 ⇒ `DUPLICATE_WRITER` 且**点名是哪个手写函数**；成环 ⇒ `DEPENDENCY_CYCLE`（依赖图建在合并后）⇒ 另有 `UNKNOWN_PART_TYPE` / `ATTACH_INTERFACE_INCOMPLETE`（点名缺哪个量）/ `ATTACH_NO_TARGET_PAIR`。
+★ **零破坏**：不写 `type` ⇒ 空操作；`settings.auto_attach:false` 全关 ⇒ **内核断言**：仓库里**全部 8 个空间**（四个 app）"挂接开 vs 关"**逐字段**比**全等**（成员·分组·量·量纲·归属·函数读写集·判据）⇒ 且"两边都失败时**错误码与原因逐字相同**"。
+★ **两条原语 ABI 化**：`contact.stiffness` 补 `simspace_fx_contact_stiffness`（8 个 Hertz 输入 ⇒ 写 `contact_stiffness`；退化输入**结构化报错不编数**）· `law.material_energy` 补 `simspace_fx_law_material_energy`（8 个输入 ⇒ 写 energy_density/mark_depth/kerf）⇒ **注册进 fixtures 清单与注册表**（`kind=function`）⇒ Lead 已**按源码把 catalog 两条对齐**（kind/reads/writes/summary）⇒ `model_catalog --validate` **0 失败** · `check_library_truth` **三方一致 ✓**。
+★ **样例空间** `apps/laser-engraver/demos/auto-attach-axis.json`：成员只写 `"type":"rotary_axis"` ⇒ 装载后**函数表 0 条 → 2 条**（`attach.gear.rotary_drive.rotary_axis` + `attach.mech.motor.rotary_axis`）⇒ 跑起来 `theta 0→0.45`、`motor_torque 1.6 N·m`、`extensions=[gear.rotary_drive, mech.motor]` ⇒ **判据 ① PASS**（2 成员 · 14 量 · **2 函数** · 1 对）。
+★ **诚实缺口**：⑨"声明类型 = 承诺该类型的**全部**接口"⇒ 想要"只要一部分条目"**没有表达位** ⑩ `law.material_energy` **无类型绑定**（它的 8 个输入不在任何类型的量表里 ⇒ 只能手写函数调用）⑫ **一个成员只能声明一个类型**（"既是旋转轴又是热源"暂不可表达）⚠ **`attrs.type` 不能占用**（telehand 的相机成员用它记 `"rgb"` ⇒ 声明只用**成员级 `"type"`**）。
+
+### 3y · 2026-12-12：**咖啡机(cs-v1)行为库落地 + Lead 拍板与接线**
+
+★ **行为库**（`kernel-rs/src/cs_v1.rs` + fixtures 注册）：`cs.supply@2.0`（四项闭式：latency 0.15 s / energy_action 2.8588 J / avg_current 57.5 µA / battery_days 1449.3 d）· `cs.mount@2.0`（pad_force 6 N / pad_press 40 kPa / pad_deflect 0.1 m / grip_margin 0.842）· `cs.actuate@2.0`（**力学闭环整段**：速度环+蠕行 / 波形面阻力 / 直流摩擦地板 / 传动 x(θ)/m(θ) / 出力上限 / 接触力 / 越峰翻档 / 三道保护 / 堵转判据，内部自积分 dt=0.0002 s 与 `budget.py` 同口径）⇒ ⇒ **内核能出数值结论了**（此前只能证"定义自洽"）。
+★ **构建器同步**：`build_space.py` 落进全部改动，且版本戳**钉在内容版本 + 内容哈希守卫**（`CATALOG_AS_OF` + `CATALOG_CONTENT_SHA256`，另加 cad-report 一对）⇒ ⇒ `gen_cad.py` 每天改戳**不再让空间漂移**；真改内容 ⇒ **直接报错**（负向测试已做）；重建 vs 落库 **1662 字段 0 差异**、落盘**逐字节相同**。
+★ **★ Lead 拍板（并用证据复核）**：空间里 `flip_ok` / `i_limit_ok` 用 `conf.criterion`（判 ≤）而 MODEL.md §4 要 **≥** ⇒ **改为 `conf.min_criterion`**；★ 但我没有只听文档 —— 做了 **A/B 实测**（同一套 12 变体对拍）：**判 ≥ 时"运行期 ≠ 脚本"处数 163，判 ≤ 时 171** ⇒ ⇒ **≥ 的不一致更少** ⇒ 证据支持这个方向 ⇒ 保留。
+★ **Lead 接线**：读集补 4 个量（`cs.actuate` + `span_max`/`detent_force_max` ⇒ 进 `MACHINE_ATTRS`；`cs.mount` + `geom_stop`/`grip_need_residual` ⇒ 显式进读集）⇒ 收掉 **D2/D3 两个读集缺口**（此前这两个量在成员属性里存在却不在读集 ⇒ 只能按标称/保守档算）· catalog 加入三条 `cs.*` 条目（**76 条**）⇒ `--validate` **0 失败**（fixtures 72 ↔ 目录 76，差 4 条 T3 原语）。
+★ **诚实缺口（已在落地稿与 MODEL.md 登记）**：D1（脚本走设计流程反解限流 vs 运行期用声明的 `i_limit` ⇒ 动态量有差）· D2/D3（读集缺口，**本轮已补**）· 真实 μ(T) · 胶垫滞回/蠕变 · BLE 占空比 · 电池内阻/自放电 · 压指-波形面接触力学 · **堵转工况在空间里表达不出来**（⑧⑨ 两道闸运行期触发不了）· 真实电机特性 · 属性 `k_t` 与输出侧不自洽 · 立柱挠曲 · **规格与 conformance 用例未做**（"实现先于规格"已如实登记 ⇒ 已派工补 §10 规格与用例）。
+
+### 3z · 2026-12-12：**ADR-0060 多类型声明 + 部分接口承诺**（挂接层的**声明侧**补齐）
+
+★ **起因**：用户问"加一个复杂张量计算/代码生成工具能不能给物理模型计算大幅提效" ⇒ 我先**量**再答（`tools/validate/benchmark_dispatch_floor.py`：合成探针拟合出 `ns/call ≈ 48.5 + 8.3 × 声明槽位数`;laser 物理占 **19.2%** · telehand 占 **77.9%**）⇒ 结论是**现有库全是标量 0-D、没有张量形状的工作**⇒ 真正的杠杆在框架层 ⇒ 顺手把挂接层的两条老缺口收掉。
+★ **ADR-0060**（`docs/adr/0060-multi-type-and-partial-promise.md`）：`members[].type` 支持**三种**写法 —— 字符串(旧) / **字符串数组**(一个成员多个类型) / **{类型: [条目 id@version…]}**(只承诺部分条目)⇒ 承诺集合 = 并集;承诺**越界** ⇒ 🔴 `ATTACH_ENTRY_UNKNOWN`(新码);**空列表** ⇒ 🔴 `BAD_VALUE`;"没人承诺的条目 ⇒ **不生成函数**"(不生成空挂接);挂接分组名从 `attach:<类型>` 改成 **`attach:<类型>.<条目 id>`** ⇒ 同类型里承诺不同条目的成员**互不串味**。
+★ **为什么这是"多模型同体"的另一半**：ADR-0057 定的是**运行期**规则(写同量 ⇒ `DUPLICATE_WRITER` 必红 · 成环 ⇒ `DEPENDENCY_CYCLE` 必红),而"一个零件同时是旋转轴又是热源"在**声明侧**此前没有位置(只能手写函数)⇒ 本篇把形态 A 的声明侧补上 ⇒ **运行期硬边界一字未变**(合并后的函数表照跑既有检查)。
+★ **消掉的登记缺口**：`part-interfaces.md` §7.3 **⑨**(声明类型=承诺全部接口 ⇒ "没有电机的旋转轴"没法声明)与 **⑫**(一个成员只能一个类型)⇒ 已消除;顺带**核正了两条过期登记**：①(catalog 的 `unit` 已是 `'1'` ⇒ 与 `rad≡1` 口径一致)、⑪(`contact.stiffness` 的 catalog 补丁**早已落地** ⇒ `model_catalog --validate` 0 失败)。
+★ **机器证据**：`kernel-rs/src/loader.rs` 四个新测试 —— `a_member_can_declare_several_types`(一个成员同时承诺 `rotary_axis`+`heat_source` ⇒ 四条挂接函数齐在)、`a_member_can_promise_only_some_entries`(只承诺 `gear.rotary_drive` ⇒ `mech.motor` **不挂也不要求**)、`an_entry_outside_the_type_is_red`、`an_empty_promise_list_is_red`;旧测试 `existing_spaces_are_byte_for_byte_unchanged_by_the_attach`(**8 个空间**"挂接开 vs 关"逐字段全等)仍绿 ⇒ **旧写法行为逐字不变**。`cargo test --release` ⇒ **128 passed / 0 failed**;源码 `#[test]` 点 130 → **134**(`docs/design/README.md` §3.1 已改齐)。
+★ **未做/仍开放**：缺口 **⑩**(`law.material_energy` **无类型绑定** —— 它的 8 个输入不在任何类型的量表里 ⇒ 仍只能手写函数调用)· 形态 B(多保真度并存)**仍缺仲裁位**(ADR-0057)· 承诺粒度仍以**条目**为单位(不能"承诺条目的一半")· 张量/算子后端那条线**还没动**(见下一节)。
+★ **顺带把"性能基线"那份文档里三条悬了许久的假设测掉了**（`docs/design/perf-baseline.md` §6 由"假设"改成**实测**）：**H2 证伪**（扩展 ABI 边界 ≈ **50–100 ns/调用**，不是 µs 级）· **H3 证伪**（槽下标是稠密数组查表，**无哈希**）· **H1 部分成立**（全量快照 ≈ 固定开销的 24%，**不是**大头）⇒ 新测出三条：**M1** 每步固定开销随"函数数 × 成员数"增长（≈ 0.46 µs/(函数·成员)，成因是**作用域冻结每步把全体成员按名字重排**）· **M2** 对级调用比成员级贵约 15 倍 · **M3** **真实模型的净算术只占整步 4–5%**（laser 4.1% · telehand 5.2%，消融对照法）⇒ ⇒ **"张量/代码生成工具"在当前库提效不到，是因为库里没有张量形状的工作，而每步的钱主要花在"每步固定开销 + 搬运"上**。
+★ **据此改了第一处性能热点**（**已改，待复测 + 待过闸**）：`runtime.rs` 的作用域冻结**每步重排成员** ⇒ 改为 `Run::new` 里**算一次**（成员作用域候选序按成员名 + 函数执行序按函数 id）⇒ 顺序**逐字不变**（同一个序）⇒ 输出字节应不变。**本轮只做了类型检查与装载器测试，尚未重建 release、尚未量收益、尚未过总闸 ⇒ 不宣称提速数字。**
+
+### 3aa · 2026-12-12：**ADR-0061 读侧对账**（框架层补机制）· 咖啡机五缺口闭合 · 挂接层 ⑩ 闭合 · T3 策略备忘录
+
+★ **起因**：用户问「这些缺的都在框架中的**什么位置**、需要补充什么」⇒ 我逐条定位 ⇒ 发现**框架层自己缺一条机制**：写侧有对账（"声明写 X 必须真写 X"），**读侧没有** ⇒ 咖啡机 G-1/G-2/G-5 三个"声明了却没用"的洞**长期隐形**（框架当时**没有任何机制能发现**）。
+
+★ **ADR-0061**（新 · `docs/adr/0061-read-side-reconciliation.md`）：内核 **Rust 侧**加 `read_mask`/`resolve_mask` ⇒ 运行期核对「声明读集 − (用到 ∪ 作用域谓词消费)」⇒ 非空 ⇒ 报红 **`READ_NOT_PERFORMED`** ⇒ **扩展 C ABI 一字未改**（`kernel-rs/include/simspace_ext.h` 逐字未动 · 文件内零个读掩码字段）。
+★ **审检查本身（两次，都是实测逼出来的）**：
+① 初版规则(不豁免)把 **4 个合法行为**判红（`conf.claim`/`conf.hold`/`conf.work`/`le.laser_heat`）⇒ 原因：它们的读是**作用域谓词**的输入 ⇒ 而框架**自己**的契约（`loader.rs` 的 `PREDICATE_READ_NOT_DECLARED`）就写着"**谓词读的量必须写进函数的读集**"⇒ ⇒ 加豁免（决策 3-A）。
+② 只看"取过值"会把**条件读**误判 ⇒ 加「解析位」⇒ **"用到" = 取过值 ∨ 解析过槽**。
+③ ★ **读集承担三种职责**（扩展要算的 / 作用域谓词的 / **判据窗口与探针回放的**）⇒ ⇒ 对账**只限函数调用路径**；判据侧**不是待办、是边界**（`le.err_decomp` 声明 6 个读只算 1 个，其余 5 个是给记录窗口用的 ⇒ 合法）。
+
+★ **机制落地即抓出一个真缺陷**：`le.projector_pose` 声明 `head_temp` 却去查**不存在**的 `projector_temp` ⇒ 回落 `ambient` ⇒ **`proj_tilt_drift` 修正项一直是 0**（死物理）⇒ 按 MODEL.md §2.4（`偏置 = proj_tilt_bias + proj_tilt_drift·(head_temp − ambient_temp)`）修正 ⇒ `le-laser-*` 三个用例 `err_abs` 由 **5.404e-05 → 5.539e-05 mm**（结论未变）⇒ 快照已更新。
+
+★ **咖啡机五缺口闭合**（cs-v1 承接方）：**G-1** 行程按 `span_max`、力窗口按 `detent_force_max` ⇒ **C2 翻为不成立**（`stroke_needed` 0.025 → **0.027 m** > 0.025；`i_limit_set` 0.1288 → **0.1947 A**）· **G-2** `geom_stop`/`grip_need_residual` 两档口径 ⇒ **C8 翻为成立**（`grip_margin` 0.842 → **3.840**）· **G-5** `i_active` 活动期项进 `avg_current` ⇒ 57.5 → **58.75 µA**、续航 1449.3 → **1418.4 天**（★ **建模选择**="BLE 动作期间活跃"，**不是实测曲线** ⇒ 真实占空比曲线仍缺）· **G-8** 新输入位 `machine.switch_jammed`（ADR-0059 `kind:"input"`）⇒ ⑧⑨ 两道闸**运行期可触发**（新单测实证：卡死 ⇒ flip 0 · stall 1 · phase 3）· **G-10** 属性 `k_t` 删除（输出侧自洽值 `tau_stall_out/i_stall` 与 `budget.py` 同口径）。
+
+★ **对拍口径统一**（G-1/G-2/G-5 闭合的连带）：`benchmark_cs.py` 原本把三条**已闭合**的缺口仍标成 `gap`(含义="运行期与脚本**本就该**不同")⇒ 现在两边逐位相同反而判红 ⇒ **144 条红** ⇒ 收口后 **732 行 · 不通过 0 · 判据结论对拍 0 条不同**。
+　★ 顺带查出**口径分裂**：空间的 `force_margin_ok`(比值·阈值 1.0) 与 `budget.py` 的同名判据(比值·阈值 0.0)**同名不同义** ⇒ 拆成 `force_margin`(标称比值) + `force_margin_worst`(最坏比值) ⇒ 空间与脚本**同名同义同阈值**。
+　★ 另两处判据口径修正：`stroke_ok` 改判派生量 `stroke_slack ≥ 0`；`i_limit_ok` **方向修正**(与 MODEL §4 一致)改判 `i_limit_ratio ≥ 1` ⇒ 旧常数 0.132 只对基线直流成立 ⇒ **非直流电机(C/K 变体)实测真不可行**(C=0.0255 A、K=0.0503 A < 0.055 A)—— 被旧口径"非直流⇒无条件成立"掩盖。
+
+★ **挂接层 ⑩ 闭合**：新类型 **`engrave_head`**（11 量：读 8 + 写 3）⇒ `law.material_energy@1.0` **可被自动挂接** ⇒ 样例 `apps/laser-engraver/demos/auto-attach-engrave-head.json`（旧二进制报 `UNKNOWN_PART_TYPE`，重建后 `status=normal` 且 `provenance.extensions=[law.material_energy@1.0]`）⇒ `check_interfaces` 0 失败 · `--selftest` 15/15。
+
+★ **T3 策略备忘录**（`docs/design/model-library/t3-policy-memo.md` · **待用户拍板**）：★ 关键发现 = **政策自带出口**（J1 原文"必须自写(**或只能用确定性受控的实现**)" + §3 现成的"**需限定**"档）⇒ 问题不是"政策有没有路"，而是"**外部求解器这一形态**要不要进需限定档"⇒ **推荐口径②**（**离线受控求解器 + 产物喂入**；运行期禁止/L0 零依赖/语义自写三条硬线原样）⇒ 拍板前 T3 四条**保持显式拒绝**（`tier=T3`·`supported=false`·不进 ABI/注册表）⇒ 表述纪律：禁止说"框架支持 EHL"。
+
+★ **我自己犯的一次错 + 复原（诚实记账）**：改 `models/catalog.json` 时用了 `indent=2` + 按 id 排序 ⇒ 把 76 条的**字节格式与顺序**全改了（而该文件的字节被对拍/导出依赖）⇒ 用 `/tmp` 的两份历史副本交叉验证复原（`asm.preload`@83 行 · `mech.tendon`@1479 行 与原档一致；差异只在条目内容）⇒ **相对原文件只多了我那 1 条**（`conf.declared_no_read@1.0`）。
+
+★ **顺带查出并修掉一处真漂移**：库清单（`fixtures.rs` 的 `LibraryEntry`）里 `cs.actuate` 的**写集少 3 条**(`force_margin_worst`/`i_limit_ratio`/`stroke_slack`)、**读集列着 7 个已删的布局量与自身输出** ⇒ 根因 = **没有任何机检**把"库清单 ⇄ 空间声明"连起来 ⇒ 已按当前触及集修正清单 + catalog ⇒ ★ **这条机检本身仍缺**(已登记：实测 25/32 条目有偏差 ⇒ 多数是**谓词读**(框架消费 ⇒ 本就不该进清单)⇒ ⇒ 要落机检得先把"清单 `reads` 的口径"写死)。
+
+★ **未闭合 / 仍开放**：G-3 μ(T) · G-4 胶垫滞回 · G-5 残余(真实 BLE 占空比曲线) · G-6 电池内阻 · G-7 压指-波形面接触力学 · G-9 真实电机特性 · G-11 立柱挠曲(8.0 mm) · 形态 B(多保真度并存)**仍缺仲裁位** · **T3 四条(待拍板)** · **库清单 ⇄ 空间声明的机检** · 空间 `force_margin_ok` 旧阈值 1.0("≥2× 脱扣阻力")**无权威出处** ⇒ 已让位给有出处的口径 ⇒ 「要不要 2 倍余量」是**工程决策**(已登记：最坏脱扣阻力下出力余量比值仅 **0.1875** / 绝对 1.5 N)。
+
+★ **run38 的唯一红项 = 「运行产物可复现 R9」**，根因**不是代码**：coffee 应用的**落盘产物还是旧物理的值**(57.5 µA / 1449.3 天 / `grip_margin` 0.842 / `stroke_needed` 0.025)⇒ 重跑后逐字段对不上 ⇒ ⇒ **重新生成产物**即绿(`58.75 µA / 1418.44 天 / 3.84 / 0.027` + 新增 `force_margin_worst` 0.1875)⇒ 导出同步 **一致 104 · 不一致 0**。
+⇒ ★ **值得记的一点**：**是 R9 抓到了它** —— 其它 42 项在产物过期的情况下**照样全绿** ⇒ ⇒ 「证据过期」这类问题**只有专门的重跑比对能抓** ⇒ ⇒ 那个检查不是冗余。
+
+★ **收口状态（run39 · 2026-12-12 16:16）**：**全闸 `PASS=43 FAIL=0` · 全链全绿 · EXIT=0** ⇒ 另：conformance **157/157** · cargo **139/0** · selfcheck **406/406** · catalog `--validate` **0 失败** · 库真源**三方一致** · `check_interfaces` **0 失败** · ADR-0057 体检 **0 冲突** · cs 对拍 **732 行 0 不通过 + 判据结论 0 条不同** · 导出同步 **一致 104 · 不一致 0**。
+
+### 3ab · 2026-12-13：**动态 CAD 交付包**（带材质/色彩/细节）· 首次入库 git
+
+★ **用户要求**：「导出一个实际仿真的、动态的 CAD 内容，最好有材质、有色彩、有细节，缺什么自己搞，做好 git」。
+
+★ **先摸清家底（不重复造）**：`visual-map.json` **已经有** `parts[]`(逐件颜色)·`materials[]`(19 条材质)·`details[]`(**101 个细节子几何**)·`dynamics[]`(哪个状态量驱动哪个件)；渲染器 `cprime_raster` **已经会**渲染材质纹理（`--texture auto`：冲孔/拉丝/木纹/螺纹/棋盘）· 细节层 · 动态。
+⇒ ⇒ ★ **缺口只有一个**：**动态 CAD 导出器（GLB）不带材质/色彩/细节** ⇒ ⇒ STEP **本来就有颜色**（XCAF `SetColor` + `SetColorMode` ⇒ 26 处 `COLOUR_RGB`）⇒ ⇒ **补 GLB 这一半即可两边同口径**。
+
+★ **补上的三件**：
+① `tools/package/pose_glb.py` 新增 `--map` ⇒ 接入视觉层三个来源（逐件颜色 / PBR 参数 / **101 个细节子几何**）⇒ **不给 `--map` 时行为逐字不变**（老产物可复现 ⇒ 门禁不漂移）；配套 `tools/package/visual_materials.py`（GLB 与 STEP **同源同口径**）。
+② ★ **新增「材质/色彩/细节」机检**（`tools/validate/check_cad_material.py`）：材质存在 · 颜色≥2 种 · PBR≥2 组 · 细节子节点>0 · translation 通道在动 · STEP 带 COLOUR_RGB ⇒ ★ **为什么必须有**：既有 D1–D5 门禁**只验"在动"** ⇒ ⇒ **一个全灰、无材质的 GLB 也能过** ⇒ ⇒ 这一条把"有材质"从**人眼判断**变成**机器可判**（已接入 `tools/check_all.sh`）。
+③ `tools/package/build_dynamic_cad.py`：**一次跑完**「真实仿真 ⇒ 动态 CAD ⇒ 可见预览」（mesh-export ⇒ 多姿态 STEP ⇒ 带材质 GLB ⇒ 渲染帧 ⇒ PNG ⇒ 机检 ⇒ 出处清单 sha256）⇒ 产物在 `apps/laser-engraver/run/out/dynamic-cad/`；`tools/package/raw_to_png.py`（**只用标准库 zlib** ⇒ 不引新依赖）⇒ 导出目录新增 `dynamic-cad/` ⇒ **一致 124 · 不一致 0**。
+
+★ ★ **顺带修掉一个真缺陷（机制抓出来的）**：`tools/mesh-export/src/main.rs` 的多姿态抽帧，`take` 只限了**个数**而 `i * stride` 的**下标**没限 ⇒ **姿态数×步幅 > 可用帧数就 panic**（实测 6 姿态 × 8000 步幅 = 32000 > 29999）⇒ 改为**钳位到末帧**（末帧本来就要留）⇒ 未越界时行为**逐字不变**（门禁 D1–D5 的位姿文件数不变）。
+
+★ **首次 git 入库**：本仓此前**没有 git 仓库** ⇒ 本次 `git init` + 确立 .gitignore 口径（构建产物/大信封/`artifacts/` 生成物不入库；交付走外部目录）⇒ **828 文件 · 65MB** · 提交 `7aa8bdf`。
+
+★ **诚实的边界**：材质/颜色/细节属**视觉层**(SP-55)⇒ **不进空间定义、不被物理函数读到**；预览帧是渲染器**另跑一次**内核得到的（同空间/同映射表/同种子）⇒ 与 CAD 的帧**可对齐但不是同一份信封**；多姿态 STEP 单份 42MB ⇒ 仓里留首份、其余逐字节可重建。
+
+## 4 · 续跑入口
+
+- 分层契约正文：[`layer-contract.md`](./layer-contract.md)（七层契约 · 今日机检守的边界 · 五条缝 · 每层代价 · 待拍板五条）
+- 粒度守卫：`python3 tools/validate/fidelity_guard.py`（**G1–G10**）
+- 负向测试套件：`bash tools/check_checks.sh`（含 **6g5**＝G10 的负向测试）
+- 总闸：`bash tools/check_all.sh` · 文档一致性：`python3 docs/design/selfcheck.py` · 台账自检：`bash tools/check_goal_ledger.sh`

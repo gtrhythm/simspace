@@ -1,0 +1,18 @@
+{
+ "_note": "F:微型舵机 + 齿条 —— 最省事,但舵机的力上限不由软件说了算",
+ "mech@member:drive": "rack",
+ "motor_kind@member:drive": "servo",
+ "gear_ratio@member:drive": 1.0,
+ "pitch_r@member:drive": 0.01,
+ "tau_stall_out@member:drive": 0.4,
+ "rpm_free@member:drive": 60.0,
+ "eta_gear@member:drive": 0.85,
+ "stroke@member:drive": 0.03,
+ "spring_k@member:drive": 4000.0,
+ "preload@member:drive": 1.5,
+ "spring_travel_max@member:drive": 0.002,
+ "park_lift@member:drive": 0.001,
+ "i_stall@member:drive": 0.8,
+ "i_free@member:drive": 0.05,
+ "cmd_target@member:drive": 1.0
+}

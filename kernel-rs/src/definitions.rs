@@ -269,6 +269,10 @@ impl Budget {
 pub struct ContactSpec {
     pub r#impl: ImplRef,
     pub reads: Vec<QuantityKey>,
+    /// ★ **接触结果的落点**(对级量)：扩展把结果写进这些量 ⇒ 它们就**成了状态量**
+    ///   ⇒ **判据读得到**(这正是"接触结果进判据链"的那一跳)。
+    ///   ⇒ 写槽机制与普通行为**完全一样**(`CallInput.writes` + 写槽)⇒ **C ABI 不变**。
+    pub writes: Vec<QuantityKey>,
 }
 
 #[derive(Clone, Debug)]

@@ -1,0 +1,27 @@
+{
+  "format": "simspace-frame-handoff-manifest/1.0",
+  "space_id": "le-engraver",
+  "definition_hash": "sha256:5c340f9c0ed8944ec4f57df3b5192e456739c0fb5ad45925fe6296bd8a9c809d",
+  "handoff_format": "simspace-frame-handoff/1.0",
+  "generated_by": "export_pose/1.0",
+  "frames": [
+    {
+      "step": 1,
+      "time_s": 0.002,
+      "file": "pose/frame_00001.json",
+      "status": "complete",
+      "state_hash": "sha256:af000c6e4eab61679d8d4e2a29de12d2739b6edccff2e75d8e85eddfe08680b1"
+    },
+    {
+      "step": 2,
+      "time_s": 0.004,
+      "file": "pose/frame_00002.json",
+      "status": "complete",
+      "state_hash": "sha256:6e2a7d521366dd8fde533aeb55d63b7381b5604882b7aaa2c89bb7e09bfd0c56"
+    }
+  ],
+  "completeness_summary": {
+    "partial_steps": 0,
+    "degenerate_steps": 0
+  }
+}

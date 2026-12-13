@@ -619,6 +619,7 @@ pub unsafe extern "C" fn simspace_fx_setter(
 | 写一个**没在写集里**的量 | 结构化错误 `UNDECLARED_WRITE` | `runtime-undeclared-write` |
 | 写**不属于本次作用域**的量 | 结构化错误 `CROSS_TARGET_WRITE` | `runtime-cross-target-write` |
 | 声明写 X 却**没真写** X | 结构化错误 `WRITE_NOT_PERFORMED` | `runtime-write-not-performed` |
+| 声明读 X 却**既不取值也不找槽** | 结构化错误 `READ_NOT_PERFORMED` | `runtime-read-not-performed` |
 | 写不属于该归属键的量 | 结构化错误 `QUANTITY_NOT_OWNED` | `runtime-write-to-wrong-owner` |
 | 读一个**当前作用域拿不到**的量(member 作用域读 pair 级量) | **装载期**结构化错误 `FUNCTION_READ_MODE_MISMATCH` | `load-function-read-mode-mismatch` |
 | 读一个**该成员不拥有**的文本量(文本槽**两片布局**) | 读到**"不匹配"**(不是空串、不是别人的值) | `app-text-slot-two-slice-position` |

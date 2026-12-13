@@ -1,0 +1,154 @@
+{
+  "members": [
+    {
+      "id": "engrave_head",
+      "type": "engrave_head",
+      "pose": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "groups": [
+        "machine",
+        "process"
+      ],
+      "vars": {
+        "energy_density": {
+          "dim": "J/m^2",
+          "value": 0.0,
+          "note": "能量密度(J/m²):由挂接的 law.material_energy 写回"
+        },
+        "mark_depth": {
+          "dim": "m",
+          "value": 0.0,
+          "note": "刻深(m):由挂接的 law.material_energy 写回"
+        },
+        "kerf": {
+          "dim": "m",
+          "value": 0.0,
+          "note": "切缝宽度(m):由挂接的 law.material_energy 写回"
+        }
+      },
+      "attrs": {
+        "part_role": {
+          "dim": null,
+          "value": "engraving_head",
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          }
+        },
+        "beam_power": {
+          "dim": "W",
+          "value": 15.0,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "实际光束功率(W)(演示:恒值;真机上由 heat_source 的 le.laser_heat 写)"
+        },
+        "absorbance": {
+          "dim": null,
+          "value": 0.35,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "材料吸收率(无量纲;le_v1 默认口径 0.35,kernel-rs/src/laser.rs:300)"
+        },
+        "feed_rate": {
+          "dim": "m/s",
+          "value": 0.25,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "进给速度(m/s)"
+        },
+        "beam_dia": {
+          "dim": "m",
+          "value": 5.0e-5,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "光斑直径(m)(50 µm,le_v1 默认口径 kernel-rs/src/laser.rs:288)"
+        },
+        "thickness": {
+          "dim": "m",
+          "value": 0.003,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "工件板厚(m)(3 mm,le_v1 默认口径 kernel-rs/src/laser.rs:301)"
+        },
+        "engrave_energy": {
+          "dim": "J/m^2",
+          "value": 3.0e5,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "打标能量阈值(J/m²)(le_v1 默认口径 kernel-rs/src/laser.rs:302)"
+        },
+        "cut_energy": {
+          "dim": "J/m^2",
+          "value": 1.9e6,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "切割能量阈值(J/m²)(le_v1 默认口径 kernel-rs/src/laser.rs:303)"
+        },
+        "kerf_factor": {
+          "dim": null,
+          "value": 1.6,
+          "source": {
+            "id": "auto-attach-engrave-head.parts",
+            "version": "1.0"
+          },
+          "note": "切缝宽度系数(无量纲;le_v1 默认口径 kernel-rs/src/laser.rs:304)"
+        }
+      }
+    }
+  ],
+  "functions": [],
+  "attributes": [],
+  "criteria": [],
+  "settings": {
+    "frame": {
+      "name": "auto_attach_engrave_head",
+      "units": {
+        "length": "m",
+        "time": "s"
+      }
+    },
+    "env_assumptions": [],
+    "step_requests": [
+      {
+        "from": 0.0,
+        "to": 1.0,
+        "max_step": 0.5,
+        "reason": "挂接样例:0.5 s 一步(演示材料响应随时间推进)"
+      }
+    ],
+    "budget": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "record_policy": {
+      "mode": "full",
+      "block_size": 16
+    },
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "seed": 20261212,
+    "parallel": {
+      "units": 1
+    }
+  }
+}

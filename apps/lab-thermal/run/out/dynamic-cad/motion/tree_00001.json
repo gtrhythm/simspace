@@ -1,0 +1,543 @@
+{
+ "assembly_member_count": 15,
+ "assembly_solid_count": 15,
+ "degenerate_triangles_skipped": 0,
+ "geometry_sources": {
+  "_rule": "envelope 只剩真无形件(L4;覆盖机检 N10 只减不增;逐成员 uncovered 在 assembly.uncovered)",
+  "asset": 15,
+  "csg": 0,
+  "envelope": 0
+ },
+ "members": [
+  {
+   "member_id": "rack_01",
+   "geometry_source": "asset-mesh(assets/meshes/rack.mesh.json; sha256=83f8f8e22973558e5a85c308fc0ef1024fd6406bf4d184248e78b8e3be2b019c)",
+   "color_rgb": [
+    0.42,
+    0.45,
+    0.48
+   ],
+   "solid_count": 1,
+   "solid_faces": 1344,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "rack_01",
+     "faces": 1344,
+     "faceted": "true",
+     "solid_kind": "SHELL_BASED_SURFACE_MODEL(开放壳)"
+    }
+   ]
+  },
+  {
+   "member_id": "power_01",
+   "geometry_source": "asset-mesh(assets/meshes/power.mesh.json; sha256=4c5e2c9cc542eda121e495c8042281b8ace2bd69a07ba9a4575398c62f01c024)",
+   "color_rgb": [
+    0.55,
+    0.58,
+    0.6
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "power_01",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.12,
+     0.075,
+     0.9
+    ],
+    "world_center_mm": [
+     120.0,
+     75.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "fan_01",
+   "geometry_source": "asset-mesh(assets/meshes/fan.mesh.json; sha256=04e944f04ce8a952d928ed2529cf4ec89c1094a150a71660579ce78385dd935d)",
+   "color_rgb": [
+    0.35,
+    0.4,
+    0.55
+   ],
+   "solid_count": 1,
+   "solid_faces": 1292,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "fan_01",
+     "faces": 1292,
+     "faceted": "true",
+     "solid_kind": "SHELL_BASED_SURFACE_MODEL(开放壳)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.45,
+     0.4,
+     0.9
+    ],
+    "world_center_mm": [
+     450.0,
+     400.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "exhaust_fan_01",
+   "geometry_source": "asset-mesh(assets/meshes/exhaust_fan.mesh.json; sha256=686d8c7ef34f0a14cba6f74a597e5c0a3462a6801dec2c3656aef91a8b827d1e)",
+   "color_rgb": [
+    0.3,
+    0.35,
+    0.5
+   ],
+   "solid_count": 1,
+   "solid_faces": 1292,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "exhaust_fan_01",
+     "faces": 1292,
+     "faceted": "true",
+     "solid_kind": "SHELL_BASED_SURFACE_MODEL(开放壳)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.6,
+     0.4,
+     0.9
+    ],
+    "world_center_mm": [
+     600.0,
+     400.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "heater_01",
+   "geometry_source": "asset-mesh(assets/meshes/heater.mesh.json; sha256=1432f270d6e5a5c6ccbed1e2ad9b6471b7b7d0bfa2346168cc965f963c537695)",
+   "color_rgb": [
+    0.72,
+    0.45,
+    0.15
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "heater_01",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.8,
+     0.4,
+     0.9
+    ],
+    "world_center_mm": [
+     800.0,
+     400.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "chiller_01",
+   "geometry_source": "asset-mesh(assets/meshes/chiller.mesh.json; sha256=d4bdb84d9096079efcaeb73fb5522852a9c25ba47c3a60e29d50b9c36dd2f52e)",
+   "color_rgb": [
+    0.25,
+    0.42,
+    0.6
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "chiller_01",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.95,
+     0.4,
+     0.9
+    ],
+    "world_center_mm": [
+     950.0,
+     400.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "dev_01",
+   "geometry_source": "asset-mesh(assets/meshes/dev_01_box.mesh.json; sha256=0f8b6646b2bd6f2c563106be7b3090baaa029d8b92e28c77c28be6aa05518850)",
+   "color_rgb": [
+    0.78,
+    0.36,
+    0.25
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "dev_01",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.45,
+     0.1,
+     0.9
+    ],
+    "world_center_mm": [
+     450.0,
+     100.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "sensor_01",
+   "geometry_source": "asset-mesh(assets/meshes/sensor_01_probe.mesh.json; sha256=a82807804cfa559bc79f7f681d7da9e5926835fcd1c2bf78cbd7d0dea6a70286)",
+   "color_rgb": [
+    0.25,
+    0.55,
+    0.35
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "sensor_01",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "dev_01",
+    "frame": "base",
+    "offset_m": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "world_center_mm": [
+     450.0,
+     300.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "dev_02",
+   "geometry_source": "asset-mesh(assets/meshes/dev_02_box.mesh.json; sha256=2330ecabd4f0b7cb62f446573bd4fc82ef7f470400941818505c1cd0357f5be6)",
+   "color_rgb": [
+    0.78,
+    0.36,
+    0.25
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "dev_02",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.7,
+     0.1,
+     0.9
+    ],
+    "world_center_mm": [
+     700.0,
+     100.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "sensor_02",
+   "geometry_source": "asset-mesh(assets/meshes/sensor_02_probe.mesh.json; sha256=9762cb840e7ad266f2d3af0f8aac58a6ce3288f2be3c7dd2d4b7c73130da30c1)",
+   "color_rgb": [
+    0.25,
+    0.55,
+    0.35
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "sensor_02",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "dev_02",
+    "frame": "base",
+    "offset_m": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "world_center_mm": [
+     700.0,
+     300.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "dev_03",
+   "geometry_source": "asset-mesh(assets/meshes/dev_03_box.mesh.json; sha256=1bcc9efc3083bc365c7659a241f7b17fa560d2486b7ff8c0372bc3f272b59f46)",
+   "color_rgb": [
+    0.78,
+    0.36,
+    0.25
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "dev_03",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.97,
+     0.1,
+     0.9
+    ],
+    "world_center_mm": [
+     970.0,
+     100.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "sensor_03",
+   "geometry_source": "asset-mesh(assets/meshes/sensor_03_probe.mesh.json; sha256=db80a23513cdb29b2183d8dbae99b14de87aeb7ac80742115c5509c13e37006b)",
+   "color_rgb": [
+    0.25,
+    0.55,
+    0.35
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "sensor_03",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "dev_03",
+    "frame": "base",
+    "offset_m": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "world_center_mm": [
+     970.0,
+     300.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "dev_04",
+   "geometry_source": "asset-mesh(assets/meshes/dev_04_box.mesh.json; sha256=900c0e4c6c6d173f9b9683989333da9bbc781b0e62dd9f6074b407cef1100192)",
+   "color_rgb": [
+    0.78,
+    0.36,
+    0.25
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "dev_04",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.2,
+     0.4,
+     0.9
+    ],
+    "world_center_mm": [
+     200.0,
+     400.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "sensor_04",
+   "geometry_source": "asset-mesh(assets/meshes/sensor_04_probe.mesh.json; sha256=3b7402313948ab35e46b92b580b075f724a6b1f50b3b0152358a61e3a708d1b8)",
+   "color_rgb": [
+    0.25,
+    0.55,
+    0.35
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "sensor_04",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "dev_04",
+    "frame": "base",
+    "offset_m": [
+     0.0,
+     0.15,
+     0.0
+    ],
+    "world_center_mm": [
+     200.0,
+     550.0,
+     900.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  },
+  {
+   "member_id": "camera",
+   "geometry_source": "asset-mesh(assets/meshes/camera.mesh.json; sha256=2142abf7f98e113d93655231ce932cb81a99932ad2c2df8a836364a643b31b23)",
+   "color_rgb": [
+    0.15,
+    0.15,
+    0.17
+   ],
+   "solid_count": 1,
+   "solid_faces": 972,
+   "faceted": "true",
+   "solids": [
+    {
+     "name": "camera",
+     "faces": 972,
+     "faceted": "true",
+     "solid_kind": "FACETED_BREP(闭合)"
+    }
+   ],
+   "placement": {
+    "parent": "rack_01",
+    "frame": "base",
+    "offset_m": [
+     0.35,
+     0.85,
+     1.55
+    ],
+    "world_center_mm": [
+     350.0,
+     850.0,
+     1550.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
+  }
+ ],
+ "note": "装配索引(P7-L4b):member_count/solid_count 并记(CSG 成员按叶子拆 solid);面片化资产 = FACETED_BREP;解析件 = MANIFOLD_SOLID_BREP;颜色逐成员(AP214 STYLED_ITEM/COLOUR_RGB)",
+ "provenance": {
+  "assembly_index_canonical_sha256": "f5faa52f4ff09a63ce35eee2fdad07089ca852c6116d51ef066104c778762f32",
+  "projector": "simspace.mesh_export/1.0"
+ },
+ "schema": "simspace-assembly-index/1.0"
+}

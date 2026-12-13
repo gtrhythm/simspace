@@ -31,7 +31,7 @@
 | [`store-format.md`](./store-format.md) | **存储格式规范**(2026-11-19):L0 运行期线格式 / L1 规范存储 / L2 训练分片 · 变长记录+长度前缀 · **帧级定长 / 记录级变长** · 分块自包含 + 全局索引 · **schema 随文件走** · 帧与元数据分层 · round-trip 机检 · 白名单(依据 [ADR-0047](../docs/adr/0047-storage-layers-and-binary-record-format.md)) |
 | [`store-checks.md`](./store-checks.md) | **产物形态的检查清单**(2026-11-19):帧可再生 · 存储可逆 · 随机访问 · 分块自包含 · 混合分辨率 · 像素可反查 · 不动物理 · 声明可对账 · 数值健全 —— 与信封契约**分属两把尺子**(这份管产物形态,`envelope.md` 管内核语义) |
 | [`fixtures.md`](./fixtures.md) | **夹具扩展库规格**:`conf-v1` 的 id / 版本 / 语义 / **精确数值**(规格的一部分,不是测试的私货) |
-| [`cases/*.json`](./cases/) | **用例集**:场景 + 期望(131 个) |
+| [`cases/*.json`](./cases/) | **用例集**:场景 + 期望(156 个) |
 | [`snapshots/*.json`](./snapshots/) | **快照层**:每个用例的**完整信封**(逐字段的金标) |
 | [`../kernel-rs/src/bin/conformance.rs`](../kernel-rs/src/bin/conformance.rs) | **跑测器**(Rust):加载用例 → 跑内核 → 逐条比对 → 报快照差异 → 报告 |
 | [`../kernel-rs/src/bin/gen_cases.rs`](../kernel-rs/src/bin/gen_cases.rs) | 用例生成器(**开发工具**;生成后的 JSON 是冻结产物) |
@@ -228,6 +228,8 @@ cargo build --release --manifest-path kernel-rs/Cargo.toml
 |---|---|
 | 新夹具 | `conf.cross_heat`(邻座互热 · 成员对作用域 · 规格见 [`fixtures.md`](./fixtures.md) §7.8) |
 | 新用例 | `app-radiator-neighbor-heat`(主线 B **变体三**:三块邻座芯 + 声明期落成的邻居关系 ⇒ 逐对互热 + 逐对累计) |
-| 套件 | **115 → 131 个用例** + 快照齐 + 人工评审 |
+| 套件 | **115 → 156 个用例** + 快照齐 + 人工评审 |
 | 框架改动 | **0 行** —— 行为库是外置的(新夹具 + 新定义 + 新用例) |
 | 自检 | **290 → 296 项**(新增 5 项:新夹具规格 · 新夹具实现 · 新用例在套件里 · 手册 §8 有变体三 · 两条变通都还标着且**配方② 仍标【配方】**) |
+
+> **2026-12-12**：新增 `cs-v1` 行为库（`cs.actuate` / `cs.mount` / `cs.supply`）**12 条用例**（规格见 `fixtures.md` §12）⇒ 用例总数 **144 → 156**。

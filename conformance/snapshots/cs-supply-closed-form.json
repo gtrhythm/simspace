@@ -1,0 +1,624 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.0005,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "target": "ble+power",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 actuation_role@pair 不属于 ble+power"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "target": "bracket+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 actuation_role@pair 不属于 bracket+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "ble+power",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 mounting_role@pair 不属于 ble+power"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "target": "drive+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 mounting_role@pair 不属于 drive+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "bracket+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 supply_role@pair 不属于 bracket+machine"
+      }
+    },
+    {
+      "kind": "scope_skip",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "target": "drive+machine",
+        "reason": "作用域谓词读的量在该作用对象上不存在:量 supply_role@pair 不属于 drive+machine"
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "actuate",
+        "targets": [
+          "drive_machine"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "mount",
+        "targets": [
+          "bracket_machine"
+        ]
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "supply",
+        "targets": [
+          "ble_power"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.0005,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.0005
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0005,
+      "step": 1,
+      "payload": {
+        "function": "actuate",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0005,
+      "step": 1,
+      "payload": {
+        "function": "mount",
+        "count": 1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.0005,
+      "step": 1,
+      "payload": {
+        "function": "supply",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.0005,
+      "step": 1,
+      "payload": {
+        "criterion": "battery_days_ok",
+        "target": "ble_power",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "actuate",
+      "target": "drive_machine"
+    },
+    {
+      "function": "mount",
+      "target": "bracket_machine"
+    },
+    {
+      "function": "supply",
+      "target": "ble_power"
+    }
+  ],
+  "exit_code": 0,
+  "kernel_issued": "4a595b45145657531c5c004a5906594c0f471544064e45574c514d5254474d5e0e0c1a555f0911400b0e4442005b044e0a50465e065c150d164a165c4e43504a",
+  "probes": {
+    "state_records": [
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "action_time",
+        "mode": "pair",
+        "value": 0.6881999999999568,
+        "dim": "s",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "carriage_pos",
+        "mode": "pair",
+        "value": 0.0001997579897797229,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "contact_force",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": "N",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "damage_risk",
+        "mode": "pair",
+        "value": 0.1746460072939625,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "f_cap",
+        "mode": "pair",
+        "value": 9.5,
+        "dim": "N",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "flip_margin",
+        "mode": "pair",
+        "value": 1.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "force_margin",
+        "mode": "pair",
+        "value": 1.7142857142857142,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "force_margin_worst",
+        "mode": "pair",
+        "value": 0.1875,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "i_limit_ratio",
+        "mode": "pair",
+        "value": 1.4748993728682656,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "i_limit_set",
+        "mode": "pair",
+        "value": 0.19468671721861106,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "motor_i",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "motor_omega",
+        "mode": "pair",
+        "value": -0.5009929112983438,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "peak_force",
+        "mode": "pair",
+        "value": 3.4929201458792503,
+        "dim": "N",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "phase",
+        "mode": "pair",
+        "value": 2.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "residual_force",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": "N",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "stall_flag",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "stroke_available",
+        "mode": "pair",
+        "value": 0.03,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "stroke_needed",
+        "mode": "pair",
+        "value": 0.027,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "stroke_slack",
+        "mode": "pair",
+        "value": 0.002999999999999999,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "drive+machine",
+        "owner_kind": "pair",
+        "target_id": "drive_machine",
+        "name": "switch_state",
+        "mode": "pair",
+        "value": 0.0,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bracket+machine",
+        "owner_kind": "pair",
+        "target_id": "bracket_machine",
+        "name": "grip_margin",
+        "mode": "pair",
+        "value": 3.8400000000000007,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bracket+machine",
+        "owner_kind": "pair",
+        "target_id": "bracket_machine",
+        "name": "pad_deflect",
+        "mode": "pair",
+        "value": 0.1,
+        "dim": "m",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bracket+machine",
+        "owner_kind": "pair",
+        "target_id": "bracket_machine",
+        "name": "pad_force",
+        "mode": "pair",
+        "value": 6.0,
+        "dim": "N",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "bracket+machine",
+        "owner_kind": "pair",
+        "target_id": "bracket_machine",
+        "name": "pad_press",
+        "mode": "pair",
+        "value": 40000.0,
+        "dim": "Pa",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "ble+power",
+        "owner_kind": "pair",
+        "target_id": "ble_power",
+        "name": "avg_current",
+        "mode": "pair",
+        "value": 0.00005874999999999999,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "ble+power",
+        "owner_kind": "pair",
+        "target_id": "ble_power",
+        "name": "battery_days",
+        "mode": "pair",
+        "value": 1418.4397163120568,
+        "dim": null,
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "ble+power",
+        "owner_kind": "pair",
+        "target_id": "ble_power",
+        "name": "energy_action",
+        "mode": "pair",
+        "value": 2.8588235294117643,
+        "dim": "J",
+        "writer": null,
+        "keep": null
+      },
+      {
+        "owner": "ble+power",
+        "owner_kind": "pair",
+        "target_id": "ble_power",
+        "name": "latency",
+        "mode": "pair",
+        "value": 0.15,
+        "dim": "s",
+        "writer": null,
+        "keep": null
+      }
+    ]
+  },
+  "provenance": {
+    "definition_id": "coffee-switch-actuator",
+    "extensions": [
+      {
+        "id": "cs.actuate",
+        "version": "2.0"
+      },
+      {
+        "id": "cs.mount",
+        "version": "2.0"
+      },
+      {
+        "id": "cs.supply",
+        "version": "2.0"
+      },
+      {
+        "id": "conf.min_criterion",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "6d87aa9f38e9817ebf72927ae0d8d12bf6b40a5f5b031734b83a1ff4d2141b10",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261122,
+    "space_id": "coffee-switch-actuator",
+    "step_sequence": [
+      0.0005
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.0005,
+        "target": "ble_power",
+        "quantity": "battery_days",
+        "mode": "pair",
+        "value": 1418.4397163120568,
+        "threshold": 30.0,
+        "margin": 1388.4397163120568,
+        "margin_saturated": false,
+        "dimension": "未声明量纲"
+      },
+      "dependency": {
+        "definition": "battery_days_ok",
+        "parameters": {
+          "threshold": {
+            "value": 30.0,
+            "dim": null
+          }
+        },
+        "extension": {
+          "id": "conf.min_criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "battery_days@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.0005,
+                "value": 1418.4397163120568
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "action_time_ok",
+          "cap_safe",
+          "flip_ok",
+          "force_margin_ok",
+          "grip_ok",
+          "i_limit_ok",
+          "latency_ok",
+          "no_stall",
+          "paint_ok",
+          "reset_clean",
+          "stroke_ok"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "coffee-switch-actuator",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 200000,
+      "max_substeps": 10000000
+    },
+    "budget_used": {
+      "extension_calls": 3,
+      "steps": 1,
+      "time": 0.0005,
+      "wall_seconds": 0.00084
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "battery_days_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 11
+  },
+  "time": 0.0005
+}

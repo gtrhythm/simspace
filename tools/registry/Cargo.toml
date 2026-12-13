@@ -1,0 +1,23 @@
+# registry · 投影登记表工具(P9-R · task-24)—— **共享 crate**
+# 读真源 + 既有产物 ⇒ 生成逐(成员×目标)的导出决策登记表 + 机检 --check 模式。
+# ★ 仅 std + simspace-kernel 路径依赖(出处哈希照旧 canonical_hash);零第三方。
+[package]
+name = "registry"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace 投影登记表 —— 逐(成员×目标)的导出决策声明 + 机检 R1–R7"
+license = "MIT"
+
+[dependencies]
+simspace-kernel = { path = "../../kernel-rs" }
+
+[workspace]
+
+[lib]
+name = "registry"
+path = "src/lib.rs"
+
+[[bin]]
+name = "registry"
+path = "src/main.rs"

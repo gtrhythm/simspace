@@ -28,7 +28,8 @@ const USAGE: &str = "\
   simspace-kernel --library describe <id[@版本]> [--json]
   simspace-kernel --library search <串> [--json]        检索(id / 描述 / 读写集)
   simspace-kernel --library manifest [--json]           机读清单(含 manifest_hash)
-  simspace-kernel --library check                      注册表 ⇄ 清单 逐条对账(机检)
+                                                      (+ tier/domain/authority/supported:能力清单的视图)
+  simspace-kernel --library check                      注册表 ⇄ 清单 ⇄ 能力清单 逐条对账(机检)
   simspace-kernel --library usage --request <file.json> [--json]
                                                       按条目的**实际调用台账** + 声明对账";
 
@@ -157,8 +158,279 @@ fn main() -> ExitCode {
 // ★ 描述面来自 [`fixtures::library_manifest`] —— **唯一真源**;
 //   注册表的 `Registration.summary` 从同一张表取 ⇒ 两者不会漂。
 
-/// 一条库条目的**机读形态**。
+// =============================================================================
+// 能力清单(`models/catalog.json`)—— 描述与出处的真源
+// =============================================================================
+//
+// ★ **三份表示的分工**(依据:[`../../docs/design/library-truth.md`](../../docs/design/library-truth.md)):
+//   ① 内核 `Registry`(`ext::Registry`)= **可调用性真源**:哪些条目真能调、`kind` 是什么。
+//   ② `models/catalog.json`             = **描述与出处真源**:`summary`/`scope`/读写集/
+//      `tier`/`domain`/`authority`/`supported`/`spec`(还有 ② 独有的 tag/unit/depends)。
+//   ③ `--library manifest`              = **②的视图**(并受 ① 的可调用性约束)。
+// ⇒ 读不到 ② ⇒ 退回 ① 的视图并**显式标注"无能力清单"** ⇒ **不许假装有**。
+
+/// 能力清单的路径(相对仓库根)—— 报告里原样给出,便于复核。
+const CAPABILITY_REL_PATH: &str = "models/catalog.json";
+
+/// 能力清单里的一条(**描述与出处**)。
+struct CapabilityEntry {
+    id: String,
+    version: String,
+    kind: String,
+    summary: String,
+    scope: String,
+    reads: Vec<String>,
+    writes: Vec<String>,
+    /// 规格出处:空 ⇒ **无规格**(清单里写成 `null`)。
+    spec: Option<String>,
+    tier: json::Json,
+    domain: json::Json,
+    authority: json::Json,
+    supported: json::Json,
+    supported_reason: json::Json,
+}
+
+/// 整份能力清单(`models/catalog.json` 的 `entries` 部分)。
+struct CapabilityManifest {
+    /// `kind == "primitive"` 的条目(**库原语**)—— **不进 C ABI ⇒ 不在注册表**(设计如此)。
+    primitives: Vec<String>,
+    entries: Vec<CapabilityEntry>,
+}
+
+impl CapabilityManifest {
+    fn find(&self, id: &str, version: &str) -> Option<&CapabilityEntry> {
+        self.entries
+            .iter()
+            .find(|entry| entry.id == id && entry.version == version)
+    }
+}
+
+/// 能力清单文件在哪:
+///   ① 从 CWD 往上找仓库根(那层有 `conformance/cases/`);
+///   ② 再从**可执行文件**往上找(⇒ 在任何目录跑,认的都是同一份清单)。
+fn find_capability_path() -> Option<std::path::PathBuf> {
+    let mut roots: Vec<std::path::PathBuf> = Vec::new();
+    if let Some(root) = find_repo_root() {
+        roots.push(root);
+    }
+    if let Ok(exe) = std::env::current_exe() {
+        let mut current = exe.parent().map(|parent| parent.to_path_buf());
+        while let Some(dir) = current {
+            if dir.join("kernel-rs").join("Cargo.toml").is_file() {
+                roots.push(dir);
+                break;
+            }
+            current = dir.parent().map(|parent| parent.to_path_buf());
+        }
+    }
+    for root in roots {
+        let candidate = root.join("models").join("catalog.json");
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+    }
+    None
+}
+
+/// 读能力清单;**读不到 / 解析不了 ⇒ `None`**(= 退回注册表视图)。
+fn load_capability_manifest() -> Option<CapabilityManifest> {
+    let path = find_capability_path()?;
+    let text = std::fs::read_to_string(&path).ok()?;
+    let value = json::parse(&text).ok()?;
+    let items = value.get("entries")?.as_arr()?;
+    let mut entries: Vec<CapabilityEntry> = Vec::new();
+    let mut primitives: Vec<String> = Vec::new();
+    for item in items {
+        let id = item
+            .get("id")
+            .and_then(|value| value.as_str())
+            .unwrap_or("")
+            .to_string();
+        let version = item
+            .get("version")
+            .and_then(|value| value.as_str())
+            .unwrap_or("")
+            .to_string();
+        if id.is_empty() {
+            continue;
+        }
+        let kind = item
+            .get("kind")
+            .and_then(|value| value.as_str())
+            .unwrap_or("")
+            .to_string();
+        let names = |key: &str| -> Vec<String> {
+            item.get(key)
+                .and_then(|value| value.as_arr())
+                .map(|items| {
+                    items
+                        .iter()
+                        .filter_map(|entry| entry.as_str().map(|text| text.to_string()))
+                        .collect()
+                })
+                .unwrap_or_default()
+        };
+        if kind == "primitive" {
+            primitives.push(format!("{}@{}", id, version));
+        }
+        entries.push(CapabilityEntry {
+            id,
+            version,
+            kind,
+            summary: item
+                .get("summary")
+                .and_then(|value| value.as_str())
+                .unwrap_or("")
+                .to_string(),
+            scope: item
+                .get("scope")
+                .and_then(|value| value.as_str())
+                .unwrap_or("")
+                .to_string(),
+            reads: names("reads"),
+            writes: names("writes"),
+            spec: item
+                .get("spec")
+                .and_then(|value| value.as_str())
+                .map(|text| text.to_string()),
+            tier: item.get("tier").cloned().unwrap_or(json::Json::Null),
+            domain: item.get("domain").cloned().unwrap_or(json::Json::Null),
+            authority: item.get("authority").cloned().unwrap_or(json::Json::Null),
+            supported: item.get("supported").cloned().unwrap_or(json::Json::Null),
+            supported_reason: item
+                .get("supported_reason")
+                .cloned()
+                .unwrap_or(json::Json::Null),
+        });
+    }
+    Some(CapabilityManifest {
+        primitives,
+        entries,
+    })
+}
+
+/// 读集/写集:**`None`(由空间定义声明)≡ `[]`**(能力清单里的空列表)。
+fn same_names(table: Option<&[&str]>, catalog: &[String]) -> bool {
+    match table {
+        None => catalog.is_empty(),
+        Some(names) => names.len() == catalog.len()
+            && names
+                .iter()
+                .zip(catalog.iter())
+                .all(|(left, right)| left == right),
+    }
+}
+
+/// 规格出处:**空串(无规格)≡ `null`**(能力清单里的"无")。
+fn same_spec(table: &str, catalog: &Option<String>) -> bool {
+    let right = catalog.as_deref().unwrap_or("");
+    table == right
+}
+
+/// 能力清单的**状态块**(清单输出与对账输出里都带这一块 ⇒ 谁看的都一样)。
+fn capability_block_json(
+    capability: Option<&CapabilityManifest>,
+    entries: &[fixtures::LibraryEntry],
+) -> json::Json {
+    use json::Json;
+    let mut block = Json::obj();
+    block.set(
+        "hash_scope",
+        Json::from_str(
+            "manifest_hash 只覆盖**库身份与描述面**(id/version/kind/summary/scope/reads/writes/spec);\
+             能力面另有 capability_hash ⇒ 能力清单在不在,库指纹都不变",
+        ),
+    );
+    match capability {
+        None => {
+            block.set("status", Json::from_str("absent"));
+            block.set("source", Json::Null);
+            block.set(
+                "note",
+                Json::from_str(
+                    "⚠ 无能力清单:读不到 models/catalog.json ⇒ 退回**注册表视图**\
+                     (tier/domain/authority/supported 一律 null,不假装有)",
+                ),
+            );
+            block.set("catalog_entries", Json::from_i64(0));
+            block.set("matched", Json::from_i64(0));
+            block.set("missing", Json::arr(Vec::new()));
+            block.set("catalog_only", Json::arr(Vec::new()));
+            block.set("primitives", Json::arr(Vec::new()));
+            block.set(
+                "primitives_note",
+                Json::from_str("无能力清单 ⇒ 无库原语登记"),
+            );
+        }
+        Some(catalog) => {
+            let mut missing: Vec<Json> = Vec::new();
+            let mut matched: i64 = 0;
+            for entry in entries {
+                match catalog.find(entry.id, entry.version) {
+                    Some(_) => matched += 1,
+                    None => missing.push(Json::from_str(&format!(
+                        "{}@{}",
+                        entry.id, entry.version
+                    ))),
+                }
+            }
+            let mut only: Vec<Json> = Vec::new();
+            for item in &catalog.entries {
+                // ★ 库原语(`kind=primitive`)**按设计不在注册表** ⇒ 不算"多出来的"。
+                if item.kind == "primitive" {
+                    continue;
+                }
+                if entries
+                    .iter()
+                    .any(|entry| entry.id == item.id && entry.version == item.version)
+                {
+                    continue;
+                }
+                only.push(Json::from_str(&format!("{}@{}", item.id, item.version)));
+            }
+            block.set("status", Json::from_str("loaded"));
+            block.set("source", Json::from_str(CAPABILITY_REL_PATH));
+            block.set(
+                "note",
+                Json::from_str(
+                    "能力清单 = 描述与出处的真源(models/catalog.json);本清单是它的**视图**",
+                ),
+            );
+            block.set("catalog_entries", Json::from_i64(catalog.entries.len() as i64));
+            block.set("matched", Json::from_i64(matched));
+            block.set("missing", Json::arr(missing));
+            block.set("catalog_only", Json::arr(only));
+            block.set(
+                "primitives",
+                Json::arr(
+                    catalog
+                        .primitives
+                        .iter()
+                        .map(|text| Json::from_str(text))
+                        .collect(),
+                ),
+            );
+            block.set(
+                "primitives_note",
+                Json::from_str(
+                    "kind=primitive = **库原语**(库内纯函数,尚无 C-ABI 调用面)⇒ 不在注册表;\
+                     按设计如此,**不是漂移**",
+                ),
+            );
+        }
+    }
+    block
+}
+
+/// 一条库条目的**机读形态**(描述面 9 个字段)。
+///
+/// ★ **逐字节不变**:`list`/`describe`/`search` 都用它 ⇒ 老消费者不受影响。
 fn library_entry_json(entry: &fixtures::LibraryEntry) -> json::Json {
+    library_entry_base_json(entry)
+}
+
+/// 描述面 9 个字段(`id`/`version`/`kind`/`kind_name`/`summary`/`scope`/`reads`/`writes`/`spec`)。
+fn library_entry_base_json(entry: &fixtures::LibraryEntry) -> json::Json {
     use json::Json;
     let reads = match entry.reads {
         Some(names) => Json::Arr(names.iter().map(|name| Json::from_str(name)).collect()),
@@ -178,6 +450,31 @@ fn library_entry_json(entry: &fixtures::LibraryEntry) -> json::Json {
     obj.set("reads", reads);
     obj.set("writes", writes);
     obj.set("spec", Json::from_str(entry.spec));
+    obj
+}
+
+/// **能力面视图**:描述面 9 个字段 + 能力清单的 5 个字段。
+///
+/// ★ 只有 `--library manifest` 用它(能力清单的视图);
+///   读不到能力清单 ⇒ 这 5 个字段一律 `null` + 顶层 `capability_manifest.status = "absent"`。
+fn library_entry_capability_json(
+    entry: &fixtures::LibraryEntry,
+    capability: Option<&CapabilityEntry>,
+) -> json::Json {
+    use json::Json;
+    let mut obj = library_entry_base_json(entry);
+    let pick = |value: Option<&json::Json>| match value {
+        Some(found) => found.clone(),
+        None => Json::Null,
+    };
+    obj.set("tier", pick(capability.map(|item| &item.tier)));
+    obj.set("domain", pick(capability.map(|item| &item.domain)));
+    obj.set("authority", pick(capability.map(|item| &item.authority)));
+    obj.set("supported", pick(capability.map(|item| &item.supported)));
+    obj.set(
+        "supported_reason",
+        pick(capability.map(|item| &item.supported_reason)),
+    );
     obj
 }
 
@@ -346,11 +643,38 @@ fn run_library(
             ExitCode::SUCCESS
         }
         "manifest" => {
+            // ★ **指纹口径不变**:`manifest_hash` 只覆盖**库身份与描述面**
+            //   (条目集合 + id/version/kind/summary/scope/reads/writes/spec)
+            //   ⇒ 老消费者拿到的指纹与改前**逐字相同**;能力面另有 `capability_hash`。
             let payload = manifest_payload(&entries);
             let hash = simspace_kernel::canonical::canonical_hash(&payload);
+            let capability = load_capability_manifest();
             let mut out = payload.clone();
+            // ★ **视图**:注册表侧描述面 + 能力清单侧能力面。
+            out.set(
+                "entries",
+                Json::Arr(
+                    entries
+                        .iter()
+                        .map(|entry| {
+                            library_entry_capability_json(
+                                entry,
+                                capability
+                                    .as_ref()
+                                    .and_then(|catalog| catalog.find(entry.id, entry.version)),
+                            )
+                        })
+                        .collect(),
+                ),
+            );
             out.set("manifest_hash", Json::from_str(&hash));
             out.set("count", Json::from_i64(entries.len() as i64));
+            let block = capability_block_json(capability.as_ref(), &entries);
+            out.set(
+                "capability_hash",
+                Json::from_str(&simspace_kernel::canonical::canonical_hash(&block)),
+            );
+            out.set("capability_manifest", block);
             println!("{}", json::to_string_pretty_sorted(&out));
             ExitCode::SUCCESS
         }
@@ -401,13 +725,45 @@ fn run_library(
                 }
             }
             // ---- 规格漂移:拿 `conformance/fixtures.md` **实测** ----
-            let spec_path = find_repo_root()
+            //
+            // ★ **规格出处有两种**(2026-12-09 补):
+            //   ① `§x.y` ⇒ 锚点在 `conformance/fixtures.md` 里(照旧实测);
+            //   ② **文件路径**(含 `/` 或以 `.md` 结尾)⇒ 规格在**别的文件**里
+            //      (如 `docs/design/model-library/gear-mesh.md`)
+            //      ⇒ 查那个文件**存不存在 + 里面有没有这一条**。
+            //   (改前一律拿 `conformance/fixtures.md` 去查 ⇒ 路径型出处**必然查不到**
+            //    ⇒ 假红。**这不是新口径**,是把"出处指到哪就查哪"补齐。)
+            let repo_root = find_repo_root();
+            let spec_path = repo_root
+                .as_ref()
                 .map(|root| root.join("conformance").join("fixtures.md"));
             let spec_text = spec_path
                 .as_ref()
                 .and_then(|path| std::fs::read_to_string(path).ok());
             if let Some(text) = &spec_text {
                 for entry in &entries {
+                    if spec_is_path(entry.spec) {
+                        // 规格在别的文件里 ⇒ 查那个文件(存在? 有这一条?)。
+                        let file = repo_root.as_ref().map(|root| root.join(entry.spec));
+                        let file_text = file
+                            .as_ref()
+                            .and_then(|path| std::fs::read_to_string(path).ok());
+                        match file_text {
+                            None => problems.push(format!(
+                                "规格文件读不到:{} —— {}@{}",
+                                entry.spec, entry.id, entry.version
+                            )),
+                            Some(content) => {
+                                if !spec_file_has_entry(&content, entry.id, entry.version) {
+                                    problems.push(format!(
+                                        "清单说规格在 {},但那个文件里查不到这一条:{}@{}",
+                                        entry.spec, entry.id, entry.version
+                                    ));
+                                }
+                            }
+                        }
+                        continue;
+                    }
                     let present = spec_has_entry(text, entry.id, entry.version);
                     if present && entry.spec.is_empty() {
                         problems.push(format!(
@@ -429,6 +785,79 @@ fn run_library(
                     }
                 }
             }
+            // ---- 能力清单(`models/catalog.json`)⇄ 注册表/描述面 --------------
+            //
+            // ★ **库原语(`kind=primitive`)按设计不在注册表** ⇒ **不算问题**,只登记。
+            let capability = load_capability_manifest();
+            let mut capability_problems: Vec<String> = Vec::new();
+            if let Some(catalog) = &capability {
+                for registration in &registry_entries {
+                    let key = format!("{}@{}", registration.id, registration.version);
+                    match catalog.find(&registration.id, &registration.version) {
+                        None => capability_problems.push(format!(
+                            "注册表有、能力清单没有:{}",
+                            key
+                        )),
+                        Some(item) => {
+                            let registry_kind = fixtures::library_kind_name(registration.kind);
+                            if item.kind != registry_kind {
+                                capability_problems.push(format!(
+                                    "kind 不一致:{} 注册表={} 能力清单={}",
+                                    key, registry_kind, item.kind
+                                ));
+                            }
+                            if registration.summary != item.summary {
+                                capability_problems.push(format!(
+                                    "描述不一致:{} 注册表=\"{}\" 能力清单=\"{}\"",
+                                    key, registration.summary, item.summary
+                                ));
+                            }
+                            if let Some(entry) =
+                                fixtures::library_entry(&registration.id, &registration.version)
+                            {
+                                if entry.scope != item.scope {
+                                    capability_problems.push(format!(
+                                        "适用范围不一致:{} 描述面={} 能力清单={}",
+                                        key, entry.scope, item.scope
+                                    ));
+                                }
+                                if !same_names(entry.reads, &item.reads) {
+                                    capability_problems.push(format!(
+                                        "读集不一致:{} 描述面={:?} 能力清单={:?}",
+                                        key, entry.reads, item.reads
+                                    ));
+                                }
+                                if !same_names(entry.writes, &item.writes) {
+                                    capability_problems.push(format!(
+                                        "写集不一致:{} 描述面={:?} 能力清单={:?}",
+                                        key, entry.writes, item.writes
+                                    ));
+                                }
+                                if !same_spec(entry.spec, &item.spec) {
+                                    capability_problems.push(format!(
+                                        "规格出处不一致:{} 描述面=\"{}\" 能力清单={}",
+                                        key,
+                                        entry.spec,
+                                        item.spec.clone().unwrap_or_else(|| "无".to_string())
+                                    ));
+                                }
+                            }
+                        }
+                    }
+                }
+                for item in &catalog.entries {
+                    // ★ 库原语 ⇒ 不在注册表(设计如此)⇒ 不报红,只登记。
+                    if item.kind == "primitive" {
+                        continue;
+                    }
+                    if registry.get(&item.id, &item.version).is_none() {
+                        capability_problems.push(format!(
+                            "能力清单有、注册表没有:{}@{}",
+                            item.id, item.version
+                        ));
+                    }
+                }
+            }
             let mut report = Json::obj();
             report.set("registry_entries", Json::from_i64(registry_entries.len() as i64));
             report.set("manifest_entries", Json::from_i64(entries.len() as i64));
@@ -441,9 +870,53 @@ fn run_library(
                     None => Json::Bool(false),
                 },
             );
-            report.set("ok", Json::Bool(problems.is_empty()));
+            // ★ **运行期注册表逐条**(可调用性真源)—— 外面的机检(`tools/validate/
+            //   check_library_truth.py`)靠它跟能力清单对账 ⇒ 这里**给出证据**。
+            report.set(
+                "registry_detail",
+                Json::Arr(
+                    registry_entries
+                        .iter()
+                        .map(|registration| {
+                            let mut item = Json::obj();
+                            item.set("id", Json::from_str(&registration.id));
+                            item.set("version", Json::from_str(&registration.version));
+                            item.set("kind", Json::from_i64(registration.kind as i64));
+                            item.set(
+                                "kind_name",
+                                Json::from_str(fixtures::library_kind_name(registration.kind)),
+                            );
+                            item.set("summary", Json::from_str(&registration.summary));
+                            item
+                        })
+                        .collect(),
+                ),
+            );
+            // ★ **能力清单对账**(描述与出处真源 ⇄ 可调用性真源)。
+            report.set(
+                "capability_problems",
+                Json::Arr(
+                    capability_problems
+                        .iter()
+                        .map(|p| Json::from_str(p))
+                        .collect(),
+                ),
+            );
+            let capability_block = capability_block_json(capability.as_ref(), &entries);
+            report.set(
+                "capability_manifest",
+                capability_block.clone(),
+            );
+            report.set(
+                "capability_hash",
+                Json::from_str(&simspace_kernel::canonical::canonical_hash(&capability_block)),
+            );
+            report.set(
+                "ok",
+                Json::Bool(problems.is_empty() && capability_problems.is_empty()),
+            );
             println!("{}", json::to_string_pretty(&report));
-            if problems.is_empty() {
+            if problems.is_empty() && capability_problems.is_empty() {
                 ExitCode::SUCCESS
             } else {
                 ExitCode::from(1)
@@ -618,6 +1091,24 @@ fn spec_has_entry(text: &str, id: &str, version: &str) -> bool {
         return true;
     }
     text.contains(&format!("`{}`", id))
+}
+
+/// **另一份规格文件**里有没有这条 —— 比 [`spec_has_entry`] 宽一档:
+/// 多了 `"id"`(Rust 字面量里的写法,如模型库文档里抄的注册片段)。
+fn spec_file_has_entry(text: &str, id: &str, version: &str) -> bool {
+    if text.contains(&format!("{}@{}", id, version)) {
+        return true;
+    }
+    if text.contains(&format!("`{}`", id)) {
+        return true;
+    }
+    text.contains(&format!("\"{}\"", id))
+}
+
+/// 规格出处是不是**文件路径**(含 `/` 或以 `.md` 结尾)——
+/// 是 ⇒ 规格在**别的文件**里(不是 `conformance/fixtures.md` 的锚点)。
+fn spec_is_path(spec: &str) -> bool {
+    spec.contains('/') || spec.ends_with(".md")
 }
 
 fn print_text(envelope: &json::Json) {

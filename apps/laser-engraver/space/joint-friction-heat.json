@@ -1,0 +1,825 @@
+{
+  "members": [
+    {
+      "id": "plate",
+      "pose": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "env_accept": [
+        "inertial"
+      ],
+      "groups": [
+        "machine",
+        "base"
+      ],
+      "vars": {
+        "cmd_vel": {
+          "dim": "m/s",
+          "value": 0.0,
+          "source": {
+           "id": "models.heat.from_power",
+           "version": "1.0(固定件:滑移速度恒 0;声明它是为了让成员对作用域的『两片』读槽有值,而不是靠『缺席填 0』的静默零)"
+          }
+        },
+        "seat_shift": {
+          "dim": "m",
+          "value": 0.0
+        },
+        "gap": {
+          "dim": "m",
+          "value": 0.0,
+          "owner": {
+            "pair": [
+             "plate",
+             "slider"
+            ],
+            "id": "joint_pair"
+          }
+        },
+        "preload_force": {
+         "dim": "N",
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "contact_state": {
+         "dim": null,
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "contact_area": {
+         "dim": "m^2",
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "normal_force": {
+         "dim": "N",
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "friction_coeff": {
+         "dim": null,
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "slip": {
+         "dim": "m",
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "temp": {
+         "dim": "K",
+         "value": 293.15,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "temp_lag": {
+         "dim": "K",
+         "value": 293.15,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "temp_rise": {
+         "dim": "K",
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "friction_power": {
+         "dim": "W",
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        },
+        "mu_eff": {
+         "dim": null,
+         "value": 0.0,
+         "owner": {
+          "pair": [
+           "plate",
+           "slider"
+          ],
+          "id": "joint_pair"
+         }
+        }
+      },
+      "attrs": {
+        "part_role": {
+          "dim": null,
+          "value": "plate",
+          "source": {
+           "id": "models.heat.from_power",
+           "version": "1.0(角色标签:plate = 固定侧(装配行为库 asm.preload/asm.seat_shift 取这一半的刚度与就位微移);slide = 运动侧(le.gcode_motion 的梯形速度剖面作用在这一半))"
+          }
+        },
+        "stiffness": {
+         "dim": "N/m",
+         "value": 3624914588.2128663,
+         "source": {
+          "id": "contact.stiffness",
+          "version": "1.0(k = πE′L/2;E′=1.15384615e11 Pa(钢-钢 210 GPa/ν=0.30),L=0.020 m ⇒ 3.624914588e9 N/m;★ derived · 出处待核 —— 局部压平口径,不含结构柔度)"
+         }
+        }
+      }
+    },
+    {
+      "id": "slider",
+      "pose": {
+        "position": [
+         0.0,
+         0.0,
+         0.05
+        ]
+      },
+      "env_accept": [
+        "inertial"
+      ],
+      "groups": [
+        "axis",
+        "slide"
+      ],
+      "vars": {
+        "pos_target": {
+          "dim": "m",
+          "value": 0.0
+        },
+        "cmd_vel": {
+          "dim": "m/s",
+          "value": 0.0
+        },
+        "prog_index": {
+          "dim": null,
+          "value": 0.0
+        }
+      },
+      "attrs": {
+        "part_role": {
+         "dim": null,
+         "value": "slide",
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(角色标签:plate = 固定侧(装配行为库 asm.preload/asm.seat_shift 取这一半的刚度与就位微移);slide = 运动侧(le.gcode_motion 的梯形速度剖面作用在这一半))"
+         }
+        },
+        "travel": {
+         "dim": "m",
+         "value": 0.2,
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(行程;路点给的是行程的比例)"
+         }
+        },
+        "lead": {
+         "dim": "m",
+         "value": 0.008,
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(丝杠导程 8 mm/rev;★ 单位口径:框架的量纲词表里没有『转』⇒ 按 MODEL.md §1.2 的做法,导程按『每转位移的米数』写成 m(转数无量纲);只用于步距 q = lead/(steps·micro))"
+         }
+        },
+        "steps_per_rev": {
+         "dim": null,
+         "value": 200.0,
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(电机整步/转)"
+         }
+        },
+        "microsteps": {
+         "dim": null,
+         "value": 16.0,
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(细分)"
+         }
+        },
+        "max_speed": {
+         "dim": "m/s",
+         "value": 0.05,
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(最大速度;摩擦功正比于它)"
+         }
+        },
+        "max_accel": {
+         "dim": "m/s^2",
+         "value": 2.0,
+         "source": {
+          "id": "models.heat.from_power",
+          "version": "1.0(最大加速度;梯形剖面的加速段)"
+         }
+        }
+      }
+    }
+  ],
+  "functions": [
+    {
+      "id": "macro_motion",
+      "impl": {
+        "id": "le.gcode_motion",
+        "version": "1.0"
+      },
+      "scope": {
+        "kind": "member",
+        "predicate": {
+          "op": "in_group",
+          "group": "axis"
+        }
+      },
+      "reads": [
+        {
+          "name": "pos_target",
+          "mode": "member"
+        },
+        {
+          "name": "cmd_vel",
+          "mode": "member"
+        },
+        {
+          "name": "prog_index",
+          "mode": "member"
+        },
+        {
+          "name": "max_speed",
+          "mode": "member"
+        },
+        {
+          "name": "max_accel",
+          "mode": "member"
+        },
+        {
+          "name": "lead",
+          "mode": "member"
+        },
+        {
+          "name": "steps_per_rev",
+          "mode": "member"
+        },
+        {
+          "name": "microsteps",
+          "mode": "member"
+        },
+        {
+          "name": "travel",
+          "mode": "member"
+        }
+      ],
+      "writes": [
+        {
+          "name": "pos_target",
+          "mode": "member"
+        },
+        {
+          "name": "cmd_vel",
+          "mode": "member"
+        },
+        {
+          "name": "prog_index",
+          "mode": "member"
+        }
+      ],
+      "params": {
+        "program": {
+          "slider": [
+           0.0,
+           0.25
+          ]
+        },
+        "_note": "路点是行程的比例(0…1):0 → 0.25 ⇒ 行程 200 mm 里走 50 mm;★ 单调行程(不含换向)—— 换向/冲击瞬态明确不支持(手册 §6 D-5)"
+      },
+      "time_scope": "always",
+      "failure_policy": "abort"
+    },
+    {
+      "id": "seat_shift",
+      "impl": {
+        "id": "asm.seat_shift",
+        "version": "1.0"
+      },
+      "scope": {
+        "kind": "member",
+        "predicate": {
+          "op": "eq",
+          "read": {
+           "name": "part_role",
+           "mode": "member"
+          },
+          "value": "plate"
+        }
+      },
+      "reads": [
+        {
+          "name": "part_role",
+          "mode": "member"
+        },
+        {
+          "name": "stiffness",
+          "mode": "member"
+        }
+      ],
+      "writes": [
+        {
+          "name": "seat_shift",
+          "mode": "member"
+        }
+      ],
+      "time_scope": "always",
+      "failure_policy": "abort"
+    },
+    {
+      "id": "preload",
+      "impl": {
+        "id": "asm.preload",
+        "version": "1.0"
+      },
+      "scope": {
+        "kind": "pair"
+      },
+      "reads": [
+        {
+          "name": "part_role",
+          "mode": "member"
+        },
+        {
+          "name": "stiffness",
+          "mode": "member"
+        },
+        {
+          "name": "seat_shift",
+          "mode": "member"
+        },
+        {
+          "name": "nominal_gap",
+          "mode": "pair"
+        }
+      ],
+      "writes": [
+        {
+          "name": "gap",
+          "mode": "pair"
+        },
+        {
+          "name": "preload_force",
+          "mode": "pair"
+        }
+      ],
+      "time_scope": "always",
+      "failure_policy": "abort"
+    },
+    {
+      "id": "contact_eval",
+      "impl": {
+        "id": "asm.contact_eval",
+        "version": "1.0"
+      },
+      "scope": {
+        "kind": "pair"
+      },
+      "reads": [
+        {
+          "name": "gap",
+          "mode": "pair"
+        },
+        {
+          "name": "preload_force",
+          "mode": "pair"
+        },
+        {
+          "name": "contact_limit",
+          "mode": "pair"
+        }
+      ],
+      "writes": [
+        {
+          "name": "contact_state",
+          "mode": "pair"
+        },
+        {
+          "name": "contact_area",
+          "mode": "pair"
+        },
+        {
+          "name": "normal_force",
+          "mode": "pair"
+        }
+      ],
+      "time_scope": "always",
+      "failure_policy": "abort"
+    },
+    {
+      "id": "friction",
+      "impl": {
+        "id": "asm.friction",
+        "version": "1.0"
+      },
+      "scope": {
+        "kind": "pair"
+      },
+      "reads": [
+        {
+          "name": "contact_state",
+          "mode": "pair"
+        },
+        {
+          "name": "target_friction",
+          "mode": "pair"
+        },
+        {
+          "name": "slip",
+          "mode": "pair"
+        }
+      ],
+      "writes": [
+        {
+          "name": "friction_coeff",
+          "mode": "pair"
+        },
+        {
+          "name": "slip",
+          "mode": "pair"
+        }
+      ],
+      "time_scope": "always",
+      "failure_policy": "abort"
+    },
+    {
+      "id": "coupling",
+      "impl": {
+        "id": "heat.from_power",
+        "version": "1.0"
+      },
+      "scope": {
+        "kind": "pair",
+        "predicate": {
+          "op": "eq",
+          "read": {
+           "name": "pair_role",
+           "mode": "pair"
+          },
+          "value": "joint_friction_heat"
+        }
+      },
+      "reads": [
+        {
+          "name": "pair_role",
+          "mode": "pair"
+        },
+        {
+          "name": "cmd_vel",
+          "mode": "member"
+        },
+        {
+          "name": "friction_coeff",
+          "mode": "pair"
+        },
+        {
+          "name": "normal_force",
+          "mode": "pair"
+        },
+        {
+          "name": "temp",
+          "mode": "pair"
+        },
+        {
+          "name": "temp_lag",
+          "mode": "pair"
+        },
+        {
+          "name": "mass",
+          "mode": "pair"
+        },
+        {
+          "name": "specific_heat",
+          "mode": "pair"
+        },
+        {
+          "name": "temp_ref",
+          "mode": "pair"
+        },
+        {
+          "name": "mu_temp_coeff",
+          "mode": "pair"
+        }
+      ],
+      "writes": [
+        {
+          "name": "temp",
+          "mode": "pair"
+        },
+        {
+          "name": "temp_lag",
+          "mode": "pair"
+        },
+        {
+          "name": "temp_rise",
+          "mode": "pair"
+        },
+        {
+          "name": "friction_power",
+          "mode": "pair"
+        },
+        {
+          "name": "mu_eff",
+          "mode": "pair"
+        }
+      ],
+      "time_scope": "always",
+      "failure_policy": "abort"
+    }
+  ],
+  "attributes": [
+    {
+      "name": "pair_role",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": null,
+      "value": "joint_friction_heat",
+      "source": {
+        "id": "models.heat.from_power",
+        "version": "1.0(作用域标签)"
+      }
+    },
+    {
+      "name": "nominal_gap",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": "m",
+      "value": 3.0e-8,
+      "source": {
+        "id": "contact.stiffness",
+        "version": "1.0(★ 口径登记:本组合件把该量当作**法向压平量 δ**(局部压平口径 δ = 2F/(πE′L))⇒ N = k·δ ≈ 108.85 N;夹具 asm.preload 的契约是 preload_force = stiffness × (nominal_gap + seat_shift),它把这一项乘刚度 —— 而夹具原意里 nominal_gap 是『间隙』(正 = 分离)⇒ 此处是**本组合件的解释**,不是夹具原意;若置 0 ⇒ N = 0.1 N(夹具原口径),机制不变)"
+      }
+    },
+    {
+      "name": "contact_limit",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": "m",
+      "value": 0.001,
+      "source": {
+        "id": "asm.contact_eval",
+        "version": "1.0(接触容差;conf-v1 §1.3 同口径:gap ≤ 容差 ⇒ 接触)"
+      }
+    },
+    {
+      "name": "target_friction",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": null,
+      "value": 0.15,
+      "source": {
+        "id": "asm.friction",
+        "version": "1.0(基准摩擦系数 μ0(接触时取该值;不接触时为 0))"
+      }
+    },
+    {
+      "name": "mass",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": "kg",
+      "value": 0.02,
+      "source": {
+        "id": "models.heat.from_power",
+        "version": "1.0(★ 模型设定:接副的等效热质量(集中热容节点);出处待核 —— 本仓库无在册的接副热质量数据)"
+      }
+    },
+    {
+      "name": "specific_heat",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": "J/(kg*K)",
+      "value": 460.0,
+      "source": {
+        "id": "models.heat.from_power",
+        "version": "1.0(★ 模型设定:钢的比热 460 J/(kg·K);出处待核 —— 本仓库无在册材料热物性表(可引的只有 conf-v1 §7.3 的空气 cp = 1005 J/(kg·K)))"
+      }
+    },
+    {
+      "name": "temp_ref",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": "K",
+      "value": 293.15,
+      "source": {
+        "id": "models.heat.from_power",
+        "version": "1.0(★ 模型设定:μ(T) 的参考温度(20 °C);温度修正在此温度处为零)"
+      }
+    },
+    {
+      "name": "mu_temp_coeff",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": "K^-1",
+      "value": -0.01,
+      "source": {
+        "id": "models.heat.from_power",
+        "version": "1.0(★ derived · 出处待核:μ 的温度敏感系数 dμ/dT = −0.01 /K(温度每升 10 K,μ 降 μ0 的 10%);真实 μ(T) 取决于润滑状态/材料/表面,没有可引的标准曲线 ⇒ 本条目只给**线性代理**,系数是模型设定)"
+      }
+    },
+    {
+      "name": "model_note",
+      "owner": {
+        "pair": [
+         "plate",
+         "slider"
+        ],
+        "id": "joint_pair"
+      },
+      "dim": null,
+      "value": "多物理耦合组合件(宏观运动 + 摩擦损失 + 摩擦生热 + 弹性形变):le.gcode_motion 给滑移速度 → asm.friction 给 μ → asm.preload/asm.contact_eval 给 N = k·δ(k 取 contact.stiffness 的 πE′L/2)→ heat.from_power 把摩擦功率变成温升(ΔT = P·dt/(m·c));反馈圈 μ(T)↔T↔P_f 折在 coupling 这一个 pair 作用域行为里,用滞后寄存器 temp_lag 打断一帧(MODEL.md §0 C6);规格 = docs/design/model-library/joint-coupling.md",
+      "source": {
+        "id": "models.heat.from_power",
+        "version": "1.0"
+      }
+    }
+  ],
+  "criteria": [
+    {
+      "id": "joint_temp_ok",
+      "impl": {
+        "id": "le.abs_criterion",
+        "version": "1.0"
+      },
+      "reads": [
+        {
+          "name": "temp",
+          "mode": "pair"
+        }
+      ],
+      "window": {
+        "kind": "full"
+      },
+      "agg": "max",
+      "params": {
+        "threshold": {
+          "value": 350.0,
+          "dim": "K"
+        },
+        "_note": "接副温度全程 ≤ 350 K(约 77 °C)—— 代理上限(无权威许用温度出处);判的是**热**有没有失控,不是位置精度"
+      }
+    },
+    {
+      "id": "friction_coeff_ok",
+      "impl": {
+        "id": "mech.range_criterion",
+        "version": "1.0"
+      },
+      "reads": [
+        {
+          "name": "mu_eff",
+          "mode": "pair"
+        }
+      ],
+      "window": {
+        "kind": "full"
+      },
+      "agg": "max",
+      "params": {
+        "min": {
+          "value": 0.0,
+          "dim": null
+        },
+        "max": {
+          "value": 0.3,
+          "dim": null
+        },
+        "_note": "有效摩擦系数 μ_eff 落在 [0, 0.3](μ0 = 0.15 的两倍)⇒ 温度修正没有把摩擦系数带出物理区间;μ(T) 的系数本身是 derived(见 mu_temp_coeff 的出处)"
+      }
+    }
+  ],
+  "settings": {
+    "frame": {
+      "name": "joint_friction_heat_lab",
+      "units": {
+        "length": "m"
+      }
+    },
+    "env_assumptions": [
+      {
+        "id": "inertial"
+      }
+    ],
+    "step_requests": [
+      {
+        "from": 0.0,
+        "to": 2.0,
+        "max_step": 0.001,
+        "reason": "摩擦生热是慢过程(时间常数 m·c/P ≈ 11 s 量级),但**一步延迟**的数值误差要小 ⇒ 步长 1 ms"
+      }
+    ],
+    "budget": {
+      "max_steps": 100000,
+      "max_substeps": 10000000
+    },
+    "record_policy": {
+      "mode": "full",
+      "block_size": 16
+    },
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "seed": 20261209,
+    "parallel": {
+      "units": 1
+    }
+  }
+}

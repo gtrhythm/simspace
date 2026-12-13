@@ -71,8 +71,12 @@
 
 ## 活提示词
 
+> 📌 **待投喂(下一份)**:[`dynamic-observation-and-l2.md`](./dynamic-observation-and-l2.md) —— **观测侧第二轮**(2026-11-19 写):动态几何(帧跟状态走 · SP-53 / W-7)+ 真实度旋钮(Lambert + 2×2 SSAA · SP-54 / W-8)+ 存储 L2(压缩 + 重排 + shuffle-ready · store-format §5)+ 机检 `--json` 给 CI。
+> 前置:第一刀已落成(`cprime_raster` / `frame_pack` / `store_roundtrip` 三个二进制,**C1–C9 全绿**,见 [`../../conformance/store-checks.md`](../../conformance/store-checks.md));真源已先行(`REQUIREMENTS.md` §15.1 的 **SP-53 / SP-54** + `CASES.md` §11 的 **W-7 / W-8**)。
+
 | 文件 | 是什么 | 状态 |
 |---|---|---|
+| [`observation-frame-packaging.md`](./observation-frame-packaging.md) | ★ **观测侧竖切(训练数据底座第一刀)**:T0 三个落地决定(帧长公式 · 分块边界 · 不可再生元数据清单)→ T1 帧/变长记录的布局约定 → T2 运行时写出路径(**只做便宜写**,观测不改状态)→ T3 分块自包含 + 全局块目录索引 → T4 离线规整/压缩进程(runtime 与存储分离)→ T5 **round-trip 逐字段机检** → T6 收口与回填;十六条完成判据 | 📌 **待投喂(下一份)** —— 内核语义零改动 · 帧与元数据分层(帧可再生 / 元数据不可再生)· schema 随文件走 · **这一轮没做什么**(无真实引擎接入 / 无真遮挡 / 无分布式写 / 无有损压缩白名单) |
 | [`nonlocal-neighbor-relation.md`](./nonlocal-neighbor-relation.md) | ★ **非局部落成(B-5 配方① ⇒ 真用例)**:T0 定位(B-5 的洞在"降档是纸上做的" · 配方② 为什么**故意不做**)→ T1 **夹具 → 定义 → 用例 → 快照**(新夹具 `conf.cross_heat` · 新定义 `radiator_neighbor_definition()` · 新用例 `app-radiator-neighbor-heat`;**至多 1 夹具 + 1 用例**)→ T2 **手册 §8 三变体** + 矩阵 B-5 证据列 + selfcheck 新增 5 项 → T3 诚实性 + 人工评审 + 回填;十一条完成判据 | ✅ **已完成(2026-10-25)** | 手册 §8.6(变体三整节)· 套件 **115 → 116 个用例** + 快照人工评审 · 新登记 **1 个夹具**(`conf.cross_heat`)· 矩阵 B-5 行的**证据列**指向新用例(**定档不变**)· 自检 **290 → 296 项** · ⚠ **三条记账**见手册 §13.4 |
 | [`walkthrough.md`](./walkthrough.md) | ★ **走查手册**:T0 定位(与 USAGE/handbook 的分工 · 四问写法 · 两个主线当主线)→ T1 **主线场景可运行化**(新夹具 + 新用例 + 快照;≤ 4 夹具 + 2 用例,不许为做例子而改框架)→ T2 **写 `docs/WALKTHROUGH.md`**(13 节骨架)→ T3 **112+N 条用例逐条归位** → T4 诚实性 + 机检 + 回填(12 个文件);十一条完成判据 | ✅ **已完成(2026-10-24)** | [`../../docs/WALKTHROUGH.md`](../../docs/WALKTHROUGH.md)(**13 节走查手册** · 全部 **115 条用例**逐条索引)· 套件 **112 → 115 个用例** + 快照人工评审 · 新登记 **5 个夹具** · 自检 **266 → 287 项** · ⚠ **两处记账**(夹具 5 > 4 · 用例 3 > 2)见手册 §13.4 |
 | [`contract-closure.md`](./contract-closure.md) | ★ **契约收口(M2-E)**:T0 三个落地决定(数值域规则写哪一层 / 检测点放哪一步 / 非局部给不给新形态)→ T1 **数值健全性落地**(一句契约 + 两处诊断 + 夹具 + 用例 + 快照)→ T2 **B-5 拍板与落地**(正式 ADR 或降档 + 手册新增一节)→ T3 文档回填 → T4 收口(自检 + 并行就绪结论刷新);十条完成判据 | ✅ **已完成(2026-10-24)** | [`../../docs/adr/0041-numeric-domain-contract.md`](../../docs/adr/0041-numeric-domain-contract.md)(**数值域契约**)· 手册 §8"非局部怎么办"(**B-5 的答案**)· 套件 **108 → 112 个用例** · **C 行 2 → 0** |

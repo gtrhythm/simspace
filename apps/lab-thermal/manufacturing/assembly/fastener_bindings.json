@@ -1,0 +1,321 @@
+{
+ "schema": "simspace-fastener-bindings/1.0",
+ "app": "lab-thermal",
+ "note": "★ confirmed = 人已确认(可据此标注装配图);proposed = 机器建议(待确认)",
+ "counts": {
+  "total": 14,
+  "confirmed": 0,
+  "proposed": 14,
+  "signed_without_fastener_id": 0
+ },
+ "rows": [
+  {
+   "parent": "rack_01",
+   "child": "camera",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "chiller_01",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_01",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_02",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_03",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "dev_04",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "exhaust_fan_01",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "fan_01",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "heater_01",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "rack_01",
+   "child": "power_01",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "dev_01",
+   "child": "sensor_01",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "dev_02",
+   "child": "sensor_02",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "dev_03",
+   "child": "sensor_03",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "dev_04",
+   "child": "sensor_04",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set",
+    "screw-m3x10"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "signed_without_id": false
+  }
+ ]
+}

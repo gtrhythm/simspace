@@ -1,0 +1,247 @@
+{
+ "schema": "simspace-fix-options/1.0",
+ "app": "telehand",
+ "variant": "A-baseline",
+ "results": [
+  {
+   "case": "现状(基线)",
+   "n_criteria": 9,
+   "n_fail": 1,
+   "cable_loss_ok": 0.3757715663514303,
+   "rows": [
+    {
+     "criterion_id": "fidelity_ok",
+     "ok": true,
+     "value": 0.25,
+     "threshold": 2.0,
+     "note": "弯折 0°/节：弓形余长 0.000 mm ⇒ 索长误差 ⇒ 远端角误差 0.000°，加机械回差 0.25°",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "backlash_ok",
+     "ok": true,
+     "value": 0.2516943180513154,
+     "threshold": 0.6,
+     "note": "机械间隙 0.25° + 预张力 2.0 N 的摩擦死区 0.0017°（μ=0.18）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "cable_loss_ok",
+     "ok": false,
+     "value": 0.3757715663514303,
+     "threshold": 0.25,
+     "note": "绞盘效应 e^{μβ}，μ=0.18、β=150°（设计值）",
+     "conclusion": "不成立"
+    },
+    {
+     "criterion_id": "tension_variation_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 0.15,
+     "note": "ΔT=0.0000 N（ΔL=0.000 mm，**由张紧器 k_t=50 N/m 吸收**；若无张紧器则 ΔT=0.0 N ⇒ 不可行）÷ 预张力 2.0 N；**要求预张力 ≥ 0.00 N**",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "assist_gain_ok",
+     "ok": true,
+     "value": 3.7807239194296227,
+     "threshold": 2.0,
+     "note": "工作点：远端电机堵转（最大可用负载）；τ_assist=1.404 N·m ÷ τ_human=0.505 N·m ⇒ G=1+2.781",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "tip_force_ok",
+     "ok": true,
+     "value": 10.0,
+     "threshold": 8.0,
+     "note": "远端 micro 档目标指尖力 10 N（需人手 14.271 N 指尖力，被动增益 0.7×）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "energy_ok",
+     "ok": true,
+     "value": 7.805,
+     "threshold": 120.0,
+     "note": "助力弹簧储能 1.600 J（½kx²，k=2000 N/m、x=40 mm）+ 远端 5 指做功 6.205 J ⇒ 可做 15 次全行程",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "bend_limit_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 32.0,
+     "note": "单节弯折上限 35°，限位余量要求 3° ⇒ 可用 32°；本变体用 0°",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "clutch_reverse_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 0.0,
+     "note": "单向离合装在**助力驱**侧（助力鼓→输出轴，单向）：人往开启方向运动时离合空转 ⇒ 传给手的力矩=0 ⇒ 不被顶手；反号用例见 conformance 用例（framework-lib 侧）",
+     "conclusion": "成立"
+    }
+   ]
+  },
+  {
+   "case": "A 换线缆:μ 0.10(设计值;几何不变)",
+   "n_criteria": 9,
+   "n_fail": 0,
+   "cable_loss_ok": 0.23033458750676017,
+   "rows": [
+    {
+     "criterion_id": "fidelity_ok",
+     "ok": true,
+     "value": 0.25,
+     "threshold": 2.0,
+     "note": "弯折 0°/节：弓形余长 0.000 mm ⇒ 索长误差 ⇒ 远端角误差 0.000°，加机械回差 0.25°",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "backlash_ok",
+     "ok": true,
+     "value": 0.25094128780628633,
+     "threshold": 0.6,
+     "note": "机械间隙 0.25° + 预张力 2.0 N 的摩擦死区 0.0009°（μ=0.10）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "cable_loss_ok",
+     "ok": true,
+     "value": 0.23033458750676017,
+     "threshold": 0.25,
+     "note": "绞盘效应 e^{μβ}，μ=0.10、β=150°（设计值）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "tension_variation_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 0.15,
+     "note": "ΔT=0.0000 N（ΔL=0.000 mm，**由张紧器 k_t=50 N/m 吸收**；若无张紧器则 ΔT=0.0 N ⇒ 不可行）÷ 预张力 2.0 N；**要求预张力 ≥ 0.00 N**",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "assist_gain_ok",
+     "ok": true,
+     "value": 3.255274705682466,
+     "threshold": 2.0,
+     "note": "工作点：远端电机堵转（最大可用负载）；τ_assist=1.404 N·m ÷ τ_human=0.623 N·m ⇒ G=1+2.255",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "tip_force_ok",
+     "ok": true,
+     "value": 10.0,
+     "threshold": 8.0,
+     "note": "远端 micro 档目标指尖力 10 N（需人手 11.574 N 指尖力，被动增益 0.9×）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "energy_ok",
+     "ok": true,
+     "value": 7.805,
+     "threshold": 120.0,
+     "note": "助力弹簧储能 1.600 J（½kx²，k=2000 N/m、x=40 mm）+ 远端 5 指做功 6.205 J ⇒ 可做 15 次全行程",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "bend_limit_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 32.0,
+     "note": "单节弯折上限 35°，限位余量要求 3° ⇒ 可用 32°；本变体用 0°",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "clutch_reverse_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 0.0,
+     "note": "单向离合装在**助力驱**侧（助力鼓→输出轴，单向）：人往开启方向运动时离合空转 ⇒ 传给手的力矩=0 ⇒ 不被顶手；反号用例见 conformance 用例（framework-lib 侧）",
+     "conclusion": "成立"
+    }
+   ]
+  },
+  {
+   "case": "B 改臂:段数 5→3(每节包角不变)",
+   "n_criteria": 9,
+   "n_fail": 0,
+   "cable_loss_ok": 0.24628678804353277,
+   "rows": [
+    {
+     "criterion_id": "fidelity_ok",
+     "ok": true,
+     "value": 0.25,
+     "threshold": 2.0,
+     "note": "弯折 0°/节：弓形余长 0.000 mm ⇒ 索长误差 ⇒ 远端角误差 0.000°，加机械回差 0.25°",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "backlash_ok",
+     "ok": true,
+     "value": 0.2516943180513154,
+     "threshold": 0.6,
+     "note": "机械间隙 0.25° + 预张力 2.0 N 的摩擦死区 0.0017°（μ=0.18）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "cable_loss_ok",
+     "ok": true,
+     "value": 0.24628678804353277,
+     "threshold": 0.25,
+     "note": "绞盘效应 e^{μβ}，μ=0.18、β=90°（设计值）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "tension_variation_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 0.15,
+     "note": "ΔT=0.0000 N（ΔL=0.000 mm，**由张紧器 k_t=50 N/m 吸收**；若无张紧器则 ΔT=0.0 N ⇒ 不可行）÷ 预张力 2.0 N；**要求预张力 ≥ 0.00 N**",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "assist_gain_ok",
+     "ok": true,
+     "value": 3.303007177131614,
+     "threshold": 2.0,
+     "note": "工作点：远端电机堵转（最大可用负载）；τ_assist=1.404 N·m ÷ τ_human=0.610 N·m ⇒ G=1+2.303",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "tip_force_ok",
+     "ok": true,
+     "value": 10.0,
+     "threshold": 8.0,
+     "note": "远端 micro 档目标指尖力 10 N（需人手 11.819 N 指尖力，被动增益 0.8×）",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "energy_ok",
+     "ok": true,
+     "value": 7.805,
+     "threshold": 120.0,
+     "note": "助力弹簧储能 1.600 J（½kx²，k=2000 N/m、x=40 mm）+ 远端 5 指做功 6.205 J ⇒ 可做 15 次全行程",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "bend_limit_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 32.0,
+     "note": "单节弯折上限 35°，限位余量要求 3° ⇒ 可用 32°；本变体用 0°",
+     "conclusion": "成立"
+    },
+    {
+     "criterion_id": "clutch_reverse_ok",
+     "ok": true,
+     "value": 0.0,
+     "threshold": 0.0,
+     "note": "单向离合装在**助力驱**侧（助力鼓→输出轴，单向）：人往开启方向运动时离合空转 ⇒ 传给手的力矩=0 ⇒ 不被顶手；反号用例见 conformance 用例（framework-lib 侧）",
+     "conclusion": "成立"
+    }
+   ]
+  }
+ ]
+}

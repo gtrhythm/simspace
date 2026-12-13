@@ -1,0 +1,2654 @@
+{
+ "catalog_version": "1.0",
+ "updated": "2026-11-22",
+ "scope": "咖啡机开关蓝牙执行器 —— 电气 / 蓝牙 / 控制 / 安全相关真实零件",
+ "field_semantics": {
+  "id": "内部唯一标识，kebab-case",
+  "name": "中文名（可含英文型号）",
+  "category": "分类：ble-module / motor-driver / current-sense / power / passive / sensor / connector / wire / mech-electro / software",
+  "vendor_model": "厂商 + 型号（尽可能精确到可订购的型号/封装/商品号）",
+  "key_specs": "关键规格；数值一律带单位；标称值写 nominal，推算值写 _est/_推算 前缀",
+  "unit_price_cny": "单件价格（人民币元）；美元原价的条目在 key_specs.list_price_usd 中保留原值",
+  "source_url": "规格来源 URL；source_checked=true 表示该 URL 已在本轮抓取并从中提取了规格",
+  "source_checked": "布尔；true=来源已联网核实；false=本轮未能核实（403/404/DNS 不通/未抓取）",
+  "uncertainty": "low / medium / high —— 主要反映**价格**与**未在数据手册中直接给出的参数**的不确定度；规格本身的可靠度见 notes",
+  "notes": "坑、用法、与本项目的关系、推算假设"
+ },
+ "price_note": "所有 CNY 价格均为 2026 年立创商城/淘宝常见区间的**工程推算**，本轮未能联网核实（lcsc.com 与 wmsc.lcsc.com 均返回 403）。标 list_price_usd 的条目其美元价为 2026-11-22 抓取核实的真实售价，CNY 值为按 1 USD ≈ 7.2 CNY 换算的推算值，含进口运费。 方案 A 的电机与力学数字不在本文件范围，见 ../catalog/parts-motors.json（motor-scout 产出）。",
+ "parts": [
+  {
+   "id": "esp32-c3-mini-1",
+   "name": "ESP32-C3-MINI-1 无线模组（BLE 5.0 + Wi-Fi，RISC-V）",
+   "category": "ble-module",
+   "vendor_model": "Espressif ESP32-C3-MINI-1（模组，4 MB Flash 版本；MINI-1U 为 U.FL 外置天线版）",
+   "key_specs": {
+    "protocol": "Bluetooth 5 (BLE) + IEEE 802.11 b/g/n Wi-Fi",
+    "cpu": "RISC-V 单核 160 MHz (Xtensa 不用；C3 为 RISC-V)",
+    "ble_tx_power_dbm": {
+     "min": -24.0,
+     "typ": 0.0,
+     "max": 20.0,
+     "source": "nominal"
+    },
+    "ble_rx_sensitivity_dbm_1mbps": {
+     "typ": -97.0,
+     "limit": "-97 (30.8% PER)",
+     "source": "nominal"
+    },
+    "ble_rx_sensitivity_dbm_2mbps": {
+     "typ": -93.0,
+     "source": "nominal"
+    },
+    "supply_voltage_v": {
+     "min": 3.0,
+     "typ": 3.3,
+     "max": 3.6,
+     "source": "nominal"
+    },
+    "light_sleep_current_ua": 130,
+    "deep_sleep_current_ua": 5,
+    "power_off_current_ua": 1,
+    "modem_sleep_current_ma_cpu_running": 23,
+    "wifi_tx_peak_current_ma_at_21dbm": 335,
+    "ble_tx_current_ma": {
+     "value": 130,
+     "at": "0 dBm",
+     "note": "推算：由同代 BLE PHY 参考值外推，C3 手册未给 BLE 电流表"
+    },
+    "gpio_count": 15,
+    "flash_kb": {
+     "min": 512,
+     "max": 8192
+    },
+    "antenna": "板载 PCB 天线（MINI-1）/ U.FL 外置天线（MINI-1U）",
+    "flash_psram_note": "封装内 Flash 1.8 V 或 3.3 V 供电，需按模块版本确认"
+   },
+   "unit_price_cny": 14.0,
+   "source_url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "【推荐的低成本 BLE 首选】BLE 5.0、TX 范围最宽（-24~+20 dBm）、深睡 5 uA。注意：芯片内含 Wi-Fi，本项目用不上但会带来额外 EMC 与漏电顾虑，务必**不使能 Wi-Fi 并在软件里降低射频发射功率到 0 dBm**。模组为 SMD 贴片（13.2×16.6×2.4 mm），天线区域四周需禁铺铜/禁走线 ≥ 5 mm。价格为推算，未联网核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "esp32-c6-mini-1",
+   "name": "ESP32-C6-MINI-1 无线模组（BLE 5.3 + Wi-Fi 6 + 802.15.4）",
+   "category": "ble-module",
+   "vendor_model": "Espressif ESP32-C6-MINI-1",
+   "key_specs": {
+    "protocol": "Bluetooth 5.3 (LE) + Wi-Fi 6 (802.11ax) + IEEE 802.15.4",
+    "ble_tx_power_dbm": {
+     "min": -15.0,
+     "typ": 0.0,
+     "max": 20.0,
+     "source": "nominal"
+    },
+    "ble_rx_sensitivity_dbm_1mbps": {
+     "typ": -98.5,
+     "source": "nominal"
+    },
+    "ble_rx_sensitivity_dbm_2mbps": {
+     "typ": -95.5,
+     "source": "nominal"
+    },
+    "ble_rx_sensitivity_dbm_125kbps": {
+     "typ": -106.0,
+     "source": "nominal"
+    },
+    "ble_tx_current_ma": {
+     "at_20dbm": 315,
+     "at_9dbm": 190,
+     "at_0dbm": 130,
+     "at_minus15dbm": 94,
+     "rx": 71,
+     "source": "nominal"
+    },
+    "supply_voltage_v": {
+     "min": 3.0,
+     "typ": 3.3,
+     "max": 3.6,
+     "source": "nominal"
+    },
+    "light_sleep_current_ua": 180,
+    "deep_sleep_current_ua": 7,
+    "wifi_tx_peak_current_ma_at_21dbm": 354
+   },
+   "unit_price_cny": 20.0,
+   "source_url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "BLE 5.3 + 展频，射频指标比 C3 更好，且 125 kbps PHY 灵敏度 -106 dBm 对穿墙有用。但 Wi-Fi 6 + 802.15.4 对本项目是纯过剩，且 Wi-Fi 发射是**主要的 EMC 风险源**（在咖啡机旁可能影响其主控板）。仅在需要 BLE 5.3 长距离/共存优势时选用。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "esp32-c3-wroom-02",
+   "name": "ESP32-C3-WROOM-02 无线模组（PCB 天线 / U.FL）",
+   "category": "ble-module",
+   "vendor_model": "Espressif ESP32-C3-WROOM-02",
+   "key_specs": {
+    "protocol": "Bluetooth 5 + Wi-Fi 802.11 b/g/n",
+    "ble_tx_power_dbm": {
+     "min": -24.0,
+     "max": 20.0,
+     "source": "nominal"
+    },
+    "size_mm": "18 x 18 x 3.1 (WROOM-02U 为 18 x 18 x 3.1 + U.FL)",
+    "antenna": "PCB 螺旋天线 或 外置 U.FL",
+    "supply_voltage_v": {
+     "min": 3.0,
+     "typ": 3.3,
+     "max": 3.6,
+     "source": "nominal"
+    }
+   },
+   "unit_price_cny": 22.0,
+   "source_url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "比 MINI-1 更大、更好焊（可用 2.54 mm 排针），适合手焊原型。U.FL 版本需外接天线，放在金属外壳里的机器旁时，外置天线可显著改善链路。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "esp32-c3-devkitm-1",
+   "name": "ESP32-C3-DevKitM-1 开发板",
+   "category": "ble-module",
+   "vendor_model": "Espressif ESP32-C3-DevKitM-1",
+   "key_specs": {
+    "protocol": "Bluetooth 5 + Wi-Fi",
+    "note": "仅用于原型验证，不可直接量产",
+    "supply_voltage_v": "5 V USB 或 3.3 V 排针"
+   },
+   "unit_price_cny": 30.0,
+   "source_url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/index.html",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "原型期用开发板快速验证 BLE 链路与固件，量产换 MINI-1 模组。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "nrf52832-module",
+   "name": "nRF52832 BLE 模组（如 Raytac MDK-BT200C / E73-2G4M08S1C）",
+   "category": "ble-module",
+   "vendor_model": "Nordic nRF52832 (AA package) BLE 5.x SoC；国产封装模组未指定唯一型号",
+   "key_specs": {
+    "protocol": "Bluetooth 5.x (SoftDevice / nRF Connect SDK / Arduino)",
+    "cpu": "ARM Cortex-M4F 64 MHz + HW FPU",
+    "flash_kb": 512,
+    "sram_kb": 64,
+    "supply_voltage_v": {
+     "min": 1.7,
+     "typ": 3.3,
+     "max": 3.3,
+     "source": "nominal（Adafruit Bluefruit LE Feather 页面）"
+    },
+    "ble_tx_power_dbm": {
+     "max": 4,
+     "source": "nominal（Adafruit 页面：Up to +4 dBm output power）"
+    },
+    "ble_rx_sensitivity_dbm": {
+     "typ": -95,
+     "status": "待核（本轮 Nordic 文档站 Cloudflare 403）"
+    },
+    "peripheral_current_ma": {
+     "value": 5,
+     "note": "推算"
+    },
+    "sleep_current_ua": {
+     "value": 1.5,
+     "note": "推算（System ON idle）"
+    }
+   },
+   "unit_price_cny": 22.0,
+   "source_url": "https://www.adafruit.com/product/3406",
+   "source_checked": true,
+   "uncertainty": "high",
+   "notes": "【低功耗与 BLE 生态最佳】Nordic SoftDevice 的连接稳定性与低功耗业界标杆。但 **TX 仅 +4 dBm**，穿墙/隔金属弱于 ESP32-C3(+20 dBm)。**必须配外部晶振与天线匹配调试**（国产模组通常已配好晶振与天线，选模组可省事）。本条 source_url 抓取的是 Adafruit 同款芯片开发板（规格可参考），国产模组本身的价格与型号未核实。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "nrf52840-module",
+   "name": "nRF52840 BLE 模组（BLE 5.0，资源更足）",
+   "category": "ble-module",
+   "vendor_model": "Nordic nRF52840 BLE 模组 / Adafruit Feather nRF52840 Express (商品号 4062)",
+   "key_specs": {
+    "protocol": "Bluetooth 5.x + USB + Thread/Zigbee 能力",
+    "cpu": "ARM Cortex-M4F 64 MHz",
+    "flash_kb": 1024,
+    "sram_kb": 256,
+    "ble_tx_power_dbm": {
+     "typ": 8,
+     "status": "待核"
+    },
+    "ble_rx_sensitivity_dbm": {
+     "typ": -96,
+     "status": "待核"
+    },
+    "supply_voltage_v": {
+     "min": 1.7,
+     "max": 5.5,
+     "status": "待核"
+    },
+    "list_price_usd": 24.95,
+    "list_price_source": "Adafruit 搜索结果页（未单独抓取商品页）"
+   },
+   "unit_price_cny": 38.0,
+   "source_url": "https://www.adafruit.com/product/4062",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "资源是 nRF52832 的 2~4 倍，支持 USB 直连调试、OTA。对本项目属于过剩配置，除非需要本地 USB 调试/日志。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "adafruit-bluefruit-le-feather-3406",
+   "name": "Adafruit Feather nRF52 Bluefruit LE 开发板（nRF52832）",
+   "category": "ble-module",
+   "vendor_model": "Adafruit Product ID 3406",
+   "key_specs": {
+    "protocol": "Bluetooth Low Energy",
+    "cpu": "ARM Cortex-M4F 64 MHz with HW floating point",
+    "flash_kb": 512,
+    "sram_kb": 64,
+    "ble_tx_power_dbm": {
+     "max": 4,
+     "source": "nominal"
+    },
+    "supply_voltage_v": {
+     "min": 1.7,
+     "typ": 3.3,
+     "max": 3.3,
+     "source": "nominal"
+    },
+    "adc_channels": "8 x 12-bit",
+    "pwm_outputs": 12,
+    "gpio_count": 19,
+    "size_mm": "51 x 22.9 x 7.1",
+    "weight_g": 5.2,
+    "certification": "FCC / IC / TELEC certified module",
+    "list_price_usd": 24.95,
+    "battery": "带 JST 锂电座 + 充电 + 电池电压 ADC 分压"
+   },
+   "unit_price_cny": 180.0,
+   "source_url": "https://www.adafruit.com/product/3406",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "**最大价值：Adafruit Bluefruit LE Connect（iOS + Android）自带 UART 收发，可直接用现成 App 发串口指令做原型，不用写 App。** 板载 USB、锂电充电、SWD 调试口。缺点：进口贵（约 ¥180），且 +4 dBm 发射功率有限。美元价为 2026-11-22 抓取核实值，CNY 为按 1 USD≈7.2 CNY 换算的推算值（未含运关税）。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tlsr8258-module",
+   "name": "Telink TLSR8258 BLE 模组（BLE 5 + 802.15.4 + Zigbee 多协议）",
+   "category": "ble-module",
+   "vendor_model": "Telink TLSR8258 SoC（模组型号各家不同，常见如 TLSR8258-BT）",
+   "key_specs": {
+    "protocol": "Bluetooth LE + IEEE 802.15.4 + Zigbee（多协议 SoC）",
+    "ble_tx_power_dbm": {
+     "typ": 10,
+     "at": "VBAT = 3.3 V",
+     "source": "nominal"
+    },
+    "ieee802154_tx_power_dbm": {
+     "typ": 12
+    },
+    "tx_power_min_dbm": -45,
+    "tx_power_programmable_range_db": 55,
+    "supply_voltage_v": {
+     "typ": 3.3,
+     "note": "VBAT 模式；VANT 模式下 RF PA 由内部 DCDC 提供 1.2 V"
+    },
+    "ble_rx_sensitivity_dbm": {
+     "status": "手册未给数值，指向蓝牙规范",
+     "source": "nominal（说明性）"
+    },
+    "ble_tx_current_ma": {
+     "value": 12,
+     "note": "推算"
+    }
+   },
+   "unit_price_cny": 9.0,
+   "source_url": "https://wiki.telink-semi.cn/doc/ds/DS_TLSR8258-E_Datasheet%20for%20Telink%20BLE+IEEE802.15.4%20Multi-Standard%20Wireless%20SoC+TLSR8258.pdf",
+   "source_checked": true,
+   "uncertainty": "high",
+   "notes": "【性价比最低成本】BLE 5.x + Zigbee 多模，+10 dBm 发射。**坑：Telink SDK 私有、工具链封闭**，没有 Nordic/Espressif 那样成熟的公开例程；资料以中文社区为主。适合\"用 AT 指令透传\"的场景（接现成手机 BLE 串口 App）。本条 source_url 抓取的是 SoC 官方手册（150 页，已核实 TX 功率等参数），**模组型号与价格未核实**。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "rtl8763bs-module",
+   "name": "Realtek RTL8763BS BLE 模组",
+   "category": "ble-module",
+   "vendor_model": "Realtek RTL8763BS BLE SoC 模组",
+   "key_specs": {
+    "protocol": "Bluetooth LE (BLE 5.x)",
+    "ble_tx_power_dbm": {
+     "value": 10,
+     "status": "待核"
+    },
+    "ble_rx_sensitivity_dbm": {
+     "value": -95,
+     "status": "待核"
+    },
+    "supply_voltage_v": {
+     "typ": 3.3,
+     "status": "待核"
+    },
+    "peripheral_current_ma": {
+     "value": 12,
+     "note": "推算"
+    }
+   },
+   "unit_price_cny": 10.0,
+   "source_url": "https://www.realtek.com/Product/Product?cate_id=535",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "本轮抓取 realtek.com 产品目录页（HTTP 200）但未拿到 RTL8763BS 的 BLE 规格页，**所有参数均待核**。Realtek 的 BLE 资料常需经销商或 NDA 提供，开发资料获取门槛高于 Espressif/Nordic。低价 BLE 串口模组里常见，但**不推荐作为首发选型**（可获得性/资料支持不确定）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "hc-05",
+   "name": "HC-05 蓝牙串口透传模块（⚠ BR/EDR，不是 BLE）",
+   "category": "ble-module",
+   "vendor_model": "HC-05（ZSK-MSA / HC-05S 贴片板，CSR BC417 方案）",
+   "key_specs": {
+    "protocol": "Bluetooth 2.0/2.1 + SPP（经典蓝牙 BR/EDR）——**没有 BLE**",
+    "ble_support": false,
+    "tx_power_dbm": {
+     "typ": 2,
+     "status": "待核"
+    },
+    "active_current_ma": {
+     "value": 40,
+     "note": "推算（发射瞬间可达 40 mA）"
+    },
+    "idle_current_ma": {
+     "value": 1.5,
+     "note": "推算"
+    },
+    "sleep_current_ua": {
+     "value": 40,
+     "note": "推算（需 AT+LOWPOWER 进入）"
+    },
+    "supply_voltage_v": {
+     "board": 5.0,
+     "chip": 3.3
+    },
+    "default_uart_baud": "9600（AT 切换后 38400）",
+    "list_price_cny_estimate": "8-15"
+   },
+   "unit_price_cny": 10.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "⚠ **最大的采购陷阱**：电商页面常写\"蓝牙模块\"，但 HC-05/HC-06 是 **经典蓝牙 BR/EDR + SPP**，**iOS/iPhone 完全无法使用**（iOS 不向第三方 App 开放 SPP 接口，只有 MFi 认证配件可连）。仅在\"只用 Android\"时才有价值。优点：已配对后连接稳定、延迟 <100 ms、可用任意\"蓝牙串口助手\"App。参数与价格本轮均未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "hc-06",
+   "name": "HC-06 蓝牙串口透传模块（⚠ BR/EDR，不是 BLE；仅 AT 从机模式）",
+   "category": "ble-module",
+   "vendor_model": "HC-06（CSR BC417）",
+   "key_specs": {
+    "protocol": "Bluetooth 2.0/2.1 + SPP（BR/EDR，无 BLE）",
+    "ble_support": false,
+    "at_mode": "仅从机（必须由手机先发起连接）",
+    "active_current_ma": {
+     "value": 40,
+     "note": "推算"
+    },
+    "supply_voltage_v": {
+     "board": 5.0,
+     "chip": 3.3
+    },
+    "default_uart_baud": 9600
+   },
+   "unit_price_cny": 9.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "比 HC-05 少一个 AT 主机模式，**只能由手机主动连它**，且默认 9600 波特率不可改（除非改固件）。同样**不支持 iOS**。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "hm-10",
+   "name": "HM-10 BLE 串口透传模块（BLE 4.0，CC2541 方案）",
+   "category": "ble-module",
+   "vendor_model": "HM-10（TI CC2541 + 芯片厂定制固件）",
+   "key_specs": {
+    "protocol": "Bluetooth 4.0 单模 BLE（SoC：TI CC2541）",
+    "ble_support": true,
+    "soc": "TI CC2541（Bluetooth v4.0 Compliant Protocol Stack for Single-Mode BLE Solution）",
+    "cc2541_tx_current_ma_at_0dbm": {
+     "typ": 17,
+     "source": "nominal（CC2541 数据手册 G004 行）"
+    },
+    "cc2541_rx_sensitivity_dbm": {
+     "typ": -90,
+     "source": "nominal（CC2541 数据手册 G006 行）"
+    },
+    "supply_voltage_v": {
+     "typ": 3.3,
+     "note": "HM-10 模块板需 3.3 V 供电（部分板带 5 V 稳压）"
+    },
+    "uart": "AT 指令 + 透明传输，常见 9600/115200"
+   },
+   "unit_price_cny": 10.0,
+   "source_url": "https://www.ti.com/lit/ds/symlink/cc2541.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "**坑**：① CC2541 平台已 EOL，只有 BLE 4.0（无 2M PHY、无 Extended Advertising、无 AoA）；② 只能单连接；③ 大量廉价 HM-10 是改版固件，**MAC 地址前缀不合规**（不是 TI 授权前缀），iOS 较新版本可能连不上或被拒；④ 很多模块不带原装晶振，需外配 32 MHz 晶振。优点：带 AT 指令，可用 LightBlue / nRF Connect 直接连上发串口数据，**无需写 App 即可验证**。source_url 抓取的是 SoC 官方手册（CC2541 参数已核实），**HM-10 模块本身与价格未核实**。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "jdy-31",
+   "name": "JDY-31 BLE 串口透传模块（国产 BLE AT，UART 双向透传）",
+   "category": "ble-module",
+   "vendor_model": "JDY-31（精鸿电子 JHY 低功耗 BLE 串口模块）",
+   "key_specs": {
+    "protocol": "Bluetooth LE 4.x（UART 透传 + AT 指令）",
+    "ble_support": true,
+    "uart": "TX/RX 双向透传，AT 指令集",
+    "supply_voltage_v": {
+     "typ": 3.3
+    },
+    "peripheral_current_ma": {
+     "value": 10,
+     "note": "推算"
+    },
+    "peripheral_baud_default": "115200（AT 可改）"
+   },
+   "unit_price_cny": 12.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "国内应用最方便的 BLE 串口透传之一：手机装\"蓝牙串口助手\"/\"nRF Connect\"即可直接发指令，**不用写 App**。**坑**：各批次固件不完全一致；\"透传模式\"与\"AT 模式\"靠引脚电平/上电时序切换，容易搞错；BLE 4.x 无 2M PHY。参数与价格本轮均未核实（厂商站点 DNS 无法解析）。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "material_basis": "推断:由 id/类别词元(ble-module)匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tb6612fng",
+   "name": "TB6612FNG 双 H 桥电机驱动 IC（东芝）",
+   "category": "motor-driver",
+   "vendor_model": "Toshiba TB6612FNG（SSOP-24 / MSOP-24 封装）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 2.5,
+     "typ": 5.0,
+     "max": 13.5,
+     "source": "nominal"
+    },
+    "logic_supply_vcc_v": {
+     "min": 2.7,
+     "typ": 3.0,
+     "max": 5.5,
+     "source": "nominal"
+    },
+    "output_current_continuous_a_per_channel": {
+     "typ": 1.2,
+     "max": 1.2,
+     "condition": "tw=20 ms, duty<=20%, 单通道",
+     "source": "nominal"
+    },
+    "output_current_peak_a": {
+     "typ": 3.2,
+     "condition": "tw=10 ms 单脉冲",
+     "source": "nominal"
+    },
+    "pwm_max_frequency_khz": 100,
+    "features": "双 H 桥（可驱动 2 个直流或 1 个双极步进）、STBY 待机、热关断 TSD、UVLO、200 kΩ 输入内部下拉",
+    "current_feedback_pin": "无（必须外接分流电阻）",
+    "package": "SSOP-24 / MSOP-24"
+   },
+   "unit_price_cny": 3.5,
+   "source_url": "https://www.pololu.com/file/0J86/TB6612FNG.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "【低成本首选驱动】MOSFET 架构、效率远高于 L298N；VM ≤13.5 V 正好匹配 9 V 电源；PWM 可到 100 kHz（超声，安静）。**坑**：**没有电流检测输出**，力控必须外接 0.1 Ω 分流电阻 + 运放；单通道连续 1.2 A 对带减速箱的小电机够用，但堵转电流必须被软件限住。价格为单芯片 3.5 CNY 的推算值，未联网核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tb6612fng-module-adafruit-2448",
+   "name": "Adafruit TB6612 1.2A DC/步进驱动 breakout（商品号 2448）",
+   "category": "motor-driver",
+   "vendor_model": "Adafruit Product ID 2448（TB6612FNG）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 2.5,
+     "max": 13.5,
+     "source": "nominal"
+    },
+    "logic_supply_vcc_v": {
+     "min": 2.7,
+     "max": 5.5,
+     "source": "nominal"
+    },
+    "output_current_a_per_channel": {
+     "typ": 1.2,
+     "peak": 3.2,
+     "source": "nominal"
+    },
+    "pwm_max_frequency_khz": 100,
+    "list_price_usd": 6.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 50.0,
+   "source_url": "https://www.adafruit.com/product/2448",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "即插即用，适合原型。美元价已核实（$6.95），CNY 为按 1 USD≈7.2 CNY 换算推算，未含运费与关税。同样**无电流反馈**。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tb6612fng-carrier-pololu-713",
+   "name": "Pololu TB6612FNG 双电机驱动载板（商品号 713）",
+   "category": "motor-driver",
+   "vendor_model": "Pololu item 713（载 Toshiba TB6612FNG）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 4.5,
+     "recommended": "4.5-13.5",
+     "max": 13.5,
+     "note": "2.5 V 可降额运行",
+     "source": "nominal"
+    },
+    "logic_supply_vcc_v": {
+     "min": 2.7,
+     "max": 5.5,
+     "source": "nominal"
+    },
+    "output_current_max_a_per_channel": 3.0,
+    "output_current_continuous_a_per_channel": 1.0,
+    "pwm_max_frequency_khz": 100,
+    "extras": "带供电滤波电容与电机电源反接保护（Vcc 侧无保护）",
+    "list_price_usd": 4.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 36.0,
+   "source_url": "https://www.pololu.com/product/713",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "含反接保护与滤波，性好但**无电流反馈**。Pololu 的 VNH5019 载板（1451）有 140 mV/A 电流检测输出，若需要力控反馈可考虑。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "drv8833",
+   "name": "DRV8833 双 H 桥电机驱动 IC（TI，内置电流调节）",
+   "category": "motor-driver",
+   "vendor_model": "TI DRV8833（PW / RTY / PWP 封装）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 2.7,
+     "max": 10.8,
+     "source": "nominal"
+    },
+    "output_current_rms_a_per_hbridge": {
+     "typ": 1.5,
+     "at": "VM=5 V, 25 °C, PWP/RTY 封装"
+    },
+    "output_current_peak_a_per_hbridge": 2.0,
+    "output_current_rms_a_parallel": {
+     "value": 3.0,
+     "condition": "两输出并联, PWP/RTY"
+    },
+    "supply_current_ma_operating": {
+     "typ": 1.7,
+     "max": 3.0,
+     "at": "VM = 5 V"
+    },
+    "supply_current_ua_sleep": {
+     "typ": 1.6,
+     "max": 2.5,
+     "at": "VM = 5 V"
+    },
+    "uvlo_v": 2.6,
+    "current_control": "固定频率 PWM 电流调节（slow decay），**上限不可调、无 VREF**",
+    "fault_output": "nFAULT（过流/短路/欠压/过温）",
+    "mosfet_on_resistance": {
+     "value": 0.36,
+     "unit": "Ω (HS+LS)",
+     "source": "nominal"
+    }
+   },
+   "unit_price_cny": 5.0,
+   "source_url": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "**坑：电流调节上限是\"固定\"的、不可调**，因此**无法用它做\"三档力\"**。优点是休眠 1.6 uA 极低、内置电流调节本身就是一层堵转保护、nFAULT 可直接接 MCU 做硬件关断。VM 上限只有 10.8 V（9 V 适配器要留裕量，适配器输出超过 10.8 V 会触发保护）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "drv8833-breakout-adafruit-3297",
+   "name": "Adafruit DRV8833 DC/步进驱动 breakout（商品号 3297）",
+   "category": "motor-driver",
+   "vendor_model": "Adafruit Product ID 3297（TI DRV8833）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 2.7,
+     "max": 10.8,
+     "source": "nominal"
+    },
+    "output_current_rms_a_per_hbridge": 1.5,
+    "sleep_current_ua": {
+     "typ": 1.6
+    },
+    "list_price_usd": 5.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 43.0,
+   "source_url": "https://www.adafruit.com/product/3297",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "原型期快速验证用。美元价核实，CNY 换算推算。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "drv8871",
+   "name": "DRV8871 单 H 桥电机驱动 IC（TI，硬件 ILIM 限流）",
+   "category": "motor-driver",
+   "vendor_model": "TI DRV8871（HTSSOP-16 / WSON-16 封装，KTT 封装）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 6.5,
+     "max": 45,
+     "source": "nominal"
+    },
+    "peak_output_current_a": {
+     "max": 3.6,
+     "source": "nominal"
+    },
+    "logic_input_voltage_v": {
+     "max": 5.5
+    },
+    "pwm_frequency_khz": {
+     "min": 0,
+     "max": 200,
+     "source": "nominal（逻辑输入 PWM 频率上限）"
+    },
+    "current_limit": "内建电流调节，外部标准电阻接 ILIM 脚设定限流点；**不使用外置采样电阻，也不使用模拟基准**",
+    "fault_output": "nFAULT（过流/过温/欠压）",
+    "sleep": "IN1 与 IN2 同时为低即进入低功耗睡眠",
+    "features": "两种电流衰减模式（PH/EN 混合衰减），200 kHz PWM 支持超声安静运行",
+    "current_limit_formula": "I_TRIP(A) = 64 / R_ILIM(kΩ)  —— TI 手册 §7.3.3 公式；手册示例 R_ILIM=32 kΩ → 2 A",
+    "rilim_min_kohm": 15,
+    "rilim_min_note": "最小允许 R_ILIM = 15 kΩ（对应 I_TRIP ≈ 4.27 A），本项目 294–499 kΩ 远在此之上，不构成限制",
+    "no_current_reg_mode": "若不需要限流：ILIM 接 15–18 kΩ → 峰值电流可达 3.6 A（**本项目禁用**）",
+    "force_levels_rilim": {
+     "轻_7.0N": {
+      "i_a": 0.128,
+      "r_ilim_kohm": 499,
+      "force_n": 7.06
+     },
+     "中_9.2N": {
+      "i_a": 0.167,
+      "r_ilim_kohm": 383,
+      "force_n": 9.19
+     },
+     "重_12.0N": {
+      "i_a": 0.218,
+      "r_ilim_kohm": 294,
+      "force_n": 12.0
+     }
+    }
+   },
+   "unit_price_cny": 9.0,
+   "source_url": "https://www.ti.com/lit/ds/symlink/drv8871.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "★ **本项目最推荐的驱动**：① **硬件级限流（ILIM 电阻）= 一层不依赖 MCU 的绝对力上限**，MCU 死机也安全；② nFAULT 可串进使能回路做硬件关断；③ VM 6.5–45 V，9 V 系统余量充足；④ 200 kHz PWM → 超声运行，听感安静。**坑**：ILIM 限流点是硬件电阻设定（粗调），力档位仍需软件在硬件上限之下细分；VM 下限 6.5 V（低于此不工作）。价格推算未核实。 ★ 限流电阻可直接实现三档力：换 R_ILIM 即可，MCU 都不用改。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "drv8871-breakout-adafruit-3190",
+   "name": "Adafruit DRV8871 DC 电机驱动 breakout 3.6A（商品号 3190）",
+   "category": "motor-driver",
+   "vendor_model": "Adafruit Product ID 3190（TI DRV8871）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 6.5,
+     "max": 45,
+     "source": "nominal"
+    },
+    "peak_output_current_a": 3.6,
+    "current_limit_setpoint": "板上 ILIM 电阻可更换以设定限流",
+    "list_price_usd": 7.5,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 54.0,
+   "source_url": "https://www.adafruit.com/product/3190",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "原型/小批量用；量产建议用 DRV8871 芯片自画板。美元价核实，CNY 换算推算。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "drv8955",
+   "name": "DRV8955 四半桥电机驱动 IC（TI，内建电流检测 + 展频降 EMI）",
+   "category": "motor-driver",
+   "vendor_model": "TI DRV8955（HTQFP-48 封装）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 4.5,
+     "max": 48,
+     "source": "nominal"
+    },
+    "logic_input_voltage_v": {
+     "supported": "1.8 / 3.3 / 5.0",
+     "source": "nominal"
+    },
+    "current_control": "内建电流检测 + 调节，跳闸点由 VREF 引脚电压设定",
+    "pwm_off_time_options_us": [
+     7,
+     16,
+     24,
+     32
+    ],
+    "sleep_current_ua": {
+     "typ": 2,
+     "source": "nominal"
+    },
+    "emi_feature": "Spread spectrum clocking for low EMI",
+    "topology": "4 个独立半桥；MODE 脚配置为半桥并联以提高输出电流；也可驱动 1 个步进或 2 个直流"
+   },
+   "unit_price_cny": 18.0,
+   "source_url": "https://www.ti.com/lit/ds/symlink/drv8955.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "★ **最佳方案驱动**：① VREF 可软件调节 → **力档位可直接改**；② 内建电流检测，无需外置分流电阻；③ **展频时钟降低 EMI**，对咖啡机旁的电磁兼容极友好；④ 支持 1.8/3.3 V 逻辑直连 MCU。**坑**：四半桥控制复杂（MODE 脚要正确配置）；封装大（HTQFP-48）；比 DRV8871 贵。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "vnh5019-carrier-pololu-1451",
+   "name": "Pololu VNH5019 电机驱动载板（商品号 1451，带电流检测输出）",
+   "category": "motor-driver",
+   "vendor_model": "Pololu item 1451（ST VNH5019A-E）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 5.5,
+     "max": 24,
+     "source": "nominal"
+    },
+    "output_current_continuous_a": 12,
+    "output_current_peak_a": 30,
+    "current_sense_output_mv_per_a": {
+     "typ": 140,
+     "note": "仅在 H 桥驱动时有效；coast/brake 期间不准"
+    },
+    "pwm_max_frequency_khz": 20,
+    "logic_high_threshold_v": {
+     "min": 2.1,
+     "note": "3.3 V 系统可直接驱动"
+    },
+    "protection": "反接（至 -16 V）、过压、欠压、高/低侧过温、对地短路、Vcc 短路",
+    "list_price_usd": 19.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 145.0,
+   "source_url": "https://www.pololu.com/product/1451",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "**电流检测输出 140 mV/A** 是它对本项目的唯一价值；12 A/30 A 的电流能力严重过配，且进口贵、散热余量大。作为\"低风险备选/验证平台\"可以，但**不推荐作为量产选型**。注意 CS 引脚在 coast 期间不反映电流。美元价核实，CNY 换算推算。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "l298n-module",
+   "name": "L298N 双 H 桥模块（⚠ BJT 架构，效率低）",
+   "category": "motor-driver",
+   "vendor_model": "L298N 双 H 桥模块（ST L298 + 5 V 线性稳压）",
+   "key_specs": {
+    "motor_supply_v": {
+     "min": 5,
+     "max": 35,
+     "note": "芯片可到 46 V，模块板上稳压限制在 12 V 输入以下",
+     "status": "待核"
+    },
+    "output_current_a_per_channel": {
+     "typ": 2,
+     "peak": 3,
+     "status": "待核"
+    },
+    "logic_voltage_v": 5.0,
+    "current_feedback": "无",
+    "efficiency_est": "30-50%（BJT 饱和压降 ~2 V）",
+    "list_price_cny_estimate": "8-12"
+   },
+   "unit_price_cny": 9.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "⚠ **不推荐**：BJT 架构，压降大（9 V 供电时只剩 ~7 V 给电机）、效率低发热大、无电流反馈。模块自带 78M05 线性稳压，在 12 V 输入时自身就耗掉 ~1 W 发热。之所以常见只是因为便宜。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "bts7960-module",
+   "name": "BTS7960 43A 大功率直流电机驱动模块",
+   "category": "motor-driver",
+   "vendor_model": "BTS7960 半桥模块（Infineon）",
+   "key_specs": {
+    "motor_supply_v": {
+     "min": 5.5,
+     "max": 27,
+     "status": "待核"
+    },
+    "current_a": {
+     "typ": 43,
+     "status": "待核"
+    },
+    "logic_voltage_v": 5.0,
+    "current_feedback": "无",
+    "list_price_cny_estimate": "25-40"
+   },
+   "unit_price_cny": 30.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "⚠ **不推荐**：43 A 用于几百 mA 的小执行器是极大过配，模块散热片巨大、静态损耗高、**无任何电流反馈**（无法做力控）、且常见的廉价模块保护不完善。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "a4988-breakout-adafruit-6109",
+   "name": "Adafruit A4988 步进驱动 breakout（商品号 6109）",
+   "category": "motor-driver",
+   "vendor_model": "Adafruit Product ID 6109（Allegro A4988）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 8,
+     "max": 35,
+     "status": "待核（Allegro 官网本轮 404，未能核实）"
+    },
+    "output_current_a_per_channel": {
+     "typ": 1.0,
+     "max": 2.0,
+     "condition": "2 A 需散热片",
+     "status": "待核"
+    },
+    "microstep": "1/16",
+    "current_setting": "VREF 电位器（对应电流上限 = 力矩上限）",
+    "list_price_usd": 6.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 50.0,
+   "source_url": "https://www.adafruit.com/product/6109",
+   "source_checked": true,
+   "uncertainty": "high",
+   "notes": "步进方案的入门选择：VREF 直接决定电流上限 = 力矩上限，**对'力可调'天然友好**（换电位器即换档）。但**斩波啸叫明显**、无静音驱动、无 StallGuard。Allegro 官方数据手册本轮抓取被拒（404 HTML 页），因此 VM/电流参数标为待核。美元价核实，CNY 换算推算。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "drv8825",
+   "name": "DRV8825 步进驱动 IC（TI，1/32 微步）",
+   "category": "motor-driver",
+   "vendor_model": "TI DRV8825（HTSSOP-40 / QFN-40）；Pololu 载板商品号 2133",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 8.5,
+     "max": 45,
+     "status": "待核"
+    },
+    "output_current_rms_a_per_coil": {
+     "typ": 1.5,
+     "status": "待核"
+    },
+    "microstep": "1/32",
+    "current_sense_pins": "MA / MB（电流检测，可外部测量）",
+    "sleep_current_ua": {
+     "typ": 5,
+     "status": "待核"
+    },
+    "current_setting": "VREF 电位器"
+   },
+   "unit_price_cny": 8.0,
+   "source_url": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+   "source_checked": true,
+   "uncertainty": "high",
+   "notes": "比 A4988 电流大、微步更细，且**有 MA/MB 电流检测脚**（可测真实相电流，是\"电流→力\"换算里最容易做准的方案之一）。**坑**：斩波啸叫；步进有**自持力矩**，断电后仍保持位置 → 与\"断电必须释放\"冲突，**必须加摩擦离合或使能关断（nSLEEP）**。TI 手册已抓取（PDF 可解析），但关键参数表未逐条提取，标为待核。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tmc2209-breakout-adafruit-6121",
+   "name": "Adafruit TMC2209 静音步进驱动 breakout（商品号 6121）",
+   "category": "motor-driver",
+   "vendor_model": "Adafruit Product ID 6121（Trinamic TMC2209）",
+   "key_specs": {
+    "motor_supply_vm_v": {
+     "min": 4.75,
+     "max": 28,
+     "status": "待核"
+    },
+    "output_current_rms_a": {
+     "typ": 2.0,
+     "status": "待核"
+    },
+    "microstep": "1/256",
+    "drive_modes": "StealthChop（静音）/ SpreadCycle（高扭矩）",
+    "configuration": "UART / SPI 运行时配置（可动态改电流 = 动态改力）",
+    "standstill_feature": "StealthChop 支持 standstill 自动降流（可做'复位时只保留极小力'）",
+    "list_price_usd": 8.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 64.0,
+   "source_url": "https://www.adafruit.com/product/6121",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "★ **步进方案的最佳选择**：① **静音**（StealthChop 无斩波啸叫，对咖啡机旁的用户体验友好）；② **UART 运行时可改电流 → 三档力可在 App 里直接切**；③ 电流即力矩上限且与转速无关 → 电流→力换算误差比有刷直流小得多；④ standstill 降流特性天然适合\"复位=极小力\"。**坑**：自持力矩问题同 DRV8825（需离合或 nSLEEP 关断）。Trinamic 官方手册本轮未抓取，VM/电流参数标为待核。美元价核实，CNY 换算推算。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "material_basis": "推断:由 id/类别词元(motor-driver)匹配规则「motor-driver|driver」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "ina219-breakout-adafruit-904",
+   "name": "INA219 高边电流/功率传感器 breakout（商品号 904）",
+   "category": "current-sense",
+   "vendor_model": "Adafruit Product ID 904（TI INA219 + 0.1 Ω 分流电阻）",
+   "key_specs": {
+    "bus_voltage_range_v": {
+     "min": 0,
+     "max": 26,
+     "source": "nominal"
+    },
+    "supply_voltage_v": {
+     "min": 3.0,
+     "max": 5.5,
+     "source": "nominal"
+    },
+    "supply_current_ma": {
+     "max": 1.0,
+     "source": "nominal"
+    },
+    "adc_resolution_bit": 12,
+    "shunt_full_scale_mv": {
+     "typ": 320,
+     "note": "PGA=/8 默认",
+     "source": "nominal"
+    },
+    "current_resolution_ma_per_lsb": {
+     "value": 0.78,
+     "condition": "0.1 Ω 分流 + 12 bit",
+     "source": "nominal 推导"
+    },
+    "i2c_addresses": 16,
+    "interface": "I2C / SMBus",
+    "list_price_usd": 9.95,
+    "list_price_source": "2026-11-22 抓取核实"
+   },
+   "unit_price_cny": 72.0,
+   "source_url": "https://www.adafruit.com/product/904",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "零漂移 + 内部校准寄存器，适合**记录与事后分析**（每次动作的电流曲线）。**坑**：I²C 转换速率只有百 Hz 级，**不能做实时堵转保护**，只能当\"第二道观测/标定用\"。另：传感器本身有 0.1 Ω 分流电阻，压降 0.03 V @0.3 A，可接受。美元价核实，CNY 换算推算。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(current-sense)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "acs712-5a-module",
+   "name": "ACS712 5A 霍尔电流传感器模块",
+   "category": "current-sense",
+   "vendor_model": "Allegro ACS712-05A（模块型）",
+   "key_specs": {
+    "current_range_a": 5,
+    "sensitivity_mv_per_a": {
+     "typ": 185,
+     "status": "待核（Allegro 官网本轮返回 404 HTML 页）"
+    },
+    "supply_voltage_v": {
+     "min": 2.5,
+     "typ": 5.0,
+     "max": 5.5,
+     "status": "待核"
+    },
+    "static_current_consumption_ma": {
+     "typ": 14,
+     "status": "待核"
+    },
+    "zero_current_output_v": {
+     "typ": 2.5,
+     "note": "= VCC/2"
+    },
+    "bandwidth_khz": {
+     "typ": 80,
+     "status": "待核"
+    },
+    "resolution_ma_per_lsb": {
+     "value": 0.43,
+     "note": "12 bit ADC + 185 mV/A",
+     "source": "推算"
+    },
+    "list_price_cny_estimate": "5-10"
+   },
+   "unit_price_cny": 6.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "⚠ **对本项目不推荐**：霍尔式零点漂移与温漂大（±2%/°C 量级），**最小可分辨电流常在 50–100 mA**，而我们的力控需要分辨 0.03–0.3 A 区间内的变化；且 14 mA 静态电流与 BLE 待机功耗同量级；零电流输出占掉一半 ADC 量程。适合\"几十安培\"场合，不适合本项目。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(current-sense)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "ina181a1-opamp",
+   "name": "INA181A1 电流检测放大器（增益 20 V/V，轨到轨输出）",
+   "category": "current-sense",
+   "vendor_model": "TI INA181A1IDBVR / INA181A1PWR（SOT-23-5）",
+   "key_specs": {
+    "gain": {
+     "value": 20,
+     "unit": "V/V",
+     "source": "nominal",
+     "note": "★ 选 A1(20×) 不是 A2(50×)：0.1 Ω 分流 → 2 V/A，0.218 A 时输出 0.44 V，正好落在 ESP32-C3 ATTEN0（0–750 mV）内"
+    },
+    "input_offset_voltage_mv": {
+     "typ": 0.1,
+     "status": "待核"
+    },
+    "supply_voltage_v": {
+     "min": 2.7,
+     "max": 5.5,
+     "status": "待核"
+    },
+    "common_mode_v": {
+     "min": 0.0,
+     "max": 26,
+     "status": "待核"
+    },
+    "bandwidth_mhz": {
+     "typ": 0.35,
+     "status": "待核"
+    },
+    "recommended_with": "0.1 Ω 1% 分流电阻 + INA181A1 → 2 V/A；最大电流 0.218 A（重档）→ 0.44 V"
+   },
+   "unit_price_cny": 1.8,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "★ **推荐的低成本电流检测前端**：0.1 Ω 分流 + INA181**A1**（20 V/V）= 2 V/A。⚠ **别用 A2（50 V/V）**：0.218 A 时输出 1.1 V，超出 ESP32-C3 ATTEN0 的 750 mV，必须切 ATTEN1/ATTEN2 → 丢分辨率。配套：四端(Kelvin)接法、10 nF 抗混叠滤波、ESP32-C3 ADC 用 ATTEN0 + 采样率 100 kSPS + 多次平均。参数与价格未核实（TI 手册本轮未抓取）。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(current-sense)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "shunt-resistor-0r1-1pct",
+   "name": "0.1 Ω 1% 合金电阻分流器（2512 封装，1 W）",
+   "category": "current-sense",
+   "vendor_model": "2512 / 0.1 Ω / ±1% / 1 W 合金电阻（如 Vishay WSL2512R0100FEA）",
+   "key_specs": {
+    "resistance_ohm": {
+     "value": 0.1,
+     "tolerance_pct": 1,
+     "power_w": 1.0
+    },
+    "self_heating_mw_at_0_3a": {
+     "value": 9,
+     "note": "0.1 Ω × 0.09 A² = 9 mW，可忽略"
+    },
+    "thermal_resistance": "低 → 温漂可忽略",
+    "list_price_cny_estimate": "0.1-0.3"
+   },
+   "unit_price_cny": 0.15,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "**必须用四端（Kelvin）接法**：分流电阻的两个\"取样点\"直接进运放，功率走大电流路径另走，避免铜箔压降混进测量。1% 精度直接限制了电流→力的绝对精度（但不影响限流的重复性）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(current-sense)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "hall-switch-49e",
+   "name": "49E 霍尔开关（TO-92，单极常闭型）+ 小磁铁",
+   "category": "sensor",
+   "vendor_model": "49E / A3144 霍尔开关（TO-92 封装）+ Φ3–4 mm 钕磁铁",
+   "key_specs": {
+    "supply_voltage_v": {
+     "typ": 5.0,
+     "max": 6.0,
+     "note": "A3144 系列为 5 V；也有 3.3 V 宽压版本",
+     "status": "待核"
+    },
+    "operating_current_ma": {
+     "value": 5,
+     "note": "推算"
+    },
+    "output": "开集电极（需要上拉电阻到 3.3 V）",
+    "repeatability_mm": {
+     "value": 0.5,
+     "note": "推算（受磁铁间隙/安装公差主导）"
+    },
+    "list_price_cny_estimate": "0.5-1.5 / 只"
+   },
+   "unit_price_cny": 1.6,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "★ **推荐的主行程检测**：无接触磨损、可穿过塑料外壳、可同时检测开位/关位/中位三态。**坑**：① A3144 工作电压通常 4.5–10 V，若要接 3.3 V 逻辑需确认型号（或用 3.3 V 宽压版本如 A1324/49E-3.3V 版本）；② 输出是开集电极，**必须加上拉电阻**（10 kΩ 到 3.3 V）才能被 MCU 读到；③ 有机械抖动 → 硬件 10 kΩ+0.1 µF RC 低通 + 软件 20 ms 消抖；④ 磁铁与霍尔的间距公差直接决定重复性，安装要加定位台阶。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(sensor)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "as5600-encoder-module",
+   "name": "AS5600 磁编码器模块（12 bit 绝对角度）",
+   "category": "sensor",
+   "vendor_model": "ams OSRAM AS5600 模块（I2C）",
+   "key_specs": {
+    "resolution_bit": 12,
+    "angular_resolution_deg_per_lsb": {
+     "value": 0.088,
+     "note": "360/4096"
+    },
+    "interface": "I2C",
+    "supply_voltage_v": {
+     "min": 3.0,
+     "max": 5.5,
+     "status": "待核"
+    },
+    "current_consumption_ma": {
+     "value": 6,
+     "note": "推算"
+    },
+    "magnet": "径向磁铁 Φ6–12 mm（偏心放置）",
+    "list_price_cny_estimate": "7-12"
+   },
+   "unit_price_cny": 9.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "★ **最佳方案的角度传感器**：绝对位置 → 可判\"开位/关位/中位\"，可做位置闭环；更妙的是**测指尖/推杆位移 → 直接算弹簧压缩量 → 得到真实接触力 F = k·Δx**，从而摆脱\"电流代理力\"±25–35% 的模型误差。**坑**：需要径向磁铁与传感器同心度（偏心半径 1–3 mm）精度，装配要求高；I2C 读取有 1 ms 级延迟（对堵转保护要配合分流电阻）。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(sensor)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "limit-switch-micro",
+   "name": "微型行程限位开关（带滚轮柱塞）",
+   "category": "sensor",
+   "vendor_model": "KCD1 / SS-12D00 系列微型限位开关（带安装耳）",
+   "key_specs": {
+    "operating_force_n": {
+     "value": 0.6,
+     "status": "待核"
+    },
+    "travel_mm": {
+     "value": 0.6,
+     "status": "待核"
+    },
+    "repeatability_mm": {
+     "value": 0.3,
+     "status": "待核"
+    },
+    "contact": "SPDT 或 SPST-NO，额定 0.1 A / 250 V AC",
+    "list_price_cny_estimate": "1-2.5"
+   },
+   "unit_price_cny": 1.6,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "备选行程检测：给出\"绝对到位的机械确证\"，但**行程小、易被压坏、需要额外机械件去触发**，且开关装在执行器自己身上（不接触咖啡机）。本项目优先用霍尔 + 电流软限位。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(sensor)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "photocoupler-indicator-sense",
+   "name": "光电隔离读数组件（光敏电阻 + 光耦）——读咖啡机指示灯",
+   "category": "sensor",
+   "vendor_model": "GL5528 光敏电阻 + PC817 光耦（+ 10 kΩ 分压）",
+   "key_specs": {
+    "isolation": "光隔离（保持 SELV 边界，机器侧与逻辑侧无电气连接）",
+    "logic_side_output": "光耦集电极开路 + 10 kΩ 上拉到 3.3 V",
+    "list_price_cny_estimate": "0.8-2"
+   },
+   "unit_price_cny": 1.6,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "★ **高性价比的'动作是否真的生效'验证**：拨对开关后咖啡机的电源指示灯会亮/灭，光敏+光耦即可无接触地读到它，**完全保持 SELV 隔离**。可据此判定\"已开/已关/未知/拨了但没生效\"。**坑**：依赖具体机型的指示灯位置与亮度；环境光会误触发 → 需要遮光罩与软件阈值/滞回；某些机器指示灯是呼吸/闪烁 → 需要\"点亮时间积分\"判定。参数与价格未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "半导体 + 封装(复合)",
+   "material_basis": "推断:由 id/类别词元(sensor)匹配规则「current-sense|opamp|ina|hall|sensor|limit-switch」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "adapter-9v-2a",
+   "name": "9 V / 2 A 开关电源适配器（CCC 认证，带 5.5×2.1 mm DC 头）",
+   "category": "power",
+   "vendor_model": "通用 9 V 2 A 外置电源适配器（明纬/创联 等开关电源）",
+   "key_specs": {
+    "output_voltage_v": {
+     "typ": 9.0,
+     "tolerance": "±5%（即 8.55–9.45 V），部分型号为 9–12 V 可调"
+    },
+    "output_current_a": {
+     "typ": 2.0,
+     "recommended": "≥1 A；2 A 留余量"
+    },
+    "input": "AC 100–240 V 50/60 Hz（需 CCC 认证）",
+    "connector": "5.5 x 2.1 mm DC 插座（注意有些适配器是 5.5x2.5）",
+    "efficiency_est": "80-85%（推算）",
+    "list_price_cny_estimate": "10-20"
+   },
+   "unit_price_cny": 15.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "**默认推荐供电方案**：永远在线才能远程开机；电源树最简单（没有 Boost）；断电天然满足'断电即释放回中'。**坑**：① 部分适配器标称\"9 V\"实际空载 11–12 V → 必须确认**上限不超过 10.8 V**（DRV8833 的 UVLO/VM 上限）或改用 DRV8871（VM 到 45 V，无压力）；② 必须买 **CCC 认证**的成品适配器；③ 建议加一个**电压检测（分压 + ADC）**判断是否欠压/过压。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "mp1584-buck-module",
+   "name": "MP1584 可调降压模块（DC-DC Buck）",
+   "category": "power",
+   "vendor_model": "MP1584EN 可调降压模块（LM2596 的廉价替代）",
+   "key_specs": {
+    "input_voltage_v": {
+     "min": 4.5,
+     "max": 28
+    },
+    "output_voltage_v": {
+     "typ": 1.23,
+     "adjustable": "1.23 - 27 V（用电阻分压可调）"
+    },
+    "max_output_current_a": {
+     "value": 3.0,
+     "note": "开关电源需要散热与足够铜箔"
+    },
+    "switching_frequency_khz": {
+     "typ": 1500
+    },
+    "efficiency_est": "85-92%（推算）",
+    "list_price_cny_estimate": "3-6"
+   },
+   "unit_price_cny": 4.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "9 V→3.3 V 的主力降压方案（比 LM2596 便宜、效率高、无变压器）。**坑**：① **输出电压靠电阻分压，必须实测并用万用表校准到 3.3 V ±2%**，否则 MCU 与 ADC 精度全废；② 模块体积大、有电感啸叫；③ 1.5 MHz 开关频率的纹波需靠 10 µF + 0.1 µF 滤波压住。**替代方案**：TPS5430/MP2313 芯片自画板（体积小、纹波低）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "lm2596-buck-module",
+   "name": "LM2596 可调降压模块（老牌方案）",
+   "category": "power",
+   "vendor_model": "LM2596S-ADJ 降压模块",
+   "key_specs": {
+    "input_voltage_v": {
+     "min": 4.5,
+     "max": 40
+    },
+    "output_voltage_v": {
+     "adj": "1.23 - 37 V"
+    },
+    "max_output_current_a": {
+     "value": 3.0
+    },
+    "switching_frequency_khz": {
+     "typ": 150
+    },
+    "efficiency_est": "70-80%（推算，150 kHz 偏低）",
+    "list_price_cny_estimate": "5-8"
+   },
+   "unit_price_cny": 6.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "模块便宜、资料多，但 **150 kHz 开关频率偏低、效率不如 MP1584、体积大**。本项目 3.3 V/200 mA 的负载下够用。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tps5430-sot23-6",
+   "name": "TPS5430 降压转换器（3 A，MOSFET 内置，SOT-23-6）",
+   "category": "power",
+   "vendor_model": "TI TPS5430DDA（SOT-23-6）",
+   "key_specs": {
+    "input_voltage_v": {
+     "min": 5.5,
+     "max": 36
+    },
+    "output_voltage_v": {
+     "min": 1.22,
+     "max": 25.5
+    },
+    "max_output_current_a": {
+     "value": 3.0
+    },
+    "switching_frequency_khz": {
+     "typ": 500
+    },
+    "efficiency_est": "85-90%（推算）",
+    "package": "SOT-23-6",
+    "list_price_cny_estimate": "2-4"
+   },
+   "unit_price_cny": 3.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "**推荐自画板用**：体积小（比模块小一个数量级）、开关频率 500 kHz 纹波低、外置肖特基（MBR340）效率高。9 V→3.3 V 只需 4 个周边件。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "ams1117-3v3",
+   "name": "AMS1117-3.3 线性稳压器（LDO）",
+   "category": "power",
+   "vendor_model": "AMS1117-3.3（SOT-223 / TO-252）",
+   "key_specs": {
+    "input_voltage_v": {
+     "min": 4.5,
+     "max": 15
+    },
+    "output_voltage_v": {
+     "typ": 3.3
+    },
+    "quiescent_current_ma": {
+     "typ": 5.0,
+     "status": "待核"
+    },
+    "dropout_v": {
+     "typ": 1.1,
+     "at": "800 mA"
+    },
+    "max_output_current_a": {
+     "value": 1.0,
+     "note": "需要 ≥ 500 uF 输出电容（稳定性要求）"
+    },
+    "efficiency_at_9v_to_3v3": {
+     "value": 0.37,
+     "note": "推算：3.3/9 = 37%，损耗 (9-3.3)*I"
+    }
+   },
+   "unit_price_cny": 0.6,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "⚠ **不要用它做 9 V→3.3 V**：效率仅 37%，且 5 mA 静态电流在 BLE 待机时是主要负担。**仅在 5 V→3.3 V、负载 < 50 mA 时使用**（此时效率 66%、且纹波极低，适合给 ADC/模拟部分供电）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "me6211c33",
+   "name": "ME6211C33M5G 低静态电流 LDO（3.3 V，±80 mA）",
+   "category": "power",
+   "vendor_model": "ME6211C33M5G（SOT-23-5）",
+   "key_specs": {
+    "input_voltage_v": {
+     "min": 2.0,
+     "max": 6.0
+    },
+    "output_voltage_v": {
+     "typ": 3.3
+    },
+    "quiescent_current_ua": {
+     "typ": 40,
+     "status": "待核"
+    },
+    "max_output_current_ma": 80,
+    "dropout_v": {
+     "typ": 0.1,
+     "at": "100 mA",
+     "status": "待核"
+    },
+    "use_case": "5 V → 3.3 V 的二次整形"
+   },
+   "unit_price_cny": 0.5,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "比 AMS1117 静态电流低两个数量级，适合\"5 V→3.3 V 且负载小\"的二次整形、或给霍尔/编码器单独供电。**注意输入上限只有 6 V，不能接 9 V**。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "ss54-schottky",
+   "name": "SS54 肖特基二极管（防反接 / 降压续流）",
+   "category": "passive",
+   "vendor_model": "SS54（DO-214AC / SMA，5 A / 40 V / 0.5 W）",
+   "key_specs": {
+    "reverse_voltage_v": 40,
+    "forward_current_a": 5,
+    "forward_drop_v": {
+     "typ": 0.5,
+     "at": "5 A",
+     "status": "待核"
+    },
+    "package": "SMA / DO-214AC"
+   },
+   "unit_price_cny": 0.2,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "输入端防反接（二极管串联，压降 0.3–0.5 V，可接受）；也用于电机制动续流与电机端 RC 吸收。**替代**：P-MOSFET 理想二极管（压降 <0.1 V，但成本与调试更高）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "fuse-resettable-1a1",
+   "name": "自恢复保险丝（PPTC）1.1 A / 6 V",
+   "category": "passive",
+   "vendor_model": "MF-MSMF110-2（1812 封装，1.1 A / 6 V）",
+   "key_specs": {
+    "hold_current_a": 1.1,
+    "trip_current_a": {
+     "typ": 2.2
+    },
+    "max_voltage_v": 6,
+    "resistance_ohm": {
+     "typ": 0.15
+    },
+    "list_price_cny_estimate": "0.3-0.6"
+   },
+   "unit_price_cny": 0.4,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "输入保护：电机堵转或走线短路时断开。注意 **6 V 额定对 9 V 系统偏低**，应选 16–30 V 版本（如 MF-MSMF110-2 的 16 V 变体）并核对保持电流是否大于正常负载电流。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "electrolytic-470uf-25v",
+   "name": "电解电容 470 µF / 25 V（低 ESR）+ 1 µF 陶瓷",
+   "category": "passive",
+   "vendor_model": "通用直插铝电解 470 µF/25 V（105 °C）+ 贴片 1 µF X7R 10 V",
+   "key_specs": {
+    "capacitance_uf": 470,
+    "voltage_rating_v": 25,
+    "esr_ohm": {
+     "typ": 0.3,
+     "at": "100 Hz/25 °C"
+    },
+    "ripple_current_ma": {
+     "value": 500,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 0.9,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "电机轨储能：H 桥换向时电流阶跃可达堵转电流的数倍，靠它撑住母线电压，避免母线跌落触发驱动欠压保护（欠压误保护 → 动作中途停机）。**必须并联 0.1 µF 陶瓷 + 1 µF 陶瓷**，因为电解电容在高频（>1 kHz）上基本失效。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "mlcc-100nf-50v-x7r",
+   "name": "MLCC 陶瓷电容 100 nF / 50 V（X7R，0805）",
+   "category": "passive",
+   "vendor_model": "通用 0805 X7R 104K 50 V",
+   "key_specs": {
+    "capacitance_nf": 100,
+    "voltage_rating_v": 50,
+    "dielectric": "X7R",
+    "list_price_cny_estimate": "0.03-0.10"
+   },
+   "unit_price_cny": 0.06,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "**三处必用**：① 电机两端子之间（换向尖峰，共轭电容）；② 每个 IC 的电源脚就近去耦；③ MCU 3.3 V 脚。**注意：电机端跨接电容若用普通 50 V X7R，在 9 V 电机驱动的尖峰下会击穿/退化，必须选 ≥100 V 且耐脉冲的型号（X7R 100 V 或用两个 50 V 串联）**。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "common-mode-choke-act45b-101",
+   "name": "共模扼流圈 100 µH / 600 Ω@100 MHz（电机线用）",
+   "category": "passive",
+   "vendor_model": "TDK ACT45B-101-2P（2 组 4.5x3.2 mm，100 µH）",
+   "key_specs": {
+    "inductance_uh": {
+     "value": 100,
+     "at": "100 kHz",
+     "status": "待核"
+    },
+    "impedance_ohm_at_100mhz": {
+     "value": 600,
+     "status": "待核"
+    },
+    "rated_current_a": {
+     "value": 0.5,
+     "status": "待核"
+    },
+    "dc_resistance_ohm": {
+     "value": 0.3,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 1.2,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "★ **EMC 关键件**：电机两根线（电源 + 地）必须**一起穿过**同一个共模扼流圈，才能阻断共模电流沿电源线流回适配器。直流压降 <0.1 V，可忽略。**坑**：只穿一根线无效；电流额定要 ≥ 电机堵转电流。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "ferrite-bead-blm21pg221",
+   "name": "铁氧体磁珠 BLM21PG221SN1D（220 Ω@100 MHz，2 A）",
+   "category": "passive",
+   "vendor_model": "Murata BLM21PG221SN1D（0805）",
+   "key_specs": {
+    "impedance_ohm_at_100mhz": {
+     "value": 220,
+     "status": "待核"
+    },
+    "rated_current_ma": {
+     "value": 2000,
+     "status": "待核"
+    },
+    "dc_resistance_ohm": {
+     "value": 0.12,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 0.2,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "两处用：① 电机轨（FB1）隔断电机电流阶跃；② **3.3 V 轨分叉**：一路经磁珠给 ADC/霍尔（3V3A），另一路直供 MCU 数字（3V3B）→ 把模拟噪声关在磁珠后面。这是\"MCU ADC 读电流\"能读准的关键。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "cap-y-10nf-1kv",
+   "name": "安规 Y 电容 10 nF / 1 kV（安规型）",
+   "category": "passive",
+   "vendor_model": "安规 Y 电容 10 nF / 1 kV（如 X2/Y 安全电容，Y 型）",
+   "key_specs": {
+    "capacitance_nf": 10,
+    "voltage_rating_v": 1000,
+    "safety_class": "安规 Y 电容（可承受对地电压）",
+    "list_price_cny_estimate": "0.5-1.5"
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "电机端子对'虚拟地'各并一个 10 nF，把换向共模噪声引到本地回路而不是电源线。**必须是安规 Y 电容**（不能用电解或普通陶瓷）。塑料外壳无 PE 时，对地电容要接到'信号地/虚拟地'而非真大地。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "tvs-smaj-5v",
+   "name": "TVS 二极管 SMAJ5.0A（输入过压保护）",
+   "category": "passive",
+   "vendor_model": "SMAJ5.0A / SMAJ6.0A（SMA 封装 TVS）",
+   "key_specs": {
+    "stand_off_voltage_v": {
+     "value": 5.0
+    },
+    "clamping_voltage_v": {
+     "value": 9.2,
+     "status": "待核"
+    },
+    "peak_pulse_power_w": {
+     "value": 400,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 0.3,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "放在 9 V 输入端（保险丝之后）防用户换错适配器或热插拔浪涌击穿驱动芯片。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(passive)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "connector-jst-ph-4p",
+   "name": "JST-PH 2.0 mm 4P 卧贴/直插连接器 + 对插线",
+   "category": "connector",
+   "vendor_model": "JST PH 2.0 mm 4 位（PH-4P）+ 2.0 mm 压接端子",
+   "key_specs": {
+    "pitch_mm": 2.0,
+    "positions": 4,
+    "rated_current_a": {
+     "value": 2,
+     "status": "待核"
+    },
+    "list_price_cny_estimate": "0.4-1.0 / 套"
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "把\"电机电源\"与\"逻辑\"分两根线走，减少共模耦合；也便于整机拆装。**建议：电机用 2.54 mm 螺丝端子或 XT30（更大电流），逻辑用 JST-PH。** 价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(connector)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "terminal-block-5mm-2p",
+   "name": "5.08 mm 接线端子 KF301-2P（电机与电源输入）",
+   "category": "connector",
+   "vendor_model": "KF301-2P 5.08 mm 螺钉接线端子",
+   "key_specs": {
+    "pitch_mm": 5.08,
+    "rated_current_a": {
+     "value": 10,
+     "status": "待核"
+    },
+    "rated_voltage_v": 300,
+    "wire_gauge_awg": {
+     "min": 24,
+     "max": 12
+    }
+   },
+   "unit_price_cny": 0.4,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "电机输出与 9 V 输入用螺钉端子，方便现场接电机线与适配器。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(connector)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "header-2p54",
+   "name": "2.54 mm 排针 / 排母（1×6 / 2×4）",
+   "category": "connector",
+   "vendor_model": "2.54 mm 2.54 排针 1×40 切条（黑色）",
+   "key_specs": {
+    "pitch_mm": 2.54,
+    "list_price_cny_estimate": "0.1-0.3 / 条"
+   },
+   "unit_price_cny": 0.15,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "模组转接、调试用。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(connector)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "wire-silicone-26awg",
+   "name": "硅胶软线 26 AWG（多色，信号用）",
+   "category": "wire",
+   "vendor_model": "26 AWG 硅胶绝缘线（0.13 mm²）",
+   "key_specs": {
+    "awg": 26,
+    "cross_section_mm2": 0.13,
+    "rated_voltage_v": 600,
+    "max_current_a": {
+     "value": 3,
+     "status": "待核"
+    },
+    "temperature_rating_c": {
+     "value": 180,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 1.2,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "硅胶线耐热（咖啡机旁环境温度高）且柔软好布线。信号线用它。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(wire)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "wire-motor-24awg",
+   "name": "电机引线 24 AWG（双绞）",
+   "category": "wire",
+   "vendor_model": "24 AWG 硅胶线，双绞成对（降低共模辐射）",
+   "key_specs": {
+    "awg": 24,
+    "cross_section_mm2": 0.2,
+    "rated_current_a": {
+     "value": 5,
+     "status": "待核"
+    }
+   },
+   "unit_price_cny": 2.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "low",
+   "notes": "★ 电机线必须**双绞且尽量短（<15 cm）**：换向尖峰的辐射强度与线长、环路面积成正比，直接影响 EMC。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "铁壳 + 铜绕组(复合)",
+   "material_basis": "推断:由 id/类别词元(wire)匹配规则「stepper|gearmotor|n20|motor(?!-driver)|servo」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "nrf-connect-app",
+   "name": "nRF Connect（手机 App，Nordic 出品，BLE 调试/串口透传）",
+   "category": "software",
+   "vendor_model": "Nordic nRF Connect（Android / iOS）",
+   "key_specs": {
+    "platform": "Android + iOS",
+    "features": "扫描、连接、读写 GATT 服务/特征值、自定义十六进制/文本发送",
+    "price_cny": 0,
+    "use_case": "原型期直接给 BLE 串口透传模块（HM-10 / JDY-31 / TLSR8258 AT 版 / ESP32-C3 的 UART 服务）发 ON/OFF/RESET 指令，无需写 App"
+   },
+   "unit_price_cny": 0.0,
+   "source_url": "https://www.nordicsemi.com/Products/NRF-connect",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "★ **零成本原型工具**。Android 上还有国产\"蓝牙串口助手\"（搜索\"BLE 串口助手\"），iOS 上有 LightBlue（免费）也可发数据。本轮未抓取官网页面（nordicsemi.com 有 Cloudflare 防护），故 source_checked=false；功能为常识性描述。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "material_basis": "推断:由 id/类别词元(software)匹配规则「wire|conn|cable|header|heatshrink」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "flutter-blue-plus-sdk",
+   "name": "flutter_blue_plus（Flutter BLE 插件，量产 App 用）",
+   "category": "software",
+   "vendor_model": "flutter_blue_plus（pub.dev 开源包，MIT 许可）",
+   "key_specs": {
+    "platform": "Android / iOS",
+    "features": "扫描、连接、MTU 协商、服务/特征值读写、通知订阅",
+    "price_cny": 0,
+    "use_case": "量产 App：3 个大按钮（开/关/复位）+ 状态显示 + 3 档力选择 + 故障提示"
+   },
+   "unit_price_cny": 0.0,
+   "source_url": "https://pub.dev/packages/flutter_blue_plus",
+   "source_checked": false,
+   "uncertainty": "medium",
+   "notes": "**量产 App 的推荐技术栈**：Flutter + flutter_blue_plus（或 React Native + react-native-ble-plx）。本轮未抓取 pub.dev 页面，source_checked=false；包的存在与 API 为常识性描述。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "软件工件(无实体材料)",
+   "material_basis": "推断:由 id/类别词元(software)匹配规则「software」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "espressif-esp-idf",
+   "name": "ESP-IDF（BLE SoC 固件框架，开源）",
+   "category": "software",
+   "vendor_model": "Espressif ESP-IDF v5.x（Apache-2.0）",
+   "key_specs": {
+    "supported_targets": "ESP32-C3 / ESP32-C6 / 等",
+    "features": "BLE GAP/GATT、NVS 参数存储、WDT 看门狗、ADC 校准、Secure Boot",
+    "price_cny": 0,
+    "use_case": "固件：BLE 服务、电机状态机、电流采样闭环、参数持久化"
+   },
+   "unit_price_cny": 0.0,
+   "source_url": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/index.html",
+   "source_checked": true,
+   "uncertainty": "low",
+   "notes": "本轮抓取该页面成功（HTTP 200），确认 ESP-IDF 文档结构与 ESP32-C3 目标可用。ESP32-C3 也可用 Arduino 框架（上手更快），但**量产建议 ESP-IDF**（BLE 栈更可控、有 WDT/NVS/ADC 校准）。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "软件工件(无实体材料)",
+   "material_basis": "推断:由 id/类别词元(software)匹配规则「software」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "resistor-rilim-294k-383k-499k",
+   "name": "DRV8871 限流设定电阻（E96，1%，三档力位各一只）",
+   "category": "current-sense",
+   "vendor_model": "2512 或 1206 厚膜电阻 1%（294 kΩ / 383 kΩ / 499 kΩ，E96 序列）",
+   "key_specs": {
+    "purpose": "设定 DRV8871 的硬件限流点 I_TRIP = 64 / R_ILIM(kΩ)",
+    "rilim_values_kohm": [
+     294,
+     383,
+     499
+    ],
+    "corresponding_itrip_a": [
+     0.218,
+     0.167,
+     0.128
+    ],
+    "corresponding_force_n": [
+     12.0,
+     9.19,
+     7.06
+    ],
+    "resistor_tolerance_pct": 1,
+    "power_w": 0.25,
+    "note": "I_TRIP 的实际偏差还叠加 DRV8871 的 V_ILIM 公差（±10–20%），所以软件电流阈值必须设在硬件限流之下 10–15%",
+    "list_price_cny_estimate": "0.05-0.15 / 只"
+   },
+   "unit_price_cny": 0.12,
+   "source_url": "https://www.ti.com/lit/ds/symlink/drv8871.pdf",
+   "source_checked": true,
+   "uncertainty": "medium",
+   "notes": "★ **三档力可以做成纯硬件**：换 ILIM 电阻 = 换力档，MCU 固件不变。E96 序列保证 294/383/499 kΩ 都是标准值。电阻用 1% 即可（力档位的重复性由软件电流闭环兜底）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "陶瓷/铝电解/铁氧体(按元件)",
+   "material_basis": "推断:由 id/类别词元(current-sense)匹配规则「passive|mlcc|ferrite|resistor|capacitor」;厂商规格页为准",
+   "process": "按厂商规格"
+  },
+  {
+   "id": "battery-18650-holder-2s",
+   "name": "2×18650 电池盒（便携方案，7.4 V）",
+   "category": "power",
+   "vendor_model": "2 节 18650 串联电池盒 + 保护板 + 带开关引线",
+   "key_specs": {
+    "nominal_voltage_v": 7.4,
+    "full_charge_v": 8.4,
+    "capacity_mah_typical": 6700,
+    "energy_wh": 24.8,
+    "advantage": "7.4 V 直供 TB6612(VM≥2.5 V)/DRV8833(VM≥2.7 V) / DRV8871(VM≥6.5 V)，**无需升压级**",
+    "disadvantage": "需要充电器 + 欠压保护；待机 <1 mA 难达成（见研究报告 §2.4）",
+    "list_price_cny_estimate": "12-25（不含电芯）"
+   },
+   "unit_price_cny": 18.0,
+   "source_url": "",
+   "source_checked": false,
+   "uncertainty": "high",
+   "notes": "便携方案的可选项。**默认仍推荐 9 V/2 A 适配器**（永远在线才能远程开机，且断电天然满足安全要求）。价格推算未核实。",
+   "tolerance": "未声明(目录未给)",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "外购",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "material_basis": "推断:由 id/类别词元(power)匹配规则「power|adapter|buck|psu|me6211|electrolytic|fuse」;厂商规格页为准",
+   "process": "按厂商规格"
+  }
+ ],
+ "open_source_urls": {
+  "esp32_c3_datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+  "esp32_c6_datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf",
+  "esp32_c3_mini_1_datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-mini-1_datasheet_en.pdf",
+  "esp32_c6_mini_1_datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-mini-1_datasheet_en.pdf",
+  "esp32_c3_wroom_02_datasheet": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf",
+  "tlsr8258_datasheet": "https://wiki.telink-semi.cn/doc/ds/DS_TLSR8258-E_Datasheet%20for%20Telink%20BLE+IEEE802.15.4%20Multi-Standard%20Wireless%20SoC+TLSR8258.pdf",
+  "ti_cc2541_datasheet": "https://www.ti.com/lit/ds/symlink/cc2541.pdf",
+  "ti_tb6612fng_datasheet": "https://www.pololu.com/file/0J86/TB6612FNG.pdf",
+  "ti_drv8833_datasheet": "https://www.ti.com/lit/ds/symlink/drv8833.pdf",
+  "ti_drv8871_datasheet": "https://www.ti.com/lit/ds/symlink/drv8871.pdf",
+  "ti_drv8955_datasheet": "https://www.ti.com/lit/ds/symlink/drv8955.pdf",
+  "ti_drv8825_datasheet": "https://www.ti.com/lit/ds/symlink/drv8825.pdf",
+  "ti_ina219_datasheet": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+  "adafruit_bluefruit_le_feather_3406": "https://www.adafruit.com/product/3406",
+  "adafruit_tb6612_2448": "https://www.adafruit.com/product/2448",
+  "adafruit_drv8833_3297": "https://www.adafruit.com/product/3297",
+  "adafruit_drv8871_3190": "https://www.adafruit.com/product/3190",
+  "adafruit_a4988_6109": "https://www.adafruit.com/product/6109",
+  "adafruit_tmc2209_6121": "https://www.adafruit.com/product/6121",
+  "adafruit_ina219_904": "https://www.adafruit.com/product/904",
+  "pololu_tb6612fng_713": "https://www.pololu.com/product/713",
+  "pololu_vnh5019_1451": "https://www.pololu.com/product/1451",
+  "esp_idf_esp32c3_hw_reference": "https://docs.espressif.com/projects/esp-idf/en/latest/esp32c3/hw-reference/index.html"
+ },
+ "not_verified_sources": [
+  {
+   "what": "Nordic nRF52832 / nRF52840 Product Specification",
+   "url": "https://docs.nordicsemi.com/bundle/ps_nrf52832/resource/nRF52832_PS_v1.7.pdf",
+   "reason": "HTTP 403（Cloudflare 防护）"
+  },
+  {
+   "what": "Nordic nRF52840 Product Specification",
+   "url": "https://docs.nordicsemi.com/bundle/ps_nrf52840/resource/nRF52840_PS_v1.8.pdf",
+   "reason": "HTTP 403（Cloudflare 防护）"
+  },
+  {
+   "what": "Allegro ACS712/ACS724 数据手册",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/acs712-713-datasheet.ashx",
+   "reason": "返回 404 HTML 页面而非 PDF"
+  },
+  {
+   "what": "Allegro A4988 数据手册",
+   "url": "https://www.allegromicro.com/-/media/files/datasheets/a4988a-datasheet.ashx",
+   "reason": "返回 404 HTML 页面而非 PDF"
+  },
+  {
+   "what": "Espressif 芯片/模组数据手册",
+   "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+   "reason": "首次请求 403；**加浏览器 User-Agent 后 200 成功**，本文档中的 ESP32 数据均来自该成功抓取"
+  },
+  {
+   "what": "Realtek RTL8763BS 产品页",
+   "url": "https://www.realtek.com/Product/Product?cate_id=535",
+   "reason": "HTTP 200 但页面中未解析出 BLE 型号规格"
+  },
+  {
+   "what": "LCSC / 立创商城 CNY 价格",
+   "url": "https://wmsc.lcsc.com/ftps/wm/search/global?keyword=ESP32-C3-MINI-1",
+   "reason": "HTTP 403（CloudFront 拦截）→ 所有 CNY 价格标记为推算"
+  },
+  {
+   "what": "HC-05 / HM-10 / JDY-31 厂商手册",
+   "url": "http://www.hcit-tech.com/product/english/HM-10%20BLE%20Datasheet.pdf",
+   "reason": "HTTP 404；jdymodules.com 域名无法解析"
+  }
+ ],
+ "project_constants": {
+  "source_of_truth": "../MODEL.md (C5/C8), ../docs/force-and-tolerance-budget.md, ../run/out/results.json, ../variants/A-crank-n20.json, ../space/cs-actuator.json",
+  "force_trip_n": 3.5,
+  "force_break_n": 20.0,
+  "force_window_n": {
+   "min": 7.0,
+   "max": 12.0,
+   "rule": "2×force_trip ≤ F_cap ≤ 0.6×force_break"
+  },
+  "f_cap_model_n": 9.165,
+  "f_work_model_n": 5.818,
+  "peak_force_model_n": 3.513,
+  "residual_force_model_n": 0.0,
+  "action_time_model_s": 0.248,
+  "energy_per_action_j": 2.859,
+  "latency_model_ms": 150,
+  "motor": {
+   "kind": "dc 空心杯减速",
+   "gear_ratio": 30,
+   "tau_stall_out_nm": 0.55,
+   "i_stall_a": 1.2,
+   "i_free_a": 0.12,
+   "crank_r_mm": 8.0,
+   "eta_gear": 0.8,
+   "eta_mech": 0.7,
+   "spring_k_n_per_m": 4000.0,
+   "preload_n": 1.5
+  },
+  "force_per_amp_n_per_a": 55.05,
+  "force_per_amp_formula": "per_amp = (tau_stall_out / i_stall) · eta_gear · eta_mech / arm_full  （与 ../tools/budget.py 的 solve_limit() 同式）",
+  "stroke": {
+   "needed_mm": 6.333,
+   "available_mm": 13.0,
+   "margin": 1.62,
+   "press_needed_mm": 1.167,
+   "k_ser_n_per_m": 1714.3,
+   "clearance_mm": 0.5
+  },
+  "stall_thermal_limit": {
+   "stall_power_w": 10.8,
+   "energy_at_0p5s_j": 5.4,
+   "rule": "堵转检测必须 < 0.5 s 动作"
+  }
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "members": [
+  {
+   "id": "law_probe",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "law_probe"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "declared_law_probe",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "law_energy_density_expr": {
+     "dim": null,
+     "value": "beam_power * absorbance / (feed_rate * beam_dia)",
+     "source": {
+      "id": "le.laser_cut(MODEL.md §2.6)",
+      "version": "1.0"
+     }
+    },
+    "law_mark_depth_expr": {
+     "dim": null,
+     "value": "min(thickness, thickness * energy_density / engrave_energy)",
+     "source": {
+      "id": "le.laser_cut(MODEL.md §2.6)",
+      "version": "1.0"
+     }
+    },
+    "law_kerf_expr": {
+     "dim": null,
+     "value": "beam_dia * kerf_factor * sqrt(max(0, energy_density / cut_energy))",
+     "source": {
+      "id": "le.laser_cut(MODEL.md §2.6)",
+      "version": "1.0"
+     }
+    },
+    "law_spec": {
+     "dim": null,
+     "value": "law.material_energy@1.0(kernel-rs/src/models/declared_law.rs;语义出处 MODEL.md §2.6)",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "beam_power": {
+     "dim": "W",
+     "value": 25.0,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "与 telehand 头同族量级;示例工作点(MODEL.md §2.6 参数口径)"
+    },
+    "absorbance": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "钢材典型吸收率(工程值,derived)"
+    },
+    "feed_rate": {
+     "dim": "m/s",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "示例工作点"
+    },
+    "beam_dia": {
+     "dim": "m",
+     "value": 0.0002,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "光斑直径(与 MODEL.md §2.6 beam_dia 同名参数)"
+    },
+    "thickness": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "板厚(工件参数)"
+    },
+    "engrave_energy": {
+     "dim": "J/m^2",
+     "value": 30000000.0,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "刻深阈值能量密度(MODEL.md §2.6 参数)"
+    },
+    "cut_energy": {
+     "dim": "J/m^2",
+     "value": 20000000.0,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "切缝阈值能量密度(MODEL.md §2.6 参数)"
+    },
+    "kerf_factor": {
+     "dim": null,
+     "value": 1.3,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     },
+     "note": "切缝经验系数(无量纲;MODEL.md §2.6 参数)"
+    }
+   }
+  }
+ ],
+ "functions": [],
+ "attributes": [],
+ "criteria": [],
+ "settings": {
+  "frame": {
+   "name": "law_probe_frame",
+   "units": {
+    "length": "m",
+    "time": "s",
+    "power": "W"
+   }
+  },
+  "env_assumptions": [
+   {
+    "id": "inertial",
+    "description": "牛顿惯性系(声明律求值不需要动力学,显式声明口径)"
+   }
+  ],
+  "step_requests": [
+   {
+    "from": 0.0,
+    "to": 1.0,
+    "max_step": 1.0,
+    "reason": "声明律无时间动力学:1 步占位(装载两阶段需要时间轴)"
+   }
+  ],
+  "budget": {
+   "max_steps": 1,
+   "max_substeps": 1,
+   "max_calls": 0,
+   "max_time_s": 1.0,
+   "reason": "纯声明求值占位"
+  },
+  "record_policy": {
+   "mode": "full",
+   "block_size": 16
+  },
+  "read_ledger": {
+   "max_entries": 32
+  },
+  "seed": 20261208,
+  "parallel": {
+   "units": 1
+  }
+ }
+}

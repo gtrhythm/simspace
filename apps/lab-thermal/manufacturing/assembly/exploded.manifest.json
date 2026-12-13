@@ -1,0 +1,312 @@
+{
+  "app": "lab-thermal",
+  "members": [
+    {
+      "axis_unit_world": [
+        0.131715,
+        0.082322,
+        0.987863
+      ],
+      "explode_mm": 12.0,
+      "member": "power_01",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        121.580582,
+        75.987863,
+        911.854362
+      ],
+      "world_center_mm": [
+        120.0,
+        75.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.415581,
+        0.369406,
+        0.831163
+      ],
+      "explode_mm": 12.0,
+      "member": "fan_01",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        454.986977,
+        404.432868,
+        909.973953
+      ],
+      "world_center_mm": [
+        450.0,
+        400.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.520266,
+        0.346844,
+        0.780399
+      ],
+      "explode_mm": 12.0,
+      "member": "exhaust_fan_01",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        606.243192,
+        404.162128,
+        909.364788
+      ],
+      "world_center_mm": [
+        600.0,
+        400.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.630488,
+        0.315244,
+        0.709299
+      ],
+      "explode_mm": 12.0,
+      "member": "heater_01",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        807.56586,
+        403.78293,
+        908.511592
+      ],
+      "world_center_mm": [
+        800.0,
+        400.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.694245,
+        0.292314,
+        0.657706
+      ],
+      "explode_mm": 12.0,
+      "member": "chiller_01",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        958.330939,
+        403.507764,
+        907.892468
+      ],
+      "world_center_mm": [
+        950.0,
+        400.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.445021,
+        0.098894,
+        0.890043
+      ],
+      "explode_mm": 12.0,
+      "member": "dev_01",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        455.340256,
+        101.186724,
+        910.680513
+      ],
+      "world_center_mm": [
+        450.0,
+        100.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 24.0,
+      "member": "sensor_01",
+      "parent": "dev_01",
+      "world_center_exploded_mm": [
+        450.0,
+        324.0,
+        900.0
+      ],
+      "world_center_mm": [
+        450.0,
+        300.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.611593,
+        0.08737,
+        0.786334
+      ],
+      "explode_mm": 12.0,
+      "member": "dev_02",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        707.339114,
+        101.048445,
+        909.436004
+      ],
+      "world_center_mm": [
+        700.0,
+        100.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 24.0,
+      "member": "sensor_02",
+      "parent": "dev_02",
+      "world_center_exploded_mm": [
+        700.0,
+        324.0,
+        900.0
+      ],
+      "world_center_mm": [
+        700.0,
+        300.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.730978,
+        0.075359,
+        0.678227
+      ],
+      "explode_mm": 12.0,
+      "member": "dev_03",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        978.771738,
+        100.904303,
+        908.138726
+      ],
+      "world_center_mm": [
+        970.0,
+        100.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 24.0,
+      "member": "sensor_03",
+      "parent": "dev_03",
+      "world_center_exploded_mm": [
+        970.0,
+        324.0,
+        900.0
+      ],
+      "world_center_mm": [
+        970.0,
+        300.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.199007,
+        0.398015,
+        0.895533
+      ],
+      "explode_mm": 12.0,
+      "member": "dev_04",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        202.388089,
+        404.776179,
+        910.746402
+      ],
+      "world_center_mm": [
+        200.0,
+        400.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "explode_mm": 24.0,
+      "member": "sensor_04",
+      "parent": "dev_04",
+      "world_center_exploded_mm": [
+        200.0,
+        574.0,
+        900.0
+      ],
+      "world_center_mm": [
+        200.0,
+        550.0,
+        900.0
+      ]
+    },
+    {
+      "axis_unit_world": [
+        0.19422,
+        0.471677,
+        0.860116
+      ],
+      "explode_mm": 12.0,
+      "member": "camera",
+      "parent": "rack_01",
+      "world_center_exploded_mm": [
+        352.330637,
+        855.660119,
+        1560.321394
+      ],
+      "world_center_mm": [
+        350.0,
+        850.0,
+        1550.0
+      ]
+    }
+  ],
+  "preview": {
+    "note": "包围盒示意图(可看件名与层次),不是渲染",
+    "png": "exploded.png",
+    "svg": "exploded.svg"
+  },
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/lab-thermal.json",
+        "sha256": "a8e8140109afa64dc0e1667edb99e2f88de83011e5cf8a6a702f90d43a56eb2d"
+      },
+      {
+        "path": "../../artifacts/lab-thermal/csg-tree.json",
+        "sha256": "056a555fdd6ff1494eb4350dcaf6120544a9c0729eb82d10871f71da52fb9ec9"
+      },
+      {
+        "path": "../../artifacts/lab-thermal/assembly.step",
+        "sha256": "840774bc49253a8d9ed62cd782ae0883e703a385e110c00128d6ab0b4b4f6aef"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "rule": "每成员沿装配轴(父→子方向,世界系)外推 12mm × 树深;step 层级装配(NAUO + 外推 Location)",
+  "schema": "simspace-exploded/1.0"
+}

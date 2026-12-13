@@ -100,6 +100,30 @@ pub mod tex;      // 程序化图案 + 细节贴图(三通道 + mip/LOD)
 
 ---
 
+## 3.1 ★ 调用面:宿主程序**不经过 CLI** 也能用引擎
+
+```rust
+use renderkit::{render, RenderRequest};
+
+let mut request = RenderRequest::standard();
+request.pose_path = Some(pose_path);      // 只读交接面(渲染器不跑内核)
+request.out_dir = std::path::PathBuf::from("/tmp/out");
+request.extra_args = vec!["--preset".into(), "quality".into()];
+
+let output = render(&request)?;           // ⇒ 清单 + 帧(**在内存里**)
+for frame in &output.frames {
+    // 宿主自己决定怎么存:存帧契约 / 存别的引擎的格式 / 传进 GPU …
+}
+```
+
+⇒ **引擎不产出"产物目录"，它产出帧；存储与分发是宿主的事。**
+
+★ 可运行的证明：[`renderkit/examples/host.rs`](../../renderkit/examples/host.rs)
+⇒ `cargo run --release -p renderkit --example host -- <交接面.json>`
+（它调库、拿帧、自己写文件 —— 全程**不经过 CLI**）。
+
+★ 顺带把退出码从 `ExitCode` 改成 `i32`（内部）⇒ 库层能比较、能包装成结构化错误；CLI 那层再转回 `ExitCode` ⇒ **对外行为一字未变**。
+
 ## 4. 验证（组件化必须**行为不变**）
 
 | 测 | 结果 |
@@ -115,8 +139,9 @@ pub mod tex;      // 程序化图案 + 细节贴图(三通道 + mip/LOD)
 
 ## 5. 诚实的边界
 
-* **参数解析还在库里**（`renderkit::obs::run_cli`）⇒ 二进制已是薄壳，但"库"里还混着 CLI 逻辑 ⇒
-  下一步要把它拆成 **结构化请求**（`render(request) -> RenderOutput`）+ CLI 只做解析与 IO；
+* **旋钮还是 CLI 形状**（`extra_args`）⇒ 调用面成形了，但请求对象还没完全自洽 ⇒
+  下一步把每个旋钮变成一个字段 + 一份默认值表；
+* **参数解析还在库里**（`run_with_args`）⇒ 二进制已是薄壳，但"库"里还混着 CLI 解析 ⇒ 下一步分开；
 * `export_pose` / `soiling_evo` 现在用 `use renderkit::obs;` ⇒ 依赖方向变成了"框架侧程序依赖渲染侧库"
   ⇒ **方向仍然是反的** ⇒ 那份"观测侧口径"（视觉映射表解析、装配件与几何类型）最终要独立成第三个包
   （物理内核 / 观测侧口径 / 渲染核心），否则"渲染器是组件"这句话只对渲染器成立、对框架侧不成立；

@@ -1,0 +1,279 @@
+{
+ "schema": "simspace-fastener-decision/1.0",
+ "app": "laser-engraver",
+ "note": "★ 本表**不含任何编造的紧固件**：候选池只列目录里确实存在的条目;每条连接列出必须由工程决定的项与连接级核算还缺的数据。",
+ "pool": [],
+ "pool_count": 0,
+ "edges": [
+  {
+   "parent": "frame",
+   "child": "axis_a",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "axis_x",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "axis_y",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "axis_z",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "cal_target",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "camera",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "bench",
+   "child": "frame",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "axis_z",
+   "child": "head",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "projector",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "bench",
+   "child": "workpiece",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "frame",
+   "child": "x_nut_seat",
+   "parent_material": "",
+   "child_material": "6061-T6(车削)+H8 攻丝孔",
+   "parent_part": "",
+   "child_part": "x_nut_seat",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  },
+  {
+   "parent": "axis_z",
+   "child": "z_nut_seat",
+   "parent_material": "",
+   "child_material": "6061-T6(车削)+H8 攻丝孔",
+   "parent_part": "",
+   "child_part": "z_nut_seat",
+   "frame": "mount",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
+  }
+ ],
+ "counts": {
+  "edges_total": 12,
+  "declared": 0,
+  "to_decide": 12,
+  "pool_available": 0
+ }
+}

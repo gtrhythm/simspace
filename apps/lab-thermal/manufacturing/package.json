@@ -1,0 +1,706 @@
+{
+ "schema": "simspace-manufacturing-package/1.0",
+ "app": "lab-thermal",
+ "created": "2026-11-30",
+ "generator": "tools/gen_manufacturing_package.py",
+ "counts": {
+  "bom_rows": 15,
+  "rows": 15,
+  "self_made": 5,
+  "purchased": 10,
+  "stl": 5,
+  "sheets": 0,
+  "self_made_without_geometry": 0
+ },
+ "rows": [
+  {
+   "part_id": "camera",
+   "member_id": "camera",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[camera].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "sensing",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "相机整机采购",
+   "closure": {
+    "tier": "preview",
+    "reason": "相机整机采购"
+   }
+  },
+  {
+   "part_id": "chiller",
+   "member_id": "chiller_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[chiller].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "motion",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "制冷模块整机采购",
+   "closure": {
+    "tier": "preview",
+    "reason": "制冷模块整机采购"
+   }
+  },
+  {
+   "part_id": "dev_01_box",
+   "member_id": "dev_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[dev_01_box].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "target",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "被测设备整机",
+   "closure": {
+    "tier": "preview",
+    "reason": "被测设备整机"
+   }
+  },
+  {
+   "part_id": "dev_02_box",
+   "member_id": "dev_02",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[dev_02_box].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "target",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "被测设备整机",
+   "closure": {
+    "tier": "preview",
+    "reason": "被测设备整机"
+   }
+  },
+  {
+   "part_id": "dev_03_box",
+   "member_id": "dev_03",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[dev_03_box].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "target",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "被测设备整机",
+   "closure": {
+    "tier": "preview",
+    "reason": "被测设备整机"
+   }
+  },
+  {
+   "part_id": "dev_04_box",
+   "member_id": "dev_04",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[dev_04_box].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "target",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "被测设备整机",
+   "closure": {
+    "tier": "preview",
+    "reason": "被测设备整机"
+   }
+  },
+  {
+   "part_id": "exhaust_fan",
+   "member_id": "exhaust_fan_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[exhaust_fan].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "motion",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "排风机总成采购",
+   "closure": {
+    "tier": "preview",
+    "reason": "排风机总成采购"
+   }
+  },
+  {
+   "part_id": "fan",
+   "member_id": "fan_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[fan].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "motion",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "风机总成采购",
+   "closure": {
+    "tier": "preview",
+    "reason": "风机总成采购"
+   }
+  },
+  {
+   "part_id": "heater",
+   "member_id": "heater_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[heater].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "motion",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "加热模块整机采购",
+   "closure": {
+    "tier": "preview",
+    "reason": "加热模块整机采购"
+   }
+  },
+  {
+   "part_id": "power",
+   "member_id": "power_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[power].member_id",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "structure",
+   "material": "整机/模块(复合;厂商规格为准)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "整机采购(规格页未在仓;验收按厂商规格,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "配电箱整机采购",
+   "closure": {
+    "tier": "preview",
+    "reason": "配电箱整机采购"
+   }
+  },
+  {
+   "part_id": "rack",
+   "member_id": "rack_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[rack].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "structure",
+   "material": "6063-T5 铝型材 + 3 mm 铝板",
+   "process": "型材/板材下料(非打印)",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给)"
+   },
+   "source_geometry": {
+    "path": "apps/lab-thermal/assets/meshes/rack.mesh.json",
+    "sha256": "sha256:83f8f8e22973558e5a85c308fc0ef1024fd6406bf4d184248e78b8e3be2b019c",
+    "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
+    "triangles": 1344
+   },
+   "stl": "manufacturing/parts/rack.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "不适用(型材按长度下料)",
+    "support": "不适用",
+    "material_profile": "6061-T5 型材 + 3 mm 铝板(工程默认档,显式登记)",
+    "layer_height_mm": null,
+    "walls": null,
+    "aspect_ratio": null
+   },
+   "process_card": "manufacturing/process-cards/rack.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "空间真源 visual-map(map-as-bom;自制工程判断,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": "sha256:83f8f8e22973558e5a85c308fc0ef1024fd6406bf4d184248e78b8e3be2b019c",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "自制·型材+板材下料(非打印件);STL 为装配/下料参考几何;材料 = 6061-T5 型材 + 3 mm 板材(工程默认档,目录未给 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "气流以集中参数等效",
+     "安装面导热忽略",
+     "传感器读数为标称"
+    ],
+    "coverage": [
+     "local_temp_rise",
+     "cross_heat",
+     "power_headroom"
+    ]
+   },
+   "closure": {
+    "tier": "preview",
+    "reason": "自制·型材+板材下料(非打印件);STL 为装配/下料参考几何;材料 = 6061-T5 型材 + 3 mm 板材(工程默认档,目录未给 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "sensor_01_probe",
+   "member_id": "sensor_01",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[sensor_01_probe].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "sensing",
+   "material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给)"
+   },
+   "source_geometry": {
+    "path": "artifacts/lab-thermal/exact-mesh/sensor_01.stl",
+    "sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/sensor_01_probe.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "brim(底缘加裙边)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.5
+   },
+   "process_card": "manufacturing/process-cards/sensor_01_probe.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "空间真源 visual-map(map-as-bom;自制工程判断,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "型材+板材下料(非打印件);STL 为装配/下料参考几何(缩比验证用),材料/工艺为工程默认档(目录未给,显式登记) 尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "sensor_02_probe",
+   "member_id": "sensor_02",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[sensor_02_probe].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "sensing",
+   "material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给)"
+   },
+   "source_geometry": {
+    "path": "artifacts/lab-thermal/exact-mesh/sensor_02.stl",
+    "sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/sensor_02_probe.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "brim(底缘加裙边)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.5
+   },
+   "process_card": "manufacturing/process-cards/sensor_02_probe.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "空间真源 visual-map(map-as-bom;自制工程判断,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "型材+板材下料(非打印件);STL 为装配/下料参考几何(缩比验证用),材料/工艺为工程默认档(目录未给,显式登记) 尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "sensor_03_probe",
+   "member_id": "sensor_03",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[sensor_03_probe].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "sensing",
+   "material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给)"
+   },
+   "source_geometry": {
+    "path": "artifacts/lab-thermal/exact-mesh/sensor_03.stl",
+    "sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/sensor_03_probe.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "brim(底缘加裙边)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.5
+   },
+   "process_card": "manufacturing/process-cards/sensor_03_probe.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "空间真源 visual-map(map-as-bom;自制工程判断,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "型材+板材下料(非打印件);STL 为装配/下料参考几何(缩比验证用),材料/工艺为工程默认档(目录未给,显式登记) 尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "sensor_04_probe",
+   "member_id": "sensor_04",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[sensor_04_probe].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "sensing",
+   "material": "PLA-CF/PETG(打印默认档;工程判断显式登记)",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给)"
+   },
+   "source_geometry": {
+    "path": "artifacts/lab-thermal/exact-mesh/sensor_04.stl",
+    "sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/sensor_04_probe.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "brim(底缘加裙边)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.5
+   },
+   "process_card": "manufacturing/process-cards/sensor_04_probe.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "空间真源 visual-map(map-as-bom;自制工程判断,显式登记)",
+   "trust_source": {
+    "bom": "artifacts/lab-thermal/bom.json(part_id 主键)",
+    "manufacturing_source": "map-as-bom(映射表 parts[] 即真源;自制件工程判断,显式登记)",
+    "geometry_sha256": "sha256:babdaa7e14b8b0feafc1b0281811837f06a03084a30bb15fc4489414a86a55bb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "型材+板材下料(非打印件);STL 为装配/下料参考几何(缩比验证用),材料/工艺为工程默认档(目录未给,显式登记) 尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  }
+ ],
+ "fidelity": {
+  "model_level": "L1",
+  "model_level_reason": "热学为集中参数(集总)模型;真实气流/辐射/安装面导热为假定",
+  "coverage": {
+   "local_temp_rise": "L1+",
+   "cross_heat": "L1+",
+   "power_headroom": "L1+",
+   "exhaust_margin": "L1+",
+   "sensor_agreement": "L1+",
+   "blade_load": "L1+",
+   "airflow_detail": "L3+",
+   "mount_thermal_path": "L4+"
+  },
+  "assumptions": [
+   "airflow_detail(流场细节/局部涡流):L3 未建模",
+   "mount_thermal_path(安装面导热链):L4 未建模"
+  ],
+  "criteria_requirements": {},
+  "note": "★ 粒度=**现象集合**(不是精度):本级**不可判**的现象已列在 assumptions 里,它们**不算通过**,只算未覆盖;跨级一致性由 tools/validate/fidelity_levels.py 检查"
+ }
+}

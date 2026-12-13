@@ -1,0 +1,20 @@
+{
+ "_note": "J:Pololu #2267 NEMA17 步进 + GT2-40T 钢芯同步带(80 mm/rev)+ MGN12H —— 力的分辨率最好(步进电流直接决定力矩)",
+ "mech@member:drive": "belt",
+ "motor_kind@member:drive": "stepper",
+ "gear_ratio@member:drive": 1.0,
+ "pulley_r@member:drive": 0.01273,
+ "tau_stall_out@member:drive": 0.363,
+ "rpm_free@member:drive": 100.0,
+ "eta_gear@member:drive": 0.95,
+ "eta_mech@member:drive": 0.75,
+ "stroke@member:drive": 0.03,
+ "spring_k@member:drive": 4000.0,
+ "preload@member:drive": 1.5,
+ "spring_travel_max@member:drive": 0.002,
+ "park_lift@member:drive": 0.001,
+ "i_stall@member:drive": 1.7,
+ "i_free@member:drive": 0.05,
+ "cmd_target@member:drive": 1.0,
+ "clamp_force@member:bracket": 20.0
+}

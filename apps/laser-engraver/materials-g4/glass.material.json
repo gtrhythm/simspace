@@ -1,0 +1,55 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/g4_glass",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "base_color_b": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "metallic": 0.0,
+    "roughness": 0.03,
+    "process": "光学玻璃:透射 1.0 · 折射率 1.5 · 极光滑(机检 14d 的探针材质)",
+    "color_source": "material",
+    "transmission": 1.0,
+    "ior": 1.5
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "checker",
+        "coords": "box",
+        "params": {
+          "density": [
+            0.5,
+            0.5
+          ]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "g4_glass_probe"
+  ],
+  "notes": [
+    "光学玻璃:透射 1.0 · 折射率 1.5 · 极光滑(机检 14d 的探针材质)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-25",
+    "note": "G4 材质族的示例材质(新目录 · 不在迁移口径里 ⇒ 既有 18 份材质逐字节不变)"
+  }
+}

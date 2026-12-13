@@ -561,6 +561,7 @@ ABI 的粒度是**一次调用处理整个作用域目标集**(不是逐目标�
 | 扩展做的事 | 系统的表现 | 用例 |
 |---|---|---|
 | 声明写 X 却**没写** X | `WRITE_NOT_PERFORMED`(退出码 2) | `runtime-write-not-performed` |
+| 声明读 X 却**既不取值也不找槽** | `READ_NOT_PERFORMED`(退出码 2) | `runtime-read-not-performed` |
 | 写了**没声明**的量 | `UNDECLARED_WRITE` | `runtime-undeclared-write` |
 | 写了**不属于本次作用域**的量 | `CROSS_TARGET_WRITE` | `runtime-cross-target-write` |
 | 写了**不属于该归属键**的量 | `QUANTITY_NOT_OWNED` | `runtime-write-to-wrong-owner` |
@@ -1124,7 +1125,7 @@ ABI 的粒度是**一次调用处理整个作用域目标集**(不是逐目标�
 
 ## §12 全部用例索引(逐条)
 
-> **144 条**,一条不漏。格式:**id** · **它证明了什么**(钉住了哪个机制)· **对应不变量 / 承诺** ·
+> **156 条**,一条不漏。格式:**id** · **它证明了什么**(钉住了哪个机制)· **对应不变量 / 承诺** ·
 > **失败时系统怎样**(分类 · 退出码)· **手册章节**。
 > 不变量编号 `I-n` 见 [`implementation-spec.md`](./design/implementation-spec.md) §5;
 > 承诺编号 `#n` 见 [`implementation-plan.md`](./design/implementation-plan.md) §5;
@@ -1277,6 +1278,18 @@ ABI 的粒度是**一次调用处理整个作用域目标集**(不是逐目标�
 | 142 | `mech-bend-loss` | **弯折节点**:μ = 0.18、β = π/6、张力 100 N、节段 0.2 m ⇒ 单位长度损耗 ≈ 49.4 N/m | I-1 · I-6 | — | §11 |
 | 143 | `mech-revolute-bad-inertia` | **转动副**(失败分类):惯量 ≤ 0 ⇒ 结构化错误 `BAD_RESULT`(不是『不成立』) | I-15 | `定义`语义错误 · 退出码 2 | §11 |
 | 144 | `mech-freeze-budget` | **预算冻结通道**:`mech.freeze` ⇒ 外部算好的预算从『属性』搬进『状态』⇒ 判据能读(有写者) | I-1 · I-2 · I-6 | — | §11 |
+| 145 | `cs-actuate-flip-success` | **咖啡机开关执行器**(`cs.actuate@2.0`):一次动作的整段评估 ⇒ 越峰翻档**成立**(flip_margin = 1)· 出力上限 9.5 N · 峰值力 3.4929 N · 动作时间 0.6882 s · 无堵转 | I-6 · I-7 · I-8 · #3 | — | §11 |
+| 146 | `cs-actuate-stroke-nominal-span` | ★ **缺口 D2 的后果**:行程预算按**标称** `span` 算 ⇒ `stroke_needed = 0.025 m` ⇒ C2 判**成立**(按最坏 `span_max` 算应是 0.027 ⇒ 不成立) | I-6 · I-7 | — | §11 · §13 |
+| 147 | `cs-actuate-degenerate-illegal-param` | **退化**:`stroke = 0` ⇒ 行为返回 `BAD_RESULT` ⇒ 判据落 **判不了**(不是『不成立』) | I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
+| 148 | `cs-actuate-i-limit-infeasible` | **边界**:限流电流不可行(`i_limit = 0`)⇒ 堵转保护(`stall_flag = 1` · `phase = 3`)⇒ 越峰判**不成立**(模型判得了 ⇒ 不是『判不了』) | I-6 · I-7 | 退出码 1 | §11 · §13 |
+| 149 | `cs-mount-clamp-and-paint` | **咖啡机开关执行器**(`cs.mount@2.0`):胶垫力 6.0 N · 压强 40 kPa(≤ 0.2 MPa ⇒ 漆面**成立**)· 压缩量 0.1 m · 夹持余量 0.8421 | I-6 · I-7 · I-8 | — | §11 |
+| 150 | `cs-mount-grip-not-met` | ★ **缺口 D3 的后果**:夹持余量按**保守档**算 ⇒ 0.842 < 1 ⇒ C8 判**不成立**(按几何限位档应是 3.84 ⇒ 成立) | I-6 · I-7 | 退出码 1 | §11 · §13 |
+| 151 | `cs-mount-degenerate-pad-k` | **退化**:胶垫刚度非法(`pad_k = 0`)⇒ 行为返回 `BAD_RESULT` ⇒ 判据落 **判不了** | I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
+| 152 | `cs-supply-closed-form` | **咖啡机开关执行器**(`cs.supply@2.0`):延迟 0.15 s · 单次能耗 2.8588 J · 日均电流 57.5 µA · 续航 1449.3 天 ⇒ 续航**成立**(★ G-5:日均电流里**没有** BLE 占空比项) | I-6 · I-7 · I-8 | — | §11 · §13 |
+| 153 | `cs-supply-degenerate-efficiency` | **退化**:变换效率非法(`converter_eff = 0`)⇒ 行为返回 `BAD_RESULT` ⇒ 判据落 **判不了** | I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
+| 154 | `cs-actuate-input-source-write` | **输入源不可被写**(ADR-0059):给 `cs.actuate` 的写集塞输入源 ⇒ **装载期**红 `INPUT_SOURCE_WRITE` | I-4 · I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
+| 155 | `cs-mount-input-source-write` | **输入源不可被写**:给 `cs.mount` 的写集塞输入源 ⇒ **装载期**红 `INPUT_SOURCE_WRITE` | I-4 · I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
+| 156 | `cs-supply-input-source-write` | **输入源不可被写**:给 `cs.supply` 的写集塞输入源 ⇒ **装载期**红 `INPUT_SOURCE_WRITE` | I-4 · I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
 
 > ⇒ **机检**:遍历 `conformance/cases/*.json`,**每个 id 都必须出现在本节**(覆盖率 100%);
 > 同时**手册里引用的 id 都必须真实存在**(反向机检)。两件事都由

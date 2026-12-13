@@ -1,0 +1,390 @@
+{
+  "format": "simspace-ab-experiment/1.0",
+  "name": "g8_ab_multicam_multimaterial",
+  "scene": "laser-engraver · 4 机位 × 4 变体",
+  "created": "2026-11-26",
+  "variants": [
+    {
+      "name": "hero/baseline",
+      "note": "基准:证据轨的缺省口径(真生产参数)",
+      "flags": [],
+      "image": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb",
+      "sha256": "sha256:58785e15931efc91aaa023ef1d18f5766ce236f11fc7836b0924716e6a1e6213"
+    },
+    {
+      "name": "hero/lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出",
+      "flags": [
+        "--shading",
+        "lambert"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/hero/work/lambert/raw/frame_00000.rgb",
+      "sha256": "sha256:91df8c489dc2112825e78b85c6f8b1d48de9b543b470dbc096cf754c991a0284"
+    },
+    {
+      "name": "hero/pbr",
+      "note": "PBR —— 材质与工艺表生效",
+      "flags": [
+        "--shading",
+        "pbr"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/hero/work/pbr/raw/frame_00000.rgb",
+      "sha256": "sha256:1e9e5de4c7ef79913cf0d74fc65e8f62dc0fde754538f2d014764bd83f6fe8e7"
+    },
+    {
+      "name": "hero/metal_paint",
+      "note": "整场换成金属漆(材料变了)",
+      "flags": [
+        "--map",
+        "apps/laser-engraver/catalog/visual-map-g8-metal.json"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/hero/work/metal_paint/raw/frame_00000.rgb",
+      "sha256": "sha256:37f5d94c92df15125555e224471386c1f36bb5f05ad8a67242dcaf4518d8f50c"
+    },
+    {
+      "name": "iso/baseline",
+      "note": "基准:证据轨的缺省口径(真生产参数)",
+      "flags": [],
+      "image": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb",
+      "sha256": "sha256:1b7a50d7da4953af3548eff0a8bfcf5fa5c3b592acc4665a21ed56d1c039d519"
+    },
+    {
+      "name": "iso/lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出",
+      "flags": [
+        "--shading",
+        "lambert"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/iso/work/lambert/raw/frame_00000.rgb",
+      "sha256": "sha256:e04d6de4e6b7ff8e1eced6c7a1e9b8579174c5c52a1979c9bab16cd2a03525b2"
+    },
+    {
+      "name": "iso/pbr",
+      "note": "PBR —— 材质与工艺表生效",
+      "flags": [
+        "--shading",
+        "pbr"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/iso/work/pbr/raw/frame_00000.rgb",
+      "sha256": "sha256:bfc09039afdbf89a4877f1e93c159a2d13478092ddc425fa8ed53719ed02e2df"
+    },
+    {
+      "name": "iso/metal_paint",
+      "note": "整场换成金属漆(材料变了)",
+      "flags": [
+        "--map",
+        "apps/laser-engraver/catalog/visual-map-g8-metal.json"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/iso/work/metal_paint/raw/frame_00000.rgb",
+      "sha256": "sha256:abc62ea880236941522c09faed2d9fe54331bfe8d0818bf255525da446cf0ca0"
+    },
+    {
+      "name": "front/baseline",
+      "note": "基准:证据轨的缺省口径(真生产参数)",
+      "flags": [],
+      "image": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb",
+      "sha256": "sha256:f52c1654e23aaf262739c4323ab8e8a54fda57e815d556475ec6fb44cea82f4f"
+    },
+    {
+      "name": "front/lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出",
+      "flags": [
+        "--shading",
+        "lambert"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/front/work/lambert/raw/frame_00000.rgb",
+      "sha256": "sha256:c16c8245ef473a6052ca26ac84abf2f8b07a81d9254eaac8685ec0d510703ebb"
+    },
+    {
+      "name": "front/pbr",
+      "note": "PBR —— 材质与工艺表生效",
+      "flags": [
+        "--shading",
+        "pbr"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/front/work/pbr/raw/frame_00000.rgb",
+      "sha256": "sha256:be2b9ce7c6250a7fc95fa3226d4905824446323f28a9a406f4f0743e64454f3a"
+    },
+    {
+      "name": "front/metal_paint",
+      "note": "整场换成金属漆(材料变了)",
+      "flags": [
+        "--map",
+        "apps/laser-engraver/catalog/visual-map-g8-metal.json"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/front/work/metal_paint/raw/frame_00000.rgb",
+      "sha256": "sha256:c398cb491c407708ed8325e2e4f20f4cd3caa96234d08e1535e41717d89e021f"
+    },
+    {
+      "name": "detail_head/baseline",
+      "note": "基准:证据轨的缺省口径(真生产参数)",
+      "flags": [],
+      "image": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb",
+      "sha256": "sha256:6be2d11e7250b4dacae6a5b69ef28c8e751f414ba2e50f3b03ed03271b3a702c"
+    },
+    {
+      "name": "detail_head/lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出",
+      "flags": [
+        "--shading",
+        "lambert"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/detail_head/work/lambert/raw/frame_00000.rgb",
+      "sha256": "sha256:ed9be0af35390bfe50e9c7c9100e07d59c248ad5beae9228601355a8826f2b5b"
+    },
+    {
+      "name": "detail_head/pbr",
+      "note": "PBR —— 材质与工艺表生效",
+      "flags": [
+        "--shading",
+        "pbr"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/detail_head/work/pbr/raw/frame_00000.rgb",
+      "sha256": "sha256:1201e6194b3636849fd5280d4e5cfd356fb5d26cc0607933af092de4a97c0192"
+    },
+    {
+      "name": "detail_head/metal_paint",
+      "note": "整场换成金属漆(材料变了)",
+      "flags": [
+        "--map",
+        "apps/laser-engraver/catalog/visual-map-g8-metal.json"
+      ],
+      "image": "apps/benchmark/experiments/g8_ab/detail_head/work/metal_paint/raw/frame_00000.rgb",
+      "sha256": "sha256:50dfd77942b5660fcde53495e03602d334b9e5efb7c9b403a9fc79bf8bc1637e"
+    }
+  ],
+  "pairs": [
+    {
+      "a": {
+        "variant": "hero/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "hero/lambert",
+        "path": "apps/benchmark/experiments/g8_ab/hero/work/lambert/raw/frame_00000.rgb"
+      },
+      "factor": "lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出"
+    },
+    {
+      "a": {
+        "variant": "hero/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "hero/pbr",
+        "path": "apps/benchmark/experiments/g8_ab/hero/work/pbr/raw/frame_00000.rgb"
+      },
+      "factor": "pbr",
+      "note": "PBR —— 材质与工艺表生效"
+    },
+    {
+      "a": {
+        "variant": "hero/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "hero/metal_paint",
+        "path": "apps/benchmark/experiments/g8_ab/hero/work/metal_paint/raw/frame_00000.rgb"
+      },
+      "factor": "metal_paint",
+      "note": "整场换成金属漆(材料变了)"
+    },
+    {
+      "a": {
+        "variant": "iso/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "iso/lambert",
+        "path": "apps/benchmark/experiments/g8_ab/iso/work/lambert/raw/frame_00000.rgb"
+      },
+      "factor": "lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出"
+    },
+    {
+      "a": {
+        "variant": "iso/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "iso/pbr",
+        "path": "apps/benchmark/experiments/g8_ab/iso/work/pbr/raw/frame_00000.rgb"
+      },
+      "factor": "pbr",
+      "note": "PBR —— 材质与工艺表生效"
+    },
+    {
+      "a": {
+        "variant": "iso/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "iso/metal_paint",
+        "path": "apps/benchmark/experiments/g8_ab/iso/work/metal_paint/raw/frame_00000.rgb"
+      },
+      "factor": "metal_paint",
+      "note": "整场换成金属漆(材料变了)"
+    },
+    {
+      "a": {
+        "variant": "front/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "front/lambert",
+        "path": "apps/benchmark/experiments/g8_ab/front/work/lambert/raw/frame_00000.rgb"
+      },
+      "factor": "lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出"
+    },
+    {
+      "a": {
+        "variant": "front/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "front/pbr",
+        "path": "apps/benchmark/experiments/g8_ab/front/work/pbr/raw/frame_00000.rgb"
+      },
+      "factor": "pbr",
+      "note": "PBR —— 材质与工艺表生效"
+    },
+    {
+      "a": {
+        "variant": "front/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "front/metal_paint",
+        "path": "apps/benchmark/experiments/g8_ab/front/work/metal_paint/raw/frame_00000.rgb"
+      },
+      "factor": "metal_paint",
+      "note": "整场换成金属漆(材料变了)"
+    },
+    {
+      "a": {
+        "variant": "detail_head/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "detail_head/lambert",
+        "path": "apps/benchmark/experiments/g8_ab/detail_head/work/lambert/raw/frame_00000.rgb"
+      },
+      "factor": "lambert",
+      "note": "漫反射明暗 —— 形状与结构读得出"
+    },
+    {
+      "a": {
+        "variant": "detail_head/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "detail_head/pbr",
+        "path": "apps/benchmark/experiments/g8_ab/detail_head/work/pbr/raw/frame_00000.rgb"
+      },
+      "factor": "pbr",
+      "note": "PBR —— 材质与工艺表生效"
+    },
+    {
+      "a": {
+        "variant": "detail_head/baseline",
+        "path": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb"
+      },
+      "b": {
+        "variant": "detail_head/metal_paint",
+        "path": "apps/benchmark/experiments/g8_ab/detail_head/work/metal_paint/raw/frame_00000.rgb"
+      },
+      "factor": "metal_paint",
+      "note": "整场换成金属漆(材料变了)"
+    }
+  ],
+  "questions": [
+    {
+      "kind": "preference",
+      "question": "A 与 B,哪一个更想看?(与画面是否真实无关,纯偏好)",
+      "options": [
+        "A",
+        "B",
+        "一样"
+      ]
+    },
+    {
+      "kind": "material_a",
+      "question": "A 的主要表面看起来是什么材料?",
+      "options": [
+        "喷漆钢板",
+        "阳极氧化铝",
+        "铝型材",
+        "裸钢",
+        "不锈钢",
+        "木",
+        "塑料",
+        "橡胶",
+        "玻璃",
+        "说不清"
+      ]
+    },
+    {
+      "kind": "material_b",
+      "question": "B 的主要表面看起来是什么材料?",
+      "options": [
+        "喷漆钢板",
+        "阳极氧化铝",
+        "铝型材",
+        "裸钢",
+        "不锈钢",
+        "木",
+        "塑料",
+        "橡胶",
+        "玻璃",
+        "说不清"
+      ]
+    },
+    {
+      "kind": "cleanliness_a",
+      "question": "A 看起来是刚保养过还是用旧了?",
+      "options": [
+        "崭新",
+        "保养过",
+        "正常使用",
+        "用旧了",
+        "脏污",
+        "说不清"
+      ]
+    },
+    {
+      "kind": "cleanliness_b",
+      "question": "B 看起来是刚保养过还是用旧了?",
+      "options": [
+        "崭新",
+        "保养过",
+        "正常使用",
+        "用旧了",
+        "脏污",
+        "说不清"
+      ]
+    },
+    {
+      "kind": "plausibility_a",
+      "question": "A 像照片吗?",
+      "options": [
+        "像照片",
+        "像渲染",
+        "明显是CG",
+        "说不清"
+      ]
+    },
+    {
+      "kind": "plausibility_b",
+      "question": "B 像照片吗?",
+      "options": [
+        "像照片",
+        "像渲染",
+        "明显是CG",
+        "说不清"
+      ]
+    }
+  ],
+  "note": "★ 基准 = 证据轨的**缺省口径**(真生产参数)· 每个变体**只改一个旋钮**。★ **本轮没有真人** ⇒ 评审侧是**模型分类器** ⇒ 结论只能支持『**模型分类器口径**的读解』,**不是**人评口径。★ 换位表在 `blind_key.json`(主档侧)· 评审者视图在 `../blind/`(只有哈希名)。"
+}

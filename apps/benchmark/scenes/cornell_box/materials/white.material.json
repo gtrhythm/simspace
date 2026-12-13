@@ -1,0 +1,56 @@
+{
+ "format": "material-dsl/1.0",
+ "id": "asset://mat/bench_white",
+ "version": "1.0.0",
+ "base": {
+  "base_color": [
+   0.73,
+   0.73,
+   0.73
+  ],
+  "base_color_b": [
+   0.73,
+   0.73,
+   0.73
+  ],
+  "metallic": 0.0,
+  "roughness": 0.9,
+  "process": "Cornell 盒白墙:朗伯白 · 粗糙度 0.9(镜面瓣关 ⇒ 纯漫反射)",
+  "color_source": "material"
+ },
+ "structure": {
+  "layers": [
+   {
+    "id": "base_pattern",
+    "pattern": "checker",
+    "coords": "box",
+    "params": {
+     "density": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "bindings": [
+  "floor",
+  "right_wall",
+  "box_tall",
+  "box_short"
+ ],
+ "notes": [
+  "Cornell 盒的白(地板/天花板/右墙/两个盒)"
+ ],
+ "provenance": {
+  "kind": "procedural",
+  "source": {
+   "id": "gen_benchmark_scenes",
+   "version": "1.0"
+  },
+  "license": "CC0-1.0",
+  "author": "human",
+  "created": "2026-11-26",
+  "note": "G8 标准测试场景的材质(程序化生成 · 逐字节可复现)"
+ }
+}

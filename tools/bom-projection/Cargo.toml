@@ -1,0 +1,22 @@
+# F_bom · 零件配置合并视图投影器(task-10 · P3-bom)
+# ★ 独立小 workspace(`[workspace]` 空表 = 不进根 workspace 成员 ⇒ 不改任何既有配置)。
+# ★ 零第三方依赖(ADR-0040 同族纪律):仅 std + `simspace-kernel` 路径依赖(第一方)。
+#   出处哈希直接用内核 canonical_hash(与 G1/G2/P2 各 Rust 投影器同一做法;Lead 2026-11-27
+#   指令:投影器一律 Rust)。
+[package]
+name = "bom-projection"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace F_bom —— BOM × 空间成员几何 × 变体覆盖 只读投影零件配置合并视图"
+license = "MIT"
+
+[dependencies]
+simspace-kernel = { path = "../../kernel-rs" }
+
+# 独立 workspace:本 crate 自成根,不参与 /opt/simspace 的 workspace。
+[workspace]
+
+[[bin]]
+name = "bom-projection"
+path = "src/main.rs"

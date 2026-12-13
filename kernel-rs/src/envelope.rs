@@ -167,6 +167,9 @@ pub fn run_request_with(request: &Json, registry: &Registry) -> Json {
             ledger,
         ),
     );
+    // P12 内核签发(唯一构造点内;信封完成即签)
+    let issued = kernel_issue(&envelope);
+    envelope.set("kernel_issued", Json::from_str(&issued));
     envelope
 }
 
@@ -465,6 +468,63 @@ pub fn attach_external_extensions(envelope: &mut Json, loaded: &[String]) {
     }
 }
 
+// ---------------------------------------------------------------------------
+// P12 · 内核签发(task-29 · ADR-0053 草案)
+// ---------------------------------------------------------------------------
+
+/// 内核签发盐。**模块私有,不导出**(pub(crate) 也不加)⇒ 内核 crate 之外
+///   造不出签发值——这是"缺内核即无签"的机械保证(同 C 的"必须链接"),
+///   非对抗密码学(盐不防逆向,防"不经内核手写形似 JSON")。
+const KERNEL_ISSUE_SALT: &[u8] = b"simspace-kernel-issue-v1/execution-flow";
+
+/// 对信封内容签发(`kernel_issued` 字段)。
+///
+/// 签发 = canonical_hash(去掉 kernel_issued 字段后的信封) ⊕ 盐(逐字节轮转)。
+/// 只由内核在信封构造完成时调用(envelope.rs 唯一构造点)。
+fn kernel_issue(envelope: &Json) -> String {
+    let mut body = envelope.clone();
+    strip_issued(&mut body);
+    // ★ 先归一再哈希:信封里有预渲染的 `Json::Raw` 快照块,落盘再解析后 Raw 会变回
+    //   普通树 ⇒ 签发与验签都必须在**归一形态**上算,文件级验签才与进程内一致。
+    let h = crate::canonical::canonical_hash(&crate::json::normalize(&body));
+    xor_salt(&h)
+}
+
+/// 验签(**公开路径**:kernel-verify 工具/机检用)。
+/// 重算"去掉 kernel_issued 后的 canonical_hash ⊕ 盐"并与字段比对。
+/// ★ 盐仍在本 crate 内 ⇒ 验签逻辑与签发逻辑同一处,无第二份实现。
+pub fn kernel_verify(envelope: &Json) -> Result<(), String> {
+    let claimed = envelope
+        .get("kernel_issued")
+        .and_then(|v| v.as_str())
+        .ok_or_else(|| "信封缺 kernel_issued 字段(未经内核签发)".to_string())?;
+    let mut body = envelope.clone();
+    strip_issued(&mut body);
+    // ★ 与 kernel_issue 同口径:归一形态上重算(Raw 快照块落盘重解析后哈希才对得上)
+    let h = crate::canonical::canonical_hash(&crate::json::normalize(&body));
+    let expect = xor_salt(&h);
+    if claimed == expect {
+        Ok(())
+    } else {
+        Err(format!("kernel_issued 不匹配(期望 {expect} · 实际 {claimed}) ⇒ 信封内容与签发值不一致(被改过或非内核产出)"))
+    }
+}
+
+fn strip_issued(body: &mut Json) {
+    if let Json::Obj(pairs) = body {
+        pairs.retain(|(k, _)| k != "kernel_issued");
+    }
+}
+
+/// hash hex ⊕ 盐逐字节轮转(hex 字符域内可逆性不需要——签发只比对)。
+fn xor_salt(hash_hex: &str) -> String {
+    hash_hex
+        .bytes()
+        .enumerate()
+        .map(|(i, b)| format!("{:02x}", b ^ KERNEL_ISSUE_SALT[i % KERNEL_ISSUE_SALT.len()]))
+        .collect()
+}
+
 fn empty_envelope(space_id: &str) -> Json {
     jobj! {
         "envelope_version" => Json::from_str(ENVELOPE_VERSION),
@@ -487,6 +547,9 @@ fn error_envelope(envelope: &mut Json, error: &StructuredError) -> Json {
     envelope.set("status", Json::from_str(error.status()));
     envelope.set("exit_code", Json::from_i64(error.exit_code() as i64));
     envelope.set("error", error.to_json());
+    // P12:错误信封同样签发(信封必签不变式——全部出口)
+    let issued = kernel_issue(envelope);
+    envelope.set("kernel_issued", Json::from_str(&issued));
     envelope.clone()
 }
 
@@ -514,6 +577,9 @@ fn run_error_envelope(
         Json::Arr(execution_order_json(&run)),
     );
     let _ = space;
+    // P12:运行期错误信封同样签发(全部出口)
+    let issued = kernel_issue(envelope);
+    envelope.set("kernel_issued", Json::from_str(&issued));
     envelope.clone()
 }
 
@@ -839,4 +905,73 @@ pub fn read_mode_of(space: &Space, name: &str) -> Option<Mode> {
         .iter()
         .find(|decl| space.names.get(decl.key.name) == name)
         .map(|decl| decl.key.mode)
+}
+
+// ---------------------------------------------------------------------------
+// P11 · 运行间并行(task-28 · ADR-0051 草案)
+// ---------------------------------------------------------------------------
+
+/// 跑一批请求(**运行间并行**;无锁;逐位确定)。
+///
+/// ★ 并行纪律(ADR-0036:运行间并行属并行管理;ADR-0038:每槽独占写):
+/// * `std::thread::scope` + `AtomicUsize` **原子取号**分配任务下标;
+/// * 每个任务**独占写**自己的输出槽(`slots[idx]`)⇒ 无共享可变状态 ⇒ 无锁无竞争;
+/// * 合并**按输入下标固定** ⇒ 结果与串行**逐字节相同**(同定义同参数⇒同信封)。
+/// * `workers = 0` ⇒ 自动 = 可用并行度;`workers = 1` ⇒ 退化为串行(同一代码路径)。
+///
+/// ★ 适用范围(诚实边界):`run_request_with` 是纯函数(注册表只读装载、无共享外部
+///   状态、无单写者资源)⇒ 天然可并发。若未来某请求类型触碰共享外部状态(文件、
+///   网络端口、单写者设备),该类型必须**串行**并在调用方显式声明——本函数不猜。
+pub fn run_requests_parallel(
+    requests: &[Json],
+    registry: &Registry,
+    workers: usize,
+) -> Vec<Json> {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+
+    let workers = if workers == 0 {
+        std::thread::available_parallelism().map(|n| n.get()).unwrap_or(1)
+    } else {
+        workers
+    };
+    // 0/1 个请求或 1 个 worker ⇒ 串行(同一代码路径,保证逐位一致)
+    if workers <= 1 || requests.len() <= 1 {
+        return requests.iter().map(|r| run_request_with(r, registry)).collect();
+    }
+    let n_threads = workers.min(requests.len());
+    // 无锁方案(ADR-0038):每个 worker **独占**一个本地结果槽(Vec<(下标,信封)>),
+    //   线程之间零共享可变状态;原子计数器只做"领任务号"(无数据写,天然竞争安全)。
+    //   scope 结束后按任务下标归并 ⇒ 与串行逐字节相同。
+    let next = AtomicUsize::new(0);
+    // 共享引用(原子计数器只被借用,不被移动;各线程领取任务号)
+    let next_ref = &next;
+    let mut locals: Vec<Vec<(usize, Json)>> = (0..n_threads).map(|_| Vec::new()).collect();
+    std::thread::scope(|scope| {
+        for local in locals.iter_mut() {
+            scope.spawn(move || loop {
+                let idx = next_ref.fetch_add(1, Ordering::Relaxed);
+                if idx >= requests.len() {
+                    break; // 任务领完了
+                }
+                let envelope = run_request_with(&requests[idx], registry);
+                local.push((idx, envelope)); // 独占槽,无竞争
+            });
+        }
+    });
+    // 归并:按输入下标固定(确定性;与串行逐字节相同)
+    let mut out: Vec<Option<Json>> = (0..requests.len()).map(|_| None).collect();
+    for local in locals {
+        for (idx, envelope) in local {
+            out[idx] = Some(envelope);
+        }
+    }
+    out.into_iter()
+        .enumerate()
+        .map(|(i, s)| s.unwrap_or_else(|| panic!("并行槽 {i} 未填充(内部错误)")))
+        .collect()
+}
+
+/// 跑一批请求(串行基线;与 [`run_requests_parallel`] 逐字节可比)。
+pub fn run_requests_serial(requests: &[Json], registry: &Registry) -> Vec<Json> {
+    requests.iter().map(|r| run_request_with(r, registry)).collect()
 }

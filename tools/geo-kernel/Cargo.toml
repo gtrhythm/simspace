@@ -1,0 +1,28 @@
+# geo-kernel · 几何函数接口库(task-17 P6-L1)—— **共享 crate**
+# SDF 求值器 + CSG 组合 + 等值面网格化(固定查表确定性;零第三方依赖)。
+# ★ 仅 std + simspace-kernel 路径依赖(出处哈希照旧 canonical_hash)。
+[package]
+name = "geo-kernel"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace 几何函数接口 —— SDF 原语/布尔 + marching tetrahedra 等值面(确定性)"
+license = "MIT"
+
+[dependencies]
+simspace-kernel = { path = "../../kernel-rs" }
+
+# 独立 workspace(不进根 workspace;不改任何既有配置)。
+[workspace]
+
+[lib]
+name = "geo_kernel"
+path = "src/lib.rs"
+
+[[bin]]
+name = "geo-kernel"
+path = "src/main.rs"
+
+[[bin]]
+name = "world-render"
+path = "src/bin/world_render.rs"

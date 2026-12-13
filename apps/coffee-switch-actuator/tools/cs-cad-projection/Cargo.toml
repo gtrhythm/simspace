@@ -1,0 +1,15 @@
+[package]
+name = "cs-cad-projection"
+version = "1.0.0"
+edition = "2021"
+description = "P2-coffee · F_cad:从 coffee-switch-actuator 空间定义的 geom_* 属性只读投影制造级几何报告(出处哈希 = kernel canonical.rs 同口径)"
+
+# ★ 独立 workspace(不进 /opt/simspace 工作区 ⇒ 不动工作区清单;依赖方向仍然只有
+#   本工具 → simspace-kernel 一条,内核不知道本工具存在)
+[workspace]
+
+[dependencies]
+simspace-kernel = { path = "../../../../kernel-rs" }
+
+[profile.release]
+opt-level = 3

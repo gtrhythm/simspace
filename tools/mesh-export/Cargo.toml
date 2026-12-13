@@ -1,0 +1,21 @@
+# F_mesh · 3D 网格投影器(P3-mesh · task-11)—— **共享 crate**(Lead 口径:不再建 per-app crate)
+# ★ 仅 std + simspace-kernel 路径依赖(第一方),零第三方(ADR-0040 同族)。
+# ★ 出处哈希直接用内核 canonical_hash(与 G1/task-7 同做法;一律 Rust)。
+[package]
+name = "mesh-export"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace F_mesh —— 从成员 geom_shape/geom_size_*/pose 只读投影 3D 网格(binary STL,mm)"
+license = "MIT"
+
+[dependencies]
+simspace-kernel = { path = "../../kernel-rs" }
+geo-kernel = { path = "../geo-kernel" }
+
+# 独立 workspace:不进 /opt/simspace 根 workspace(不改任何既有配置)。
+[workspace]
+
+[[bin]]
+name = "mesh-export"
+path = "src/main.rs"

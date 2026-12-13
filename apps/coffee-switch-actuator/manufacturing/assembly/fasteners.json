@@ -1,0 +1,317 @@
+{
+  "app": "coffee-switch-actuator",
+  "device_default": {
+    "catalog_fasteners": [
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "leadscrew-t8x2",
+        "kind": "标准件",
+        "material": "45# 钢(表面淬火;螺母铜合金)",
+        "name": "T8×2 梯形丝杠(单头 2 mm 导程)",
+        "source": "2026-11-22 · HTTP 200 · 厂商首页可达;梯形丝杠系列在 THK 站内,具体型号页未逐一核对",
+        "specs": {
+          "length_mm": 300
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "leadscrew-t8x1",
+        "kind": "标准件",
+        "material": "45# 钢(表面淬火;螺母铜合金)",
+        "name": "T8×1 梯形丝杠(单头,自锁最好)",
+        "source": "2026-11-22 · HTTP 200 · 厂商首页可达",
+        "specs": {
+          "length_mm": 300
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "nut-t8-antibacklash",
+        "kind": "嵌件/螺母",
+        "material": "45# 钢(表面淬火;螺母铜合金)",
+        "name": "T8 消隙(防间隙)梯形螺母",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 24,
+          "thread": "Tr8×2(可配 Tr8×1/×4)"
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "screw-m3x10",
+        "kind": "标准件",
+        "material": "A2-70 不锈钢",
+        "name": "十字盘头螺钉 M3×10(不锈钢)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "grade": "A2-70",
+          "length_mm": 10,
+          "material": "304 不锈钢",
+          "thread": "M3×0.5"
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "screw-m2x6",
+        "kind": "标准件",
+        "material": "A2-70 不锈钢",
+        "name": "十字盘头螺钉 M2×6(不锈钢)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 6,
+          "thread": "M2×0.4"
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "screw-m4x12",
+        "kind": "标准件",
+        "material": "A2-70 不锈钢",
+        "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 12,
+          "thread": "M4×0.7"
+        }
+      },
+      {
+        "catalog_file": "parts-mechanics.json",
+        "id": "heatset-insert-m3",
+        "kind": "嵌件/螺母",
+        "material": "A2-70 不锈钢",
+        "name": "M3 热熔螺母(黄铜/不锈钢)",
+        "source": "2026-11-22 · HTTP 200 · 厂商站可达",
+        "specs": {
+          "length_mm": 4,
+          "thread": "M3×0.5"
+        }
+      }
+    ],
+    "note": "目录级外购标准件与整卡扭矩默认档;未按连接声明 ⇒ 不能当连接级紧固件用",
+    "torque_default": {
+      "note": "工程默认档(整卡通用),不是连接级扭矩声明",
+      "source": "manufacturing/process-cards/made-carriage.md",
+      "values": "M3=1.2 · M4=2.8 · M8=20 N·m"
+    }
+  },
+  "edges": [
+    {
+      "child": "ble",
+      "fastener": null,
+      "frame": "flush+z:45",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.125,
+        0.1225,
+        0.1965
+      ],
+      "parent": "machine",
+      "status": "undeclared"
+    },
+    {
+      "child": "bracket",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.115,
+        -0.01,
+        0.195
+      ],
+      "parent": "machine",
+      "status": "undeclared"
+    },
+    {
+      "child": "camera",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.005,
+        -0.175,
+        0.0525
+      ],
+      "parent": "bracket",
+      "status": "undeclared"
+    },
+    {
+      "child": "drive",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.005,
+        -0.0035,
+        0.02
+      ],
+      "parent": "bracket",
+      "status": "undeclared"
+    },
+    {
+      "child": "finger_30",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1115,
+        -0.0395
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "finger_35",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1115,
+        -0.037
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "finger_40",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1115,
+        -0.0345
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "finger_seat",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1115,
+        -0.0195
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "lateral_seat",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        -0.012
+      ],
+      "parent": "finger_seat",
+      "status": "undeclared"
+    },
+    {
+      "child": "lift_cam",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.005,
+        -0.125,
+        -0.03375
+      ],
+      "parent": "bracket",
+      "status": "undeclared"
+    },
+    {
+      "child": "limit_block_1",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1265,
+        -0.0015
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "limit_block_2",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1315,
+        -0.0015
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "limit_block_3",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        -0.1365,
+        -0.0015
+      ],
+      "parent": "drive",
+      "status": "undeclared"
+    },
+    {
+      "child": "motor_mount",
+      "fastener": null,
+      "frame": "mount",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        -0.005,
+        0.119,
+        0.0185
+      ],
+      "parent": "bracket",
+      "status": "undeclared"
+    },
+    {
+      "child": "power",
+      "fastener": null,
+      "frame": "flush+z:0",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.1,
+        0.165
+      ],
+      "parent": "machine",
+      "status": "undeclared"
+    }
+  ],
+  "packing_rule": "declared 必须可核:真源文本同时出现该连接的父子成员与紧固型号;查不到 ⇒ 显式 undeclared(不许编型号/数量/扭矩)。设备级默认档单列,不冒充连接级声明。",
+  "provenance": {
+    "inputs": [
+      {
+        "path": "space/cs-actuator.json",
+        "sha256": "620a0c54f4f3c7eae38d570a581a844b892bfa0f04408e68bc179008c378fd8d"
+      },
+      {
+        "path": "../../artifacts/coffee-switch-actuator/csg-tree.json",
+        "sha256": "7f506e28256ea237af99762abc8589fd60c809cce03bc36506e5e39fcb684ee4"
+      }
+    ],
+    "packer": {
+      "id": "tools.validate.assembly_pack",
+      "version": "1.0"
+    }
+  },
+  "schema": "simspace-fasteners/1.0",
+  "summary": {
+    "declared": 0,
+    "edges_total": 15,
+    "undeclared": 15
+  }
+}

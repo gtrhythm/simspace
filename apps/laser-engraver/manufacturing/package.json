@@ -1,0 +1,3266 @@
+{
+ "schema": "simspace-manufacturing-package/1.0",
+ "app": "laser-engraver",
+ "created": "2026-11-30",
+ "generator": "tools/gen_manufacturing_package.py",
+ "counts": {
+  "bom_rows": 78,
+  "rows": 78,
+  "self_made": 2,
+  "purchased": 76,
+  "stl": 2,
+  "sheets": 0,
+  "self_made_without_geometry": 0
+ },
+ "rows": [
+  {
+   "part_id": "align-ir-light-850nm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 align-ir-light-850nm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "optics",
+   "material": "激光/LED 模块(铝壳 + 二极管,复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "alu-profile-2020",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 alu-profile-2020;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "frame",
+   "material": "6063-T5 铝合金(型材)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "alu-profile-2040",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 alu-profile-2040;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "frame",
+   "material": "6063-T5 铝合金(型材)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "alu-profile-4040",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 alu-profile-4040;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "frame",
+   "material": "6063-T5 铝合金(型材)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "alu-profile-4080",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 alu-profile-4080;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "frame",
+   "material": "6063-T5 铝合金(型材)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "assist-air-pump",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 assist-air-pump;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cooling_exhaust",
+   "material": "钣金/ABS + 铜管(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "assist-nozzle-8mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 assist-nozzle-8mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cooling_exhaust",
+   "material": "铜 / 304 不锈钢",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "ballscrew-sfu1605",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 ballscrew-sfu1605;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "lead_screw",
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "process": "车削/滚轧(按厂商规格)",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "belt-gt2-6mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 belt-gt2-6mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "belt_drive",
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "belt-gt3-9mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 belt-gt3-9mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "belt_drive",
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "belt-htd3m-15mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 belt-htd3m-15mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "belt_drive",
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "cam-flir-blackfly-s-bfsu3-51s5m",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 cam-flir-blackfly-s-bfsu3-51s5m;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "camera",
+   "material": "光学玻璃 + 铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "cam-openmv-h7-r2",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 cam-openmv-h7-r2;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "camera",
+   "material": "光学玻璃 + 铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "cam-ov2640-usb",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 cam-ov2640-usb;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "camera",
+   "material": "光学玻璃 + 铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "cam-ov9281-global-shutter",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 cam-ov9281-global-shutter;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "camera",
+   "material": "光学玻璃 + 铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "camera-lens-12mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 camera-lens-12mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "optics",
+   "material": "光学玻璃/铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "chiller-water-2l",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 chiller-water-2l;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cooling_exhaust",
+   "material": "钣金/ABS + 铜管(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "drv-a4988",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 drv-a4988;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "driver",
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "drv-drv8825",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 drv-drv8825;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "driver",
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "drv-mp6603",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 drv-mp6603;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "driver",
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "drv-tb6600",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 drv-tb6600;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "driver",
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "drv-tb67s579ftg",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 drv-tb67s579ftg;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "driver",
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "exhaust-fume-extractor",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 exhaust-fume-extractor;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cooling_exhaust",
+   "material": "钣金 + 风机(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "exhaust-hose-100mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 exhaust-hose-100mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cooling_exhaust",
+   "material": "PVC 螺旋钢丝 / 铝箔 / PU",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Guline 官方站(工业软管产品目录),https://www.guline.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Guline 官方站(工业软管产品目录),https://www.guline.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Guline 官方站(工业软管产品目录),https://www.guline.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Guline 官方站(工业软管产品目录),https://www.guline.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fastener-heatinsert-m3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fastener-heatinsert-m3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fastener-lhx-m3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fastener-lhx-m3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fastener-shcs-m4x20",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fastener-shcs-m4x20;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fastener-tnut-m5",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fastener-tnut-m5;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fw-fluidnc",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fw-fluidnc;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "软件工件(无实体材料)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);FluidNC 官方仓库,https://github.com/bdring/FluidNC(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "FluidNC 官方仓库,https://github.com/bdring/FluidNC(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "FluidNC 官方仓库,https://github.com/bdring/FluidNC(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "FluidNC 官方仓库,https://github.com/bdring/FluidNC(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fw-grbl-v1.1",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fw-grbl-v1.1;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "软件工件(无实体材料)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fw-grblhal",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fw-grblhal;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "软件工件(无实体材料)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "fw-smoothieware-v3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 fw-smoothieware-v3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "软件工件(无实体材料)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "laser-alignment-crosshair-650nm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 laser-alignment-crosshair-650nm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "optics",
+   "material": "激光二极管模块(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "laser-co2-industrial-48s",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 laser-co2-industrial-48s;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "laser_module",
+   "material": "CO2 激光玻璃管",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "laser-co2-tube-40w",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 laser-co2-tube-40w;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "laser_module",
+   "material": "CO2 激光玻璃管",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "laser-diode-808nm-1w",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 laser-diode-808nm-1w;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "laser_module",
+   "material": "铝壳 + 激光二极管(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "laser-dpss-355nm-5w",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 laser-dpss-355nm-5w;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "laser_module",
+   "material": "激光晶体 + 金属壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "laser-fiber-1064nm-20w",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 laser-fiber-1064nm-20w;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "laser_module",
+   "material": "激光晶体 + 金属壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "leadscrew-t8-4start",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 leadscrew-t8-4start;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "lead_screw",
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "process": "车削/滚轧(按厂商规格)",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "leadscrew-t8-single",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 leadscrew-t8-single;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "lead_screw",
+   "material": "45# 钢(表面淬火;螺母铜合金)",
+   "process": "车削/滚轧(按厂商规格)",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "lens-aspheric-f80",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 lens-aspheric-f80;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "optics",
+   "material": "光学玻璃/铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "lens-focusing-f1064-f4",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 lens-focusing-f1064-f4;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "optics",
+   "material": "光学玻璃/铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "lens-quartz-fused-silica",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 lens-quartz-fused-silica;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "optics",
+   "material": "光学玻璃/铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "linear-bearing-lm8uu",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 linear-bearing-lm8uu;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "linear_motion",
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "linear-rail-hgr20",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 linear-rail-hgr20;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "linear_motion",
+   "material": "45# 钢导轨 + 铝滑块(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "linear-rail-mgn12h",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 linear-rail-mgn12h;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "linear_motion",
+   "material": "45# 钢导轨 + 铝滑块(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mat-acrylic-pmma",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mat-acrylic-pmma;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "聚甲基丙烯酸甲酯(PMMA)",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mat-anodized-aluminum",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mat-anodized-aluminum;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "6061-T6 铝合金(阳极氧化膜)",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mat-basswood-panel",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mat-basswood-panel;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "椴木(Basswood)",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mat-birch-plywood",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mat-birch-plywood;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "桦木(Betula)胶合板,酚醛胶",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);UPM 官方站(桦木胶合板产品线),https://www.upm.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "UPM 官方站(桦木胶合板产品线),https://www.upm.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "UPM 官方站(桦木胶合板产品线),https://www.upm.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "UPM 官方站(桦木胶合板产品线),https://www.upm.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mat-carbonfiber-epoxy",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mat-carbonfiber-epoxy;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "PA-CF(碳纤增强尼龙)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mat-mdf",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mat-mdf;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "中密度纤维板(MDF)",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);UPM 官方站(MDF 产品线),https://www.upm.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "UPM 官方站(MDF 产品线),https://www.upm.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "UPM 官方站(MDF 产品线),https://www.upm.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "UPM 官方站(MDF 产品线),https://www.upm.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mcu-arduino-uno-r3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mcu-arduino-uno-r3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mcu-esp32-devkitc-v4",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mcu-esp32-devkitc-v4;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mcu-raspberry-pi-pico",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mcu-raspberry-pi-pico;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "nut-antibacklash-t8",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 nut-antibacklash-t8;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "lead_screw",
+   "material": "黄铜 / 合金钢(带弹片或弹簧预压)",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "proj-dlp-lightcrafter-4500",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 proj-dlp-lightcrafter-4500;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "projector",
+   "material": "DMD + 光机(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "proj-dlp4500-dmd",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 proj-dlp4500-dmd;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "projector",
+   "material": "DMD + 光机(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "proj-laser-grid-650nm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 proj-laser-grid-650nm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "projector",
+   "material": "激光/LED 模块(铝壳 + 二极管,复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "proj-uv-led-405nm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 proj-uv-led-405nm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "projector",
+   "material": "激光/LED 模块(铝壳 + 二极管,复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "pulley-gt2-16t",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 pulley-gt2-16t;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "belt_drive",
+   "material": "铝轮 + 轴承(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "pulley-gt2-20t",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 pulley-gt2-20t;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "belt_drive",
+   "material": "铝轮 + 轴承(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "shield-cnc-v3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shield-cnc-v3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "controller",
+   "material": "扩展板(FR-4 PCB)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "smoke-detector",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 smoke-detector;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cooling_exhaust",
+   "material": "ABS 外壳 + 传感元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "stepper-28byj48",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 stepper-28byj48;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "stepper",
+   "material": "铁壳 + 铜绕组(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "stepper-nema14-3526",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 stepper-nema14-3526;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "stepper",
+   "material": "铁壳 + 铜绕组(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "stepper-nema17-4238",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 stepper-nema17-4238;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "stepper",
+   "material": "铁壳 + 铜绕组(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "stepper-nema17-4248",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 stepper-nema17-4248;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "stepper",
+   "material": "铁壳 + 铜绕组(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "target-apriltag-36h11",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 target-apriltag-36h11;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "calibration_target",
+   "material": "打印纸/亚光纸(标记靶,打印)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "target-aruco-100x100",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 target-aruco-100x100;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "calibration_target",
+   "material": "打印纸/亚光纸(标记靶,打印)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "target-chessboard-a3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 target-chessboard-a3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "calibration_target",
+   "material": "FR-4 PCB + 元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "target-cnc-aluminum-plate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 target-cnc-aluminum-plate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "calibration_target",
+   "material": "打印纸/亚光纸(标记靶,打印)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wh-clamp-toggle",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wh-clamp-toggle;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "workholding",
+   "material": "6061-T6 铝合金 + 橡胶密封(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wh-honeycomb-bed",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wh-honeycomb-bed;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "workholding",
+   "material": "6061-T6 铝合金 + 橡胶密封(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wh-spoilboard-mdf",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wh-spoilboard-mdf;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "workholding",
+   "material": "FR-4 PCB + 元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wh-vacuum-table",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wh-vacuum-table;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "workholding",
+   "material": "6061-T6 铝合金 + 橡胶密封(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别(访问 2026-11-14)"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别(访问 2026-11-14)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别(访问 2026-11-14)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别(访问 2026-11-14)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "x_nut_seat",
+   "member_id": "x_nut_seat",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[x_nut_seat].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "linear_motion",
+   "material": "6061-T6(车削)+H8 攻丝孔",
+   "process": "车削 + 攻丝",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 8.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.022,
+    "class": "H8",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅8 H8(孔);配合 x_screw_in_x_nut",
+    "fit_id": "x_screw_in_x_nut"
+   },
+   "source_geometry": {
+    "path": "artifacts/laser-engraver/exact-mesh/x_nut_seat.stl",
+    "sha256": "sha256:b29244aaec7f6e801383f9f4f02260a7ebcf4831614a4d519faff1f7f7d58a68",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/x_nut_seat.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.33
+   },
+   "process_card": "manufacturing/process-cards/x_nut_seat.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "M9 实体化:规格来自 catalog/fits.json 配合声明(真源)(访问 2026-12-01)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "M9 实体化:规格来自 catalog/fits.json 配合声明(真源)(访问 2026-12-01)",
+    "geometry_sha256": "sha256:b29244aaec7f6e801383f9f4f02260a7ebcf4831614a4d519faff1f7f7d58a68",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "z_nut_seat",
+   "member_id": "z_nut_seat",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[z_nut_seat].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "linear_motion",
+   "material": "6061-T6(车削)+H8 攻丝孔",
+   "process": "车削 + 攻丝",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 8.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.022,
+    "class": "H8",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅8 H8(孔);配合 z_screw_in_z_nut_seat",
+    "fit_id": "z_screw_in_z_nut_seat"
+   },
+   "source_geometry": {
+    "path": "artifacts/laser-engraver/exact-mesh/z_nut_seat.stl",
+    "sha256": "sha256:b29244aaec7f6e801383f9f4f02260a7ebcf4831614a4d519faff1f7f7d58a68",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/z_nut_seat.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.33
+   },
+   "process_card": "manufacturing/process-cards/z_nut_seat.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "M9 实体化:规格来自 catalog/fits.json 配合声明(真源)(访问 2026-12-01)",
+   "trust_source": {
+    "bom": "artifacts/laser-engraver/bom.json(part_id 主键)",
+    "manufacturing_source": "M9 实体化:规格来自 catalog/fits.json 配合声明(真源)(访问 2026-12-01)",
+    "geometry_sha256": "sha256:b29244aaec7f6e801383f9f4f02260a7ebcf4831614a4d519faff1f7f7d58a68",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  }
+ ],
+ "fidelity": {
+  "model_level": "L1",
+  "model_level_reason": "空间里的齿轮/丝杠是**圆柱**(geometry.shape=cylinder)⇒ 齿形与啮合现象**不可见**;真齿廓只存在于 artifacts/gear-design-A(L2 产物),不参与运行期仿真",
+  "coverage": {
+   "transmission_ratio": "L1+",
+   "center_distance": "L1+",
+   "axis_geometry": "L1+",
+   "toolpath": "L1+",
+   "kerf_effect": "L1+(作为参数假定)",
+   "root_interference": "L2+",
+   "tooth_contact_stress": "L2+(近似)/L3+(结果)",
+   "manufacturability_of_gear": "L2+",
+   "backlash": "L4+"
+  },
+  "assumptions": [
+   "root_interference_ok(根切/干涉)与 manufacturability_of_gear_ok(齿轮制造可行性):在 L1 运行期模型中**不可判**(L1 齿轮是圆柱);已在 L2 产物 artifacts/gear-design-A 中检出两条缺陷(D1 根切 z=12<z_min 17.10;D2 齿根圆 7.6mm<轴 ⌀8 ⇒ 造不出来)",
+   "tooth_contact_stress:L2 为包络近似,L3 未建模",
+   "backlash(齿侧间隙对传动的影响):L4 未建模(公差带仅覆盖配合件,见 tools/validate/fit_chain.py)"
+  ],
+  "criteria_requirements": {
+   "root_interference_ok": {
+    "requires_level": "L2",
+    "reason": "根切/干涉只在真齿廓几何下可见;L1 的齿轮是圆柱 ⇒ **不可判**(不是通过)",
+    "available_at": "gear-design-A(L2 产物,非运行期判据)"
+   },
+   "manufacturability_of_gear_ok": {
+    "requires_level": "L2",
+    "reason": "齿根圆 vs 轴径的制造可行性需真齿廓;L1 不可见",
+    "available_at": "gear-design-A(L2 产物)"
+   }
+  },
+  "note": "★ 粒度=**现象集合**(不是精度):本级**不可判**的现象已列在 assumptions 里,它们**不算通过**,只算未覆盖;跨级一致性由 tools/validate/fidelity_levels.py 检查"
+ }
+}

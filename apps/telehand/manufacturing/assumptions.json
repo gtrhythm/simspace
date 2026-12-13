@@ -1,0 +1,62 @@
+{
+ "format": "simspace-delivery-assumptions/1.0",
+ "app": "telehand",
+ "note": "本台账登记**结论所依赖的建模假定** ⇒ 交付报告里的「成立」= **在这些前提下成立**，不是无条件的成立。★ 每条都要带出处；方向未知的**必须**给出兜办法（实测/验收项）。",
+ "direction_legend": {
+  "optimistic": "算出的结论**偏乐观**（真机更差）⇒ 制造方加安全系数即可兜住",
+  "conservative": "算出的结论**偏保守**（真机更好）⇒ 安全侧",
+  "unknown": "★ **方向未知** ⇒ **不能靠安全系数兜** ⇒ 必须实测或加验收项"
+ },
+ "assumptions": [
+  {
+   "id": "A-1",
+   "assumption": "**齿侧间隙对回差的影响未建模**",
+   "value": "公差带仅覆盖配合件；装配间隙链未叠加",
+   "source": "`apps/telehand/catalog/fidelity.json` `known_uncovered`；L-4 未建模",
+   "affects": [
+    "backlash_ok"
+   ],
+   "direction": "optimistic",
+   "direction_note": "真实装配的间隙叠加 ⇒ **实际回差大于**给定参数 ⇒ 回差判定偏乐观",
+   "action": "回差按**公差链叠加上限**加系数"
+  },
+  {
+   "id": "A-2",
+   "assumption": "**真实接触力学未建模**（gear_contact / pad_contact）",
+   "value": "L1 接触为刚性接触",
+   "source": "`apps/telehand/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "接触力相关判据"
+   ],
+   "direction": "unknown",
+   "direction_note": "接触刚度/摩擦未建模 ⇒ 接触力与温升**方向判不出来**",
+   "action": "★ **验收加「接触温升」实测项**，或做 L3 接触级仿真"
+  },
+  {
+   "id": "A-3",
+   "assumption": "绳路弯曲摩擦是**静态标定**系数（动态/热耦合未建模）",
+   "value": "静态标定",
+   "source": "`apps/telehand/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "arm_bend_loss_run",
+    "motor_run"
+   ],
+   "direction": "optimistic",
+   "direction_note": "热态摩擦**大于**静态标定值 ⇒ 实际出力更小",
+   "action": "出力按**热态**折算（连续握持场景）"
+  },
+  {
+   "id": "A-4",
+   "assumption": "**公差/装配叠加链未建模**",
+   "value": "仅模型给定的回差参数",
+   "source": "`apps/telehand/catalog/fidelity.json` `known_uncovered`",
+   "affects": [
+    "backlash_ok",
+    "装配相关判据"
+   ],
+   "direction": "optimistic",
+   "direction_note": "实际装配误差叠加 ⇒ 各判据**只覆盖给定参数**，不覆盖装配后的分布",
+   "action": "按**公差带**做抽样验收（不是只测标称件）"
+  }
+ ]
+}

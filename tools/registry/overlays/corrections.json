@@ -1,0 +1,1282 @@
+{
+ "laser-engraver": [
+  {
+   "member_id": "frame",
+   "target": "gcode",
+   "from": "yes/toolpath-actor",
+   "to": "no/represented-by-other-member"
+  },
+  {
+   "member_id": "bench",
+   "target": "gcode",
+   "from": "yes/toolpath-actor",
+   "to": "no/represented-by-other-member"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from": "yes/toolpath-actor",
+   "to": "no/represented-by-other-member"
+  },
+  {
+   "member_id": "projector",
+   "target": "gcode",
+   "from": "yes/toolpath-actor",
+   "to": "no/represented-by-other-member"
+  },
+  {
+   "member_id": "cal_target",
+   "target": "gcode",
+   "from": "yes/toolpath-actor",
+   "to": "no/represented-by-other-member"
+  },
+  {
+   "member_id": "workpiece",
+   "target": "gcode",
+   "from": "yes/toolpath-actor",
+   "to": "no/represented-by-other-member"
+  },
+  {
+   "member_id": "axis_x",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "axis_y",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "axis_z",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "axis_a",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "frame",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "bench",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "head",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "projector",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cal_target",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "workpiece",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  }
+ ],
+ "telehand": [
+  {
+   "member_id": "scenario_cond",
+   "target": "cad-bom",
+   "from": "yes/target-applicable",
+   "to": "no/not-a-geometric-entity"
+  },
+  {
+   "member_id": "hand_finger_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_thumb",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_index",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_middle",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_ring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_pinky",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_1",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_2",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_3",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_4",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_5",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_1",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_2",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_3",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_4",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_1",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_1",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_2",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_2",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_3",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_3",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_4",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_4",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_5",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_5",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "clutch",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "assist_spring",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "assist_motor",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "object",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera_wrist",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera_palm",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "scenario_cond",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_thumb",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_index",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_middle",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_ring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "hand_finger_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "glove_link_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "master_shaft_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "encoder_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "cable_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_motor_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_spool_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_link_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "remote_finger_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "pad_pinky",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_1",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_2",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_3",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_4",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_seg_5",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_1",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_2",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_3",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_joint_4",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_1",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_1",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_2",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_2",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_3",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_3",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_4",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_4",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_guide_5",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "arm_tensioner_5",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "clutch",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "assist_spring",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "assist_motor",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "object",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera_wrist",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera_palm",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  }
+ ],
+ "coffee-switch-actuator": [
+  {
+   "member_id": "drive",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "machine",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "ble",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "power",
+   "target": "cad-dxf",
+   "from": "yes/has-geometric-source",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "drive",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "machine",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "bracket",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "ble",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "power",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  }
+ ],
+ "lab-thermal": [
+  {
+   "member_id": "rack_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "rack_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "power_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "power_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "fan_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "fan_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "exhaust_fan_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "exhaust_fan_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "heater_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "heater_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "chiller_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "chiller_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_01",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_01",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_02",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_02",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_02",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_02",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_03",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_03",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_03",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_03",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_04",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "dev_04",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_04",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "sensor_04",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from": "no/target-not-applicable",
+   "to": "no/target-not-applicable"
+  }
+ ]
+}

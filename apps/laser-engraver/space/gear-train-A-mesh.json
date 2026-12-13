@@ -1,0 +1,610 @@
+{
+ "members": [
+  {
+   "id": "gear1",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "gear",
+    "drive"
+   ],
+   "vars": {
+    "theta": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(驱动设定:恒速 ω1=10 rad/s,小轮转矩 2.0 N·m)"
+     }
+    },
+    "mesh_phase": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "contact_s": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "contact_x": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "contact_y": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "normal_force": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "rho_prime": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "p_max": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "eps_alpha": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "contact_stiffness": {
+     "dim": "N/m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    },
+    "theta_used": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "gear1",
+       "gear2"
+      ],
+      "id": "gear_pair"
+     }
+    }
+   },
+   "attrs": {
+    "z": {
+     "dim": null,
+     "value": 17.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "module": {
+     "dim": "m",
+     "value": 0.002,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "pressure_angle": {
+     "dim": null,
+     "value": 0.3490658503988659,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "profile_shift": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "face_width": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "young_modulus": {
+     "dim": "Pa",
+     "value": 205000000000.0,
+     "source": {
+      "id": "materials.steel-S45C",
+      "version": "1.0(模型设定;E=205 GPa,ν=0.30)"
+     }
+    },
+    "poisson": {
+     "dim": null,
+     "value": 0.3,
+     "source": {
+      "id": "materials.steel-S45C",
+      "version": "1.0(模型设定;E=205 GPa,ν=0.30)"
+     }
+    },
+    "drive_torque": {
+     "dim": null,
+     "value": 2.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(驱动设定:恒速 ω1=10 rad/s,小轮转矩 2.0 N·m)"
+     }
+    },
+    "omega": {
+     "dim": null,
+     "value": 10.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(驱动设定:恒速 ω1=10 rad/s,ω2=−ω1·z1/z2,小轮转矩 2.0 N·m)"
+     }
+    }
+   }
+  },
+  {
+   "id": "gear2",
+   "pose": {
+    "position": [
+     0.06,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "gear",
+    "driven"
+   ],
+   "vars": {
+    "theta": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(驱动设定:恒速 ω1=10 rad/s,小轮转矩 2.0 N·m)"
+     }
+    }
+   },
+   "attrs": {
+    "z": {
+     "dim": null,
+     "value": 43.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "module": {
+     "dim": "m",
+     "value": 0.002,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "pressure_angle": {
+     "dim": null,
+     "value": 0.3490658503988659,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "profile_shift": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "face_width": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(规格 docs/design/model-library/gear-mesh.md)"
+     }
+    },
+    "young_modulus": {
+     "dim": "Pa",
+     "value": 205000000000.0,
+     "source": {
+      "id": "materials.steel-S45C",
+      "version": "1.0(模型设定;E=205 GPa,ν=0.30)"
+     }
+    },
+    "poisson": {
+     "dim": null,
+     "value": 0.3,
+     "source": {
+      "id": "materials.steel-S45C",
+      "version": "1.0(模型设定;E=205 GPa,ν=0.30)"
+     }
+    },
+    "drive_torque": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(驱动设定:恒速 ω1=10 rad/s,小轮转矩 2.0 N·m)"
+     }
+    },
+    "omega": {
+     "dim": null,
+     "value": -3.953488372093023,
+     "source": {
+      "id": "models.gear-mesh",
+      "version": "1.0(驱动设定:恒速 ω1=10 rad/s,ω2=−ω1·z1/z2,小轮转矩 2.0 N·m)"
+     }
+    }
+   }
+  }
+ ],
+ "functions": [
+  {
+   "id": "rotary_drive",
+   "impl": {
+    "id": "gear.rotary_drive",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "member",
+    "predicate": {
+     "op": "in_group",
+     "group": "gear"
+    }
+   },
+   "reads": [
+    {
+     "name": "theta",
+     "mode": "member"
+    },
+    {
+     "name": "omega",
+     "mode": "member"
+    }
+   ],
+   "writes": [
+    {
+     "name": "theta",
+     "mode": "member"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
+  },
+  {
+   "id": "mesh_contact",
+   "impl": {
+    "id": "gear.mesh_contact",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "pair_role",
+      "mode": "pair"
+     },
+     "value": "gear_mesh"
+    }
+   },
+   "reads": [
+    {
+     "name": "theta",
+     "mode": "member"
+    },
+    {
+     "name": "z",
+     "mode": "member"
+    },
+    {
+     "name": "module",
+     "mode": "member"
+    },
+    {
+     "name": "pressure_angle",
+     "mode": "member"
+    },
+    {
+     "name": "profile_shift",
+     "mode": "member"
+    },
+    {
+     "name": "face_width",
+     "mode": "member"
+    },
+    {
+     "name": "young_modulus",
+     "mode": "member"
+    },
+    {
+     "name": "poisson",
+     "mode": "member"
+    },
+    {
+     "name": "drive_torque",
+     "mode": "member"
+    },
+    {
+     "name": "theta_used",
+     "mode": "pair"
+    },
+    {
+     "name": "pair_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "mesh_phase",
+     "mode": "pair"
+    },
+    {
+     "name": "contact_s",
+     "mode": "pair"
+    },
+    {
+     "name": "contact_x",
+     "mode": "pair"
+    },
+    {
+     "name": "contact_y",
+     "mode": "pair"
+    },
+    {
+     "name": "normal_force",
+     "mode": "pair"
+    },
+    {
+     "name": "rho_prime",
+     "mode": "pair"
+    },
+    {
+     "name": "p_max",
+     "mode": "pair"
+    },
+    {
+     "name": "eps_alpha",
+     "mode": "pair"
+    },
+    {
+     "name": "contact_stiffness",
+     "mode": "pair"
+    },
+    {
+     "name": "theta_used",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
+  }
+ ],
+ "attributes": [
+  {
+   "name": "pair_role",
+   "owner": {
+    "pair": [
+     "gear1",
+     "gear2"
+    ],
+    "id": "gear_pair"
+   },
+   "dim": null,
+   "value": "gear_mesh",
+   "source": {
+    "id": "models.gear-mesh",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "pressure_limit_proxy",
+   "owner": {
+    "pair": [
+     "gear1",
+     "gear2"
+    ],
+    "id": "gear_pair"
+   },
+   "dim": "Pa",
+   "value": 690000000.0,
+   "source": {
+    "id": "khk.gear-materials.table-9-1",
+    "version": "S45C 抗拉强度下限 690 N/mm²(代理上限;≠接触安全)"
+   }
+  },
+  {
+   "name": "contact_stiffness_supported",
+   "owner": {
+    "pair": [
+     "gear1",
+     "gear2"
+    ],
+    "id": "gear_pair"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "models.gear-mesh",
+    "version": "1.0(接口未接;contact_stiffness 恒 0,不可消费)"
+   }
+  },
+  {
+   "name": "model_note",
+   "owner": {
+    "pair": [
+     "gear1",
+     "gear2"
+    ],
+    "id": "gear_pair"
+   },
+   "dim": null,
+   "value": "P2 组合件:单级直齿轮外啮合;规格=docs/design/model-library/gear-mesh.md;不改 gear-train-A.json(制造包在引用);SI 单位;rad/N·m 无量纲词(dim=null,注明单位)",
+   "source": {
+    "id": "models.gear-mesh",
+    "version": "1.0"
+   }
+  }
+ ],
+ "criteria": [
+  {
+   "id": "mesh_ok",
+   "impl": {
+    "id": "gear.mesh_ok",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "eps_alpha",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 1.0,
+     "dim": null
+    },
+    "_note": "接触比 ε_α ≥ 1(KHK §3.3;表 3.1 引 JIS B 1701-2:1999)"
+   }
+  },
+  {
+   "id": "contact_pressure_ok",
+   "impl": {
+    "id": "gear.contact_pressure_ok",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "p_max",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 690000000.0,
+     "dim": "Pa"
+    },
+    "_note": "代理上限 = S45C 抗拉强度下限 690 N/mm²(KHK Gear Materials 表 9.1);只说明未超抗拉强度量级,≠接触安全"
+   }
+  }
+ ],
+ "settings": {
+  "frame": {
+   "name": "gear_mesh_lab",
+   "units": {
+    "length": "m"
+   }
+  },
+  "env_assumptions": [
+   {
+    "id": "inertial"
+   }
+  ],
+  "step_requests": [
+   {
+    "from": 0.0,
+    "to": 2.0,
+    "max_step": 0.001,
+    "reason": "啮合相位与接触压力要细步长(齿距角周期 0.0368 s)"
+   }
+  ],
+  "budget": {
+   "max_steps": 100000,
+   "max_substeps": 10000000
+  },
+  "record_policy": {
+   "mode": "full",
+   "block_size": 16
+  },
+  "read_ledger": {
+   "max_entries": 32
+  },
+  "seed": 20261208,
+  "parallel": {
+   "units": 1
+  }
+ }
+}

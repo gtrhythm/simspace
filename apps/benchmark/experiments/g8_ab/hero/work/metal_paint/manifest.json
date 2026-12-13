@@ -1,0 +1,755 @@
+{
+  "format": "cprime-frames/1.1",
+  "assets": [],
+  "renderer": {
+    "name": "cprime",
+    "version": "1.0",
+    "seed": 0,
+    "note": "单线程 · 定点像素判定 · 先写者胜 · 逐字节可复现",
+    "track": "evidence",
+    "deterministic": "byte-reproducible",
+    "deterministic_claim": "同样的空间定义 + 视觉映射表 + 交接面 + 旋钮 ⇒ 逐字节相同(无时间、无随机、无并发顺序依赖)",
+    "mode": "deterministic",
+    "capabilities": {
+      "shading": [
+        "flat",
+        "lambert",
+        "pbr"
+      ],
+      "color_management": [
+        "none",
+        "srgb"
+      ],
+      "brdf_energy": [
+        "legacy",
+        "split"
+      ],
+      "aa": [
+        "none",
+        "ssaa2"
+      ],
+      "tone_mapping": [
+        "none",
+        "reinhard",
+        "aces"
+      ],
+      "shadows": true,
+      "ssao": true,
+      "detail_maps": true,
+      "geometry": [
+        "box",
+        "prism",
+        "cylinder",
+        "mesh"
+      ],
+      "asset_formats": [
+        "simspace-mesh/1.0",
+        "simspace-tex/1.0",
+        "simspace-env/1.0",
+        "radiance-hdr",
+        "gltf-2.0"
+      ],
+      "gi": false,
+      "displacement": false,
+      "post": []
+    }
+  },
+  "camera": {
+    "member_id": "camera",
+    "resolution_x_px": 1600,
+    "resolution_y_px": 1200,
+    "pixel_size_um": 2.2,
+    "lens_focal_len_m": 0.012,
+    "extrinsic": {
+      "eye": [
+        3.453678947284191,
+        -2.8250052632421245,
+        1.725942105178928
+      ],
+      "target": [
+        0.15367894728419115,
+        0.17499473675787539,
+        -0.004057894821071967
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "provenance": {
+    "space_id": "le-engraver",
+    "definition_hash": "fnv1a64:fada12ff360b0977",
+    "variant": "",
+    "overrides": [],
+    "parallelism_cost": "逐帧全局计算 ⇒ 并行度 = 1",
+    "occlusion": "z 缓冲(几何仍是盒近似);被完全遮挡的件该帧不可观测 ⇒ 进未覆盖槽",
+    "mask_index_convention": "掩码每像素 u16 = 装配件序号;0 = 背景;序号 = manifest.parts 数组下标 + 1;见 parts[].mask_id",
+    "parts_without_dynamics": [
+      "bed",
+      "bench",
+      "cal_target",
+      "camera",
+      "column_left",
+      "column_right",
+      "projector",
+      "rotary_table",
+      "studio_floor",
+      "workpiece",
+      "x_beam",
+      "x_rail_a",
+      "x_rail_b",
+      "x_screw",
+      "y_rail_left",
+      "y_rail_right",
+      "y_screw",
+      "z_mast"
+    ],
+    "state_source": "帧交接面(FHC-1)· 1 帧 · 渲染器**不跑内核**(位姿/相机全部来自交接面)",
+    "pixel_scale_m": 0.0008769946946501127,
+    "resolution_override": "基准 320x240 ⇒ 覆盖 camera 成员的 resolution_x_px/y_px(只改观测,不改物理结论)",
+    "parts_not_drawn": [
+      "cal_target",
+      "camera",
+      "laser_head",
+      "projector",
+      "studio_floor",
+      "x_beam",
+      "x_rail_a",
+      "x_rail_b",
+      "x_screw",
+      "y_rail_left",
+      "y_rail_right",
+      "y_screw",
+      "z_carriage",
+      "z_mast"
+    ],
+    "declarations_consumed": [
+      "空间定义:11 个成员",
+      "几何属性:11 个成员的 geom_shape / geom_size_x / geom_size_y / geom_size_z",
+      "相机内参(成员 camera):resolution_x_px=1600 / resolution_y_px=1200 / pixel_size_um=2.2 / lens_focal_len=0.012",
+      "视觉映射表:20 条装配件条目;角色 decorative/motion/sensing/structure/support/target",
+      "装配件级覆盖:0 项",
+      "属性覆盖:0 项已应用(逐项见 overrides)",
+      "未画(own_part=false 而跳过):2 件",
+      "外部参数:相机外参(eye/target/up)由命令行或确定性自动取景给定"
+    ],
+    "details": "101 条(视觉细节层 · 只影响观测 · 像素归属宿主件)",
+    "geometry": "box",
+    "cylinder_size": "diameter",
+    "cylinder_size_convention": "成员级圆柱的 geom_size_x 解释为**diameter**(真源未声明 ⇒ 观测侧约定;换约定会改画面)"
+  },
+  "parts": [
+    {
+      "part_id": "bed",
+      "member_id": "frame",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.32,
+        0.32,
+        0.02
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.01
+      ],
+      "mask_id": 1,
+      "visible_pixels": 12728,
+      "visible_pixels_by_frame": [
+        12728
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bench",
+      "member_id": "bench",
+      "role": "support",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.9,
+        0.7,
+        0.72
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        -0.36
+      ],
+      "mask_id": 2,
+      "visible_pixels": 16324,
+      "visible_pixels_by_frame": [
+        16324
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "cal_target",
+      "member_id": "cal_target",
+      "role": "target",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.05,
+        0.05,
+        0.005
+      ],
+      "offset": [
+        0.065,
+        0.28,
+        0.0225
+      ],
+      "mask_id": 3,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "camera",
+      "member_id": "camera",
+      "role": "sensing",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.04,
+        0.06,
+        0.06
+      ],
+      "offset": [
+        0.23,
+        0.16,
+        0.2
+      ],
+      "mask_id": 4,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "column_left",
+      "member_id": "frame",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.04,
+        0.32,
+        0.33
+      ],
+      "offset": [
+        0.02,
+        0.16,
+        0.185
+      ],
+      "mask_id": 5,
+      "visible_pixels": 3834,
+      "visible_pixels_by_frame": [
+        3834
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "column_right",
+      "member_id": "frame",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.04,
+        0.32,
+        0.33
+      ],
+      "offset": [
+        0.3,
+        0.16,
+        0.185
+      ],
+      "mask_id": 6,
+      "visible_pixels": 36928,
+      "visible_pixels_by_frame": [
+        36928
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "laser_head",
+      "member_id": "head",
+      "role": "motion",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.15
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.22499999999999998
+      ],
+      "mask_id": 7,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": [
+        {
+          "driver": {
+            "owner": "axis_x+head",
+            "owner_kind": "pair",
+            "target_id": "head_x",
+            "name": "pos_act"
+          },
+          "along": "x",
+          "scale": 1.0,
+          "reference": 0.1,
+          "note": "激光头沿 X 的**实际位置**(pos_act = 驱动位置 − 机械误差,米)。参考值 0.1 m = 该轴行程中点(绘制位置对应的状态值)⇒ 平移量 =(pos_act − 0.1)·1.0。"
+        },
+        {
+          "driver": {
+            "owner": "axis_y+head",
+            "owner_kind": "pair",
+            "target_id": "head_y",
+            "name": "pos_act"
+          },
+          "along": "y",
+          "scale": 1.0,
+          "reference": 0.1,
+          "note": "激光头沿 Y 的实际位置(米);参考值 0.1 m = 该轴行程中点。"
+        },
+        {
+          "driver": {
+            "owner": "axis_z+head",
+            "owner_kind": "pair",
+            "target_id": "head_z",
+            "name": "pos_act"
+          },
+          "along": "z",
+          "scale": 1.0,
+          "reference": 0.007,
+          "note": "激光头沿 Z 的实际位置(米);参考值 0.007 m = Z 行程(0.1 m)中点。"
+        }
+      ]
+    },
+    {
+      "part_id": "projector",
+      "member_id": "projector",
+      "role": "sensing",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.05,
+        0.05,
+        0.1
+      ],
+      "offset": [
+        0.16,
+        0.255,
+        0.08000000000000002
+      ],
+      "mask_id": 8,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "rotary_table",
+      "member_id": "axis_a",
+      "role": "motion",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.15,
+        0.15,
+        0.03
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.035
+      ],
+      "mask_id": 9,
+      "visible_pixels": 2576,
+      "visible_pixels_by_frame": [
+        2576
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "studio_floor",
+      "member_id": "(装饰件)",
+      "role": "decorative",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        3.0,
+        3.0,
+        0.02
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        -0.01
+      ],
+      "mask_id": 10,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "workpiece",
+      "member_id": "workpiece",
+      "role": "target",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.24,
+        0.16,
+        0.003
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.051500000000000004
+      ],
+      "mask_id": 11,
+      "visible_pixels": 4410,
+      "visible_pixels_by_frame": [
+        4410
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "x_beam",
+      "member_id": "frame",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.24,
+        0.04,
+        0.03
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.245
+      ],
+      "mask_id": 12,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "x_rail_a",
+      "member_id": "axis_x",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.24,
+        0.03,
+        0.03
+      ],
+      "offset": [
+        0.16,
+        0.14,
+        0.275
+      ],
+      "mask_id": 13,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "x_rail_b",
+      "member_id": "axis_x",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.24,
+        0.03,
+        0.03
+      ],
+      "offset": [
+        0.16,
+        0.18,
+        0.275
+      ],
+      "mask_id": 14,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "x_screw",
+      "member_id": "axis_x",
+      "role": "motion",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.24,
+        0.008,
+        0.008
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.194
+      ],
+      "mask_id": 15,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "y_rail_left",
+      "member_id": "axis_y",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.03,
+        0.5,
+        0.03
+      ],
+      "offset": [
+        0.055,
+        0.25,
+        0.245
+      ],
+      "mask_id": 16,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "y_rail_right",
+      "member_id": "axis_y",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.03,
+        0.5,
+        0.03
+      ],
+      "offset": [
+        0.265,
+        0.25,
+        0.245
+      ],
+      "mask_id": 17,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "y_screw",
+      "member_id": "axis_y",
+      "role": "motion",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.03,
+        0.5,
+        0.008
+      ],
+      "offset": [
+        0.265,
+        0.25,
+        0.269
+      ],
+      "mask_id": 18,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "z_carriage",
+      "member_id": "head",
+      "role": "motion",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.1,
+        0.04,
+        0.28
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.37
+      ],
+      "mask_id": 19,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": [
+        {
+          "driver": {
+            "owner": "axis_x+head",
+            "owner_kind": "pair",
+            "target_id": "head_x",
+            "name": "pos_act"
+          },
+          "along": "x",
+          "scale": 1.0,
+          "reference": 0.1,
+          "note": "头座随头一起沿 X 走(同一驱动量、同一参考值)。"
+        },
+        {
+          "driver": {
+            "owner": "axis_y+head",
+            "owner_kind": "pair",
+            "target_id": "head_y",
+            "name": "pos_act"
+          },
+          "along": "y",
+          "scale": 1.0,
+          "reference": 0.1,
+          "note": "头座随头一起沿 Y 走。"
+        },
+        {
+          "driver": {
+            "owner": "axis_z+head",
+            "owner_kind": "pair",
+            "target_id": "head_z",
+            "name": "pos_act"
+          },
+          "along": "z",
+          "scale": 1.0,
+          "reference": 0.007,
+          "note": "头座沿 Z 轴移动(Z 轴实际位置)。"
+        }
+      ]
+    },
+    {
+      "part_id": "z_mast",
+      "member_id": "frame",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.63,
+        0.65
+      ],
+      "size": [
+        0.04,
+        0.12,
+        0.21
+      ],
+      "offset": [
+        0.16,
+        0.16,
+        0.40499999999999997
+      ],
+      "mask_id": 20,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": 0,
+      "step": 1,
+      "timestamp": 0.002,
+      "camera_id": "camera",
+      "width": 320,
+      "height": 240,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00000.rgb",
+      "mask_file": "raw/frame_00000.mask",
+      "mask_format": "u16_part_index"
+    }
+  ]
+}

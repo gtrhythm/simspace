@@ -1,0 +1,148 @@
+{
+ "renderer": "mitsuba",
+ "mitsuba_version": "3.9.1",
+ "variant": "scalar_rgb",
+ "scene": "crystal_sphere",
+ "spp": 256,
+ "max_depth": 6,
+ "width": 320,
+ "height": 240,
+ "fov_x_deg": 39.99969731752769,
+ "focal_px": 439.6,
+ "eye": [
+  0.9,
+  -1.5,
+  0.62
+ ],
+ "target": [
+  0.0,
+  0.0,
+  0.25
+ ],
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "exposure": 4.0,
+ "light_override": {
+  "direction": "0.3980148760839957,-0.5970223141259935,0.6965260331469924",
+  "irradiance": 1.0,
+  "note": "★ 覆盖项为空 ⇒ 用视觉映射表声明的光向/强度;非空 ⇒ 用**我们这一侧实际用的**光向/辐照度(声明-消费缺口的对齐办法)"
+ },
+ "parts": [
+  {
+   "part_id": "floor",
+   "center": [
+    0.0,
+    0.0,
+    -0.02
+   ],
+   "size": [
+    6.0,
+    6.0,
+    0.04
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.62,
+     0.62,
+     0.63
+    ],
+    "base_color_b": [
+     0.62,
+     0.62,
+     0.63
+    ],
+    "metallic": 0.0,
+    "roughness": 0.85,
+    "process": "地面:朗伯 · 粗糙度 0.85",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "backdrop",
+   "center": [
+    0.0,
+    2.0,
+    2.0
+   ],
+   "size": [
+    6.0,
+    0.04,
+    4.0
+   ],
+   "triangles": 12,
+   "geometry_source": "盒(12 三角面 · 与渲染器同一套角点)",
+   "material": {
+    "base_color": [
+     0.78,
+     0.76,
+     0.72
+    ],
+    "base_color_b": [
+     0.78,
+     0.76,
+     0.72
+    ],
+    "metallic": 0.0,
+    "roughness": 0.9,
+    "process": "背景板:朗伯 · 粗糙度 0.9",
+    "color_source": "material"
+   }
+  },
+  {
+   "part_id": "sphere",
+   "center": [
+    0.0,
+    0.0,
+    0.25
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "triangles": 4096,
+   "geometry_source": "网格资产:sphere.mesh.json",
+   "material": {
+    "base_color": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "base_color_b": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "metallic": 0.0,
+    "roughness": 0.03,
+    "process": "光学玻璃:透射 1.0 · 折射率 1.5 · 粗糙度 0.03",
+    "color_source": "material",
+    "transmission": 1.0,
+    "ior": 1.5
+   }
+  }
+ ],
+ "lights": [
+  {
+   "id": "key",
+   "kind": "directional",
+   "direction": [
+    0.45,
+    -0.62,
+    0.64
+   ],
+   "irradiance": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "note": "★ 观测侧产物:由 mitsuba 3.9.1 生成(BSD-3-Clause)。几何/材质/光/相机全部读自我们这一侧的场景文件 ⇒ 等价性由构造保证。"
+}

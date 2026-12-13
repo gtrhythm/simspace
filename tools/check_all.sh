@@ -1,0 +1,173 @@
+#!/usr/bin/env bash
+# 全链总闸门（一条命令看整套系统的健康度）。
+#
+#   bash tools/check_all.sh            # 跑全部机检
+#   bash tools/check_all.sh --quick    # 跳过最慢的几项（精确档/装配层级/外部验证）
+#
+# 退出码 0 = 全绿；非 0 = 有红项（每项都会打印位置）。
+set -u
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export PATH="$HOME/.cargo/bin:$PATH"
+QUICK=0
+[[ "${1:-}" == "--quick" ]] && QUICK=1
+
+PASS=0; FAIL=0; declare -a FAILED
+LOGDIR=/tmp/check_all_logs
+mkdir -p "$LOGDIR"
+run() { # run <名称> <命令...>
+  local name="$1"; shift
+  local t0=$(date +%s)
+  # ★ 每项**各自**留日志(以前全写同一个文件 ⇒ 后一项覆盖前一项 ⇒ 查红项看不到原因)
+  local log="$LOGDIR/$(echo "$name" | tr ' /' '__').log"
+  if "$@" > "$log" 2>&1; then
+    printf "  ✓ %-38s %3ss\n" "$name" "$(( $(date +%s) - t0 ))"
+    PASS=$((PASS+1))
+  else
+    printf "  ✗ %-38s %3ss  (日志:%s)\n" "$name" "$(( $(date +%s) - t0 ))" "$log"
+    FAIL=$((FAIL+1)); FAILED+=("$name")
+  fi
+}
+
+echo "== 全链总闸门 =="
+echo "--- 派生刷新(从真源重算派生文件) ---"
+# ★ 派生文件必须**在门禁之前**重算,否则读到的是上一轮的旧值(演练里抓到的假红):
+#   torque_plan.json          ← fasteners.json + 目录
+#   fastener_bindings.json    ← fastener_confirmations.json(人签字) + torque_plan
+run "派生刷新:扭矩+紧固件绑定"   bash -c 'python3 tools/package/torque_plan.py >/dev/null && python3 tools/package/apply_fastener_confirmations.py >/dev/null'
+# ★ **先把 release 二进制重建**：门禁里跑的 mesh-export / simspace-kernel / conformance 都是**预编译产物**
+#   ⇒ 源码改了而二进制没重建 ⇒ **门禁验的是旧代码**(本轮真踩到：Rust 侧改了,二进制还是昨天的)
+# ★ **两个 crate 都要重建**：渲染侧的 `export_pose`/`cprime_*` 在 **renderkit** crate 里
+#   ⇒ 只重建 kernel-rs ⇒ 渲染侧的二进制**会留在旧版本** ⇒ 门禁拿旧二进制去跑 ⇒ 假红(本轮真踩到)
+run "重建 release 二进制(源码改动必须进二进制)" bash -c 'PATH="$HOME/.cargo/bin:$PATH"; cd kernel-rs && cargo build --release >/dev/null 2>&1 && cd ../renderkit && cargo build --release >/dev/null 2>&1'
+echo "--- 几何与资产 ---"
+run "资产层 A1–A9"           bash tools/check_asset_layer.sh
+run "几何可复现性(头部无日期+哈希对账)" python3 tools/validate/check_geometry_determinism.py
+# ★ **定义一致性**(④ 陈旧产物 / ⑦ 导出链路自证)：以前这项**没人跑** ⇒ 它的红没人看见
+#   (本轮修掉一个真 bug：它把**信封**也当请求扫 ⇒ 必然 FAIL)
+run "定义一致性 definition_check" kernel-rs/target/release/definition_check --space apps/laser-engraver/space/le-engraver.json
+run "精确档(解析 B-rep)+回归"  bash tools/validate/exact-check.sh
+echo "--- 投影与登记 ---"
+run "装配投影 p3-check"        bash tools/mesh-export/p3-check.sh
+run "登记表 R1–R8"            bash tools/registry/check_registry.sh
+echo "--- 制造包 ---"
+run "制造包机检"               bash tools/check_manufacturing_parts.sh
+run "打印可行性(封闭/体积/壁厚)"  python3 tools/check_printability.py
+run "公差带 T1–T8"            bash tools/check_tolerance_bands.sh
+# ★ 公差累积(stack-up):逐配合间隙带之上做蒙特卡洛 + 同轴 RSS ⇒ 机器级上界 + 数据缺口清单
+run "公差累积 stack-up(机器级)" python3 tools/validate/tolerance_stackup.py --json artifacts/benchmark/stackup.json
+run "工艺卡"                   bash tools/process-cards/check_process_cards.sh
+echo "--- 装配与实物闭环 ---"
+run "装配层级+装配包 G8–G10"    bash tools/validate/m5-check.sh
+run "实物闭环 C1–C4"           python3 tools/validate/check_physical_closure.py
+run "所选变体判据 C5(+负向测试)" bash -c 'python3 tools/validate/check_selected_variant.py; r1=$?; python3 tools/validate/check_selected_variant.py --selftest; r2=$?; [ $r1 -eq 0 ] && [ $r2 -eq 0 ]'
+run "粒度覆盖守卫 G1–G9"        python3 tools/validate/fidelity_guard.py
+# ★ R9 运行产物可复现：重跑代表场景 ⇒ 与已落盘的判据产物**逐字段一致**
+#   (门禁读的是落盘产物 ⇒ 产物过期就等于"证据失效";这条把"可复现"变成每次都要验的事实)
+run "运行产物可复现 R9"           python3 tools/validate/check_run_reproducible.py
+# ★ 帧交接面(F1–F5)：仿真的帧必须落成 L1 形状(列式帧体 + 全局索引 + 量字典随文件走)
+#   ⇒ 单帧体积降一个量级(实测 14.7 KB ⇒ 1,156 B)、可逆、可随机访问、sidecar 带关系表
+run "帧交接面 F1–F5"                bash -c 'python3 tools/validate/check_frame_store.py --envelope apps/laser-engraver/run/out/small.envelope.json'
+# ★ 事件流列式化：信封瘦身后的**大头**就是事件流(laser small = 111 万条事件 + 39 万条执行顺序 ≈ 292 MB)
+#   ⇒ 列式存储(字典只写一次 + 定长行)⇒ 机检 E1 形状 / E2 体积 / E3 可逆 / E4 随机访问 / E5 清单一致
+run "事件存储 E1–E5(列式)" bash -c '
+  set -e
+  EV=apps/telehand/run/out/A-baseline.tip_force_ok.envelope.json
+  rm -rf /tmp/gate_ev
+  python3 tools/package/sim_events.py --envelope "$EV" --out /tmp/gate_ev >/dev/null
+  python3 tools/validate/check_event_store.py --store /tmp/gate_ev --envelope "$EV"
+'
+# ★ **L3 接触交叉核对**：内核算出来的接触结果，必须与**按权威公式手算**的一致
+#   ⇒ 三段串起来：权威(MDPI/AmesWeb → hertz.rs 单元测试) → 内核扩展 → 信封证据 → 手算复核
+run "L3 接触交叉核对 E3x"      python3 tools/validate/check_l3_contact.py --envelope apps/laser-engraver/run/out/contact.envelope.json
+# ★ CAD 位姿与仿真一致性(P1–P4)：装配位姿必须真的读自 Run 的量
+#   链路：帧存储(L1) ⇒ mesh-export 多姿态位姿表 ⇒ 逐成员核对(末帧关节量 == 仿真末帧值)
+run "CAD 位姿一致性 P1–P4" bash -c '
+  set -e
+  ENV=apps/laser-engraver/run/out/small.envelope.json
+  python3 tools/package/sim_frames.py --envelope "$ENV" --out /tmp/gate_frames >/dev/null
+  kernel-rs/target/release/mesh-export --space apps/laser-engraver/space/le-engraver.json \
+      --map apps/laser-engraver/catalog/visual-map.json --envelope "$ENV" \
+      --out /tmp/gate_mesh --assembly-out /tmp/gate_asm --poses 4 --pose-stride 4000 \
+      --poses-out /tmp/gate_poses >/dev/null
+  python3 tools/validate/check_cad_pose.py --space apps/laser-engraver/space/le-engraver.json \
+      --poses /tmp/gate_poses --frames /tmp/gate_frames
+'
+# ★ 标杆算例:用业界权威值给框架打靶(对不上 ⇒ 红)⇒ 这是"能力/限制"的可复算证据
+#   ★ 总闸把行分成两类:**对拍行**(我们的公式 vs 权威值)红 ⇒ 公式错;
+#     **判定行**(我们的机器 vs 权威门槛)红 ⇒ 是**发现**,必须已在 app 的 known_uncovered 登记(否则门禁红)
+run "标杆算例(齿轮/丝杠/曲柄/凸轮)"  python3 tools/validate/benchmark_gate.py
+# ★ 标杆算例的**文档**必须等于脚本输出(手抄的表会开始说谎 ⇒ 机检拦住)
+run "标杆算例 · 文档一致性"         python3 tools/validate/benchmark_doc.py --check
+# ★ 动态 CAD 产物：多姿态 STEP(逐位姿装配) + GLB 关键帧动画 ⇒ 必须**真的产出且真的在动**
+run "动态 CAD 产物 D1–D5" bash -c '
+  set -e
+  ENV=apps/laser-engraver/run/out/small.envelope.json
+  kernel-rs/target/release/mesh-export --space apps/laser-engraver/space/le-engraver.json \
+      --map apps/laser-engraver/catalog/visual-map.json --envelope "$ENV" \
+      --out /tmp/gate_dcad_mesh --assembly-out /tmp/gate_dcad_asm --poses 3 --pose-stride 8000 \
+      --poses-out /tmp/gate_dcad_poses >/dev/null
+  python3 tools/package/pose_step.py --tree /tmp/gate_dcad_asm/csg-tree.json \
+      --poses /tmp/gate_dcad_poses --assembly /tmp/gate_dcad_asm/assembly.step \
+      --out /tmp/gate_dcad_steps >/dev/null
+  python3 tools/package/pose_glb.py --meshes /tmp/gate_dcad_mesh --poses /tmp/gate_dcad_poses \
+      --map apps/laser-engraver/catalog/visual-map.json \
+      --out /tmp/gate_dcad_anim.glb >/dev/null
+  python3 tools/validate/check_dynamic_cad.py --steps /tmp/gate_dcad_steps \
+      --glb /tmp/gate_dcad_anim.glb --min-poses 3
+  # ★ **材质/色彩/细节**(2026-12-13):D1–D5 只验"在动" ⇒ 一个全灰、无材质的 GLB 也能过
+  #   ⇒ 补这一道：材质存在 · 颜色≥2 种 · PBR≥2 组 · 细节子节点>0 · STEP 带颜色
+  python3 tools/validate/check_cad_material.py --glb /tmp/gate_dcad_anim.glb \
+      --step /tmp/gate_dcad_steps/pose_00000.step
+'
+# ★ **四台设备的动态 CAD 交付包**(D6–D9)：D1–D5 只覆盖 laser ⇒ 交付口径是"每台一套"
+#   ⇒ ⇒ 每台都要有包；"在动"按 **app 自己的声明**判(geometry/state/none)⇒ none 必须给逐字理由
+run "动态 CAD 交付包 D6–D9(四台)"   python3 tools/validate/check_dynamic_cad_delivery.py
+# ★ **请求通道契约**(P-B)：通道名/必填/类型不再靠"事实约定" ⇒ 一份 schema + 一个尺子
+run "请求通道契约 R1–R3" python3 tools/validate/check_request_schema.py --json artifacts/benchmark/request-schema.json
+# ★ **交付形态**(P-D)：信封只留判据与出处 ⇒ 事件/执行顺序/帧外置成列式存储 + 指针可解析
+run "交付形态 R4–R6(信封只留判据与出处)" bash -c '
+  set -e
+  EV=apps/telehand/run/out/A-baseline.assist_gain_ok.envelope.json
+  rm -rf /tmp/gate_delivery
+  python3 tools/package/build_delivery.py --envelope "$EV" --out /tmp/gate_delivery >/dev/null
+  python3 tools/validate/check_delivery_envelope.py --delivery /tmp/gate_delivery
+'
+# ★ **件→成员归属的覆盖缺口**(P-E1)：没做完的归属必须**有名字、有数字** ⇒ 不许悄悄变大
+run "归属覆盖缺口 P-E1" python3 tools/validate/check_part_ownership.py --json artifacts/benchmark/part-ownership.json
+run "真源一致性 P7(双真源对账)"    python3 tools/validate/check_source_agreement.py --json artifacts/benchmark/source-agreement.json
+run "下单包 O1–O7"             python3 tools/package/check_order_package.py
+# ★ **建模假定台账**(L-12)：交付报告里的「成立」必须是「**在这些前提下成立**」
+#   ⇒ ⇒ 四台设备都要有台账 + 方向未知的必须落到实测/验收 ⇒ ⇒ 不许给"无条件的成立"
+run "交付建模假定 L-12"        python3 tools/validate/check_delivery_assumptions.py
+echo "  · 交付说明(报告,非门禁):"
+python3 tools/package/delivery_sheet.py >/dev/null 2>&1 && echo "    已刷新 docs/design/delivery/*.md"
+python3 tools/package/delivery_overview.py >/dev/null 2>&1 && echo "    已刷新 docs/design/delivery/overview.md"
+python3 tools/package/gen_acceptance_report.py >/dev/null 2>&1 && echo "    已刷新 docs/design/m7-acceptance-report.md(从产物生成)"
+python3 tools/package/gen_fill_checklist.py >/dev/null 2>&1 && echo "    已刷新 docs/design/delivery/fill-checklist.md(采购填写清单)"
+run "订单就绪度 + 基线不回退"   python3 tools/package/order_readiness.py
+echo "--- 全局与外部 ---"
+# ★ 门禁脚本自检(G1–G2)：抓「门禁项其实没跑」这类**静默失效**(本轮真抓到过 ⇒ 嵌套在 bash -c 里的 run 会被子 shell 静默吞掉)
+run "门禁脚本自检 G1–G2"          python3 tools/validate/check_gate_script.py
+run "模型库目录对账"            python3 tools/model_catalog.py --validate
+run "零件接口/类型层"          python3 tools/validate/check_interfaces.py
+run "多模型同体体检(ADR-0057)"  python3 tools/validate/check_multi_model.py
+run "多物理耦合对拍"            python3 tools/validate/benchmark_joint.py
+run "流体 0-D 气路对拍"         python3 tools/validate/benchmark_gas.py
+run "库真源三方一致"            python3 tools/validate/check_library_truth.py
+
+run "高速基线自洽"              bash tools/perf_gate.sh
+run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
+if [[ $QUICK -eq 0 ]]; then
+  run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py
+  run "并行层(逐位一致+加速比)"   bash tools/check_parallel.sh
+  run "执行流程硬保证"          bash tools/check_execution_flow.sh
+fi
+
+echo
+echo "结果:PASS=$PASS FAIL=$FAIL"
+if [[ $FAIL -gt 0 ]]; then
+  echo "有红项:"; for f in "${FAILED[@]}"; do echo "  · $f"; done
+  exit 1
+fi
+echo "全链全绿。"

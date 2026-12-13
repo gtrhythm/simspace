@@ -42,6 +42,7 @@ apps/telehand/
 ├── assembly-checks.json     ★ 装配级核对清单（35 条 · 没到装配级就继续深化）
 ├── catalog/params.json      ★ 参数唯一真源（含 provenance 证据级 A/B/C/待）
 ├── catalog/parts-*.json       外购件目录（机械/电机/电子）
+├── catalog/visual-map.json    ★ 视觉映射表（成员↔装配件，role 五类；尺寸继承空间 geom_*）
 ├── docs/
 │   ├── decision-table.md          ★ 决策表（20 条决策 + 被否方案 + 3 条待拍板）
 │   ├── force-and-tolerance-budget.md ★ 力学预算与结论
@@ -55,9 +56,11 @@ apps/telehand/
 │   ├── manufacturing-plan.md      制造与校准计划
 │   ├── procurement.md / bom.csv   可采购清单
 │   └── video-plan.md              视频分镜表
-├── space/telehand.json      空间定义（成员 76 · 函数 9 · 判据 7 · 对级属性 617）
+├── space/telehand.json      空间定义（成员 77 · 函数 9 · 判据 7 · 对级属性 617；含成员 geom_* 几何属性与渲染向 camera 成员）
 ├── variants/A–F.json        六个工况变体
 ├── tools/{build_space,budget,gen_cad,gen_video}.py + check_telehand.sh
+├── tools/cad_project/       ★ F_cad（Rust 制造级几何投影器：尺寸表/包围盒/装配对账 ⇒ artifacts/telehand/）
+├── tools/p2-check.sh        ★ P2 投影化机检（出帧确定性 · visual_audit · 出处复算 · 项目级不破）
 ├── run/run.sh + run/out/    预算结果、内核实跑信封、判定记录
 └── media/{stl,dxf,frames}/ + telehand-demo.mp4（340 s）
 ```
@@ -94,6 +97,10 @@ apps/telehand/
 ---
 
 ## 5. 相关文档
+
+| 文档 | 说明 |
+|---|---|
+| **投影化落地稿** | [`docs/design/p2-tele-projection.md`](../../docs/design/p2-tele-projection.md) · F_render/F_cad/task-7 交付、修因记录、缺口 G-tele-1..4、四纪律自查 |
 
 - 架构契约：[`ARCHITECTURE.md`](./ARCHITECTURE.md) · 看板：[`PLAN.md`](./PLAN.md)
 - 第二条长线（实验室数字孪生）：[`docs/design/lab-digital-twin.md`](../../docs/design/lab-digital-twin.md)

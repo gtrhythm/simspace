@@ -1,0 +1,53 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/cal_target",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.95,
+      0.95,
+      0.95
+    ],
+    "base_color_b": [
+      0.08,
+      0.08,
+      0.08
+    ],
+    "metallic": 0.0,
+    "roughness": 0.55,
+    "process": "工程塑料",
+    "color_source": "part"
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "checker",
+        "coords": "box",
+        "params": {
+          "density": [
+            10.0,
+            10.0
+          ]
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "cal_target"
+  ],
+  "notes": [
+    "标定靶:棋盘靶(标定用的棋盘格是真实的做法)"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  }
+}

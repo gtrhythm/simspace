@@ -23,6 +23,8 @@ OUT="$APP/run/out"
 # 判据 → 作用对象(判据读的量挂在**哪一对**上,判哪一对 ⇒ 不给"不拥有"的对制造空窗口)
 AXIS_PAIRS="head_x,head_y,head_z,head_a"
 WORK_PAIR="head_work"
+# ★ 支撑对(机架×台面)—— L3 接触判据的作用对象
+FRAME_PAIR="frame_bench"
 
 mkdir -p "$OUT"
 
@@ -52,8 +54,12 @@ run_one() {
   done
 
   echo "=== $name ==="
+  # ★ 探针:默认只要台账;**要帧**(逐时间步的成员量)时加 snapshots
+  #   ⇒ 帧随后由 tools/package/sim_frames.py 落成 L1 形状的帧存储(不必塞在 JSON 信封里)
+  PROBES="ledger"
+  [[ "${LE_ENGRAVER_ENVELOPE:-0}" == "1" ]] && PROBES="ledger,snapshots"
   "$EXPORT_BIN" --out "$req" --steps 30000 --criterion "$criterion" --targets "$targets" \
-                "${variant_args[@]}" >/dev/null
+                --probes "$PROBES" "${variant_args[@]}" >/dev/null
   # ★ **完整信封按需保留**:它含逐步事件流(每步 24 条)⇒ 一次 60 s 的运行就是几百 MB。
   #   默认只打印摘要;要留信封时:`LE_ENGRAVER_ENVELOPE=1 ./run.sh <场景>`
   if [[ "${LE_ENGRAVER_ENVELOPE:-0}" == "1" ]]; then
@@ -71,14 +77,19 @@ run_batch() {
   local env="$OUT/$name.envelope.json"
 
   echo "=== $name ==="
+  BPROBES="ledger"
+  [[ "${LE_ENGRAVER_ENVELOPE:-0}" == "1" ]] && BPROBES="ledger,snapshots"
   "$EXPORT_BIN" --out "$req" --steps 30000 --batch "$batch" \
-                --criterion kerf_ok --targets "$WORK_PAIR" "${@}" >/dev/null
+                --criterion kerf_ok --targets "$WORK_PAIR" --probes "$BPROBES" "${@}" >/dev/null
   if [[ "${LE_ENGRAVER_ENVELOPE:-0}" == "1" ]]; then
     "$KERNEL" --request "$req" --envelope > "$env" || true
     echo "  (完整信封:$env)"
   fi
   # 台账:批量运行的结果在内核的台账探针里 ⇒ 先取信封,再打印
-  "$KERNEL" --request "$req" --envelope | "$ROOT/kernel-rs/target/release/ledger_table" /dev/stdin | sed 's/^/  /' || true
+  # ★ 批量场景里**某个变体判据不成立**是**正常结果**(要登记),不是脚本错误
+  #   ⇒ 原来这里没有 || true ⇒ set -e + pipefail 会让**整批扫描中断**(后面的场景不再跑)
+  #   ⇒ 证据被隐藏(这正是"一个失败吃掉其余证据")。现在:失败照常打印、继续跑完。
+  "$KERNEL" --request "$req" --envelope | "$ROOT/kernel-rs/target/release/ledger_table" /dev/stdin | sed 's/^/  /' || true|| true
 }
 
 case "${1:-all}" in
@@ -93,6 +104,8 @@ case "${1:-all}" in
   resolution)   run_one resolution   resolution_ok "$WORK_PAIR" "$V/small-200.json" "$V/screw.json" ;;
   optics-355)   run_one optics-355   resolution_ok "$WORK_PAIR" "$V/small-200.json" "$V/screw.json" "$V/optics-355.json" ;;
   kerf)         run_one kerf         kerf_ok "$WORK_PAIR" "$V/small-200.json" "$V/screw.json" ;;
+  # ★ **L3 接触判据**：接触压力(Hertz 线接触算出来的)⇒ 判据直接读**状态量**
+  contact)      run_one contact      contact_pressure_below_tensile_ok "$FRAME_PAIR" "$V/small-200.json" "$V/screw.json" ;;
   power-scan)   run_batch power-scan "$V/power-scan.json" ;;
   travel)       run_one travel       drift_bounded "$AXIS_PAIRS" "$V/large-500.json" "$V/screw.json" "$V/open-loop.json" ;;
   all)
@@ -105,7 +118,10 @@ case "${1:-all}" in
     run_one belt         drift_bounded "$AXIS_PAIRS" "$V/small-200.json" "$V/belt.json"
     run_one resolution   resolution_ok "$WORK_PAIR" "$V/small-200.json" "$V/screw.json"
     run_one optics-355   resolution_ok "$WORK_PAIR" "$V/small-200.json" "$V/screw.json" "$V/optics-355.json"
+    run_one kerf         kerf_ok "$WORK_PAIR" "$V/small-200.json" "$V/screw.json"
+    run_one contact      contact_pressure_below_tensile_ok "$FRAME_PAIR" "$V/small-200.json" "$V/screw.json"
     run_batch power-scan "$V/power-scan.json"
+    run_one travel       drift_bounded "$AXIS_PAIRS" "$V/large-500.json" "$V/screw.json" "$V/open-loop.json"
     ;;
   conformance)
     # ★ 过滤串是**子串匹配** ⇒ 用 `le-laser-`,别用 `le-`(会误命中 4 条旧用例)

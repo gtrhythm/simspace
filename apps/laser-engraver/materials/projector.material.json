@@ -1,0 +1,77 @@
+{
+  "format": "material-dsl/1.0",
+  "id": "asset://mat/projector",
+  "version": "1.0.0",
+  "base": {
+    "base_color": [
+      0.58,
+      0.4,
+      0.74
+    ],
+    "base_color_b": [
+      0.44,
+      0.3,
+      0.58
+    ],
+    "metallic": 0.0,
+    "roughness": 0.55,
+    "process": "工程塑料",
+    "color_source": "part",
+    "anisotropy": 0.6
+  },
+  "structure": {
+    "layers": [
+      {
+        "id": "base_pattern",
+        "pattern": "brushed",
+        "coords": "box",
+        "params": {
+          "density": [
+            30.0,
+            30.0
+          ],
+          "scratch_density": 40
+        }
+      }
+    ]
+  },
+  "bindings": [
+    "projector"
+  ],
+  "notes": [
+    "投影头:拉丝紫色阳极氧化壳"
+  ],
+  "provenance": {
+    "kind": "authored",
+    "source": {
+      "id": "material-dsl",
+      "version": "1.0"
+    },
+    "license": "CC0-1.0",
+    "author": "human",
+    "created": "2026-11-21",
+    "note": "从视觉映射表的 materials[] 迁移而来(数值原样搬运 ⇒ 逐字节一致)"
+  },
+  "assertions": [
+    {
+      "type": "anisotropy_present",
+      "min": 0.5
+    },
+    {
+      "type": "density",
+      "layer": "base_pattern",
+      "expect": [
+        30.0,
+        30.0
+      ]
+    }
+  ],
+  "residual": {
+    "source": "asset://tex/detail_brushed",
+    "mode": "overlay",
+    "strength": 0.35,
+    "scale": 220.0,
+    "roughness_strength": 0.55,
+    "normal_strength": 0.8
+  }
+}

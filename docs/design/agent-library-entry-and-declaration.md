@@ -29,13 +29,23 @@
 
 ### 1.1 "库"今天的真身:注册表,不是目录
 
+> ⚠ **2026-12-09 订正**:本节写于 2026-11-22;**两处断言已过时**,已按现状改写并给出行号出处 ——
+> ① 「`Registration` **没有描述面**」❌ **错**:`summary` 字段已于 **2026-11-23** 追加
+> (`kernel-rs/src/ext.rs:215-224`,**追加在末尾 ⇒ C ABI 未变**,`include/simspace_ext.h` 逐字未动);
+> ② 条目数 **47** ❌ **过时**:2026-12-09 实测 **65 条**(命名空间与 kind 分布一并更新;
+> ⚠ **库在长 ⇒ 这类数字会以实测为准**,别拿它当定数:跑 `simspace-kernel --library check` 看 `registry_entries`)。
+> ★ 同批过时项(**不在本节**):§0 表格里 P2 那句「47 条注册项躺在 Rust 字面量里,**没有清单、没有检索**」
+> —— 查询面与清单**已经做出来了**(见 §1.5 与 [`agent-library-query-surface.md`](agent-library-query-surface.md))。
+> **分三份表示的分工与唯一真源 ⇒ 见 §1.5 与 [`library-truth.md`](library-truth.md)。**
+
 | 事实 | 值 | 证据 |
 |---|---|---|
-| 库 = `Registry` 里的一组 `Registration{id,version,kind,func}` | — | `kernel-rs/src/ext.rs:210-216` |
-| 内置条目数 | **47** | `kernel-rs/src/fixtures.rs:1977-2028` |
-| 命名空间分布 | `asm.`7 · `conf.`30 · `sub.`3 · `le.`7 | 同上 |
-| kind 分布 | function 31 · criterion 11 · contact 4 · load 1 | 同上(`ext.h:15-17`) |
-| **`Registration` 有没有描述面** | **没有**。只有 id/version/kind/func ⇒ **说不出任何一个条目"能干什么"** | `kernel-rs/src/ext.rs:210-216` |
+| 库 = `Registry` 里的一组 `Registration{id,version,kind,func,summary}` | — | `kernel-rs/src/ext.rs:209-225`(`summary` 在 `:224`) |
+| 内置条目数 | **65**(2026-12-09 实测;**库在长 ⇒ 以实测为准**) | `kernel-rs/src/fixtures.rs`(`make_registry()`)· 实测 `simspace-kernel --library check` → `registry_entries` |
+| 命名空间分布 | `asm.`7 · `conf.`30 · `sub.`3 · `le.`9 · `mech.`12 · `gear.`4 | 同上(实测 `--library check` 的 `registry_detail`;⚠ **随库增长而变**) |
+| kind 分布 | function 43 · criterion 16 · contact 5 · load 1 | 同上(`ext.rs` 的 `SIMSPACE_CALL_*` 常量;⚠ **随库增长而变**) |
+| **`Registration` 有没有描述面** | **有**。`summary` 字段 = 一句话说明这条条目"**能干什么**";**2026-11-23 追加在末尾 ⇒ 既有字段的顺序与含义一字未改 ⇒ C ABI 未变** | `kernel-rs/src/ext.rs:215-224`(字段与兼容性说明) |
+| 描述面从哪来 | 注册表的 `summary` **从库清单取**(`fixtures::library_manifest()`)⇒ 注册表与清单**不会自己漂** | `kernel-rs/src/fixtures.rs`(`make_registry()` 里的 `library_entry(id, version)` 取 `summary`) |
 | 外部扩展怎么进来 | `dlopen(<dir>/*.so)` → `dlsym("simspace_ext_registrations")` ⇒ **纯增** | `kernel-rs/src/registry.rs:58-141` · ADR-0043 |
 | 行为的**规格**在哪 | `conformance/fixtures.md`(散文)—— **生产用的库寄存在测试夹具目录里** | `docs/WALKTHROUGH.md:1076-1085`「往外扩(推荐路径):新行为 ⇒ **新夹具** ⇒ 定义引用它」 |
 
@@ -82,6 +92,33 @@
 **坑二:全仓零命中"飞机"。** `grep -ril "飞机|aeroplane|aircraft|airfoil"` ⇒ **0**。
 用户举的那个例子,今天在库里**完全不存在** —— 这恰好说明"场景库"要是**按需长出来**的,
 而不是预先穷举的(见 §4)。
+
+### 1.5 ★ 三份表示的分工与唯一真源(2026-12-09 订正 · 本稿新增)
+
+> 本稿 §1.1 原来把"库"当成**一份**东西。今天**有三份**,而且**各管一段** ——
+> 本节把分工写死,免得下一轮又有人拿错真源去改。
+
+| # | 表示 | 在哪 | 是什么(真源口径) | 谁改它 |
+|---|---|---|---|---|
+| ① | **注册表** `Registry`/`Registration` | `kernel-rs/src/ext.rs:209-225` · 装配在 `kernel-rs/src/fixtures.rs::make_registry()` | **可调用性真源**:哪些条目**真能调**、`kind` 是什么(整数 ABI 码) | 改行为的人(加/删扩展) |
+| ② | **能力清单** | `models/catalog.json`(`simspace-model-catalog/1.0`) | **描述与出处真源**:`summary`/`scope`/读写集/`spec` + `tier`/`domain`/`authority`/`supported`(+ `tags`/`unit`/`depends`/`time_scope`) | 改描述/出处/分层的人 |
+| ③ | **CLI 清单** `--library manifest` | `kernel-rs/src/main.rs`(运行期从 ① 的描述表 + ② 的能力面**合成**) | **视图**:不新增真源,只是把 ①② 摆成一份机读清单 | **谁都不改**(它是派生物) |
+
+★ **三条硬规矩**:
+
+1. **① 决定"能不能调"**:条目在不在、`kind` 是什么 ⇒ 以注册表为准。
+   能力清单里多一条 `kind != "primitive"` 的条目而注册表没有 ⇒ **漂移(红)**。
+2. **② 决定"说的是什么"**:`summary`/`scope`/读写集/`spec` ⇒ 以能力清单为准。
+   注册表的 `summary` **从 ① 的描述表取**,而描述表**对着 ② 校** ⇒ 漂移是"描述表 vs 能力清单"。
+3. **③ 只能照抄**:视图里的 `tier`/`domain`/`authority`/`supported` 必须**逐字**来自 ②;
+   **读不到 ② ⇒ 退回 ① 的视图并显式标注"无能力清单"**,**不许假装有**。
+
+★ **库原语(`kind = "primitive"`)是第三类**:它**不进 C ABI** ⇒ **不在注册表**是**设计如此**,
+**不是漂移** ⇒ 对账时**单独登记、不报红**。今天有 **2 条**:`contact.stiffness@1.0` ·
+`law.material_energy@1.0`。
+
+★ **机检(唯一入口)**:`python3 tools/validate/check_library_truth.py`(三方对齐 + `--selftest` 负向自证)。
+**刷新与核对口径 ⇒ [`library-truth.md`](library-truth.md)。**
 
 ---
 

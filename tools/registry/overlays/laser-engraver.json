@@ -1,0 +1,2014 @@
+{
+ "schema": "simspace-projection-registry-review/1.0",
+ "app": "laser-engraver",
+ "created": "2026-11-29",
+ "author": "p2-lab(task-25)",
+ "spec": "docs/design/projection-registry-spec.md",
+ "provenance": {
+  "space_sha256": "sha256:853baa0b1811903b3199ae989e68a7bf8692c1cf5579fc3286846a26eea92c2b",
+  "visual_map_sha256": "sha256:54ca8155e554d2017fff6063b015a5b7445afc4b470da3cadc2772a0447cdf4d",
+  "assets_manifest_sha256": "sha256:0863dc212b3a0c795dbf94002e547a29c77fecb368b09cd277daedc3911e65b6",
+  "csg_tree_path": "artifacts/laser-engraver/csg-tree.json",
+  "base_registry": "artifacts/laser-engraver/projection-registry.json"
+ },
+ "targets": [
+  "cad-step",
+  "cad-dxf",
+  "cad-bom",
+  "gcode",
+  "render",
+  "mesh-stl",
+  "csg-tree",
+  "external-validation"
+ ],
+ "rationale_overrides": {
+  "axis_a|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "axis_a|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_a 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_a].geometry_source = asset-mesh(assets/meshes/rotary_table.mesh.json; sha256=1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd)"
+   ]
+  },
+  "axis_a|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_a 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_a].geometry_source = asset-mesh(assets/meshes/rotary_table.mesh.json; sha256=1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd)"
+   ]
+  },
+  "axis_a|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[axis_a].geometry_source = asset-mesh(assets/meshes/rotary_table.mesh.json; sha256=1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd)"
+   ]
+  },
+  "axis_a|gcode": {
+   "code": "toolpath-actor",
+   "text": "运动链成员:刀路由该成员的运动给出(机器级产物)",
+   "evidence": [
+    "space functions 含 le_v1 运动族(apps/laser-engraver/space/le-engraver.json);G1 已交付(docs/design/g1-gcode-export.md)"
+   ]
+  },
+  "axis_a|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_a 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_a].geometry_source = asset-mesh(assets/meshes/rotary_table.mesh.json; sha256=1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd)"
+   ]
+  },
+  "axis_a|render": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_a 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_a].geometry_source = asset-mesh(assets/meshes/rotary_table.mesh.json; sha256=1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd)"
+   ]
+  },
+  "axis_x|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "axis_x|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_x 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_x].geometry_source = asset-mesh(assets/meshes/x_rail_a.mesh.json; sha256=1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f)"
+   ]
+  },
+  "axis_x|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_x 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_x].geometry_source = asset-mesh(assets/meshes/x_rail_a.mesh.json; sha256=1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f)"
+   ]
+  },
+  "axis_x|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[axis_x].geometry_source = asset-mesh(assets/meshes/x_rail_a.mesh.json; sha256=1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f)"
+   ]
+  },
+  "axis_x|gcode": {
+   "code": "toolpath-actor",
+   "text": "运动链成员:刀路由该成员的运动给出(机器级产物)",
+   "evidence": [
+    "space functions 含 le_v1 运动族(apps/laser-engraver/space/le-engraver.json);G1 已交付(docs/design/g1-gcode-export.md)"
+   ]
+  },
+  "axis_x|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_x 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_x].geometry_source = asset-mesh(assets/meshes/x_rail_a.mesh.json; sha256=1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f)"
+   ]
+  },
+  "axis_x|render": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_x 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_x].geometry_source = asset-mesh(assets/meshes/x_rail_a.mesh.json; sha256=1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f)"
+   ]
+  },
+  "axis_y|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "axis_y|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_y 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_y].geometry_source = asset-mesh(assets/meshes/y_rail_left.mesh.json; sha256=0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5)"
+   ]
+  },
+  "axis_y|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_y 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_y].geometry_source = asset-mesh(assets/meshes/y_rail_left.mesh.json; sha256=0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5)"
+   ]
+  },
+  "axis_y|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[axis_y].geometry_source = asset-mesh(assets/meshes/y_rail_left.mesh.json; sha256=0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5)"
+   ]
+  },
+  "axis_y|gcode": {
+   "code": "toolpath-actor",
+   "text": "运动链成员:刀路由该成员的运动给出(机器级产物)",
+   "evidence": [
+    "space functions 含 le_v1 运动族(apps/laser-engraver/space/le-engraver.json);G1 已交付(docs/design/g1-gcode-export.md)"
+   ]
+  },
+  "axis_y|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_y 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_y].geometry_source = asset-mesh(assets/meshes/y_rail_left.mesh.json; sha256=0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5)"
+   ]
+  },
+  "axis_y|render": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_y 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_y].geometry_source = asset-mesh(assets/meshes/y_rail_left.mesh.json; sha256=0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5)"
+   ]
+  },
+  "axis_z|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "axis_z|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_z 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=box",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_z].geometry_source = envelope(box)"
+   ]
+  },
+  "axis_z|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_z 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=box",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_z].geometry_source = envelope(box)"
+   ]
+  },
+  "axis_z|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[axis_z].geometry_source = envelope(box)"
+   ]
+  },
+  "axis_z|gcode": {
+   "code": "toolpath-actor",
+   "text": "运动链成员:刀路由该成员的运动给出(机器级产物)",
+   "evidence": [
+    "space functions 含 le_v1 运动族(apps/laser-engraver/space/le-engraver.json);G1 已交付(docs/design/g1-gcode-export.md)"
+   ]
+  },
+  "axis_z|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_z 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=box",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_z].geometry_source = envelope(box)"
+   ]
+  },
+  "axis_z|render": {
+   "code": "has-geometric-source",
+   "text": "成员 axis_z 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=box",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[axis_z].geometry_source = envelope(box)"
+   ]
+  },
+  "bench|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "bench|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 bench 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bench].geometry_source = asset-mesh(assets/meshes/bench.mesh.json; sha256=6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c)"
+   ]
+  },
+  "bench|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 bench 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bench].geometry_source = asset-mesh(assets/meshes/bench.mesh.json; sha256=6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c)"
+   ]
+  },
+  "bench|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[bench].geometry_source = asset-mesh(assets/meshes/bench.mesh.json; sha256=6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c)"
+   ]
+  },
+  "bench|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 bench 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bench].geometry_source = asset-mesh(assets/meshes/bench.mesh.json; sha256=6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c)"
+   ]
+  },
+  "bench|render": {
+   "code": "has-geometric-source",
+   "text": "成员 bench 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[bench].geometry_source = asset-mesh(assets/meshes/bench.mesh.json; sha256=6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c)"
+   ]
+  },
+  "cal_target|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "cal_target|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 cal_target 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[cal_target].geometry_source = asset-mesh(assets/meshes/cal_target.mesh.json; sha256=a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207)"
+   ]
+  },
+  "cal_target|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 cal_target 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[cal_target].geometry_source = asset-mesh(assets/meshes/cal_target.mesh.json; sha256=a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207)"
+   ]
+  },
+  "cal_target|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[cal_target].geometry_source = asset-mesh(assets/meshes/cal_target.mesh.json; sha256=a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207)"
+   ]
+  },
+  "cal_target|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 cal_target 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[cal_target].geometry_source = asset-mesh(assets/meshes/cal_target.mesh.json; sha256=a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207)"
+   ]
+  },
+  "cal_target|render": {
+   "code": "has-geometric-source",
+   "text": "成员 cal_target 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[cal_target].geometry_source = asset-mesh(assets/meshes/cal_target.mesh.json; sha256=a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207)"
+   ]
+  },
+  "camera|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "camera|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be)"
+   ]
+  },
+  "camera|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be)"
+   ]
+  },
+  "camera|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be)"
+   ]
+  },
+  "camera|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be)"
+   ]
+  },
+  "camera|render": {
+   "code": "has-geometric-source",
+   "text": "成员 camera 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[camera].geometry_source = asset-mesh(assets/meshes/camera.mesh.json; sha256=921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be)"
+   ]
+  },
+  "frame|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "frame|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 frame 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[frame].geometry_source = asset-mesh(assets/meshes/bed.mesh.json; sha256=859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4)"
+   ]
+  },
+  "frame|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 frame 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[frame].geometry_source = asset-mesh(assets/meshes/bed.mesh.json; sha256=859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4)"
+   ]
+  },
+  "frame|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[frame].geometry_source = asset-mesh(assets/meshes/bed.mesh.json; sha256=859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4)"
+   ]
+  },
+  "frame|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 frame 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[frame].geometry_source = asset-mesh(assets/meshes/bed.mesh.json; sha256=859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4)"
+   ]
+  },
+  "frame|render": {
+   "code": "has-geometric-source",
+   "text": "成员 frame 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[frame].geometry_source = asset-mesh(assets/meshes/bed.mesh.json; sha256=859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4)"
+   ]
+  },
+  "head|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "head|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 head 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[head].geometry_source = asset-mesh(assets/meshes/z_carriage.mesh.json; sha256=0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99)"
+   ]
+  },
+  "head|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 head 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[head].geometry_source = asset-mesh(assets/meshes/z_carriage.mesh.json; sha256=0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99)"
+   ]
+  },
+  "head|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[head].geometry_source = asset-mesh(assets/meshes/z_carriage.mesh.json; sha256=0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99)"
+   ]
+  },
+  "head|gcode": {
+   "code": "toolpath-actor",
+   "text": "运动链成员:刀路由该成员的运动给出(机器级产物)",
+   "evidence": [
+    "space functions 含 le_v1 运动族(apps/laser-engraver/space/le-engraver.json);G1 已交付(docs/design/g1-gcode-export.md)"
+   ]
+  },
+  "head|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 head 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[head].geometry_source = asset-mesh(assets/meshes/z_carriage.mesh.json; sha256=0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99)"
+   ]
+  },
+  "head|render": {
+   "code": "has-geometric-source",
+   "text": "成员 head 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[head].geometry_source = asset-mesh(assets/meshes/z_carriage.mesh.json; sha256=0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99)"
+   ]
+  },
+  "projector|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "projector|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 projector 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[projector].geometry_source = asset-mesh(assets/meshes/projector.mesh.json; sha256=39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa)"
+   ]
+  },
+  "projector|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 projector 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[projector].geometry_source = asset-mesh(assets/meshes/projector.mesh.json; sha256=39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa)"
+   ]
+  },
+  "projector|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[projector].geometry_source = asset-mesh(assets/meshes/projector.mesh.json; sha256=39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa)"
+   ]
+  },
+  "projector|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 projector 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[projector].geometry_source = asset-mesh(assets/meshes/projector.mesh.json; sha256=39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa)"
+   ]
+  },
+  "projector|render": {
+   "code": "has-geometric-source",
+   "text": "成员 projector 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[projector].geometry_source = asset-mesh(assets/meshes/projector.mesh.json; sha256=39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa)"
+   ]
+  },
+  "workpiece|cad-bom": {
+   "code": "target-applicable",
+   "text": "BOM 零件配置合并视图,真源 = catalog/parts.json(16 类目,每条带出处)",
+   "evidence": [
+    "apps/laser-engraver/catalog/parts.json:catalog_version 1.0 · categories 16 类",
+    "artifacts/laser-engraver/bom.json + bom.csv(行 76/76,每条 source 非空,bom-projection 3d13882cd14b)"
+   ]
+  },
+  "workpiece|cad-step": {
+   "code": "has-geometric-source",
+   "text": "成员 workpiece 有几何来源 ⇒ 导出 cad-step",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[workpiece].geometry_source = asset-mesh(assets/meshes/workpiece.mesh.json; sha256=219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4)"
+   ]
+  },
+  "workpiece|csg-tree": {
+   "code": "has-geometric-source",
+   "text": "成员 workpiece 有几何来源 ⇒ 导出 csg-tree",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[workpiece].geometry_source = asset-mesh(assets/meshes/workpiece.mesh.json; sha256=219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4)"
+   ]
+  },
+  "workpiece|external-validation": {
+   "code": "has-geometric-source",
+   "text": "外部校验(OCCT/trimesh/ezdxf)读 assembly.step/obj/ply",
+   "evidence": [
+    "产物 assembly.step 存在",
+    "csg-tree.json members[workpiece].geometry_source = asset-mesh(assets/meshes/workpiece.mesh.json; sha256=219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4)"
+   ]
+  },
+  "workpiece|mesh-stl": {
+   "code": "has-geometric-source",
+   "text": "成员 workpiece 有几何来源 ⇒ 导出 mesh-stl",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[workpiece].geometry_source = asset-mesh(assets/meshes/workpiece.mesh.json; sha256=219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4)"
+   ]
+  },
+  "workpiece|render": {
+   "code": "has-geometric-source",
+   "text": "成员 workpiece 有几何来源 ⇒ 导出 render",
+   "evidence": [
+    "geometry.mapping=asset-mesh",
+    "geom_存在=true",
+    "asset=(无)",
+    "csg-tree.json members[workpiece].geometry_source = asset-mesh(assets/meshes/workpiece.mesh.json; sha256=219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4)"
+   ]
+  }
+ },
+ "export_spec_overrides": {
+  "axis_a|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "axis_a|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rotary_table.mesh.json sha256:1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rotary_table'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_a|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rotary_table.mesh.json sha256:1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rotary_table'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_a|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rotary_table.mesh.json sha256:1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rotary_table'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_a|gcode": {
+   "mode": "toolpath",
+   "mapping": "le.gcode_motion(行为)× 运动程序",
+   "source": "Run 轨迹量(pos_target/prog_index/beam_power)+ 细分属性(travel/lead/steps_per_rev/microsteps); fixtures/g1-square.gcode",
+   "placement": "Run@step 头位姿(机器级产物)",
+   "appearance": "不适用(刀路无外观)",
+   "outputs": [
+    "fixtures/g1-square.gcode",
+    "docs/design/g1-gcode-export.md"
+   ],
+   "verification": {
+    "assert": "G1 逐路径对账 16/16(最大误差 7.82e-11 m ≤ 容差 2.5e-6 m)+ 轨道C 往返等价(编译→运行→反向导出→再编译):逐路径 Run1/Run2 最大偏差 0.0 m ≤ 1 细分步 · 开光区间一致 · 判定记录逐字段相同(数值最大偏差 0.0 m)(docs/design/gcode-roundtrip.md;apps/laser-engraver/tools/gcode-roundtrip-check.sh)",
+    "result": "PASS(roundtrip PASS · 路径偏差 0.0 m · 区间一致 · 判定逐字段同)"
+   }
+  },
+  "axis_a|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rotary_table.mesh.json sha256:1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rotary_table'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/axis_a.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0 | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_a|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/rotary_table.mesh.json sha256:1db48476d8b1be8e8d61f6c8fd9fa62bef7c1b5015d03cc21da3b1c5a82db6dd · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['rotary_table'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_x|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "axis_x|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/x_rail_a.mesh.json sha256:1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['x_rail_a'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_x|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/x_rail_a.mesh.json sha256:1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['x_rail_a'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_x|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/x_rail_a.mesh.json sha256:1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['x_rail_a'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_x|gcode": {
+   "mode": "toolpath",
+   "mapping": "le.gcode_motion(行为)× 运动程序",
+   "source": "Run 轨迹量(pos_target/prog_index/beam_power)+ 细分属性(travel/lead/steps_per_rev/microsteps); fixtures/g1-square.gcode",
+   "placement": "Run@step 头位姿(机器级产物)",
+   "appearance": "不适用(刀路无外观)",
+   "outputs": [
+    "fixtures/g1-square.gcode",
+    "docs/design/g1-gcode-export.md"
+   ],
+   "verification": {
+    "assert": "G1 逐路径对账 16/16(最大误差 7.82e-11 m ≤ 容差 2.5e-6 m)+ 轨道C 往返等价(编译→运行→反向导出→再编译):逐路径 Run1/Run2 最大偏差 0.0 m ≤ 1 细分步 · 开光区间一致 · 判定记录逐字段相同(数值最大偏差 0.0 m)(docs/design/gcode-roundtrip.md;apps/laser-engraver/tools/gcode-roundtrip-check.sh)",
+    "result": "PASS(roundtrip PASS · 路径偏差 0.0 m · 区间一致 · 判定逐字段同)"
+   }
+  },
+  "axis_x|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/x_rail_a.mesh.json sha256:1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['x_rail_a'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/axis_x.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0 | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_x|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/x_rail_a.mesh.json sha256:1b5c4b4e029eeee8c3985bed93bc39d16171067940f14663e8c7a58f6eacc24f · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['x_rail_a'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_y|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "axis_y|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/y_rail_left.mesh.json sha256:0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['y_rail_left'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_y|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/y_rail_left.mesh.json sha256:0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['y_rail_left'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_y|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/y_rail_left.mesh.json sha256:0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['y_rail_left'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_y|gcode": {
+   "mode": "toolpath",
+   "mapping": "le.gcode_motion(行为)× 运动程序",
+   "source": "Run 轨迹量(pos_target/prog_index/beam_power)+ 细分属性(travel/lead/steps_per_rev/microsteps); fixtures/g1-square.gcode",
+   "placement": "Run@step 头位姿(机器级产物)",
+   "appearance": "不适用(刀路无外观)",
+   "outputs": [
+    "fixtures/g1-square.gcode",
+    "docs/design/g1-gcode-export.md"
+   ],
+   "verification": {
+    "assert": "G1 逐路径对账 16/16(最大误差 7.82e-11 m ≤ 容差 2.5e-6 m)+ 轨道C 往返等价(编译→运行→反向导出→再编译):逐路径 Run1/Run2 最大偏差 0.0 m ≤ 1 细分步 · 开光区间一致 · 判定记录逐字段相同(数值最大偏差 0.0 m)(docs/design/gcode-roundtrip.md;apps/laser-engraver/tools/gcode-roundtrip-check.sh)",
+    "result": "PASS(roundtrip PASS · 路径偏差 0.0 m · 区间一致 · 判定逐字段同)"
+   }
+  },
+  "axis_y|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/y_rail_left.mesh.json sha256:0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['y_rail_left'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/axis_y.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0 | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_y|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/y_rail_left.mesh.json sha256:0eba115c52ec00b72f0c07d0c5fcc3edb904411e727792c396e80fac7b4d16b5 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['y_rail_left'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_z|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "axis_z|cad-step": {
+   "mode": "analytic-solid",
+   "mapping": "box/cylinder 包络(,envelope 只减不增闸门)",
+   "source": "geom_shape/geom_size_x/y/z(apps/laser-engraver/space/le-engraver.json members[].attrs)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map role 缺省色",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_z|csg-tree": {
+   "mode": "analytic-solid",
+   "mapping": "box/cylinder 包络(,envelope 只减不增闸门)",
+   "source": "geom_shape/geom_size_x/y/z(apps/laser-engraver/space/le-engraver.json members[].attrs)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map role 缺省色",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_z|external-validation": {
+   "mode": "analytic-solid",
+   "mapping": "box/cylinder 包络(,envelope 只减不增闸门)",
+   "source": "geom_shape/geom_size_x/y/z(apps/laser-engraver/space/le-engraver.json members[].attrs)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map role 缺省色",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_z|gcode": {
+   "mode": "toolpath",
+   "mapping": "le.gcode_motion(行为)× 运动程序",
+   "source": "Run 轨迹量(pos_target/prog_index/beam_power)+ 细分属性(travel/lead/steps_per_rev/microsteps); fixtures/g1-square.gcode",
+   "placement": "Run@step 头位姿(机器级产物)",
+   "appearance": "不适用(刀路无外观)",
+   "outputs": [
+    "fixtures/g1-square.gcode",
+    "docs/design/g1-gcode-export.md"
+   ],
+   "verification": {
+    "assert": "G1 逐路径对账 16/16(最大误差 7.82e-11 m ≤ 容差 2.5e-6 m)+ 轨道C 往返等价(编译→运行→反向导出→再编译):逐路径 Run1/Run2 最大偏差 0.0 m ≤ 1 细分步 · 开光区间一致 · 判定记录逐字段相同(数值最大偏差 0.0 m)(docs/design/gcode-roundtrip.md;apps/laser-engraver/tools/gcode-roundtrip-check.sh)",
+    "result": "PASS(roundtrip PASS · 路径偏差 0.0 m · 区间一致 · 判定逐字段同)"
+   }
+  },
+  "axis_z|mesh-stl": {
+   "mode": "analytic-solid",
+   "mapping": "box/cylinder 包络(,envelope 只减不增闸门)",
+   "source": "geom_shape/geom_size_x/y/z(apps/laser-engraver/space/le-engraver.json members[].attrs)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map role 缺省色",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/axis_z.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "axis_z|render": {
+   "mode": "analytic-solid",
+   "mapping": "box/cylinder 包络(,envelope 只减不增闸门)",
+   "source": "geom_shape/geom_size_x/y/z(apps/laser-engraver/space/le-engraver.json members[].attrs)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map role 缺省色",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bench|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "bench|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bench.mesh.json sha256:6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bench'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bench|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bench.mesh.json sha256:6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bench'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bench|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bench.mesh.json sha256:6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bench'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bench|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bench.mesh.json sha256:6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bench'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/bench.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "bench|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bench.mesh.json sha256:6e2fda8f9bb9e408023325ebbafbfd7f08f9e53ab08152eeb5365961154de75c · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bench'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "cal_target|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "cal_target|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/cal_target.mesh.json sha256:a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['cal_target'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "cal_target|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/cal_target.mesh.json sha256:a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['cal_target'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "cal_target|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/cal_target.mesh.json sha256:a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['cal_target'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "cal_target|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/cal_target.mesh.json sha256:a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['cal_target'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/cal_target.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "cal_target|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/cal_target.mesh.json sha256:a27623d1b178cc506ced4a9d386ddfd81eb6bfbd3b4516c1796df77f46d3b207 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['cal_target'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "camera|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/camera.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "camera|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/camera.mesh.json sha256:921718d72494dec363625c2f398ac598358a6e1aad5c17d5ebfcdc95b9d022be · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['camera'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "frame|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "frame|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bed.mesh.json sha256:859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bed'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "frame|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bed.mesh.json sha256:859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bed'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "frame|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bed.mesh.json sha256:859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bed'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "frame|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bed.mesh.json sha256:859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bed'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/frame.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "frame|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/bed.mesh.json sha256:859a29be9e75ee10f8e511877e20d2daa35a2d8cf16e369d3a4e5483bee0a2c4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['bed'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "head|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "head|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/z_carriage.mesh.json sha256:0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['z_carriage'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "head|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/z_carriage.mesh.json sha256:0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['z_carriage'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "head|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/z_carriage.mesh.json sha256:0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['z_carriage'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "head|gcode": {
+   "mode": "toolpath",
+   "mapping": "le.gcode_motion(行为)× 运动程序",
+   "source": "Run 轨迹量(pos_target/prog_index/beam_power)+ 细分属性(travel/lead/steps_per_rev/microsteps); fixtures/g1-square.gcode",
+   "placement": "Run@step 头位姿(机器级产物)",
+   "appearance": "不适用(刀路无外观)",
+   "outputs": [
+    "fixtures/g1-square.gcode",
+    "docs/design/g1-gcode-export.md"
+   ],
+   "verification": {
+    "assert": "G1 逐路径对账 16/16(最大误差 7.82e-11 m ≤ 容差 2.5e-6 m)+ 轨道C 往返等价(编译→运行→反向导出→再编译):逐路径 Run1/Run2 最大偏差 0.0 m ≤ 1 细分步 · 开光区间一致 · 判定记录逐字段相同(数值最大偏差 0.0 m)(docs/design/gcode-roundtrip.md;apps/laser-engraver/tools/gcode-roundtrip-check.sh)",
+    "result": "PASS(roundtrip PASS · 路径偏差 0.0 m · 区间一致 · 判定逐字段同)"
+   }
+  },
+  "head|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/z_carriage.mesh.json sha256:0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['z_carriage'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/head.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0 | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "head|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/z_carriage.mesh.json sha256:0b1f1d08e2bac83b5e150bf8e6bd58afce84bf8c92bb8315c42f57fbe97a7d99 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['z_carriage'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿) | 已知限制(G-asset-2state):资产为静态形态,未做运动两态;本项验证只覆盖静态形态的导出与几何有效性",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "projector|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "projector|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/projector.mesh.json sha256:39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['projector'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "projector|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/projector.mesh.json sha256:39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['projector'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "projector|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/projector.mesh.json sha256:39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['projector'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "projector|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/projector.mesh.json sha256:39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['projector'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/projector.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "projector|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/projector.mesh.json sha256:39b19ac50bb2b6bdf35032825b1177cc1953ac47c2536f4756cddab25f1152fa · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['projector'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "workpiece|cad-bom": {
+   "mode": "table",
+   "mapping": "bom(零件配置合并视图,p3-bom;categories[] 读法为 P9-Q 新增)",
+   "source": "apps/laser-engraver/catalog/parts.json(catalog_version 1.0;sha 见 bom.json inputs)",
+   "placement": "rows[].attachments(挂接发现;laser 挂接 0 ⇒ 未挂接行显式列出)",
+   "appearance": "不适用(行式表产物,非几何)",
+   "outputs": [
+    "artifacts/laser-engraver/bom.json",
+    "artifacts/laser-engraver/bom.csv"
+   ],
+   "verification": {
+    "assert": "条目数 == 16 类目下条数(76 行);每条 source 非空(0 空)",
+    "result": "PASS(bom-projection PASS · 行 76/76 · 出处 3d13882cd14b)"
+   }
+  },
+  "workpiece|cad-step": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/workpiece.mesh.json sha256:219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['workpiece'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.step",
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "OCCT: solid+shell == 装配索引成员数(11);BRep 几何有效(validate_external.py ✓;当前 envelope 口径,task-22 收口后转 asset-mesh)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "workpiece|csg-tree": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/workpiece.mesh.json sha256:219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['workpiece'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/csg-tree.json"
+   ],
+   "verification": {
+    "assert": "该成员在 csg-tree.json members[] 且 geometry_source 与登记一致",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "workpiece|external-validation": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/workpiece.mesh.json sha256:219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['workpiece'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/assembly.entities.json"
+   ],
+   "verification": {
+    "assert": "tools/validate/validate_external.py 该台 ✓(OCCT/trimesh/ezdxf 断言全过)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "workpiece|mesh-stl": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/workpiece.mesh.json sha256:219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['workpiece'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/mesh/workpiece.stl"
+   ],
+   "verification": {
+    "assert": "trimesh: artifacts/laser-engraver/mesh/le-engraver/ 11 件 stl + manifest;stl 可解析、三角形数>0",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  },
+  "workpiece|render": {
+   "mode": "faceted-brep",
+   "mapping": "asset-mesh(渲染与 CAD 读同一份几何;N10 同源对账)",
+   "source": "assets/meshes/workpiece.mesh.json sha256:219a96ce56fa876cc19315bf8ac61fbcc27b076224bf9001e7b129c35a8c74f4 · license CC0-1.0(manifest apps/laser-engraver/assets/manifest.json)",
+   "placement": "挂接树 geometry.placement{parent,frame,offset}(f-assembly-spec §8);根成员绝对;动件 Run@step",
+   "appearance": "visual-map part color(parts['workpiece'].color RGB 0-1;CAD 只带颜色,材质属渲染轨)",
+   "outputs": [
+    "artifacts/laser-engraver/render/"
+   ],
+   "verification": {
+    "assert": "cprime_raster 出帧(1600×1200)+ 掩码含该成员编号(p2/projection 机检已绿)",
+    "result": "PASS(外部验证实测;哈希随 provenance 对账)"
+   }
+  }
+ },
+ "verification_notes": {},
+ "corrections": [
+  {
+   "member_id": "frame",
+   "target": "gcode",
+   "from_decision": "yes",
+   "from_code": "toolpath-actor",
+   "to_decision": "no",
+   "rationale": {
+    "code": "represented-by-other-member",
+    "text": "该成员几何不进入刀路;刀路由运动链成员(axis_x,axis_y,axis_z,axis_a,head)的运动程序给出",
+    "evidence": [
+     "fixtures/g1-square.gcode(刀路产物)仅含运动链路径量",
+     "frame 在 assembly.step 为静态结构件(csg-tree.json members[]),非运动链"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "bench",
+   "target": "gcode",
+   "from_decision": "yes",
+   "from_code": "toolpath-actor",
+   "to_decision": "no",
+   "rationale": {
+    "code": "represented-by-other-member",
+    "text": "该成员几何不进入刀路;刀路由运动链成员(axis_x,axis_y,axis_z,axis_a,head)的运动程序给出",
+    "evidence": [
+     "fixtures/g1-square.gcode(刀路产物)仅含运动链路径量",
+     "bench 在 assembly.step 为静态结构件(csg-tree.json members[]),非运动链"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "camera",
+   "target": "gcode",
+   "from_decision": "yes",
+   "from_code": "toolpath-actor",
+   "to_decision": "no",
+   "rationale": {
+    "code": "represented-by-other-member",
+    "text": "该成员几何不进入刀路;刀路由运动链成员(axis_x,axis_y,axis_z,axis_a,head)的运动程序给出",
+    "evidence": [
+     "fixtures/g1-square.gcode(刀路产物)仅含运动链路径量",
+     "camera 在 assembly.step 为静态结构件(csg-tree.json members[]),非运动链"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "projector",
+   "target": "gcode",
+   "from_decision": "yes",
+   "from_code": "toolpath-actor",
+   "to_decision": "no",
+   "rationale": {
+    "code": "represented-by-other-member",
+    "text": "该成员几何不进入刀路;刀路由运动链成员(axis_x,axis_y,axis_z,axis_a,head)的运动程序给出",
+    "evidence": [
+     "fixtures/g1-square.gcode(刀路产物)仅含运动链路径量",
+     "projector 在 assembly.step 为静态结构件(csg-tree.json members[]),非运动链"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "cal_target",
+   "target": "gcode",
+   "from_decision": "yes",
+   "from_code": "toolpath-actor",
+   "to_decision": "no",
+   "rationale": {
+    "code": "represented-by-other-member",
+    "text": "该成员几何不进入刀路;刀路由运动链成员(axis_x,axis_y,axis_z,axis_a,head)的运动程序给出",
+    "evidence": [
+     "fixtures/g1-square.gcode(刀路产物)仅含运动链路径量",
+     "cal_target 在 assembly.step 为静态结构件(csg-tree.json members[]),非运动链"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "workpiece",
+   "target": "gcode",
+   "from_decision": "yes",
+   "from_code": "toolpath-actor",
+   "to_decision": "no",
+   "rationale": {
+    "code": "represented-by-other-member",
+    "text": "该成员几何不进入刀路;刀路由运动链成员(axis_x,axis_y,axis_z,axis_a,head)的运动程序给出",
+    "evidence": [
+     "fixtures/g1-square.gcode(刀路产物)仅含运动链路径量",
+     "workpiece 在 assembly.step 为静态结构件(csg-tree.json members[]),非运动链"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "axis_x",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "axis_y",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "axis_z",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "axis_a",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "frame",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "bench",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "head",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "camera",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "projector",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "cal_target",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  },
+  {
+   "member_id": "workpiece",
+   "target": "cad-dxf",
+   "from_decision": "no",
+   "from_code": "target-not-applicable",
+   "to_decision": "no",
+   "rationale": {
+    "code": "target-not-applicable",
+    "text": "整机无板件下料需求;2D 轮廓的更完整表达在齿轮件(属 gear-train-A 空间)",
+    "evidence": [
+     "apps/laser-engraver 无板件 catalog(下料轮廓真源缺失)",
+     "artifacts/laser-engraver/gear-train-A/profiles/*.csv(G2 逐点齿廓,另一空间)⇒ 本台成员无 2D 轮廓产物"
+    ]
+   },
+   "reason": "复核修正(工程判断 ≠ 工具自动判定;依据见 evidence)"
+  }
+ ],
+ "no_absence_evidence": "no 项成员在产物里确实不存在由 R3 机检断言(该成员不在对应产物实体表/掩码/行集)",
+ "cad_bom_rows": [
+  {
+   "members": [
+    "x_nut_seat",
+    "z_nut_seat"
+   ],
+   "decision": "yes",
+   "rationale": {
+    "code": "target-applicable",
+    "text": "M9 实体化:螺母座为自制 BOM 行,BOM 视图适用",
+    "evidence": [
+     "catalog/parts.json linear_motion 类目含 x_nut_seat/z_nut_seat(自制)",
+     "fits.json 两配合声明的孔成员 = 该两件"
+    ]
+   },
+   "export_spec": {
+    "mode": "table",
+    "mapping": "bom(零件配置合并视图,p3-bom;part_id 主键)",
+    "source": {
+     "parts_json": "apps/laser-engraver/catalog/parts.json",
+     "parts_json_sha256": "sha256:807aabeccde624809980be12c96b9531cdbb4de7b6d6d74aed8d423411e784be",
+     "catalog_version": "1.0",
+     "note": "M9 实体化:螺母座为自制行(孔 H8;真源 = fits.json 配合声明)"
+    },
+    "placement": "BOM 行 attachments(挂接 x/z 轴成员)",
+    "appearance": "不适用(行式表产物)",
+    "outputs": [
+     "artifacts/laser-engraver/bom.json",
+     "artifacts/laser-engraver/bom.csv"
+    ],
+    "verification": {
+     "assert": "行数 78 == BOM 条目;自制 2/外购 76;每条带 source",
+     "result": "PASS(bom-projection PASS · 出处 3d13882c 系)"
+    }
+   },
+   "basis": "M9 实体化(BOM 自制行;C1b/C7 对账口径)"
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "renderer": "mitsuba",
+ "mitsuba_version": "3.9.1",
+ "variant": "scalar_rgb",
+ "scene": "car_paint_sphere",
+ "spp": 256,
+ "max_depth": 6,
+ "width": 320,
+ "height": 240,
+ "fov_x_deg": 39.99969731752769,
+ "focal_px": 439.6,
+ "eye": [
+  0.0,
+  -1.6,
+  0.55
+ ],
+ "target": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "exposure": 4.0,
+ "light_override": {
+  "direction": "0.3980148760839957,-0.5970223141259935,0.6965260331469924",
+  "irradiance": 1.0,
+  "note": "★ 覆盖项为空 ⇒ 用视觉映射表声明的光向/强度;非空 ⇒ 用**我们这一侧实际用的**光向/辐照度(声明-消费缺口的对齐办法)"
+ },
+ "parts": [
+  {
+   "part_id": "sphere",
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "size": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "triangles": 4096,
+   "geometry_source": "网格资产:sphere.mesh.json",
+   "material": {
+    "base_color": [
+     0.55,
+     0.05,
+     0.05
+    ],
+    "base_color_b": [
+     0.55,
+     0.05,
+     0.05
+    ],
+    "metallic": 0.0,
+    "roughness": 0.5,
+    "process": "车漆:深红底色 + 清漆(第二层 GGX · F0 = 0.04)· 基底粗糙度 0.5",
+    "color_source": "material",
+    "clearcoat": 1.0,
+    "clearcoat_roughness": 0.12
+   }
+  }
+ ],
+ "lights": [
+  {
+   "id": "key",
+   "kind": "directional",
+   "direction": [
+    0.42,
+    -0.58,
+    0.7
+   ],
+   "irradiance": 1.0,
+   "color": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ ],
+ "note": "★ 观测侧产物:由 mitsuba 3.9.1 生成(BSD-3-Clause)。几何/材质/光/相机全部读自我们这一侧的场景文件 ⇒ 等价性由构造保证。"
+}

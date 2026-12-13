@@ -1,0 +1,5207 @@
+{
+ "schema": "simspace-manufacturing-package/1.0",
+ "app": "telehand",
+ "created": "2026-11-30",
+ "generator": "tools/gen_manufacturing_package.py",
+ "counts": {
+  "bom_rows": 112,
+  "rows": 112,
+  "self_made": 75,
+  "purchased": 37,
+  "stl": 70,
+  "sheets": 5,
+  "self_made_without_geometry": 0
+ },
+ "rows": [
+  {
+   "part_id": "camera-openmv-h4",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 camera-openmv-h4;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "camera",
+   "material": "光学玻璃 + 铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.openmv.io/(核对 2026-11-23 · 官网商城可达)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.openmv.io/(核对 2026-11-23 · 官网商城可达)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.openmv.io/(核对 2026-11-23 · 官网商城可达)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "camera-openmv-h7",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 camera-openmv-h7;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "camera",
+   "material": "光学玻璃 + 铝壳(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.openmv.io/(核对 2026-11-23 · 官网商城可达)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.openmv.io/(核对 2026-11-23 · 官网商城可达)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.openmv.io/(核对 2026-11-23 · 官网商城可达)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "conn-jst-xh",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 conn-jst-xh;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "wire",
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=JST+XH+2.54+%E8%BF%9E%E6%8E%A5%E5%99%A8(核对 2026-11-23 · 按套推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=JST+XH+2.54+%E8%BF%9E%E6%8E%A5%E5%99%A8(核对 2026-11-23 · 按套推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=JST+XH+2.54+%E8%BF%9E%E6%8E%A5%E5%99%A8(核对 2026-11-23 · 按套推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "conn-xt60",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 conn-xt60;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "wire",
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=XT60+%E6%8F%92%E5%A4%B4(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=XT60+%E6%8F%92%E5%A4%B4(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=XT60+%E6%8F%92%E5%A4%B4(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "driver-tb6612",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 driver-tb6612;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "driver",
+   "material": "FR-4 PCB + 功率元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.toshiba.semicon-storage.com/(核对 2026-11-23 · 淘宝模块价)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.toshiba.semicon-storage.com/(核对 2026-11-23 · 淘宝模块价)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.toshiba.semicon-storage.com/(核对 2026-11-23 · 淘宝模块价)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "heatshrink-kit",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 heatshrink-kit;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "wire",
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E7%83%AD%E7%BC%A9%E7%AE%A1+%E5%A5%97%E4%BB%B6(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E7%83%AD%E7%BC%A9%E7%AE%A1+%E5%A5%97%E4%BB%B6(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E7%83%AD%E7%BC%A9%E7%AE%A1+%E5%A5%97%E4%BB%B6(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "mcu-esp32-c3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 mcu-esp32-c3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "mcu",
+   "material": "FR-4 PCB + 模块元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.espressif.com/(核对 2026-11-23 · 官网产品页可达;立创/淘宝行情)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.espressif.com/(核对 2026-11-23 · 官网产品页可达;立创/淘宝行情)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.espressif.com/(核对 2026-11-23 · 官网产品页可达;立创/淘宝行情)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "power-12v3a",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 power-12v3a;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "power",
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=12V3A+%E9%80%9A%E7%94%A8%E7%94%B5%E6%BA%90+CCC(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=12V3A+%E9%80%9A%E7%94%A8%E7%94%B5%E6%BA%90+CCC(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=12V3A+%E9%80%9A%E7%94%A8%E7%94%B5%E6%BA%90+CCC(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "power-24v5a",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 power-24v5a;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "power",
+   "material": "ABS 外壳 + 电源元件(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=24V5A+%E7%94%B5%E6%BA%90(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=24V5A+%E7%94%B5%E6%BA%90(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=24V5A+%E7%94%B5%E6%BA%90(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "sensor-hall-tension",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 sensor-hall-tension;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "sensor",
+   "material": "半导体 + 封装(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=49E+%E9%9C%8D%E5%B0%94%E4%BC%A0%E6%84%9F%E5%99%A8(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=49E+%E9%9C%8D%E5%B0%94%E4%BC%A0%E6%84%9F%E5%99%A8(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=49E+%E9%9C%8D%E5%B0%94%E4%BC%A0%E6%84%9F%E5%99%A8(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wire-signal-26awg",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wire-signal-26awg;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "wire",
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=8%E6%A0%B8%E5%B0%8F%E7%B0%B8%E5%B1%8F%E8%97%90%E7%BA%BF(核对 2026-11-23 · 按米推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=8%E6%A0%B8%E5%B0%8F%E7%B0%B8%E5%B1%8F%E8%97%90%E7%BA%BF(核对 2026-11-23 · 按米推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=8%E6%A0%B8%E5%B0%8F%E7%B0%B8%E5%B1%8F%E8%97%90%E7%BA%BF(核对 2026-11-23 · 按米推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wire-silicone-24awg",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wire-silicone-24awg;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "wire",
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E7%A1%85%E8%83%B6%E7%BA%BF+24AWG(核对 2026-11-23 · 按米推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E7%A1%85%E8%83%B6%E7%BA%BF+24AWG(核对 2026-11-23 · 按米推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E7%A1%85%E8%83%B6%E7%BA%BF+24AWG(核对 2026-11-23 · 按米推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "made-arm-joint-plate",
+   "member_id": "arm_joint_1",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 8,
+   "category": "unclassified",
+   "material": "铝 6061-T6 3 mm",
+   "process": "激光切割",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.1,
+    "upper_mm": 0.1,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/arm_joint_1.stl",
+    "sha256": "sha256:52fa57cdbd57135eb6bfcf6f07a7ce718051e2868c9eb931c8166553112a6ab9",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-arm-joint-plate.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.27
+   },
+   "process_card": "manufacturing/process-cards/made-arm-joint-plate.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:52fa57cdbd57135eb6bfcf6f07a7ce718051e2868c9eb931c8166553112a6ab9",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-arm-tensioner-seat",
+   "member_id": "arm_tensioner_1",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 5,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/arm_tensioner_1.stl",
+    "sha256": "sha256:b7bfd4fc21b482acf7c57f6a21cd2d8efefbe4fab8639cb805cdc334e1320117",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-arm-tensioner-seat.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "brim(底缘加裙边)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.64
+   },
+   "process_card": "manufacturing/process-cards/made-arm-tensioner-seat.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:b7bfd4fc21b482acf7c57f6a21cd2d8efefbe4fab8639cb805cdc334e1320117",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-assist-housing",
+   "member_id": "assist_motor",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/assist_motor.stl",
+    "sha256": "sha256:9366607c72da8daf97e43a9a967bb56d1acade14798bdfc9955b504c286124eb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-assist-housing.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.71
+   },
+   "process_card": "manufacturing/process-cards/made-assist-housing.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:9366607c72da8daf97e43a9a967bb56d1acade14798bdfc9955b504c286124eb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-assist-plate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 assist-plate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "铝 6061-T6 3 mm",
+   "process": "激光切割",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.1,
+    "upper_mm": 0.1,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/dxf/assist-plate.dxf",
+    "sha256": "sha256:1489561a8b8fc1aeb68219b5155ebd749487e3f7b8e26c16cb353c12b2be0e32",
+    "kind": "dxf(钣金展开,dxf-export 轨产物)"
+   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-assist-plate.dxf",
+   "print_advice": null,
+   "process_card": "manufacturing/process-cards/made-assist-plate.md",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:1489561a8b8fc1aeb68219b5155ebd749487e3f7b8e26c16cb353c12b2be0e32",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "made-cable-clip",
+   "member_id": "cable_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 5,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/cable_thumb.stl",
+    "sha256": "sha256:0dbdc9495b4df985f7eb8e342e1e4d4599890d43ac25ced78fb215091cba0a4b",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-cable-clip.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 70.51
+   },
+   "process_card": "manufacturing/process-cards/made-cable-clip.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:0dbdc9495b4df985f7eb8e342e1e4d4599890d43ac25ced78fb215091cba0a4b",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-camera-mount-palm",
+   "member_id": "camera_palm",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/camera_palm.stl",
+    "sha256": "sha256:1272521bb21923998f2ec06432a6c822c14b2508fc6a64379eeb7600d70a80d4",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-camera-mount-palm.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.27
+   },
+   "process_card": "manufacturing/process-cards/made-camera-mount-palm.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:1272521bb21923998f2ec06432a6c822c14b2508fc6a64379eeb7600d70a80d4",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-camera-mount-wrist",
+   "member_id": "camera_wrist",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/camera_wrist.stl",
+    "sha256": "sha256:7427e6e3686fc69b90703849b7d4137eb364c7fd2fab64e24230f60eb9e8ded8",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-camera-mount-wrist.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.48
+   },
+   "process_card": "manufacturing/process-cards/made-camera-mount-wrist.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:7427e6e3686fc69b90703849b7d4137eb364c7fd2fab64e24230f60eb9e8ded8",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-clutch-housing",
+   "member_id": "clutch",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[clutch_housing].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/clutch.stl",
+    "sha256": "sha256:814f0062eaa95b10f84dccc97e031c38cb182455af9fa921673f16e95994174a",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-clutch-housing.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.25
+   },
+   "process_card": "manufacturing/process-cards/made-clutch-housing.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:814f0062eaa95b10f84dccc97e031c38cb182455af9fa921673f16e95994174a",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-clutch-link-rod",
+   "member_id": "clutch",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/clutch.stl",
+    "sha256": "sha256:814f0062eaa95b10f84dccc97e031c38cb182455af9fa921673f16e95994174a",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-clutch-link-rod.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.25
+   },
+   "process_card": "manufacturing/process-cards/made-clutch-link-rod.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:814f0062eaa95b10f84dccc97e031c38cb182455af9fa921673f16e95994174a",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-finger-pad-hard",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 finger-pad-hard;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/finger-pad-hard.stl",
+    "sha256": "sha256:a3b273cd23a5fcc20e77c6ccc60fda83402183e8dcf2afdc58e653a17afe8436",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-finger-pad-hard.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.33
+   },
+   "process_card": "manufacturing/process-cards/made-finger-pad-hard.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a3b273cd23a5fcc20e77c6ccc60fda83402183e8dcf2afdc58e653a17afe8436",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-finger-pad-soft",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 finger-pad-soft;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "TPU 85A",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/finger-pad-soft.stl",
+    "sha256": "sha256:dff3e62ec07127ea78a57ec335706a99d78ec83935de69bd3c5cc707f6e49927",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-finger-pad-soft.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.14
+   },
+   "process_card": "manufacturing/process-cards/made-finger-pad-soft.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:dff3e62ec07127ea78a57ec335706a99d78ec83935de69bd3c5cc707f6e49927",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-guide-pulley-bracket",
+   "member_id": "arm_guide_1",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 5,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/arm_guide_1.stl",
+    "sha256": "sha256:4e8acac094a03d285a5cf7288abafc47e98e3a2e62d2e21076a640159810e1f3",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-guide-pulley-bracket.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.22
+   },
+   "process_card": "manufacturing/process-cards/made-guide-pulley-bracket.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:4e8acac094a03d285a5cf7288abafc47e98e3a2e62d2e21076a640159810e1f3",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-joint-yoke",
+   "member_id": "arm_joint_1",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 4,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/arm_joint_1.stl",
+    "sha256": "sha256:52fa57cdbd57135eb6bfcf6f07a7ce718051e2868c9eb931c8166553112a6ab9",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-joint-yoke.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.27
+   },
+   "process_card": "manufacturing/process-cards/made-joint-yoke.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:52fa57cdbd57135eb6bfcf6f07a7ce718051e2868c9eb931c8166553112a6ab9",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-master-backplate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 master-backplate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "铝 6061-T6 3 mm",
+   "process": "激光切割",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.1,
+    "upper_mm": 0.1,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/dxf/master-backplate.dxf",
+    "sha256": "sha256:34b54c9db47063d7ec926c2ed3fd3f93e7be3550e3ac933c9ac82257ce461fb2",
+    "kind": "dxf(钣金展开,dxf-export 轨产物)"
+   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-master-backplate.dxf",
+   "print_advice": null,
+   "process_card": "manufacturing/process-cards/made-master-backplate.md",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:34b54c9db47063d7ec926c2ed3fd3f93e7be3550e3ac933c9ac82257ce461fb2",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "made-master-palm-plate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 master-palm-plate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/master-palm-plate.stl",
+    "sha256": "sha256:5a9d90d04b1c44c57906a6a018b7bf833ee08f6060e316cbdc9ac0e9be1abfe6",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-master-palm-plate.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 13.2
+   },
+   "process_card": "manufacturing/process-cards/made-master-palm-plate.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:5a9d90d04b1c44c57906a6a018b7bf833ee08f6060e316cbdc9ac0e9be1abfe6",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-motor-box",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 motor-box;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/motor-box.stl",
+    "sha256": "sha256:4318046c805bac12339b729f067b33890294e66e0512a2c1c05c0bdce75572de",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-motor-box.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.71
+   },
+   "process_card": "manufacturing/process-cards/made-motor-box.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:4318046c805bac12339b729f067b33890294e66e0512a2c1c05c0bdce75572de",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-motor-plate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 motor-plate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "铝 6061-T6 3 mm",
+   "process": "激光切割",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.1,
+    "upper_mm": 0.1,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/dxf/motor-plate.dxf",
+    "sha256": "sha256:9d7060842847b36145a729b2ad025d7a0ffb37e83176d6c9fdeb3c6bd3e9d8b6",
+    "kind": "dxf(钣金展开,dxf-export 轨产物)"
+   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-motor-plate.dxf",
+   "print_advice": null,
+   "process_card": "manufacturing/process-cards/made-motor-plate.md",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:9d7060842847b36145a729b2ad025d7a0ffb37e83176d6c9fdeb3c6bd3e9d8b6",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "made-remote-backplate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-backplate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "铝 6061-T6 3 mm",
+   "process": "激光切割",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.1,
+    "upper_mm": 0.1,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/dxf/remote-backplate.dxf",
+    "sha256": "sha256:5138d14e1858b5a168d52772e407df7817c7601957f736a0e08fb06374660eb2",
+    "kind": "dxf(钣金展开,dxf-export 轨产物)"
+   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-remote-backplate.dxf",
+   "print_advice": null,
+   "process_card": "manufacturing/process-cards/made-remote-backplate.md",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:5138d14e1858b5a168d52772e407df7817c7601957f736a0e08fb06374660eb2",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-a-index",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-a-index;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-a-index.stl",
+    "sha256": "sha256:cb8fda0ebd1091eb1919a3c2617c1ce6de9c5a4c501ff4e88e8d2a66f2ee87e1",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-a-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 20.15
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-a-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:cb8fda0ebd1091eb1919a3c2617c1ce6de9c5a4c501ff4e88e8d2a66f2ee87e1",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-a-middle",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-a-middle;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-a-middle.stl",
+    "sha256": "sha256:5e509fd899ac3f9fc73127fe2cb9cf9b83a93de66c3a47334175b5aae7a371f4",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-a-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 22.1
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-a-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:5e509fd899ac3f9fc73127fe2cb9cf9b83a93de66c3a47334175b5aae7a371f4",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-a-pinky",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-a-pinky;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-a-pinky.stl",
+    "sha256": "sha256:2b38cfe8f457f1b0d1843ae0deafc98b46ef3fe92848997bca123bf87e945778",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-a-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 18.2
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-a-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:2b38cfe8f457f1b0d1843ae0deafc98b46ef3fe92848997bca123bf87e945778",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-a-ring",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-a-ring;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-a-ring.stl",
+    "sha256": "sha256:c0bda132277b2e42815eb867651aba5b2ba37c3c55cebf078cf0bc36a42c25d9",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-a-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 21.12
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-a-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:c0bda132277b2e42815eb867651aba5b2ba37c3c55cebf078cf0bc36a42c25d9",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-a-thumb",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-a-thumb;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-a-thumb.stl",
+    "sha256": "sha256:a9940d5f65a3773d42e72fea000a6d425549d6bce289b7049a68e667f46fb333",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-a-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 17.24
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-a-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a9940d5f65a3773d42e72fea000a6d425549d6bce289b7049a68e667f46fb333",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-b-index",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-b-index;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-b-index.stl",
+    "sha256": "sha256:28b6214c6e69e46dabafec1659fe9316b99c3f46ae70a7e6c526fa0176129665",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-b-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 12.35
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-b-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:28b6214c6e69e46dabafec1659fe9316b99c3f46ae70a7e6c526fa0176129665",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-b-middle",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-b-middle;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-b-middle.stl",
+    "sha256": "sha256:e38b5c53159283894ed566dba8b781e38c8c7cd99bebf1226da8da4cb06ecf92",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-b-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 13.88
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-b-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:e38b5c53159283894ed566dba8b781e38c8c7cd99bebf1226da8da4cb06ecf92",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-b-pinky",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-b-pinky;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-b-pinky.stl",
+    "sha256": "sha256:499dfcb6303e08c85320795317a83bce932b6be2ce32e590b70f9b4e968ec56a",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-b-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 10.85
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-b-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:499dfcb6303e08c85320795317a83bce932b6be2ce32e590b70f9b4e968ec56a",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-b-ring",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-b-ring;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-b-ring.stl",
+    "sha256": "sha256:385e996e9487395f8bdebf7e67ba0edcd5c11ca42c3de5f4aa3b490bf236d82e",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-b-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 13.12
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-b-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:385e996e9487395f8bdebf7e67ba0edcd5c11ca42c3de5f4aa3b490bf236d82e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-coupler-b-thumb",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-coupler-b-thumb;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-coupler-b-thumb.stl",
+    "sha256": "sha256:fd1f4d38ca0df87502e70cc16fceb95d723abd3aba10c6b013a9d65ba069563f",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-coupler-b-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 10.11
+   },
+   "process_card": "manufacturing/process-cards/made-remote-coupler-b-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:fd1f4d38ca0df87502e70cc16fceb95d723abd3aba10c6b013a9d65ba069563f",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-remote-link-dist-index",
+   "member_id": "remote_finger_index",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_index.stl",
+    "sha256": "sha256:ffb20afdc75837ff012d50e88d95f4d997d47ecb43a567c05fdb52a832ee08c1",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-dist-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 4.17
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-dist-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:ffb20afdc75837ff012d50e88d95f4d997d47ecb43a567c05fdb52a832ee08c1",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-dist-middle",
+   "member_id": "remote_finger_middle",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_middle.stl",
+    "sha256": "sha256:4eb88e853bf8588420382595b9efa8f1cf17d17b51072432993647c4a2fb4e95",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-dist-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 4.72
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-dist-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:4eb88e853bf8588420382595b9efa8f1cf17d17b51072432993647c4a2fb4e95",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-dist-pinky",
+   "member_id": "remote_finger_pinky",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_pinky.stl",
+    "sha256": "sha256:72643be3e32029791667b379e817bb065d10d8fbf21ac07dc7f7191ecbb1efbb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-dist-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.61
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-dist-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:72643be3e32029791667b379e817bb065d10d8fbf21ac07dc7f7191ecbb1efbb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-dist-ring",
+   "member_id": "remote_finger_ring",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_ring.stl",
+    "sha256": "sha256:f4f0f0055f1f081ba3c02ee4d94d7a19ec384f857c19a2fb4294809d35013d57",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-dist-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 4.44
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-dist-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f4f0f0055f1f081ba3c02ee4d94d7a19ec384f857c19a2fb4294809d35013d57",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-dist-thumb",
+   "member_id": "remote_finger_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_thumb.stl",
+    "sha256": "sha256:a90dc4802052956d44f930f5192c4df6a055987d0c77ae7d12b9d63b3c5e067d",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-dist-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-dist-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a90dc4802052956d44f930f5192c4df6a055987d0c77ae7d12b9d63b3c5e067d",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-mid-index",
+   "member_id": "remote_link_index",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_link_index.stl",
+    "sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-mid-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 8.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-mid-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-mid-middle",
+   "member_id": "remote_link_middle",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_link_middle.stl",
+    "sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-mid-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 8.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-mid-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-mid-pinky",
+   "member_id": "remote_link_pinky",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_link_pinky.stl",
+    "sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-mid-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 8.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-mid-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-mid-ring",
+   "member_id": "remote_link_ring",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_link_ring.stl",
+    "sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-mid-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 8.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-mid-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-mid-thumb",
+   "member_id": "remote_link_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_link_thumb.stl",
+    "sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-mid-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 8.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-mid-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a43efd41310ba56d365f0cc406ad7e4aed4e8ce34b58e87c7ba5f0cc34535984",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-prox-index",
+   "member_id": "remote_finger_index",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_index.stl",
+    "sha256": "sha256:ffb20afdc75837ff012d50e88d95f4d997d47ecb43a567c05fdb52a832ee08c1",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-prox-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 4.17
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-prox-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:ffb20afdc75837ff012d50e88d95f4d997d47ecb43a567c05fdb52a832ee08c1",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-prox-middle",
+   "member_id": "remote_finger_middle",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_middle.stl",
+    "sha256": "sha256:4eb88e853bf8588420382595b9efa8f1cf17d17b51072432993647c4a2fb4e95",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-prox-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 4.72
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-prox-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:4eb88e853bf8588420382595b9efa8f1cf17d17b51072432993647c4a2fb4e95",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-prox-pinky",
+   "member_id": "remote_finger_pinky",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_pinky.stl",
+    "sha256": "sha256:72643be3e32029791667b379e817bb065d10d8fbf21ac07dc7f7191ecbb1efbb",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-prox-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.61
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-prox-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:72643be3e32029791667b379e817bb065d10d8fbf21ac07dc7f7191ecbb1efbb",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-prox-ring",
+   "member_id": "remote_finger_ring",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_ring.stl",
+    "sha256": "sha256:f4f0f0055f1f081ba3c02ee4d94d7a19ec384f857c19a2fb4294809d35013d57",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-prox-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 4.44
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-prox-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f4f0f0055f1f081ba3c02ee4d94d7a19ec384f857c19a2fb4294809d35013d57",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-link-prox-thumb",
+   "member_id": "remote_finger_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/remote_finger_thumb.stl",
+    "sha256": "sha256:a90dc4802052956d44f930f5192c4df6a055987d0c77ae7d12b9d63b3c5e067d",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-remote-link-prox-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 3.33
+   },
+   "process_card": "manufacturing/process-cards/made-remote-link-prox-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a90dc4802052956d44f930f5192c4df6a055987d0c77ae7d12b9d63b3c5e067d",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-remote-palm-plate",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 remote-palm-plate;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/remote-palm-plate.stl",
+    "sha256": "sha256:04deae2f2f25a46323020e4200356c06636f590c2490a534931d2012eeac90b0",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-remote-palm-plate.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 10.9
+   },
+   "process_card": "manufacturing/process-cards/made-remote-palm-plate.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:04deae2f2f25a46323020e4200356c06636f590c2490a534931d2012eeac90b0",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-shaft-drum-index",
+   "member_id": "master_shaft_index",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[shaft_drum_index].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF + 钢销",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/master_shaft_index.stl",
+    "sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-shaft-drum-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.12
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-drum-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-shaft-drum-middle",
+   "member_id": "master_shaft_middle",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[shaft_drum_middle].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF + 钢销",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/master_shaft_middle.stl",
+    "sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-shaft-drum-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.12
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-drum-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-shaft-drum-pinky",
+   "member_id": "master_shaft_pinky",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[shaft_drum_pinky].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF + 钢销",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/master_shaft_pinky.stl",
+    "sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-shaft-drum-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.12
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-drum-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-shaft-drum-ring",
+   "member_id": "master_shaft_ring",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[shaft_drum_ring].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF + 钢销",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/master_shaft_ring.stl",
+    "sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-shaft-drum-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.12
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-drum-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-shaft-drum-thumb",
+   "member_id": "master_shaft_thumb",
+   "member_basis": "同名视觉件 catalog/visual-map.json parts[shaft_drum_thumb].member_id",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF + 钢销",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 34.0,
+    "lower_mm": -0.016,
+    "upper_mm": 0.0,
+    "class": "h6",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅34 h6(轴);配合 master_shaft_drum_on_shaft",
+    "fit_id": "master_shaft_drum_on_shaft"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/master_shaft_thumb.stl",
+    "sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-shaft-drum-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.12
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-drum-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:f13e18aeb1a7d9e4dfe4ef765ae9a2df30ab5dfc7d85f0944efc8d15fc0e954e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "绳与鼓轮接触无滑移",
+     "绳弹性忽略",
+     "齿面接触用包络"
+    ],
+    "coverage": [
+     "tendon_tension",
+     "cable_loss",
+     "tip_force"
+    ]
+   },
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-shaft-housing",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-housing;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/shaft-housing.stl",
+    "sha256": "sha256:14492b4e9111b0143207e5a53bdfeb66cd1caf41a23470f1d0b942167673cbd0",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-shaft-housing.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.24
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-housing.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:14492b4e9111b0143207e5a53bdfeb66cd1caf41a23470f1d0b942167673cbd0",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-shaft-tower-index",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-tower-index;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/shaft-tower-index.stl",
+    "sha256": "sha256:24222922e8bdfd437c5a0a52d22f3c3dd850ea99d672d9bf4e61a58bcc43e173",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-shaft-tower-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.06
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-tower-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:24222922e8bdfd437c5a0a52d22f3c3dd850ea99d672d9bf4e61a58bcc43e173",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-shaft-tower-middle",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-tower-middle;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/shaft-tower-middle.stl",
+    "sha256": "sha256:10a20f715247383a58fe8be0e1a0946b28ef4ebada9093b2e4a35fafcc7ba903",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-shaft-tower-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.06
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-tower-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:10a20f715247383a58fe8be0e1a0946b28ef4ebada9093b2e4a35fafcc7ba903",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-shaft-tower-pinky",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-tower-pinky;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/shaft-tower-pinky.stl",
+    "sha256": "sha256:dc061871f4a267d2e994b23c9a3d1f068ed1a06e68578889cb0fce219439c5e0",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-shaft-tower-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.06
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-tower-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:dc061871f4a267d2e994b23c9a3d1f068ed1a06e68578889cb0fce219439c5e0",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-shaft-tower-ring",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-tower-ring;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/shaft-tower-ring.stl",
+    "sha256": "sha256:6de23cf56b348236191726751445d8e93acd050d2d7960144b6ebf4324e93fbd",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-shaft-tower-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.06
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-tower-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:6de23cf56b348236191726751445d8e93acd050d2d7960144b6ebf4324e93fbd",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-shaft-tower-thumb",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-tower-thumb;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/shaft-tower-thumb.stl",
+    "sha256": "sha256:a773607c17a1644ce77dc685fd4863d788bead05754e273b5a840013defe2c01",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-shaft-tower-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.06
+   },
+   "process_card": "manufacturing/process-cards/made-shaft-tower-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:a773607c17a1644ce77dc685fd4863d788bead05754e273b5a840013defe2c01",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-sleeve-distal-index",
+   "member_id": "hand_finger_index",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_index.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-distal-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-distal-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-distal-middle",
+   "member_id": "hand_finger_middle",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_middle.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-distal-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-distal-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-distal-pinky",
+   "member_id": "hand_finger_pinky",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_pinky.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-distal-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-distal-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-distal-ring",
+   "member_id": "hand_finger_ring",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_ring.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-distal-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-distal-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-distal-thumb",
+   "member_id": "hand_finger_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_thumb.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-distal-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-distal-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-middle-index",
+   "member_id": "hand_finger_index",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_index.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-middle-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-middle-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-middle-middle",
+   "member_id": "hand_finger_middle",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_middle.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-middle-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-middle-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-middle-pinky",
+   "member_id": "hand_finger_pinky",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_pinky.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-middle-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-middle-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-middle-ring",
+   "member_id": "hand_finger_ring",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_ring.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-middle-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-middle-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-middle-thumb",
+   "member_id": "hand_finger_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_thumb.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-middle-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-middle-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-proximal-index",
+   "member_id": "hand_finger_index",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_index.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-proximal-index.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-proximal-index.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-proximal-middle",
+   "member_id": "hand_finger_middle",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_middle.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-proximal-middle.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-proximal-middle.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-proximal-pinky",
+   "member_id": "hand_finger_pinky",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_pinky.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-proximal-pinky.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-proximal-pinky.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-proximal-ring",
+   "member_id": "hand_finger_ring",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_ring.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-proximal-ring.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-proximal-ring.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-sleeve-proximal-thumb",
+   "member_id": "hand_finger_thumb",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/hand_finger_thumb.stl",
+    "sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-sleeve-proximal-thumb.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.66
+   },
+   "process_card": "manufacturing/process-cards/made-sleeve-proximal-thumb.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:01997ef01cf84b76437f24845593d96a47d03a64517992a77af468139aa52253",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-tension-sensor-mount",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 tension-sensor-mount;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/tension-sensor-mount.stl",
+    "sha256": "sha256:eccbb72fe9184af5a6771403c1e1979ad4c810b8cdbe508a74c23aafe1b4ed3e",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-tension-sensor-mount.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 2.33
+   },
+   "process_card": "manufacturing/process-cards/made-tension-sensor-mount.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:eccbb72fe9184af5a6771403c1e1979ad4c810b8cdbe508a74c23aafe1b4ed3e",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-tensioner-seat",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 tensioner-seat;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "apps/telehand/media/stl/tensioner-seat.stl",
+    "sha256": "sha256:926038cc2ecd9989970ee6c3fd2bdc1df0d27af694770d83e020ec5a5867f029",
+    "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"
+   },
+   "stl": "manufacturing/parts/made-tensioner-seat.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.25
+   },
+   "process_card": "manufacturing/process-cards/made-tensioner-seat.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:926038cc2ecd9989970ee6c3fd2bdc1df0d27af694770d83e020ec5a5867f029",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "preview",
+    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+   }
+  },
+  {
+   "part_id": "made-tube-clamp",
+   "member_id": "arm_seg_1",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 5,
+   "category": "unclassified",
+   "material": "PA-CF",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/arm_seg_1.stl",
+    "sha256": "sha256:fe3c00e5c3374ec04b30541a7061fcacabfd75c8e4ee5646c47971749b7b7c84",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-tube-clamp.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),短 轴朝上",
+    "support": "none(底面为平面)",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 7.21
+   },
+   "process_card": "manufacturing/process-cards/made-tube-clamp.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:fe3c00e5c3374ec04b30541a7061fcacabfd75c8e4ee5646c47971749b7b7c84",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "made-wrist-bracket",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wrist-bracket;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "铝 6061-T6 3 mm",
+   "process": "激光切割",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.1,
+    "upper_mm": 0.1,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/dxf/wrist-bracket.dxf",
+    "sha256": "sha256:6795e35ae63dc9067c467b0653194820d6713547c10b0d86cb55f8b23f8941dc",
+    "kind": "dxf(钣金展开,dxf-export 轨产物)"
+   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-wrist-bracket.dxf",
+   "print_advice": null,
+   "process_card": "manufacturing/process-cards/made-wrist-bracket.md",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:6795e35ae63dc9067c467b0653194820d6713547c10b0d86cb55f8b23f8941dc",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "made-wrist-strap",
+   "member_id": "camera_wrist",
+   "member_basis": "目录零件名词元+指位后缀 ⇄ 空间成员 id(对照表 TELEHAND_ALIAS;适用以 exact-mesh/<member>.stl 存在为准)",
+   "make_buy": "自制",
+   "qty": 1,
+   "category": "unclassified",
+   "material": "TPU 95A",
+   "process": "FDM 打印",
+   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "source_geometry": {
+    "path": "artifacts/telehand/exact-mesh/camera_wrist.stl",
+    "sha256": "sha256:7427e6e3686fc69b90703849b7d4137eb364c7fd2fab64e24230f60eb9e8ded8",
+    "kind": "exact-mesh(精确档解析几何:恒定半径圆角/真圆柱;M2)",
+    "diff_vs_preview": "精确档为恒定半径圆角,面片档逐面网格近似去料更多 ⇒ 两者体积差 ~11%(圆角盒类),以精确档为准(制造语义)"
+   },
+   "stl": "manufacturing/parts/made-wrist-strap.stl",
+   "sheet": null,
+   "print_advice": {
+    "orientation": "最长边平放(贴板),中 轴朝上",
+    "support": "tree(悬空特征少,树状支撑)+ brim",
+    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "aspect_ratio": 1.48
+   },
+   "process_card": "manufacturing/process-cards/made-wrist-strap.md",
+   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
+    "geometry_sha256": "sha256:7427e6e3686fc69b90703849b7d4137eb364c7fd2fab64e24230f60eb9e8ded8",
+    "process_card": true,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "closure": {
+    "tier": "exact"
+   }
+  },
+  {
+   "part_id": "alu-plate-6061-3mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 alu-plate-6061-3mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "6061-T6 铝合金(板材)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=6061%E9%93%9D%E6%9D%BF+3mm(核对 2026-11-23 · 按 45 ¥/kg 折算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=6061%E9%93%9D%E6%9D%BF+3mm(核对 2026-11-23 · 按 45 ¥/kg 折算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=6061%E9%93%9D%E6%9D%BF+3mm(核对 2026-11-23 · 按 45 ¥/kg 折算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "alu-tube-6061-od25x2",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 alu-tube-6061-od25x2;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "tube",
+   "material": "6061-T6",
+   "process": "目录未给",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;按 1688/淘宝行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;按 1688/淘宝行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;按 1688/淘宝行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "band-htd3m",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 band-htd3m;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "belt",
+   "material": "聚氨酯 + 钢芯(同步带)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.gates.com/(核对 2026-11-23 · 按 5 个 Ø24 离合轮周长估算后选 900 mm)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.gates.com/(核对 2026-11-23 · 按 5 个 Ø24 离合轮周长估算后选 900 mm)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.gates.com/(核对 2026-11-23 · 按 5 个 Ø24 离合轮周长估算后选 900 mm)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "bearing-686zz",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 bearing-686zz;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "bearing",
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 现货充足)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 现货充足)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 现货充足)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "bearing-693zz",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 bearing-693zz;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "bearing",
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 现货充足)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 现货充足)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 现货充足)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "filament-pa-cf",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 filament-pa-cf;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "PA-CF(碳纤增强尼龙)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=PA-CF+%E8%87%AD%E7%BA%A4+1.75mm(核对 2026-11-23 · 行情推算;品牌价差大(120–350))"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=PA-CF+%E8%87%AD%E7%BA%A4+1.75mm(核对 2026-11-23 · 行情推算;品牌价差大(120–350))",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=PA-CF+%E8%87%AD%E7%BA%A4+1.75mm(核对 2026-11-23 · 行情推算;品牌价差大(120–350))",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "filament-tpu-95a",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 filament-tpu-95a;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "material",
+   "material": "TPU 95A",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=TPU+95A+%E7%BA%BF%E6%9D%90(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=TPU+95A+%E7%BA%BF%E6%9D%90(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=TPU+95A+%E7%BA%BF%E6%9D%90(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "heatset-nut-m3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 heatset-nut-m3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E7%83%AD%E8%9E%8D%E9%93%9C%E8%9E%BA%E6%AF%8D+M3(核对 2026-11-23 · 通用件)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E7%83%AD%E8%9E%8D%E9%93%9C%E8%9E%BA%E6%AF%8D+M3(核对 2026-11-23 · 通用件)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E7%83%AD%E8%9E%8D%E9%93%9C%E8%9E%BA%E6%AF%8D+M3(核对 2026-11-23 · 通用件)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "lithium-grease",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 lithium-grease;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "adhesive",
+   "material": "按条目名称(润滑/胶粘剂)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.mobil.com.cn/(核对 2026-11-23 · 通用件)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.mobil.com.cn/(核对 2026-11-23 · 通用件)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.mobil.com.cn/(核对 2026-11-23 · 通用件)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "loctite-243",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 loctite-243;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "adhesive",
+   "material": "按条目名称(润滑/胶粘剂)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.loctite.com/(核对 2026-11-23 · 官网产品页可达;国内经销价)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.loctite.com/(核对 2026-11-23 · 官网产品页可达;国内经销价)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.loctite.com/(核对 2026-11-23 · 官网产品页可达;国内经销价)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "ptfe-tube-od3",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 ptfe-tube-od3;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cable_pull",
+   "material": "PTFE(四氟乙烯)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;按米计价)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;按米计价)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;按米计价)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "pulley-od20-bearing",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 pulley-od20-bearing;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "bearing",
+   "material": "GCr15 轴承钢 + A2 不锈钢壳",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;1688 同规格 5–8 元)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;1688 同规格 5–8 元)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 目录页可达;1688 同规格 5–8 元)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "rope-2mm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 rope-2mm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cable_pull",
+   "material": "PVC/硅胶绝缘 + 铜芯",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E7%BC%96%E7%BB%87%E7%BC%B9+2mm(核对 2026-11-23 · 通用件)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E7%BC%96%E7%BB%87%E7%BC%B9+2mm(核对 2026-11-23 · 通用件)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E7%BC%96%E7%BB%87%E7%BC%B9+2mm(核对 2026-11-23 · 通用件)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "screw-m3-m4-set",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 screw-m3-m4-set;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E5%86%85%E5%85%AD%E8%A7%92%E8%9E%8D%E4%B8%9D+%E5%A5%97%E4%BB%B6(核对 2026-11-23 · 通用件)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E5%86%85%E5%85%AD%E8%A7%92%E8%9E%8D%E4%B8%9D+%E5%A5%97%E4%BB%B6(核对 2026-11-23 · 通用件)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E5%86%85%E5%85%AD%E8%A7%92%E8%9E%8D%E4%B8%9D+%E5%A5%97%E4%BB%B6(核对 2026-11-23 · 通用件)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "shaft-6h8-steel",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 shaft-6h8-steel;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "fastener",
+   "material": "A2-70 不锈钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E5%85%89%E8%BD%B4+6mm+h8(核对 2026-11-23 · 通用件,按 10 mm 裁切)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E5%85%89%E8%BD%B4+6mm+h8(核对 2026-11-23 · 通用件,按 10 mm 裁切)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E5%85%89%E8%BD%B4+6mm+h8(核对 2026-11-23 · 通用件,按 10 mm 裁切)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "silicone-pad-a50",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 silicone-pad-a50;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "pad_soft",
+   "material": "硅胶 A50",
+   "process": "模压(按厂商规格)",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=A50%E7%A1%85%E8%83%B6%E5%9E%AB+2mm(核对 2026-11-23 · 通用件)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=A50%E7%A1%85%E8%83%B6%E5%9E%AB+2mm(核对 2026-11-23 · 通用件)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=A50%E7%A1%85%E8%83%B6%E5%9E%AB+2mm(核对 2026-11-23 · 通用件)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "spring-arm-tension",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 spring-arm-tension;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "spring",
+   "material": "65Mn 弹簧钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E5%BC%B9%E7%B0%A7+0.5mm+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7(核对 2026-11-23 · 通用件;刚度按线径估)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E5%BC%B9%E7%B0%A7+0.5mm+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7(核对 2026-11-23 · 通用件;刚度按线径估)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E5%BC%B9%E7%B0%A7+0.5mm+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7(核对 2026-11-23 · 通用件;刚度按线径估)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "spring-constant-force",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 spring-constant-force;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "spring",
+   "material": "65Mn 弹簧钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E6%81%92%E5%8A%9B%E5%BC%B9%E7%B0%A7+%E5%8D%B7%E7%BC%B9%E9%A9%B1%E5%8A%A8%E5%99%A8(核对 2026-11-23 · 定制件,需给预紧力与行程)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E6%81%92%E5%8A%9B%E5%BC%B9%E7%B0%A7+%E5%8D%B7%E7%BC%B9%E9%A9%B1%E5%8A%A8%E5%99%A8(核对 2026-11-23 · 定制件,需给预紧力与行程)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E6%81%92%E5%8A%9B%E5%BC%B9%E7%B0%A7+%E5%8D%B7%E7%BC%B9%E9%A9%B1%E5%8A%A8%E5%99%A8(核对 2026-11-23 · 定制件,需给预紧力与行程)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "spring-linear-2nmm",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 spring-linear-2nmm;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "spring",
+   "material": "65Mn 弹簧钢",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=%E8%87%AD%E7%BA%A5%E5%BC%B9%E7%B0%A7+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7(核对 2026-11-23 · 按 d/D/n 定制;需写明刚度公差)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=%E8%87%AD%E7%BA%A5%E5%BC%B9%E7%B0%A7+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7(核对 2026-11-23 · 按 d/D/n 定制;需写明刚度公差)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=%E8%87%AD%E7%BA%A5%E5%BC%B9%E7%B0%A7+%E5%BC%B9%E7%89%B9%E6%8A%98%E5%BC%AF%E5%BC%B9%E7%B0%A7(核对 2026-11-23 · 按 d/D/n 定制;需写明刚度公差)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "wire-rope-1p5-7x7",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 wire-rope-1p5-7x7;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "cable_pull",
+   "material": "304 不锈钢丝绳(7×7,内丝 PTFE 干膜润滑)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.taylor-wire.com/(核对 2026-11-23 · 厂家规格页可达;国内按米零售)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.taylor-wire.com/(核对 2026-11-23 · 厂家规格页可达;国内按米零售)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.taylor-wire.com/(核对 2026-11-23 · 厂家规格页可达;国内按米零售)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "drum-assist-10",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 drum-assist-10;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "spool",
+   "material": "铝合金",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 与 params.assist.motor.drum_diameter=0.010 一致)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 与 params.assist.motor.drum_diameter=0.010 一致)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 与 params.assist.motor.drum_diameter=0.010 一致)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "encoder-as5600",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 encoder-as5600;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "encoder",
+   "material": "半导体 + 封装(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://www.ams-os.com/products/sensor-solutions/position-sensors/ams-as5600(核对 2026-11-23 · 厂商产品页可达;模块价按淘宝行情)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://www.ams-os.com/products/sensor-solutions/position-sensors/ams-as5600(核对 2026-11-23 · 厂商产品页可达;模块价按淘宝行情)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://www.ams-os.com/products/sensor-solutions/position-sensors/ams-as5600(核对 2026-11-23 · 厂商产品页可达;模块价按淘宝行情)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "gearmotor-12v-100-assist",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 gearmotor-12v-100-assist;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "gearmotor",
+   "material": "铁壳 + 铜绕组(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=12V+1%3A100+%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA(核对 2026-11-23 · 行情推算)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=12V+1%3A100+%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA(核对 2026-11-23 · 行情推算)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=12V+1%3A100+%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA(核对 2026-11-23 · 行情推算)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "gearmotor-n20-12v-30",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 gearmotor-n20-12v-30;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "gearmotor",
+   "material": "铁壳 + 铜绕组(复合)",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://s.taobao.com/search?q=N20+%E9%87%8F%E5%8C%85%E8%9E%8D+12V+1%3A30(核对 2026-11-23 · 按 N20 金属齿箱系列行情推算;不同厂堵转力矩差别大)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://s.taobao.com/search?q=N20+%E9%87%8F%E5%8C%85%E8%9E%8D+12V+1%3A30(核对 2026-11-23 · 按 N20 金属齿箱系列行情推算;不同厂堵转力矩差别大)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://s.taobao.com/search?q=N20+%E9%87%8F%E5%8C%85%E8%9E%8D+12V+1%3A30(核对 2026-11-23 · 按 N20 金属齿箱系列行情推算;不同厂堵转力矩差别大)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  },
+  {
+   "part_id": "spool-remote-8",
+   "member_id": null,
+   "member_basis": "null:目录零件无同名视觉件且无对照表项(visual-map 无 spool-remote-8;BOM 挂接 linked=false)⇒ 成员对应未在真源声明",
+   "make_buy": "外购·不打印",
+   "qty": 1,
+   "category": "spool",
+   "material": "铝合金",
+   "process": "按厂商规格",
+   "tolerance": "不适用(外购按厂商规格)",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.0,
+    "class": "",
+    "basis": "厂商规格",
+    "source": "按厂商规格页验收(免带);"
+   },
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "vendor_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 卷筒本体自制;芯轴外购 φ3 圆钢)"
+   },
+   "stl": null,
+   "sheet": null,
+   "print_advice": null,
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 卷筒本体自制;芯轴外购 φ3 圆钢)",
+   "trust_source": {
+    "bom": "artifacts/telehand/bom.json(part_id 主键)",
+    "manufacturing_source": "https://cn.misumi-ec.com/(核对 2026-11-23 · 卷筒本体自制;芯轴外购 φ3 圆钢)",
+    "geometry_sha256": null,
+    "process_card": false,
+    "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
+   },
+   "note": "",
+   "closure": {
+    "tier": "preview",
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
+   }
+  }
+ ],
+ "fidelity": {
+  "model_level": "L1",
+  "model_level_reason": "空间里的绳传动/齿轮为尺寸与包络;绳弹性、齿面接触为假定",
+  "coverage": {
+   "tendon_tension": "L1+",
+   "cable_loss": "L1+",
+   "backlash": "L4+",
+   "gear_contact": "L3+",
+   "pad_contact": "L3+",
+   "joint_friction": "L3+",
+   "tip_force": "L1+"
+  },
+  "assumptions": [
+   "backlash(齿侧间隙对回差的影响):L4 未建模(公差带仅覆盖配合件)",
+   "gear_contact/pad_contact 的真实接触力学:L3 未建模"
+  ],
+  "criteria_requirements": {},
+  "note": "★ 粒度=**现象集合**(不是精度):本级**不可判**的现象已列在 assumptions 里,它们**不算通过**,只算未覆盖;跨级一致性由 tools/validate/fidelity_levels.py 检查"
+ }
+}

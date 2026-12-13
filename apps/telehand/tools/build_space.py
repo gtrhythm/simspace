@@ -42,6 +42,32 @@ VAR_DIR = os.path.join(APP, "variants")
 PARAMS_PATH = os.path.join(APP, "catalog", "params.json")
 
 SRC = {"id": "telehand.mech-v1", "version": "1.0"}
+
+def _member_asset_map():
+    """member_id → assets/meshes/<part_id>.mesh.json(经 catalog/visual-map.json 的 part→member 映射)。
+    ★ 资产文件名用 part_id,成员名用 member_id ⇒ 必须经视觉绑定表换算(不猜、不发明映射)。"""
+    import os as _os
+    app_dir = _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+    vm_path = _os.path.join(app_dir, "catalog", "visual-map.json")
+    out = {}
+    try:
+        with open(vm_path, encoding="utf-8") as fh:
+            vm = json.load(fh)
+    except Exception:
+        return out
+    for part in vm.get("parts", []):
+        mid = part.get("member_id")
+        pid = part.get("part_id")
+        if not mid or not pid or mid in out:
+            continue
+        rel = f"assets/meshes/{pid}.mesh.json"
+        if _os.path.isfile(_os.path.join(app_dir, rel)):
+            out[mid] = rel
+    return out
+
+
+_ASSET_MESH = _member_asset_map()
+
 FINGERS = ["thumb", "index", "middle", "ring", "pinky"]
 DEG = 180.0 / 3.141592653589793
 
@@ -86,6 +112,466 @@ MECH = {
 # ---------------------------------------------------------------------------
 # 成员（每个真实零件 = 一个成员；成员名按 ARCHITECTURE §3）
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# ★ 2026-12-09 补仿真的 7 个「自制件」成员（5 块钣金板 + 2 块掌板）
+#
+#   铁律：**几何 / 材料 / 质量一律从 catalog 真源读**，仓库里**不留第二份尺寸**：
+#     · 几何 = `catalog/parts-made.json` 的 `file` 指向的**几何文件本身**
+#              （DXF ⇒ CUT 层外廓闭合环的包围盒；STL ⇒ 顶点包围盒）
+#     · 材料 = 同一条目的 `material`；密度 = `materials[<material>].density_kg_m3`
+#     · 体积 = DXF ⇒ **净切割面积 × 板厚**（逐环解析 ⇒ 孔与槽已扣）
+#              STL ⇒ catalog 的 `volume_mm3`
+#     · 板厚 = catalog **材料规格**里的 "N mm"（与 `tools/gen_mesh_parts.py` 同口径）
+#   ⇒ 改 DXF / STL / catalog ⇒ 重跑本脚本即跟随；**没有"手填尺寸"的入口**。
+#
+#   本块只登记**归属（part_role / groups）与挂接位置**（挂接位置是装配决策，
+#   与既有 TREE 表同一性质）；**尺寸与质量一个字都不写死**。
+#   `geom_note` 里的 `rrect(...)` 与孔清单是**生成器出处的引用文本**
+#   （apps/telehand/tools/gen_cad.py 的 dxf_* 函数），面积/体积/质量是**真源算出来的**。
+# ---------------------------------------------------------------------------
+
+PARTS_MADE_PATH = os.path.join(APP, "catalog", "parts-made.json")
+
+# ★ catalog 的**内容版本**(不是构建戳)—— 见 `_parts_made_index()` 的说明:
+#   · CATALOG_AS_OF:内容自哪一天起未变(2026-12-09 建空间时 catalog 的 `generated` 值)
+#   · CATALOG_CONTENT_SHA256:内容哈希(不含 `generated`)⇒ 内容变了就报错,不许悄悄说谎
+#   实测:重跑 `tools/gen_cad.py --check`(它会把 `generated` 改成当天)⇒ 哈希不变 ⇒ 不漂移。
+CATALOG_AS_OF = "2026-12-03"
+CATALOG_CONTENT_SHA256 = "b1c1eef81497194669d1e4b0ab61382b29ab69ba09b85a0bb5f57e686974b0e0"
+
+# 自制件成员表：成员 ←→ 件(catalog 条目) + 归属 + 挂接位置 + 说明模板。
+MADE_PART_MEMBERS = [
+    {
+        "member": "plate_assist",
+        "part": "made-assist-plate",
+        "part_role": "assist_mount_plate",
+        "groups": ["assist"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [0.0, 0.32, 0.0285],
+        "file_text": "apps/telehand/media/dxf/assist-plate.dxf",
+        "holes": ";孔:Ø11.2 + 腰形孔 16×6.2",
+        "note": (
+            "助力模块安装板(激光切割 6061 {T} mm):外廓 {W}×{H} mm({FILE};"
+            "外廓 {OUTLINE}{SIZE}{HOLES});净切割面积 {NET} mm² ⇒ 体积 {VOL} mm³ "
+            "⇒ 质量 {MASS} g(ρ={RHO} kg/m³,apps/telehand/tools/gen_cad.py DESIGN.alu_density);"
+            "★ 仿真侧为**包络盒**(几何/材料/质量在,安装孔与安装姿态未建模);"
+            "★ 位置:助力模块分区(assist_y=0.32),板平面取 DXF 自身平面(XY),厚 {T} mm 沿 Z;"
+            "· 出处:catalog/parts-made.json#{PART}(几何文件 {SRC})"
+        ),
+    },
+    {
+        "member": "plate_master_back",
+        "part": "made-master-backplate",
+        "part_role": "palm_backplate",
+        "groups": ["hand"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [-0.1, 0.0, -0.0025],
+        "file_text": "media/dxf/master-backplate.dxf",
+        "holes": ";孔:5×Ø12.8 轴塔 + 10×Ø4.6 + 2 腰形孔",
+        "note": (
+            "穿戴端掌板铝背板(激光切割 6061 {T} mm):外廓 {W}×{H} mm({FILE};"
+            "外廓 {OUTLINE}{SIZE}{HOLES});净切割面积 {NET} mm² ⇒ 体积 {VOL} mm³ "
+            "⇒ 质量 {MASS} g(ρ={RHO});"
+            "★ 与打印掌板 made-master-palm-plate **叠合**(gen_cad.py dxf_master_backplate:"
+            "『与打印掌板叠合,提高刚度 + 落安装点』)⇒ 是**独立件**(不是掌板的一部分)"
+            "⇒ 仿真侧独立成员;叠合侧在 Z 负向(掌板之下);"
+            "· 出处:catalog/parts-made.json#{PART}(几何文件 {SRC})"
+        ),
+    },
+    {
+        "member": "plate_master_palm",
+        "part": "made-master-palm-plate",
+        "part_role": "palm_plate",
+        "groups": ["hand"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [-0.1, 0.0, 0.005],
+        "file_text": "media/stl/master-palm-plate.stl",
+        "note": (
+            "穿戴端掌板(FDM PA-CF:平板 + 走线槽 + 腕带座 + 5 个输出轴塔):"
+            "STL {FILE} 包围盒 {W}×{H}×{D} mm;"
+            "catalog/parts-made.json#{PART}:volume_mm3={VOL} ⇒ 质量 {MASS} g"
+            "(ρ=1.10 g/cm³ = {RHO} kg/m³);"
+            "★ 仿真侧为**包络盒**(轴塔/走线槽/腕带座的细部几何未建模)"
+        ),
+    },
+    {
+        "member": "plate_motor",
+        "part": "made-motor-plate",
+        "part_role": "motor_mount_plate",
+        "groups": ["remote"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [-0.1, 0.6, 0.03],
+        "file_text": "media/dxf/motor-plate.dxf",
+        "outline": "rrect(-W/2,0,W/2,{H}),W=DESIGN.motor_box_w={W}",
+        "holes": ";孔:5×Ø23 电机法兰 + 5×Ø6.4 + 5×Ø4.2",
+        "note": (
+            "远端电机安装板(激光切割 6061 {T} mm):外廓 {W}×{H} mm({FILE};"
+            "外廓 {OUTLINE}{SIZE}{HOLES});净切割面积 {NET} mm² ⇒ 体积 {VOL} mm³ "
+            "⇒ 质量 {MASS} g(ρ={RHO});"
+            "★ 登记发现:DXF 内 5 个 Ø23 法兰孔的 X(-22/0/22/44/66)超出外廓 X(-46..46)"
+            "⇒ 生成器与板外形不自洽(不改 catalog,登记为发现);"
+            "★ 位置:远端电机排(remote_y=0.6,电机轴高 z=0.03);"
+            "· 出处:catalog/parts-made.json#{PART}(几何文件 {SRC})"
+        ),
+    },
+    {
+        "member": "plate_remote_back",
+        "part": "made-remote-backplate",
+        "part_role": "palm_backplate",
+        "groups": ["remote"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [-0.1, 0.7, -0.0025],
+        "file_text": "media/dxf/remote-backplate.dxf",
+        "holes": ";孔:5×Ø5.6 指根孔",
+        "note": (
+            "远端掌板铝背板(激光切割 6061 {T} mm):外廓 {W}×{H} mm({FILE};"
+            "外廓 {OUTLINE}{SIZE}{HOLES});净切割面积 {NET} mm² ⇒ 体积 {VOL} mm³ "
+            "⇒ 质量 {MASS} g(ρ={RHO});"
+            "★ 与打印掌板 made-remote-palm-plate 叠合 ⇒ 独立件 ⇒ 仿真侧独立成员;"
+            "· 出处:catalog/parts-made.json#{PART}(几何文件 {SRC})"
+        ),
+    },
+    {
+        "member": "plate_remote_palm",
+        "part": "made-remote-palm-plate",
+        "part_role": "palm_plate",
+        "groups": ["remote"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [-0.1, 0.7, 0.005],
+        "file_text": "media/stl/remote-palm-plate.stl",
+        "note": (
+            "远端掌板(FDM PA-CF:5 指根座 + 电机盒口 + 相机座):"
+            "STL {FILE} 包围盒 {W}×{H}×{D} mm;"
+            "catalog/parts-made.json#{PART}:volume_mm3={VOL} ⇒ 质量 {MASS} g"
+            "(ρ={RHO} kg/m³);"
+            "★ 仿真侧为**包络盒**;位置取远端掌分区(remote_y=0.7,与 camera_palm 同侧)"
+        ),
+    },
+    {
+        "member": "bracket_wrist",
+        "part": "made-wrist-bracket",
+        "part_role": "wrist_bracket",
+        "groups": ["hand"],
+        "parent": "scenario_cond",
+        "frame": "base",
+        "offset": [-0.1, 0.075, 0.0],
+        "file_text": "media/dxf/wrist-bracket.dxf",
+        "holes": ";孔:2 腰形孔 14×6.2 + Ø6.4",
+        "note": (
+            "腕带铝支架(激光切割 6061 {T} mm):外廓 {W}×{H} mm({FILE};"
+            "外廓 {OUTLINE}{SIZE}{HOLES});净切割面积 {NET} mm² ⇒ 体积 {VOL} mm³ "
+            "⇒ 质量 {MASS} g(ρ={RHO});"
+            "★ 位置:穿戴端(master)腕带处 —— 掌板(y=0)与臂段第一段(arm_y=0.15)之间;"
+            "★ 仿真侧为包络盒;"
+            "· 出处:catalog/parts-made.json#{PART}(几何文件 {SRC})"
+        ),
+    },
+]
+
+
+def _parts_made_index():
+    """catalog/parts-made.json ⇒ (条目按 id, 清单版本串, 材料密度表)。
+
+    ★ **版本串钉在"内容版本"上,不是"构建戳"上**:
+      `catalog/parts-made.json` 的 `generated` 字段是 **CAD 生成器的构建戳**
+      (`apps/telehand/tools/gen_cad.py`:`STAMP = datetime.date.today().isoformat()`)
+      ⇒ 每跑一次 `gen_cad.py --check` 它就变成当天 ⇒ 拿它当版本号 ⇒
+      **空间定义每天漂移**(而 `tools/p2-check.sh` 的 F1「build_space --check」会红)。
+      ⇒ 版本串 = `schema` + **内容 as-of 日期**(CATALOG_AS_OF),并用**内容哈希自检**:
+      内容真变了 ⇒ 直接报错(提示更新版本戳并重建空间),**不悄悄说谎**。
+    """
+    import hashlib
+
+    with open(PARTS_MADE_PATH, "r", encoding="utf-8") as fh:
+        doc = json.load(fh)
+    items = {row["id"]: row for row in (doc.get("items") or []) if row.get("id")}
+    payload = {
+        "schema": doc.get("schema"),
+        "materials": doc.get("materials"),
+        "items": doc.get("items"),
+    }
+    digest = hashlib.sha256(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    if digest != CATALOG_CONTENT_SHA256:
+        raise ValueError(
+            "catalog/parts-made.json 的**内容**变了(哈希 %s ≠ 钉住的 %s)⇒ "
+            "请更新 build_space.py 的 CATALOG_AS_OF / CATALOG_CONTENT_SHA256 并重建空间"
+            % (digest, CATALOG_CONTENT_SHA256))
+    version = "%s (%s)" % (doc.get("schema"), CATALOG_AS_OF)
+    return items, version, (doc.get("materials") or {})
+
+
+def _material_density(material: str, materials: dict) -> float:
+    """材料密度(kg/m³)：`materials[<material>].density_kg_m3`。
+
+    ★ 目录里材料的**键**可能比条目的 `material` 短（"铝 6061-T6" vs "铝 6061-T6 3 mm"）
+      ⇒ 先精确匹配、再取**最长前缀**；都读不到就报错（密度不许猜）。
+    """
+    spec = materials.get(material)
+    if spec is None:
+        keys = [k for k in materials if material.startswith(k)]
+        if keys:
+            spec = materials[max(keys, key=len)]
+    if not isinstance(spec, dict) or spec.get("density_kg_m3") is None:
+        raise ValueError("catalog 里读不到密度(材料=%r)" % material)
+    return float(spec["density_kg_m3"])
+
+
+def _plate_thickness_mm(material: str, materials: dict) -> float:
+    """板厚(mm)：从 catalog 的**材料规格**读（如 "铝 6061-T6 3 mm"）。
+
+    ★ 读不到就报错 —— 板厚**不许猜**（第二份尺寸真源的入口就在这里）。
+      口径与 `tools/gen_mesh_parts.py` 的 `catalog_plate_thickness_mm` 一致。
+    """
+    import re
+
+    candidates = [material]
+    spec = materials.get(material)
+    if isinstance(spec, dict):
+        candidates.append(str(spec.get("process") or ""))
+        candidates.append(str(spec.get("note") or ""))
+    for text in candidates:
+        found = re.search(r"(\d+(?:\.\d+)?)\s*mm", text)
+        if found:
+            return float(found.group(1))
+    raise ValueError("catalog 里读不到板厚(材料=%r)" % material)
+
+
+def _stl_bbox_mm(path: str):
+    """STL 顶点包围盒(mm) —— 件几何的真值（catalog `file` 指向它）。"""
+    import re
+    import struct
+
+    data = open(path, "rb").read()
+    if len(data) < 84:
+        return None
+    head = data[:80].lstrip()
+    if head[:5].lower() == b"solid" and b"facet" in data[:512]:
+        nums = re.findall(rb"vertex\s+([-0-9.eE+]+)\s+([-0-9.eE+]+)\s+([-0-9.eE+]+)", data)
+        verts = [(float(a), float(b), float(c)) for a, b, c in nums]
+    else:
+        count = struct.unpack("<I", data[80:84])[0]
+        off = 84
+        verts = []
+        for _ in range(count):
+            if off + 50 > len(data):
+                break
+            vals = struct.unpack("<12fH", data[off:off + 50])
+            off += 50
+            for k in range(3):
+                verts.append((vals[3 + k * 3], vals[4 + k * 3], vals[5 + k * 3]))
+    if not verts:
+        return None
+    xs = [v[0] for v in verts]
+    ys = [v[1] for v in verts]
+    zs = [v[2] for v in verts]
+    return (max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs))
+
+
+def _dxf_cut_loops(path: str):
+    """DXF 的 **CUT 层**实体 ⇒ 闭合环（点列，mm）。
+
+    ★ 口径：只取**切割轮廓**实体（LINE/ARC/CIRCLE）；`ENGRAVE` 图层是刻字 ⇒ 不算。
+      弧按 24 段折线化、圆按 48 段折线化；按端点相接把实体串成闭环。
+    ★ 与 2026-12-09 建空间时用的算法**逐行同源**（同一份推导链 ⇒ 同样的数）。
+    """
+    import math
+
+    import ezdxf
+
+    def points_of(entity):
+        kind = entity.dxftype()
+        if kind == "LINE":
+            start = entity.dxf.start
+            end = entity.dxf.end
+            return [(start.x, start.y), (end.x, end.y)]
+        if kind == "ARC":
+            center = entity.dxf.center
+            radius = entity.dxf.radius
+            a0 = math.radians(entity.dxf.start_angle)
+            a1 = math.radians(entity.dxf.end_angle)
+            if a1 <= a0:
+                a1 += 2.0 * math.pi
+            out = []
+            for i in range(25):
+                angle = a0 + (a1 - a0) * i / 24.0
+                out.append((center.x + radius * math.cos(angle),
+                            center.y + radius * math.sin(angle)))
+            return out
+        if kind == "CIRCLE":
+            center = entity.dxf.center
+            radius = entity.dxf.radius
+            return [(center.x + radius * math.cos(2.0 * math.pi * i / 48.0),
+                     center.y + radius * math.sin(2.0 * math.pi * i / 48.0))
+                    for i in range(48)]
+        return []
+
+    document = ezdxf.readfile(path)
+    entities = [e for e in document.modelspace() if e.dxf.layer == "CUT"]
+    segments = []
+    for entity in entities:
+        pts = points_of(entity)
+        if len(pts) >= 2:
+            segments.append(pts)
+    segments.sort(key=lambda s: -len(s))
+    remaining = list(segments)
+    loops = []
+    while remaining:
+        loop = list(remaining.pop(0))
+        changed = True
+        while changed:
+            changed = False
+            for i, seg in enumerate(remaining):
+                if abs(loop[-1][0] - seg[0][0]) < 1e-6 and abs(loop[-1][1] - seg[0][1]) < 1e-6:
+                    loop += seg[1:]
+                    remaining.pop(i)
+                    changed = True
+                    break
+                if abs(loop[-1][0] - seg[-1][0]) < 1e-6 and abs(loop[-1][1] - seg[-1][1]) < 1e-6:
+                    loop += seg[-2::-1]
+                    remaining.pop(i)
+                    changed = True
+                    break
+                if abs(loop[0][0] - seg[-1][0]) < 1e-6 and abs(loop[0][1] - seg[-1][1]) < 1e-6:
+                    loop = seg[:-1] + loop
+                    remaining.pop(i)
+                    changed = True
+                    break
+                if abs(loop[0][0] - seg[0][0]) < 1e-6 and abs(loop[0][1] - seg[0][1]) < 1e-6:
+                    loop = seg[-2::-1] + loop
+                    remaining.pop(i)
+                    changed = True
+                    break
+        loops.append(loop)
+    return loops
+
+
+def _loop_area_mm2(loop) -> float:
+    """闭合环面积（mm²，鞋带公式）。"""
+    total = 0.0
+    for i in range(len(loop)):
+        x1, y1 = loop[i]
+        x2, y2 = loop[(i + 1) % len(loop)]
+        total += x1 * y2 - x2 * y1
+    return abs(total) / 2.0
+
+
+def _dxf_cut_geometry(path: str):
+    """DXF ⇒ (净切割面积 mm², 外廓包围盒 (x0, y0, x1, y1) mm)。
+
+    ★ **净切割面积** = 外廓环面积 − Σ(孔/槽环面积)（孔与槽都扣）。
+      外廓 = 面积最大的那个环（= 外形；内部孔/槽的环更小）。
+    """
+    loops = _dxf_cut_loops(path)
+    if not loops:
+        raise ValueError("DXF 里没有 CUT 层轮廓:%s" % path)
+    outer = max(loops, key=_loop_area_mm2)
+    net = _loop_area_mm2(outer) - sum(
+        _loop_area_mm2(l) for l in loops if l is not outer)
+    xs = [p[0] for p in outer]
+    ys = [p[1] for p in outer]
+    return net, (min(xs), min(ys), max(xs), max(ys))
+
+
+def _fmt_mm(value: float) -> str:
+    """毫米数的统一写法（整数不带小数点；小数保留原样）。"""
+    return "%g" % value
+
+
+def build_made_part_members() -> list:
+    """7 个自制件成员（板件 5 + 掌板 2）—— 几何/材料/质量全部从 catalog 真源读。
+
+    ★ 与 `build_members` 的既有成员**分开构造**：这 7 件的属性集合是**件级口径**
+      （part_source / mass_kg 逐件出处），不走"几何包络 + 资产绑定"的通用分支。
+    """
+    items, parts_made_version, materials = _parts_made_index()
+    catalog_source = {"id": "catalog/parts-made.json", "version": parts_made_version}
+    out = []
+    for spec in MADE_PART_MEMBERS:
+        item = items.get(spec["part"])
+        if item is None:
+            raise ValueError("catalog/parts-made.json 里没有件:%s" % spec["part"])
+        relative = item.get("file") or ""
+        if not relative:
+            raise ValueError("catalog 条目没有真源文件:%s" % spec["part"])
+        source_path = os.path.join(APP, relative)
+        material = str(item.get("material") or "")
+        density = _material_density(material, materials)
+        if relative.lower().endswith(".dxf"):
+            net, (x0, y0, x1, y1) = _dxf_cut_geometry(source_path)
+            thickness = _plate_thickness_mm(material, materials)
+            net = round(net, 1)
+            volume = net * thickness
+            w = x1 - x0
+            h = y1 - y0
+            d = thickness
+            outline = spec.get("outline") or "rrect({X0},{Y0},{X1},{Y1})"
+            outline = outline.format(X0=_fmt_mm(x0), Y0=_fmt_mm(y0),
+                                     X1=_fmt_mm(x1), Y1=_fmt_mm(y1),
+                                     W=_fmt_mm(w), H=_fmt_mm(h))
+            size_text = "" if spec.get("outline") else " ⇒ %s×%s" % (_fmt_mm(w), _fmt_mm(h))
+        else:
+            box = _stl_bbox_mm(source_path)
+            if box is None:
+                raise ValueError("读不出 STL 包围盒:%s" % relative)
+            w, h, d = box
+            volume = float(item.get("volume_mm3") or 0.0)
+            outline = ""
+            size_text = ""
+        mass = round(volume * density * 1e-9, 5)
+        note = spec["note"].format(
+            W=_fmt_mm(w), H=_fmt_mm(h), D=_fmt_mm(d),
+            T=_fmt_mm(d) if relative.lower().endswith(".dxf") else "",
+            FILE=spec.get("file_text") or relative,
+            OUTLINE=outline, SIZE=size_text, HOLES=spec.get("holes") or "",
+            NET="%.1f" % net if relative.lower().endswith(".dxf") else "",
+            VOL="%.1f" % volume, MASS="%.2f" % (volume * density * 1e-6),
+            RHO=_fmt_mm(density), PART=spec["part"], SRC=relative,
+        )
+        attrs = {
+            "part_role": {"dim": None, "value": spec["part_role"], "source": SRC},
+            "geom_shape": {"dim": None, "value": "box", "source": SRC},
+            "geom_size_x": {"dim": "m", "value": w / 1000.0, "source": SRC},
+            "geom_size_y": {"dim": "m", "value": h / 1000.0, "source": SRC},
+            "geom_size_z": {"dim": "m", "value": d / 1000.0, "source": SRC},
+            "material": {"dim": None, "value": material, "source": SRC},
+            "mass": {"dim": "kg", "value": mass, "source": SRC},
+            "mass_kg": {"dim": "kg", "value": mass, "source": catalog_source},
+            "geom_note": {"dim": None, "value": note, "source": SRC},
+            "geometry.placement": {
+                "dim": None,
+                "value": {
+                    "parent": spec["parent"],
+                    "frame": spec["frame"],
+                    "offset": list(spec["offset"]),
+                },
+                "source": SRC,
+            },
+            "part_source": {
+                "dim": None,
+                "value": ("件 %s · 真源 apps/telehand/catalog/parts-made.json · "
+                          "几何文件 %s · 几何/质量推导见 geom_note"
+                          % (spec["part"], relative)),
+                "source": catalog_source,
+            },
+        }
+        out.append({
+            "id": spec["member"],
+            "pose": {"position": [0.0, 0.0, 0.0]},
+            "env_accept": ["inertial"],
+            "groups": list(spec["groups"]),
+            "vars": {},
+            "attrs": attrs,
+        })
+    return out
 
 
 def build_members(p: dict) -> list:
@@ -407,6 +893,198 @@ def build_members(p: dict) -> list:
             "height": (float(remote["camera"]["palm"]["resolution"][1]), None),
         },
     )
+    # ★ 渲染向相机成员(SP-43「传感器=成员」;visual-binding-spec §2.2):renderkit
+    #   的 read_camera 按 id=camera 读内参(渲染向参数:分辨率/像元/焦距)。
+    #   camera_wrist / camera_palm 是真实零件成员;本成员是**观测口径**的挂点,
+    #   全部属性都是渲染向 —— 没有任何物理函数读它 ⇒ 判定结论不变(Q4/§2.2 硬规则)。
+    member(
+        "camera",
+        ["camera", "sensor"],
+        {
+            "part_role": ("camera", None),
+            "type": (remote["camera"]["wrist"]["type"], None),
+            "resolution_x_px": (float(remote["camera"]["wrist"]["resolution"][0]), None),
+            "resolution_y_px": (float(remote["camera"]["wrist"]["resolution"][1]), None),
+            # 像元 2.2 μm / 焦距 3.0 mm:OpenMV H7 族(OV5640)工程估算,与行程无关
+            "pixel_size_um": (2.2, None),
+            "lens_focal_len": (0.003, "m"),
+        },
+    )
+
+    # ★ 成员几何属性(visual-binding-spec §2.1:几何是带量纲的**属性**,住在成员上;
+    #   视觉映射表 catalog/visual-map.json 的 parts[].size 留 null ⇒ 继承这里 ⇒
+    #   几何单一真源在本生成器)。全部渲染向,没有物理函数读 geom_* ⇒ 判定不变。
+    flen = remote["finger_len"]
+    spool_d = remote["spool_diameter"]
+    seg = arm["segment_length"]
+    tube = arm["tube"]["outer_diameter"]
+    geom = {}
+    for f in FINGERS:
+        x_len = hand["phalange_len"]
+        shell_len = x_len["proximal"] + x_len["middle"] + x_len["distal"]
+        geom[f"hand_finger_{f}"] = (0.032, 0.032, shell_len, "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似")
+        geom[f"glove_link_{f}"] = (0.020, 0.020, 0.020, "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm")
+        geom[f"master_shaft_{f}"] = (0.034, 0.034, 0.016, "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)")
+        geom[f"encoder_{f}"] = (0.022, 0.018, 0.010, "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)")
+        geom[f"cable_{f}"] = (0.005, 0.005, 0.35, "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理")
+        geom[f"remote_motor_{f}"] = (0.0204, 0.0204, 0.0389, "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)")
+        geom[f"remote_spool_{f}"] = (spool_d, spool_d, 0.012, "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)")
+        geom[f"remote_link_{f}"] = (0.050, 0.039, 0.006, "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒")
+        geom[f"remote_finger_{f}"] = (0.018, 0.018, flen[f], f"远端指身:remote.finger_len/{f}")
+        geom[f"pad_{f}"] = (0.016, 0.016, 0.006, "指垫(parts-made finger-pad-soft/hard)")
+    for i in range(1, 6):
+        geom[f"arm_seg_{i}"] = (seg - 0.02, tube, tube, "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)")
+        geom[f"arm_guide_{i}"] = (0.036, 0.036, 0.044, "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44")
+        geom[f"arm_tensioner_{i}"] = (0.036, 0.022, 0.022, "张紧座(arm.tensioner k=50 preload=2N)")
+        if i < 5:
+            geom[f"arm_joint_{i}"] = (0.043, 0.034, 0.034, "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)")
+    geom["clutch"] = (0.050, 0.040, 0.040, "单向棘轮离合座(parts-made clutch-housing;鼓 ∅8)")
+    geom["assist_spring"] = (0.030, 0.030, 0.040, "助力弹簧:stroke 40mm(assist.spring_stroke)")
+    geom["assist_motor"] = (0.092, 0.046, 0.034, "助力电机+减速箱:media/stl motor-box 实测 92×46×34 ⇒ 包络盒(parts-motors gearmotor-12v-100-assist)")
+    geom["object"] = (0.080, 0.080, 0.080, "抓取物 0.5kg,80mm 立方示意(remote.object_mass)")
+    geom["camera_wrist"] = (0.046, 0.031, 0.031, "腕部相机+抱箍座:media/stl camera-mount-wrist 实测 28×30.15×30 ⇒ 包络盒 46×31×31(本体 OpenMV H7 Plus)")
+    geom["camera_palm"] = (0.036, 0.036, 0.011, "掌部相机 OpenMV H4 Plus 36×36mm 量级(parts-electronics camera-openmv-h4)")
+    geom["camera"] = (0.045, 0.020, 0.020, "主观测相机本体(观测口径成员;内参为渲染向属性,§2.2)")
+    for m in members:
+        g = geom.get(m["id"])
+        if g is not None:
+            sx, sy, sz, note = g
+            m["attrs"]["geom_shape"] = {"dim": None, "value": "box", "source": SRC}
+            m["attrs"]["geom_size_x"] = {"dim": "m", "value": sx, "source": SRC}
+            m["attrs"]["geom_size_y"] = {"dim": "m", "value": sy, "source": SRC}
+            m["attrs"]["geom_size_z"] = {"dim": "m", "value": sz, "source": SRC}
+            m["attrs"]["geom_note"] = {"dim": None, "value": note, "source": SRC}
+
+    # ★ 逐实体绑定(spec f-assembly-spec §6/§8/L4):asset-stl(真几何资产)+ 挂接树
+    ASSET_BINDINGS = {
+        "master_shaft_thumb": "media/stl/shaft-drum-thumb.stl",
+        "master_shaft_index": "media/stl/shaft-drum-index.stl",
+        "master_shaft_middle": "media/stl/shaft-drum-middle.stl",
+        "master_shaft_ring": "media/stl/shaft-drum-ring.stl",
+        "master_shaft_pinky": "media/stl/shaft-drum-pinky.stl",
+        "clutch": "media/stl/clutch-housing.stl",
+        "arm_guide_1": "media/stl/guide-pulley-bracket.stl",
+        "arm_guide_2": "media/stl/guide-pulley-bracket.stl",
+        "arm_guide_3": "media/stl/guide-pulley-bracket.stl",
+        "arm_guide_4": "media/stl/guide-pulley-bracket.stl",
+        "arm_guide_5": "media/stl/guide-pulley-bracket.stl",
+        "arm_tensioner_1": "media/stl/arm-tensioner-seat.stl",
+        "arm_tensioner_2": "media/stl/arm-tensioner-seat.stl",
+        "arm_tensioner_3": "media/stl/arm-tensioner-seat.stl",
+        "arm_tensioner_4": "media/stl/arm-tensioner-seat.stl",
+        "arm_tensioner_5": "media/stl/arm-tensioner-seat.stl",
+        "camera_wrist": "media/stl/camera-mount-wrist.stl",
+        "camera_palm": "media/stl/camera-mount-palm.stl",
+        "assist_motor": "media/stl/motor-box.stl",
+    }
+    for f in FINGERS:
+        ASSET_BINDINGS[f"pad_{f}"] = "media/stl/finger-pad-soft.stl"
+        ASSET_BINDINGS[f"hand_finger_{f}"] = f"media/stl/sleeve-proximal-{f}.stl"
+        # 理线卡(真几何资产,挂在索路成员上)
+        ASSET_BINDINGS[f"cable_{f}"] = "media/stl/cable-clip.stl"
+        ASSET_BINDINGS[f"remote_link_{f}"] = f"media/stl/remote-link-mid-{f}.stl"
+    # 运动绑定:placement 读 Run 快照量(远端指 = 主端指令角镜像;臂节 = 弯折角)
+    PLACEMENT_BINDINGS = {}
+    for f in FINGERS:
+        PLACEMENT_BINDINGS[f"remote_finger_{f}"] = (
+            f"shaft_angle_out@pair:glove_link_{f}+master_shaft_{f}", "rotate-x",
+        )
+    for i in range(1, 6):
+        PLACEMENT_BINDINGS[f"arm_seg_{i}"] = (
+            f"bend_angle@pair:arm_guide_{i}+arm_seg_{i}", "rotate-y",
+        )
+
+    # ★ 挂接树(spec f-assembly-spec §8):placement = 挂接树上保距映射的复合
+    #   geometry.placement = {parent, frame, offset(米,父本地质系)}
+    #   根唯一 = scenario_cond(绝对位=定义 pose 0,0,0);其余全部挂树 ⇒ 父动子随。
+    #   frame 声明配合基准:flush+z:<gap> = 沿 z 贴合;shaft-x:3 = 轴孔 ∅3/φ3。
+    xg = lambda i: -0.24 + i * 0.07
+    TREE = {}
+    for i, f in enumerate(FINGERS):
+        x = xg(i)
+        fl = flen[f]
+        TREE[f"hand_finger_{f}"] = ("scenario_cond", "base", [x, 0.0, 0.0425])
+        TREE[f"glove_link_{f}"] = (f"hand_finger_{f}", "mount", [0.045, 0.0, -0.0325])
+        TREE[f"master_shaft_{f}"] = (f"glove_link_{f}", "mount", [-0.045, -0.060, 0.010])
+        TREE[f"encoder_{f}"] = (f"master_shaft_{f}", "mount", [0.0, -0.045, -0.015])
+        TREE[f"cable_{f}"] = (f"hand_finger_{f}", "mount", [0.055, 0.055, 0.1325])
+        TREE[f"remote_motor_{f}"] = ("scenario_cond", "base", [x, 0.60, 0.030])
+        TREE[f"remote_spool_{f}"] = (f"remote_motor_{f}", "shaft-x:3", [0.0, -0.035, 0.0])
+        TREE[f"remote_link_{f}"] = (f"remote_motor_{f}", "mount", [0.0, 0.035, 0.0])
+        TREE[f"remote_finger_{f}"] = ("scenario_cond", "base", [x, 0.70, fl / 2.0])
+        TREE[f"pad_{f}"] = (f"remote_finger_{f}", "flush+z:0", [0.0, 0.0, fl / 2.0 + 0.003])
+    TREE["arm_seg_1"] = ("scenario_cond", "base", [0.10, 0.15, 0.10])
+    for i in range(1, 5):
+        TREE[f"arm_joint_{i}"] = (f"arm_seg_{i}", "mount", [0.100, 0.0, 0.0])
+        TREE[f"arm_seg_{i + 1}"] = (f"arm_joint_{i}", "mount", [0.100, 0.0, 0.0])
+    for i in range(1, 6):
+        TREE[f"arm_guide_{i}"] = (f"arm_seg_{i}", "mount", [0.0, 0.0, 0.025])
+        TREE[f"arm_tensioner_{i}"] = (f"arm_seg_{i}", "mount", [0.0, 0.035, 0.0])
+    TREE["clutch"] = ("scenario_cond", "base", [-0.10, 0.32, 0.05])
+    TREE["assist_spring"] = ("scenario_cond", "base", [-0.04, 0.32, 0.05])
+    TREE["assist_motor"] = ("scenario_cond", "base", [0.02, 0.32, 0.05])
+    TREE["object"] = ("scenario_cond", "base", [0.0, 0.80, 0.04])
+    TREE["camera_wrist"] = ("scenario_cond", "base", [0.25, 0.66, 0.10])
+    TREE["camera_palm"] = ("scenario_cond", "base", [0.10, 0.70, 0.006])
+    TREE["camera"] = ("scenario_cond", "base", [0.32, 0.66, 0.10])
+    for i, f in enumerate(FINGERS):
+        TREE[f"cable_{f}"] = ("scenario_cond", "base", [xg(i), 0.055, 0.175])
+
+    for m in members:
+        mid = m["id"]
+        a = m["attrs"]
+        # ① 几何包络属性
+        g = geom.get(mid)
+        if g is not None:
+            sx, sy, sz, note = g
+            a["geom_shape"] = {"dim": None, "value": "box", "source": SRC}
+            a["geom_size_x"] = {"dim": "m", "value": sx, "source": SRC}
+            a["geom_size_y"] = {"dim": "m", "value": sy, "source": SRC}
+            a["geom_size_z"] = {"dim": "m", "value": sz, "source": SRC}
+            a["geom_note"] = {"dim": None, "value": note, "source": SRC}
+        # ② 逐实体绑定(asset-stl / csg / 挂接树 / 运动绑定)
+        # ★ P8-A:资产层优先 —— 几何唯一真源在 assets/meshes/(渲染读同一份)
+        _rel = _ASSET_MESH.get(mid)
+        if _rel:
+            a["geometry.mapping"] = {"dim": None, "value": "asset-mesh", "source": SRC}
+            a["geometry.asset_mesh"] = {"dim": None, "value": _rel, "source": SRC}
+        elif mid in ASSET_BINDINGS:
+            a["geometry.mapping"] = {"dim": None, "value": "asset-stl", "source": SRC}
+            a["geometry.asset"] = {"dim": None, "value": ASSET_BINDINGS[mid], "source": SRC}
+        elif "geom_shape" in a:
+            a["geometry.mapping"] = {"dim": None, "value": a["geom_shape"]["value"], "source": SRC}
+        if mid in PLACEMENT_BINDINGS:
+            rd, op = PLACEMENT_BINDINGS[mid]
+            a["geometry.placement.read"] = {"dim": None, "value": rd, "source": SRC}
+            a["geometry.placement.op"] = {"dim": None, "value": op, "source": SRC}
+        if mid == "scenario_cond":
+            continue  # 根:绝对位(唯一允许绝对位置的实体)
+        if mid in TREE:
+            parent, frame, offset = TREE[mid]
+            a["geometry.placement"] = {
+                "dim": None,
+                "value": {"parent": parent, "frame": frame, "offset": offset},
+                "source": SRC,
+            }
+        # P6-L3 示例绑定:object = box − ∅20 定位销孔(csg;$attr 引用带量纲属性)
+        if mid == "object":
+            a["geometry.mapping"] = {"dim": None, "value": "csg", "source": SRC}
+            a["geometry.csg"] = {
+                "dim": None,
+                "value": {
+                    "op": "subtract",
+                    "a": {"prim": "box",
+                          "size": [{"$attr": "geom_size_x"}, {"$attr": "geom_size_y"}, {"$attr": "geom_size_z"}]},
+                    "b": {"prim": "cylinder", "center": [0, 0, 0],
+                          "diameter": 0.02,
+                          "height": {"$attr": "geom_size_z"}},
+                },
+                "source": SRC,
+            }
+    # ★ 7 个自制件成员（2026-12-09 补仿真）—— 件级口径，**不走上面的通用分支**
+    #   （通用分支会补 geometry.mapping/资产绑定；这 7 件的属性集合由
+    #     `build_made_part_members()` 按 catalog 真源逐件给出）。
+    members.extend(build_made_part_members())
     return members
 
 
@@ -519,7 +1197,7 @@ def build_pairs(p: dict, frozen: dict) -> list:
                 "tendon_stretch_k": (arm["tensioner"]["spring_k"], "N/m"),
                 "pulley_r": (arm["guide_pulley"]["diameter"] / 2.0, "m"),
                 "wrap_angle": (arm["guide_pulley"]["wrap_deg_per_seg"], None),
-                "friction_coef": (arm["cable"]["friction_coef_design"], None),
+                "friction_coef": (arm["cable"]["friction_coef"], None),  # ★ 与同成员声明的 loss_frac 同源(名义 μ)
                 "loss_frac": (fr.get("loss_frac", 0.0), None),
                 "tension_in": (fr.get("tension_in", 0.0), "N"),
                 "tension_out": (fr.get("tension_out", 0.0), "N"),

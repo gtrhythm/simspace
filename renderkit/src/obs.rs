@@ -83,6 +83,18 @@ use cprime_shade::{MaskRule, ShadeParams, Shading};
 //   ★ 阴影**只改颜色**:深度缓冲与掩码一字不动 ⇒ 画面上的暗**不是**「那个件被遮住了」。
 pub use crate::light as cprime_light;
 pub use crate::gi as cprime_gi;
+/// ★ **G7:自适应采样**(按逐像素方差分配样本预算)。
+pub use crate::adaptive as cprime_adaptive;
+/// ★ **G7:降噪器**(自研联合双边滤波 · 零第三方依赖)。
+pub use crate::denoise as cprime_denoise;
+/// ★ **G5:线性 HDR 帧体**(EXR 写读)。
+pub use crate::hdr as cprime_hdr;
+/// ★ **帧内并行的小工具**(G1):分片 / 行带 / 线程数。
+pub use crate::parallel as cprime_parallel;
+/// ★ **G6:相机与镜头效果**(薄透镜景深 + 线性域光晕)。
+pub use crate::camera_fx as cprime_camera_fx;
+/// ★ **多弹射路径追踪**(G2):MIS 加权 · 命中面真实采样 · 发光体。
+pub use crate::pt as cprime_pt;
 use cprime_light::{Light, LightDepthMap, Tri};
 
 // ★ 材质 DSL 的核心逻辑(校验 · lint · 断言 · 编译)—— 与 `material_dsl` CLI **共用一份**。
@@ -98,6 +110,7 @@ const RENDERER_TRACK: &str = "evidence";
 ///   · `byte-reproducible` —— 同样输入 ⇒ **逐字节相同**(1.0 的 `true` 读作这个);
 ///   · `statistical`       —— 同样输入 ⇒ 统计量相同,像素可能有微小差异(有采样/降噪);
 ///   · `free`              —— 不作保证(1.0 的 `false` 读作这个)。
+/// ★ **G1**:`statistical` 模式 = **多线程执行**(帧内按行带分片)+ 如实声明"统计量相同"。
 const RENDERER_DETERMINISTIC: &str = "byte-reproducible";
 /// 声明的可复现**范围**(写清楚"什么被保证了",免得被过度解读)。
 const RENDERER_DETERMINISTIC_CLAIM: &str =
@@ -125,7 +138,16 @@ const RENDERER_CAPABILITIES: &str = r#"{
 const RENDERER_NAME: &str = "cprime";
 const RENDERER_VERSION: &str = "1.0";
 const RENDERER_NOTE: &str = "单线程 · 定点像素判定 · 先写者胜 · 逐字节可复现";
+/// ★ **statistical 模式的渲染器注记**(G1):多线程分片,但口径与确定性模式**逐字节相同**。
+const RENDERER_NOTE_STATISTICAL: &str =
+    "多线程分片 · 定点像素判定 · 先写者胜 · 统计量相同(像素可能微小差异)";
 const PARALLELISM_COST: &str = "逐帧全局计算 ⇒ 并行度 = 1";
+/// ★ **statistical 模式的并行代价口径**(G1):帧内按行带分片 ⇒ 线程数只影响速度。
+const PARALLELISM_COST_STATISTICAL: &str =
+    "帧内按行带分片(光栅化/阴影/SSAO/GI)⇒ 并行度 = 线程数;分片不参与归约 ⇒ 线程数不改结果";
+/// ★ **statistical 模式的确定性声明**(G1):统计量相同,**不承诺**逐字节。
+const RENDERER_STATISTICAL_CLAIM: &str =
+    "同样的空间定义 + 视觉映射表 + 交接面 + 旋钮 ⇒ 统计量相同;像素**可能**有微小差异(多线程执行 + 采样)——本实现的分片归约与线程数绑定 ⇒ 实测逐字节相同,但不作承诺";
 const OCCLUSION_NOTE: &str =
     "z 缓冲(几何仍是盒近似);被完全遮挡的件该帧不可观测 ⇒ 进未覆盖槽";
 /// ★ 帧契约版本 **1.1**(2026-11-23):
@@ -263,14 +285,39 @@ pub struct Part {
     /// ★ **每个三角面的三个顶点法线**(与 `mesh` 一一对应)——
     ///   渲染器按重心坐标**逐像素插值** ⇒ 圆角/曲面真正平滑(而不是每个三角面一个法线)。
     pub mesh_vertex_normals: Option<Vec<[[f64; 3]; 3]>>,
+    /// ★ **每个三角面的三个角 UV**(G3;与 `mesh` 一一对应)——
+    ///   资产给了 `uvs[]` ⇒ 细节贴图按**插值 UV** 采样(真 UV 映射);
+    ///   没有 ⇒ **盒投影回落**(逐字节不变)。
+    pub mesh_uvs: Option<Vec<[[f64; 2]; 3]>>,
     /// ★ **LOD 链**(L4-a):资产 `lods[]` 段,粗细递增;缺省 None ⇒ 旧行为(永远用主网格)。
     pub mesh_lods: Option<Vec<LodLevel>>,
 }
 
+/// ★ **贴图过滤设置**(G3)—— 各向异性抽样的点数。
+///
+/// ★ 缺省 = **1**(各向同性)= 旧口径 ⇒ **缺省即不变**。
+/// ★ 只对**有 UV 的面**有意义(盒投影没有各向异性可言 —— 诚实的边界,见 §63)。
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct TexFilter {
+    /// 沿长轴的抽样点数(1 = 各向同性;2…16 = 各向异性)。
+    pub aniso_taps: usize,
+}
+
+impl TexFilter {
+    /// ★ 缺省:各向同性(旧口径)。
+    pub const BILINEAR: TexFilter = TexFilter { aniso_taps: 1 };
+
+    /// ★ 各向异性:沿长轴最多抽 `taps` 个点(钳 1…16)。
+    pub fn aniso(taps: usize) -> TexFilter {
+        TexFilter {
+            aniso_taps: taps.clamp(1, 16),
+        }
+    }
+}
+
 /// 几何近似模式(观测侧旋钮 · 缺省 = `Box` ⇒ 旧行为逐字节不变)。
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-pub enum Geometry {
-    /// **盒近似**(旧行为):`geom_shape=cylinder` 的成员也画成盒子(近似已声明)。
+pub enum Geometry {    /// **盒近似**(旧行为):`geom_shape=cylinder` 的成员也画成盒子(近似已声明)。
     Box,
     /// **多面体近似**:圆柱 → N 边棱柱;球 → UV 球(法线按面 ⇒ 仍有棱面感)。
     Prism,
@@ -677,6 +724,75 @@ fn draw_carve_trail(
     }
 }
 
+/// ★ **G5:雕刻轨迹落到线性域**(HDR 路径)—— 颜色按**色彩管理解码**后写进线性缓冲。
+fn draw_carve_trail_linear(
+    fb: &mut Framebuffer,
+    points: &[[f64; 2]],
+    z: f64,
+    camera: &Camera,
+    basis: &Basis,
+    params: &ShadeParams,
+) {
+    if points.len() < 2 {
+        return;
+    }
+    let focal_px = camera.focal_len_m / camera.pixel_size_m;
+    let cx = (fb.width as f64 - 1.0) / 2.0;
+    let cy = (fb.height as f64 - 1.0) / 2.0;
+    let color = [255u8, 96u8, 32u8];
+    // ★ 轨迹色按**色彩管理解码**成线性 ⇒ 与显示路径写出的颜色一致。
+    let linear_color = [
+        params.color_management.decode(color[0] as f64 / 255.0) * params.exposure,
+        params.color_management.decode(color[1] as f64 / 255.0) * params.exposure,
+        params.color_management.decode(color[2] as f64 / 255.0) * params.exposure,
+    ];
+    let project = |point: [f64; 2]| -> Option<(f64, f64)> {
+        let world = [point[0], point[1], z];
+        let p = basis.to_camera(world);
+        if !(p[2].is_finite() && p[2] > 0.0) {
+            return None;
+        }
+        Some((cx + focal_px * p[0] / p[2], cy - focal_px * p[1] / p[2]))
+    };
+    let lin = match fb.lin.as_mut() {
+        Some(lin) => lin,
+        None => return,
+    };
+    let plot = |lin: &mut [[f64; 3]], x: i64, y: i64| {
+        for dy in -1i64..=1 {
+            for dx in -1i64..=1 {
+                let px = x + dx;
+                let py = y + dy;
+                if px < 0 || py < 0 || px >= fb.width as i64 || py >= fb.height as i64 {
+                    continue;
+                }
+                let index = py as usize * fb.width + px as usize;
+                if fb.mask[index] == 0 {
+                    continue; // ★ 只在有几何命中的像素上落笔
+                }
+                lin[index] = linear_color;
+            }
+        }
+    };
+    for window in points.windows(2) {
+        let (x0, y0) = match project(window[0]) {
+            Some(value) => value,
+            None => continue,
+        };
+        let (x1, y1) = match project(window[1]) {
+            Some(value) => value,
+            None => continue,
+        };
+        let steps = ((x1 - x0).abs().max((y1 - y0).abs()).ceil() as i64).max(1);
+        for index in 0..=steps {
+            let t = index as f64 / steps as f64;
+            let x = (x0 + (x1 - x0) * t).round() as i64;
+            let y = (y0 + (y1 - y0) * t).round() as i64;
+            plot(lin, x, y);
+        }
+    }
+}
+
 /// 把设置段里的 `step_requests[].to` 拉到"覆盖本次运行的总时长"。
 ///
 /// ★ **只在不够宽时才改** ⇒ 覆盖范围本来就够的运行(短跑)**定义一个字节都不动**
@@ -1010,6 +1126,10 @@ pub fn collect_materials(map: &Json) -> Result<Vec<Material>, String> {
                 .and_then(|v| v.as_str())
                 .unwrap_or("")
                 .to_string(),
+            // ★ **旧路径(视觉映射表的 `materials[]`)没有发光声明** ⇒ 缺省不发光(旧行为)。
+            emission: None,
+            // ★ **G4 的材质族参数**:旧路径没有这些声明 ⇒ 全部关(旧行为逐字节不变)。
+            fx: cprime_shade::MaterialFx::default(),
         });
     }
     Ok(out)
@@ -1182,6 +1302,9 @@ impl Detail {
             color_source: "material".to_string(),
             roughness: 0.5,
             note: self.note.clone(),
+            emission: None,
+            // ★ **G4 的材质族参数**:细节件没有这些声明 ⇒ 全部关。
+            fx: cprime_shade::MaterialFx::default(),
         })
     }
 
@@ -1523,6 +1646,7 @@ fn collect_lights(map: &Json) -> Vec<Light> {
                 .and_then(|v| v.as_f64())
                 .unwrap_or(0.0)
                 .max(0.0),
+            weights: cprime_light::ShadowWeights::default(),
             area_samples: item
                 .get("area_samples")
                 .and_then(|v| v.as_i64())
@@ -2094,6 +2218,7 @@ pub fn resolve_parts(
             mesh: None,
             mesh_normals: None,
             mesh_vertex_normals: None,
+            mesh_uvs: None,
             mesh_lods: None,
             shape,
             part_id: entry.part_id.clone(),
@@ -2112,56 +2237,72 @@ pub fn resolve_parts(
 }
 
 // ===========================================================================
-// ★ **L4-b:细分 + 平滑法线**(Phong 型;位置不动 ⇒ 剪影/掩码逐字节不变)
+// ★ **L4-b:平滑法线生成**(Phong 型;几何零改动 ⇒ 剪影/掩码逐字节不变)
 // ===========================================================================
 
-/// **细分 + 平滑法线**(L4-b)。
+/// **平滑法线生成**(L4-b)。
 ///
-/// ★ 为什么位置不动:渲染器**已有逐像素法线插值**(带顶点法线的资产)⇒ 平面细分对它们
-///   是恒等变换;真正缺平滑的是**没有顶点法线的件**(程序化 box/prism、无法线 LOD)——
-///   它们用**面法线** ⇒ 棱边受光生硬。细分 + **焊接顶点的面积加权平均法线**(插值到子面)
-///   ⇒ 棱边受光变圆润(Phong 型),**剪影一个字节都不变** ⇒ 掩码不动(13w 的口径)。
-/// ★ `factor == 1` 或已带顶点法线的件 ⇒ 原样跳过(缺省 ⇒ 逐字节不变)。
-fn tessellate_parts(
-    parts: &mut [Part],
-    geometry: Geometry,
-    cylinder_size: CylinderSize,
-    factor: u32,
-) {
-    let n = factor.max(1) as usize;
-    if n <= 1 {
-        return;
-    }
+/// ★ 为什么不是"细分":渲染器**已有逐像素法线插值**(带顶点法线的资产)⇒ 平面细分对它们
+///   是恒等变换;而细分**改变三角剖分** ⇒ 重合面(件与件贴合)的深度插值差 ULP ⇒
+///   "先写者胜"翻边 ⇒ 掩码大面积换主(实测 16% 像素)⇒ 破坏"细分不改剪影"的口径。
+///   ⇒ 真正起作用的是**平滑法线**:给**没有真法线的件**(程序化 box/prism、资产没给
+///   `normals` 的网格——它们的顶点法线退化成了面法线)按焊接顶点的面积加权平均生成
+///   顶点法线,**三角面一个都不动** ⇒ 逐像素插值自动把棱边受光变圆润,掩码逐字节不变。
+/// ★ 已有真法线的件 ⇒ 跳过(逐像素插值已平滑);`--tessellate` 缺省 1 ⇒ 全部原样。
+fn smooth_normals_parts(parts: &mut [Part], geometry: Geometry, cylinder_size: CylinderSize) {
     for part in parts.iter_mut() {
-        // 已有顶点法线 ⇒ 逐像素插值已经平滑 ⇒ 细分无增益,跳过(省时间)。
-        if part.mesh_vertex_normals.is_some() {
-            continue;
-        }
-        let base = part.triangles_with(geometry, cylinder_size); // **世界坐标**
+        // 基三角面:有网格用网格(**件中心相对坐标**);没有 ⇒ 程序化几何转成相对坐标。
+        let base: Vec<[[f64; 3]; 3]> = match &part.mesh {
+            Some(mesh) => mesh.clone(),
+            None => part
+                .triangles_with(geometry, cylinder_size)
+                .iter()
+                .map(|t| {
+                    [
+                        [t[0][0] - part.center[0], t[0][1] - part.center[1], t[0][2] - part.center[2]],
+                        [t[1][0] - part.center[0], t[1][1] - part.center[1], t[1][2] - part.center[2]],
+                        [t[2][0] - part.center[0], t[2][1] - part.center[1], t[2][2] - part.center[2]],
+                    ]
+                })
+                .collect(),
+        };
         if base.is_empty() {
             continue;
+        }
+        // ★ 已平滑 ⇒ 跳过。判据:**任一三角面的任一顶点法线 ≠ 面法线**(超过 1e-9)
+        //   ⇒ 资产给了真法线 ⇒ 逐像素插值已平滑;全部贴合面法线 ⇒ 资产没给法线
+        //   (回退成了面法线)⇒ 这正是要平滑的对象。
+        let mut all_flat = true;
+        if let Some(list) = &part.mesh_vertex_normals {
+            if list.len() == base.len() {
+                for (stored, triangle) in list.iter().zip(base.iter()) {
+                    let face = face_normal(*triangle);
+                    for corner in stored {
+                        if (corner[0] - face[0]).abs() > 1.0e-9
+                            || (corner[1] - face[1]).abs() > 1.0e-9
+                            || (corner[2] - face[2]).abs() > 1.0e-9
+                        {
+                            all_flat = false;
+                        }
+                    }
+                }
+            } else {
+                all_flat = false;
+            }
+        }
+        if !all_flat {
+            continue; // 已有真法线 ⇒ 逐像素插值已平滑
         }
         // 1) 焊接唯一顶点(按位相等 ⇒ 同一网格的共享顶点必然精确相等)⇒ 面法线累加。
         let mut weld: std::collections::HashMap<[u64; 3], usize> =
             std::collections::HashMap::new();
         let mut smooth: Vec<[f64; 3]> = Vec::new();
-        let mut welded: Vec<[f64; 3]> = Vec::new();
         for triangle in &base {
             let face = face_normal(*triangle);
-            let corners = [
-                [triangle[0][0], triangle[0][1], triangle[0][2]],
-                [triangle[1][0], triangle[1][1], triangle[1][2]],
-                [triangle[2][0], triangle[2][1], triangle[2][2]],
-            ];
-            for vertex in corners {
-                let key = [
-                    vertex[0].to_bits(),
-                    vertex[1].to_bits(),
-                    vertex[2].to_bits(),
-                ];
+            for vertex in triangle {
+                let key = [vertex[0].to_bits(), vertex[1].to_bits(), vertex[2].to_bits()];
                 let slot = *weld.entry(key).or_insert_with(|| {
                     smooth.push([0.0, 0.0, 0.0]);
-                    welded.push(vertex);
                     smooth.len() - 1
                 });
                 smooth[slot][0] += face[0];
@@ -2176,95 +2317,228 @@ fn tessellate_parts(
                 *normal = [normal[0] / length, normal[1] / length, normal[2] / length];
             }
         }
-        // 2) 细分:每个三角面切成 n² 个子面(**位置不变**),子顶点法线 = 焊接法线的
-        //    重心插值(归一化;退化 ⇒ 面法线)。
-        let mut out: Vec<[[f64; 3]; 3]> = Vec::new();
-        let mut out_normals: Vec<[[f64; 3]; 3]> = Vec::new();
-        let mut slot_of = |vertex: [f64; 3], weld: &std::collections::HashMap<[u64; 3], usize>| {
-            weld[&[
-                vertex[0].to_bits(),
-                vertex[1].to_bits(),
-                vertex[2].to_bits(),
-            ]]
+        // 2) 每个原始三角面的三顶点法线 = 焊接平滑法线(退化 ⇒ 面法线)。
+        let mut out_normals: Vec<[[f64; 3]; 3]> = Vec::with_capacity(base.len());
+        let mut slot_of = |vertex: &[f64; 3]| -> usize {
+            weld[&[vertex[0].to_bits(), vertex[1].to_bits(), vertex[2].to_bits()]]
         };
         for triangle in &base {
-            let slots = [
-                slot_of(triangle[0], &weld),
-                slot_of(triangle[1], &weld),
-                slot_of(triangle[2], &weld),
-            ];
             let face = face_normal(*triangle);
-            let point = |i: usize, j: usize| -> ([f64; 3], [f64; 3]) {
-                let k = n - i - j;
-                let u = i as f64 / n as f64;
-                let v = j as f64 / n as f64;
-                let w = k as f64 / n as f64;
-                let position = [
-                    triangle[0][0] * u + triangle[1][0] * v + triangle[2][0] * w,
-                    triangle[0][1] * u + triangle[1][1] * v + triangle[2][1] * w,
-                    triangle[0][2] * u + triangle[1][2] * v + triangle[2][2] * w,
-                ];
-                let mut normal = [
-                    smooth[slots[0]][0] * u + smooth[slots[1]][0] * v + smooth[slots[2]][0] * w,
-                    smooth[slots[0]][1] * u + smooth[slots[1]][1] * v + smooth[slots[2]][1] * w,
-                    smooth[slots[0]][2] * u + smooth[slots[1]][2] * v + smooth[slots[2]][2] * w,
-                ];
-                let length =
-                    (normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]).sqrt();
+            let mut three = [face, face, face];
+            for (corner, vertex) in three.iter_mut().zip(triangle.iter()) {
+                let slot = slot_of(vertex);
+                let length = (smooth[slot][0] * smooth[slot][0]
+                    + smooth[slot][1] * smooth[slot][1]
+                    + smooth[slot][2] * smooth[slot][2])
+                    .sqrt();
                 if length > 1.0e-12 {
-                    normal = [normal[0] / length, normal[1] / length, normal[2] / length];
-                } else {
-                    normal = face;
+                    *corner = [
+                        smooth[slot][0] / length,
+                        smooth[slot][1] / length,
+                        smooth[slot][2] / length,
+                    ];
                 }
-                (position, normal)
-            };
-            for i in 0..n {
-                for j in 0..=n - i {
-                    let p00 = point(i, j);
-                    let p10 = point(i + 1, j);
-                    let p01 = point(i, j + 1);
-                    if j + 1 <= n - i {
-                        out.push([p00.0, p10.0, p01.0]);
-                        out_normals.push([p00.1, p10.1, p01.1]);
-                    }
-                    if j > 0 {
-                        let pm1 = point(i + 1, j - 1);
-                        out.push([p10.0, pm1.0, p00.0]);
-                        out_normals.push([p10.1, pm1.1, p00.1]);
-                    }
+            }
+            out_normals.push(three);
+        }
+        // 3) 只写法线 ⇒ **三角面一个都不动** ⇒ 深度/掩码逐字节不变。
+        //    程序化件顺手转成网格路径(同一三角面集合 ⇒ 画面一致,只是数据形态变了)。
+        if part.mesh.is_none() {
+            part.mesh = Some(base.clone());
+        }
+        part.mesh_vertex_normals = Some(out_normals.clone());
+        // ★ **面法线也要换**:着色发生在光栅化**之前**(按面算)⇒ 面的法线取
+        //   **三角平滑法线的平均**(= 该面朝向的平滑版)⇒ 棱边受光变圆润真正进入画面。
+        let mut face_normals: Vec<[f64; 3]> = Vec::with_capacity(base.len());
+        for (triangle, corners) in base.iter().zip(out_normals.iter()) {
+            let mut sum = [0.0_f64; 3];
+            for corner in corners {
+                sum[0] += corner[0];
+                sum[1] += corner[1];
+                sum[2] += corner[2];
+            }
+            let _ = triangle;
+            let length = (sum[0] * sum[0] + sum[1] * sum[1] + sum[2] * sum[2]).sqrt();
+            face_normals.push(if length > 1.0e-12 {
+                [sum[0] / length, sum[1] / length, sum[2] / length]
+            } else {
+                face_normal(*triangle)
+            });
+        }
+        part.mesh_normals = Some(face_normals);
+        part.shape_note = Some(format!(
+            "平滑法线(焊接顶点面积加权平均;{} 个三角面不动 ⇒ 剪影/掩码不变)",
+            base.len()
+        ));
+    }
+}
+
+// ===========================================================================
+// ★ **L4-c:位移**(顶点沿平滑法线 × 高度图;全档唯一允许掩码变化的档)
+// ===========================================================================
+
+/// **位移**(L4-c)。
+///
+/// ★ 模型:有网格且有细节贴图绑定的件 ⇒ 每个焊接顶点沿**平滑法线**偏移
+///   `amount × (高度 − 0.5)`,高度 = 细节贴图 albedo 亮度(盒投影采样;**代理高度图**,
+///   诚实记录:不是专用 height 通道)。没有网格/贴图/残层的件 ⇒ 原样。
+/// ★ 位移后**重算法线**(面法线 + 焊接顶点法线)⇒ 受光跟随新几何。
+/// ★ 掩码口径:**允许变化**——位移幅值超过像素投影尺寸的件剪影会变;这是 L4 里
+///   唯一允许掩码变化的档,出处里写明(amount 与来源资产 id)。判定链不经过掩码形状。
+#[allow(clippy::too_many_arguments)]
+fn apply_displacement(
+    parts: &mut [Part],
+    materials: &[Option<Material>],
+    detail_textures: &std::collections::BTreeMap<String, material_dsl_core::tex::DetailTexture>,
+    amount: f64,
+) {
+    if amount <= 0.0 {
+        return;
+    }
+    for (index, part) in parts.iter_mut().enumerate() {
+        let mesh = match &part.mesh {
+            Some(mesh) if !mesh.is_empty() => mesh.clone(),
+            _ => continue,
+        };
+        // 残层 ⇒ 细节贴图与 uv 缩放;没有 ⇒ 该件不位移。
+        let residual = materials
+            .get(index)
+            .and_then(|material| material.as_ref())
+            .and_then(|material| material.residual.clone());
+        let texture = detail_textures.get(&part.part_id);
+        let (residual, texture) = match (residual, texture) {
+            (Some(residual), Some(texture)) => (residual, texture),
+            _ => continue,
+        };
+        let uv_scale = [residual.scale, residual.scale];
+        // 1) 焊接唯一顶点 ⇒ 平滑法线(位移方向)。
+        let mut weld: std::collections::HashMap<[u64; 3], usize> =
+            std::collections::HashMap::new();
+        let mut welded: Vec<[f64; 3]> = Vec::with_capacity(mesh.len() * 3);
+        let mut smooth: Vec<[f64; 3]> = Vec::with_capacity(mesh.len() * 3);
+        // ★ **每个焊接顶点的 UV**(G3):资产给了 `uvs[]` ⇒ 用**真 UV** 取高度
+        //   (接缝处的顶点取**各角 UV 的平均** —— 近似,已记进诚实边界)。
+        let mut welded_uv: Vec<[f64; 2]> = Vec::with_capacity(mesh.len() * 3);
+        let mut uv_weight: Vec<usize> = Vec::with_capacity(mesh.len() * 3);
+        let corner_uvs = part.mesh_uvs.as_ref();
+        for (tri_index, triangle) in mesh.iter().enumerate() {
+            let face = face_normal(*triangle);
+            let triple_uv = corner_uvs
+                .and_then(|list| list.get(tri_index))
+                .copied();
+            for (corner, vertex) in triangle.iter().enumerate() {
+                let key = [vertex[0].to_bits(), vertex[1].to_bits(), vertex[2].to_bits()];
+                let slot = *weld.entry(key).or_insert_with(|| {
+                    welded.push(*vertex);
+                    smooth.push([0.0, 0.0, 0.0]);
+                    welded_uv.push([0.0, 0.0]);
+                    uv_weight.push(0);
+                    smooth.len() - 1
+                });
+                smooth[slot][0] += face[0];
+                smooth[slot][1] += face[1];
+                smooth[slot][2] += face[2];
+                if let Some(triple) = triple_uv {
+                    welded_uv[slot][0] += triple[corner][0];
+                    welded_uv[slot][1] += triple[corner][1];
+                    uv_weight[slot] += 1;
                 }
             }
         }
-        // 3) 写回(网格路径吃这套数据;位置存**件中心相对坐标** ⇒ 与资产口径一致)。
+        for normal in smooth.iter_mut() {
+            let length =
+                (normal[0] * normal[0] + normal[1] * normal[1] + normal[2] * normal[2]).sqrt();
+            if length > 1.0e-12 {
+                *normal = [normal[0] / length, normal[1] / length, normal[2] / length];
+            }
+        }
+        for (slot, uv) in welded_uv.iter_mut().enumerate() {
+            if uv_weight[slot] > 0 {
+                let count = uv_weight[slot] as f64;
+                uv[0] /= count;
+                uv[1] /= count;
+            }
+        }
+        // 2) 每个焊接顶点:取高度 ⇒ 沿平滑法线偏移。
+        //   ★ **G3:高度源** = 贴图的 **height 通道**(专用高度图);
+        //     没有 height 通道 ⇒ **回落成旧的"albedo 亮度代理"**(老贴图逐字节不变)。
+        //   ★ **UV 源**:资产给了 UV ⇒ 用**真 UV**;没有 ⇒ 盒投影(旧口径)。
+        let use_height_channel = texture.has_height();
         let center = part.center;
-        let to_relative = |triangle: &[[f64; 3]; 3]| -> [[f64; 3]; 3] {
-            [
-                [
-                    triangle[0][0] - center[0],
-                    triangle[0][1] - center[1],
-                    triangle[0][2] - center[2],
-                ],
-                [
-                    triangle[1][0] - center[0],
-                    triangle[1][1] - center[1],
-                    triangle[1][2] - center[2],
-                ],
-                [
-                    triangle[2][0] - center[0],
-                    triangle[2][1] - center[1],
-                    triangle[2][2] - center[2],
-                ],
-            ]
+        for (slot, vertex) in welded.iter_mut().enumerate() {
+            let world = [vertex[0] + center[0], vertex[1] + center[1], vertex[2] + center[2]];
+            let uv = match corner_uvs {
+                Some(_) => welded_uv[slot],
+                None => material_dsl_core::tex::box_uv(world, smooth[slot], uv_scale),
+            };
+            let height = if use_height_channel {
+                // ★ **真高度图**(专用通道;128 = 中性 = 零位移)。
+                texture.sample_level_height(uv[0], uv[1], 0).unwrap_or(0.5)
+            } else {
+                // ★ 旧路径:albedo 亮度代理(诚实标注:不是专用高度图)。
+                let albedo = texture.sample_level(uv[0], uv[1], 0);
+                (albedo[0] + albedo[1] + albedo[2]) / (3.0 * 255.0)
+            };
+            let offset = amount * (height - 0.5);
+            *vertex = [
+                vertex[0] + smooth[slot][0] * offset,
+                vertex[1] + smooth[slot][1] * offset,
+                vertex[2] + smooth[slot][2] * offset,
+            ];
+        }
+        // 3) 三角面重写(索引跟随焊接表)⇒ 重算面法线与顶点法线。
+        let slot_of = |vertex: &[f64; 3]| -> usize {
+            weld[&[vertex[0].to_bits(), vertex[1].to_bits(), vertex[2].to_bits()]]
         };
-        part.mesh = Some(out.iter().map(to_relative).collect());
-        part.mesh_normals = None;
-        part.mesh_vertex_normals = Some(out_normals);
+        let mut new_mesh: Vec<[[f64; 3]; 3]> = Vec::with_capacity(mesh.len());
+        let mut new_face_normals: Vec<[f64; 3]> = Vec::with_capacity(mesh.len());
+        for triangle in &mesh {
+            let slots = [
+                slot_of(&triangle[0]),
+                slot_of(&triangle[1]),
+                slot_of(&triangle[2]),
+            ];
+            let displaced = [
+                welded[slots[0]],
+                welded[slots[1]],
+                welded[slots[2]],
+            ];
+            new_face_normals.push(face_normal(displaced));
+            new_mesh.push(displaced);
+        }
+        let mut new_vertex_normals: Vec<[[f64; 3]; 3]> = Vec::with_capacity(mesh.len());
+        for triangle in &new_mesh {
+            let face = face_normal(*triangle);
+            let mut three = [face, face, face];
+            for (corner, vertex) in three.iter_mut().zip(triangle.iter()) {
+                let key = [vertex[0].to_bits(), vertex[1].to_bits(), vertex[2].to_bits()];
+                if let Some(slot) = weld.get(&key) {
+                    let length = (smooth[*slot][0] * smooth[*slot][0]
+                        + smooth[*slot][1] * smooth[*slot][1]
+                        + smooth[*slot][2] * smooth[*slot][2])
+                        .sqrt();
+                    if length > 1.0e-12 {
+                        *corner = [
+                            smooth[*slot][0] / length,
+                            smooth[*slot][1] / length,
+                            smooth[*slot][2] / length,
+                        ];
+                    }
+                }
+            }
+            new_vertex_normals.push(three);
+        }
+        part.mesh = Some(new_mesh);
+        part.mesh_normals = Some(new_face_normals);
+        part.mesh_vertex_normals = Some(new_vertex_normals);
         part.mesh_lods = None;
         part.shape_note = Some(format!(
-            "细分 ×{}(位置不变 · 平滑法线;{} → {} 个子面)",
-            n,
-            base.len(),
-            out.len()
+            "位移 {amount:.4} m(高度 = {} · 法线重算;剪影允许变 —— L4-c 口径)",
+            if use_height_channel {
+                format!("细节贴图专用 height 通道({})", residual.source)
+            } else {
+                format!("细节贴图**亮度代理**(没有 height 通道 · {})", residual.source)
+            }
         ));
     }
 }
@@ -2284,6 +2558,25 @@ pub struct LodLevel {
     pub triangles: Vec<[[f64; 3]; 3]>,
     pub normals: Vec<[f64; 3]>,
     pub vertex_normals: Vec<[[f64; 3]; 3]>,
+    /// ★ **每个三角面的三个角 UV**(G3;与 `triangles` 一一对应;没有 ⇒ None)。
+    pub uvs: Option<Vec<[[f64; 2]; 3]>>,
+}
+
+/// ★ **一份几何资产读出来的全部内容**(G3:多了 UV)。
+#[derive(Clone, Debug)]
+pub struct MeshAsset {
+    /// 资产 id(如 `asset://mesh/bed`)。
+    pub id: String,
+    /// 三角面(件局部坐标)。
+    pub triangles: Vec<[[f64; 3]; 3]>,
+    /// 每三角面的法线。
+    pub normals: Vec<[f64; 3]>,
+    /// 每三角面的三顶点法线。
+    pub vertex_normals: Vec<[[f64; 3]; 3]>,
+    /// ★ 每三角面的三个角 UV(G3;没有 ⇒ None ⇒ 盒投影回落)。
+    pub uvs: Option<Vec<[[f64; 2]; 3]>>,
+    /// LOD 级列表(粗细递增)。
+    pub lods: Vec<LodLevel>,
 }
 
 /// 解析一个"网格块"(顶层或 `lods[]` 成员):vertices + triangles + normals(可选)
@@ -2293,6 +2586,35 @@ fn parse_mesh_block(
     path: &Path,
     label: &str,
 ) -> Result<(Vec<[[f64; 3]; 3]>, Vec<[f64; 3]>, Vec<[[f64; 3]; 3]>), String> {
+    parse_mesh_block_uv(value, path, label).map(|(triangles, normals, vertex_normals, _)| {
+        (triangles, normals, vertex_normals)
+    })
+}
+
+/// ★ **解析一个网格块**(G3):多读一段 **UV**。
+///
+/// ★ UV 的格式(可选段;**没有 ⇒ 返回 None ⇒ 盒投影回落,逐字节不变**):
+/// ```jsonc
+/// "uvs":        [[0.0, 0.0], [1.0, 0.0], ...],   // 顶点 UV(长度 = 顶点数)
+/// "triangle_uvs": [[0, 1, 2], ...],              // 可选:每三角面的三个角 UV 下标
+/// ```
+/// * `uvs` 缺省 ⇒ 没有 UV;
+/// * `triangle_uvs` 缺省 ⇒ 每个角用**它自己的顶点下标**取 UV(⇒ 接缝表达不了,
+///   但普通展 UV 够用);
+/// * `triangle_uvs` 在 ⇒ **每角独立下标**(⇒ 同一个顶点在不同三角面可以有不同的 UV ⇒ 接缝)。
+fn parse_mesh_block_uv(
+    value: &Json,
+    path: &Path,
+    label: &str,
+) -> Result<
+    (
+        Vec<[[f64; 3]; 3]>,
+        Vec<[f64; 3]>,
+        Vec<[[f64; 3]; 3]>,
+        Option<Vec<[[f64; 2]; 3]>>,
+    ),
+    String,
+> {
     let vertices: Vec<[f64; 3]> = value
         .get("vertices")
         .and_then(|v| v.as_arr())
@@ -2336,12 +2658,64 @@ fn parse_mesh_block(
                 })
                 .collect()
         });
+    // ★ **顶点 UV**(G3,可选):`uvs[]` = 顶点 UV(长度应 = 顶点数)。
+    let source_uvs: Option<Vec<[f64; 2]>> = value.get("uvs").and_then(|v| v.as_arr()).map(|items| {
+        items
+            .iter()
+            .map(|point| {
+                let components = point.as_arr().cloned().unwrap_or_default();
+                [
+                    components.first().and_then(|v| v.as_f64()).unwrap_or(0.0),
+                    components.get(1).and_then(|v| v.as_f64()).unwrap_or(0.0),
+                ]
+            })
+            .collect()
+    });
+    if let Some(list) = &source_uvs {
+        if list.len() != vertices.len() {
+            return Err(format!(
+                "{}:{label}:uvs 数 {} ≠ 顶点数 {}",
+                path.display(),
+                list.len(),
+                vertices.len()
+            ));
+        }
+    }
+    // ★ **每三角面的角 UV 下标**(可选):给了 ⇒ 每角独立(可表达接缝);
+    //   没给 ⇒ 每角用**自己的顶点下标**(普通展 UV 够用)。
+    let triangle_uvs: Option<Vec<[usize; 3]>> =
+        value.get("triangle_uvs").and_then(|v| v.as_arr()).map(|items| {
+            items
+                .iter()
+                .map(|item| {
+                    let components = item.as_arr().cloned().unwrap_or_default();
+                    [
+                        components.first().and_then(|v| v.as_i64()).unwrap_or(0) as usize,
+                        components.get(1).and_then(|v| v.as_i64()).unwrap_or(0) as usize,
+                        components.get(2).and_then(|v| v.as_i64()).unwrap_or(0) as usize,
+                    ]
+                })
+                .collect()
+        });
+    if let Some(list) = &triangle_uvs {
+        if list.len() != triangles.len() {
+            return Err(format!(
+                "{}:{label}:triangle_uvs 数 {} ≠ 三角面数 {}",
+                path.display(),
+                list.len(),
+                triangles.len()
+            ));
+        }
+    }
     let mut out: Vec<[[f64; 3]; 3]> = Vec::with_capacity(triangles.len());
     let mut normals: Vec<[f64; 3]> = Vec::with_capacity(triangles.len());
     let mut vertex_normals: Vec<[[f64; 3]; 3]> = Vec::with_capacity(triangles.len());
-    for triangle in triangles {
-        for index in triangle {
-            if index >= vertices.len() {
+    let mut uvs: Option<Vec<[[f64; 2]; 3]>> = source_uvs.as_ref().map(|_| {
+        Vec::with_capacity(triangles.len())
+    });
+    for (tri_index, triangle) in triangles.iter().enumerate() {
+        for index in triangle.iter() {
+            if *index >= vertices.len() {
                 return Err(format!(
                     "{}:{label}:三角面引用了不存在的顶点 {index}(顶点数 {})",
                     path.display(),
@@ -2388,11 +2762,39 @@ fn parse_mesh_block(
         };
         vertex_normals.push(three);
         out.push(positions);
+        // ★ **角 UV**(G3):资产给了 `uvs[]` ⇒ 每三角面记三个角的 UV。
+        if let Some(list) = &source_uvs {
+            // ★ `triangle_uvs[t]` = 第 t 个三角面的三个角 UV 下标(可表达接缝);
+            //   没有 ⇒ 每角用**自己的顶点下标**(普通展 UV 够用)。
+            let corner_indices = triangle_uvs
+                .as_ref()
+                .and_then(|list| list.get(tri_index))
+                .copied();
+            let corners = match corner_indices {
+                Some(indexes) => {
+                    let mut triple = [[0.0_f64; 2]; 3];
+                    for corner in 0..3 {
+                        let index = indexes[corner];
+                        if index >= list.len() {
+                            return Err(format!(
+                                "{}:{label}:triangle_uvs 引用了不存在的 UV {index}(uvs 数 {})",
+                                path.display(),
+                                list.len()
+                            ));
+                        }
+                        triple[corner] = list[index];
+                    }
+                    triple
+                }
+                None => [list[triangle[0]], list[triangle[1]], list[triangle[2]]],
+            };
+            uvs.as_mut().unwrap().push(corners);
+        }
     }
     if out.is_empty() {
         return Err(format!("{}:{label}:没有三角面", path.display()));
     }
-    Ok((out, normals, vertex_normals))
+    Ok((out, normals, vertex_normals, uvs))
 }
 
 /// 读一个**几何资产**(`simspace-mesh/1.0`)—— 返回 (id, 主网格三件套, **LOD 级列表**)。
@@ -2404,6 +2806,18 @@ pub fn read_mesh_asset_with_lods(
     path: &Path,
 ) -> Result<(String, Vec<[[f64; 3]; 3]>, Vec<[f64; 3]>, Vec<[[f64; 3]; 3]>, Vec<LodLevel>), String>
 {
+    let asset = read_mesh_asset_full(path)?;
+    Ok((
+        asset.id,
+        asset.triangles,
+        asset.normals,
+        asset.vertex_normals,
+        asset.lods,
+    ))
+}
+
+/// ★ **读一个几何资产**(G3):连 **UV** 一起读出来。
+pub fn read_mesh_asset_full(path: &Path) -> Result<MeshAsset, String> {
     let value = read_json(path, "几何资产")?;
     let format = value
         .get("format")
@@ -2420,19 +2834,27 @@ pub fn read_mesh_asset_with_lods(
         .and_then(|v| v.as_str())
         .ok_or_else(|| format!("{}:缺 id", path.display()))?
         .to_string();
-    let (triangles, normals, vertex_normals) = parse_mesh_block(&value, path, "顶层")?;
+    let (triangles, normals, vertex_normals, uvs) = parse_mesh_block_uv(&value, path, "顶层")?;
     let mut lods: Vec<LodLevel> = Vec::new();
     if let Some(entries) = value.get("lods").and_then(|v| v.as_arr()) {
         for (index, entry) in entries.iter().enumerate() {
-            let (t, n, vn) = parse_mesh_block(entry, path, &format!("lods[{index}]"))?;
+            let (t, n, vn, lu) = parse_mesh_block_uv(entry, path, &format!("lods[{index}]"))?;
             lods.push(LodLevel {
                 triangles: t,
                 normals: n,
                 vertex_normals: vn,
+                uvs: lu,
             });
         }
     }
-    Ok((id, triangles, normals, vertex_normals, lods))
+    Ok(MeshAsset {
+        id,
+        triangles,
+        normals,
+        vertex_normals,
+        uvs,
+        lods,
+    })
 }
 
 /// 读一个**几何资产**(兼容签名:不带 LOD;旧调用方零改动)。
@@ -3121,12 +3543,18 @@ struct Vertex {
     w: [i64; 3],
     /// **顶点法线**(世界坐标)—— 逐像素插值用(按面着色时三个顶点同法线 ⇒ 插值结果不变)。
     n: [f64; 3],
+    /// ★ **顶点 UV**(G3)—— 资产给了 `uvs[]` ⇒ 逐像素插值它来采样细节贴图;
+    ///   没有 ⇒ 这两个数不被读(盒投影回落)。
+    uv: [f64; 2],
 }
 
 /// 帧缓冲:RGB8 帧体 + 深度 + 掩码(件序号)。
 struct Framebuffer {
     width: usize,
     height: usize,
+    /// ★ **本缓冲带负责的全局起始行**(G1 分带并行用;整帧缓冲 = 0)。
+    ///   —— 帧缓冲只装**自己那几行** ⇒ 每个像素只有一个线程写 ⇒ 无数据竞争。
+    y_offset: usize,
     rgb: Vec<u8>,
     depth: Vec<i64>,
     mask: Vec<u16>,
@@ -3137,6 +3565,20 @@ struct Framebuffer {
     capture_world: bool,
     /// ★ **逐像素法线**(世界坐标)—— SSAO 要它(判断"采样点在表面上方还是下方")。
     normal: Vec<[f64; 3]>,
+    /// ★ **G5:线性 HDR 缓冲** —— `Some` ⇒ HDR 模式(线性域 · 不 encode · 不量化)。
+    ///
+    /// ★ **语义**:每像素的**线性辐亮度**(已乘曝光)⇒ HDR 帧体写的就是它。
+    /// ★ **证据轨一个字节都不动**:这个缓冲只在 `--frame-format exr` 时才分配,
+    ///   显示路径(色调映射 → 编码 → 量化)**原样保留**。
+    /// ★ **分带并行**:带缓冲里它是**带内**的(与 `rgb` 一样按行切)⇒ 线程数不改结果。
+    lin: Option<Vec<[f64; 3]>>,
+    /// ★ **G7:逐像素基色(线性)** —— AOV 的 `albedo` 通道用。
+    ///   `None` ⇒ 没开 AOV ⇒ 零开销(缺省即不变)。
+    albedo: Option<Vec<[f64; 3]>>,
+    /// ★ **G7:自适应采样的逐像素激活掩码** —— `Some` ⇒ 只有掩码为真的像素被采样
+    ///   (掩码为假的像素**不参与这一遍的着色**,省掉的就是那些像素的采样成本)。
+    ///   `None` ⇒ 全激活(= 均匀采样)。
+    sample_mask: Option<Vec<bool>>,
 }
 
 impl Framebuffer {
@@ -3144,12 +3586,117 @@ impl Framebuffer {
         Framebuffer {
             width,
             height,
+            y_offset: 0,
             rgb: vec![255u8; width * height * 3],
             depth: vec![i64::MAX; width * height],
             mask: vec![0u16; width * height],
             world: vec![[0.0; 3]; width * height],
             capture_world: false,
             normal: vec![[0.0; 3]; width * height],
+            lin: None,
+            albedo: None,
+            sample_mask: None,
+        }
+    }
+
+    /// ★ **G5:开线性缓冲**(HDR 模式)—— 分配与 `rgb` 同尺寸的线性缓冲。
+    fn enable_linear(&mut self) {
+        if self.lin.is_none() {
+            self.lin = Some(vec![[0.0; 3]; self.width * self.height]);
+        }
+    }
+
+    /// ★ **分带缓冲**(G1):只装全局行 `[y_offset, y_offset + height)`。
+    fn new_band(width: usize, height: usize, y_offset: usize) -> Framebuffer {
+        let mut fb = Framebuffer::new(width, height);
+        fb.y_offset = y_offset;
+        fb
+    }
+}
+
+/// ★ **G6.5:一遍的产物** —— 累积只需要**显示域的字节**与**线性域的值**;
+///   深度/掩码/法线/世界坐标**与采样无关**(各遍一样)⇒ 只留**最后一遍**的。
+///
+/// ★ **为什么要拆开**:并行时 N 遍的产物**同时存在**(峰值内存 N × 整帧)
+///   ⇒ 把"用不上的 AOV"在**每一遍自己的线程里**就丢掉 ⇒ 峰值内存降到 N × (字节 + 线性值)
+///   (800×600 × 8 遍:整帧 326 MB ⇒ 拆开后 92 MB)。
+struct PassOutput {
+    /// 显示域的字节(这一遍自己的)。
+    rgb: Vec<u8>,
+    /// 线性域的值(HDR / 光晕模式才有;`None` ⇒ 这一遍没有线性缓冲)。
+    lin: Option<Vec<[f64; 3]>>,
+    /// ★ **AOV**(深度/掩码/法线/世界坐标)—— 只有**最后一遍**带(其余遍用不上)。
+    aov: Option<PassAov>,
+}
+
+/// ★ **G6.5:与采样无关的 AOV**(深度 / 掩码 / 法线 / 世界坐标)。
+struct PassAov {
+    width: usize,
+    height: usize,
+    y_offset: usize,
+    depth: Vec<i64>,
+    mask: Vec<u16>,
+    world: Vec<[f64; 3]>,
+    capture_world: bool,
+    normal: Vec<[f64; 3]>,
+    /// ★ **G7:逐像素基色(线性)** —— AOV 的 `albedo` 通道(`None` ⇒ 没开)。
+    albedo: Option<Vec<[f64; 3]>>,
+}
+
+impl PassOutput {
+    /// ★ 从一遍的帧体里取出"累积要用的部分"(**AOV 只在最后一遍保留**)。
+    fn from_frame(frame: Framebuffer, keep_aov: bool) -> PassOutput {
+        let Framebuffer {
+            width,
+            height,
+            y_offset,
+            rgb,
+            depth,
+            mask,
+            world,
+            capture_world,
+            normal,
+            lin,
+            albedo,
+            sample_mask: _,
+        } = frame;
+        PassOutput {
+            rgb,
+            lin,
+            aov: if keep_aov {
+                Some(PassAov {
+                    width,
+                    height,
+                    y_offset,
+                    depth,
+                    mask,
+                    world,
+                    capture_world,
+                    normal,
+                    albedo,
+                })
+            } else {
+                None
+            },
+        }
+    }
+
+    /// ★ 拼回一个完整的帧体(AOV 来自最后一遍;rgb/lin 由调用方覆写成平均值)。
+    fn into_frame(self) -> Framebuffer {
+        let aov = self.aov.expect("最后一遍必带 AOV");
+        Framebuffer {
+            width: aov.width,
+            height: aov.height,
+            y_offset: aov.y_offset,
+            rgb: self.rgb,
+            depth: aov.depth,
+            mask: aov.mask,
+            world: aov.world,
+            capture_world: aov.capture_world,
+            normal: aov.normal,
+            lin: self.lin,
+            albedo: aov.albedo,
+            sample_mask: None,
         }
     }
 }
@@ -3167,8 +3714,11 @@ impl Framebuffer {
 /// ★ **半分辨率间接光缓冲**:射线在**一半分辨率**的网格上打(间接光是低频信号 ⇒ 标准
 ///   做法),再双线性放大 ⇒ 射线数省 4×;直射/掩码仍是全分辨率。
 /// ★ `samples == 0` ⇒ 直接返回(缺省 ⇒ 逐字节不变)。
-fn apply_gi_to_frame(
-    fb: &mut Framebuffer,
+/// ★ **GI 的间接光缓冲**(半分辨率)—— 显示路径与线性路径(G5)**共用同一份计算**。
+///
+/// ★ 返回 `(每格的间接辐亮度, 格宽, 格高)`;`None` ⇒ 这一遍不算 GI。
+fn gi_indirect_buffer(
+    fb: &Framebuffer,
     camera: &Camera,
     basis: &Basis,
     scene: &cprime_gi::GiScene,
@@ -3177,9 +3727,12 @@ fn apply_gi_to_frame(
     light_intensity: f64,
     ambient: f64,
     jitter: bool,
-) {
+    threads: usize,
+    // ★ **用 BVH 还是线性扫**(G1)—— 两条路径**逐位一致**(对拍机检守着)。
+    use_bvh: bool,
+) -> Option<(Vec<[f64; 3]>, usize, usize)> {
     if samples == 0 || scene.is_empty() {
-        return;
+        return None;
     }
     let width = fb.width as i64;
     let height = fb.height as i64;
@@ -3204,103 +3757,1196 @@ fn apply_gi_to_frame(
     let mut indirect: Vec<[f64; 3]> = vec![[0.0; 3]; gw * gh];
     let mut indirect_valid = vec![false; gw * gh];
     let texel = (2.0 * 0.35 / 256.0_f64.max(1.0) * 1.5).max(0.0005);
-    for gy in 0..gh as i64 {
-        for gx in 0..gw as i64 {
-            // 格子取它左上角的全分辨率像素当代表(深度/法线/掩码都看它)。
-            let x = (gx * 2).min(width - 1);
-            let y = (gy * 2).min(height - 1);
-            let index = (y * width + x) as usize;
-            if fb.mask[index] == 0 {
-                continue;
+    // ★ **G1:分带并行** —— 每个格子只依赖它自己 ⇒ 线程数不改结果。
+    {
+        let row_bounds = cprime_parallel::band_bounds(gh, threads);
+        let mask_ref: &[u16] = &fb.mask;
+        let normal_ref: &[[f64; 3]] = &fb.normal;
+        let depth_ref: &[i64] = &fb.depth;
+        let indirect_parts =
+            cprime_parallel::split_by_bounds(&mut indirect, &row_bounds, gw);
+        let valid_parts =
+            cprime_parallel::split_by_bounds(&mut indirect_valid, &row_bounds, gw);
+        let mut tasks: Vec<(i64, i64, &mut [[f64; 3]], &mut [bool])> =
+            Vec::with_capacity(indirect_parts.len());
+        {
+            let mut ind_iter = indirect_parts.into_iter();
+            let mut val_iter = valid_parts.into_iter();
+            for window in row_bounds.windows(2) {
+                tasks.push((
+                    window[0] as i64,
+                    window[1] as i64,
+                    ind_iter.next().expect("带数一致"),
+                    val_iter.next().expect("带数一致"),
+                ));
             }
-            let normal = fb.normal[index];
-            let depth = fb.depth[index];
-            if depth == i64::MAX || normal == [0.0, 0.0, 0.0] {
-                continue;
-            }
-            let point = reconstruct(x, y, depth);
-            let origin = [
-                point[0] + normal[0] * texel,
-                point[1] + normal[1] * texel,
-                point[2] + normal[2] * texel,
-            ];
-            let mut sum = [0.0_f64; 3];
-            let mut used = 0usize;
-            // ★ **确定性抖动**(jitter):Halton 序列按格子坐标哈希换段 ⇒ 打散固定图案。
-            let offset = if jitter {
-                ((gx as u64 * 374761393 ^ gy as u64 * 668265263) >> 13) as usize
-            } else {
-                0
-            };
-            for direction in cprime_gi::hemisphere_dirs(normal, samples as usize, offset) {
-                if let Some((_, _, hit_normal, hit_albedo)) =
-                    cprime_gi::nearest_hit(origin, direction, scene)
-                {
-                    let li = cprime_gi::direct_proxy(
-                        hit_albedo,
-                        hit_normal,
-                        light,
-                        light_intensity,
-                        ambient,
-                    );
-                    sum[0] += li[0];
-                    sum[1] += li[1];
-                    sum[2] += li[2];
+        }
+        cprime_parallel::run_on_items(tasks, |(gy0, gy1, ind_part, val_part)| {
+            for gy in gy0..gy1 {
+                for gx in 0..gw as i64 {
+                    // 格子取它左上角的全分辨率像素当代表(深度/法线/掩码都看它)。
+                    let x = (gx * 2).min(width - 1);
+                    let y = (gy * 2).min(height - 1);
+                    let index = (y * width + x) as usize;
+                    if mask_ref[index] == 0 {
+                        continue;
+                    }
+                    let normal = normal_ref[index];
+                    let depth = depth_ref[index];
+                    if depth == i64::MAX || normal == [0.0, 0.0, 0.0] {
+                        continue;
+                    }
+                    let point = reconstruct(x, y, depth);
+                    let origin = [
+                        point[0] + normal[0] * texel,
+                        point[1] + normal[1] * texel,
+                        point[2] + normal[2] * texel,
+                    ];
+                    let mut sum = [0.0_f64; 3];
+                    let mut used = 0usize;
+                    // ★ **确定性抖动**(jitter):Halton 序列按格子坐标哈希换段 ⇒ 打散固定图案。
+                    let offset = if jitter {
+                        ((gx as u64 * 374761393 ^ gy as u64 * 668265263) >> 13) as usize
+                    } else {
+                        0
+                    };
+                    for direction in cprime_gi::hemisphere_dirs(normal, samples as usize, offset) {
+                        let hit = if use_bvh {
+                            cprime_gi::nearest_hit_bvh(origin, direction, scene)
+                        } else {
+                            cprime_gi::nearest_hit(origin, direction, scene)
+                        };
+                        if let Some((_, _, hit_normal, hit_albedo)) = hit {
+                            let li = cprime_gi::direct_proxy(
+                                hit_albedo,
+                                hit_normal,
+                                light,
+                                light_intensity,
+                                ambient,
+                            );
+                            sum[0] += li[0];
+                            sum[1] += li[1];
+                            sum[2] += li[2];
+                        }
+                        used += 1;
+                    }
+                    if used > 0 {
+                        let cell = ((gy - gy0) as usize) * gw + gx as usize;
+                        ind_part[cell] =
+                            [sum[0] / used as f64, sum[1] / used as f64, sum[2] / used as f64];
+                        val_part[cell] = true;
+                    }
                 }
-                used += 1;
             }
-            if used > 0 {
-                let cell = (gy as usize) * gw + gx as usize;
-                indirect[cell] = [sum[0] / used as f64, sum[1] / used as f64, sum[2] / used as f64];
-                indirect_valid[cell] = true;
+        });
+    }
+    Some((indirect, gw, gh))
+}
+
+/// ★ **GI 落到显示域**(旧路径)—— 逐字节不变。
+///
+/// ★ 反照率代理 = **本像素的显示值**(旧口径;诚实边界:那不是真反照率)。
+fn apply_gi_to_frame(
+    fb: &mut Framebuffer,
+    indirect: &[[f64; 3]],
+    gw: usize,
+    gh: usize,
+    threads: usize,
+) {
+    // ★ 放大回全分辨率并乘 ρ(本像素显示值当基色代理)⇒ 颜色渗透就是这个乘法给的。
+    {
+        let width = fb.width as i64;
+        let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+        let mask_ref: &[u16] = &fb.mask;
+        let rgb_parts = cprime_parallel::split_by_bounds(&mut fb.rgb, &row_bounds, fb.width * 3);
+        let mut tasks: Vec<(i64, i64, &mut [u8])> = Vec::with_capacity(rgb_parts.len());
+        {
+            let mut iter = rgb_parts.into_iter();
+            for window in row_bounds.windows(2) {
+                tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
+            }
+        }
+        cprime_parallel::run_on_items(tasks, |(y0, y1, rgb)| {
+            for y in y0..y1 {
+                for x in 0..width {
+                    let index = (y * width + x) as usize;
+                    let local = (((y - y0) as usize) * fb.width + x as usize) * 3;
+                    if mask_ref[index] == 0 {
+                        continue;
+                    }
+                    // 半分辨率格子的双线性(边缘用钳位)。
+                    let fx = (x as f64) / 2.0 - 0.5;
+                    let fy = (y as f64) / 2.0 - 0.5;
+                    let x0 = (fx.floor() as i64).clamp(0, gw as i64 - 1) as usize;
+                    let y0c = (fy.floor() as i64).clamp(0, gh as i64 - 1) as usize;
+                    let x1 = (x0 + 1).min(gw - 1);
+                    let y1c = (y0c + 1).min(gh - 1);
+                    let tx = fx - x0 as f64;
+                    let ty = fy - y0c as f64;
+                    let mut l = [0.0_f64; 3];
+                    for channel in 0..3 {
+                        let v = indirect[y0c * gw + x0][channel] * (1.0 - tx) * (1.0 - ty)
+                            + indirect[y0c * gw + x1][channel] * tx * (1.0 - ty)
+                            + indirect[y1c * gw + x0][channel] * (1.0 - tx) * ty
+                            + indirect[y1c * gw + x1][channel] * tx * ty;
+                        l[channel] = v;
+                    }
+                    for channel in 0..3 {
+                        let rho = rgb[local + channel] as f64 / 255.0;
+                        let added = (l[channel] * rho * 255.0).round().clamp(0.0, 255.0);
+                        let mixed = (rgb[local + channel] as f64 + added).min(255.0);
+                        rgb[local + channel] = mixed as u8;
+                    }
+                }
+            }
+        });
+    }
+}
+
+/// ★ **G5:GI 落到线性域**(HDR 路径)—— 间接光在**线性域**相加。
+///
+/// ★ 反照率代理 = **件反照率(线性)**(显示路径用的是"本像素的显示值" ⇒ 那是显示域的近似)。
+///   ⇒ HDR 路径的 GI 与显示路径**不会逐像素相同**(预期内:这正是"显示域 → 线性域"的迁移)。
+fn apply_gi_to_frame_linear(
+    fb: &mut Framebuffer,
+    indirect: &[[f64; 3]],
+    gw: usize,
+    gh: usize,
+    part_albedo_linear: &[[f64; 3]],
+) {
+    let width = fb.width as usize;
+    let mask_ref: &[u16] = &fb.mask;
+    let count = fb.width * fb.height;
+    if let Some(lin) = fb.lin.as_mut() {
+        for y in 0..fb.height {
+            for x in 0..width {
+                let index = y * width + x;
+                let mask = mask_ref[index];
+                if mask == 0 {
+                    continue;
+                }
+                let part_index = (mask - 1) as usize;
+                let albedo = match part_albedo_linear.get(part_index) {
+                    Some(value) => *value,
+                    None => continue,
+                };
+                // 半分辨率格子的双线性(边缘用钳位)—— 与显示路径同一套。
+                let fx = (x as f64) / 2.0 - 0.5;
+                let fy = (y as f64) / 2.0 - 0.5;
+                let x0 = (fx.floor() as i64).clamp(0, gw as i64 - 1) as usize;
+                let y0c = (fy.floor() as i64).clamp(0, gh as i64 - 1) as usize;
+                let x1 = (x0 + 1).min(gw - 1);
+                let y1c = (y0c + 1).min(gh - 1);
+                let tx = fx - x0 as f64;
+                let ty = fy - y0c as f64;
+                for channel in 0..3 {
+                    let v = indirect[y0c * gw + x0][channel] * (1.0 - tx) * (1.0 - ty)
+                        + indirect[y0c * gw + x1][channel] * tx * (1.0 - ty)
+                        + indirect[y1c * gw + x0][channel] * (1.0 - tx) * ty
+                        + indirect[y1c * gw + x1][channel] * tx * ty;
+                    lin[index][channel] += v * albedo[channel];
+                }
             }
         }
     }
-    // ★ 放大回全分辨率并乘 ρ(本像素显示值当基色代理)⇒ 颜色渗透就是这个乘法给的。
-    for y in 0..height {
-        for x in 0..width {
-            let index = (y * width + x) as usize;
-            if fb.mask[index] == 0 {
-                continue;
+    let _ = count;
+}
+
+/// ★ **多弹射路径追踪后处理**(G2)—— 只改 RGB(深度与掩码不动 ⇒ 反查链不破)。
+///
+/// ★ **它算的是什么**:主命中点的**间接辐亮度**(多弹射 · 命中面**带阴影** · 面积光 MIS 加权)
+///   + 面积光在主命中点的**直接项**(NEE + MIS)。
+///   —— **不含**方向光直接项与**环境项**:光栅化已经给过 ⇒ 不重复算(推导见
+///   `docs/design/path-tracing-mis.md` §7)。
+/// ★ **确定性**:样本序列由 `(像素坐标, 样本号, 盐)` 的固定哈希决定 ⇒ 同输入同输出;
+///   逐像素独立 ⇒ **线程数不改结果**(按行带切分,与 GI 同一套路)。
+/// ★ **增量在显示域相加**(与 §54 的 GI 同一口径)⇒ 不是严格的线性域合成(诚实边界)。
+/// ★ **PT 的每像素增量**(线性域)—— 显示路径与线性路径(G5)**共用同一份采样**。
+///
+/// ★ 返回 `宽 × 高 × 3` 的**曝光后线性增量**(辐亮度)⇒ 显示路径把它换算成字节,
+///   线性路径直接相加。
+fn pt_increments(
+    fb: &Framebuffer,
+    camera: &Camera,
+    basis: &Basis,
+    scene: &cprime_pt::PtScene,
+    params: &cprime_pt::PtParams,
+    part_albedo: &[[f64; 3]],
+    // ★ **G4:逐件的粗糙度/金属度**(镜面弹射用)。
+    part_roughness: &[f64],
+    part_metallic: &[f64],
+    exposure: f64,
+    salt: u64,
+    threads: usize,
+) -> Vec<f64> {
+    if params.samples == 0 || scene.is_empty() {
+        return Vec::new();
+    }
+    let width = fb.width as i64;
+    let height = fb.height as i64;
+    let cx = (fb.width as f64 - 1.0) / 2.0;
+    let cy = (fb.height as f64 - 1.0) / 2.0;
+    let focal_px = camera.focal_len_m / camera.pixel_size_m;
+    // 屏幕坐标 → 世界坐标(与 SSAO / GI 同一套还原)。
+    let reconstruct = |x: i64, y: i64, depth: i64| -> [f64; 3] {
+        let z = depth as f64 / DEPTH_SCALE;
+        let px = (x as f64 - cx) * z / focal_px;
+        let py = (cy - y as f64) * z / focal_px;
+        [
+            basis.eye[0] + basis.right[0] * px + basis.up[0] * py + basis.forward[0] * z,
+            basis.eye[1] + basis.right[1] * px + basis.up[1] * py + basis.forward[1] * z,
+            basis.eye[2] + basis.right[2] * px + basis.up[2] * py + basis.forward[2] * z,
+        ]
+    };
+    let samples = params.samples as u64;
+    // ★ **G5**:每像素的**线性增量**(带曝光)—— 显示路径换算成字节,线性路径直接相加。
+    let mut increments: Vec<f64> = vec![0.0; fb.width * fb.height * 3];
+    // ★ **G1:分带并行** —— 每个像素只依赖它自己 ⇒ 线程数不改结果。
+    {
+        let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+        let mask_ref: &[u16] = &fb.mask;
+        let normal_ref: &[[f64; 3]] = &fb.normal;
+        let depth_ref: &[i64] = &fb.depth;
+        let inc_parts = cprime_parallel::split_by_bounds(&mut increments, &row_bounds, fb.width * 3);
+        let mut tasks: Vec<(i64, i64, &mut [f64])> = Vec::with_capacity(inc_parts.len());
+        {
+            let mut iter = inc_parts.into_iter();
+            for window in row_bounds.windows(2) {
+                tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
             }
-            // 半分辨率格子的双线性(边缘用钳位)。
-            let fx = (x as f64) / 2.0 - 0.5;
-            let fy = (y as f64) / 2.0 - 0.5;
-            let x0 = (fx.floor() as i64).clamp(0, gw as i64 - 1) as usize;
-            let y0 = (fy.floor() as i64).clamp(0, gh as i64 - 1) as usize;
-            let x1 = (x0 + 1).min(gw - 1);
-            let y1 = (y0 + 1).min(gh - 1);
-            let tx = fx - x0 as f64;
-            let ty = fy - y0 as f64;
-            let mut l = [0.0_f64; 3];
-            for channel in 0..3 {
-                let v = indirect[y0 * gw + x0][channel] * (1.0 - tx) * (1.0 - ty)
-                    + indirect[y0 * gw + x1][channel] * tx * (1.0 - ty)
-                    + indirect[y1 * gw + x0][channel] * (1.0 - tx) * ty
-                    + indirect[y1 * gw + x1][channel] * tx * ty;
-                l[channel] = v;
+        }
+        cprime_parallel::run_on_items(tasks, |(y0, y1, increments)| {
+            for y in y0..y1 {
+                for x in 0..width {
+                    let index = (y * width + x) as usize;
+                    let mask = mask_ref[index];
+                    if mask == 0 {
+                        continue;
+                    }
+                    let depth = depth_ref[index];
+                    let normal = normal_ref[index];
+                    if depth == i64::MAX || normal == [0.0, 0.0, 0.0] {
+                        continue;
+                    }
+                    // ★ 掩码 = 件号 + 1 ⇒ 减一才是件下标。
+                    let part_index = (mask - 1) as usize;
+                    let albedo = match part_albedo.get(part_index) {
+                        Some(albedo) => *albedo,
+                        None => continue,
+                    };
+                    let roughness = part_roughness.get(part_index).copied().unwrap_or(0.5);
+                    let metallic = part_metallic.get(part_index).copied().unwrap_or(0.0);
+                    let point = reconstruct(x, y, depth);
+                    // ★ 法线翻到**朝向相机**那一侧(与 `pt::face_ray` 同一口径:
+                    //   背面也要接受间接光 —— 光栅化的直接光是"背面不参与",这里不同)。
+                    let to_camera = [
+                        basis.eye[0] - point[0],
+                        basis.eye[1] - point[1],
+                        basis.eye[2] - point[2],
+                    ];
+                    let length = (to_camera[0] * to_camera[0]
+                        + to_camera[1] * to_camera[1]
+                        + to_camera[2] * to_camera[2])
+                        .sqrt();
+                    if length <= 0.0 {
+                        continue;
+                    }
+                    let view = [
+                        to_camera[0] / length,
+                        to_camera[1] / length,
+                        to_camera[2] / length,
+                    ];
+                    let mut shading_normal = normal;
+                    let n_dot_v = shading_normal[0] * view[0]
+                        + shading_normal[1] * view[1]
+                        + shading_normal[2] * view[2];
+                    if n_dot_v > 0.0 {
+                        shading_normal = [-shading_normal[0], -shading_normal[1], -shading_normal[2]];
+                    }
+                    // ★ 逐样本追路径 ⇒ 取平均(逐像素独立 ⇒ 与线程数无关)。
+                    let mut sum = [0.0_f64; 3];
+                    for sample in 0..samples {
+                        let mut rng = cprime_pt::Rng::new(x as u64, y as u64, sample, salt);
+                        let value = cprime_pt::indirect_at(
+                            scene,
+                            params,
+                            point,
+                            shading_normal,
+                            view,
+                            albedo,
+                            roughness,
+                            metallic,
+                            &mut rng,
+                        );
+                        sum[0] += value[0];
+                        sum[1] += value[1];
+                        sum[2] += value[2];
+                    }
+                    let local = (((y - y0) as usize) * fb.width + x as usize) * 3;
+                    for channel in 0..3 {
+                        let mean = sum[channel] / samples as f64;
+                        increments[local + channel] = mean * exposure;
+                    }
+                }
             }
-            let _ = indirect_valid; // 无效格子的值是 0 ⇒ 自然落暗(与"没有间接光"一致)
-            let offset = index * 3;
+        });
+    }
+    increments
+}
+
+/// ★ **PT 落到显示域**(旧路径)—— 逐字节不变。
+fn apply_pt_to_frame(fb: &mut Framebuffer, increments: &[f64]) {
+    let count = fb.width * fb.height;
+    for index in 0..count {
+        for channel in 0..3 {
+            let offset = index * 3 + channel;
+            let added = (increments[offset] * 255.0).round();
+            let value = fb.rgb[offset] as f64 + added;
+            fb.rgb[offset] = value.clamp(0.0, 255.0) as u8;
+        }
+    }
+}
+
+/// ★ **G5:PT 落到线性域**(HDR 路径)—— 增量在**线性域**相加(显示域相加会把高光吃掉)。
+fn apply_pt_to_frame_linear(fb: &mut Framebuffer, increments: &[f64]) {
+    let count = fb.width * fb.height;
+    if let Some(lin) = fb.lin.as_mut() {
+        for index in 0..count {
             for channel in 0..3 {
-                let rho = fb.rgb[offset + channel] as f64 / 255.0;
-                let added = (l[channel] * rho * 255.0).round().clamp(0.0, 255.0);
-                let mixed = (fb.rgb[offset + channel] as f64 + added).min(255.0);
-                fb.rgb[offset + channel] = mixed as u8;
+                lin[index][channel] += increments[index * 3 + channel];
             }
         }
     }
 }
 
-fn apply_ssao(    fb: &mut Framebuffer,
+// ===========================================================================
+// ★ **G4:材质族的后处理通道**(屏幕空间折射 / 次表面扩散 / 体积吸收)
+// ===========================================================================
+
+/// ★ **G4 的逐件材质参数**(从渲染绑定里抽出来)—— 后处理通道按**件号**索引。
+fn part_fx_table(materials: &[Option<Material>]) -> Vec<Option<cprime_shade::MaterialFx>> {
+    materials
+        .iter()
+        .map(|slot| slot.as_ref().map(|material| material.fx))
+        .collect()
+}
+
+/// ★ **G4:屏幕空间折射**(透射材质)—— **只改 RGB**(深度与掩码一个字节不动)。
+///
+/// ★ 做法(逐像素独立 ⇒ 线程数不改结果):
+///   ① 视线 `v` ⇒ 入射方向 `−v`;法线翻到**朝向相机**那侧(双面);
+///   ② **折射**:`refract(−v, n, 1/ior)`;**全反射** ⇒ 只剩反射(不补透射);
+///   ③ 沿折射方向在**世界空间**步进 ⇒ 每步投影到屏幕 ⇒ 找**第一个"几何在它后面"的像素**
+///      ⇒ 那就是"玻璃后面看到的东西"(背景);
+///   ④ 透射项 = 背景色 × **Beer 吸收**(沿介质里的路程)× (1 − F)。
+///
+/// ★ **诚实边界**:这是**屏幕空间**折射 ⇒ 屏幕外的背景看不到 ⇒ 兜底用**环境色**;
+///   介质里的路程用"步进到离开该件剪影的距离"近似(不是精确的体内行程)。
+/// ★ **折射的逐像素几何**(G5:显示路径与线性路径**共用同一份计算**)。
+///
+/// ★ 返回 `None` ⇒ 这个像素不参与折射(背景 / 退化法线 / 全反射)。
+struct RefractionProbe {
+    /// 命中的**背景像素下标**(屏幕空间折射看到的东西);`None` ⇒ 没命中 ⇒ 用环境色兜底。
+    probe_index: Option<usize>,
+    /// 菲涅耳反射率(视图角)。
+    fresnel: f64,
+    /// Beer–Lambert 透过率(介质里的路程)。
+    beer: [f64; 3],
+    /// 兜底的环境色(没命中背景时用)。
+    env_fallback: [f64; 3],
+}
+
+/// ★ **折射几何**:法线 → 折射方向 → 屏幕空间步进 → 找到"玻璃后面"的像素。
+#[allow(clippy::too_many_arguments)]
+fn refraction_probe(
+    index: usize,
+    x: i64,
+    y: i64,
+    width: i64,
+    height: i64,
+    cx: f64,
+    cy: f64,
+    focal_px: f64,
+    depth_ref: &[i64],
+    mask_ref: &[u16],
+    normal_ref: &[[f64; 3]],
+    world_ref: &[[f64; 3]],
+    basis: &Basis,
+    fx: &cprime_shade::MaterialFx,
+    env: Option<&cprime_shade::env::EnvMap>,
+) -> Option<RefractionProbe> {
+    let depth = depth_ref[index];
+    let normal = normal_ref[index];
+    if depth == i64::MAX || normal == [0.0, 0.0, 0.0] {
+        return None;
+    }
+    let world = world_ref[index];
+    let to_camera = sub(basis.eye, world);
+    let length = (to_camera[0] * to_camera[0] + to_camera[1] * to_camera[1] + to_camera[2] * to_camera[2])
+        .sqrt();
+    if length <= 0.0 {
+        return None;
+    }
+    let view = [
+        to_camera[0] / length,
+        to_camera[1] / length,
+        to_camera[2] / length,
+    ];
+    // ★ 法线翻到**朝向相机**那侧(双面)⇒ 玻璃的背面也能折射。
+    //   ⚠ **实测踩到的坑**:这里的判据方向反了(写成 `dot > 0` ⇒ 把已经朝向相机的
+    //   法线又翻了回去)⇒ 折射方向指向相机背后 ⇒ 步进立刻出画 ⇒ 玻璃全黑。
+    let mut n = normal;
+    if dot(n, view) < 0.0 {
+        n = [-n[0], -n[1], -n[2]];
+    }
+    // ★ **折射**(从空气进介质:eta = 1/ior)。
+    let eta = 1.0 / fx.ior.max(1.0);
+    let refracted = match cprime_shade::refract_direction([-view[0], -view[1], -view[2]], n, eta) {
+        Some(direction) => direction,
+        None => return None, // 全反射 ⇒ 只剩反射
+    };
+    // ★ 菲涅耳(视图角)⇒ 反射的那份。
+    let fresnel = cprime_shade::dielectric_fresnel(dot(n, view), fx.ior);
+    // ★ 步进:找"几何在步进点后面"的第一个像素。
+    let mut found: Option<usize> = None;
+    let mut path_in_medium = 0.0_f64;
+    let mut travelled = 0.0_f64;
+    // ★ 步进参数(固定 ⇒ 确定性):**固定步长 2 mm** · 最多 384 步 · 最远 1 m。
+    //   ★ 为什么用固定步长:步长决定"折射位移"的**量化精度**(步长 × 像素密度);
+    //   指数增长的步长在远处会粗到几十像素 ⇒ 位移就量不出来了。
+    let step_size = 0.002_f64;
+    let max_steps = 384;
+    let max_distance = 1.0_f64;
+    for _ in 0..max_steps {
+        travelled += step_size;
+        if travelled > max_distance {
+            break;
+        }
+        let probe = [
+            world[0] + refracted[0] * travelled,
+            world[1] + refracted[1] * travelled,
+            world[2] + refracted[2] * travelled,
+        ];
+        let camera_point = basis.to_camera(probe);
+        if camera_point[2] <= 1.0e-6 {
+            break;
+        }
+        let screen_x = cx + focal_px * camera_point[0] / camera_point[2];
+        let screen_y = cy - focal_px * camera_point[1] / camera_point[2];
+        if screen_x < 0.0 || screen_y < 0.0 {
+            break;
+        }
+        let px = screen_x as i64;
+        let py = screen_y as i64;
+        if px >= width || py >= height {
+            break;
+        }
+        let probe_index = (py * width + px) as usize;
+        let probe_depth = depth_ref[probe_index];
+        // ★ **离开本件的剪影** ⇒ 大致就是"走出介质"的位置(Beer 路程的近似)。
+        if mask_ref[probe_index] != mask_ref[index] && path_in_medium == 0.0 {
+            path_in_medium = travelled;
+        }
+        // ★ **命中判据**:步进点已经**越过**了背景几何 ⇒ 那里就是"玻璃后面"。
+        if probe_depth != i64::MAX && camera_point[2] * DEPTH_SCALE > probe_depth as f64 + 1.0 {
+            found = Some(probe_index);
+            break;
+        }
+    }
+    let path = if path_in_medium > 0.0 {
+        path_in_medium
+    } else {
+        travelled
+    };
+    // ★ **Beer–Lambert**:介质里的吸收(染色玻璃)。
+    let beer = cprime_shade::beer_transmittance(fx.absorption, path);
+    let env_fallback = match env {
+        Some(map) => map.specular(refracted, 0.0),
+        None => [0.0, 0.0, 0.0],
+    };
+    Some(RefractionProbe {
+        probe_index: found,
+        fresnel,
+        beer,
+        env_fallback,
+    })
+}
+
+/// ★ **G4:屏幕空间折射**(透射材质)—— **只改 RGB**(深度与掩码一个字节不动)。
+///
+/// ★ 做法(逐像素独立 ⇒ 线程数不改结果):
+///   ① 视线 `v` ⇒ 入射方向 `−v`;法线翻到**朝向相机**那侧(双面);
+///   ② **折射**:`refract(−v, n, 1/ior)`;**全反射** ⇒ 只剩反射(不补透射);
+///   ③ 沿折射方向在**世界空间**步进 ⇒ 每步投影到屏幕 ⇒ 找**第一个"几何在它后面"的像素**
+///      ⇒ 那就是"玻璃后面看到的东西"(背景);
+///   ④ 透射项 = 背景色 × **Beer 吸收**(沿介质里的路程)× (1 − F)。
+///
+/// ★ **诚实边界**:这是**屏幕空间**折射 ⇒ 屏幕外的背景看不到 ⇒ 兜底用**环境色**;
+///   介质里的路程用"步进到离开该件剪影的距离"近似(不是精确的体内行程)。
+///
+/// ★ **G5**:`linear = true` ⇒ 同样的几何,但**在线性域合成**(背景取线性颜色)。
+fn apply_refraction_to_frame(
+    fb: &mut Framebuffer,
+    background: &Framebuffer,
+    camera: &Camera,
+    basis: &Basis,
+    part_fx: &[Option<cprime_shade::MaterialFx>],
+    env: Option<&cprime_shade::env::EnvMap>,
+    threads: usize,
+    linear: bool,
+) {
+    // ★ 没有透射材质 ⇒ 整段跳过(缺省即不变 ⇒ 证据轨一个字节都不动)。
+    let has_transmission = part_fx
+        .iter()
+        .any(|slot| slot.map(|fx| fx.transmission > 0.0).unwrap_or(false));
+    if !has_transmission {
+        return;
+    }
+    let width = fb.width as i64;
+    let height = fb.height as i64;
+    let cx = (fb.width as f64 - 1.0) / 2.0;
+    let cy = (fb.height as f64 - 1.0) / 2.0;
+    let focal_px = camera.focal_len_m / camera.pixel_size_m;
+    let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+    let mask_ref: &[u16] = &fb.mask;
+    let normal_ref: &[[f64; 3]] = &fb.normal;
+    let world_ref: &[[f64; 3]] = &fb.world;
+    // ★ **背景帧**(没有透射件的那一遍)的深度与颜色 —— 折射要看的"玻璃后面"就是它。
+    let depth_ref: &[i64] = &background.depth;
+    // ★ **折射要读"别的像素"**(背景可能在别的行带里)⇒ 先给整帧拍个快照,
+    //   算进另一个缓冲,最后整帧拷回(⇒ 每个像素只看快照 ⇒ 线程数不改结果)。
+    if linear {
+        // ★ **G5:线性域** —— 快照是线性的;透射项取背景的**线性**颜色。
+        let source: Vec<[f64; 3]> = fb.lin.clone().unwrap_or_default();
+        let background_lin: Vec<[f64; 3]> = background.lin.clone().unwrap_or_default();
+        let mut output: Vec<[f64; 3]> = source.clone();
+        let parts = cprime_parallel::split_by_bounds(&mut output, &row_bounds, fb.width);
+        let mut tasks: Vec<(i64, i64, &mut [[f64; 3]])> = Vec::with_capacity(parts.len());
+        {
+            let mut iter = parts.into_iter();
+            for window in row_bounds.windows(2) {
+                tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
+            }
+        }
+        cprime_parallel::run_on_items(tasks, |(y0, y1, out)| {
+            for y in y0..y1 {
+                for x in 0..width {
+                    let index = (y * width + x) as usize;
+                    let mask = mask_ref[index];
+                    if mask == 0 {
+                        continue;
+                    }
+                    let part_index = (mask - 1) as usize;
+                    let fx = match part_fx.get(part_index).and_then(|slot| *slot) {
+                        Some(fx) => fx,
+                        None => continue,
+                    };
+                    if fx.transmission <= 0.0 {
+                        continue;
+                    }
+                    let probe = match refraction_probe(
+                        index,
+                        x,
+                        y,
+                        width,
+                        height,
+                        cx,
+                        cy,
+                        focal_px,
+                        depth_ref,
+                        mask_ref,
+                        normal_ref,
+                        world_ref,
+                        basis,
+                        &fx,
+                        env,
+                    ) {
+                        Some(probe) => probe,
+                        None => continue,
+                    };
+                    let transmitted = match probe.probe_index {
+                        Some(probe_index) => background_lin[probe_index],
+                        None => probe.env_fallback,
+                    };
+                    let local = (((y - y0) as usize) * width as usize + x as usize);
+                    for channel in 0..3 {
+                        let value = source[local][channel]
+                            + (1.0 - probe.fresnel) * probe.beer[channel] * transmitted[channel];
+                        out[local][channel] = value.max(0.0);
+                    }
+                }
+            }
+        });
+        if let Some(lin) = fb.lin.as_mut() {
+            lin.copy_from_slice(&output);
+        }
+        return;
+    }
+    let background_ref: &[u8] = &background.rgb;
+    let source: Vec<u8> = fb.rgb.clone();
+    let source_ref: &[u8] = &source;
+    let mut output: Vec<u8> = source.clone();
+    let rgb_parts = cprime_parallel::split_by_bounds(&mut output, &row_bounds, fb.width * 3);
+    let mut tasks: Vec<(i64, i64, &mut [u8])> = Vec::with_capacity(rgb_parts.len());
+    {
+        let mut iter = rgb_parts.into_iter();
+        for window in row_bounds.windows(2) {
+            tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
+        }
+    }
+    cprime_parallel::run_on_items(tasks, |(y0, y1, rgb)| {
+        for y in y0..y1 {
+            for x in 0..width {
+                let index = (y * width + x) as usize;
+                let mask = mask_ref[index];
+                if mask == 0 {
+                    continue;
+                }
+                let part_index = (mask - 1) as usize;
+                let fx = match part_fx.get(part_index).and_then(|slot| *slot) {
+                    Some(fx) => fx,
+                    None => continue,
+                };
+                if fx.transmission <= 0.0 {
+                    continue;
+                }
+                let probe = match refraction_probe(
+                    index,
+                    x,
+                    y,
+                    width,
+                    height,
+                    cx,
+                    cy,
+                    focal_px,
+                    depth_ref,
+                    mask_ref,
+                    normal_ref,
+                    world_ref,
+                    basis,
+                    &fx,
+                    env,
+                ) {
+                    Some(probe) => probe,
+                    None => continue,
+                };
+                // ★ 透射项:命中屏幕里的背景 ⇒ 用它的颜色;没命中 ⇒ 用环境色兜底。
+                let transmitted = match probe.probe_index {
+                    Some(probe_index) => {
+                        // ★ 背景帧的颜色(那里才是"玻璃后面看到的东西")。
+                        let offset = probe_index * 3;
+                        [
+                            background_ref[offset] as f64 / 255.0,
+                            background_ref[offset + 1] as f64 / 255.0,
+                            background_ref[offset + 2] as f64 / 255.0,
+                        ]
+                    }
+                    None => probe.env_fallback,
+                };
+                // ★ 合成:反射(已在帧里)+ 透射(1 − F)× Beer。
+                //   ⚠ **写回用"带内偏移"**(`y − y0`)—— 分带并行时切片是**带内**的
+                //   (用全局下标 ⇒ 越界 panic —— 实测踩到:statistical 模式直接崩)。
+                let offset = index * 3;
+                let local = (((y - y0) as usize) * width as usize + x as usize) * 3;
+                for channel in 0..3 {
+                    let value = source_ref[offset + channel] as f64 / 255.0
+                        + (1.0 - probe.fresnel) * probe.beer[channel] * transmitted[channel];
+                    let byte = (value * 255.0).round();
+                    rgb[local + channel] = if byte <= 0.0 {
+                        0
+                    } else if byte >= 255.0 {
+                        255
+                    } else {
+                        byte as u8
+                    };
+                }
+            }
+        }
+    });
+    // ★ 拷回整帧(折射只改 RGB ⇒ 深度与掩码不动)。
+    fb.rgb.copy_from_slice(&output);
+}
+
+/// ★ **G4:次表面的屏幕空间扩散**(★ **近似**,不是真 BSSRDF 解)—— 只改 RGB。
+///
+/// ★ 做法:
+///   ① 对"有 SSS 的件"的像素做**可分离的盒式模糊**(三遍 ⇒ 高斯近似);
+///   ② 同时模糊**覆盖度**(该件在邻域里的占比)⇒ 轮廓附近覆盖度 < 1;
+///   ③ 输出 = mix(原色, 模糊色, `sss 强度 × (1 − 覆盖度)`)
+///      ⇒ 轮廓附近把**背景色**掺进来 ⇒ 读起来就是"边缘透光"。
+///
+/// ★ **诚实边界**:这是**屏幕空间**的扩散 —— ① 不是真 BSSRDF(没有多次散射的解析解);
+///   ② 模糊半径按**屏幕像素**算(不是世界尺度)⇒ 换分辨率会改变观感。
+fn apply_sss_to_frame(
+    fb: &mut Framebuffer,
+    part_fx: &[Option<cprime_shade::MaterialFx>],
+    world_per_px_per_m: f64,
+    threads: usize,
+) {
+    let has_sss = part_fx
+        .iter()
+        .any(|slot| slot.map(|fx| fx.sss > 0.0).unwrap_or(false));
+    if !has_sss {
+        return;
+    }
+    let width = fb.width;
+    let height = fb.height;
+    // ★ 逐件的扩散半径(像素)= `sss_radius`(米)÷ 每像素对应的米数。
+    let mut radius_by_part: Vec<usize> = vec![0; part_fx.len()];
+    let mut strength_by_part: Vec<f64> = vec![0.0; part_fx.len()];
+    for (index, slot) in part_fx.iter().enumerate() {
+        if let Some(fx) = slot {
+            if fx.sss > 0.0 {
+                let pixels = (fx.sss_radius / world_per_px_per_m.max(1.0e-9)).round() as usize;
+                radius_by_part[index] = pixels.clamp(1, 32);
+                strength_by_part[index] = fx.sss.clamp(0.0, 1.0);
+            }
+        }
+    }
+    // ★ 覆盖度:SSS 像素 = 1,其它 = 0。
+    let mut coverage = vec![0.0_f64; width * height];
+    let mut sss_pixel = vec![false; width * height];
+    for index in 0..width * height {
+        let mask = fb.mask[index];
+        if mask == 0 {
+            continue;
+        }
+        let part_index = (mask - 1) as usize;
+        if strength_by_part.get(part_index).copied().unwrap_or(0.0) > 0.0 {
+            coverage[index] = 1.0;
+            sss_pixel[index] = true;
+        }
+    }
+    if !sss_pixel.iter().any(|flag| *flag) {
+        return;
+    }
+    // ★ **盒式模糊**(三遍 ⇒ 高斯近似);半径取"最大的那个 SSS 件"⇒ 一次算完。
+    let radius = radius_by_part
+        .iter()
+        .copied()
+        .max()
+        .unwrap_or(1)
+        .max(1);
+    let blurred_rgb = box_blur_rgb(&fb.rgb, width, height, radius);
+    let blurred_coverage = box_blur_scalar(&coverage, width, height, radius);
+    let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+    let mask_ref: &[u16] = &fb.mask;
+    let rgb_parts = cprime_parallel::split_by_bounds(&mut fb.rgb, &row_bounds, fb.width * 3);
+    let mut tasks: Vec<(i64, i64, &mut [u8])> = Vec::with_capacity(rgb_parts.len());
+    {
+        let mut iter = rgb_parts.into_iter();
+        for window in row_bounds.windows(2) {
+            tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
+        }
+    }
+    let sss_ref = &sss_pixel;
+    let coverage_ref = &blurred_coverage;
+    let blurred_ref = &blurred_rgb;
+    cprime_parallel::run_on_items(tasks, |(y0, y1, rgb)| {
+        for y in y0..y1 {
+            for x in 0..width {
+                let index = (y as usize) * width + (x as usize);
+                if !sss_ref[index] {
+                    continue;
+                }
+                let mask = mask_ref[index];
+                let part_index = (mask - 1) as usize;
+                let strength = strength_by_part.get(part_index).copied().unwrap_or(0.0);
+                if strength <= 0.0 {
+                    continue;
+                }
+                // ★ 边缘因子 = 邻域里"不是本件"的比例(覆盖度的补)。
+                let edge = (1.0 - coverage_ref[index]).clamp(0.0, 1.0);
+                let weight = (strength * edge).clamp(0.0, 1.0);
+                if weight <= 0.0 {
+                    continue;
+                }
+                let offset = index * 3;
+                // ⚠ **带内偏移**(分带并行时切片是带内的)。
+                let local = (((y - y0) as usize) * width + x as usize) * 3;
+                for channel in 0..3 {
+                    let original = rgb[local + channel] as f64;
+                    let blurred = blurred_ref[offset + channel] as f64;
+                    let value = original * (1.0 - weight) + blurred * weight;
+                    rgb[local + channel] = value.round().clamp(0.0, 255.0) as u8;
+                }
+            }
+        }
+    });
+}
+
+/// ★ **G5:SSS 落到线性域**(HDR 路径)—— 扩散在**线性域**做。
+///
+/// ★ 与显示路径的差别:① 模糊的是**线性**颜色(不是色调映射后的字节);
+///   ② 混合不做量化(显示路径要落回 8bit ⇒ 必然丢精度)。
+fn apply_sss_to_frame_linear(
+    fb: &mut Framebuffer,
+    part_fx: &[Option<cprime_shade::MaterialFx>],
+    world_per_px_per_m: f64,
+) {
+    let has_sss = part_fx
+        .iter()
+        .any(|slot| slot.map(|fx| fx.sss > 0.0).unwrap_or(false));
+    if !has_sss {
+        return;
+    }
+    let width = fb.width;
+    let height = fb.height;
+    let mut radius_by_part: Vec<usize> = vec![0; part_fx.len()];
+    let mut strength_by_part: Vec<f64> = vec![0.0; part_fx.len()];
+    for (index, slot) in part_fx.iter().enumerate() {
+        if let Some(fx) = slot {
+            if fx.sss > 0.0 {
+                let pixels = (fx.sss_radius / world_per_px_per_m.max(1.0e-9)).round() as usize;
+                radius_by_part[index] = pixels.clamp(1, 32);
+                strength_by_part[index] = fx.sss.clamp(0.0, 1.0);
+            }
+        }
+    }
+    let mut coverage = vec![0.0_f64; width * height];
+    let mut sss_pixel = vec![false; width * height];
+    for index in 0..width * height {
+        let mask = fb.mask[index];
+        if mask == 0 {
+            continue;
+        }
+        let part_index = (mask - 1) as usize;
+        if strength_by_part.get(part_index).copied().unwrap_or(0.0) > 0.0 {
+            coverage[index] = 1.0;
+            sss_pixel[index] = true;
+        }
+    }
+    if !sss_pixel.iter().any(|flag| *flag) {
+        return;
+    }
+    let radius = radius_by_part
+        .iter()
+        .copied()
+        .max()
+        .unwrap_or(1)
+        .max(1);
+    let blurred_coverage = box_blur_scalar(&coverage, width, height, radius);
+    // ★ **线性颜色的盒式模糊**(与显示路径同一套核 ⇒ 观感一致)。
+    let flat: Vec<f64> = match fb.lin.as_ref() {
+        Some(lin) => lin.iter().flat_map(|value| value.iter().copied()).collect(),
+        None => return,
+    };
+    let blurred = box_blur_rgb_f64(&flat, width, height, radius);
+    if let Some(lin) = fb.lin.as_mut() {
+        for y in 0..height {
+            for x in 0..width {
+                let index = y * width + x;
+                if !sss_pixel[index] {
+                    continue;
+                }
+                let part_index = (fb.mask[index] - 1) as usize;
+                let strength = strength_by_part.get(part_index).copied().unwrap_or(0.0);
+                if strength <= 0.0 {
+                    continue;
+                }
+                let edge = (1.0 - blurred_coverage[index]).clamp(0.0, 1.0);
+                let weight = (strength * edge).clamp(0.0, 1.0);
+                if weight <= 0.0 {
+                    continue;
+                }
+                for channel in 0..3 {
+                    let original = lin[index][channel];
+                    let value = original * (1.0 - weight) + blurred[index * 3 + channel] * weight;
+                    lin[index][channel] = value.max(0.0);
+                }
+            }
+        }
+    }
+}
+
+/// ★ **G5:线性缓冲的盒式模糊**(SSS 用)—— 同一套模糊核,但**不量化**。
+fn box_blur_rgb_f64(rgb: &[f64], width: usize, height: usize, radius: usize) -> Vec<f64> {
+    let mut buffer = rgb.to_vec();
+    for _ in 0..3 {
+        box_blur_pass(&mut buffer, width, height, radius, true);
+        box_blur_pass(&mut buffer, width, height, radius, false);
+    }
+    buffer
+}
+
+/// ★ **盒式模糊**(沿 x 与 y 各一遍)—— 三遍盒式 ≈ 高斯。
+fn box_blur_rgb(rgb: &[u8], width: usize, height: usize, radius: usize) -> Vec<u8> {
+    let mut buffer = vec![0.0_f64; width * height * 3];
+    for index in 0..width * height {
+        for channel in 0..3 {
+            buffer[index * 3 + channel] = rgb[index * 3 + channel] as f64;
+        }
+    }
+    for _ in 0..3 {
+        box_blur_pass(&mut buffer, width, height, radius, true);
+        box_blur_pass(&mut buffer, width, height, radius, false);
+    }
+    buffer
+        .iter()
+        .map(|value| value.round().clamp(0.0, 255.0) as u8)
+        .collect()
+}
+
+/// ★ **盒式模糊**(标量版:覆盖度)。
+fn box_blur_scalar(values: &[f64], width: usize, height: usize, radius: usize) -> Vec<f64> {
+    let mut buffer = values.to_vec();
+    for _ in 0..3 {
+        box_blur_pass_scalar(&mut buffer, width, height, radius, true);
+        box_blur_pass_scalar(&mut buffer, width, height, radius, false);
+    }
+    buffer
+}
+
+/// ★ 一遍盒式模糊(沿 x 或 y;`horizontal` = true ⇒ 沿 x)。
+fn box_blur_pass(buffer: &mut [f64], width: usize, height: usize, radius: usize, horizontal: bool) {
+    let mut out = vec![0.0_f64; buffer.len()];
+    let window = (radius * 2 + 1) as f64;
+    for y in 0..height {
+        for x in 0..width {
+            let mut sum = [0.0_f64; 3];
+            for offset in -(radius as isize)..=(radius as isize) {
+                let (sx, sy) = if horizontal {
+                    ((x as isize + offset).clamp(0, width as isize - 1) as usize, y)
+                } else {
+                    (x, (y as isize + offset).clamp(0, height as isize - 1) as usize)
+                };
+                let index = sy * width + sx;
+                for channel in 0..3 {
+                    sum[channel] += buffer[index * 3 + channel];
+                }
+            }
+            let index = y * width + x;
+            for channel in 0..3 {
+                out[index * 3 + channel] = sum[channel] / window;
+            }
+        }
+    }
+    buffer.copy_from_slice(&out);
+}
+
+/// ★ 一遍盒式模糊(标量;沿 x 或 y)。
+fn box_blur_pass_scalar(
+    buffer: &mut [f64],
+    width: usize,
+    height: usize,
+    radius: usize,
+    horizontal: bool,
+) {
+    let mut out = vec![0.0_f64; buffer.len()];
+    let window = (radius * 2 + 1) as f64;
+    for y in 0..height {
+        for x in 0..width {
+            let mut sum = 0.0_f64;
+            for offset in -(radius as isize)..=(radius as isize) {
+                let (sx, sy) = if horizontal {
+                    ((x as isize + offset).clamp(0, width as isize - 1) as usize, y)
+                } else {
+                    (x, (y as isize + offset).clamp(0, height as isize - 1) as usize)
+                };
+                sum += buffer[sy * width + sx];
+            }
+            out[y * width + x] = sum / window;
+        }
+    }
+    buffer.copy_from_slice(&out);
+}
+
+/// ★ **G4:均质介质的体积吸收**(Beer 定律)—— 只改 RGB。
+///
+/// 透射率 `exp(−σ_a·d)` ⇒ 沿视线把颜色按**距离**衰减(空气透视 / 雾)。
+///
+/// ★ **诚实边界**:只覆盖**均质介质**(σ_a 沿整条视线恒定)⇒
+///   **完整参与介质**(散射 + 非均匀密度)留后续。
+fn apply_volume_absorption_to_frame(
+    fb: &mut Framebuffer,
+    basis: &Basis,
+    sigma_a: [f64; 3],
+    threads: usize,
+) {
+    if sigma_a[0] <= 0.0 && sigma_a[1] <= 0.0 && sigma_a[2] <= 0.0 {
+        return; // 缺省即不变
+    }
+    let width = fb.width;
+    let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+    let mask_ref: &[u16] = &fb.mask;
+    let world_ref: &[[f64; 3]] = &fb.world;
+    let rgb_parts = cprime_parallel::split_by_bounds(&mut fb.rgb, &row_bounds, fb.width * 3);
+    let mut tasks: Vec<(i64, i64, &mut [u8])> = Vec::with_capacity(rgb_parts.len());
+    {
+        let mut iter = rgb_parts.into_iter();
+        for window in row_bounds.windows(2) {
+            tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
+        }
+    }
+    cprime_parallel::run_on_items(tasks, |(y0, y1, rgb)| {
+        for y in y0..y1 {
+            for x in 0..width {
+                let index = (y as usize) * width + (x as usize);
+                if mask_ref[index] == 0 {
+                    continue;
+                }
+                let world = world_ref[index];
+                let delta = sub(world, basis.eye);
+                let distance = (delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2])
+                    .sqrt();
+                let beer = cprime_shade::beer_transmittance(sigma_a, distance);
+                let offset = index * 3;
+                // ⚠ **带内偏移**(分带并行时切片是带内的)。
+                let local = (((y - y0) as usize) * width + x as usize) * 3;
+                for channel in 0..3 {
+                    let value = rgb[local + channel] as f64 * beer[channel];
+                    rgb[local + channel] = value.round().clamp(0.0, 255.0) as u8;
+                }
+            }
+        }
+    });
+}
+
+/// ★ **G5:体积吸收落到线性域**(HDR 路径)—— Beer–Lambert 乘在线性辐亮度上。
+///
+/// ★ 显示路径乘的是**色调映射之后**的字节(雾会把暗部压死)⇒ 这里才是物理口径。
+fn apply_volume_absorption_to_frame_linear(
+    fb: &mut Framebuffer,
+    basis: &Basis,
+    sigma_a: [f64; 3],
+) {
+    if sigma_a[0] <= 0.0 && sigma_a[1] <= 0.0 && sigma_a[2] <= 0.0 {
+        return; // 缺省即不变
+    }
+    let width = fb.width;
+    let height = fb.height;
+    let mask_ref: &[u16] = &fb.mask;
+    let world_ref: &[[f64; 3]] = &fb.world;
+    if let Some(lin) = fb.lin.as_mut() {
+        for y in 0..height {
+            for x in 0..width {
+                let index = y * width + x;
+                if mask_ref[index] == 0 {
+                    continue;
+                }
+                let world = world_ref[index];
+                let delta = sub(world, basis.eye);
+                let distance =
+                    (delta[0] * delta[0] + delta[1] * delta[1] + delta[2] * delta[2]).sqrt();
+                let beer = cprime_shade::beer_transmittance(sigma_a, distance);
+                for channel in 0..3 {
+                    lin[index][channel] *= beer[channel];
+                }
+            }
+        }
+    }
+}
+
+/// ★ **装配路径追踪场景**(G2):几何 + 逐面反照率 + **发光体**。
+///
+/// ★ **几何与 GI 用同一份收集口径**(同样的件、同样的三角面)⇒ PT 与 GI 看到的机器一样。
+/// ★ **发光体**:材质 DSL 的 `base.emission` 声明 ⇒ 该件变成**真实面光源**
+///   (不再是"方向光的角直径"近似)⇒ 面积光可以**显式采样 + MIS 加权**。
+/// ★ **一个件 = 一个光源组**:MIS 的光源侧密度里有 `N_L · A_L`(`A_L` = 该组的总面积);
+///   若按三角面当光源 ⇒ 光源个数随面数爆炸 ⇒ 每次采样只命中极小一块 ⇒ 方差爆炸。
+///
+/// ★ 返回 `(场景, 每个件的线性反照率)` —— 后者给主命中点用(按掩码的件号索引)。
+fn build_pt_scene(
+    parts: &[Part],
+    materials: &[Option<Material>],
+    details: &[Detail],
+    geometry: Geometry,
+    cylinder_size: CylinderSize,
+    management: cprime_shade::ColorManagement,
+) -> (
+    cprime_pt::PtScene,
+    Vec<[f64; 3]>,
+    Vec<f64>,
+    Vec<f64>,
+) {
+    let mut scene = cprime_pt::PtScene::empty();
+    let mut part_albedo: Vec<[f64; 3]> = Vec::with_capacity(parts.len());
+    // ★ **G4:逐件的粗糙度/金属度** ⇒ 路径追踪的镜面弹射用。
+    let mut part_roughness: Vec<f64> = Vec::with_capacity(parts.len());
+    let mut part_metallic: Vec<f64> = Vec::with_capacity(parts.len());
+    for (index, part) in parts.iter().enumerate() {
+        // ★ 反照率 = 件的漆色(按色彩管理解码成线性)⇒ 与光栅化的光照数学同一域。
+        //   (诚实的近似:不吃逐像素贴图/细节层 —— 记进诚实边界。)
+        let albedo = [
+            management.decode(part.color[0]),
+            management.decode(part.color[1]),
+            management.decode(part.color[2]),
+        ];
+        part_albedo.push(albedo);
+        // ★ **G4**:材质的粗糙度/金属度(没有材质 ⇒ 中性值)。
+        let material = materials.get(index).and_then(|slot| slot.as_ref());
+        let roughness = material.map(|m| m.roughness.clamp(0.04, 1.0)).unwrap_or(0.5);
+        let metallic = material.map(|m| m.metallic.clamp(0.0, 1.0)).unwrap_or(0.0);
+        part_roughness.push(roughness);
+        part_metallic.push(metallic);
+        let emission = materials
+            .get(index)
+            .and_then(|slot| slot.as_ref())
+            .and_then(|material| material.emission)
+            .unwrap_or([0.0, 0.0, 0.0]);
+        let emissive = emission[0] > 0.0 || emission[1] > 0.0 || emission[2] > 0.0;
+        let mut emitter_triangles: Vec<usize> = Vec::new();
+        for triangle in part.triangles_with(geometry, cylinder_size) {
+            scene.push_with_material(
+                Tri::new(triangle[0], triangle[1], triangle[2]),
+                albedo,
+                emission,
+                roughness,
+                metallic,
+            );
+            if emissive {
+                emitter_triangles.push(scene.albedo.len() - 1);
+            }
+        }
+        for detail in details.iter().filter(|detail| detail.host == part.part_id) {
+            for triangle in detail_triangles(detail, part.center) {
+                scene.push_with_material(
+                    Tri::new(triangle[0], triangle[1], triangle[2]),
+                    albedo,
+                    emission,
+                    roughness,
+                    metallic,
+                );
+                if emissive {
+                    emitter_triangles.push(scene.albedo.len() - 1);
+                }
+            }
+        }
+        if !emitter_triangles.is_empty() {
+            let area: f64 = emitter_triangles
+                .iter()
+                .map(|&index| {
+                    cprime_pt::PtScene::triangle_area(index, &scene.geometry.triangles)
+                })
+                .sum();
+            scene.emitters.push(cprime_pt::Emitter {
+                id: part.part_id.clone(),
+                triangles: emitter_triangles,
+                area,
+                radiance: emission,
+            });
+        }
+    }
+    scene.emitter_count = scene.emitters.len();
+    // ★ 建 BVH ⇒ 路径追踪的每条射线都走空间加速结构(G1 的红利)。
+    scene.build_bvh();
+    (scene, part_albedo, part_roughness, part_metallic)
+}
+
+/// ★ **SSAO 系数**(逐像素)—— 显示路径与线性路径(G5)**共用同一份计算**。
+///
+/// ★ 返回值 = 遮蔽后的可见度(1.0 = 不变)。抽出来是为了让 HDR 路径复用同一份采样。
+fn ssao_factors(
+    fb: &Framebuffer,
     camera: &Camera,
     basis: &Basis,
     samples: u32,
     strength: f64,
     radius_world: f64,
-) {
+    threads: usize,
+) -> Vec<f64> {
     if samples == 0 {
-        return;
+        return vec![1.0; fb.width * fb.height];
     }
     let width = fb.width as i64;
     let height = fb.height as i64;
@@ -3331,17 +4977,29 @@ fn apply_ssao(    fb: &mut Framebuffer,
         ))
     };
     let golden = std::f64::consts::TAU * (3.0 - 5.0_f64.sqrt()) / 2.0; // 黄金角
-    let mut shaded: Vec<u8> = vec![0; fb.rgb.len()];
-    for y in 0..height {
+    let mut factors: Vec<f64> = vec![1.0; fb.width * fb.height];
+    // ★ **G1:分带并行** —— 逐像素独立(只读深度/法线)⇒ 线程数不改结果。
+    let row_bounds = cprime_parallel::band_bounds(height as usize, threads);
+    let depth_ref: &[i64] = &fb.depth;
+    let normal_ref: &[[f64; 3]] = &fb.normal;
+    let factor_parts = cprime_parallel::split_by_bounds(&mut factors, &row_bounds, width as usize);
+    let mut tasks: Vec<(i64, i64, &mut [f64])> = Vec::with_capacity(factor_parts.len());
+    {
+        let mut iter = factor_parts.into_iter();
+        for window in row_bounds.windows(2) {
+            tasks.push((window[0] as i64, window[1] as i64, iter.next().expect("带数一致")));
+        }
+    }
+    cprime_parallel::run_on_items(tasks, |(y0, y1, out)| {
+    for y in y0..y1 {
         for x in 0..width {
             let index = (y * width + x) as usize;
-            let normal = fb.normal[index];
-            let depth = fb.depth[index];
+            // ★ 带内偏移 = 全局像素号 − 带的起始行号 × 行宽(别把 x 也减掉!).
+            let local = (index - (y0 as usize * width as usize)) as usize;
+            let normal = normal_ref[index];
+            let depth = depth_ref[index];
             if depth == i64::MAX || normal == [0.0, 0.0, 0.0] {
-                for channel in 0..3 {
-                    shaded[index * 3 + channel] = fb.rgb[index * 3 + channel];
-                }
-                continue;
+                continue; // 背景 ⇒ 不遮蔽(系数保持 1.0)
             }
             let point = reconstruct(x, y, depth);
             // ★ **切空间基**(围绕法线)⇒ 采样方向在**半球**里。
@@ -3379,7 +5037,7 @@ fn apply_ssao(    fb: &mut Framebuffer,
                 if sx < 0 || sy < 0 || sx >= width || sy >= height {
                     continue;
                 }
-                let stored = fb.depth[(sy * width + sx) as usize];
+                let stored = depth_ref[(sy * width + sx) as usize];
                 if stored == i64::MAX {
                     continue; // 背景
                 }
@@ -3396,34 +5054,147 @@ fn apply_ssao(    fb: &mut Framebuffer,
                 0.0
             };
             let ao = (1.0 - strength * occlusion).clamp(0.0, 1.0);
-            for channel in 0..3 {
-                let value = (fb.rgb[index * 3 + channel] as f64 * ao).round();
-                shaded[index * 3 + channel] = value.clamp(0.0, 255.0) as u8;
-            }
+            // ★ `local` 是**像素**偏移(不是字节偏移)⇒ 直接用。
+            out[local] = ao;
+        }
+    }
+    });
+    factors
+}
+
+/// ★ **SSAO 落到显示域**(旧路径)—— 逐字节不变。
+fn apply_ssao(
+    fb: &mut Framebuffer,
+    camera: &Camera,
+    basis: &Basis,
+    samples: u32,
+    strength: f64,
+    radius_world: f64,
+    threads: usize,
+) {
+    if samples == 0 {
+        return;
+    }
+    let factors = ssao_factors(fb, camera, basis, samples, strength, radius_world, threads);
+    let width = fb.width as usize;
+    let mut shaded: Vec<u8> = vec![0; fb.rgb.len()];
+    for index in 0..width * fb.height {
+        let ao = factors[index];
+        for channel in 0..3 {
+            let value = (fb.rgb[index * 3 + channel] as f64 * ao).round();
+            shaded[index * 3 + channel] = value.clamp(0.0, 255.0) as u8;
         }
     }
     fb.rgb = shaded;
 }
 
+/// ★ **G5:SSAO 落到线性域**(HDR 路径)—— 遮蔽乘在线性辐亮度上(能量账才对)。
+fn apply_ssao_linear(
+    fb: &mut Framebuffer,
+    camera: &Camera,
+    basis: &Basis,
+    samples: u32,
+    strength: f64,
+    radius_world: f64,
+    threads: usize,
+) {
+    if samples == 0 {
+        return;
+    }
+    let factors = ssao_factors(fb, camera, basis, samples, strength, radius_world, threads);
+    let count = fb.width * fb.height;
+    if let Some(lin) = fb.lin.as_mut() {
+        for index in 0..count {
+            let ao = factors[index];
+            if ao >= 1.0 {
+                continue;
+            }
+            for channel in 0..3 {
+                lin[index][channel] *= ao;
+            }
+        }
+    }
+}
+
 /// 近裁剪(相机空间 z >= NEAR_PLANE)—— Sutherland–Hodgman,单平面。
-fn clip_near(poly: &[[f64; 3]]) -> Vec<[f64; 3]> {
-    let mut out: Vec<[f64; 3]> = Vec::with_capacity(poly.len() + 1);
+///
+/// ★ G3:同时裁 **UV**(相机空间里线性插值)⇒ 裁出来的顶点也带着自己的 UV。
+fn clip_near(poly: &[[f64; 3]], uvs: &[[f64; 2]]) -> Vec<([f64; 3], [f64; 2])> {
+    let mut out: Vec<([f64; 3], [f64; 2])> = Vec::with_capacity(poly.len() + 1);
     for index in 0..poly.len() {
         let current = poly[index];
         let next = poly[(index + 1) % poly.len()];
+        let current_uv = uvs[index];
+        let next_uv = uvs[(index + 1) % poly.len()];
         let current_in = current[2] >= NEAR_PLANE;
         let next_in = next[2] >= NEAR_PLANE;
         if current_in {
-            out.push(current);
+            out.push((current, current_uv));
         }
         if current_in != next_in {
             let t = (NEAR_PLANE - current[2]) / (next[2] - current[2]);
-            out.push([
-                current[0] + (next[0] - current[0]) * t,
-                current[1] + (next[1] - current[1]) * t,
-                NEAR_PLANE,
-            ]);
+            out.push((
+                [
+                    current[0] + (next[0] - current[0]) * t,
+                    current[1] + (next[1] - current[1]) * t,
+                    NEAR_PLANE,
+                ],
+                [
+                    current_uv[0] + (next_uv[0] - current_uv[0]) * t,
+                    current_uv[1] + (next_uv[1] - current_uv[1]) * t,
+                ],
+            ));
         }
+    }
+    out
+}
+
+/// ★ **解析 UV 导数**(G3)—— `d(u,v)/d(屏幕 x)` 与 `d(u,v)/d(屏幕 y)`。
+///
+/// ★ **仿射(线性)映射梯度**:由三个顶点的**屏幕坐标**与 **UV** 直接解 2×2 雅可比。
+///   掠射时投影后的三角形被压扁 ⇒ 梯度自动变长 ⇒ 各向异性过滤有东西可做。
+/// ★ **只依赖本三角面**(不跨像素)⇒ 逐像素独立 ⇒ **线程数不改结果**。
+/// ★ 诚实边界:这是**仿射**梯度(不是逐像素的透视校正梯度)⇒ 深度跨度大的面上
+///   LOD 会有偏差(见 store-checks §63 的诚实边界)。
+fn uv_gradient(screen: [[f64; 2]; 3], uvs: [[f64; 2]; 3]) -> ([f64; 2], [f64; 2]) {
+    let dx1 = screen[1][0] - screen[0][0];
+    let dy1 = screen[1][1] - screen[0][1];
+    let dx2 = screen[2][0] - screen[0][0];
+    let dy2 = screen[2][1] - screen[0][1];
+    let det = dx1 * dy2 - dx2 * dy1;
+    if det.abs() < 1.0e-12 {
+        return ([0.0, 0.0], [0.0, 0.0]);
+    }
+    let du1 = uvs[1][0] - uvs[0][0];
+    let du2 = uvs[2][0] - uvs[0][0];
+    let dv1 = uvs[1][1] - uvs[0][1];
+    let dv2 = uvs[2][1] - uvs[0][1];
+    let dudx = (du1 * dy2 - du2 * dy1) / det;
+    let dudy = (dx1 * du2 - dx2 * du1) / det;
+    let dvdx = (dv1 * dy2 - dv2 * dy1) / det;
+    let dvdy = (dx1 * dv2 - dx2 * dv1) / det;
+    ([dudx, dvdx], [dudy, dvdy])
+}
+
+/// ★ **透视校正的 UV 插值**(G3)—— 与 `perspective_world` 同一口径(整数重心权重 + 1/z)。
+fn perspective_uv(v: [Vertex; 3], weights: [i128; 3]) -> [f64; 2] {
+    let mut t = [0.0_f64; 3];
+    let mut sum = 0.0_f64;
+    for index in 0..3 {
+        let z = (v[index].z.max(1)) as f64;
+        t[index] = weights[index] as f64 / z;
+        sum += t[index];
+    }
+    if sum == 0.0 {
+        return v[0].uv;
+    }
+    let mut out = [0.0_f64; 2];
+    for axis in 0..2 {
+        let mut acc = 0.0_f64;
+        for index in 0..3 {
+            acc += t[index] * v[index].uv[axis];
+        }
+        out[axis] = acc / sum;
     }
     out
 }
@@ -3437,6 +5208,43 @@ fn edge(ax: i64, ay: i64, bx: i64, by: i64, px: i64, py: i64) -> i128 {
 ///
 /// ★ 深度是**屏幕空间线性插值**的相机空间 z(**不是**透视校正)⇒ 这是一条**声明过的近似**。
 /// 纹理上下文(有纹理时才建;`None` ⇒ 旧行为逐字节不变)。
+/// ★ **G4:三角面的切线**(从**资产的 UV** 算出来 —— G3 留给 G4 的接口)。
+///
+/// ★ 做法(Mikkelsen 的解析式):`T = (edge1·dv2 − edge2·dv1) / (du1·dv2 − du2·dv1)`。
+/// ★ **退化 UV**(分母 ≈ 0)⇒ `None` ⇒ 各向异性回落成各向同性(不猜方向)。
+/// ★ **逐三角面**算(只依赖本三角面的顶点)⇒ 线程数**不改结果**。
+fn triangle_tangent(vertices: &[Vertex; 3]) -> Option<[f64; 3]> {
+    let position = |index: usize| {
+        [
+            vertices[index].w[0] as f64 / 1.0e6,
+            vertices[index].w[1] as f64 / 1.0e6,
+            vertices[index].w[2] as f64 / 1.0e6,
+        ]
+    };
+    let edge1 = sub(position(1), position(0));
+    let edge2 = sub(position(2), position(0));
+    let du1 = vertices[1].uv[0] - vertices[0].uv[0];
+    let dv1 = vertices[1].uv[1] - vertices[0].uv[1];
+    let du2 = vertices[2].uv[0] - vertices[0].uv[0];
+    let dv2 = vertices[2].uv[1] - vertices[0].uv[1];
+    let denominator = du1 * dv2 - du2 * dv1;
+    if denominator.abs() < 1.0e-12 {
+        return None; // 退化 UV(贴图在这个面上没有方向)
+    }
+    let tangent = [
+        (edge1[0] * dv2 - edge2[0] * dv1) / denominator,
+        (edge1[1] * dv2 - edge2[1] * dv1) / denominator,
+        (edge1[2] * dv2 - edge2[2] * dv1) / denominator,
+    ];
+    let length =
+        (tangent[0] * tangent[0] + tangent[1] * tangent[1] + tangent[2] * tangent[2]).sqrt();
+    if length <= 1.0e-12 {
+        None
+    } else {
+        Some([tangent[0] / length, tangent[1] / length, tangent[2] / length])
+    }
+}
+
 struct TextureContext<'a> {
     material: &'a Material,
     /// 像素所在面的法线(世界坐标)—— 盒投影用它选主轴。
@@ -3453,8 +5261,13 @@ struct TextureContext<'a> {
     soiling: Option<([f64; 3], f64, Option<[f64; 6]>)>,
     /// ★ **细节层**(材质 DSL 的 `residual` 段):微观纹理的采样源与混合方式。
     detail: Option<(&'a material_dsl_core::tex::DetailTexture, &'a material_dsl_core::tex::Residual)>,
+    /// ★ **切线**(G4 的各向异性高光用它定方向):世界坐标;`None` ⇒ 没有真切线
+    ///   ⇒ 各向异性**回落成各向同性**(诚实边界)。
+    tangent: Option<[f64; 3]>,
     /// ★ **每米距离对应多少像素**(相机参数合成)⇒ 用它算贴图的 **LOD**。
     world_per_px_per_m: f64,
+    /// ★ **各向异性抽样的点数**(G3):1 = 各向同性(旧口径);>1 ⇒ 沿长轴抽这么多点。
+    aniso_taps: usize,
 }
 
 fn rasterize_triangle(
@@ -3465,6 +5278,13 @@ fn rasterize_triangle(
     texture: Option<&TextureContext<'_>>,
     triangle_normal: [f64; 3],
     interpolate_normals: bool,
+    // ★ **解析 UV 导数**(G3):`Some` ⇒ 资产给了 UV ⇒ 按**插值 UV** 采样细节贴图;
+    //   `None` ⇒ **盒投影回落**(逐字节不变)。
+    uv_gradient: Option<([f64; 2], [f64; 2])>,
+    // ★ **G5:面级的场景线性辐亮度**(已乘曝光)—— 没有逐像素纹理时 HDR 缓冲用它。
+    color_linear_exposed: [f64; 3],
+    // ★ **G7:色彩管理**(算 AOV 的线性基色用)—— 只影响 AOV,不影响画面字节。
+    color_management: cprime_shade::ColorManagement,
 ) {
     let mut v = vertices;
     let mut area = edge(v[0].x, v[0].y, v[1].x, v[1].y, v[2].x, v[2].y);
@@ -3482,10 +5302,17 @@ fn rasterize_triangle(
     let subpixel = SUBPIXEL as i64;
     let x0 = (min_x / subpixel).max(0) as usize;
     let x1 = ((max_x / subpixel) as i64).min(fb.width as i64 - 1).max(0) as usize;
-    let y0 = (min_y / subpixel).max(0) as usize;
-    let y1 = ((max_y / subpixel) as i64).min(fb.height as i64 - 1).max(0) as usize;
+    // ★ **本缓冲带负责的全局行** = `[y_offset, y_offset + height)`(整帧缓冲 = 整帧)。
+    let band_start = fb.y_offset as i64;
+    let band_end = band_start + fb.height as i64;
+    let gy0 = (min_y / subpixel).max(0) as i64;
+    let gy1 = ((max_y / subpixel) as i64).min(band_end - 1).max(0) as i64;
+    // 与本带的交集(不相交 ⇒ 循环体一次都不进 ⇒ 该带不碰这个三角形)。
+    let y0 = gy0.max(band_start);
+    let y1 = gy1;
     for py in y0..=y1 {
-        let sample_y = py as i64 * subpixel + subpixel / 2;
+        let local_py = (py - band_start) as usize;
+        let sample_y = py * subpixel + subpixel / 2;
         for px in x0..=x1 {
             let sample_x = px as i64 * subpixel + subpixel / 2;
             let w0 = edge(v[1].x, v[1].y, v[2].x, v[2].y, sample_x, sample_y);
@@ -3497,7 +5324,14 @@ fn rasterize_triangle(
             // 重心坐标权重(w0 对 v0、w1 对 v1、w2 对 v2)⇒ 整数除法截断 ⇒ 确定性。
             let depth = (w0 * v[0].z as i128 + w1 * v[1].z as i128 + w2 * v[2].z as i128) / area;
             let depth = depth as i64;
-            let index = py * fb.width + px;
+            let index = local_py * fb.width + px;
+            // ★ **G7:自适应采样的激活掩码** —— 掩码为假的像素**这一遍不采样**
+            //   (省掉的正是那些像素的着色成本;几何遍历还在 ⇒ 不是"整块不算")。
+            if let Some(mask) = fb.sample_mask.as_ref() {
+                if !mask[index] {
+                    continue;
+                }
+            }
             // ★ 先写者胜:严格小于才写 ⇒ 等深时先遍历到的那个留下。
             if depth < fb.depth[index] {
                 fb.depth[index] = depth;
@@ -3578,38 +5412,76 @@ fn rasterize_triangle(
                         let mut surface = ctx.surface;
                         let mut shading_normal = pixel_normal;
                         if let Some((texture, residual)) = ctx.detail {
-                            let uv = material_dsl_core::tex::box_uv(
-                                world.unwrap(),
-                                pixel_normal,
-                                [residual.scale, residual.scale],
-                            );
-                            // ★ **LOD**:一个像素覆盖多少纹素 ⇒ 决定用第几层 mip
-                            //   (远处用粗层 ⇒ 不再"沙沙响")。
-                            let distance = norm(sub(world.unwrap(), ctx.eye));
-                            let world_per_px = distance * ctx.world_per_px_per_m;
-                            let texels_per_px =
-                                world_per_px * residual.scale * texture.width as f64;
-                            let lod = if texels_per_px > 1.0 {
-                                (texels_per_px.log2().floor() as usize).min(texture.max_lod())
-                            } else {
-                                0
+                            // ★ **采样源**(G3):资产给了 UV ⇒ **插值 UV**(真映射);
+                            //   没有 ⇒ **盒投影**(回落;下面的 LOD 公式与旧路径逐字相同)。
+                            let (uv, footprint) = match uv_gradient {
+                                Some(gradient) => {
+                                    let uv = perspective_uv(v, [w0, w1, w2]);
+                                    let footprint = material_dsl_core::tex::Footprint::from_derivatives(
+                                        gradient.0[0],
+                                        gradient.0[1],
+                                        gradient.1[0],
+                                        gradient.1[1],
+                                        texture.width,
+                                        texture.height,
+                                    );
+                                    (uv, Some(footprint))
+                                }
+                                None => {
+                                    let uv = material_dsl_core::tex::box_uv(
+                                        world.unwrap(),
+                                        pixel_normal,
+                                        [residual.scale, residual.scale],
+                                    );
+                                    (uv, None)
+                                }
                             };
-                            let detail = texture.sample_level(uv[0], uv[1], lod);
+                            // ★ **LOD + 各向异性抽样**(G3)。
+                            let (detail, rough, metal, normal_map) = match &footprint {
+                                Some(footprint) => {
+                                    let sample = texture.sample_footprint(
+                                        uv[0],
+                                        uv[1],
+                                        footprint,
+                                        ctx.aniso_taps,
+                                    );
+                                    (sample.albedo, sample.roughness, sample.metallic, sample.normal)
+                                }
+                                None => {
+                                    // ★ 旧路径:LOD 由"每像素覆盖多少纹素"算
+                                    //   (盒投影 · **逐字节不变**)。
+                                    let distance = norm(sub(world.unwrap(), ctx.eye));
+                                    let world_per_px = distance * ctx.world_per_px_per_m;
+                                    let texels_per_px =
+                                        world_per_px * residual.scale * texture.width as f64;
+                                    let lod = if texels_per_px > 1.0 {
+                                        (texels_per_px.log2().floor() as usize).min(texture.max_lod())
+                                    } else {
+                                        0
+                                    };
+                                    (
+                                        texture.sample_level(uv[0], uv[1], lod),
+                                        texture.sample_level_roughness(uv[0], uv[1], lod),
+                                        texture.sample_level_metallic(uv[0], uv[1], lod),
+                                        texture.sample_level_normal(uv[0], uv[1], lod),
+                                    )
+                                }
+                            };
                             base = blend_detail(base, detail, &residual.mode, residual.strength);
                             // ★ 粗糙度:细节图的粗糙度(128 = 中性)⇒ 调制材质粗糙度。
-                            if let Some(rough) = texture.sample_level_roughness(uv[0], uv[1], lod) {
+                            if let Some(rough) = rough {
                                 surface.roughness =
                                     (surface.roughness + (rough - 0.5) * residual.roughness_strength)
                                         .clamp(0.04, 1.0);
                             }
                             // ★ 金属度:细节图的金属度(128 = 中性)⇒ 调制材质金属度(缺省强度 0 ⇒ 不改)。
-                            if let Some(metal) = texture.sample_level_metallic(uv[0], uv[1], lod) {
+                            if let Some(metal) = metal {
                                 surface.metallic =
                                     (surface.metallic + (metal - 0.5) * residual.metallic_strength)
                                         .clamp(0.0, 1.0);
                             }
                             // ★ 法线:切空间法线 ⇒ 用**盒投影的两条轴**当切线基。
-                            if let Some(normal_map) = texture.sample_level_normal(uv[0], uv[1], lod) {
+                            if let Some(normal_map) = normal_map {
                                 if residual.normal_strength > 0.0 {
                                     let (tangent, bitangent) = box_tangent_basis(pixel_normal);
                                     shading_normal = normalize([
@@ -3631,24 +5503,67 @@ fn rasterize_triangle(
                             }
                         }
                         // ★ PBR 档:视线方向 = 从表面指向相机(逐像素)⇒ 高光随视角变。
-                        let shaded = if ctx.params.shading == cprime_shade::Shading::Pbr {
+                        // ★ **G7:AOV 的基色** —— 逐像素的**最终基色**(含细节混合 · 线性域 · 不含曝光)。
+                        if let Some(albedo) = fb.albedo.as_mut() {
+                            albedo[index] = [
+                                color_management.decode(base[0] as f64 / 255.0),
+                                color_management.decode(base[1] as f64 / 255.0),
+                                color_management.decode(base[2] as f64 / 255.0),
+                            ];
+                        }
+                        // ★ **G5:同一份光照数学算两遍输出**(显示字节 + 线性辐亮度)
+                        //   ⇒ 证据轨的字节一个不变;HDR 路径多保住"高光 > 1"。
+                        let (shaded, scene_linear) = if ctx.params.shading == cprime_shade::Shading::Pbr
+                        {
                             let view = normalize(sub(ctx.eye, world.unwrap())).unwrap_or([0.0, 0.0, 1.0]);
-                            cprime_shade::shade_pixel_with(
+                            let scene_linear = cprime_shade::shade_scene_linear(
                                 base,
                                 shading_normal,
                                 ctx.params,
                                 &surface,
                                 view,
                                 ctx.env,
+                            );
+                            (
+                                cprime_shade::shade_display_u8(scene_linear, ctx.params),
+                                scene_linear,
                             )
                         } else {
-                            cprime_shade::shade_pixel(base, shading_normal, ctx.params)
+                            let scene_linear = cprime_shade::shade_scene_linear(
+                                base,
+                                shading_normal,
+                                ctx.params,
+                                &cprime_shade::Surface::default(),
+                                [0.0, 0.0, 1.0],
+                                None,
+                            );
+                            (
+                                cprime_shade::shade_display_u8(scene_linear, ctx.params),
+                                scene_linear,
+                            )
                         };
+                        // ★ **线性缓冲**(HDR 模式才有):写"曝光后的线性辐亮度"。
+                        if let Some(lin) = fb.lin.as_mut() {
+                            lin[index] =
+                                cprime_shade::shade_exposed_linear(scene_linear, ctx.params);
+                        }
                         fb.rgb[offset] = shaded[0];
                         fb.rgb[offset + 1] = shaded[1];
                         fb.rgb[offset + 2] = shaded[2];
                     }
                     None => {
+                        // ★ **G5:线性缓冲**—— 没有逐像素纹理时用面级的那份(已乘曝光)。
+                        if let Some(lin) = fb.lin.as_mut() {
+                            lin[index] = color_linear_exposed;
+                        }
+                        // ★ **G7:AOV 的基色** —— 线性域(解码自显示域的件基色)。
+                        if let Some(albedo) = fb.albedo.as_mut() {
+                            albedo[index] = [
+                                color_management.decode(color[0] as f64 / 255.0),
+                                color_management.decode(color[1] as f64 / 255.0),
+                                color_management.decode(color[2] as f64 / 255.0),
+                            ];
+                        }
                         fb.rgb[offset] = color[0];
                         fb.rgb[offset + 1] = color[1];
                         fb.rgb[offset + 2] = color[2];
@@ -3744,80 +5659,415 @@ fn collect_caster_triangles(
 /// **把阴影乘到颜色上**(逐像素)。
 ///
 /// ★ 只改 `fb.rgb` ⇒ **深度缓冲与掩码一个字节都不动** ⇒ 阴影 ≠ 遮挡(SP-44 不受影响)。
-fn apply_shadow_to_frame(fb: &mut Framebuffer, setup: &ShadowSetup<'_>) {
+/// ★ **G1:分带并行** —— 逐像素独立 ⇒ 线程数不改结果。
+/// ★ **阴影有效系数**(逐像素)—— 显示路径与线性路径(G5)**共用同一份计算**。
+///
+/// ★ 返回值 = "有效系数"(1.0 = 不变)。
+/// ★ 抽出来是为了让 HDR 路径复用**同一份物理计算**,而不是把整段阴影查表逻辑抄一遍
+///   (抄一遍 = 两套实现漂移的风险)。
+/// ★ **背景像素**与**完全可见**的像素都返回 1.0(旧路径也是"跳过不改")。
+fn shadow_effective_factors(
+    fb: &Framebuffer,
+    setup: &ShadowSetup<'_>,
+    threads: usize,
+) -> Vec<f64> {
     let width = fb.width as usize;
-    for index in 0..(fb.width * fb.height) {
-        if fb.mask[index] == 0 {
-            continue; // 背景(没命中任何件)⇒ 不参与阴影
+    // ★ salt 读一次(它是 `Cell` ⇒ 不是 `Sync` ⇒ 只能读一次再分给线程)。
+    let salt = setup.salt.get();
+    // ★ **拆开取字段**:`ShadowSetup` 里有 `Cell`(不是 `Sync`)⇒ 整个结构不能进线程闭包。
+    let ShadowSetup {
+        light,
+        samples,
+        jitter,
+        ambient,
+        floor,
+        ..
+    } = setup;
+    let mut factors = vec![1.0_f64; fb.width * fb.height];
+    let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+    let mask_ref: &[u16] = &fb.mask;
+    let normal_ref: &[[f64; 3]] = &fb.normal;
+    let world_ref: &[[f64; 3]] = &fb.world;
+    let factor_parts = cprime_parallel::split_by_bounds(&mut factors, &row_bounds, width);
+    let mut tasks: Vec<(usize, usize, &mut [f64])> = Vec::with_capacity(factor_parts.len());
+    {
+        let mut iter = factor_parts.into_iter();
+        for window in row_bounds.windows(2) {
+            tasks.push((
+                window[0] as usize,
+                window[1] as usize,
+                iter.next().expect("带数一致"),
+            ));
         }
-        // ★ **确定性抖动**(setup.jitter):PCF tap 表按**像素坐标哈希**旋转
-        //   ⇒ 相邻像素用不同的采样起点 ⇒ 固定图案变噪点;同一像素同一偏移 ⇒ 可复现。
-        let px = (index % width) as u64;
-        let py = (index / width) as u64;
-        let jitter_seed = if setup.jitter {
-            (px * 374761393 ^ py * 668265263 ^ 0x9E3779B97F4A7C15)
-                .wrapping_add(setup.salt.get().wrapping_mul(0xD1B54A32D192ED03))
-        } else {
-            0
-        };
-        // ★ tap_offset 同样掺入 salt ⇒ 每次累积迭代换采样子集。
-        let tap_offset = if setup.jitter {
-            ((jitter_seed >> 13) as usize) ^ ((setup.salt.get() as usize) * 0x9E3779B9)
-        } else {
-            0
-        };
-        // ★ **法线偏移**:沿像素法线把采样点推离表面一点 ⇒ 比单纯加深度偏置更稳
-        //   (深度偏置太大 ⇒ 阴影"缩边";法线偏移不会)。
-        let normal = fb.normal[index];
-        let offset_point = if normal == [0.0, 0.0, 0.0] {
-            fb.world[index]
-        } else {
-            // ★ 偏移量跟着**纹素大小**走(1.5 纹素)⇒ 换分辨率/覆盖范围都不会重新出 acne。
-            let texel = 2.0 * setup.light.ortho_scale / setup.light.resolution.max(1) as f64;
-            // ★ **斜率相关**:表面越掠射(法线与光越平行),需要的偏移越大
-            //   ⇒ 固定偏移在掠射角必然出 acne(本轮实测:台面几乎与光平行 ⇒ 满屏黑斑)。
-            let n_dot_l = dot(normal, setup.light.direction).abs().max(0.05);
-            let push = (texel * 1.5 / n_dot_l).max(0.0005);
-            [
-                fb.world[index][0] + normal[0] * push,
-                fb.world[index][1] + normal[1] * push,
-                fb.world[index][2] + normal[2] * push,
-            ]
-        };
-        // ★ **面积光**:每个方向一份可见性,取平均 ⇒ 半影。
-        //   单采样(缺省)时与旧的"查一张图"逐位相同。
-        //   `tap_offset` ≠ 0(jitter)⇒ PCF 表按像素旋转(确定性抖动)。
-        let factor = if setup.samples.len() <= 1 {
-            let (light, map) = &setup.samples[0];
-            cprime_light::shadow_factor_taps(offset_point, light, map, tap_offset, jitter_seed)
-        } else {
-            let sum: f64 = setup
-                .samples
-                .iter()
-                .map(|(light, map)| {
-                    cprime_light::shadow_factor_taps(offset_point, light, map, tap_offset, jitter_seed)
-                })
-                .sum();
-            sum / setup.samples.len() as f64
-        };
-        if factor >= 1.0 {
+    }
+    cprime_parallel::run_on_items(tasks, |(y0, y1, factors)| {
+        for index in (y0 * width)..(y1 * width) {
+            let local = index - y0 * width;
+            if mask_ref[index] == 0 {
+                continue; // 背景(没命中任何件)⇒ 不参与阴影
+            }
+            // ★ **确定性抖动**(setup.jitter):PCF tap 表按**像素坐标哈希**旋转
+            //   ⇒ 相邻像素用不同的采样起点 ⇒ 固定图案变噪点;同一像素同一偏移 ⇒ 可复现。
+            let px = (index % width) as u64;
+            let py = (index / width) as u64;
+            let jitter_seed = if *jitter {
+                (px * 374761393 ^ py * 668265263 ^ 0x9E3779B97F4A7C15)
+                    .wrapping_add(salt.wrapping_mul(0xD1B54A32D192ED03))
+            } else {
+                0
+            };
+            // ★ tap_offset 同样掺入 salt ⇒ 每次累积迭代换采样子集。
+            let tap_offset = if *jitter {
+                ((jitter_seed >> 13) as usize) ^ ((salt as usize) * 0x9E3779B9)
+            } else {
+                0
+            };
+            // ★ **法线偏移**:沿像素法线把采样点推离表面一点 ⇒ 比单纯加深度偏置更稳
+            //   (深度偏置太大 ⇒ 阴影"缩边";法线偏移不会)。
+            let normal = normal_ref[index];
+            let offset_point = if normal == [0.0, 0.0, 0.0] {
+                world_ref[index]
+            } else {
+                // ★ 偏移量跟着**纹素大小**走(1.5 纹素)⇒ 换分辨率/覆盖范围都不会重新出 acne。
+                let texel = 2.0 * light.ortho_scale / light.resolution.max(1) as f64;
+                // ★ **斜率相关**:表面越掠射(法线与光越平行),需要的偏移越大
+                //   ⇒ 固定偏移在掠射角必然出 acne(本轮实测:台面几乎与光平行 ⇒ 满屏黑斑)。
+                let n_dot_l = dot(normal, light.direction).abs().max(0.05);
+                let push = (texel * 1.5 / n_dot_l).max(0.0005);
+                [
+                    world_ref[index][0] + normal[0] * push,
+                    world_ref[index][1] + normal[1] * push,
+                    world_ref[index][2] + normal[2] * push,
+                ]
+            };
+            // ★ **面积光**:每个方向一份可见性,取平均 ⇒ 半影。
+            //   单采样(缺省)时与旧的"查一张图"逐位相同。
+            //   `tap_offset` ≠ 0(jitter)⇒ PCF 表按像素旋转(确定性抖动)。
+            let factor = if samples.len() <= 1 {
+                let (light, map) = &samples[0];
+                cprime_light::shadow_factor_taps(offset_point, light, map, tap_offset, jitter_seed)
+            } else {
+                let sum: f64 = samples
+                    .iter()
+                    .map(|(light, map)| {
+                        cprime_light::shadow_factor_taps(
+                            offset_point,
+                            light,
+                            map,
+                            tap_offset,
+                            jitter_seed,
+                        )
+                    })
+                    .sum();
+                sum / samples.len() as f64
+            };
+            if factor >= 1.0 {
+                continue;
+            }
+            // ★ 阴影只压掉**直射项**,环境项保留 ⇒ 被完全挡住的面仍有环境光的亮度
+            //   (不是纯黑 —— 纯黑的面没法看,也会让"可辨性"变差)。
+            //   换算在渲染器侧做:`shade` 模块是上一刀的产物,本轮不改它。
+            // ★ **阴影地板**:保留一点光 ⇒ 阴影区不是死黑(否则像"黑斑")。
+            let effective = *ambient
+                + (1.0 - *ambient) * (*floor + (1.0 - *floor) * factor);
+            factors[local] = effective;
+        }
+    });
+    factors
+}
+
+/// ★ **阴影落到显示域**(旧路径)—— 逐字节不变。
+fn apply_shadow_to_frame(fb: &mut Framebuffer, setup: &ShadowSetup<'_>, threads: usize) {
+    let factors = shadow_effective_factors(fb, setup, threads);
+    let width = fb.width as usize;
+    let row_bounds = cprime_parallel::band_bounds(fb.height, threads);
+    let rgb_parts = cprime_parallel::split_by_bounds(&mut fb.rgb, &row_bounds, width * 3);
+    let mut tasks: Vec<(usize, usize, &mut [u8])> = Vec::with_capacity(rgb_parts.len());
+    {
+        let mut iter = rgb_parts.into_iter();
+        for window in row_bounds.windows(2) {
+            tasks.push((window[0], window[1], iter.next().expect("带数一致")));
+        }
+    }
+    cprime_parallel::run_on_items(tasks, |(y0, y1, rgb)| {
+        for index in (y0 * width)..(y1 * width) {
+            let local_offset = (index - y0 * width) * 3;
+            let factor = factors[index];
+            if factor >= 1.0 {
+                continue;
+            }
+            let shaded = cprime_light::apply_shadow(
+                [rgb[local_offset], rgb[local_offset + 1], rgb[local_offset + 2]],
+                factor,
+            );
+            rgb[local_offset] = shaded[0];
+            rgb[local_offset + 1] = shaded[1];
+            rgb[local_offset + 2] = shaded[2];
+        }
+    });
+}
+
+/// ★ **G5:阴影落到线性域**(HDR 路径)—— 同一份系数,乘在线性辐亮度上。
+///
+/// ★ 与显示路径的差别:显示路径乘的是**色调映射之后**的字节(暗部被压扁);
+///   这里乘的是**线性**值 ⇒ 阴影的能量账才是对的。
+fn apply_shadow_to_frame_linear(fb: &mut Framebuffer, setup: &ShadowSetup<'_>, threads: usize) {
+    let factors = shadow_effective_factors(fb, setup, threads);
+    let count = fb.width * fb.height;
+    if let Some(lin) = fb.lin.as_mut() {
+        for index in 0..count {
+            let factor = factors[index];
+            if factor >= 1.0 {
+                continue;
+            }
+            for channel in 0..3 {
+                lin[index][channel] *= factor;
+            }
+        }
+    }
+}
+
+
+// ===========================================================================
+// ★ **G6:相机与镜头效果** —— 景深(薄透镜)与光晕(线性域)
+// ===========================================================================
+
+/// ★ **G6:景深落到显示域**(8bit 帧体)—— **只改 RGB**。
+///
+/// ★ **对焦面一个字节都不动**:弥散圆半径不足半像素的像素**原样拷贝**
+///   (gather 原样返回 ⇒ 下面按"值没变"判定 ⇒ 连 sRGB 往返都不做 ⇒ 逐字节相同)。
+/// ★ 卷积在**线性光**里做(色彩管理开 ⇒ sRGB 解码 → 卷积 → 编码)⇒ 物理上更对;
+///   色彩管理关 ⇒ 在显示数值域里卷积(旧口径)。
+/// ★ **深度与掩码一个字节都不动** ⇒ 反查链不破。
+fn apply_dof_to_frame(
+    fb: &mut Framebuffer,
+    params: &cprime_camera_fx::DofParams,
+    management: cprime_shade::ColorManagement,
+    salt: u64,
+    threads: usize,
+) {
+    let width = fb.width;
+    let height = fb.height;
+    let count = width * height;
+    if count == 0 || !params.is_on() {
+        return;
+    }
+    let mut colors: Vec<[f64; 3]> = Vec::with_capacity(count);
+    for index in 0..count {
+        let offset = index * 3;
+        colors.push([
+            management.decode(fb.rgb[offset] as f64 / 255.0),
+            management.decode(fb.rgb[offset + 1] as f64 / 255.0),
+            management.decode(fb.rgb[offset + 2] as f64 / 255.0),
+        ]);
+    }
+    let out = cprime_camera_fx::gather_dof(&colors, &fb.depth, width, height, params, salt, threads);
+    for index in 0..count {
+        // ★ **没被动过的像素一个字节都不改**(对焦面 ⇒ 逐字节不变)。
+        if out[index] == colors[index] {
             continue;
         }
-        // ★ 阴影只压掉**直射项**,环境项保留 ⇒ 被完全挡住的面仍有环境光的亮度
-        //   (不是纯黑 —— 纯黑的面没法看,也会让"可辨性"变差)。
-        //   换算在渲染器侧做:`shade` 模块是上一刀的产物,本轮不改它。
-        // ★ **阴影地板**:保留一点光 ⇒ 阴影区不是死黑(否则像"黑斑")。
-        let effective = setup.ambient
-            + (1.0 - setup.ambient) * (setup.floor + (1.0 - setup.floor) * factor);
         let offset = index * 3;
-        let shaded = cprime_light::apply_shadow(
-            [fb.rgb[offset], fb.rgb[offset + 1], fb.rgb[offset + 2]],
-            effective,
-        );
-        fb.rgb[offset] = shaded[0];
-        fb.rgb[offset + 1] = shaded[1];
-        fb.rgb[offset + 2] = shaded[2];
+        let encoded = cprime_shade::quantize_color([
+            management.encode(out[index][0]),
+            management.encode(out[index][1]),
+            management.encode(out[index][2]),
+        ]);
+        fb.rgb[offset] = encoded[0];
+        fb.rgb[offset + 1] = encoded[1];
+        fb.rgb[offset + 2] = encoded[2];
     }
+}
+
+/// ★ **G6:景深落到线性域**(HDR 帧体)—— **只改线性缓冲**。
+///
+/// ★ HDR 帧体写的就是线性缓冲 ⇒ 镜头糊过的线性辐亮度直接进 EXR(物理正确)。
+/// ★ 掩码与深度不动。
+fn apply_dof_to_frame_linear(
+    fb: &mut Framebuffer,
+    params: &cprime_camera_fx::DofParams,
+    salt: u64,
+    threads: usize,
+) {
+    let width = fb.width;
+    let height = fb.height;
+    let count = width * height;
+    if count == 0 || !params.is_on() {
+        return;
+    }
+    let (Some(lin), depth) = (fb.lin.as_ref(), &fb.depth) else {
+        return;
+    };
+    let out = cprime_camera_fx::gather_dof(lin, depth, width, height, params, salt, threads);
+    if let Some(lin) = fb.lin.as_mut() {
+        *lin = out;
+    }
+}
+
+/// ★ **G6:光晕** —— 线性域阈值提取 + 多尺度模糊。
+///
+/// ★ **阈值口径**:在线性域取"超过阈值的部分"(阈值 1.0 = **显示域会溢出的部分**)
+///   —— 眩光是加性的 ⇒ 必须在线性辐亮度域做(亮度域取阈值没有物理意义)。
+/// ★ **HDR 路径**:直接加在线性缓冲上(物理正确 ⇒ EXR 里就有晕)。
+/// ★ **8bit 路径**:晕在线性域算好,再用**同一套显示变换**把"加晕前 / 加晕后"
+///   的显示字节差值加到 RGB 上 ⇒ 只有被晕影响的像素变(掩码/深度不动)。
+fn apply_bloom(
+    fb: &mut Framebuffer,
+    params: &cprime_camera_fx::BloomParams,
+    shade_params: &cprime_shade::ShadeParams,
+    hdr: bool,
+    threads: usize,
+) {
+    let width = fb.width;
+    let height = fb.height;
+    let count = width * height;
+    if count == 0 || !params.is_on() {
+        return;
+    }
+    let Some(lin) = fb.lin.as_ref() else {
+        eprintln!("注意:光晕需要线性缓冲(线性缓冲不在 ⇒ 本次没做光晕)");
+        return;
+    };
+    let bloom = cprime_camera_fx::bloom_contribution(lin, width, height, params, threads);
+    if hdr {
+        if let Some(lin) = fb.lin.as_mut() {
+            for index in 0..count {
+                for channel in 0..3 {
+                    lin[index][channel] += bloom[index][channel];
+                }
+            }
+        }
+        return;
+    }
+    // ★ **8bit 路径**:显示域增量 = D(L + 晕) − D(L)(`D` = 同一套显示变换)。
+    for index in 0..count {
+        let mut bloomed = lin[index];
+        for channel in 0..3 {
+            bloomed[channel] += bloom[index][channel];
+        }
+        let before = cprime_shade::shade_display_u8_from_exposed(lin[index], shade_params);
+        let after = cprime_shade::shade_display_u8_from_exposed(bloomed, shade_params);
+        let offset = index * 3;
+        for channel in 0..3 {
+            let delta = after[channel] as i32 - before[channel] as i32;
+            let value = fb.rgb[offset + channel] as i32 + delta;
+            fb.rgb[offset + channel] = value.clamp(0, 255) as u8;
+        }
+    }
+}
+
+/// ★ **G6:造"投影者 → 光深度图"**(第二遍几何)—— 返回 `(面积光采样表, 拟合后的灯)`。
+///
+/// ★ 抽成函数是为了让**运动模糊的子帧**能重造一份(阴影要跟着动);
+///   基准状态的那份在帧循环里造一次 ⇒ 累积的 N 遍**复用**(零额外开销)。
+/// ★ **逐位不变**:造的深度图与原来内联的那段**完全一样**(同样的拟合、同样的并行切分)。
+fn build_area_samples(
+    parts: &[Part],
+    details: &[Detail],
+    geometry: Geometry,
+    cylinder_size: CylinderSize,
+    light: Option<&Light>,
+) -> (Option<Vec<(Light, LightDepthMap)>>, Option<Light>) {
+    let Some(light) = light else {
+        return (None, None);
+    };
+    if !light.shadow {
+        return (None, None);
+    }
+    let casters = collect_caster_triangles(parts, details, geometry, cylinder_size);
+    // ★ **光深度图按"投影体"自动收紧覆盖范围** ⇒ 纹素更小 ⇒ 阴影不 acne。
+    //   ★ **装饰件(地面/背景)不投影**(它们是"布景")⇒ 覆盖范围只按主体算。
+    let radius = caster_radius(parts, details);
+    let mut fitted = light.clone();
+    if radius > 0.0 {
+        // 至少 0.35 m(机器 + 一点地面),且不超过声明的覆盖范围。
+        fitted.ortho_scale = radius.max(0.35).min(light.ortho_scale.max(0.35));
+        // 深度偏置跟着纹素大小走(2 倍纹素)⇒ 不 acne,也不"缩边"。
+        let texel = 2.0 * fitted.ortho_scale / light.resolution.max(1) as f64;
+        fitted.depth_bias = light.depth_bias.max(texel * 3.0);
+    }
+    // ★ **G1:K 张光深度图并行建**(件间独立 ⇒ 每张图互不影响 ⇒ 逐字节相同)。
+    let directions = cprime_light::area_directions(&fitted);
+    let tasks: Vec<[f64; 3]> = directions.into_iter().collect();
+    let built = cprime_parallel::run_on_items(tasks, |direction| {
+        let mut sample = fitted.clone();
+        sample.direction = direction;
+        let map = cprime_light::build_light_depth_map(&casters, &sample);
+        (sample, map)
+    });
+    (Some(built), Some(fitted))
+}
+
+/// ★ **G6:两"份场景状态"的件心是否完全相同** —— 相同 ⇒ 阴影与 PT 场景可以**复用**。
+///
+/// ★ 运动模糊的子帧 = 另一个状态 ⇒ 不同时才**重建**(省掉重复的光深度图)。
+fn same_part_centers(a: &[Part], b: &[Part]) -> bool {
+    if a.len() != b.len() {
+        return false;
+    }
+    a.iter()
+        .zip(b.iter())
+        .all(|(left, right)| left.center == right.center)
+}
+
+/// ★ **G6.6:这一遍的场景状态能不能复用**基准状态**的那份阴影/PT 场景**。
+///
+/// ★ ★ **必须与基准状态比** —— ★ 自己跟自己比是**恒真**的 ⇒ 子帧**永远**复用基准那份
+///   ⇒ 运动模糊的子帧**从不重建**阴影深度图与 PT 场景
+///   ⇒ 移动件的阴影/间接光**滞后在基准状态上**(G6.5 定位 · G6.6 修)。
+///
+/// ★ "基准状态"= 帧循环里的那一份 parts(阴影深度图与 PT 场景就是按它建的)。
+fn can_reuse_base_state(current: &[Part], base: &[Part]) -> bool {
+    same_part_centers(current, base)
+}
+
+/// ★ **G6:装配路径追踪场景**(G2 的那一份)—— 抽出来是为了让**运动模糊的子帧**能重装一份。
+///
+/// ★ 几何会动 ⇒ PT 场景(世界坐标的三角面)必须跟着动 ⇒ 子帧要重装。
+#[allow(clippy::too_many_arguments)]
+fn build_pt_setup(
+    parts: &[Part],
+    materials: &[Option<Material>],
+    details: &[Detail],
+    geometry: Geometry,
+    cylinder_size: CylinderSize,
+    management: cprime_shade::ColorManagement,
+    params: &cprime_shade::ShadeParams,
+    pt_samples: u32,
+    pt_bounces: u32,
+    pt_specular: bool,
+) -> Option<(
+    cprime_pt::PtScene,
+    Vec<[f64; 3]>,
+    Vec<f64>,
+    Vec<f64>,
+    cprime_pt::PtParams,
+)> {
+    if pt_samples == 0 {
+        return None;
+    }
+    let (scene, part_albedo, part_roughness, part_metallic) =
+        build_pt_scene(parts, materials, details, geometry, cylinder_size, management);
+    let pt_params = cprime_pt::PtParams {
+        samples: pt_samples,
+        bounces: pt_bounces,
+        light_dir: params.light_dir,
+        light_intensity: params.light_intensity,
+        light_color: [1.0, 1.0, 1.0],
+        // ★ 环境项:PT 的"射线打空"取**均匀**环境(= 光栅化的 ambient 标量);
+        //   HDRI / 半球渐变不被 PT 采样(诚实边界)。
+        environment: if params.ambient > 0.0 {
+            Some([params.ambient; 3])
+        } else {
+            None
+        },
+        rr_min: 0.05,
+        rr_start: 2,
+        // ★ **G4:镜面弹射**(缺省关 ⇒ 与 G2 的 PT 逐字节相同)。
+        specular: pt_specular,
+        specular_probability: 0.5,
+    };
+    Some((scene, part_albedo, part_roughness, part_metallic, pt_params))
 }
 
 /// **投影体的包围半径**(米)—— 用来把光深度图的覆盖范围收紧。
@@ -3881,10 +6131,14 @@ fn draw_world_triangle(
     mesh_normal: Option<[f64; 3]>,
     // ★ 资产给的**三顶点法线**(有则逐像素插值 ⇒ 曲面平滑)。
     mesh_vertex_normals: Option<[[f64; 3]; 3]>,
+    // ★ **三顶点 UV**(G3;有 ⇒ 真 UV 映射;无 ⇒ 盒投影回落,逐字节不变)。
+    mesh_uvs: Option<[[f64; 2]; 3]>,
     // ★ **细节贴图表**(按 part_id 查)—— 材质声明了 `residual` 且加载到了贴图才有。
     detail_textures: &std::collections::BTreeMap<String, material_dsl_core::tex::DetailTexture>,
     // ★ **每米距离对应多少像素**(= 像素尺寸 / 焦距像素数)⇒ 算贴图 LOD 用。
     world_per_px_per_m: f64,
+    // ★ **贴图过滤**(G3):沿长轴的抽样点数(1 = 各向同性/旧口径)。
+    tex_filter: TexFilter,
 ) {
     // ★ 法线在**世界坐标**算(`--light-dir` 也是世界坐标 ⇒ 两者同系)。
     //   三角形给的是**平移后**的世界坐标(动态模式下件会动)⇒ 用它算最不容易错。
@@ -3898,8 +6152,10 @@ fn draw_world_triangle(
     // ★ 逐像素插值用的**三顶点法线**:资产给了就用;否则三个都用面法线
     //   ⇒ 插值结果与面法线一致 ⇒ **旧路径逐字节不变**。
     let vertex_normals = mesh_vertex_normals.unwrap_or([normal, normal, normal]);
+    // ★ **三顶点 UV**(G3):没有 ⇒ 全零(不被读 ⇒ 盒投影回落)。
+    let vertex_uvs = mesh_uvs.unwrap_or([[0.0, 0.0]; 3]);
     let camera_space: Vec<[f64; 3]> = triangle.iter().map(|p| basis.to_camera(*p)).collect();
-    let clipped = clip_near(&camera_space);
+    let clipped = clip_near(&camera_space, &vertex_uvs);
     if clipped.len() < 3 {
         return;
     }
@@ -3913,6 +6169,7 @@ fn draw_world_triangle(
                 z: 0,
                 w: [0, 0, 0],
                 n: [0.0, 0.0, 0.0],
+                uv: [0.0, 0.0],
             },
             Vertex {
                 x: 0,
@@ -3920,6 +6177,7 @@ fn draw_world_triangle(
                 z: 0,
                 w: [0, 0, 0],
                 n: [0.0, 0.0, 0.0],
+                uv: [0.0, 0.0],
             },
             Vertex {
                 x: 0,
@@ -3927,10 +6185,12 @@ fn draw_world_triangle(
                 z: 0,
                 w: [0, 0, 0],
                 n: [0.0, 0.0, 0.0],
+                uv: [0.0, 0.0],
             },
         ];
         let mut ok = true;
-        for (slot, p) in trio.iter().enumerate() {
+        for (slot, item) in trio.iter().enumerate() {
+            let (p, corner_uv) = *item;
             // ★ 顶点法线:资产给了就用资产的(逐像素插值);否则用三角面法线。
             let vertex_normal = vertex_normals[slot];
             if !(p[2].is_finite() && p[2] > 0.0) {
@@ -3960,14 +6220,36 @@ fn draw_world_triangle(
                 ],
                 // ★ 顶点法线:资产给了就用资产的(逐像素插值);否则用三角面法线。
                 n: vertex_normal,
+                // ★ 顶点 UV(G3)。
+                uv: corner_uv,
             };
         }
         if !ok {
             continue;
         }
+        // ★ **解析 UV 导数**(G3):只有**资产给了 UV** 才算(没有 ⇒ 盒投影回落)。
+        let uv_gradient = if mesh_uvs.is_some() {
+            let screen = [
+                [vertices[0].x as f64 / SUBPIXEL as f64, vertices[0].y as f64 / SUBPIXEL as f64],
+                [vertices[1].x as f64 / SUBPIXEL as f64, vertices[1].y as f64 / SUBPIXEL as f64],
+                [vertices[2].x as f64 / SUBPIXEL as f64, vertices[2].y as f64 / SUBPIXEL as f64],
+            ];
+            Some(uv_gradient(screen, [vertices[0].uv, vertices[1].uv, vertices[2].uv]))
+        } else {
+            None
+        };
+        // ★ **切线**(G4):资产给了 UV ⇒ 从本三角面的 UV 解出切线(逐三角面 ⇒ 线程数不改结果)。
+        let uv_tangent = if mesh_uvs.is_some() {
+            triangle_tangent(&vertices)
+        } else {
+            None
+        };
+        // ★ 各向异性方向:材质显式给了方向就用它;否则用 UV 切线。
+        let tangent = material.and_then(|m| m.fx.anisotropy_dir).or(uv_tangent);
         // ★ 上色:单色时 `shade_pixel` **原样返回基色** ⇒ 旧行为逐字节不变。
         //   PBR 档在没有逐像素纹理时,用**面级**视线近似(顶点世界坐标的平均)。
-        let shaded = if params.shading == cprime_shade::Shading::Pbr {
+        // ★ **G5**:同时算出**场景线性辐亮度**(HDR 缓冲要它)⇒ 显示字节**逐字节不变**。
+        let (shaded, scene_linear) = if params.shading == cprime_shade::Shading::Pbr {
             let center = [
                 (vertices[0].w[0] + vertices[1].w[0] + vertices[2].w[0]) as f64 / 3.0e6,
                 (vertices[0].w[1] + vertices[1].w[1] + vertices[2].w[1]) as f64 / 3.0e6,
@@ -3979,15 +6261,36 @@ fn draw_world_triangle(
                     metallic: m.metallic,
                     roughness: (m.roughness + roughness_delta).clamp(0.04, 1.0),
                     environment: params.environment,
+                    // ★ **G4 的材质族参数** + 切线(各向异性用)。
+                    fx: m.fx,
+                    tangent,
                 })
                 .unwrap_or(cprime_shade::Surface {
                     environment: params.environment,
                     ..cprime_shade::Surface::default()
                 });
-            cprime_shade::shade_pixel_with(color, normal, params, &surface, view, env_map)
+            let scene_linear =
+                cprime_shade::shade_scene_linear(color, normal, params, &surface, view, env_map);
+            (
+                cprime_shade::shade_display_u8(scene_linear, params),
+                scene_linear,
+            )
         } else {
-            cprime_shade::shade_pixel(color, normal, params)
+            let scene_linear = cprime_shade::shade_scene_linear(
+                color,
+                normal,
+                params,
+                &cprime_shade::Surface::default(),
+                [0.0, 0.0, 1.0],
+                None,
+            );
+            (
+                cprime_shade::shade_display_u8(scene_linear, params),
+                scene_linear,
+            )
         };
+        // ★ **G5**:面级的"曝光后线性辐亮度"(没有逐像素纹理时进 HDR 缓冲)。
+        let color_linear_exposed = cprime_shade::shade_exposed_linear(scene_linear, params);
         // ★ 纹理:有绑定 ⇒ 逐像素取色(只影响颜色);没有 ⇒ 旧路径逐字节不变。
         let texture = material.map(|m| TextureContext {
             material: m,
@@ -3998,6 +6301,9 @@ fn draw_world_triangle(
                 metallic: m.metallic,
                 roughness: (m.roughness + roughness_delta).clamp(0.04, 1.0),
                 environment: params.environment,
+                // ★ **G4 的材质族参数** + 切线(各向异性用)。
+                fx: m.fx,
+                tangent,
             },
             env: env_map,
             soiling,
@@ -4007,6 +6313,10 @@ fn draw_world_triangle(
                 hit.map(|texture| (texture, residual))
             }),
             world_per_px_per_m,
+            // ★ **各向异性抽样的点数**(G3;1 = 各向同性/旧口径)。
+            aniso_taps: tex_filter.aniso_taps,
+            // ★ **切线**(G4 的各向异性高光用它定方向)。
+            tangent,
         });
         // ★ 逐像素插值的开关:资产给了顶点法线 ⇒ 插;否则按面(旧行为)。
         rasterize_triangle(
@@ -4017,10 +6327,238 @@ fn draw_world_triangle(
             texture.as_ref(),
             normal,
             mesh_vertex_normals.is_some(),
+            // ★ **UV 导数**(G3):None ⇒ 盒投影回落(逐字节不变)。
+            uv_gradient,
+            // ★ **G5**:面级的线性辐亮度(HDR 缓冲)。
+            color_linear_exposed,
+            // ★ **G7**:算 AOV 的线性基色用(只影响 AOV)。
+            params.color_management,
         );
     }
 }
 
+/// ★ **G7:累加器** —— 流式累加**只留它 + 统计量**(不再留每一遍的产物)。
+///
+/// ★ 内存账:遍数 N 时,旧做法要留 N 份整帧(800×600 × 8 遍 = 92 MB ⇒ 上千遍就吃穿);
+///   现在只留:字节和(u64 × 3)· 线性和(f64 × 3)· 亮度的一阶/二阶矩(f64 × 2)· 样本数(u32)
+///   ⇒ **与遍数无关**。
+struct Accum {
+    /// 显示域字节和(按遍号定序求和;u64 ⇒ 与顺序无关)。
+    total_rgb: Vec<u64>,
+    /// 线性域和(f64;**按遍号定序** ⇒ 顺序是结果的一部分)。
+    total_lin: Vec<f64>,
+    /// 逐像素亮度的一阶矩(统计用)。
+    total_lum: Vec<f64>,
+    /// 逐像素亮度的二阶矩(统计用)。
+    total_sq: Vec<f64>,
+    /// 逐像素**已用的样本数**(自适应时每像素不同)。
+    counts: Vec<u32>,
+    /// 这一轮有没有线性缓冲。
+    had_linear: bool,
+    /// ★ **AOV 那一遍的产物**(深度/掩码/法线/世界坐标/基色)—— 留到最后用。
+    saved_aov: Option<PassAov>,
+}
+
+/// ★ **G7:渲染并累加一段遍**(流式累加的核心)。
+///
+/// · 一次只渲 `chunk` 遍 ⇒ **峰值内存 = 累加器 + chunk 遍**。
+/// · 求和顺序 = **遍号**(故障注入时才换成完成顺序)⇒ 与线程数无关、与旧路径逐字节相同。
+#[allow(clippy::too_many_arguments)]
+fn accumulate_passes(
+    accum: &mut Accum,
+    start: usize,
+    end: usize,
+    chunk: usize,
+    budget: Option<&Vec<u32>>,
+    accumulate_threads: usize,
+    fault_completion_order: bool,
+    aov_pass_index: usize,
+    width: usize,
+    height: usize,
+    params: &cprime_shade::ShadeParams,
+    pass_state: &(impl Fn(usize) -> (Vec<Part>, Basis) + Sync),
+    render_with: &(impl Fn(
+        &[Part],
+        &Basis,
+        u64,
+        &cprime_shade::ShadeParams,
+        Option<&[bool]>,
+    ) -> Framebuffer
+        + Sync),
+) {
+    let pixel_count = width * height;
+    let mut chunk_start = start;
+    while chunk_start < end {
+        let chunk_end = (chunk_start + chunk).min(end);
+        let chunk_count = chunk_end - chunk_start;
+        let base = chunk_start;
+        // ---- 渲染这一段(并行 or 串行);结果**按下标(= 遍号)归位** ----
+        let (mut passes, completion): (Vec<(PassOutput, Option<Vec<bool>>)>, Vec<usize>) =
+            if accumulate_threads > 1 && chunk_count > 1 {
+                let ordered = cprime_parallel::run_indexed_ordered(
+                    chunk_count,
+                    accumulate_threads,
+                    |local| {
+                        let iteration = base + local;
+                        let (sub_parts, sub_basis) = pass_state(iteration);
+                        let mask = build_sample_mask(budget, iteration, pixel_count);
+                        let frame = render_with(
+                            &sub_parts,
+                            &sub_basis,
+                            iteration as u64,
+                            params,
+                            mask.as_deref(),
+                        );
+                        (
+                            PassOutput::from_frame(frame, iteration == aov_pass_index),
+                            mask,
+                        )
+                    },
+                );
+                (ordered.by_index, ordered.completion)
+            } else {
+                let mut list: Vec<(PassOutput, Option<Vec<bool>>)> = Vec::with_capacity(chunk_count);
+                for local in 0..chunk_count {
+                    let iteration = base + local;
+                    let (sub_parts, sub_basis) = pass_state(iteration);
+                    let mask = build_sample_mask(budget, iteration, pixel_count);
+                    let frame = render_with(
+                        &sub_parts,
+                        &sub_basis,
+                        iteration as u64,
+                        params,
+                        mask.as_deref(),
+                    );
+                    list.push((
+                        PassOutput::from_frame(frame, iteration == aov_pass_index),
+                        mask,
+                    ));
+                }
+                (list, (0..chunk_count).collect())
+            };
+        // ★ **AOV 遍**:把它的 AOV(深度/掩码/法线/世界坐标/基色)取出来留到最后。
+        if aov_pass_index >= chunk_start && aov_pass_index < chunk_end {
+            let local = aov_pass_index - chunk_start;
+            accum.saved_aov = passes[local].0.take_aov();
+        }
+        // ---- 求和:★ **顺序固定为遍号**(0,1,2,…) ----
+        //   ★ f64 加法**不满足结合律** ⇒ 顺序必须钉死;
+        //     **不按完成顺序**、**不按"每线程一个部分和"**(那两条都会改结果)。
+        //   ★ 故障注入(`CPRIME_FAULT_ACCUMULATE_ORDER=completion`)才换成完成顺序
+        //     ⇒ 那是**负向测试**用的(证明顺序错了结果就会变 ⇒ 这条判据抓得住)。
+        let order: Vec<usize> = if fault_completion_order {
+            completion
+        } else {
+            (0..chunk_count).collect()
+        };
+        for local in order {
+            let (pass, mask) = &passes[local];
+            // —— 显示域字节 + 逐像素统计量 ——
+            //   ★ 统计量用**显示域亮度**(0…1)⇒ **不依赖线性缓冲**
+            //     (线性缓冲的存在会改变阴影落在哪个域 ⇒ 统计不该被那种副作用牵走)。
+            for pixel in 0..pixel_count {
+                if let Some(mask) = mask {
+                    if !mask[pixel] {
+                        continue;
+                    }
+                }
+                let offset = pixel * 3;
+                accum.total_rgb[offset] += pass.rgb[offset] as u64;
+                accum.total_rgb[offset + 1] += pass.rgb[offset + 1] as u64;
+                accum.total_rgb[offset + 2] += pass.rgb[offset + 2] as u64;
+                // —— 逐像素样本数(**自适应时每像素不同**)——
+                accum.counts[pixel] += 1;
+                // —— 亮度的一阶/二阶矩(⇒ 方差)——
+                let luma = (0.2126 * pass.rgb[offset] as f64
+                    + 0.7152 * pass.rgb[offset + 1] as f64
+                    + 0.0722 * pass.rgb[offset + 2] as f64)
+                    / 255.0;
+                accum.total_lum[pixel] += luma;
+                accum.total_sq[pixel] += luma * luma;
+            }
+            // —— 线性域(G5)+ 逐像素统计量(G7)——
+            if let Some(lin) = pass.lin.as_ref() {
+                accum.had_linear = true;
+                for pixel in 0..pixel_count {
+                    if let Some(mask) = mask {
+                        if !mask[pixel] {
+                            continue;
+                        }
+                    }
+                    let value = lin[pixel];
+                    for channel in 0..3 {
+                        accum.total_lin[pixel * 3 + channel] += value[channel];
+                    }
+                }
+            }
+        }
+        // ★ **流式**:这一段的产物用完就丢 ⇒ 峰值内存 = 累加器 + chunk 遍。
+        drop(passes);
+        chunk_start = chunk_end;
+    }
+}
+
+/// ★ **G7:这一遍的激活掩码**(预算 → 掩码;**纯函数** ⇒ 并行闭包里也能用)。
+///
+/// `budget[i]` = 像素 i 的样本预算 ⇒ 第 `iteration` 遍参与的像素 = `budget[i] > iteration`。
+fn build_sample_mask(
+    budget: Option<&Vec<u32>>,
+    iteration: usize,
+    pixel_count: usize,
+) -> Option<Vec<bool>> {
+    let budget = budget?;
+    let mut mask = vec![false; pixel_count];
+    for pixel in 0..pixel_count {
+        mask[pixel] = (iteration as u32) < budget[pixel];
+    }
+    Some(mask)
+}
+
+/// ★ **G7:逐像素统计量 + 样本预算的摘要** —— 写进出处(让"采了多少样本"可查)。
+#[derive(Clone, Copy, Debug, Default)]
+pub struct G7Stats {
+    /// 逐像素样本数的最小值。
+    pub min_samples: u32,
+    /// 逐像素样本数的最大值。
+    pub max_samples: u32,
+    /// 逐像素样本数的平均值。
+    pub mean_samples: f64,
+    /// 逐像素方差的最大值(实测)。
+    pub max_variance: f64,
+    /// 逐像素方差的平均值(实测)。
+    pub mean_variance: f64,
+    /// 自适应:**实际用的样本总数**(= Σ 逐像素预算)。
+    pub adaptive_total: u64,
+    /// 自适应:**同样上限下均匀采样的样本总数** ⇒ 两者直接可比。
+    pub adaptive_uniform: u64,
+    /// 自适应:预算的尺度(方差的 95 分位)。
+    pub adaptive_scale: f64,
+}
+
+impl PassOutput {
+    /// ★ **G7:取走这一遍的 AOV**(深度/掩码/法线/世界坐标/基色)——
+    ///   流式累加里,AOV 那一遍的产物要**留到最后**(掩码/深度必须完整)。
+    fn take_aov(&mut self) -> Option<PassAov> {
+        self.aov.take()
+    }
+}
+
+/// ★ **G7:渲染时的采样 / AOV 旋钮**(打包成一个结构 ⇒ 参数表不再膨胀)。
+///
+/// ★ **缺省即不变**:`G7Options::default()` ⇒ 没有掩码、没有基色、不是"线性为准"
+///   ⇒ 证据轨的渲染路径与 G7 之前**逐字节相同**。
+#[derive(Clone, Copy, Default)]
+pub struct G7Options<'a> {
+    /// 逐像素**激活掩码**(自适应采样用;`None` ⇒ 全激活 = 均匀采样)。
+    pub sample_mask: Option<&'a [bool]>,
+    /// 要不要记**逐像素基色**(AOV 的 `albedo` 通道)。
+    pub capture_albedo: bool,
+    /// ★ **线性为准**:线性缓冲是画面的**权威表示**
+    ///   (降噪路径:阴影 / 景深 / PT 都落在线性域 ⇒ 最后由线性重编码出显示字节)。
+    pub linear_authoritative: bool,
+}
+
+#[allow(clippy::too_many_arguments)]
 fn render_frame(
     parts: &[Part],
     camera: &Camera,
@@ -4036,10 +6574,34 @@ fn render_frame(
     env_map: Option<&cprime_shade::env::EnvMap>,
     soiling: &[SoilingEffect],
     detail_textures: &std::collections::BTreeMap<String, material_dsl_core::tex::DetailTexture>,
+    // ★ **贴图过滤**(G3):各向异性抽样点数(缺省 1 ⇒ 旧口径)。
+    tex_filter: TexFilter,
+    threads: usize,
+    // ★ **G4:要跳过的件**(背景板那一遍)。
+    skip_parts: Option<&[bool]>,
+    // ★ **G5:开线性 HDR 缓冲**(HDR 模式)—— 缺省 false ⇒ 证据轨一个字节都不动。
+    linear: bool,
+    // ★ **G7:采样 / AOV 旋钮**。
+    g7: G7Options<'_>,
 ) -> Framebuffer {
     let mut fb = Framebuffer::new(width, height);
+    if linear {
+        fb.enable_linear();
+    }
+    // ★ **G7:AOV 的基色缓冲**(只在要写 AOV 时分配 ⇒ 缺省零开销)。
+    if g7.capture_albedo {
+        fb.albedo = Some(vec![[0.0; 3]; width * height]);
+    }
     // ★ 开了阴影(或 **PBR 档**)才记命中点的世界坐标(缺省时不多花时间 ⇒ 旧行为不变)。
-    fb.capture_world = shadow.is_some() || params.shading == cprime_shade::Shading::Pbr;
+    // ★ **G4 的通道需要世界坐标**(折射要投影、吸收要距离、SSS 要尺度)⇒ 一样要记。
+    let g4_needs_world = params.volume_absorption != [0.0, 0.0, 0.0]
+        || materials.iter().any(|slot| {
+            slot.as_ref()
+                .map(|material| material.fx.transmission > 0.0 || material.fx.sss > 0.0)
+                .unwrap_or(false)
+        });
+    fb.capture_world =
+        shadow.is_some() || params.shading == cprime_shade::Shading::Pbr || g4_needs_world;
     // 焦距(像素)= 焦距(米) / 像素尺寸(米);主点在画面中心。
     let focal_px = camera.focal_len_m / camera.pixel_size_m;
     // ★ **每米距离对应多少像素** ⇒ 贴图 LOD 的尺度。
@@ -4048,7 +6610,140 @@ fn render_frame(
     let world_per_px_per_m = camera.pixel_size_m / camera.focal_len_m;
     let cx = (width as f64 - 1.0) / 2.0;
     let cy = (height as f64 - 1.0) / 2.0;
+    // ★ **G1:分带并行光栅化**。
+    //   · 线程数 = 1 ⇒ **旧路径**(一个缓冲带 = 整帧)⇒ 逐字节不变;
+    //   · 线程数 > 1 ⇒ 帧按**行带**切开,每个线程只写自己那几行
+    //     (⇒ 同一个像素只有一个线程写 ⇒ 无数据竞争;每个像素的写入顺序不变
+    //      ⇒ "先写者胜"的口径不变 ⇒ 结果与单线程**逐字节相同**)。
+    let row_bounds = cprime_parallel::band_bounds(height, threads);
+    if row_bounds.len() <= 2 {
+        // ★ **G7**:整帧路径 ⇒ 掩码与基色缓冲挂在整帧上。
+        if let Some(mask) = g7.sample_mask {
+            fb.sample_mask = Some(mask.to_vec());
+        }
+        draw_scene(
+            &mut fb,
+            parts,
+            skip_parts,
+            basis,
+            focal_px,
+            cx,
+            cy,
+            params,
+            materials,
+            details,
+            geometry,
+            cylinder_size,
+            env_map,
+            soiling,
+            detail_textures,
+            world_per_px_per_m,
+            tex_filter,
+        );
+    } else {
+        let mut bands: Vec<Framebuffer> = row_bounds
+            .windows(2)
+            .map(|window| Framebuffer::new_band(width, window[1] - window[0], window[0]))
+            .collect();
+        for (index, band) in bands.iter_mut().enumerate() {
+            band.capture_world = fb.capture_world;
+            // ★ **G5**:带缓冲也要开线性缓冲(带内尺寸)⇒ 并回整帧时逐行拷贝。
+            if linear {
+                band.enable_linear();
+            }
+            // ★ **G7**:基色缓冲(带内尺寸)。
+            if g7.capture_albedo {
+                band.albedo = Some(vec![[0.0; 3]; width * band.height]);
+            }
+            // ★ **G7**:激活掩码按**行带**切(掩码是行主序 ⇒ 这几行是连续的一段)。
+            if let Some(mask) = g7.sample_mask {
+                let y0 = row_bounds[index];
+                band.sample_mask = Some(mask[y0..y0 + band.height].to_vec());
+            }
+        }
+        let parts_mut = cprime_parallel::split_each_mut(&mut bands);
+        let mut tasks: Vec<(usize, &mut Framebuffer)> = Vec::with_capacity(parts_mut.len());
+        {
+            let mut iter = parts_mut.into_iter();
+            for window in row_bounds.windows(2) {
+                tasks.push((window[0], iter.next().expect("带数与切分数一致")));
+            }
+        }
+        cprime_parallel::run_on_items(tasks, |(_y0, band)| {
+            draw_scene(
+                band,
+                parts,
+                skip_parts,
+                basis,
+                focal_px,
+                cx,
+                cy,
+                params,
+                materials,
+                details,
+                geometry,
+                cylinder_size,
+                env_map,
+                soiling,
+                detail_textures,
+                world_per_px_per_m,
+                tex_filter,
+            );
+        });
+        // ★ **并回整帧**(逐行拷贝 ⇒ 逐字节相同)。
+        for (index, band) in bands.iter().enumerate() {
+            merge_band(&mut fb, band, row_bounds[index]);
+        }
+    }
+    // ★ 阴影:**只改颜色**(深度与掩码不动)⇒ 暗 ≠ 被遮住。
+    if let Some(setup) = shadow {
+        // ★ **G5**:HDR 模式把阴影乘在线性辐亮度上(显示模式乘在字节上)。
+        if fb.lin.is_some() {
+            apply_shadow_to_frame_linear(&mut fb, setup, threads);
+        } else {
+            apply_shadow_to_frame(&mut fb, setup, threads);
+        }
+        // ★ **G7:线性为准**(降噪路径)⇒ 阴影**两条路都落**
+        //   (线性缓冲必须是画面的完整表示 ⇒ 否则重编码会把阴影丢掉)。
+        if g7.linear_authoritative && fb.lin.is_some() {
+            apply_shadow_to_frame(&mut fb, setup, threads);
+        }
+    }
+    fb
+}
+
+/// ★ **把场景画进一个缓冲带**(光栅化 + 着色)—— 件 → 三角面 → 画。
+///
+/// ★ 这是 `render_frame` 的**绘制部分**(抽出来是为了让分带并行与单线程走**同一份**代码)。
+#[allow(clippy::too_many_arguments)]
+fn draw_scene(
+    fb: &mut Framebuffer,
+    parts: &[Part],
+    // ★ **G4:要跳过的件**(背景板那一遍 ⇒ 透射件不画 ⇒ 折射能看见它后面)。
+    skip_parts: Option<&[bool]>,
+    basis: &Basis,
+    focal_px: f64,
+    cx: f64,
+    cy: f64,
+    params: &ShadeParams,
+    materials: &[Option<Material>],
+    details: &[Detail],
+    geometry: Geometry,
+    cylinder_size: CylinderSize,
+    env_map: Option<&cprime_shade::env::EnvMap>,
+    soiling: &[SoilingEffect],
+    detail_textures: &std::collections::BTreeMap<String, material_dsl_core::tex::DetailTexture>,
+    world_per_px_per_m: f64,
+    // ★ **贴图过滤**(G3):各向异性抽样点数(缺省 1 ⇒ 旧口径)。
+    tex_filter: TexFilter,
+) {
     for (index, part) in parts.iter().enumerate() {
+        // ★ **G4:背景板那一遍 ⇒ 透射件不画**(否则它把自己的深度写进深度缓冲 ⇒ 折射看不见后面)。
+        if let Some(skip) = skip_parts {
+            if skip.get(index).copied().unwrap_or(false) {
+                continue;
+            }
+        }
         // ★ 交接面声明为病态的件**不画**(但保留它的掩码编号 ⇒ 编号与 manifest 仍然对齐)。
         if part.hidden {
             continue;
@@ -4089,8 +6784,14 @@ fn render_frame(
                 .as_ref()
                 .and_then(|list| list.get(tri_index))
                 .copied();
+            // ★ **三顶点 UV**(G3):资产给了 `uvs[]` ⇒ 真 UV 映射;没有 ⇒ 盒投影回落。
+            let mesh_uvs = part
+                .mesh_uvs
+                .as_ref()
+                .and_then(|list| list.get(tri_index))
+                .copied();
             draw_world_triangle(
-                &mut fb,
+                fb,
                 basis,
                 focal_px,
                 cx,
@@ -4105,8 +6806,10 @@ fn render_frame(
                 effect.map(|effect| (effect.color, effect.mix, effect.faces)),
                 mesh_normal,
                 mesh_vertex_normals,
+                mesh_uvs,
                 detail_textures,
                 world_per_px_per_m,
+                tex_filter,
             );
         }
         // ★ 视觉细节层:细节是**宿主件的子几何** ⇒ 像素归属宿主件(掩码序号不变)、
@@ -4116,7 +6819,7 @@ fn render_frame(
             let detail_material = detail.material();
             for triangle in detail_triangles(detail, part.center) {
                 draw_world_triangle(
-                    &mut fb,
+                    fb,
                     basis,
                     focal_px,
                     cx,
@@ -4131,17 +6834,38 @@ fn render_frame(
                     effect.map(|effect| (effect.color, effect.mix, effect.faces)),
                     None,
                     None,
+                    None,
                     detail_textures,
                     world_per_px_per_m,
+                    tex_filter,
                 );
             }
         }
     }
-    // ★ 阴影:**只改颜色**(深度与掩码不动)⇒ 暗 ≠ 被遮住。
-    if let Some(setup) = shadow {
-        apply_shadow_to_frame(&mut fb, setup);
+}
+
+/// ★ **把一个缓冲带并回整帧**(逐行拷贝)⇒ 与单线程路径**逐字节相同**。
+fn merge_band(target: &mut Framebuffer, band: &Framebuffer, y0: usize) {
+    let width = target.width;
+    for row in 0..band.height {
+        let dst = (y0 + row) * width;
+        let src = row * width;
+        target.rgb[dst * 3..(dst + width) * 3].copy_from_slice(&band.rgb[src * 3..(src + width) * 3]);
+        target.depth[dst..dst + width].copy_from_slice(&band.depth[src..src + width]);
+        target.mask[dst..dst + width].copy_from_slice(&band.mask[src..src + width]);
+        target.world[dst..dst + width].copy_from_slice(&band.world[src..src + width]);
+        target.normal[dst..dst + width].copy_from_slice(&band.normal[src..src + width]);
+        // ★ **G5:线性缓冲也并回**(HDR 模式;逐行拷贝 ⇒ 与单线程逐字节相同)。
+        if let (Some(target_lin), Some(band_lin)) = (target.lin.as_mut(), band.lin.as_ref()) {
+            target_lin[dst..dst + width].copy_from_slice(&band_lin[src..src + width]);
+        }
+        // ★ **G7:基色缓冲也并回**(AOV 的 albedo 通道)。
+        if let (Some(target_albedo), Some(band_albedo)) =
+            (target.albedo.as_mut(), band.albedo.as_ref())
+        {
+            target_albedo[dst..dst + width].copy_from_slice(&band_albedo[src..src + width]);
+        }
     }
-    fb
 }
 
 /// **2×2 SSAA**:先渲到 2× 分辨率,再**逐输出像素归约**(颜色求平均 · 掩码按规则)。
@@ -4151,6 +6875,7 @@ fn render_frame(
 /// ★ 深度:帧缓冲里是**定点整数**(相机空间 z × `DEPTH_SCALE`)⇒ 归约时换算回米
 ///   (`as f64 / DEPTH_SCALE`)再比;**大小关系不变**(越小越近)⇒ 与模块的"深度最近"口径一致。
 ///   背景像素的深度是 `i64::MAX` ⇒ 换算后是个大数 ⇒ 永远不会当选"最近"。
+#[allow(clippy::too_many_arguments)]
 fn render_frame_ssaa(
     parts: &[Part],
     camera: &Camera,
@@ -4166,6 +6891,15 @@ fn render_frame_ssaa(
     env_map: Option<&cprime_shade::env::EnvMap>,
     soiling: &[SoilingEffect],
     detail_textures: &std::collections::BTreeMap<String, material_dsl_core::tex::DetailTexture>,
+    // ★ **贴图过滤**(G3):各向异性抽样点数(缺省 1 ⇒ 旧口径)。
+    tex_filter: TexFilter,
+    threads: usize,
+    // ★ **G4:要跳过的件**(背景板那一遍)。
+    skip_parts: Option<&[bool]>,
+    // ★ **G5:开线性 HDR 缓冲**(HDR 模式)。
+    linear: bool,
+    // ★ **G7:采样 / AOV 旋钮**。
+    g7: G7Options<'_>,
 ) -> Framebuffer {
     let big_width = width * 2;
     let big_height = height * 2;
@@ -4175,6 +6909,10 @@ fn render_frame_ssaa(
     //   ⇒ 归约之后与不超采样时**同一取景**(这在实现前是个真 bug,已修)。
     let mut big_camera = camera.clone();
     big_camera.pixel_size_m = camera.pixel_size_m / 2.0;
+    // ★ **G7:激活掩码扩成 2×**(SSAA 的子样本)—— 一个输出像素的 4 个子样本同生共死。
+    let big_mask: Option<Vec<bool>> = g7
+        .sample_mask
+        .map(|mask| expand_sample_mask_2x(mask, width, height));
     // ★ 阴影在 **2× 子样本**上算(每个子样本各自查表)⇒ 归约后边缘更自然。
     let big = render_frame(
         parts,
@@ -4191,55 +6929,157 @@ fn render_frame_ssaa(
         env_map,
         soiling,
         detail_textures,
+        tex_filter,
+        threads,
+        skip_parts,
+        linear,
+        G7Options {
+            sample_mask: big_mask.as_deref(),
+            capture_albedo: g7.capture_albedo,
+            linear_authoritative: g7.linear_authoritative,
+        },
     );
     let mut fb = Framebuffer::new(width, height);
-    for y in 0..height {
-        for x in 0..width {
-            let mut samples: Vec<cprime_shade::Sample> = Vec::with_capacity(4);
-            let mut nearest_depth = i64::MAX;
-            for dy in 0..2usize {
-                for dx in 0..2usize {
-                    let index = (y * 2 + dy) * big_width + (x * 2 + dx);
-                    let offset = index * 3;
-                    let depth = big.depth[index];
-                    if depth < nearest_depth {
-                        nearest_depth = depth;
+    if linear {
+        fb.enable_linear();
+    }
+    // ★ **G7:基色缓冲**(归约后写;AOV 用)。
+    if g7.capture_albedo {
+        fb.albedo = Some(vec![[0.0; 3]; width * height]);
+    }
+    // ★ **G1:归约分带并行** —— 每个输出像素只依赖它自己的 2×2 子样本 ⇒ 线程数不改结果。
+    {
+        let row_bounds = cprime_parallel::band_bounds(height, threads);
+        let rgb_parts = cprime_parallel::split_by_bounds(&mut fb.rgb, &row_bounds, width * 3);
+        let depth_parts = cprime_parallel::split_by_bounds(&mut fb.depth, &row_bounds, width);
+        let mask_parts = cprime_parallel::split_by_bounds(&mut fb.mask, &row_bounds, width);
+        let normal_parts = cprime_parallel::split_by_bounds(&mut fb.normal, &row_bounds, width);
+        let mut tasks: Vec<(usize, usize, &mut [u8], &mut [i64], &mut [u16], &mut [[f64; 3]])> =
+            Vec::with_capacity(rgb_parts.len());
+        {
+            let mut rgb_iter = rgb_parts.into_iter();
+            let mut depth_iter = depth_parts.into_iter();
+            let mut mask_iter = mask_parts.into_iter();
+            let mut normal_iter = normal_parts.into_iter();
+            for window in row_bounds.windows(2) {
+                tasks.push((
+                    window[0],
+                    window[1],
+                    rgb_iter.next().expect("带数一致"),
+                    depth_iter.next().expect("带数一致"),
+                    mask_iter.next().expect("带数一致"),
+                    normal_iter.next().expect("带数一致"),
+                ));
+            }
+        }
+        cprime_parallel::run_on_items(
+            tasks,
+            |(y0, y1, rgb, depth_out, mask_out, normal_out)| {
+                for y in y0..y1 {
+                    for x in 0..width {
+                        let mut samples: Vec<cprime_shade::Sample> = Vec::with_capacity(4);
+                        let mut nearest_depth = i64::MAX;
+                        for dy in 0..2usize {
+                            for dx in 0..2usize {
+                                let index = (y * 2 + dy) * big_width + (x * 2 + dx);
+                                let offset = index * 3;
+                                let depth = big.depth[index];
+                                if depth < nearest_depth {
+                                    nearest_depth = depth;
+                                }
+                                samples.push(cprime_shade::Sample {
+                                    id: big.mask[index],
+                                    depth: depth as f64 / DEPTH_SCALE,
+                                    rgb: [
+                                        big.rgb[offset],
+                                        big.rgb[offset + 1],
+                                        big.rgb[offset + 2],
+                                    ],
+                                    // ★ 把子样本的**法线**也带上(归约时要用 ⇒ SSAO 才能工作)
+                                    normal: big.normal[index],
+                                });
+                            }
+                        }
+                        let averaged = cprime_shade::average_rgb(&samples);
+                        let id = cprime_shade::reduce_mask(&samples, params.mask_rule);
+                        let local = (y - y0) * width + x;
+                        mask_out[local] = id;
+                        depth_out[local] = nearest_depth;
+                        // ★ **法线也要归约**(取最近深度的那个子样本的法线 ⇒ 与掩码/深度一致)。
+                        //   漏了这一步 ⇒ 超采样路径的法线全是 0 ⇒ SSAO 静默失效(实测踩到)。
+                        let mut normal = [0.0_f64; 3];
+                        for sample in &samples {
+                            if (sample.depth * DEPTH_SCALE) as i64 == nearest_depth {
+                                normal = sample.normal;
+                                break;
+                            }
+                        }
+                        normal_out[local] = normal;
+                        let offset = local * 3;
+                        rgb[offset] = averaged[0];
+                        rgb[offset + 1] = averaged[1];
+                        rgb[offset + 2] = averaged[2];
                     }
-                    samples.push(cprime_shade::Sample {
-                        id: big.mask[index],
-                        depth: depth as f64 / DEPTH_SCALE,
-                        rgb: [
-                            big.rgb[offset],
-                            big.rgb[offset + 1],
-                            big.rgb[offset + 2],
-                        ],
-                        // ★ 把子样本的**法线**也带上(归约时要用 ⇒ SSAO 才能工作)
-                        normal: big.normal[index],
-                    });
                 }
-            }
-            let averaged = cprime_shade::average_rgb(&samples);
-            let id = cprime_shade::reduce_mask(&samples, params.mask_rule);
-            let index = y * width + x;
-            fb.mask[index] = id;
-            fb.depth[index] = nearest_depth;
-            // ★ **法线也要归约**(取最近深度的那个子样本的法线 ⇒ 与掩码/深度一致)。
-            //   漏了这一步 ⇒ 超采样路径的法线全是 0 ⇒ SSAO 静默失效(实测踩到)。
-            let mut normal = [0.0_f64; 3];
-            for sample in &samples {
-                if (sample.depth * DEPTH_SCALE) as i64 == nearest_depth {
-                    normal = sample.normal;
-                    break;
+            },
+        );
+    }
+    // ★ **G5:线性缓冲的 SSAA 归约** —— 2×2 子样本在**线性域**求平均
+    //   (显示域求平均会把高光拉低 ⇒ 那正是要消灭的截断)。
+    if let (Some(lin_out), Some(big_lin)) = (fb.lin.as_mut(), big.lin.as_ref()) {
+        for y in 0..height {
+            for x in 0..width {
+                let mut sum = [0.0_f64; 3];
+                for dy in 0..2usize {
+                    for dx in 0..2usize {
+                        let index = (y * 2 + dy) * big_width + (x * 2 + dx);
+                        let value = big_lin[index];
+                        for channel in 0..3 {
+                            sum[channel] += value[channel];
+                        }
+                    }
                 }
+                lin_out[y * width + x] = [sum[0] / 4.0, sum[1] / 4.0, sum[2] / 4.0];
             }
-            fb.normal[index] = normal;
-            let offset = index * 3;
-            fb.rgb[offset] = averaged[0];
-            fb.rgb[offset + 1] = averaged[1];
-            fb.rgb[offset + 2] = averaged[2];
+        }
+    }
+    // ★ **G7:基色的 SSAA 归约** —— 2×2 子样本求平均(与颜色同一口径)。
+    if let (Some(albedo_out), Some(big_albedo)) = (fb.albedo.as_mut(), big.albedo.as_ref()) {
+        for y in 0..height {
+            for x in 0..width {
+                let mut sum = [0.0_f64; 3];
+                for dy in 0..2usize {
+                    for dx in 0..2usize {
+                        let index = (y * 2 + dy) * big_width + (x * 2 + dx);
+                        let value = big_albedo[index];
+                        for channel in 0..3 {
+                            sum[channel] += value[channel];
+                        }
+                    }
+                }
+                albedo_out[y * width + x] = [sum[0] / 4.0, sum[1] / 4.0, sum[2] / 4.0];
+            }
         }
     }
     fb
+}
+
+/// ★ **G7:把输出分辨率的激活掩码扩成 2×**(SSAA 的子样本)。
+///
+/// 一个输出像素的 4 个子样本**同生共死** ⇒ 掩码在子样本层面仍是"逐输出像素"的。
+fn expand_sample_mask_2x(mask: &[bool], width: usize, height: usize) -> Vec<bool> {
+    let mut out = vec![false; width * 2 * height * 2];
+    for y in 0..height {
+        for x in 0..width {
+            let value = mask[y * width + x];
+            for dy in 0..2usize {
+                for dx in 0..2usize {
+                    out[(y * 2 + dy) * (width * 2) + (x * 2 + dx)] = value;
+                }
+            }
+        }
+    }
+    out
 }
 
 // ===========================================================================
@@ -4270,6 +7110,7 @@ fn json_vec3(v: [f64; 3]) -> Json {
 
 /// 写 manifest.json(帧清单 + 出处)。
 #[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments)]
 fn build_manifest(
     camera: &Camera,
     extrinsic: &Extrinsic,
@@ -4280,6 +7121,10 @@ fn build_manifest(
     provenance: Json,
     assets_used: &[(String, PathBuf)],
     render_mode: &str,
+    // ★ **G5:帧体格式** —— 决定帧表里的 `pixel_format` / `bytes_per_channel` / `rgb_file`。
+    frame_format: FrameFormat,
+    // ★ **G5:写进帧表的曝光**(HDR 帧体存的是"曝光后的线性值" ⇒ 消费方要知道这个数)。
+    exposure: f64,
 ) -> Json {
     let parts_json: Vec<Json> = parts
         .iter()
@@ -4333,7 +7178,7 @@ fn build_manifest(
     let frames_json: Vec<Json> = frames
         .iter()
         .map(|frame| {
-            jobj! {
+            let mut entry = jobj! {
                 "frame_id" => Json::from_i64(frame.frame_id),
                 "step" => Json::from_i64(frame.step),
                 "timestamp" => json_f64(frame.timestamp),
@@ -4341,12 +7186,41 @@ fn build_manifest(
                 "width" => Json::from_i64(frame.width as i64),
                 "height" => Json::from_i64(frame.height as i64),
                 "channels" => Json::from_i64(3),
-                "bytes_per_channel" => Json::from_i64(1),
-                "pixel_format" => Json::from_str("rgb8"),
+                // ★ **G5**:帧体格式 ⇒ 像素格式与每通道字节数**跟着变**
+                //   (证据轨仍是 `rgb8` / 1 字节 ⇒ 一个字都不动)。
+                "bytes_per_channel" => Json::from_i64(match frame_format {
+                    FrameFormat::Rgb8 => 1,
+                    FrameFormat::Exr => 2,
+                }),
+                "pixel_format" => Json::from_str(match frame_format {
+                    FrameFormat::Rgb8 => "rgb8",
+                    FrameFormat::Exr => "rgb16f",
+                }),
                 "rgb_file" => Json::from_str(&frame.rgb_file),
                 "mask_file" => Json::from_str(&frame.mask_file),
                 "mask_format" => Json::from_str("u16_part_index"),
+            };
+            // ★ **G7**:只有开了 AOV 才写这一段(缺省即不变 ⇒ 证据轨清单逐字节不变)。
+            if !frame.aov.is_empty() {
+                entry.set("aov", Json::arr(frame.aov.clone()));
             }
+            // ★ **G5**:只有 HDR 帧体才写这三个字段
+            //   (缺省即不变 ⇒ 证据轨的清单**逐字节不变**)。
+            if frame_format == FrameFormat::Exr {
+                // ★ 帧体里存的是**线性**值(没做 sRGB 编码)⇒ 消费方必须知道。
+                entry.set("color_space", Json::from_str("linear-srgb"));
+                // ★ 存的是"曝光后的线性辐亮度"⇒ 曝光必须随帧走。
+                entry.set("exposure", Json::from_f64(exposure));
+                entry.set("container", Json::from_str("openexr-scanline-half"));
+                // ★ **G7 边界②(G8 收口)**:**每个通道在哪个域** —— 显式写进帧清单。
+                //   · 阴影:在 HDR 路径上乘的是**线性辐亮度**(显示路径乘在字节上)⇒ 这里声明 linear;
+                //   · 降噪:吃的是线性缓冲 ⇒ linear;
+                //   ⇒ 消费方**不必猜**(G8 的对拍就靠这条把"显示域相似度"与"线性域 RMSE"分开算)。
+                //   ★ 只写 HDR 路径 ⇒ 8bit 路径的清单**逐字节不变**(证据轨不动)。
+                entry.set("shadow_domain", Json::from_str("linear"));
+                entry.set("denoise_domain", Json::from_str("linear"));
+            }
+            entry
         })
         .collect();
     jobj! {
@@ -4371,19 +7245,28 @@ fn build_manifest(
             "name" => Json::from_str(RENDERER_NAME),
             "version" => Json::from_str(RENDERER_VERSION),
             "seed" => Json::from_i64(0),
-            "note" => Json::from_str(RENDERER_NOTE),
+            "note" => Json::from_str(if render_mode == "statistical" {
+                RENDERER_NOTE_STATISTICAL
+            } else {
+                RENDERER_NOTE
+            }),
             // ★ **轨声明**:这条产物属于**证据轨**(进结论链)还是**展示轨**(只给人看)。
             //   ⇒ 换后端时,消费方一眼能看出"这份产物能不能进结论"。
             "track" => Json::from_str(RENDERER_TRACK),
             // ★ **确定性声明**:本后端在同样输入下**逐字节可复现**吗?
             //   ⇒ 声明是**可被机检验证的**(两遍渲染必须逐字节相同),不是自我介绍。
-            // ★ 模式是 `free` ⇒ 不再承诺逐字节可复现(声明随之变)。
-            "deterministic" => Json::from_str(if render_mode == "free" {
-                "free"
-            } else {
-                RENDERER_DETERMINISTIC
+            // ★ 模式是 `free` ⇒ 不再承诺逐字节可复现(声明随之变);
+            //   模式是 `statistical`(G1)⇒ 承诺"统计量相同"(契约 1.1 的三档之一)。
+            "deterministic" => Json::from_str(match render_mode {
+                "free" => "free",
+                "statistical" => "statistical",
+                _ => RENDERER_DETERMINISTIC,
             }),
-            "deterministic_claim" => Json::from_str(RENDERER_DETERMINISTIC_CLAIM),
+            "deterministic_claim" => Json::from_str(if render_mode == "statistical" {
+                RENDERER_STATISTICAL_CLAIM
+            } else {
+                RENDERER_DETERMINISTIC_CLAIM
+            }),
             // ★ **本次渲染用的模式**(1.1 新增):确定性模式 ⇒ 固定采样 + 有序归约 ⇒ 逐字节可复现。
             "mode" => Json::from_str(&render_mode),
             // ★ **能力声明**(1.1 新增)⇒ 消费方按能力选后端;验收脚本实测其中几条。
@@ -4417,11 +7300,82 @@ struct FrameMeta {
     height: usize,
     rgb_file: String,
     mask_file: String,
+    /// ★ **G7:AOV 的清单条目**(空 ⇒ 这一帧没写 AOV ⇒ 证据轨的清单逐字节不变)。
+    aov: Vec<Json>,
 }
 
 // ===========================================================================
 // 五、主程序
 // ===========================================================================
+
+/// ★ **G5:帧体格式** —— 帧体写成什么样子。
+///
+/// | 档 | 文件 | 数值域 | 精度 |
+/// |---|---|---|---|
+/// | `rgb8`(**缺省**·证据轨) | `frame_*.rgb` | 显示域(sRGB 编码之后) | 8 bit/通道 |
+/// | `exr`(G5 新增) | `frame_*.exr` | **线性**(不 encode · 只存线性 + 曝光) | 16 bit(half float) |
+///
+/// ★ **缺省即不变**:`rgb8` ⇒ 证据轨的帧体与清单**一个字节都不动**。
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum FrameFormat {
+    /// 8bit sRGB(缺省 · 证据轨)。
+    Rgb8,
+    /// 线性 HDR(half float RGB · EXR 容器)。
+    Exr,
+}
+
+impl FrameFormat {
+    /// 文本 → 帧体格式(不认识 ⇒ `None`)。
+    pub fn parse(text: &str) -> Option<FrameFormat> {
+        match text {
+            "rgb8" | "rgb" => Some(FrameFormat::Rgb8),
+            "exr" | "hdr" => Some(FrameFormat::Exr),
+            _ => None,
+        }
+    }
+
+    /// 帧体格式 → 文本(出处用)。
+    pub fn as_str(self) -> &'static str {
+        match self {
+            FrameFormat::Rgb8 => "rgb8",
+            FrameFormat::Exr => "exr",
+        }
+    }
+}
+
+/// ★ **G7:AOV 通道** —— `--aov normal,depth,albedo`。
+///
+/// ★ **AOV 是"新增输出"**:它**不改画面**、**不动掩码** ⇒ 证据轨缺省即不变。
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum AovChannel {
+    /// **世界坐标法线**(逐像素;单位向量;背景 = `[0,0,0]`)。
+    Normal,
+    /// **深度**(相机空间 z;**定点**:`round(z_米 × DEPTH_SCALE)`;背景 = `i64::MAX`)。
+    Depth,
+    /// **基色**(逐像素;**线性域**、不含曝光;背景 = `[0,0,0]`)。
+    Albedo,
+}
+
+impl AovChannel {
+    /// 文本 → 通道(封闭词汇表 ⇒ 拼错就报错)。
+    pub fn parse(text: &str) -> Option<AovChannel> {
+        match text.trim() {
+            "normal" => Some(AovChannel::Normal),
+            "depth" => Some(AovChannel::Depth),
+            "albedo" => Some(AovChannel::Albedo),
+            _ => None,
+        }
+    }
+
+    /// 通道 → 文本(清单用)。
+    pub fn as_str(self) -> &'static str {
+        match self {
+            AovChannel::Normal => "normal",
+            AovChannel::Depth => "depth",
+            AovChannel::Albedo => "albedo",
+        }
+    }
+}
 
 fn usage() -> String {
     "用法:cprime_raster [选项]\n\
@@ -4442,11 +7396,45 @@ fn usage() -> String {
     \x20 --key-light-angle <度>  **面积光**角直径(0…90;缺省 0 = 点光硬阴影;>0 ⇒ 半影)\n\
     \x20 --key-light-samples <N>  面积光方向采样数(1…8;缺省 1;>1 才有半影)\n\
     \x20 --gi-samples <N>    单弹射 GI 采样数(0…64;缺省 0 = 关)\n\
+    \x20 --pt-samples <N>    ★ 多弹射路径追踪采样数(0…256;缺省 0 = 关;含 MIS + 命中面真实采样)\n\
+    \x20 --pt-bounces <N>    ★ 路径追踪的弹射数(1…32;缺省 4;1 = 单弹射 ⇒ 做对照用)\n\
+    \x20 --gi-accel bvh|linear  GI 射线的查询结构(bvh = 空间加速结构,缺省;linear = 线性扫基准;两者逐位一致)\n\
+    \x20 --threads <N>       帧内线程数(0 = 自动;**只在 --mode statistical 生效**;别的模式一律单线程)\n\
+    \x20 --mode <模式>      渲染模式:deterministic(缺省;固定采样 + 有序归约 ⇒ 逐字节可复现)/\n\
+    \x20                   statistical(帧内多线程 + 统计量相同)/ free(不作保证)\n\
     \x20 --jitter on|off     **确定性抖动**(缺省 off;只在 free 模式生效 ⇒ 确定性模式不变)\n\
     \x20 --accumulate <N>    离线累积(1…64;缺省 1 = 关;需要 --jitter on + free)\n\
+    \x20 --accumulate-threads <N> ★ 累积遍的并行度(0 = 自动;**只在 free 模式的离线累积上生效**;\n\
+    \x20                   各遍彼此独立 ⇒ 并行;★ 求和顺序**按遍号定序** ⇒ 结果与线程数无关)\n\
+    \x20 --frame-threads <N>  ★ free 模式的帧内行带并行度(0 = **关** = 缺省;N = N 线程;\n\
+    \x20                   **只在 free 模式生效**;deterministic 恒单线程 ⇒ 分片不参与归约 ⇒ 字节不变)\n\
     \x20 --lod off|auto     LOD 选档(缺省 off;auto ⇒ 网格资产带 lods[] 时按屏幕覆盖选档)\n\
     \x20 --tessellate <N>   细分 + 平滑法线(1…4;缺省 1 = 关;位置不动 ⇒ 掩码不变)\n\
+    \x20 --displace <米>     位移(0…0.05;缺省 0 = 关;**唯一允许掩码变化的档**)\n\
+    \x20 --frame-format <档> ★ 帧体格式(G5:rgb8 | exr;缺省 rgb8 = 证据轨的 8bit sRGB;
+\
+    \x20                   exr = 线性 HDR 帧体:half float · 不做 sRGB 编码)
+\
+    \x20 --tex-filter <档>   贴图过滤(G3:bilinear | aniso;缺省 bilinear = 旧口径)\n\
+    \x20 --aniso-taps <N>    各向异性抽样点数(G3:1…16;缺省 8)\n\
+    \x20 --dof on|off        ★ **景深**(G6:薄透镜;缺省 off = 证据轨逐字节不变)\n\
+    \x20 --dof-aperture <米>  光圈半径(缺省 = 焦距 /(2×光圈数);0 = 关)\n\
+    \x20 --dof-fnumber <N>   光圈数 f/N(缺省 2.8)⇒ 光圈半径 = 焦距 /(2N)\n\
+    \x20 --dof-focus <米>    对焦距离(缺省 = 眼 → 目标点 的距离)\n\
+    \x20 --dof-samples <N>   每像素的光圈采样数(1…64;缺省 16)\n\
+    \x20 --dof-blades <N>    光圈多边形边数(0 = 圆;≥3 ⇒ bokeh 是正 N 边形)\n\
+    \x20 --motion-blur on|off ★ **运动模糊**(G6:两状态之间的多子帧平均;缺省 off)\n\
+    \x20 --motion-blur-samples <N> 子帧数(1…64;缺省 8)\n\
+    \x20 --motion-blur-shutter <f> 快门占比(0…1;缺省 1 = 整个状态间隔)\n\
+    \x20 --bloom on|off      ★ **光晕**(G6:线性域阈值 + 多尺度模糊;缺省 off)\n\
+    \x20 --bloom-threshold <v> 线性域阈值(缺省 0.75 = 色调映射肩部 ⇒ 只有高光发光)\n\
+    \x20 --bloom-intensity <v>  强度(缺省 0.15)\n\
+    \x20 --bloom-levels <N>  多尺度层数(1…8;缺省 5)\n\
+    \x20 --bloom-radius <px> 每级的高斯半径(该级像素;缺省 2.0)\n\
     \x20 --shadow on|off        渲阴影(第二遍几何;缺省 off = 旧行为)\n\
+    \x20 --shadow-weights legacy|fixed  光深度图的重心坐标口径(G8.5 定档·G8.6 改缺省):\n\
+    \x20                        缺省 fixed(权重按顶点归位 ⇒ 阴影几何是对的)· legacy =\n\
+    \x20                        旧口径(权重被轮转 ⇒ 阴影大面积错乱)⇒ 只用来复现旧字节\n\
     \x20 --dump-envelope <路径>  把动态模式那次内核跑的信封(含判定记录)导出来(诊断用)\n\
      \x20 --state-every <N>     动态模式下每 N 步出一帧(缺省 1 = 每步一帧)\n\
      \x20 --orbit-deg <度>      相机绕 target 的水平环绕总角度(缺省 0 = 不环绕)\n\
@@ -4556,6 +7544,43 @@ fn meter_luminance(rgb: &[u8], mask: &[u16]) -> f64 {
     values.sort_by(|a, b| a.partial_cmp(b).unwrap_or(std::cmp::Ordering::Equal));
     let index = ((values.len() as f64) * 0.9).floor() as usize;
     values[index.min(values.len() - 1)]
+}
+
+/// ★ **G5:HDR 模式的测光**—— 量"线性值经**显示变换**之后"的亮度。
+///
+/// ★ 为什么这么量:自动曝光的语义是"画面亮不亮"⇒ 必须量**显示域**的值;
+///   但 HDR 帧里存的是线性值 ⇒ 先走一遍显示变换(色调映射 + 编码 + 量化)再量。
+/// ★ 与显示路径**同口径**(同样的色调映射、同样的 8bit 量化)⇒ 曝光决策一致。
+fn meter_luminance_linear(
+    fb: &Framebuffer,
+    params: &cprime_shade::ShadeParams,
+) -> f64 {
+    let lin = match fb.lin.as_ref() {
+        Some(lin) => lin,
+        None => return 0.0,
+    };
+    let mut display: Vec<u8> = Vec::with_capacity(lin.len() * 3);
+    for pixel in lin.iter() {
+        // ★ 走**同一份显示链**:钳位(PBR 档)→ 色调映射 → 编码 → 量化。
+        let clamped = if params.shading == cprime_shade::Shading::Pbr {
+            [
+                pixel[0].clamp(0.0, 1.0),
+                pixel[1].clamp(0.0, 1.0),
+                pixel[2].clamp(0.0, 1.0),
+            ]
+        } else {
+            *pixel
+        };
+        let mapped = cprime_shade::shade_tonemap(clamped, params);
+        let encoded = [
+            params.color_management.encode(mapped[0]),
+            params.color_management.encode(mapped[1]),
+            params.color_management.encode(mapped[2]),
+        ];
+        let bytes = cprime_shade::quantize_color(encoded);
+        display.extend_from_slice(&bytes);
+    }
+    meter_luminance(&display, &fb.mask)
 }
 
 /// 测**全图**的 90 分位(没有主体时的退路)。
@@ -4732,6 +7757,10 @@ fn run_with_args(args: Vec<String>) -> i32 {
     let mut ssao_samples: u32 = 0;
     // ★ **单弹射 GI**:`--gi-samples <N>`;0 = 关(缺省 ⇒ 旧行为逐字节不变)。
     let mut gi_samples: u32 = 0;
+    // ★ **多弹射路径追踪**(G2):`--pt-samples <N>`;0 = 关(缺省 ⇒ 旧行为逐字节不变)。
+    let mut pt_samples: u32 = 0;
+    // ★ **路径追踪的弹射数**(G2):`--pt-bounces <N>`(1…32;缺省 4)⇒ 1 = 单弹射(对照组)。
+    let mut pt_bounces: u32 = 4;
     // ★ **确定性抖动**(L3-a):`--jitter on` ⇒ PCF/GI 的采样表按**像素哈希**旋转
     //   (固定序列 ⇒ 仍可复现;**只在 free 模式生效** ⇒ 确定性模式逐字节不变)。
     let mut jitter_requested = false;
@@ -4744,9 +7773,71 @@ fn run_with_args(args: Vec<String>) -> i32 {
     // ★ **细分 + 平滑法线**(L4-b):`--tessellate <N>`(1 = 关,缺省;≤4);
     //   位置不动 ⇒ 剪影/掩码逐字节不变;棱边受光变圆润(Phong 型)。
     let mut tessellate_factor: u32 = 1;
+    // ★ **位移**(L4-c):`--displace <米>`;0 = 关(缺省 ⇒ 逐字节不变);
+    //   幅值超过像素投影尺寸的件剪影会变 ⇒ 全阶梯唯一允许掩码变化的档(出处双写)。
+    let mut displace_amount: f64 = 0.0;
+    // ★ **G3:贴图过滤**(`--tex-filter`):缺省 `bilinear`(各向同性 = 旧口径 ⇒ 逐字节不变);
+    //   `aniso` ⇒ 沿长轴多抽样(各向异性过滤)。
+    //   ★ 两个旋钮**与顺序无关**:先解析两个,最后合成 `tex_filter`。
+    let mut tex_filter_aniso = false;
+    // ★ **G5:帧体格式**(缺省 rgb8 ⇒ 证据轨逐字节不变)。
+    let mut frame_format: FrameFormat = FrameFormat::Rgb8;
+    // ★ **G3:各向异性抽样点数**(`--aniso-taps`):缺省 8(钳 1…16)。
+    let mut aniso_taps: usize = 8;
+    // ★ **G6:相机与镜头效果** —— 三个新旋钮组,**缺省全关** ⇒ 证据轨逐字节不变。
+    //   · **景深**(薄透镜):光圈半径 + 对焦距离 + 光圈多边形采样。
+    let mut dof_enabled = false;
+    //     光圈半径(米);`None` ⇒ 按**光圈数**从焦距算(缺省 f/2.8)。
+    let mut dof_aperture: Option<f64> = None;
+    //     光圈数 f/N(缺省 2.8)⇒ 光圈半径 = 焦距 /(2N)。
+    let mut dof_fnumber: f64 = 2.8;
+    //     对焦距离(米);`None` ⇒ **自动**(眼 → 目标点 的距离)。
+    let mut dof_focus: Option<f64> = None;
+    //     每像素的光圈采样数(缺省 16)。
+    let mut dof_samples: usize = 16;
+    //     光圈多边形的边数(0/1/2 = 圆;≥3 = 正 N 边形 ⇒ bokeh 是多边形)。
+    let mut dof_blades: usize = 0;
+    //   · **运动模糊**:两个状态之间按时间抖动的多子帧平均(确定性序列)。
+    let mut motion_blur_enabled = false;
+    //     子帧数(缺省 8)⇒ 也决定"至少渲几遍"。
+    let mut motion_blur_samples: usize = 8;
+    //     快门占比(缺省 1.0 = 整个状态间隔;0.5 = 间隔的后一半)。
+    let mut motion_blur_shutter: f64 = 1.0;
+    //   · **光晕**:线性域阈值提取 + 多尺度模糊。
+    let mut bloom_enabled = false;
+    //     线性域阈值(曝光后的线性辐亮度;缺省 0.75 = 色调映射的肩部 ⇒ 只有高光发光)。
+    let mut bloom_threshold: f64 = 0.75;
+    //     强度(缺省 0.15)⇒ 加回去的比例。
+    let mut bloom_intensity: f64 = 0.15;
+    //     多尺度层数(缺省 5)。
+    let mut bloom_levels: usize = 5;
+    //     每级的高斯半径(该级像素;缺省 2.0)。
+    let mut bloom_radius: f64 = 2.0;
+    // ★ **G7:AOV 输出**(`--aov normal,depth,albedo`)—— **新增输出**,不改画面。
+    //   缺省空 ⇒ 一个 AOV 文件都不写(证据轨的清单逐字节不变)。
+    let mut aov_channels: Vec<AovChannel> = Vec::new();
+    // ★ **G7:降噪**(`--denoise off|bilateral`)—— 缺省 off ⇒ 画面一个字节都不动。
+    let mut denoise_mode: cprime_denoise::DenoiseMode = cprime_denoise::DenoiseMode::Off;
+    //   窗口半径(像素;缺省 2;`0` ⇒ 恒等映射 ⇒ "同管线无滤波"的对照组口径)。
+    let mut denoise_radius: usize = 2;
+    //   三个高斯尺度(缺省见 `DenoiseParams::default`):
+    //   · 颜色项(对数亮度比)· 法线项(1 − n·n)· 深度项(相对深度差)。
+    let mut denoise_sigma_color: Option<f64> = None;
+    let mut denoise_sigma_normal: Option<f64> = None;
+    let mut denoise_sigma_depth: Option<f64> = None;
+    // ★ **G7:自适应采样**(`--adaptive-samples N`)—— 0 = 关(缺省 ⇒ 均匀采样)。
+    //   N = 每个像素的**样本上限**(= 均匀采样时的遍数 ⇒ 两者可直接比)。
+    let mut adaptive_samples: u32 = 0;
+    //   每个像素的样本下限(缺省 4)。
+    let mut adaptive_min: u32 = 4;
+    //   探测遍数(用来估方差;缺省 8)。
+    let mut adaptive_probe: u32 = 8;
     // ★ **预设档**:`--preset quality` 一键给出"好看的图"(Lambert + ACES + 2×SSAA + SSAO + 阴影 + 棱柱几何)。
     //   缺省 `legacy` ⇒ 旧行为逐字节不变。
     let mut preset_quality = false;
+    // ★ **展示轨预设**(L5):`--preset cinematic` ⇒ 全部画质能力 + free 模式声明;
+    //   证据轨(quality)**一字不动**(13l 基准安全);位移不进预设(改掩码 ⇒ 显式旋钮)。
+    let mut preset_cinematic = false;
     // ★ 光强配平:直接光与环境光的比例(观感参数;缺省 1.0 ⇒ 旧行为不变)。
     let mut light_intensity = 1.0_f64;
     // ★ **色彩管理**:`--color-management srgb` ⇒ 光照数学在**线性**空间做(缺省 off ⇒ 旧行为逐字节不变)。
@@ -4757,10 +7848,31 @@ fn run_with_args(args: Vec<String>) -> i32 {
     // ★ **BRDF 能量拆分**(`--brdf-energy split` ⇒ 漫反射按 (1−E_o)(1−E_i) 缩 +
     //   镜面一阶多重散射补偿;缺省 legacy ⇒ 旧行为逐字节不变)。
     let mut brdf_energy = cprime_shade::BrdfEnergy::Legacy;
+    // ★ **G4:体积吸收**(均质介质的 σ_a,单位 1/m;缺省全 0 ⇒ 关 ⇒ 逐字节不变)。
+    let mut volume_absorption = [0.0_f64; 3];
+    // ★ **G4:路径追踪的镜面弹射**(缺省关 ⇒ 与 G2 的 PT 逐字节相同)。
+    let mut pt_specular = false;
     // ★ **渲染模式**:`deterministic`(固定采样 + 有序归约 ⇒ 逐字节可复现)/ `free`
     //   (允许非确定性的采样与归约)。★ 目前 `free` 与 `deterministic` **渲出来相同**
     //   —— 它是**承诺的边界**,不是行为开关;等采样随机化进来时它才有区别。
+    // ★ **G1 新增 `statistical`**:帧内**多线程**(按行带分片)+ 如实声明"统计量相同"。
+    //   `deterministic` / `free` 一律**单线程** ⇒ 证据轨逐字节不变。
     let mut render_mode = String::from("deterministic");
+    // ★ **线程数**(G1):0 = 自动(本机可用并行度);**只在 statistical 模式生效**。
+    let mut threads_requested: usize = 0;
+    // ★ **G6.5:累积遍的并行度** —— 0 = 自动(本机可用并行度)。
+    //   ★ **只影响"离线累积"的遍间并行**(free 模式);**不改帧内并行度**(那是 `--threads` 的事)
+    //   ⇒ 两个旋钮各管各的,互不干扰。
+    let mut accumulate_threads_requested: usize = 0;
+    // ★ **G7:流式累加的内存窗口**(几遍一次)—— 峰值内存 = 窗口 × 一遍的帧体
+    //   ⇒ **与遍数无关、也与线程数无关**;并行度上限 = 窗口大小(内存与并行度在这里耦合)。
+    let mut accumulate_window: usize = 16;
+    // ★ **G6.6:free 模式的帧内行带并行度** —— 0 = **关**(缺省;free 模式保持单线程)· N = N 线程。
+    //   ★ **只影响 free 模式**;`deterministic` **恒单线程**(即使显式给了也不生效 · 不写出处)。
+    let mut frame_threads_requested: usize = 0;
+    // ★ **GI 加速结构**(G1):缺省 `bvh`(SAH 空间加速结构);`linear` = 线性扫(基准/回归护栏)。
+    //   两条路径**逐位一致**(对拍机检守着)⇒ 缺省即不变在**字节口径**上成立。
+    let mut gi_accel_bvh = true;
     let mut env_intensity = 1.0_f64;
     // ★ **自动曝光**:按环境贴图的平均亮度反推曝光倍数 ⇒ 真 HDRI 接进来就能用。
     let mut auto_exposure = false;
@@ -4793,6 +7905,10 @@ fn run_with_args(args: Vec<String>) -> i32 {
     let mut ssaa: u32 = 1;
     let mask_rule = MaskRule::NearestDepth;
     // ★ 阴影线的旋钮(SP-56):`--shadow` 缺省 **off** ⇒ 旧行为逐字节不变。
+    // ★★ **G8.5 定档 · G8.6 改缺省**:光深度图的重心坐标口径 —— 缺省 **`fixed`**
+    //   (权重按顶点归位 ⇒ 阴影的几何是对的);`legacy` = 旧口径(权重被轮转 ⇒ 阴影大面积错乱)
+    //   ⇒ **保留**为"复现旧字节"的档(显式 `--shadow-weights legacy` 仍可用)。
+    let mut shadow_weights = cprime_light::ShadowWeights::default();
     let mut key_light_dir: Option<[f64; 3]> = None;
     let mut key_light_intensity: Option<f64> = None;
     // ★ **面积光**(L2 软阴影):角直径(度)与方向采样数;缺省 0/1 = 点光(旧行为)。
@@ -4977,8 +8093,11 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 Ok(v) => match v.as_str() {
                     "legacy" => preset_quality = false,
                     "quality" => preset_quality = true,
+                    "cinematic" => preset_cinematic = true,
                     other => {
-                        eprintln!("用法错:--preset 只认识 legacy / quality(得到 {other:?})");
+                        eprintln!(
+                            "用法错:--preset 只认识 legacy / quality / cinematic(得到 {other:?})"
+                        );
                         return 2;
                     }
                 },
@@ -5013,6 +8132,32 @@ fn run_with_args(args: Vec<String>) -> i32 {
                     return 2;
                 }
             },
+            "--pt-samples" => match value() {
+                Ok(v) => match v.parse::<u32>() {
+                    Ok(number) if number <= 256 => pt_samples = number,
+                    _ => {
+                        eprintln!("用法错:--pt-samples 要是一个 0…256 的整数(0 = 关)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--pt-bounces" => match value() {
+                Ok(v) => match v.parse::<u32>() {
+                    Ok(number) if (1..=32).contains(&number) => pt_bounces = number,
+                    _ => {
+                        eprintln!("用法错:--pt-bounces 要是一个 1…32 的整数(1 = 单弹射)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
             "--jitter" => match value() {
                 Ok(v) => match v.as_str() {
                     "on" | "off" => jitter_requested = v == "on",
@@ -5028,9 +8173,11 @@ fn run_with_args(args: Vec<String>) -> i32 {
             },
             "--accumulate" => match value() {
                 Ok(v) => match v.parse::<u32>() {
-                    Ok(number) if (1..=64).contains(&number) => accumulate = number,
+                    // ★ **G7**:上限从 64 提到 1024 —— 高样本**参照图**(降噪的对照)要渲上百遍;
+                    //   旧取值(≤ 64)的语义**一个字都没动**。
+                    Ok(number) if (1..=1024).contains(&number) => accumulate = number,
                     _ => {
-                        eprintln!("用法错:--accumulate 要是一个 1…64 的整数(1 = 关)");
+                        eprintln!("用法错:--accumulate 要是一个 1…1024 的整数(1 = 关)");
                         return 2;
                     }
                 },
@@ -5039,11 +8186,354 @@ fn run_with_args(args: Vec<String>) -> i32 {
                     return 2;
                 }
             },
+            // ★ **G7:AOV 输出**(`--aov normal,depth,albedo`)——
+            //   **新增输出**,不改画面、不动掩码;缺省空 ⇒ 一个 AOV 文件都不写。
+            "--aov" => match value() {
+                Ok(v) => {
+                    let mut channels: Vec<AovChannel> = Vec::new();
+                    for item in v.split(',') {
+                        let item = item.trim();
+                        if item.is_empty() {
+                            continue;
+                        }
+                        match AovChannel::parse(item) {
+                            Some(channel) => {
+                                if !channels.contains(&channel) {
+                                    channels.push(channel);
+                                }
+                            }
+                            None => {
+                                eprintln!(
+                                    "用法错:--aov 只认识 normal / depth / albedo(得到 {item:?})"
+                                );
+                                return 2;
+                            }
+                        }
+                    }
+                    if channels.is_empty() {
+                        eprintln!("用法错:--aov 至少要给一个通道(normal / depth / albedo)");
+                        return 2;
+                    }
+                    aov_channels = channels;
+                }
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            // ★ **G7:降噪**(`--denoise off|bilateral`)—— 缺省 off ⇒ 画面一个字节都不动。
+            "--denoise" => match value() {
+                Ok(v) => match cprime_denoise::DenoiseMode::parse(&v) {
+                    Some(mode) => denoise_mode = mode,
+                    None => {
+                        eprintln!("用法错:--denoise 只认识 off / bilateral(得到 {v:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            // ★ **G7:降噪的窗口半径**(像素;`0` ⇒ 恒等映射 ⇒ "同管线无滤波"的对照组口径)。
+            "--denoise-radius" => match value().and_then(|v| v.parse::<usize>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 16 => denoise_radius = v,
+                _ => {
+                    eprintln!("用法错:--denoise-radius 要是一个 0…16 的整数(0 = 恒等映射)");
+                    return 2;
+                }
+            },
+            // ★ **G7:降噪的三个高斯尺度**(观感旋钮;缺省见模块文档)。
+            "--denoise-sigma-color" => match value().and_then(|v| v.parse::<f64>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v > 0.0 && v <= 8.0 => denoise_sigma_color = Some(v),
+                _ => {
+                    eprintln!("用法错:--denoise-sigma-color 要是一个 0…8 的数(>0)");
+                    return 2;
+                }
+            },
+            "--denoise-sigma-normal" => match value().and_then(|v| v.parse::<f64>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v > 0.0 && v <= 1.0 => denoise_sigma_normal = Some(v),
+                _ => {
+                    eprintln!("用法错:--denoise-sigma-normal 要是一个 0…1 的数(>0)");
+                    return 2;
+                }
+            },
+            "--denoise-sigma-depth" => match value().and_then(|v| v.parse::<f64>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v > 0.0 && v <= 1.0 => denoise_sigma_depth = Some(v),
+                _ => {
+                    eprintln!("用法错:--denoise-sigma-depth 要是一个 0…1 的数(>0)");
+                    return 2;
+                }
+            },
+            // ★ **G7:自适应采样**(`--adaptive-samples N`)—— N = 每像素样本上限(= 均匀遍数)。
+            "--adaptive-samples" => match value().and_then(|v| v.parse::<u32>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 1024 => adaptive_samples = v,
+                _ => {
+                    eprintln!("用法错:--adaptive-samples 要是一个 0…1024 的整数(0 = 关)");
+                    return 2;
+                }
+            },
+            // ★ **G7:自适应采样的每像素样本下限**。
+            "--adaptive-min" => match value().and_then(|v| v.parse::<u32>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 1024 => adaptive_min = v,
+                _ => {
+                    eprintln!("用法错:--adaptive-min 要是一个 0…1024 的整数");
+                    return 2;
+                }
+            },
+            // ★ **G7:自适应采样的探测遍数**(用来估方差的那几遍)。
+            "--adaptive-probe" => match value().and_then(|v| v.parse::<u32>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 1024 => adaptive_probe = v,
+                _ => {
+                    eprintln!("用法错:--adaptive-probe 要是一个 0…1024 的整数");
+                    return 2;
+                }
+            },
             "--lod" => match value() {
                 Ok(v) => match v.as_str() {
                     "off" | "auto" => lod_auto = v == "auto",
                     other => {
                         eprintln!("用法错:--lod 只认识 off / auto(得到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--displace" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if (0.0..=0.05).contains(&number) => displace_amount = number,
+                    _ => {
+                        eprintln!("用法错:--displace 要是一个 0…0.05 的数(米;0 = 关)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            // ★ **G3:贴图过滤**(`--tex-filter bilinear|aniso`;缺省 bilinear ⇒ 旧口径)。
+            //   `aniso` ⇒ 沿长轴多抽样(各向异性);只对**有 UV 的面**有意义。
+            // ★ **G5:帧体格式**(缺省 rgb8 ⇒ 证据轨不变)。
+            "--frame-format" => match value() {
+                Ok(v) => match FrameFormat::parse(&v) {
+                    Some(format) => frame_format = format,
+                    None => {
+                        eprintln!("用法错:--frame-format 只能是 rgb8 | exr(收到 {v:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            // ★ **G6:相机与镜头效果**(缺省全关 ⇒ 证据轨逐字节不变)。
+            "--dof" => match value() {
+                Ok(v) => match v.as_str() {
+                    "on" | "off" => dof_enabled = v == "on",
+                    other => {
+                        eprintln!("用法错:--dof 只认识 on / off(得到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--dof-aperture" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if (0.0..=1.0).contains(&number) => dof_aperture = Some(number),
+                    _ => {
+                        eprintln!("用法错:--dof-aperture 要是一个 0…1 的数(米;0 = 关)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--dof-fnumber" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if number >= 0.1 && number <= 64.0 => dof_fnumber = number,
+                    _ => {
+                        eprintln!("用法错:--dof-fnumber 要是一个 0.1…64 的数(f/N)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--dof-focus" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if number > 0.0 => dof_focus = Some(number),
+                    _ => {
+                        eprintln!("用法错:--dof-focus 要是一个 > 0 的数(米)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--dof-samples" => match value() {
+                Ok(v) => match v.parse::<usize>() {
+                    Ok(number) if (1..=64).contains(&number) => dof_samples = number,
+                    _ => {
+                        eprintln!("用法错:--dof-samples 要是一个 1…64 的整数");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--dof-blades" => match value() {
+                Ok(v) => match v.parse::<usize>() {
+                    Ok(number) if number <= 16 => dof_blades = number,
+                    _ => {
+                        eprintln!("用法错:--dof-blades 要是一个 0…16 的整数(0 = 圆)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--motion-blur" => match value() {
+                Ok(v) => match v.as_str() {
+                    "on" | "off" => motion_blur_enabled = v == "on",
+                    other => {
+                        eprintln!("用法错:--motion-blur 只认识 on / off(得到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--motion-blur-samples" => match value() {
+                Ok(v) => match v.parse::<usize>() {
+                    Ok(number) if (1..=64).contains(&number) => motion_blur_samples = number,
+                    _ => {
+                        eprintln!("用法错:--motion-blur-samples 要是一个 1…64 的整数");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--motion-blur-shutter" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if (0.0..=1.0).contains(&number) => motion_blur_shutter = number,
+                    _ => {
+                        eprintln!("用法错:--motion-blur-shutter 要是一个 0…1 的数(快门占比)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--bloom" => match value() {
+                Ok(v) => match v.as_str() {
+                    "on" | "off" => bloom_enabled = v == "on",
+                    other => {
+                        eprintln!("用法错:--bloom 只认识 on / off(得到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--bloom-threshold" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if number >= 0.0 => bloom_threshold = number,
+                    _ => {
+                        eprintln!("用法错:--bloom-threshold 要是一个 ≥ 0 的数(线性域辐亮度)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--bloom-intensity" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if (0.0..=4.0).contains(&number) => bloom_intensity = number,
+                    _ => {
+                        eprintln!("用法错:--bloom-intensity 要是一个 0…4 的数");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--bloom-levels" => match value() {
+                Ok(v) => match v.parse::<usize>() {
+                    Ok(number) if (1..=8).contains(&number) => bloom_levels = number,
+                    _ => {
+                        eprintln!("用法错:--bloom-levels 要是一个 1…8 的整数");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--bloom-radius" => match value() {
+                Ok(v) => match v.parse::<f64>() {
+                    Ok(number) if (0.1..=16.0).contains(&number) => bloom_radius = number,
+                    _ => {
+                        eprintln!("用法错:--bloom-radius 要是一个 0.1…16 的数(该级像素)");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--tex-filter" => match value() {
+                Ok(v) => match v.as_str() {
+                    "bilinear" => tex_filter_aniso = false,
+                    "aniso" => tex_filter_aniso = true,
+                    other => {
+                        eprintln!("用法错:--tex-filter 只能是 bilinear | aniso(收到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            // ★ **G3:各向异性抽样点数**(`--aniso-taps 1…16`;缺省 8)。
+            "--aniso-taps" => match value() {
+                Ok(v) => match v.parse::<usize>() {
+                    Ok(number) if (1..=16).contains(&number) => aniso_taps = number,
+                    _ => {
+                        eprintln!("用法错:--aniso-taps 要是一个 1…16 的整数");
                         return 2;
                     }
                 },
@@ -5161,7 +8651,7 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 Ok(v) => match cprime_shade::ToneMap::parse(&v) {
                     Some(item) => tone_map = item,
                     None => {
-                        eprintln!("用法错:--tonemap 只认识 none / aces");
+                        eprintln!("用法错:--tonemap 只认识 none / aces / aces-og");
                         return 2;
                     }
                 },
@@ -5325,6 +8815,47 @@ fn run_with_args(args: Vec<String>) -> i32 {
                     return 2;
                 }
             },
+            "--pt-specular" => match value() {
+                Ok(v) => match v.as_str() {
+                    "on" | "off" => pt_specular = v == "on",
+                    other => {
+                        eprintln!("用法错:--pt-specular 只认识 on / off(得到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--volume-absorption" => match value() {
+                Ok(v) => {
+                    let parts: Vec<&str> = v.split(',').collect();
+                    if parts.len() != 3 {
+                        eprintln!("用法错:--volume-absorption 要三个数(RGB,每米)");
+                        return 2;
+                    }
+                    let mut sigma = [0.0_f64; 3];
+                    for (index, item) in parts.iter().enumerate() {
+                        match item.trim().parse::<f64>() {
+                            Ok(number) if number.is_finite() && number >= 0.0 => {
+                                sigma[index] = number
+                            }
+                            _ => {
+                                eprintln!(
+                                    "用法错:--volume-absorption 的每个分量必须是一个 ≥ 0 的数(每米)"
+                                );
+                                return 2;
+                            }
+                        }
+                    }
+                    volume_absorption = sigma;
+                }
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
             "--brdf-energy" => match value() {
                 Ok(v) => match cprime_shade::BrdfEnergy::parse(&v) {
                     Some(mode) => brdf_energy = mode,
@@ -5340,9 +8871,60 @@ fn run_with_args(args: Vec<String>) -> i32 {
             },
             "--mode" => match value() {
                 Ok(v) => match v.as_str() {
-                    "deterministic" | "free" => render_mode = v.to_string(),
+                    "deterministic" | "free" | "statistical" => render_mode = v.to_string(),
                     other => {
-                        eprintln!("用法错:--mode 只认识 deterministic / free(得到 {other:?})");
+                        eprintln!("用法错:--mode 只认识 deterministic / statistical / free(得到 {other:?})");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            // ★ **线程数**(G1):0 = 自动;**只在 statistical 模式生效**(别的模式一律单线程)。
+            "--threads" => match value().and_then(|v| v.parse::<usize>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 256 => threads_requested = v,
+                _ => {
+                    eprintln!("用法错:--threads 要是一个 0…256 的整数(0 = 自动)");
+                    return 2;
+                }
+            },
+            // ★ **G6.5:累积遍的并行度**(离线累积的遍间并行)。
+            //   ★ 各遍彼此独立 ⇒ 可并行;**求和顺序按遍号定序** ⇒ 结果与线程数无关。
+            //   ★ 与 `--threads`(帧内并行)是两件事:各管各的。
+            "--accumulate-threads" => match value().and_then(|v| v.parse::<usize>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 256 => accumulate_threads_requested = v,
+                _ => {
+                    eprintln!("用法错:--accumulate-threads 要是一个 0…256 的整数(0 = 自动)");
+                    return 2;
+                }
+            },
+            // ★ **G7:流式累加的内存窗口**(几遍一次)。
+            "--accumulate-window" => match value().and_then(|v| v.parse::<usize>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 256 => accumulate_window = v,
+                _ => {
+                    eprintln!("用法错:--accumulate-window 要是一个 1…256 的整数");
+                    return 2;
+                }
+            },
+            // ★ **G6.6:free 模式的帧内行带并行度**(G1 的 `band_bounds` 那套)。
+            //   ★ 0 = **关**(缺省 ⇒ free 模式与今天逐字节相同)· N = N 线程。
+            //   ★ **只影响 free 模式**;`deterministic` **恒单线程**(显式给了也不生效 · 不写出处)。
+            "--frame-threads" => match value().and_then(|v| v.parse::<usize>().map_err(|_| "解析失败".to_string())) {
+                Ok(v) if v <= 256 => frame_threads_requested = v,
+                _ => {
+                    eprintln!("用法错:--frame-threads 要是一个 0…256 的整数(0 = 关)");
+                    return 2;
+                }
+            },
+            // ★ **GI 加速结构**(G1):bvh(缺省)或 linear(基准路径)。
+            "--gi-accel" => match value() {
+                Ok(v) => match v.as_str() {
+                    "bvh" => gi_accel_bvh = true,
+                    "linear" => gi_accel_bvh = false,
+                    other => {
+                        eprintln!("用法错:--gi-accel 只认识 bvh / linear(得到 {other:?})");
                         return 2;
                     }
                 },
@@ -5356,6 +8938,19 @@ fn run_with_args(args: Vec<String>) -> i32 {
                     Ok(number) if (0.0..=1.0).contains(&number) => shadow_floor = number,
                     _ => {
                         eprintln!("用法错:--shadow-floor 要是一个 0…1 的数");
+                        return 2;
+                    }
+                },
+                Err(err) => {
+                    eprintln!("用法错:{err}");
+                    return 2;
+                }
+            },
+            "--shadow-weights" => match value() {
+                Ok(v) => match cprime_light::ShadowWeights::parse(&v) {
+                    Some(mode) => shadow_weights = mode,
+                    None => {
+                        eprintln!("用法错:--shadow-weights 只认识 legacy / fixed(不认识:{v})");
                         return 2;
                     }
                 },
@@ -5432,7 +9027,61 @@ fn run_with_args(args: Vec<String>) -> i32 {
         eprintln!("用法错:--frames 至少要 1");
         return 2;
     }
+    // ★ **G3:合成贴图过滤设置**(`--tex-filter` 与 `--aniso-taps` **与顺序无关**)。
+    let tex_filter: TexFilter = if tex_filter_aniso {
+        TexFilter::aniso(aniso_taps)
+    } else {
+        TexFilter::BILINEAR
+    };
+    // ★ **G1:帧内并行度**—— **只在 `statistical` 模式开**;别的模式一律 1(单线程)。
+    //   ⇒ 证据轨(`--preset quality`,缺省 deterministic)**逐字节不变**。
+    //   ⇒ `--threads` 在别的模式下**被忽略**(不写出处:声明了反而撒谎)。
+    // ★ **G6.6:free 模式也开帧内行带并行** —— 用**新旋钮 `--frame-threads`**:
+    //   ★ **缺省 0 = 关** ⇒ free 模式的**默认行为与今天完全一样**(单线程 ·
+    //     帧清单里也不会多出 "parallel" 那一条)⇒ **缺省即不变**。
+    //   ★ `--threads` 的语义**一个字都没动**(它仍然只管 statistical)⇒ 两个旋钮各管各的。
+    let frame_threads: usize = if render_mode == "statistical" {
+        cprime_parallel::resolve_threads(threads_requested)
+    } else if render_mode == "free" && frame_threads_requested > 0 {
+        // ★ **只在 free 模式生效**;`deterministic` **恒单线程**(逐字节可复现的纪律不动)。
+        cprime_parallel::resolve_threads(frame_threads_requested)
+    } else {
+        1
+    };
     // ★ **预设档**在所有旋钮解析**之后**统一应用(显式给的旋钮优先)。
+    if preset_cinematic {
+        // ★ 展示轨 = 质量档**全量** + L1–L4 画质能力 + 离线累积;free 模式如实声明。
+        preset_quality = true;
+        // L1:能量拆分 BRDF(缺省 legacy ⇒ 显式打开)。
+        brdf_energy = cprime_shade::BrdfEnergy::Split;
+        // L4-a/b:LOD 选档 + 平滑法线(几何零改动 ⇒ 掩码不变)。
+        lod_auto = true;
+        tessellate_factor = 2;
+        // L2:软阴影 + 单弹射 GI。
+        key_light_angle.get_or_insert(12.0);
+        key_light_samples = Some(5);
+        gi_samples = 4;
+        // L3:确定性抖动 + 离线累积(**需要 free 模式** ⇒ 本预设就是 free)。
+        jitter_requested = true;
+        accumulate = 8;
+        render_mode = "free".to_string();
+        // ★ **G6:相机与镜头效果**(展示轨才开;证据轨 quality **一个字都不动**)。
+        //   · 景深:薄透镜(光圈多边形采样);对焦距离缺省 = 眼 → 目标点。
+        //   · 光晕:线性域阈值 + 多尺度模糊。
+        //   · 运动模糊:两个状态之间按时间抖动的多子帧平均(缺省关 ⇒ 静态场景无变化)。
+        dof_enabled = true;
+        // ★ **展示轨的光圈半径**:12 mm(≈ f/0.5)—— ★ **这是尺度问题,不是"随便拍一个"**:
+        //   这台机器是 **12 mm 镜头 / 2.2 µm 像素 / 4.8 m 工作距离 / 景深跨度 0.38 m**
+        //   ⇒ 物理正确的 f/2.8 的弥散圆只有 **0.3 px**(几乎不可见)⇒ 展示轨要用大光圈
+        //   才看得出 bokeh。**出处里会如实写这个光圈半径与它的等效 f 数。**
+        dof_aperture.get_or_insert(0.012);
+        bloom_enabled = true;
+        bloom_intensity = 0.4;
+        motion_blur_enabled = true;
+        eprintln!(
+            "预设档 cinematic:展示轨(quality 全量 + 能量拆分 + LOD + 平滑法线 + 软阴影 + GI + 抖动累积 8 遍 + 景深/光晕/运动模糊;free 模式 · 位移不进预设 ⇒ 掩码口径与证据轨一致)"
+        );
+    }
     if preset_quality {
         // ★ PBR 档:才有工艺表(metallic/roughness)、环境贴图(IBL)、色彩源(漆色/本色)这些
         //   **真正用得上**的地方 ⇒ "质量档"就该是最终形态,不是中间档。
@@ -5458,6 +9107,84 @@ fn run_with_args(args: Vec<String>) -> i32 {
         texture_kind = "auto".to_string();
         eprintln!(
             "预设档 quality:PBR + ACES + 2×SSAA + SSAO(8) + 阴影 + 棱柱几何 + 程序化图案 + 细节贴图 + 环境贴图"
+        );
+    }
+
+    // ★ **G5:帧体格式** —— `exr` ⇒ 线性 HDR 帧体(内部全程线性 · 不 encode)。
+    //   缺省 `rgb8` ⇒ 证据轨的一切**一个字节都不动**。
+    let hdr_frame = frame_format == FrameFormat::Exr;
+    // ★ **G6:线性缓冲的分配条件** —— HDR 帧体要用它;**光晕也要用**
+    //   (阈值必须在线性域取 ⇒ 必须有"曝光后的线性辐亮度")⇒ 8bit 帧体 + 光晕
+    //   ⇒ 也分配线性缓冲(它只是"光晕的源",不落盘)。
+    let linear_buffer = hdr_frame || bloom_enabled;
+    // ★ **G7:降噪开关** —— 降噪器吃**全精度的线性缓冲** ⇒ 开了降噪就必须有线性缓冲。
+    let denoise_active = denoise_mode != cprime_denoise::DenoiseMode::Off;
+    let linear_buffer = linear_buffer || denoise_active;
+    // ★ **G7:线性为准** —— 降噪路径里,线性缓冲是画面的**权威表示**
+    //   (阴影 / 景深 / PT 都落在线性域 ⇒ 最后由线性重编码出显示字节)。
+    let linear_authoritative = denoise_active;
+    // ★ **G7:基色缓冲**(AOV 的 albedo 通道)—— 只在要写 AOV 时分配。
+    let capture_albedo = aov_channels.contains(&AovChannel::Albedo);
+    // ★ **G7:模式的纪律** —— 降噪与自适应采样**只进展示轨 / statistical 路径**;
+    //   `deterministic` 一律**拒绝**(不是"忽略":忽略了就是在撒谎 ⇒ 声明会失真)。
+    if render_mode == "deterministic" && (denoise_active || adaptive_samples > 0) {
+        eprintln!(
+            "用法错:降噪(--denoise)与自适应采样(--adaptive-samples)只在 free / statistical 模式生效;\
+             deterministic 模式保持单线程逐字节 ⇒ 这两个旋钮在这里一律拒绝"
+        );
+        return 2;
+    }
+    // ★ 自适应采样需要**多遍 + 逐遍换抖动**(free 模式才有)⇒ 别的模式没有意义。
+    if adaptive_samples > 0 && render_mode != "free" {
+        eprintln!(
+            "用法错:--adaptive-samples 只在 free 模式生效(它靠逐遍换抖动的多遍采样;\
+             statistical 模式目前不开抖动 ⇒ 没有可分配的方差)"
+        );
+        return 2;
+    }
+    // ★ **G6.5:累积遍的并行度** —— 只在 **free** 模式开(离线累积的唯一入口就是 free)。
+    //   ★ `deterministic` 一律 1 ⇒ 证据轨**单线程**(逐字节可复现的纪律不动);
+    //   ★ `statistical` 也一律 1 —— 那一档的并行是**帧内**并行(G1 的口径)⇒ 本轮不动它。
+    //   ★ 放在预设档之后 ⇒ cinematic 预设(把 render_mode 设成 free)也能吃到并行。
+    let accumulate_threads: usize = if render_mode == "free" {
+        cprime_parallel::resolve_threads(accumulate_threads_requested)
+    } else {
+        1
+    };
+    // ★ **G6.5:故障注入**(只给机检的**负向测试**用;**不是用户旋钮**、不写出处)。
+    //   `CPRIME_FAULT_ACCUMULATE_ORDER=completion` ⇒ 累积的求和改成"**完成顺序**"(非遍号)
+    //   ⇒ 用来证明"求和顺序错了 ⇒ 结果真的会变 ⇒ 判据抓得住"(不然这条判据是空转的)。
+    let fault_completion_order = std::env::var("CPRIME_FAULT_ACCUMULATE_ORDER")
+        .map(|value| value.trim() == "completion")
+        .unwrap_or(false);
+    // ★ **G6.6:故障注入**(只给机检的**负向测试**用;**不是用户旋钮**、不写出处)。
+    //   `CPRIME_FAULT_REUSE_BASE_STATE=1` ⇒ 强制"**永远复用基准状态**"
+    //   (= G6.5 记录的旧行为:自己跟自己比 ⇒ 恒真 ⇒ 子帧从不重建阴影/PT 场景)
+    //   ⇒ 用来当"**坏样本**":证明"重建阴影/PT 场景"这条判据**抓得住**"没重建"这种回归。
+    let fault_reuse_base_state = std::env::var("CPRIME_FAULT_REUSE_BASE_STATE")
+        .map(|value| value.trim() == "1")
+        .unwrap_or(false);
+    if fault_reuse_base_state {
+        eprintln!(
+            "⚠ **故障注入**:场景状态**永远复用基准**(子帧不重建阴影/PT 场景)—— 这是机检的负向测试用的,不是正常路径"
+        );
+    }
+    if fault_completion_order {
+        eprintln!(
+            "⚠ **故障注入**:累积的求和顺序被改成\"完成顺序\"(非遍号)—— 这是机检的负向测试用的,不是正常路径"
+        );
+    }
+    if hdr_frame {
+        eprintln!("帧体格式:exr(线性 HDR · half float · 不做 sRGB 编码)");
+    }
+
+    // ★ **G5:展示轨的色调映射换成新管线**(ACEScg RRT+ODT 拟合)。
+    //   —— **证据轨不动**(`--preset quality` 仍然是 Narkowicz 的 `aces` ⇒ 逐字节不变)。
+    //   —— 放在 `quality` 块**之后**:quality 块会设 `tone_map = Aces`,展示轨要覆盖它。
+    if preset_cinematic {
+        tone_map = cprime_shade::ToneMap::AcesOg;
+        eprintln!(
+            "预设档 cinematic:色调映射 = ACEScg RRT+ODT 拟合(aces-og;证据轨仍是旧的 aces ⇒ 逐字节不变)"
         );
     }
 
@@ -5650,6 +9377,8 @@ fn run_with_args(args: Vec<String>) -> i32 {
         fill_dir,
         fill_weight,
         brdf_energy,
+        // ★ **G4:体积吸收**(缺省全 0 ⇒ 关 ⇒ 逐字节不变)。
+        volume_absorption,
     };
 
     //   ⇒ 默认**一盏灯、两个用途**(明暗与遮挡同源)⇒ 不会出现"两个光语义打架"。
@@ -5682,6 +9411,9 @@ fn run_with_args(args: Vec<String>) -> i32 {
         }
         // ★ `--shadow` 缺省 **off** ⇒ 旧行为逐字节不变(声明了但没开 ⇒ 要写进出处,不许沉默)。
         light.shadow = shadow_enabled;
+        // ★★ **G8.5 定档 · G8.6 改缺省**:光深度图的重心坐标口径(缺省 `fixed` = 正确的;
+        //   `legacy` 只用来复现旧字节)。
+        light.weights = shadow_weights;
         // ★ 偏置下限保护:正交阴影图的常规做法 —— 偏置至少 1.5 个纹素
         //   (否则斜面上的纹素量化会让面**自己挡自己** ⇒ 阴影痤疮)。
         let texel = 2.0 * light.ortho_scale / light.resolution as f64;
@@ -5847,14 +9579,19 @@ fn run_with_args(args: Vec<String>) -> i32 {
             .collect();
         files.sort();
         for file in &files {
-            let (id, triangles, normals, vertex_normals, lods) = match read_mesh_asset_with_lods(file)
-            {
+            let asset = match read_mesh_asset_full(file) {
                 Ok(result) => result,
                 Err(err) => {
                     eprintln!("⛔ 几何资产读不了:{err}");
                     return 1;
                 }
             };
+            let id = asset.id.clone();
+            let triangles = asset.triangles.clone();
+            let normals = asset.normals.clone();
+            let vertex_normals = asset.vertex_normals.clone();
+            let uvs = asset.uvs.clone();
+            let lods = asset.lods.clone();
             // 资产的文件名 = 装配件 id(约定:`<part_id>.mesh.json`)。
             let part_id = file
                 .file_name()
@@ -5868,6 +9605,8 @@ fn run_with_args(args: Vec<String>) -> i32 {
                     part.mesh = Some(triangles.clone());
                     part.mesh_normals = Some(normals.clone());
                     part.mesh_vertex_normals = Some(vertex_normals.clone());
+                    // ★ **UV**(G3):资产给了 ⇒ 细节贴图按插值 UV 采样(真 UV 映射)。
+                    part.mesh_uvs = uvs.clone();
                     part.mesh_lods = if lods.is_empty() {
                         None
                     } else {
@@ -6287,6 +10026,8 @@ fn run_with_args(args: Vec<String>) -> i32 {
         return 1;
     }
     let mut frame_metas: Vec<FrameMeta> = Vec::new();
+    // ★ **G7:逐像素统计量 + 样本预算的摘要**(每一帧一份;写进出处)。
+    let mut g7_stats = G7Stats::default();
     // 每帧每件的可见像素数(⇒ manifest 的 visible_pixels / visible_pixels_by_frame)。
     let mut visible_counts: Vec<Vec<usize>> = Vec::new();
     let mut previous_hidden: Vec<String> = Vec::new();
@@ -6333,6 +10074,8 @@ fn run_with_args(args: Vec<String>) -> i32 {
         _ => (0..all_frame_count).collect(),
     };
     let frame_count: i64 = selected.len() as i64;
+    // ★ **G2**:本帧用到的**发光体个数**(写进出处;缺省 0 ⇒ 一个字都不写)。
+    let mut pt_emitter_count: usize = 0;
     for (output_index, frame) in selected.iter().enumerate() {
         let frame = *frame;
         // ★ 帧的步号/时间戳**先算出来**(脏污场按步号取;交接面模式取自交接面,
@@ -6368,10 +10111,14 @@ fn run_with_args(args: Vec<String>) -> i32 {
         let height = frame_height as usize;
         // ★ 环绕:第 i 帧的方位角 = 起始方位角 + D·i/(F−1) 度;**每帧重建 basis**。
         //   缺省 ⇒ 直接用同一个 basis ⇒ 逐字节不变。
-        let frame_basis: Basis = if orbit_active {
+        // ★ **G6**:抽成"按帧号求外参"的闭包 —— 运动模糊要**上一帧的外参**做插值。
+        let orbit_extrinsic_at = |index: usize| -> Option<Extrinsic> {
+            if !orbit_active {
+                return None;
+            }
             let frames_total = selected.len() as f64;
             let t = if frames_total > 1.0 {
-                output_index as f64 / (frames_total - 1.0)
+                index as f64 / (frames_total - 1.0)
             } else {
                 0.0
             };
@@ -6383,19 +10130,22 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 orbit_target[1] + horizontal * azimuth.sin(),
                 orbit_target[2] + radius * orbit_elev,
             ];
-            match Basis::build(&Extrinsic {
+            Some(Extrinsic {
                 eye,
                 target: orbit_target,
                 up: orbit_up,
-            }) {
-                Ok(basis) => basis,
-                Err(err) => {
-                    eprintln!("环绕外参不合法:{err}");
-                    return 1;
-                }
+            })
+        };
+        let frame_extrinsic: Extrinsic = match orbit_extrinsic_at(output_index) {
+            Some(value) => value,
+            None => extrinsic,
+        };
+        let frame_basis: Basis = match Basis::build(&frame_extrinsic) {
+            Ok(value) => value,
+            Err(err) => {
+                eprintln!("环绕外参不合法:{err}");
+                return 1;
             }
-        } else {
-            basis.clone()
         };
         let mut frame_parts_ref: Vec<Part> = frame_parts
             .get(frame as usize)
@@ -6436,6 +10186,8 @@ fn run_with_args(args: Vec<String>) -> i32 {
                         part.mesh = Some(lod.triangles.clone());
                         part.mesh_normals = Some(lod.normals.clone());
                         part.mesh_vertex_normals = Some(lod.vertex_normals.clone());
+                        // ★ **UV 跟着 LOD 走**(G3):LOD 级带自己的 UV ⇒ 一起换。
+                        part.mesh_uvs = lod.uvs.clone();
                     }
                 }
             }
@@ -6443,71 +10195,317 @@ fn run_with_args(args: Vec<String>) -> i32 {
         // ★ **细分 + 平滑法线**(L4-b;`--tessellate`,缺省 1 = 关 ⇒ 原样)。
         //   在 LOD 选档**之后**做 ⇒ 选了 LOD 的件用 LOD 网格细分(一致口径)。
         if tessellate_factor > 1 {
-            tessellate_parts(
+            smooth_normals_parts(&mut frame_parts_ref, geometry, cylinder_size);
+        }
+        // ★ **位移**(L4-c;`--displace`,缺省 0 = 关)。在平滑/LOD 之后、阴影建图之前
+        //   ⇒ 阴影/着色/GI 都吃位移后的几何(一致口径);掩码允许变(出处双写)。
+        if displace_amount > 0.0 {
+            apply_displacement(
                 &mut frame_parts_ref,
-                geometry,
-                cylinder_size,
-                tessellate_factor,
+                &texturing.per_part,
+                &detail_textures,
+                displace_amount,
             );
         }
+        // ★ **G6:景深参数**(薄透镜)—— 光圈半径 / 对焦距离 / 光圈多边形 / 采样数。
+        //   ★ **光圈半径**:显式给了就用给的;没给 ⇒ 按**光圈数**从焦距算(缺省 f/2.8)。
+        //   ★ **对焦距离**:没给 ⇒ **自动**(眼 → 目标点 的距离 = 主体中心)。
+        //   ★ **诚实边界(尺度问题)**:这台机器是 12 mm 镜头 / 2.2 µm 像素 / 4 m 工作距离
+        //     ⇒ f/2.8 的弥散圆只有 **0.3 px**(物理正确的景深几乎看不见);
+        //     要看到 bokeh 必须用**极大光圈**(展示轨的缺省光圈就是按"看得见"标的)。
+        let dof_params = cprime_camera_fx::DofParams {
+            aperture_radius_m: if dof_enabled {
+                dof_aperture.unwrap_or(camera.focal_len_m / (2.0 * dof_fnumber))
+            } else {
+                0.0
+            },
+            focus_distance_m: if dof_enabled {
+                dof_focus.unwrap_or_else(|| {
+                    let delta = [
+                        frame_extrinsic.eye[0] - frame_extrinsic.target[0],
+                        frame_extrinsic.eye[1] - frame_extrinsic.target[1],
+                        frame_extrinsic.eye[2] - frame_extrinsic.target[2],
+                    ];
+                    norm(delta)
+                })
+            } else {
+                0.0
+            },
+            focal_len_m: camera.focal_len_m,
+            pixel_size_m: camera.pixel_size_m,
+            blades: dof_blades,
+            samples: dof_samples,
+            max_radius_px: 64.0,
+        };
+        // ★ **G6:光晕参数** —— 阈值(线性域)+ 强度 + 多尺度层数 + 每级半径。
+        let bloom_params = cprime_camera_fx::BloomParams {
+            threshold: bloom_threshold,
+            intensity: if bloom_enabled { bloom_intensity } else { 0.0 },
+            levels: bloom_levels,
+            radius_px: bloom_radius,
+        };
+        // ★ **G6:运动模糊的"两状态"** —— 上一状态 = **上一个被选中的帧**的状态
+        //   (动态模式每步一帧 ⇒ 相邻两步;`--state-every N` ⇒ 相隔 N 步的那一段)。
+        //   ★ 第一帧没有上一状态 ⇒ 运动模糊对它**不生效**(没有可插值的区间)。
+        let motion_blur_previous_state: Option<i64> = if motion_blur_enabled && output_index > 0 {
+            Some(selected[output_index - 1])
+        } else {
+            None
+        };
+        let motion_blur_active = motion_blur_previous_state.is_some();
+        // ★ **上一状态的外参**:环绕模式下相机逐帧动 ⇒ 可插值;
+        //   其它模式相机不动 ⇒ 上一状态与本状态的外参相同 ⇒ 插值是恒等。
+        //   ★ **诚实边界**:交接面的**逐帧外参**目前只有第一帧被采用(既有行为,本轮不改)
+        //     ⇒ 交接面模式下**没有相机运动模糊**;`--orbit` 模式下有。
+        let motion_blur_previous_extrinsic: Extrinsic = output_index
+            .checked_sub(1)
+            .and_then(|index| orbit_extrinsic_at(index))
+            .unwrap_or(frame_extrinsic);
+        // ★ **上一状态的件**(动态模式:每步一份;交接面模式:每帧一份)。
+        let motion_blur_previous_parts: Option<&Vec<Part>> = motion_blur_previous_state
+            .and_then(|state| frame_parts.get(state as usize));
+        // ★ **子帧状态**(时间 `u ∈ [0,1]`):件心线性插值 + 相机外参线性插值。
+        let motion_blur_state = |u: f64| -> (Vec<Part>, Basis) {
+            if u >= 1.0 {
+                return (frame_parts_ref.clone(), frame_basis.clone());
+            }
+            let parts = match motion_blur_previous_parts {
+                Some(previous) => {
+                    let mut moved = frame_parts_ref.clone();
+                    for (index, part) in moved.iter_mut().enumerate() {
+                        if let Some(source) = previous.get(index) {
+                            for axis in 0..3 {
+                                part.center[axis] =
+                                    source.center[axis] + (part.center[axis] - source.center[axis]) * u;
+                            }
+                        }
+                    }
+                    moved
+                }
+                None => frame_parts_ref.clone(),
+            };
+            // ★ 相机:外参线性插值(eye/target/up)⇒ 重建基。
+            //   ★ **近似**:线性插值不是球面插值 ⇒ 环绕的相机走的是"弦"不是"弧"。
+            let lerp3 = |a: [f64; 3], b: [f64; 3]| {
+                [
+                    a[0] + (b[0] - a[0]) * u,
+                    a[1] + (b[1] - a[1]) * u,
+                    a[2] + (b[2] - a[2]) * u,
+                ]
+            };
+            let interpolated = Extrinsic {
+                eye: lerp3(motion_blur_previous_extrinsic.eye, frame_extrinsic.eye),
+                target: lerp3(motion_blur_previous_extrinsic.target, frame_extrinsic.target),
+                up: lerp3(motion_blur_previous_extrinsic.up, frame_extrinsic.up),
+            };
+            let basis = Basis::build(&interpolated).unwrap_or_else(|_| frame_basis.clone());
+            (parts, basis)
+        };
+        // ★ **G6:子帧的时刻**(确定性序列)—— 分层 + 抖动;**最后一层 = 基准状态**。
+        let motion_blur_time = |index: usize, iterations: usize| -> f64 {
+            if iterations <= 1 || index + 1 >= iterations {
+                return 1.0;
+            }
+            let jitter = cprime_camera_fx::deterministic_jitter(index as u64, frame as u64);
+            let u = (index as f64 + jitter) / iterations as f64;
+            // ★ 快门占比:快门覆盖状态间隔的**后一段**(1.0 = 整段)。
+            1.0 - motion_blur_shutter * (1.0 - u)
+        };
         // ★ 阴影 = **第二遍几何**(从光视角渲深度图)⇒ 帧内并行度仍是 1。
         //   动态模式下件会动 ⇒ **每帧重建**光深度图。
         // ★ 拟合后的灯**同时**用于建图与查表(否则投影对不上 ⇒ 满屏 acne)。
-        let mut fitted_light: Option<Light> = None;
-        // ★ **面积光采样**(L2 软阴影):每个方向一张深度图;缺省 1 项 = 旧行为(逐字节)。
-        let area_samples: Option<Vec<(Light, LightDepthMap)>> =
-            key_light.as_ref().and_then(|light| {
-                if !light.shadow {
-                    return None;
-                }
-                let casters =
-                    collect_caster_triangles(&frame_parts_ref, &details, geometry, cylinder_size);
-                // ★ **光深度图按"投影体"自动收紧覆盖范围** ⇒ 纹素更小 ⇒ 阴影不 acne。
-                //   ★ **装饰件(地面/背景)不投影**(它们是"布景")⇒ 覆盖范围只按主体算。
-                let radius = caster_radius(&frame_parts_ref, &details);
-                let mut fitted = light.clone();
-                if radius > 0.0 {
-                    // 至少 0.35 m(机器 + 一点地面),且不超过声明的覆盖范围。
-                    fitted.ortho_scale = radius.max(0.35).min(light.ortho_scale.max(0.35));
-                    // 深度偏置跟着纹素大小走(2 倍纹素)⇒ 不 acne,也不"缩边"。
-                    let texel = 2.0 * fitted.ortho_scale / fitted.resolution.max(1) as f64;
-                    fitted.depth_bias = light.depth_bias.max(texel * 3.0);
-                }
-                fitted_light = Some(fitted.clone());
-                Some(
-                    cprime_light::area_directions(&fitted)
-                        .into_iter()
-                        .map(|direction| {
-                            let mut sample = fitted.clone();
-                            sample.direction = direction;
-                            let map = cprime_light::build_light_depth_map(&casters, &sample);
-                            (sample, map)
-                        })
-                        .collect(),
-                )
-            });
+        // ★ **G6**:基准状态的这一份造一次 ⇒ 累积的 N 遍**复用**(零额外开销);
+        //   运动模糊的子帧(件心变了)⇒ 在渲染闭包里**重建**(阴影跟着动)。
+        //   ★ 阴影查表装置(ShadowSetup)在渲染闭包里按遍建(盐是**参数**)⇒ 每遍的盐是对的。
+        let (base_area_samples, base_fitted_light) = build_area_samples(
+            &frame_parts_ref,
+            &details,
+            geometry,
+            cylinder_size,
+            key_light.as_ref(),
+        );
+        // ★ **G2**:路径追踪的**采样盐**(累积迭代号)—— **独立于阴影**:
+        //   阴影没开时阴影的 salt 不存在 ⇒ 若共用它,累积的每一遍会拿到同一个盐
+        //   ⇒ PT 的噪声**不收敛**(实测隐患)。
+        // ★ **多弹射路径追踪**(G2):`--pt-samples > 0` ⇒ 装配 PT 场景(几何 + 发光体)。
+        //   ★ **缺省 0 ⇒ 这一整块不执行** ⇒ 证据轨逐字节不变(缺省即不变)。
+        // ★ **G6**:基准状态的那份在外面造(累积的 N 遍复用);子帧在闭包里重装(几何动了)。
+        let pt_setup: Option<(
+            cprime_pt::PtScene,
+            Vec<[f64; 3]>,
+            Vec<f64>,
+            Vec<f64>,
+            cprime_pt::PtParams,
+        )> = build_pt_setup(
+            &frame_parts_ref,
+            &texturing.per_part,
+            &details,
+            geometry,
+            cylinder_size,
+            shade_params.color_management,
+            &shade_params,
+            pt_samples,
+            pt_bounces,
+            pt_specular,
+        );
+        if let Some((scene, _, _, _, _)) = pt_setup.as_ref() {
+            pt_emitter_count = scene.emitter_count;
+        }
+        // ★ SSAA 2:先渲 2× 再归约;`ssaa == 1` 时**原路走**(旧行为逐字节不变)。
+        // ★ 帧渲染做成闭包 ⇒ **可以用不同的曝光重渲一遍**(自动曝光的两遍法)。
+        let render_with = |parts_ref: &[Part], basis: &Basis, salt: u64, params: &cprime_shade::ShadeParams, sample_mask: Option<&[bool]>| -> Framebuffer {
+        // ★ **G6:这一遍渲染用的"场景状态"** —— 基准状态 = 帧循环里的那份;
+        //   运动模糊的子帧 = 另一个状态(件心插值过)⇒ 阴影与 PT 场景**要跟着动**。
+        // ★ **复用判据**:件心与**基准状态**完全相同 ⇒ 复用基准那份(累积的 N 遍零额外开销);
+        //   不同 ⇒ **重建**(光深度图 + PT 场景)。
+        // ★ ★ **G6.6 修的 bug**:原来写的是 `same_part_centers(parts_ref, parts_ref)`
+        //   —— **自己跟自己比 ⇒ 恒真** ⇒ 子帧**从不重建** ⇒ 移动件的阴影/间接光
+        //   **滞后在基准状态上**。现在比的是**帧循环里的那一份 parts**(基准状态)。
+        let reuse_base_state = if fault_reuse_base_state {
+            // ★ **G6.6:故障注入**(只给机检的**负向测试**用;不是用户旋钮、不写出处)
+            //   ⇒ 强制"永远复用基准状态"= G6.5 记录的**旧行为**(拿来当"坏样本")。
+            true
+        } else {
+            can_reuse_base_state(parts_ref, &frame_parts_ref)
+        };
+        let mut owned_area_samples: Option<Vec<(Light, LightDepthMap)>> = None;
+        let mut owned_fitted_light: Option<Light> = None;
+        let (area_samples_ref, fitted_light_ref): (
+            Option<&Vec<(Light, LightDepthMap)>>,
+            Option<&Light>,
+        ) = if reuse_base_state {
+            (base_area_samples.as_ref(), base_fitted_light.as_ref())
+        } else {
+            let (area, fitted) = build_area_samples(
+                parts_ref,
+                &details,
+                geometry,
+                cylinder_size,
+                key_light.as_ref(),
+            );
+            owned_area_samples = area;
+            owned_fitted_light = fitted;
+            (owned_area_samples.as_ref(), owned_fitted_light.as_ref())
+        };
         let shadow_setup: Option<ShadowSetup<'_>> =
-            match (key_light.as_ref(), area_samples.as_ref()) {
+            match (key_light.as_ref(), area_samples_ref) {
                 (Some(_), Some(list)) if !list.is_empty() => Some(ShadowSetup {
-                    // ★ 用**拟合后的灯**(与建图同一套参数)。
-                    light: fitted_light.clone().unwrap_or_else(|| list[0].0.clone()),
+                    light: fitted_light_ref
+                        .cloned()
+                        .unwrap_or_else(|| list[0].0.clone()),
                     samples: list,
-                    // ★ 抖动**只在 free 模式生效** ⇒ 确定性模式逐字节不变(L3-a 纪律)。
                     jitter: jitter_requested && render_mode == "free",
-                    salt: std::cell::Cell::new(0),
-                    ambient: shade_params.ambient,
+                    salt: std::cell::Cell::new(salt),
+                    ambient: params.ambient,
                     floor: shadow_floor,
                 }),
                 _ => None,
             };
-        // ★ SSAA 2:先渲 2× 再归约;`ssaa == 1` 时**原路走**(旧行为逐字节不变)。
-        // ★ 帧渲染做成闭包 ⇒ **可以用不同的曝光重渲一遍**(自动曝光的两遍法)。
-        let render_with = |params: &cprime_shade::ShadeParams| -> Framebuffer {
-        if params.ssaa >= 2 {
+        // ★ **G6:PT 场景** —— 几何动了就重装(间接光要跟着动)。
+        let mut owned_pt_setup: Option<(
+            cprime_pt::PtScene,
+            Vec<[f64; 3]>,
+            Vec<f64>,
+            Vec<f64>,
+            cprime_pt::PtParams,
+        )> = None;
+        let pt_setup_ref: Option<&(
+            cprime_pt::PtScene,
+            Vec<[f64; 3]>,
+            Vec<f64>,
+            Vec<f64>,
+            cprime_pt::PtParams,
+        )> = if reuse_base_state {
+            pt_setup.as_ref()
+        } else {
+            owned_pt_setup = build_pt_setup(
+                parts_ref,
+                &texturing.per_part,
+                &details,
+                geometry,
+                cylinder_size,
+                params.color_management,
+                params,
+                pt_samples,
+                pt_bounces,
+                pt_specular,
+            );
+            owned_pt_setup.as_ref()
+        };
+        // ★ **G4:背景帧**(没有透射件的那一遍)⇒ 折射能看见"玻璃后面"的东西。
+        //   只有真的有透射材质时才多渲一遍(缺省 ⇒ 一帧都不多渲 ⇒ 证据轨不变)。
+        let skip_flags: Vec<bool> = texturing
+            .per_part
+            .iter()
+            .map(|slot| {
+                slot.as_ref()
+                    .map(|material| material.fx.transmission > 0.0)
+                    .unwrap_or(false)
+            })
+            .collect();
+        let has_transmission = skip_flags.iter().any(|flag| *flag);
+        let background = if has_transmission {
+            Some(if params.ssaa >= 2 {
+                render_frame_ssaa(
+                    parts_ref,
+                    &camera,
+                    basis,
+                    width,
+                    height,
+                    params,
+                    &texturing.per_part,
+                    &details,
+                    shadow_setup.as_ref(),
+                    geometry,
+                    cylinder_size,
+                    env_map.as_ref(),
+                    frame_soiling,
+                    &detail_textures,
+                    tex_filter,
+                    frame_threads,
+                    Some(&skip_flags),
+                    linear_buffer,
+                    G7Options {
+                        sample_mask,
+                        capture_albedo: capture_albedo,
+                        linear_authoritative: linear_authoritative,
+                    },
+                )
+            } else {
+                render_frame(
+                    parts_ref,
+                    &camera,
+                    basis,
+                    width,
+                    height,
+                    params,
+                    &texturing.per_part,
+                    &details,
+                    shadow_setup.as_ref(),
+                    geometry,
+                    cylinder_size,
+                    env_map.as_ref(),
+                    frame_soiling,
+                    &detail_textures,
+                    tex_filter,
+                    frame_threads,
+                    Some(&skip_flags),
+                    linear_buffer,
+                    G7Options {
+                        sample_mask,
+                        capture_albedo: capture_albedo,
+                        linear_authoritative: linear_authoritative,
+                    },
+                )
+            })
+        } else {
+            None
+        };
+        let mut frame = if params.ssaa >= 2 {
             render_frame_ssaa(
-                &frame_parts_ref,
+                parts_ref,
                 &camera,
-                &frame_basis,
+                basis,
                 width,
                 height,
                 params,
@@ -6519,12 +10517,21 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 env_map.as_ref(),
                 frame_soiling,
                 &detail_textures,
+                tex_filter,
+                frame_threads,
+                None,
+                linear_buffer,
+                G7Options {
+                    sample_mask,
+                    capture_albedo: capture_albedo,
+                    linear_authoritative: linear_authoritative,
+                },
             )
         } else {
             render_frame(
-                &frame_parts_ref,
+                parts_ref,
                 &camera,
-                &frame_basis,
+                basis,
                 width,
                 height,
                 params,
@@ -6536,14 +10543,120 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 env_map.as_ref(),
                 frame_soiling,
                 &detail_textures,
+                tex_filter,
+                frame_threads,
+                None,
+                linear_buffer,
+                G7Options {
+                    sample_mask,
+                    capture_albedo: capture_albedo,
+                    linear_authoritative: linear_authoritative,
+                },
             )
+        };
+        // ★ **多弹射路径追踪**(G2):在**帧内**做 ⇒ 离线累积(`--accumulate`)会把它一起平均
+        //   (⇒ 累积框架复用;每遍换盐 ⇒ 噪声实现不同、序列仍固定 ⇒ 逐字节可复现)。
+        if let Some((scene, part_albedo, part_roughness, part_metallic, pt_params)) =
+            pt_setup_ref.as_ref()
+        {
+            // ★ 盐 = 累积迭代号 ⇒ 每遍换段(噪声实现不同);确定性模式下恒为 0。
+            let salt = salt;
+            // ★ **G5:同一份采样,两种合成域**(显示域加字节 / 线性域加辐亮度)。
+            let increments = pt_increments(
+                &frame,
+                &camera,
+                basis,
+                scene,
+                pt_params,
+                part_albedo,
+                part_roughness,
+                part_metallic,
+                params.exposure,
+                salt,
+                frame_threads,
+            );
+            // ★ **G7:线性为准**(降噪路径)⇒ PT 的增量也落在线性域
+            //   (线性缓冲必须是画面的完整表示 ⇒ 否则重编码会把间接光丢掉)。
+            if hdr_frame || linear_authoritative {
+                apply_pt_to_frame_linear(&mut frame, &increments);
+            } else {
+                apply_pt_to_frame(&mut frame, &increments);
+            }
         }
+        // ★ **G4:材质族的三个后处理通道**(缺省全关 ⇒ 一个字节都不动)。
+        //   顺序:折射(玻璃)→ 次表面扩散 → 体积吸收(雾)。
+        {
+            let g4_fx = part_fx_table(&texturing.per_part);
+            if let Some(background) = background.as_ref() {
+                apply_refraction_to_frame(
+                    &mut frame,
+                    background,
+                    &camera,
+                    basis,
+                    &g4_fx,
+                    env_map.as_ref(),
+                    frame_threads,
+                    hdr_frame,
+                );
+            }
+            if hdr_frame {
+                apply_sss_to_frame_linear(
+                    &mut frame,
+                    &g4_fx,
+                    camera.pixel_size_m / camera.focal_len_m,
+                );
+                apply_volume_absorption_to_frame_linear(
+                    &mut frame,
+                    basis,
+                    params.volume_absorption,
+                );
+            } else {
+                apply_sss_to_frame(
+                    &mut frame,
+                    &g4_fx,
+                    camera.pixel_size_m / camera.focal_len_m,
+                    frame_threads,
+                );
+                apply_volume_absorption_to_frame(
+                    &mut frame,
+                    basis,
+                    params.volume_absorption,
+                    frame_threads,
+                );
+            }
+        }
+        // ★ **G6:景深(薄透镜)** —— **每一遍都做** ⇒ 累积把光圈采样摊开
+        //   (采样序列按 salt 换段 ⇒ 多遍平均 ⇒ 光圈多边形的噪声被积分掉)。
+        if dof_params.is_on() {
+            // ★ **G7:线性为准**(降噪路径)⇒ 景深也落在线性域
+            //   (否则线性重编码会把景深抹掉 ⇒ 画面会"变清楚" ⇒ 不是降噪的结果)。
+            if hdr_frame || linear_authoritative {
+                apply_dof_to_frame_linear(&mut frame, &dof_params, salt, frame_threads);
+            } else {
+                apply_dof_to_frame(
+                    &mut frame,
+                    &dof_params,
+                    params.color_management,
+                    salt,
+                    frame_threads,
+                );
+            }
+        }
+        frame
         };
         // ★ **离线累积**(L3-b):渲染 N 遍(抖动 salt 逐遍换段 ⇒ 噪声实现不同实现)取平均
         //   ⇒ 样本数 ×N ⇒ 方差 ↓√N。N = 1 或没有抖动 ⇒ 原样走单遍(逐字节 = 旧行为)。
         //   ★ 深度/掩码/world/normal 与采样无关 ⇒ 各遍相同 ⇒ 直接用最后一遍的。
-        let render_accumulated = |params: &cprime_shade::ShadeParams| -> Framebuffer {
-            let iterations = if jitter_requested
+        // ★ **G6.5:各遍彼此独立 ⇒ 可以并行**(每一遍渲自己的帧,互不干扰)。
+        //   ★ **求和顺序固定为遍号**(f64 加法**不满足结合律** ⇒ 顺序必须钉死)
+        //     ⇒ 并行结果与串行**逐字节相同**、与线程数**无关**。
+        // ★ **G7:流式累加** —— 一次只留 `chunk` 遍的产物 ⇒ **内存不再随遍数线性增长**
+        //   (只留累加器 + 统计量);`chunk` 只是"一次渲多少遍"的粒度
+        //   ⇒ **加法顺序仍然是遍号** ⇒ 结果与旧路径**逐字节相同**。
+        let mut render_accumulated = |params: &cprime_shade::ShadeParams| -> Framebuffer {
+            // ★ **遍数**:累积的遍数(旧口径);**开了运动模糊 ⇒ 至少 `motion_blur_samples` 遍**
+            //   (运动模糊的子帧**搭这趟车** ⇒ 零额外场景渲染)。
+            let base_iterations = if jitter_requested
                 && render_mode == "free"
                 && accumulate > 1
             {
@@ -6551,30 +10664,182 @@ fn run_with_args(args: Vec<String>) -> i32 {
             } else {
                 1
             };
+            // ★ **G7:自适应采样 ⇒ 遍数 = 每像素样本上限**(与均匀采样**可直接比**:
+            //   均匀 N 遍 = 每像素 N 个样本;自适应 N = 每像素**至多** N 个样本)。
+            let adaptive_on = adaptive_samples > 0 && render_mode == "free";
+            let adaptive_budget = cprime_adaptive::AdaptiveParams {
+                max_samples: adaptive_samples.max(1),
+                min_samples: adaptive_min.clamp(1, adaptive_samples.max(1)),
+                probe_passes: adaptive_probe.clamp(1, adaptive_samples.max(1)),
+            };
+            let base_iterations = if adaptive_on {
+                adaptive_budget.max_samples as usize
+            } else {
+                base_iterations
+            };
+            let iterations = if motion_blur_active {
+                base_iterations.max(motion_blur_samples.max(1))
+            } else {
+                base_iterations
+            };
             if iterations == 1 {
-                if let Some(setup) = shadow_setup.as_ref() {
-                    setup.salt.set(0);
-                }
-                return render_with(params);
+                // ★ 单遍:原路走(逐字节 = 旧行为;没有统计量可算)。
+                let frame = render_with(&frame_parts_ref, &frame_basis, 0, params, None);
+                g7_stats = G7Stats::default();
+                return frame;
             }
-            let mut total = vec![0_u64; width * height * 3];
-            let mut last: Option<Framebuffer> = None;
-            for iteration in 0..iterations {
-                if let Some(setup) = shadow_setup.as_ref() {
-                    setup.salt.set(iteration as u64);
-                }
-                let frame = render_with(params);
-                for (index, byte) in frame.rgb.iter().enumerate() {
-                    total[index] += *byte as u64;
-                }
-                last = Some(frame);
+            // ---- 每一遍的"场景状态"(纯计算 ⇒ 无副作用;并行时各遍各算各的)----
+            //   ★ G6:这一遍的时刻(= 子帧的状态)—— 最后一层固定是基准状态(u = 1)
+            //     ⇒ 掩码/深度仍来自基准状态(与不开运动模糊时**逐字节相同**)。
+            let pass_state = |iteration: usize| -> (Vec<Part>, Basis) {
+                let u = motion_blur_time(iteration, iterations);
+                motion_blur_state(u)
+            };
+            // ★ **G7:一次渲多少遍** = **内存窗口**。
+            //   ★ 窗口**与遍数无关、与线程数无关** ⇒ 峰值内存 = 窗口 × 一遍的帧体
+            //     (⇒ 上千遍也不会吃穿内存;这正是"流式累加"的意义)。
+            //   ★ 并行度上限 = 窗口大小(内存与并行度在这里耦合:同时在飞的遍就是内存)。
+            let chunk = accumulate_window.max(1);
+            // ---- 累加器(**只留累加器 + 统计量**)----
+            let pixel_count = width * height;
+            let mut accum = Accum {
+                total_rgb: vec![0_u64; pixel_count * 3],
+                total_lin: vec![0.0_f64; pixel_count * 3],
+                total_lum: vec![0.0_f64; pixel_count],
+                total_sq: vec![0.0_f64; pixel_count],
+                counts: vec![0_u32; pixel_count],
+                had_linear: false,
+                saved_aov: None,
+            };
+            // ★ **AOV 来自"最后一个全采样遍"**(自适应时 = 最后一个探测遍)
+            //   ⇒ 掩码/深度**完整**(后面的遍可能有像素没采样 ⇒ 不能拿它们的 AOV)。
+            let aov_pass_index = if adaptive_on {
+                (adaptive_budget.probe_passes as usize)
+                    .min(iterations)
+                    .saturating_sub(1)
+            } else {
+                iterations - 1
+            };
+            // ---- 阶段一/阶段二 ----
+            //   · 均匀采样:一遍区间(0..iterations),没有掩码。
+            //   · 自适应:先**探测**(全采样)⇒ 由方差定预算 ⇒ 再按预算跑剩下的遍。
+            let mut adaptive_total = 0_u64;
+            let mut adaptive_uniform = 0_u64;
+            let mut adaptive_scale = 0.0_f64;
+            if adaptive_on {
+                let probe = (adaptive_budget.probe_passes as usize).min(iterations);
+                accumulate_passes(
+                    &mut accum,
+                    0,
+                    probe,
+                    chunk,
+                    None,
+                    accumulate_threads,
+                    fault_completion_order,
+                    aov_pass_index,
+                    width,
+                    height,
+                    params,
+                    &pass_state,
+                    &render_with,
+                );
+                // ★ **G7:由逐像素方差分配样本预算**(规则见 `adaptive` 模块)。
+                let variance = cprime_adaptive::variance_from_moments(
+                    &accum.total_lum,
+                    &accum.total_sq,
+                    &accum.counts,
+                );
+                let allocated = cprime_adaptive::allocate(&variance, &accum.counts, &adaptive_budget);
+                adaptive_total = allocated.total;
+                adaptive_uniform = allocated.uniform_total;
+                adaptive_scale = allocated.scale;
+                let budget = allocated.per_pixel;
+                accumulate_passes(
+                    &mut accum,
+                    probe,
+                    iterations,
+                    chunk,
+                    Some(&budget),
+                    accumulate_threads,
+                    fault_completion_order,
+                    aov_pass_index,
+                    width,
+                    height,
+                    params,
+                    &pass_state,
+                    &render_with,
+                );
+            } else {
+                accumulate_passes(
+                    &mut accum,
+                    0,
+                    iterations,
+                    chunk,
+                    None,
+                    accumulate_threads,
+                    fault_completion_order,
+                    aov_pass_index,
+                    width,
+                    height,
+                    params,
+                    &pass_state,
+                    &render_with,
+                );
             }
-            let mut frame = last.expect("迭代数 ≥ 2 ⇒ last 必有值");
-            for (index, byte) in frame.rgb.iter_mut().enumerate() {
-                *byte = ((total[index] + iterations as u64 / 2) / iterations as u64) as u8;
+            // ---- 收尾:平均值 + AOV ----
+            let aov = accum.saved_aov.take().expect("至少渲过一遍 ⇒ 必有 AOV");
+            let mut frame = Framebuffer {
+                width: aov.width,
+                height: aov.height,
+                y_offset: aov.y_offset,
+                rgb: vec![0_u8; pixel_count * 3],
+                depth: aov.depth,
+                mask: aov.mask,
+                world: aov.world,
+                capture_world: aov.capture_world,
+                normal: aov.normal,
+                lin: None,
+                albedo: aov.albedo,
+                sample_mask: None,
+            };
+            for pixel in 0..pixel_count {
+                let count = (accum.counts[pixel] as u64).max(1);
+                for channel in 0..3 {
+                    let offset = pixel * 3 + channel;
+                    frame.rgb[offset] = ((accum.total_rgb[offset] + count / 2) / count) as u8;
+                }
             }
+            if accum.had_linear {
+                let mut lin = vec![[0.0_f64; 3]; pixel_count];
+                for pixel in 0..pixel_count {
+                    let count = (accum.counts[pixel] as f64).max(1.0);
+                    for channel in 0..3 {
+                        lin[pixel][channel] = accum.total_lin[pixel * 3 + channel] / count;
+                    }
+                }
+                frame.lin = Some(lin);
+            }
+            // ★ **G7:统计量**(逐像素样本数 + 逐像素方差)—— 写进出处。
+            let variance = cprime_adaptive::variance_from_moments(
+                &accum.total_lum,
+                &accum.total_sq,
+                &accum.counts,
+            );
+            let pixel_denominator = pixel_count.max(1) as f64;
+            g7_stats = G7Stats {
+                min_samples: accum.counts.iter().copied().min().unwrap_or(0),
+                max_samples: accum.counts.iter().copied().max().unwrap_or(0),
+                mean_samples: accum.counts.iter().map(|value| *value as f64).sum::<f64>()
+                    / pixel_denominator,
+                max_variance: variance.iter().copied().fold(0.0_f64, f64::max),
+                mean_variance: variance.iter().sum::<f64>() / pixel_denominator,
+                adaptive_total,
+                adaptive_uniform,
+                adaptive_scale,
+            };
             frame
         };
+
         let mut fb = render_accumulated(&shade_params);
         // ★ **自动曝光(两遍法)**:先渲一遍测**画面**的平均亮度 ⇒ 再按目标亮度定曝光 ⇒ 重渲一遍。
         //   —— 为什么不用"环境贴图平均亮度"当代理:那是**入射**亮度,不是**画面**亮度
@@ -6582,7 +10847,13 @@ fn run_with_args(args: Vec<String>) -> i32 {
         //   —— 只影响**观感**(RGB)⇒ 深度与掩码在第二遍里一样 ⇒ 反查链不破。
         if auto_exposure_measure {
             // ★ 目标与测量都归一到 **0…1**(目标 0.5 = 显示域平均亮度的一半)。
-            let measured = meter_luminance(&fb.rgb, &fb.mask);
+            // ★ **G5**:HDR 模式量的是"线性值经显示变换之后"的亮度
+            //   (与显示路径同口径 ⇒ 曝光决策一致 ⇒ 往返可比)。
+            let measured = if hdr_frame {
+                meter_luminance_linear(&fb, &shade_params)
+            } else {
+                meter_luminance(&fb.rgb, &fb.mask)
+            };
             if measured > 1.0e-3 {
                 let correction = (auto_exposure_target / measured).clamp(0.25, 4.0);
                 if (correction - 1.0).abs() > 0.02 {
@@ -6594,11 +10865,80 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 }
             }
         }
+        // ★ **G7:降噪** —— 吃**全精度的线性缓冲**(f64)⇒ 联合双边(颜色 + 法线 + 深度)。
+        //   ★ **发生在累积之后**(G6.6 的纪律:累积框架本身一个字都不动);
+        //     **只改 RGB**:深度/掩码/法线一个字节都不动 ⇒ 反查链不破。
+        //   ★ **线性为准**:降噪之后由**线性重编码**出显示字节
+        //     (阴影/景深/PT 在这条路上都落在线性域 ⇒ 画面是完整的)。
+        if denoise_active {
+            // ★ **故障注入**(只给机检的**负向测试**用;不是用户旋钮、不写出处):
+            //   `CPRIME_FAULT_DENOISE_NO_GUIDE=1` ⇒ 降噪器**不用法线/深度**
+            //   ⇒ 纯颜色双边 ⇒ 跨边界的像素被互相平均 ⇒ 边缘被抹平
+            //   ⇒ 用来当"坏样本"(证明边缘/纹理保真判据抓得住)。
+            let fault_no_guide = std::env::var("CPRIME_FAULT_DENOISE_NO_GUIDE")
+                .map(|value| value.trim() == "1")
+                .unwrap_or(false);
+            let use_guides = !fault_no_guide;
+            let defaults = cprime_denoise::DenoiseParams::default();
+            let denoise_params = cprime_denoise::DenoiseParams {
+                mode: denoise_mode,
+                radius: denoise_radius,
+                use_guides,
+                // ★ **故障注入**:不用引导 ⇒ 等价于"不懂边缘的朴素双边"
+                //   (颜色项也放宽到旧档)⇒ 边缘被抹平 ⇒ 负向测试的"坏样本"。
+                sigma_color: if fault_no_guide {
+                    denoise_sigma_color.unwrap_or(0.5)
+                } else {
+                    denoise_sigma_color.unwrap_or(defaults.sigma_color)
+                },
+                sigma_normal: denoise_sigma_normal.unwrap_or(defaults.sigma_normal),
+                sigma_depth: denoise_sigma_depth.unwrap_or(defaults.sigma_depth),
+            };
+            if let Some(lin) = fb.lin.as_ref() {
+                // ★ 深度:帧缓冲里是**定点整数**(相机空间 z × DEPTH_SCALE)⇒ 换算回米。
+                let depths: Vec<f64> = fb
+                    .depth
+                    .iter()
+                    .map(|value| {
+                        if *value == i64::MAX {
+                            cprime_denoise::BACKGROUND_DEPTH
+                        } else {
+                            *value as f64 / DEPTH_SCALE
+                        }
+                    })
+                    .collect();
+                let denoised = cprime_denoise::denoise_linear(
+                    lin,
+                    &fb.normal,
+                    &depths,
+                    width,
+                    height,
+                    &denoise_params,
+                    frame_threads,
+                );
+                if let Some(lin) = fb.lin.as_mut() {
+                    *lin = denoised;
+                    // ★ **线性 → 显示字节**(同一套显示变换 ⇒ 与着色路径一致)。
+                    for pixel in 0..width * height {
+                        let bytes = cprime_shade::shade_display_u8_from_exposed(lin[pixel], &shade_params);
+                        fb.rgb[pixel * 3] = bytes[0];
+                        fb.rgb[pixel * 3 + 1] = bytes[1];
+                        fb.rgb[pixel * 3 + 2] = bytes[2];
+                    }
+                }
+            } else {
+                eprintln!("注意:降噪需要线性缓冲(线性缓冲不在 ⇒ 本次没降噪)");
+            }
+        }
         // ★ **SSAO 后处理**:只改 RGB(深度与掩码不动)⇒ 反查链与结论隔离都不破。
         if ssao_samples > 0 {
             // ★ 采样半径 = **世界尺度**(米):这台机器的尺度是分米级 ⇒ 2 cm 合适。
             //   (写错成"像素"或"米"混用 ⇒ 采样点飞到场景外 ⇒ AO 恒为 1 ⇒ 看起来"没生效")
-            apply_ssao(&mut fb, &camera, &frame_basis, ssao_samples, 0.8, 0.02);
+            if hdr_frame {
+                apply_ssao_linear(&mut fb, &camera, &frame_basis, ssao_samples, 0.8, 0.02, frame_threads);
+            } else {
+                apply_ssao(&mut fb, &camera, &frame_basis, ssao_samples, 0.8, 0.02, frame_threads);
+            }
         }
         // ★ **单弹射 GI 后处理**:只改 RGB;`--gi-samples` 0 = 关(缺省 ⇒ 不变)。
         if gi_samples > 0 {
@@ -6623,8 +10963,14 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 }
                 gi_scene.end_group();
             }
-            apply_gi_to_frame(
-                &mut fb,
+            // ★ **G1:建 BVH**(SAH 空间加速结构)⇒ 射线查询不再扫全部三角面。
+            //   BVH 与线性扫**逐位一致**(对拍机检守着)⇒ 像素不变,只变速度。
+            if gi_accel_bvh {
+                gi_scene.build_bvh();
+            }
+            // ★ **G5:同一份 GI 采样,两种合成域**。
+            let indirect = gi_indirect_buffer(
+                &fb,
                 &camera,
                 &frame_basis,
                 &gi_scene,
@@ -6633,7 +10979,33 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 shade_params.light_intensity,
                 shade_params.ambient,
                 jitter_requested && render_mode == "free",
+                frame_threads,
+                gi_accel_bvh,
             );
+            if let Some((indirect, gw, gh)) = indirect {
+                if hdr_frame {
+                    // ★ **线性域**:反照率代理 = **件反照率(线性)**。
+                    let part_albedo_linear: Vec<[f64; 3]> = frame_parts_ref
+                        .iter()
+                        .map(|part| {
+                            [
+                                shade_params.color_management.decode(part.color[0].clamp(0.0, 1.0)),
+                                shade_params.color_management.decode(part.color[1].clamp(0.0, 1.0)),
+                                shade_params.color_management.decode(part.color[2].clamp(0.0, 1.0)),
+                            ]
+                        })
+                        .collect();
+                    apply_gi_to_frame_linear(&mut fb, &indirect, gw, gh, &part_albedo_linear);
+                } else {
+                    apply_gi_to_frame(&mut fb, &indirect, gw, gh, frame_threads);
+                }
+            }
+        }
+        // ★ **G6:光晕**(线性域阈值提取 + 多尺度模糊)—— **只改 RGB**。
+        //   ★ 放在**所有场景光照之后**(镜头效果 ⇒ 作用在最终画面上)。
+        //   ★ 掩码与深度一个字节都不动。
+        if bloom_params.is_on() {
+            apply_bloom(&mut fb, &bloom_params, &shade_params, hdr_frame, frame_threads);
         }
         // ★ 雕刻轨迹叠加(**只写 RGB**):来源是**真实状态**(头的实际位置 + 实际光功率)
         //   ⇒ 不是凭空画的线;`fb.depth` 与 `fb.mask` **一个字节都不动**(SP-44 的反查不受影响)。
@@ -6656,7 +11028,18 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 }
                 trail_cursor += 1;
             }
-            draw_carve_trail(&mut fb, &trail_points, carve_trail_z, &camera, &frame_basis);
+            if hdr_frame {
+                draw_carve_trail_linear(
+                    &mut fb,
+                    &trail_points,
+                    carve_trail_z,
+                    &camera,
+                    &frame_basis,
+                    &shade_params,
+                );
+            } else {
+                draw_carve_trail(&mut fb, &trail_points, carve_trail_z, &camera, &frame_basis);
+            }
         }
         // 遮挡报告(进 stderr **和** manifest 的 provenance.parts_not_drawn):
         // 可见像素数为 0 的件 ⇒ 该帧不可观测 ⇒ 按 SP-44 / B-3 必须写进未覆盖槽。
@@ -6698,11 +11081,58 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 return 1;
             }
         }
-        let rgb_name = format!("raw/frame_{:05}.rgb", output_index);
+        // ★ **G6.5:诊断:把**线性缓冲**导出来**(f64 LE · RGB 三通道)——
+        //   用来机检"累积的求和顺序":**8bit 帧体是线性值的量化投影** ⇒ 求和顺序变了
+        //   (f64 加法不满足结合律)也可能量化回**同样的字节** ⇒ 光看 .rgb **抓不住**顺序回归。
+        //   ★ 线性缓冲是**全精度**的 ⇒ 顺序变了这里一定变 ⇒ 判据才有牙齿。
+        if std::env::var("CPRIME_DUMP_LINEAR").is_ok() {
+            if let Some(lin) = fb.lin.as_ref() {
+                let mut linear_bytes = Vec::with_capacity(lin.len() * 3 * 8);
+                for value in lin {
+                    for channel in 0..3 {
+                        linear_bytes.extend_from_slice(&value[channel].to_le_bytes());
+                    }
+                }
+                let linear_name = format!("raw/frame_{:05}.linear", output_index);
+                if let Err(err) = std::fs::write(out_dir.join(&linear_name), &linear_bytes) {
+                    eprintln!("写不了线性缓冲 {linear_name}:{err}");
+                    return 1;
+                }
+            }
+        }
+        // ★ **G5:帧体格式** —— `exr` ⇒ 线性 HDR 帧体(half float);缺省仍是 8bit sRGB。
+        let rgb_name = match frame_format {
+            FrameFormat::Rgb8 => format!("raw/frame_{:05}.rgb", output_index),
+            FrameFormat::Exr => format!("raw/frame_{:05}.exr", output_index),
+        };
         let mask_name = format!("raw/frame_{:05}.mask", output_index);
-        if let Err(err) = std::fs::write(out_dir.join(&rgb_name), &fb.rgb) {
-            eprintln!("写不了帧体 {rgb_name}:{err}");
-            return 1;
+        match frame_format {
+            FrameFormat::Rgb8 => {
+                if let Err(err) = std::fs::write(out_dir.join(&rgb_name), &fb.rgb) {
+                    eprintln!("写不了帧体 {rgb_name}:{err}");
+                    return 1;
+                }
+            }
+            FrameFormat::Exr => {
+                // ★ **线性辐亮度**(带曝光 · 不 encode · 不量化)⇒ half float 写进 EXR。
+                let lin = match fb.lin.as_ref() {
+                    Some(lin) => lin,
+                    None => {
+                        eprintln!("HDR 帧体缺线性缓冲(内部错误)");
+                        return 1;
+                    }
+                };
+                let flat: Vec<f64> = lin
+                    .iter()
+                    .flat_map(|value| value.iter().copied())
+                    .collect();
+                if let Err(err) =
+                    cprime_hdr::write_exr_rgb16f(&out_dir.join(&rgb_name), width, height, &flat)
+                {
+                    eprintln!("写不了 HDR 帧体 {rgb_name}:{err}");
+                    return 1;
+                }
+            }
         }
         let mut mask_bytes = Vec::with_capacity(fb.mask.len() * 2);
         for value in &fb.mask {
@@ -6715,6 +11145,87 @@ fn run_with_args(args: Vec<String>) -> i32 {
         // ★ 动态模式:步标识与时间戳**取自那一步的快照**(SP-53:与该步的状态记录对齐);
         //   静态模式:用命令行的 `--step` / `--timestamp`。
         // (帧的步号/时间戳已在循环开头算好 —— 脏污场要用它。)
+        // ★ **G7:AOV 输出** —— **新增输出**:不改画面、不动掩码。
+        //   每个通道一个文件;**格式与值域写进帧清单**(下游不许猜)。
+        let mut aov_entries: Vec<Json> = Vec::new();
+        for channel in &aov_channels {
+            let (suffix, format, space, unit, scale, note, bytes_per_pixel) = match channel {
+                AovChannel::Normal => (
+                    "aov_normal",
+                    "f64le_rgb",
+                    "world",
+                    "",
+                    0.0,
+                    "世界坐标单位法线(x,y,z);背景 = [0,0,0]",
+                    24,
+                ),
+                AovChannel::Depth => (
+                    "aov_depth",
+                    "i64le_scalar",
+                    "camera",
+                    "meter",
+                    DEPTH_SCALE,
+                    "相机空间 z(米)× 1e6 的**定点整数**;背景 = 9223372036854775807(i64::MAX)",
+                    8,
+                ),
+                AovChannel::Albedo => (
+                    "aov_albedo",
+                    "f64le_rgb",
+                    "linear-srgb",
+                    "",
+                    0.0,
+                    "逐像素**基色**(线性域 · 不含曝光);背景 = [0,0,0]",
+                    24,
+                ),
+            };
+            let file_name = format!("raw/frame_{:05}.{suffix}", output_index);
+            let mut bytes: Vec<u8> = Vec::with_capacity(width * height * bytes_per_pixel);
+            match channel {
+                AovChannel::Normal => {
+                    for value in &fb.normal {
+                        for channel_value in value {
+                            bytes.extend_from_slice(&channel_value.to_le_bytes());
+                        }
+                    }
+                }
+                AovChannel::Depth => {
+                    for value in &fb.depth {
+                        bytes.extend_from_slice(&value.to_le_bytes());
+                    }
+                }
+                AovChannel::Albedo => {
+                    for value in fb.albedo.as_ref().map(|list| list.as_slice()).unwrap_or(&[]) {
+                        for channel_value in value {
+                            bytes.extend_from_slice(&channel_value.to_le_bytes());
+                        }
+                    }
+                    // ★ 没开基色缓冲(理论上不会:要写 albedo 就一定会分配)⇒ 补零。
+                    let expected = width * height * 24;
+                    if bytes.len() < expected {
+                        bytes.resize(expected, 0);
+                    }
+                }
+            }
+            if let Err(err) = std::fs::write(out_dir.join(&file_name), &bytes) {
+                eprintln!("写不了 AOV {file_name}:{err}");
+                return 1;
+            }
+            let mut entry = jobj! {
+                "channel" => Json::from_str(channel.as_str()),
+                "file" => Json::from_str(&file_name),
+                "format" => Json::from_str(format),
+                "bytes_per_pixel" => Json::from_i64(bytes_per_pixel as i64),
+                "space" => Json::from_str(space),
+                "value_range" => Json::from_str(note),
+            };
+            if !unit.is_empty() {
+                entry.set("unit", Json::from_str(unit));
+            }
+            if scale > 0.0 {
+                entry.set("scale", Json::from_f64(scale));
+            }
+            aov_entries.push(entry);
+        }
         frame_metas.push(FrameMeta {
             frame_id: output_index as i64,
             step: frame_step,
@@ -6723,6 +11234,7 @@ fn run_with_args(args: Vec<String>) -> i32 {
             height,
             rgb_file: rgb_name,
             mask_file: mask_name,
+            aov: aov_entries,
         });
     }
 
@@ -6819,7 +11331,11 @@ fn run_with_args(args: Vec<String>) -> i32 {
         "definition_hash" => Json::from_str(&format!("fnv1a64:{}", hex64(fnv1a64(&space_bytes)))),
         "variant" => Json::from_str(&variant_id),
         "overrides" => Json::arr(overrides_json),
-        "parallelism_cost" => Json::from_str(PARALLELISM_COST),
+        "parallelism_cost" => Json::from_str(if render_mode == "statistical" {
+            PARALLELISM_COST_STATISTICAL
+        } else {
+            PARALLELISM_COST
+        }),
         "occlusion" => Json::from_str(OCCLUSION_NOTE),
         // ↓ 新增(声明-消费对账 · 沉默禁令延伸到视觉层)
         "mask_index_convention" => Json::from_str(MASK_INDEX_CONVENTION),
@@ -6941,6 +11457,16 @@ fn run_with_args(args: Vec<String>) -> i32 {
         && (used_light[0] - default_light[0]).abs() < 1e-12
         && (used_light[1] - default_light[1]).abs() < 1e-12
         && (used_light[2] - default_light[2]).abs() < 1e-12;
+    // ★ **G3:贴图过滤进出处**(口径 A):只在**不是缺省**(`aniso`)时写
+    //   ⇒ 缺省跑 ⇒ 产物逐字节不变;`--aniso-taps` 单独给(没开 aniso)⇒ 被忽略 ⇒ 也不写。
+    if tex_filter_aniso {
+        provenance.set(
+            "texture_filter",
+            Json::from_str(&format!(
+                "各向异性过滤(--tex-filter aniso · 沿长轴最多 {aniso_taps} 抽;足迹由**解析 UV 导数**给出 ⇒ 线程数不改结果)"
+            )),
+        );
+    }
     // ★ 纹理旋钮进出处(SP-55):只在**真的上了纹理**时写 ⇒ 缺省时产物逐字节不变。
     if texturing.is_active() {
         provenance.set(
@@ -6986,6 +11512,17 @@ fn run_with_args(args: Vec<String>) -> i32 {
                 "shadow_map_resolution" => Json::from_i64(light.resolution as i64),
                 "depth_bias_m" => Json::from_f64(light.depth_bias),
                 "ortho_scale_m" => Json::from_f64(light.ortho_scale),
+                // ★ G8.5 定档 · G8.6 改缺省:光深度图的重心坐标口径(缺省 `fixed` = 正确的;
+                //   `legacy` = 权重轮转 ⇒ 只用来复现旧字节)。
+                //   ★ **报的是**真正用的那一份**(key light 的副本才带 CLI 的口径)——
+                //   否则出处会写"legacy"而实际渲染用的是"fixed"⇒ 声明-消费不对账。
+                "shadow_weights" => Json::from_str(
+                    if is_key {
+                        key_light.as_ref().map(|key| key.weights.as_str()).unwrap_or(light.weights.as_str())
+                    } else {
+                        light.weights.as_str()
+                    },
+                ),
             };
             if is_key && !applied {
                 item.set(
@@ -7039,6 +11576,61 @@ fn run_with_args(args: Vec<String>) -> i32 {
             )),
         );
     }
+    // ★ **G2:多弹射路径追踪**的出处(缺省 0 ⇒ **一个字都不写** ⇒ 产物逐字节不变)。
+    if pt_samples > 0 {
+        let emitter_count = pt_emitter_count;
+        provenance.set(
+            "path_tracing",
+            Json::from_str(&format!(
+                "多弹射路径追踪({pt_samples} 采样 · {pt_bounces} 跳 · 俄罗斯轮盘 · 面积光显式采样 + BRDF 采样的 MIS 加权 · 命中点直接光带阴影 ⇒ 间接光含投影 · 发光体 {emitter_count} 个 · 增量在显示域相加)",
+            )),
+        );
+    }
+    // ★ **G4:体积吸收**的出处(口径 A:缺省全 0 ⇒ **一个字都不写** ⇒ 产物逐字节不变)。
+    if shade_params.volume_absorption != [0.0, 0.0, 0.0] {
+        provenance.set(
+            "volume_absorption",
+            Json::from_str(&format!(
+                "均质介质的体积吸收(σ_a = {:.4},{:.4},{:.4} 每米 · Beer 定律 exp(−σ_a·d) · 只覆盖均质介质)",
+                shade_params.volume_absorption[0],
+                shade_params.volume_absorption[1],
+                shade_params.volume_absorption[2]
+            )),
+        );
+    }
+    // ★ **G4:PT 的镜面弹射**的出处(口径 A:缺省 off ⇒ 不写)。
+    if pt_specular {
+        provenance.set(
+            "pt_specular",
+            Json::from_str(
+                "路径追踪的 GGX 镜面弹射(VNDF 采样 · 混合 pdf · lobe-aware MIS;推导见 path-tracing-mis.md §5.5)",
+            ),
+        );
+    }
+    // ★ **G1:GI 加速结构**的出处(口径 A:缺省 `bvh` ⇒ 不写;显式 `linear` ⇒ 写明走的是基准路径)。
+    if !gi_accel_bvh {
+        provenance.set(
+            "gi_accel",
+            Json::from_str(
+                "GI 射线查询走**线性扫**(基准路径);与 BVH 路径**逐位一致**(对拍机检守着)⇒ 只影响速度,不影响像素",
+            ),
+        );
+    }
+    // ★ **G1:帧内并行**的出处(口径 A:只有真的开了并行才写 ⇒ 缺省一个字都不写)。
+    if frame_threads > 1 {
+        provenance.set(
+            "parallel",
+            Json::from_str(&format!(
+                "帧内并行 {frame_threads} 线程(按行带分片:光栅化/阴影/SSAO/GI;分片不参与归约 ⇒ 线程数不改结果){}",
+                // ★ **G6.6**:说清楚是哪个旋钮开的(statistical = `--threads` · free = `--frame-threads`)。
+                if render_mode == "free" {
+                    "(free 模式 · `--frame-threads`)"
+                } else {
+                    "(statistical 模式 · `--threads`)"
+                }
+            )),
+        );
+    }
     // ★ **确定性抖动**的出处(口径 A:缺省 off ⇒ 一个字都不写 ⇒ 产物逐字节不变)。
     //   ★ 请求了但模式是 deterministic ⇒ **被忽略**(抖动只进 free)⇒ 也不写出处
     //     (产物与不开逐字节相同 ⇒ 声明了反而撒谎)。
@@ -7056,6 +11648,16 @@ fn run_with_args(args: Vec<String>) -> i32 {
             "accumulate",
             Json::from_str(&format!(
                 "离线累积 {accumulate} 遍(抖动逐遍换段取平均 ⇒ 样本数 ×{accumulate} · 方差 ↓√{accumulate};深度/掩码与采样无关 ⇒ 反查链不破)",
+            )),
+        );
+    }
+    // ★ **G6.5:累积遍的并行**的出处(口径 A:只有真的开了并行才写 ⇒ 证据轨一个字都不写)。
+    //   ★ 如实写明"**求和顺序按遍号定序**"—— 这是本轮的核心口径(顺序变了结果就变)。
+    if accumulate_threads > 1 && accumulate > 1 && jitter_requested && render_mode == "free" {
+        provenance.set(
+            "accumulate_parallel",
+            Json::from_str(&format!(
+                "离线累积的遍**并行**({accumulate_threads} 线程):各遍彼此独立 ⇒ 各渲各的帧;★ 求和顺序**按遍号定序**(f64 加法不满足结合律 ⇒ 顺序必须钉死)⇒ 结果与线程数无关、与串行逐字节相同",
             )),
         );
     }
@@ -7081,12 +11683,183 @@ fn run_with_args(args: Vec<String>) -> i32 {
             )),
         );
     }
+    // ★ **G6:相机与镜头效果**的出处(口径 A:缺省全关 ⇒ 一个字都不写 ⇒ 证据轨清单逐字节不变)。
+    if dof_enabled {
+        let aperture = dof_aperture.unwrap_or(camera.focal_len_m / (2.0 * dof_fnumber));
+        let focus = dof_focus.unwrap_or_else(|| {
+            let delta = [
+                extrinsic.eye[0] - extrinsic.target[0],
+                extrinsic.eye[1] - extrinsic.target[1],
+                extrinsic.eye[2] - extrinsic.target[2],
+            ];
+            norm(delta)
+        });
+        provenance.set(
+            "dof",
+            Json::from_str(&format!(
+                "景深(薄透镜):光圈半径 {aperture:.5} m(等效 f/{:.2})· 对焦距离 {focus:.3} m · 光圈形状 {} · 每像素 {} 个光圈采样 · 弥散圆 c = A·f·|F−z|/(z·(F−f)) · 对焦面(弥散圆 < 0.5 px)逐字节不变 · 累积每遍换采样子集",
+                camera.focal_len_m / (2.0 * aperture).max(1.0e-9),
+                if dof_blades >= 3 {
+                    format!("正 {} 边形", dof_blades)
+                } else {
+                    "圆".to_string()
+                },
+                dof_samples
+            )),
+        );
+    }
+    if bloom_enabled {
+        provenance.set(
+            "bloom",
+            Json::from_str(&format!(
+                "光晕(遮蔽眩光):线性域阈值 {bloom_threshold} · 强度 {bloom_intensity} · {bloom_levels} 级多尺度模糊(每级高斯半径 {bloom_radius} px,权重 1/L ⇒ 直流增益 1 ⇒ 不造能量)· 阈值以上才发光 ⇒ 只有高光产生眩光",
+            )),
+        );
+    }
+    if motion_blur_enabled {
+        provenance.set(
+            "motion_blur",
+            Json::from_str(&format!(
+                "运动模糊:两个状态之间按时间抖动(分层 + 确定性抖动序列)取 {motion_blur_samples} 个子帧的平均 · 快门占比 {motion_blur_shutter} · 最后一层固定取基准状态 ⇒ 掩码/深度与基准逐字节相同 · 件心与相机外参线性插值",
+            )),
+        );
+    }
+    // ★ **预设档**的出处(常驻事实:这一帧走的哪条轨;legacy 缺省 ⇒ 不写)。
+    if preset_cinematic {
+        provenance.set(
+            "preset",
+            Json::from_str(
+                "cinematic(展示轨:quality 全量 + 能量拆分 + LOD + 平滑法线 + 软阴影 + GI + 抖动累积 8 + 景深/光晕/运动模糊 + ACEScg RRT+ODT 色调映射(aces-og);free 模式;位移不进预设 ⇒ 掩码口径与证据轨一致)",
+            ),
+        );
+    } else if preset_quality {
+        provenance.set("preset", Json::from_str("quality(证据轨)"));
+    }
+    // ★ **G5:帧体格式**的出处(口径 A:缺省 `rgb8` ⇒ 一个字不写 ⇒ 证据轨清单逐字节不变)。
+    if frame_format != FrameFormat::Rgb8 {
+        provenance.set(
+            "frame_format",
+            Json::from_str("exr(线性 HDR 帧体:half float RGB · 不做 sRGB 编码 · 只存线性 + 曝光)"),
+        );
+    }
+    // ★ **G5:色调映射**的出处。
+    //   ★ **只写新管线**(`aces-og`)—— 旧的 `none` / `aces` 是**既有语义**
+    //   (能力声明表里已经列着)⇒ 证据轨的清单**逐字节不变**。
+    if tone_map == cprime_shade::ToneMap::AcesOg {
+        provenance.set(
+            "tone_map",
+            Json::from_str(&format!(
+                "{}({})",
+                tone_map.as_str(),
+                match tone_map {
+                    cprime_shade::ToneMap::Aces => "旧的 Narkowicz 拟合 · 白点归一化(证据轨缺省语义)",
+                    cprime_shade::ToneMap::AcesOg => "ACEScg RRT+ODT 拟合(学院 ACEScg 矩阵 + 公开拟合多项式)",
+                    cprime_shade::ToneMap::None => "不做色调映射",
+                }
+            )),
+        );
+    }
+    // ★ **位移**的出处(口径 A:缺省 0 ⇒ 一个字不写;**这一档允许掩码变化** ⇒ 双写原因)。
+    if displace_amount > 0.0 {
+        // ★ **逐件如实写高度源**(G3):有 **height 通道**的贴图 ⇒ 真高度;
+        //   没有的 ⇒ **亮度代理**(老贴图)⇒ 两类件分开列(不许含糊)。
+        let mut with_height: Vec<String> = Vec::new();
+        let mut with_proxy: Vec<String> = Vec::new();
+        for part in parts.iter() {
+            let texture = detail_textures.get(&part.part_id);
+            match texture {
+                Some(texture) if texture.has_height() => with_height.push(part.part_id.clone()),
+                Some(_) => with_proxy.push(part.part_id.clone()),
+                None => {}
+            }
+        }
+        let source = format!(
+            "height 通道 = [{}];亮度代理(没有 height 通道的贴图) = [{}]",
+            with_height.join(", "),
+            with_proxy.join(", ")
+        );
+        provenance.set(
+            "displacement",
+            Json::from_str(&format!(
+                "位移 {displace_amount:.4} m(高度源: {source};顶点沿平滑法线偏移,法线重算)—— **本档允许掩码变化**(位移幅值超过像素投影尺寸的件剪影会变;判定链不经过掩码形状 ⇒ 判定结论不受影响)",
+            )),
+        );
+    }
+    // ★ **平滑法线**的出处(口径 A:缺省 1 ⇒ 一个字不写 ⇒ 产物逐字节不变)。
+    if tessellate_factor > 1 {
+        provenance.set(
+            "smooth_normals",
+            Json::from_str(
+                "平滑法线生成(给没有真法线的件:焊接顶点面积加权平均 ⇒ 逐像素插值 ⇒ 棱边受光变圆润;三角面零改动 ⇒ 深度/掩码逐字节不变)",
+            ),
+        );
+    }
     if !knobs_are_default {
         provenance.set("shading", Json::from_str(shade_params.shading.as_str()));
         provenance.set("ambient", Json::from_f64(shade_params.ambient));
         provenance.set("light_dir", json_vec3(used_light));
         provenance.set("ssaa", Json::from_i64(shade_params.ssaa as i64));
         provenance.set("mask_rule", Json::from_str(shade_params.mask_rule.as_str()));
+    // ★ **G7:降噪 / 自适应采样 / AOV 的出处** —— 缺省全关 ⇒ **一个字都不写**
+    //   (⇒ 证据轨的清单**逐字节不变**)。
+    if denoise_active || adaptive_samples > 0 || !aov_channels.is_empty() {
+        let mut g7 = Json::obj();
+        g7.set("denoise", Json::from_str(denoise_mode.name()));
+        if denoise_active {
+            g7.set("denoise_radius_px", Json::from_i64(denoise_radius as i64));
+            g7.set(
+                "denoise_note",
+                Json::from_str(
+                    "联合双边滤波(颜色 + 法线 + 深度)· 吃**曝光后的线性辐亮度**(f64)·                      只改 RGB(深度/掩码不动)· 滤波在**累积之后**·                      线性为准(阴影/景深/PT 落在线性域 ⇒ 画面由线性重编码出显示字节)",
+                ),
+            );
+        }
+        if adaptive_samples > 0 {
+            g7.set("adaptive", Json::from_str("on(按逐像素方差分配样本预算)"));
+            g7.set(
+                "adaptive_max_samples",
+                Json::from_i64(adaptive_samples as i64),
+            );
+            g7.set("adaptive_min_samples", Json::from_i64(adaptive_min as i64));
+            g7.set("adaptive_probe_passes", Json::from_i64(adaptive_probe as i64));
+            g7.set(
+                "adaptive_total_samples",
+                Json::from_i64(g7_stats.adaptive_total as i64),
+            );
+            g7.set(
+                "adaptive_uniform_total_samples",
+                Json::from_i64(g7_stats.adaptive_uniform as i64),
+            );
+            g7.set(
+                "adaptive_variance_scale",
+                Json::from_f64(g7_stats.adaptive_scale),
+            );
+        }
+        if !aov_channels.is_empty() {
+            let names: Vec<String> = aov_channels
+                .iter()
+                .map(|channel| channel.as_str().to_string())
+                .collect();
+            g7.set("aov", Json::from_str(&names.join(",")));
+        }
+        // ★ **逐像素统计量**(样本数 + 方差)—— 让"采了多少样本"可查。
+        g7.set(
+            "samples_per_pixel",
+            jobj! {
+                "min" => Json::from_i64(g7_stats.min_samples as i64),
+                "max" => Json::from_i64(g7_stats.max_samples as i64),
+                "mean" => Json::from_f64(g7_stats.mean_samples),
+            },
+        );
+        g7.set(
+            "pixel_variance",
+            jobj! {
+                "max" => Json::from_f64(g7_stats.max_variance),
+                "mean" => Json::from_f64(g7_stats.mean_variance),
+            },
+        );
+        provenance.set("g7", g7);
+    }
     // ★ BRDF 能量拆分的出处(口径 A:缺省 legacy ⇒ 一个字都不写 ⇒ 产物逐字节不变)。
     if shade_params.brdf_energy != cprime_shade::BrdfEnergy::Legacy {
         provenance.set(
@@ -7110,6 +11883,9 @@ fn run_with_args(args: Vec<String>) -> i32 {
         provenance,
         &assets_used,
         &render_mode,
+        // ★ **G5**:帧体格式 + 曝光(进帧表)。
+        frame_format,
+        shade_params.exposure,
     );
     let manifest_path = out_dir.join("manifest.json");
     if let Err(err) = std::fs::write(&manifest_path, json::to_string_pretty(&manifest)) {
@@ -7144,6 +11920,7 @@ mod tests {
             mesh: None,
             mesh_normals: None,
             mesh_vertex_normals: None,
+            mesh_uvs: None,
             mesh_lods: None,
             part_id: "p".to_string(),
             member_id: "m".to_string(),
@@ -7190,6 +11967,33 @@ mod tests {
         let p = part("sphere", [0.1, 0.1, 0.1]);
         assert!(p.triangles_with(Geometry::Prism, CylinderSize::Diameter).len() > 12);
     }
+
+    /// ★ **G6.6:两"份场景状态"的件心不同 ⇒ 必须判成"不能复用基准状态"**。
+    ///
+    /// ★ 这条测试抓的是 G6.6 修的那个 bug:**自己跟自己比 ⇒ 恒真** ⇒
+    ///   运动模糊的子帧**从不重建**阴影深度图与 PT 场景
+    ///   ⇒ 移动件的阴影/间接光**滞后在基准状态上**。
+    #[test]
+    fn reuse_base_state_is_false_when_part_centers_differ() {
+        let base = vec![part("box", [0.1, 0.1, 0.1])];
+        let mut moved = base.clone();
+        moved[0].center = [0.05, 0.0, 0.0];
+        // ★ 底层判据:两个**不同**的状态 ⇒ 不相同。
+        assert!(!same_part_centers(&moved, &base));
+        // ★ 决策层:件心变了 ⇒ **不能**复用基准状态(⇒ 必须重建阴影/PT 场景)。
+        assert!(!can_reuse_base_state(&moved, &base));
+        // ★ 反过来:完全相同 ⇒ 复用(累积的 N 遍零额外开销)。
+        assert!(can_reuse_base_state(&base, &base));
+        assert!(same_part_centers(&base, &base));
+    }
+
+    /// ★ **G6.6:件数不同 ⇒ 也不能复用**(状态不是同一份)。
+    #[test]
+    fn reuse_base_state_is_false_when_part_counts_differ() {
+        let base = vec![part("box", [0.1, 0.1, 0.1])];
+        let more = vec![part("box", [0.1, 0.1, 0.1]), part("box", [0.1, 0.1, 0.1])];
+        assert!(!can_reuse_base_state(&more, &base));
+    }
 }
 
 #[cfg(test)]
@@ -7231,5 +12035,105 @@ mod mesh_tests {
         assert_eq!(id, "asset://mesh/x");
         assert_eq!(triangles.len(), 1);
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// ★ **UV 段**(G3):资产给了 `uvs[]` ⇒ 逐三角面解析出**三个角的 UV**;
+    ///   给了 `triangle_uvs[]` ⇒ 每角独立(接缝);没给 ⇒ 每角用自己的顶点下标。
+    #[test]
+    fn mesh_asset_reads_uvs() {
+        let dir = std::env::temp_dir().join(format!("simspace-mesh-uv-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("uv.mesh.json");
+        std::fs::write(
+            &path,
+            "{\"format\":\"simspace-mesh/1.0\",\"id\":\"asset://mesh/uv\",\
+             \"vertices\":[[0,0,0],[1,0,0],[0,1,0],[1,1,0]],\"triangles\":[[0,1,2],[1,3,2]],\
+             \"uvs\":[[0,0],[1,0],[0,1],[1,1]]}",
+        )
+        .unwrap();
+        let asset = read_mesh_asset_full(&path).unwrap();
+        let uvs = asset.uvs.expect("资产给了 uvs[] ⇒ 必须读出来");
+        assert_eq!(uvs.len(), 2, "两个三角面 ⇒ 两组角 UV");
+        assert_eq!(uvs[0][0], [0.0, 0.0]);
+        assert_eq!(uvs[0][1], [1.0, 0.0]);
+        assert_eq!(uvs[0][2], [0.0, 1.0]);
+        // 没有 UV 的资产 ⇒ None(盒投影回落)。
+        let path2 = dir.join("nouv.mesh.json");
+        std::fs::write(
+            &path2,
+            "{\"format\":\"simspace-mesh/1.0\",\"id\":\"asset://mesh/nouv\",\
+             \"vertices\":[[0,0,0],[1,0,0],[0,1,0]],\"triangles\":[[0,1,2]]}",
+        )
+        .unwrap();
+        let asset2 = read_mesh_asset_full(&path2).unwrap();
+        assert!(asset2.uvs.is_none(), "没有 uvs[] ⇒ 必须回落成 None(盒投影)");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// ★ **UV 解析出错的资产必须被拒**(契约破坏不猜)。
+    #[test]
+    fn mesh_asset_rejects_bad_uvs() {
+        let dir = std::env::temp_dir().join(format!("simspace-mesh-baduv-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        // uvs 数 ≠ 顶点数 ⇒ 明确报错。
+        let path = dir.join("bad.mesh.json");
+        std::fs::write(
+            &path,
+            "{\"format\":\"simspace-mesh/1.0\",\"id\":\"asset://mesh/bad\",\
+             \"vertices\":[[0,0,0],[1,0,0],[0,1,0]],\"triangles\":[[0,1,2]],\"uvs\":[[0,0]]}",
+        )
+        .unwrap();
+        assert!(read_mesh_asset_full(&path).is_err(), "uvs 数与顶点数不符必须报错");
+        // triangle_uvs 越界 ⇒ 明确报错。
+        let path2 = dir.join("bad2.mesh.json");
+        std::fs::write(
+            &path2,
+            "{\"format\":\"simspace-mesh/1.0\",\"id\":\"asset://mesh/bad2\",\
+             \"vertices\":[[0,0,0],[1,0,0],[0,1,0]],\"triangles\":[[0,1,2]],\"uvs\":[[0,0],[1,0],[0,1]],\
+             \"triangle_uvs\":[[0,1,7]]}",
+        )
+        .unwrap();
+        assert!(read_mesh_asset_full(&path2).is_err(), "triangle_uvs 越界必须报错");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// ★ **解析 UV 导数**(G3):已知雅可比 ⇒ 导数必须**逐位**对得上。
+    #[test]
+    fn uv_gradient_matches_analytic_derivative() {
+        // 屏幕三角形(0,0)(2,0)(0,2);UV = (x/2, y/2) ⇒ du/dx = 0.5、dv/dy = 0.5。
+        let screen = [[0.0, 0.0], [2.0, 0.0], [0.0, 2.0]];
+        let uvs = [[0.0, 0.0], [1.0, 0.0], [0.0, 1.0]];
+        let (dx, dy) = uv_gradient(screen, uvs);
+        assert!((dx[0] - 0.5).abs() < 1.0e-12, "du/dx 应 = 0.5,实际 {}", dx[0]);
+        assert!(dx[1].abs() < 1.0e-12, "dv/dx 应 = 0,实际 {}", dx[1]);
+        assert!(dy[0].abs() < 1.0e-12, "du/dy 应 = 0,实际 {}", dy[0]);
+        assert!((dy[1] - 0.5).abs() < 1.0e-12, "dv/dy 应 = 0.5,实际 {}", dy[1]);
+        // 退化的三角形(面积为 0)⇒ 导数为 0(不许 NaN)。
+        let flat = uv_gradient([[0.0, 0.0], [1.0, 0.0], [2.0, 0.0]], uvs);
+        assert_eq!(flat.0, [0.0, 0.0]);
+        assert_eq!(flat.1, [0.0, 0.0]);
+    }
+
+    /// ★ **透视校正的 UV 插值**(G3):重心权重 ⇒ 插值到三角形重心处应等于三顶点 UV 的平均。
+    #[test]
+    fn perspective_uv_interpolates_barycentrically() {
+        let make = |uv: [f64; 2]| Vertex {
+            x: 0,
+            y: 0,
+            z: 1_000_000,
+            w: [0, 0, 0],
+            n: [0.0, 0.0, 0.0],
+            uv,
+        };
+        let vertices = [make([0.0, 0.0]), make([1.0, 0.0]), make([0.0, 1.0])];
+        // 等权重(三个 z 相同 ⇒ 透视校正退化成重心平均)。
+        let weights = [1i128, 1, 1];
+        let uv = perspective_uv(vertices, weights);
+        assert!((uv[0] - 1.0 / 3.0).abs() < 1.0e-12, "u 应 = 1/3,实际 {}", uv[0]);
+        assert!((uv[1] - 1.0 / 3.0).abs() < 1.0e-12, "v 应 = 1/3,实际 {}", uv[1]);
+        // 权重全在第一个顶点 ⇒ 插值到它的 UV。
+        let uv = perspective_uv(vertices, [3, 0, 0]);
+        assert!((uv[0] - 0.0).abs() < 1.0e-12);
+        assert!((uv[1] - 0.0).abs() < 1.0e-12);
     }
 }

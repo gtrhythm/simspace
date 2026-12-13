@@ -1,0 +1,354 @@
+{
+ "app": "coffee-switch-actuator",
+ "coverage": {
+  "action_time": "L1+",
+  "belt_wear": "L4+",
+  "clearance_chain": "L4+",
+  "detent_breakout": "L1+",
+  "grip_friction": "L1+",
+  "mechanism_contact": "L3+",
+  "output_force": "L1+",
+  "paint_pressure": "L1+",
+  "stroke": "L1+"
+ },
+ "coverage_tables": {
+  "coffee-switch": {
+   "defect_phenomena": {
+    "D1": "mechanism_contact",
+    "D2": "clearance_chain"
+   },
+   "levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "note": "咖啡机开关执行器『现象 × 级别』覆盖表(粒度=现象集合轴,不是精度轴);**真源声明**,工具只读",
+   "rows": [
+    [
+     "行程/输出力",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "动作时间(含理想回位)",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "机构接触/摩擦/脱扣",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见",
+     "可见"
+    ],
+    [
+     "抓握摩擦/漆面压强",
+     "不可见",
+     "近似(系数)",
+     "近似",
+     "可见",
+     "可见"
+    ],
+    [
+     "装配间隙链/带磨损",
+     "不可见",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见"
+    ]
+   ]
+  }
+ },
+ "criteria_requirements": {
+  "action_time_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "action_time"
+   ],
+   "reason": "动作时间=行程÷平均速度(含理想回位) ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "drive_machine",
+    "power_ble"
+   ]
+  },
+  "flip_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "stroke",
+    "output_force"
+   ],
+   "reason": "L1 已可判(行程/力窗口);但**接触成立本身是假定** ⇒ 结论应读作'在假定接触成立下成立'",
+   "requires_level": "L1",
+   "scope_units": [
+    "drive_machine"
+   ]
+  },
+  "force_margin_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "output_force"
+   ],
+   "reason": "输出力与需求力之比=算式 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "drive_machine"
+   ]
+  },
+  "grip_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "grip_friction"
+   ],
+   "reason": "抓握摩擦=系数式 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "drive_machine"
+   ]
+  },
+  "mechanism_contact_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "mechanism_contact"
+   ],
+   "reason": "真实接触/摩擦/脱扣过程需接触力学;L1 不可见 ⇒ 该判据在当前粒度**不可判**",
+   "requires_level": "L3",
+   "scope_units": [
+    "drive_machine"
+   ]
+  },
+  "mount_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "clearance_chain"
+   ],
+   "reason": "clearance_chain(装配间隙链)需制造级公差数据;L1 不可见 ⇒ 当前粒度**不可判**",
+   "requires_level": "L4",
+   "scope_units": [
+    "drive_bracket"
+   ]
+  },
+  "paint_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "paint_pressure"
+   ],
+   "reason": "漆面压强=力÷接触面积(包络) ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "drive_machine"
+   ]
+  },
+  "stroke_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "stroke"
+   ],
+   "reason": "行程=算式输出 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "drive_machine"
+   ]
+  }
+ },
+ "functions": {
+  "actuate": {
+   "base": {
+    "assumes": [
+     "行程=连杆几何比",
+     "接触成立(不判接触力学)"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "接触应力分布(L3)",
+     "摩擦发热"
+    ]
+   },
+   "scope_units": [
+    "drive_machine"
+   ]
+  },
+  "mount": {
+   "base": {
+    "assumes": [
+     "安装为刚性基准"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "装配公差链(L4)",
+     "安装面接触(L3)"
+    ]
+   },
+   "scope_units": [
+    "drive_bracket"
+   ]
+  },
+  "supply": {
+   "base": {
+    "assumes": [
+     "电源/气源为常数"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "瞬态与电网波动"
+    ]
+   },
+   "scope_units": [
+    "power_ble"
+   ]
+  }
+ },
+ "known_uncovered": [
+  "mechanism_contact_ok(真实接触/摩擦/脱扣):L1 不可判(接触为假定)⇒ 需 L3 接触级",
+  "丝杠家族的回位相位:当前模型的动作时间含理想回位;实测回位(含摩擦/温度/批次)未建模",
+  "clearance_chain(装配误差链:多环节叠加 + 基准体系):未建模",
+  "mount_ok(装配间隙链)与 belt_wear(带磨损)在 L4 未建模 ⇒ '装得下吗/磨得坏吗'类结论当前**不可判**",
+  "P-made-finger-30: 件 made-finger-30(压指本体 PA-CF 长 30 mm(3 档))⇒ **已补仿真:新增独立成员 finger_30**(几何 20×12×30 mm 取自 media/stl/finger-30.stl 包围盒;质量 2.18 g = media/cad-report.json 体积 1982.5 mm³ × ρ1100 kg/m³)⇒ 该件不再「运行期不建模」;★ 证据边界:coffee 的 catalog/parts-made.json 用 `files[]` 且 `categories` 在 `items` 之前 ⇒ part_bounds_from_catalog() 取不到行 ⇒ 该 app 的兜底几何比较**不可评**(工具侧限制)⇒ 几何改由 STL + cad-report.json 核对",
+  "P-made-finger-35: 件 made-finger-35(压指本体 PA-CF 长 35 mm(3 档))⇒ **已补仿真:新增独立成员 finger_35**(几何 20×12×35 mm 取自 media/stl/finger-35.stl;质量 3.01 g = 体积 2732.5 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+  "P-made-finger-40: 件 made-finger-40(压指本体 PA-CF 长 40 mm(3 档))⇒ **已补仿真:新增独立成员 finger_40**(几何 20×12×40 mm 取自 media/stl/finger-40.stl;质量 3.83 g = 体积 3482.5 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+  "P-made-finger-seat: 件 made-finger-seat(压指座(带 M8×1 预压螺纹座))⇒ **已补仿真:新增独立成员 finger_seat**(几何 24×18×10 mm 取自 media/stl/finger-seat.stl;质量 2.91 g = 体积 2644.48 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+  "P-made-lateral-seat: 件 made-lateral-seat(侧向弹性座(2 mm 机械限位滑柱))⇒ **已补仿真:新增独立成员 lateral_seat**(几何 16×26×14 mm 取自 media/stl/lateral-seat.stl;质量 4.39 g = 体积 3987.24 mm³ × ρ1100;挂在 finger_seat 之下 ⇒ 随滑架)⇒ 不再「运行期不建模」",
+  "P-made-lift-cam: 件 made-lift-cam(抬起凸轮(复位零受力))⇒ **已补仿真:新增独立成员 lift_cam**(几何 12×18×1.5 mm 取自 media/stl/lift-cam.stl;质量 0.24 g = 体积 217.66 mm³ × ρ1100;固定在悬臂下、停放位 Y=15)⇒ 不再「运行期不建模」",
+  "P-made-limit-block-1: 件 made-limit-block-1(机械限位块 档1(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_1**(几何 20×12×10 mm 取自 media/stl/limit-block-1.stl;质量 1.95 g = 体积 1769.48 mm³ × ρ1100;夹在导轨 MGN12H 上)⇒ 不再「运行期不建模」",
+  "P-made-limit-block-2: 件 made-limit-block-2(机械限位块 档2(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_2**(几何 20×12×10 mm 取自 media/stl/limit-block-2.stl;质量 1.95 g = 体积 1769.03 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+  "P-made-limit-block-3: 件 made-limit-block-3(机械限位块 档3(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_3**(几何 20×12×10 mm 取自 media/stl/limit-block-3.stl;质量 1.95 g = 体积 1768.58 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+  "P-made-motor-mount: 件 made-motor-mount(电机座(抱箍夹 37D 减速箱))⇒ **已补仿真:新增独立成员 motor_mount**(几何 44×44.213×14 mm 取自 media/stl/motor-mount.stl;质量 6.30 g = 体积 5731.42 mm³ × ρ1100;装在电机板背面、抱住减速箱)⇒ 不再「运行期不建模」",
+  "本 app 的物理是**外部闭式算式**(budget.py)⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 telehand(几何动)/lab(状态动)不同"
+ ],
+ "levels": {
+  "L0": "机构级:整套传动工作正常(全假定)",
+  "L1": "尺寸级:行程/力/速度为算式;接触与摩擦为假定",
+  "L2": "几何级:真几何面(孔/圆角/导轨截面);接触仍为假定",
+  "L3": "接触级:接触力学与摩擦为结果",
+  "L4": "制造级:公差/配合/表面进入模型"
+ },
+ "members": {
+  "ble": {
+   "assumes": [
+    "供气压力恒定",
+    "阀开度=占空"
+   ],
+   "coverage": [
+    "action_time"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "气源压力(常数)"
+  },
+  "bracket": {
+   "assumes": [
+    "安装面为刚性基准",
+    "装配间隙未建模"
+   ],
+   "coverage": [
+    "clearance_chain"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "安装基准(包络)"
+  },
+  "drive": {
+   "assumes": [
+    "机构接触成立(无接触求解)",
+    "摩擦系数取默认档",
+    "弹簧回位为理想回位(不含回位相位阻力)"
+   ],
+   "coverage": [
+    "stroke",
+    "output_force",
+    "action_time",
+    "detent_breakout"
+   ],
+   "invariants": {
+    "preload": 1.5,
+    "spring_k": 4000.0,
+    "stroke": 0.03
+   },
+   "invariants_note": "单位与真源一致(变体文件: stroke/spring_k/preload;stroke 单位 m)",
+   "level": "L1",
+   "projection": "行程-力曲线(算式)"
+  },
+  "machine": {
+   "assumes": [
+    "机器侧为刚性(不判机器变形)",
+    "接触成立"
+   ],
+   "coverage": [
+    "stroke",
+    "output_force"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "被驱动对象(行程/力窗口)"
+  },
+  "power": {
+   "assumes": [
+    "电源上限为常数",
+    "电流限制以占空体现"
+   ],
+   "coverage": [
+    "action_time"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "电流/功率上限(算式)"
+  }
+ },
+ "model_level": "L1",
+ "model_level_reason": "外部算式 budget.py 给出行程/力/速度/动作时间;机构接触与摩擦为**假定**(无接触求解)",
+ "note": "★ 粒度声明:开关机构在哪些现象上可判、哪些是**假定**。丝杠家族(K)已被证不可行(动作时间 2.72-2.75s > 判据 1.5s,详见 docs/design/coffee-transmission-options.md)。 ★ **v2.0**:新增 relations(关系级基座)/ functions(函数级基座)/ coverage_tables(覆盖表进真源)⇒ G6/G8/G9 对本台同样生效。",
+ "parts_ownership_note": "件→成员归属: 共 10 条, 已由 simspace:simulation-decided 判定 (member=10 · family=0 · subpart=0 · none=0) ⇒ **无待人工确认项**; 原则「不能出现没有仿真的零件」⇒ none 必须为 0; 同成员多件、几何装不进等**发现**已在本表点名(编号 P-<part_id>)。",
+ "relations": {
+  "drive_bracket": {
+   "assumes": [
+    "安装面接触为假定",
+    "装配基准偏摆未建模"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "drive",
+    "bracket"
+   ],
+   "projection": "安装基准 + 间隙链"
+  },
+  "drive_machine": {
+   "assumes": [
+    "传动比=行程比",
+    "接触成立(不判接触力学)",
+    "摩擦系数取默认档"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "drive",
+    "machine"
+   ],
+   "projection": "行程-力曲线(算式)"
+  },
+  "power_ble": {
+   "assumes": [
+    "电流上限为常数",
+    "供气压力恒定"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "power",
+    "ble"
+   ],
+   "projection": "供能上限(电流/压力)"
+  }
+ },
+ "schema": "simspace-fidelity-decl/2.0"
+}

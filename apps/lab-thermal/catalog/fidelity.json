@@ -1,0 +1,464 @@
+{
+ "app": "lab-thermal",
+ "coverage": {
+  "airflow_detail": "L3+",
+  "blade_load": "L1+",
+  "cross_heat": "L1+",
+  "exhaust_margin": "L1+",
+  "local_temp_rise": "L1+",
+  "mount_thermal_path": "L4+",
+  "power_headroom": "L1+",
+  "sensor_agreement": "L1+"
+ },
+ "coverage_tables": {
+  "lab-thermal-rack": {
+   "defect_phenomena": {
+    "D1": "airflow_detail",
+    "D2": "mount_thermal_path"
+   },
+   "levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "note": "热实验台『现象 × 级别』覆盖表(粒度=现象集合轴,不是精度轴);**真源声明**,工具只读",
+   "rows": [
+    [
+     "温升/串热",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "功率余量/排气余量",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "气流细节(涡流/局部换热)",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见",
+     "可见"
+    ],
+    [
+     "传感器一致性(含贴装)",
+     "不可见",
+     "近似",
+     "近似",
+     "可见",
+     "可见"
+    ],
+    [
+     "安装面导热链/装配公差",
+     "不可见",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见"
+    ]
+   ]
+  }
+ },
+ "criteria_requirements": {
+  "blade_load_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "blade_load"
+   ],
+   "reason": "叶片载荷=流量×动压(算式) ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "fan_01"
+   ]
+  },
+  "cross_heat_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "cross_heat"
+   ],
+   "reason": "串热=集中耦合算式 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "heater_rack",
+    "chiller_rack"
+   ]
+  },
+  "exhaust_margin_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "exhaust_margin"
+   ],
+   "reason": "排气余量=需求流量-可用流量(算式) ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "exhaust_channel"
+   ]
+  },
+  "local_temp_rise_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "local_temp_rise"
+   ],
+   "reason": "温升=集中热容算式 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "heater_rack"
+   ]
+  },
+  "power_headroom_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "power_headroom"
+   ],
+   "reason": "功率余量=额定-峰值(算式) ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "power_heater"
+   ]
+  },
+  "sensor_agreement_ok": {
+   "base_level": "L1",
+   "phenomena": [
+    "sensor_agreement"
+   ],
+   "reason": "传感器偏差=标称+偏差模型 ⇒ L1 可见",
+   "requires_level": "L1",
+   "scope_units": [
+    "sensor_device"
+   ]
+  }
+ },
+ "functions": {
+  "air_flow": {
+   "base": {
+    "assumes": [
+     "流量为集中参数"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "流场细节(L3)",
+     "通道阻力曲线辨识"
+    ]
+   },
+   "scope_units": [
+    "fan_channel",
+    "exhaust_channel"
+   ]
+  },
+  "channel": {
+   "base": {
+    "assumes": [
+     "集中热容模型"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "局部涡流与换热系数辨识(L3)",
+     "辐射(L3)"
+    ]
+   },
+   "scope_units": [
+    "fan_channel",
+    "heater_rack"
+   ]
+  },
+  "cross_heat": {
+   "base": {
+    "assumes": [
+     "串热=集中耦合"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "安装面导热链(L4)"
+    ]
+   },
+   "scope_units": [
+    "heater_rack",
+    "chiller_rack"
+   ]
+  },
+  "exhaust_margin": {
+   "base": {
+    "assumes": [
+     "余量=需求-可用流量"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "背压曲线辨识"
+    ]
+   },
+   "scope_units": [
+    "exhaust_channel"
+   ]
+  },
+  "fan_curve": {
+   "base": {
+    "assumes": [
+     "风量-转速为幂律拟合"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "效率曲线辨识",
+     "喘振/失速"
+    ]
+   },
+   "scope_units": [
+    "fan_01"
+   ]
+  },
+  "fan_force": {
+   "base": {
+    "assumes": [
+     "推力=流量×动压"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "叶片气动弹性"
+    ]
+   },
+   "scope_units": [
+    "fan_01",
+    "exhaust_fan_01"
+   ]
+  },
+  "power_headroom": {
+   "base": {
+    "assumes": [
+     "功率上限为常数"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "电网瞬态"
+    ]
+   },
+   "scope_units": [
+    "power_heater"
+   ]
+  },
+  "sensor_deviation": {
+   "base": {
+    "assumes": [
+     "偏差=线性+噪声"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "迟滞/漂移辨识",
+     "贴装接触热阻(L4)"
+    ]
+   },
+   "scope_units": [
+    "sensor_device"
+   ]
+  }
+ },
+ "known_uncovered": [
+  "airflow_detail(流场细节/局部涡流):L3 未建模",
+  "mount_thermal_path(安装面导热链):L4 未建模",
+  "风机/排气机的**效率曲线与背压**为拟合/未建模 ⇒ 排气余量结论是'在拟合曲线下'的结论",
+  "传感器**贴装接触**(安装面导热/接触热阻)未建模 ⇒ 传感器一致性结论不含接触热阻项"
+ ],
+ "levels": {
+  "L0": "机构级:整体工作正常(全假定)",
+  "L1": "尺寸级:尺寸/包络/集中参数;接触与细节为假定",
+  "L2": "几何级:真几何面;接触仍为假定",
+  "L3": "接触级:接触/流场力学为结果",
+  "L4": "制造级:公差/配合/表面进入模型"
+ },
+ "members": {
+  "chiller_01": {
+   "assumes": [
+    "冷源温度恒定",
+    "冷量充足"
+   ],
+   "coverage": [
+    "cross_heat"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "恒定冷源(算式)"
+  },
+  "dev_01": {
+   "assumes": [
+    "器件热容集中",
+    "传感器贴装接触为假定"
+   ],
+   "coverage": [
+    "local_temp_rise",
+    "sensor_agreement"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "被测器件(包络 + 集中热容)"
+  },
+  "exhaust_fan_01": {
+   "assumes": [
+    "排气流量=风机曲线",
+    "通道阻力未建模"
+   ],
+   "coverage": [
+    "exhaust_margin"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "排气风机曲线(算式)"
+  },
+  "fan_01": {
+   "assumes": [
+    "风量-转速为幂律拟合",
+    "风机效率为常数"
+   ],
+   "coverage": [
+    "local_temp_rise",
+    "blade_load"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "风机曲线(幂律拟合)"
+  },
+  "heater_01": {
+   "assumes": [
+    "加热为集中热容",
+    "散热=对流系数×温差"
+   ],
+   "coverage": [
+    "local_temp_rise"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "集中热容 + 热流"
+  },
+  "power_01": {
+   "assumes": [
+    "电源上限为常数",
+    "瞬态不建模"
+   ],
+   "coverage": [
+    "power_headroom"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "额定/峰值功率(算式)"
+  },
+  "rack_01": {
+   "assumes": [
+    "气流以集中参数等效",
+    "安装面导热忽略",
+    "传感器读数为标称"
+   ],
+   "coverage": [
+    "local_temp_rise",
+    "cross_heat",
+    "power_headroom"
+   ],
+   "invariants": {
+    "max_load_kg": 60.0
+   },
+   "level": "L1",
+   "projection": "包络 + 集中热容"
+  },
+  "sensor_01": {
+   "assumes": [
+    "偏差=线性+噪声",
+    "标定值来自真源"
+   ],
+   "coverage": [
+    "sensor_agreement"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "projection": "标称读数 + 偏差模型"
+  }
+ },
+ "model_level": "L1",
+ "model_level_reason": "热学为集中参数(集总)模型;真实气流/辐射/安装面导热为假定",
+ "note": "★ 粒度声明:见 docs/design/fidelity-levels-and-cross-level-invariants.md。 ★ **v2.0**:新增 relations(关系级基座)/ functions(函数级基座)/ coverage_tables(覆盖表进真源)⇒ G6/G8/G9 对本台同样生效。",
+ "parts_ownership_note": "件→成员归属: 共 0 条, 已由 simspace:simulation-decided 判定 (member=0 · family=0 · subpart=0 · none=0) ⇒ **无待人工确认项**; 原则「不能出现没有仿真的零件」⇒ none 必须为 0; 同成员多件、几何装不进等**发现**已在本表点名(编号 P-<part_id>)。",
+ "relations": {
+  "chiller_rack": {
+   "assumes": [
+    "冷源温度恒定",
+    "冷量充足"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "chiller_01",
+    "rack_01"
+   ],
+   "projection": "恒定冷源耦合"
+  },
+  "exhaust_channel": {
+   "assumes": [
+    "排气流量=风机曲线",
+    "通道阻力未建模"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "exhaust_fan_01",
+    "rack_01"
+   ],
+   "projection": "排气流量余量(算式)"
+  },
+  "fan_channel": {
+   "assumes": [
+    "气流以集中参数等效",
+    "通道容积为常数"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "fan_01",
+    "rack_01"
+   ],
+   "projection": "集中气流 + 集中热容"
+  },
+  "heater_rack": {
+   "assumes": [
+    "导热=集中热容耦合",
+    "安装面导热忽略"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "heater_01",
+    "rack_01"
+   ],
+   "projection": "集中热容耦合"
+  },
+  "power_heater": {
+   "assumes": [
+    "电源上限为常数"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "power_01",
+    "heater_01"
+   ],
+   "projection": "功率上限(算式)"
+  },
+  "sensor_device": {
+   "assumes": [
+    "传感器贴装接触为假定",
+    "偏差=线性+噪声"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "sensor_01",
+    "dev_01"
+   ],
+   "projection": "读数 + 偏差模型"
+  }
+ },
+ "schema": "simspace-fidelity-decl/2.0"
+}

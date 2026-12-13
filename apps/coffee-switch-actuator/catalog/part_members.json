@@ -1,0 +1,199 @@
+{
+ "app": "coffee-switch-actuator",
+ "assignments": [
+  {
+   "basis": "压指本体 30 mm 档 ⇒ 仿真侧独立成员 finger_30(几何取自 media/stl/finger-30.stl 包围盒)",
+   "candidates": [
+    "finger_30"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "finger_30",
+   "name": "压指本体 PA-CF 长 30 mm(3 档)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 finger_30 ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-finger-30",
+   "suggested_member_id": "finger_30"
+  },
+  {
+   "basis": "压指本体 35 mm 档 ⇒ 仿真侧独立成员 finger_35(几何取自 media/stl/finger-35.stl 包围盒)",
+   "candidates": [
+    "finger_35"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "finger_35",
+   "name": "压指本体 PA-CF 长 35 mm(3 档)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 finger_35 ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-finger-35",
+   "suggested_member_id": "finger_35"
+  },
+  {
+   "basis": "压指本体 40 mm 档 ⇒ 仿真侧独立成员 finger_40(几何取自 media/stl/finger-40.stl 包围盒)",
+   "candidates": [
+    "finger_40"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "finger_40",
+   "name": "压指本体 PA-CF 长 40 mm(3 档)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 finger_40 ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-finger-40",
+   "suggested_member_id": "finger_40"
+  },
+  {
+   "basis": "压指座 ⇒ 仿真侧独立成员 finger_seat(几何取自 media/stl/finger-seat.stl 包围盒)",
+   "candidates": [
+    "finger_seat"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "finger_seat",
+   "name": "压指座(带 M8×1 预压螺纹座)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 finger_seat ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-finger-seat",
+   "suggested_member_id": "finger_seat"
+  },
+  {
+   "basis": "侧向弹性座 ⇒ 仿真侧独立成员 lateral_seat(几何取自 media/stl/lateral-seat.stl 包围盒)",
+   "candidates": [
+    "lateral_seat"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "lateral_seat",
+   "name": "侧向弹性座(2 mm 机械限位滑柱)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 lateral_seat ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-lateral-seat",
+   "suggested_member_id": "lateral_seat"
+  },
+  {
+   "basis": "抬起凸轮 ⇒ 仿真侧独立成员 lift_cam(几何取自 media/stl/lift-cam.stl 包围盒)",
+   "candidates": [
+    "lift_cam"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "lift_cam",
+   "name": "抬起凸轮(复位零受力)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 lift_cam ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-lift-cam",
+   "suggested_member_id": "lift_cam"
+  },
+  {
+   "basis": "机械限位块 档1 ⇒ 仿真侧独立成员 limit_block_1(几何取自 media/stl/limit-block-1.stl 包围盒)",
+   "candidates": [
+    "limit_block_1"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "limit_block_1",
+   "name": "机械限位块 档1(可调 ±5 mm)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 limit_block_1 ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-limit-block-1",
+   "suggested_member_id": "limit_block_1"
+  },
+  {
+   "basis": "机械限位块 档2 ⇒ 仿真侧独立成员 limit_block_2(几何取自 media/stl/limit-block-2.stl 包围盒)",
+   "candidates": [
+    "limit_block_2"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "limit_block_2",
+   "name": "机械限位块 档2(可调 ±5 mm)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 limit_block_2 ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-limit-block-2",
+   "suggested_member_id": "limit_block_2"
+  },
+  {
+   "basis": "机械限位块 档3 ⇒ 仿真侧独立成员 limit_block_3(几何取自 media/stl/limit-block-3.stl 包围盒)",
+   "candidates": [
+    "limit_block_3"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "limit_block_3",
+   "name": "机械限位块 档3(可调 ±5 mm)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 limit_block_3 ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-limit-block-3",
+   "suggested_member_id": "limit_block_3"
+  },
+  {
+   "basis": "电机座(抱箍夹 37D 减速箱)⇒ 仿真侧独立成员 motor_mount(几何取自 media/stl/motor-mount.stl 包围盒)",
+   "candidates": [
+    "motor_mount"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "motor_mount",
+   "name": "电机座(抱箍夹 37D 减速箱)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 motor_mount ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-motor-mount",
+   "suggested_member_id": "motor_mount"
+  }
+ ],
+ "counts": {
+  "auto_suggested": 0,
+  "decided_by_simulation": 10,
+  "made_total": 18,
+  "needs_choice": 10,
+  "ownership_family": 0,
+  "ownership_member": 10,
+  "ownership_none": 0,
+  "pending_human": 0,
+  "shape_like": 0,
+  "without_member": 10
+ },
+ "note": "件→装配成员 归属。★ **机器只给建议**：真源里这些件没有声明成员（catalog member_id 空 · visual-map 无同名项 · BOM linked=false）⇒ 人确认后把 `member_id` 填上并置 `confirmed: true` 才生效。kind=shape 的行是形状板件（随形状走），通常标 `随所属形状` 即可。 〔2026-12-09〕归属已由 simspace:simulation-decided 判定：member=10 / family=0 / none=0；**证据写在每行 note 里**；none 的件须在 app 的 fidelity.json 登记 not_modeled。",
+ "schema": "simspace-part-member-table/1.0"
+}

@@ -1,0 +1,18 @@
+{
+ "app": "lab-thermal",
+ "assignments": [],
+ "counts": {
+  "auto_suggested": 0,
+  "decided_by_simulation": 38,
+  "made_total": 0,
+  "needs_choice": 0,
+  "ownership_family": 5,
+  "ownership_member": 15,
+  "ownership_none": 18,
+  "pending_human": 0,
+  "shape_like": 0,
+  "without_member": 0
+ },
+ "note": "件→装配成员 归属。★ **机器只给建议**：真源里这些件没有声明成员 ⇒ 人确认后填 `member_id` 并置 `confirmed: true` 才生效。 〔2026-12-09〕归属已由 simspace:simulation-decided 判定：member=15 / family=5 / none=18；**证据写在每行 note 里**；none 的件须在 app 的 fidelity.json 登记 not_modeled。",
+ "schema": "simspace-part-member-table/1.0"
+}

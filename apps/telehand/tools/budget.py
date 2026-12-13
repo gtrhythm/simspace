@@ -339,6 +339,11 @@ def stage_chain(p: dict, f: str, mode: str = "force", assist_scale: float = 1.0,
     cap_opt = capstan(mu_opt, wrap_total(p))
     loss_frac = cap["loss_frac"] + extra_loss
     loss_frac_opt = cap_opt["loss_frac"] + extra_loss
+    # 退化对照：涂层缺失/未按规格供货 ⇒ 未润滑钢内丝↔PTFE 管（`friction_coef_unlubricated`）
+    mu_un = arm["cable"].get("friction_coef_unlubricated")
+    loss_frac_un = (
+        capstan(mu_un, wrap_total(p))["loss_frac"] + extra_loss if mu_un is not None else None
+    )
     add(
         "S6 臂内绕行摩擦（绞盘效应）",
         loss_frac,
@@ -347,6 +352,7 @@ def stage_chain(p: dict, f: str, mode: str = "force", assist_scale: float = 1.0,
         margin=p["targets"]["cable_loss_max_frac"] - loss_frac,
         note="F_out = F_in/e^{μβ}，**名义 μ=%.2f**、β=%.0f°（%d 节×%.0f°）⇒ 损耗 %.1f%%，判据 ≤%.0f%% ⇒ 裕度 %+.1f%%"
         "（乐观工况 μ=%.2f ⇒ %.1f%%；**判据以名义值为准**）"
+        "%s"
         % (
             mu,
             cap["beta_rad"] / DEG,
@@ -357,6 +363,16 @@ def stage_chain(p: dict, f: str, mode: str = "force", assist_scale: float = 1.0,
             (p["targets"]["cable_loss_max_frac"] - loss_frac) * 100.0,
             mu_opt,
             loss_frac_opt * 100.0,
+            (
+                "（退化对照 μ=%.2f ⇒ %.1f%% ⇒ %s）"
+                % (
+                    mu_un,
+                    loss_frac_un * 100.0,
+                    "达标" if loss_frac_un <= p["targets"]["cable_loss_max_frac"] else "**超判据 ⇒ 需降包角兜底**",
+                )
+                if loss_frac_un is not None
+                else ""
+            ),
         ),
     )
 
@@ -670,8 +686,10 @@ def assist_gain(p: dict) -> dict:
 # ---------------------------------------------------------------------------
 
 
-def judge(conclusion, value, threshold, unit, note, margin=None):
-    return {
+def judge(conclusion, value, threshold, unit, note, margin=None, cid=None):
+    """★ 带**判据 id**(与空间定义 `criteria[].id` 对齐)⇒ 预算的每条结论都能对回空间判据
+    ("每条结论配机检"是本 app 的口径;没有 id 就只能靠 note 猜)。"""
+    r = {
         "conclusion": conclusion,
         "value": value,
         "threshold": threshold,
@@ -679,6 +697,9 @@ def judge(conclusion, value, threshold, unit, note, margin=None):
         "margin": margin,
         "note": note,
     }
+    if cid:
+        r["criterion_id"] = cid
+    return r
 
 
 def evaluate(p: dict, vid: str, overlay: dict) -> dict:
@@ -731,6 +752,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             "弯折 %.0f°/节：弓形余长 %.3f mm ⇒ 索长误差 ⇒ 远端角误差 %.3f°，加机械回差 %.2f°"
             % (bend_deg, worst["excess_len_total_mm"], worst["angle_error_deg"], backlash["mechanical_deg"]),
             tg["fidelity_max_deg"] - angle_err,
+            cid="fidelity_ok",
         )
     )
 
@@ -746,6 +768,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             % (backlash["mechanical_deg"], pv["arm"]["cable"]["pre_tension"], backlash["friction_deadband_deg"],
                pv["arm"]["cable"]["friction_coef"]),
             tg["backlash_max_deg"] - bl,
+            cid="backlash_ok",
         )
     )
 
@@ -760,6 +783,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             "绞盘效应 e^{μβ}，μ=%.2f、β=%.0f°（设计值）"
             % (pv["arm"]["cable"]["friction_coef"], wrap_total(pv) / DEG),
             tg["cable_loss_max_frac"] - loss,
+            cid="cable_loss_ok",
         )
     )
 
@@ -782,6 +806,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
                 worst["tension_change_N"] / tg["tension_variation_max_frac"],
             ),
             tg["tension_variation_max_frac"] - tvar,
+            cid="tension_variation_ok",
         )
     )
 
@@ -797,6 +822,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             % (gain["workload"], gain["assist_torque_Nm"], gain["human_torque_at_workload_Nm"], g - 1.0)
             + ("（变体关闭助力 ⇒ 该判据判不了）" if assist_on <= 0 else ""),
             g - tg["assist_gain_min"],
+            cid="assist_gain_ok",
         )
     )
 
@@ -812,6 +838,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             "远端 %s 档目标指尖力 %.0f N（需人手 %.3f N 指尖力，被动增益 %.1f×）"
             % (remote_mode, got, mid_req["human_finger_force_need"], mid_req["passive_gain"]),
             got - need,
+            cid="tip_force_ok",
         )
     )
 
@@ -834,6 +861,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             % (e_spring, pv["assist"]["spring_k"], pv["assist"]["spring_stroke"] * 1000.0, e_remote,
                tg["energy_max_J"] / energy if energy > 0 else float("inf")),
             tg["energy_max_J"] - energy,
+            cid="energy_ok",
         )
     )
 
@@ -849,6 +877,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             "单节弯折上限 %.0f°，限位余量要求 %.0f° ⇒ 可用 %.0f°；本变体用 %.0f°"
             % (pv["arm"]["joint"]["max_bend_deg"], tg["joint_limit_margin_deg"], margin_deg, used),
             margin_deg - used,
+            cid="bend_limit_ok",
         )
     )
 
@@ -863,6 +892,7 @@ def evaluate(p: dict, vid: str, overlay: dict) -> dict:
             "单向离合装在**助力驱**侧（助力鼓→输出轴，单向）：人往开启方向运动时离合空转 ⇒ "
             "传给手的力矩=0 ⇒ 不被顶手；反号用例见 conformance 用例（framework-lib 侧）",
             0.0,
+            cid="clutch_reverse_ok",
         )
     )
 

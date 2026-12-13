@@ -1,0 +1,377 @@
+{
+ "app": "laser-engraver",
+ "artifacts": [
+  {
+   "id": "gear-design-A",
+   "level": "L2",
+   "note": "真渐开线齿廓 + 强度算式 + 缺陷检出(根切/制造不可能);与空间 L1 的跨级不变量 24 项 0 漂移",
+   "projection": "envelope_mm + 运动学比(m/z⇒i)"
+  }
+ ],
+ "coverage": {
+  "axis_geometry": "L1+",
+  "backlash": "L4+",
+  "center_distance": "L1+",
+  "contact_stress": "L3+",
+  "kerf_effect": "L1+(作为参数假定)",
+  "manufacturability_of_gear": "L2+",
+  "root_interference": "L2+",
+  "toolpath": "L1+",
+  "tooth_contact_stress": "L2+(近似)/L3+(结果)",
+  "transmission_ratio": "L1+"
+ },
+ "coverage_tables": {
+  "gear-train-A": {
+   "defect_phenomena": {
+    "D1": "root_interference",
+    "D2": "manufacturability_of_gear"
+   },
+   "levels": [
+    "L0",
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+   ],
+   "note": "齿轮传动链的『现象 × 级别』覆盖表(粒度=现象集合轴,不是精度轴);**真源声明**,工具只读",
+   "rows": [
+    [
+     "传动比/转速",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "中心距/装配",
+     "假定",
+     "可算",
+     "可算",
+     "可算",
+     "可算"
+    ],
+    [
+     "根切/齿根干涉",
+     "不可见",
+     "不可见",
+     "可见",
+     "可见",
+     "可见"
+    ],
+    [
+     "齿面接触应力",
+     "不可见",
+     "不可见",
+     "近似(包络)",
+     "可见",
+     "可见"
+    ],
+    [
+     "齿形公差影响",
+     "不可见",
+     "不可见",
+     "不可见",
+     "不可见",
+     "可见"
+    ]
+   ]
+  }
+ },
+ "criteria_requirements": {
+  "contact_pressure_below_tensile_ok": {
+   "base_level": "L3",
+   "phenomena": [
+    "contact_stress"
+   ],
+   "reason": "接触压力只有 L3 接触力学才算得出(Hertz 线接触)⇒ L1/L2 **不可判**；★ 阈值暂用 **S45C 抗拉强度下限 690 N/mm²**(KHK Gear Materials 表 9.1)作**代理上限** ⇒ 结论只说明『没超过抗拉强度量级』，**不等于**『接触安全』(许用接触压力尚无权威出处)",
+   "requires_level": "L3",
+   "scope_units": [
+    "frame_bench"
+   ]
+  },
+  "manufacturability_of_gear_ok": {
+   "available_at": "gear-design-A(L2 产物)",
+   "reason": "齿根圆 vs 轴径的制造可行性需真齿廓;L1 不可见",
+   "requires_level": "L2"
+  },
+  "root_interference_ok": {
+   "available_at": "gear-design-A(L2 产物,非运行期判据)",
+   "reason": "根切/干涉只在真齿廓几何下可见;L1 的齿轮是圆柱 ⇒ **不可判**(不是通过)",
+   "requires_level": "L2"
+  }
+ },
+ "functions": {
+  "axis_closed_loop": {
+   "base": {
+    "assumes": [
+     "刚体运动学+回差",
+     "六项误差分解为参数式"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "齿面接触(L3)",
+     "结构模态"
+    ]
+   },
+   "scope_units": [
+    "head_axis"
+   ]
+  },
+  "gantry_tilt": {
+   "base": {
+    "assumes": [
+     "热膨胀系数=常数(线性)"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "结构有限元"
+    ]
+   },
+   "scope_units": [
+    "head"
+   ]
+  },
+  "gcode_motion": {
+   "base": {
+    "assumes": [
+     "梯形速度剖面",
+     "导程/细分=参数"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "伺服动态",
+     "结构振动"
+    ]
+   },
+   "scope_units": [
+    "axis_a",
+    "axis_x",
+    "axis_y",
+    "axis_z"
+   ]
+  },
+  "laser_cut": {
+   "base": {
+    "assumes": [
+     "能量密度=代数式",
+     "kerf/mark_depth 不随位置变"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "熔池几何",
+     "喷流/等离子效应",
+     "齿面接触应力(L3)"
+    ]
+   },
+   "scope_units": [
+    "head_workpiece"
+   ]
+  },
+  "laser_heat": {
+   "base": {
+    "assumes": [
+     "一阶集中热节点",
+     "功率降额为线性"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "辐射/对流换热系数辨识",
+     "涂层热容"
+    ]
+   },
+   "scope_units": [
+    "head"
+   ]
+  },
+  "projector_pose": {
+   "base": {
+    "assumes": [
+     "投影仪噪声/偏置/漂移为参数"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "镜头畸变"
+    ]
+   },
+   "scope_units": [
+    "head_projector"
+   ]
+  },
+  "support_contact": {
+   "base": {
+    "assumes": [
+     "支撑刚体/静力"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "接触应力分布"
+    ]
+   },
+   "scope_units": [
+    "frame_bench"
+   ]
+  },
+  "support_hertz_contact": {
+   "base": {
+    "assumes": [
+     "Hertz 线接触按**声明的接触输入量**计算(不假定接触成立)",
+     "机架脚棱圆角 × 平面台面 = 线接触(带号曲率口径)",
+     "接触压力/剪应力/带宽由 `le.hertz_contact` 扩展算 ⇒ 是**结果**不是假定"
+    ],
+    "level": "L3",
+    "not_modeled": [
+     "接触疲劳/寿命",
+     "温度依赖的弹性模量",
+     "多点接触与表面粗糙度"
+    ]
+   },
+   "carrier": "support_contact",
+   "carrier_note": "空间里的载体是 support_contact(它同时产出 L1 的装配事实);本条目只把**接触机制**升到 L3 ⇒ 两个条目共享同一个空间行为 ⇒ 用 carrier 显式说明,不凭空多出一个函数",
+   "note": "★ 空间里的载体函数是 `support_contact`(它同时产出 L1 的**装配事实** seat_gap/bearing_margin ⇒ 那个**关系**仍是 L1);本条目只把**接触机制**升到 L3。",
+   "scope_units": [
+    "frame_bench"
+   ]
+  }
+ },
+ "known_uncovered": [
+  "root_interference_ok(根切/干涉)与 manufacturability_of_gear_ok(齿轮制造可行性):在 L1 运行期模型中**不可判**(L1 齿轮是圆柱);已在 L2 产物 artifacts/gear-design-A 中检出两条缺陷(D1 根切 z=12<z_min 17.10;D2 齿根圆 7.6mm<轴 ⌀8 ⇒ 造不出来)",
+  "tooth_contact_stress:L2 为包络近似,L3 未建模",
+  "backlash(齿侧间隙对传动的影响):L4 未建模(公差带仅覆盖配合件,见 tools/validate/fit_chain.py)",
+  "变位极限表未内置(Benchmark B2):DIN 3967 的 x_min(z) 极限表**未接入** ⇒ 变位设计只能按解析式近似(x=0.3 的算例已逐项对拍一致),变位极限的结论**不可查表核**",
+  "公差累积未做(Benchmark 限制):齿轮副的侧隙/公差**未做 stack-up 传播**(fits.json 只有单对间隙带) ⇒ '造出来会不会顶齿/卡死'这类结论**当前不可判**",
+  "齿形/齿距误差未进误差分解(Benchmark 限制):误差六项是**轴**的回差/螺距/热/柔度/倾斜/丢步 ⇒ 缺**齿面误差**项(工业上是传动误差主项之一) ⇒ 传动误差模型**不完整**",
+  "Benchmark B6(丝杠 · THK 官方表 · ISO 3408-3/JIS B 1192 口径)查出的 **10 条机器级判定**(逐条点名行 id;门禁 tools/validate/benchmark_gate.py 会核「有没有登记」):**S1b** X/Y 轴 200mm 行程导程误差 20µm ⇒ 只达 **C5**(200mm 档允许 20µm,恰好卡线)、**不达 C3**(差 10µm);**S1e** Z 轴 100mm 行程 10µm ⇒ **不达 C5**(差 2µm);**S1f** Z 轴**不达 C3**(差 3µm) ⇒ **这台机是 C5/C7 级,不是 C3 级** ⇒ 任何按 C3 写的验收单都过不了(要 C3 需把 100ppm 降到 ≤50ppm)。**S2b/S2c/S2d** 反向间隙 50µm 只够最松的 **G3** 档 ⇒ 过不了 **G2**(差 30µm)/**G1**(差 40µm)/预压 **G0**(差 50µm);**S2g** 该间隙折合 **20 个轴步**(步距 2.5µm)而 G2 只允许 8 步 ⇒ 激光落点存在 **±50µm 的换向回差**;**S2i** 变体模型写 50µm 而目录抗间隙螺母标称 20µm ⇒ **两个真源自相矛盾(差 30µm)**,谁是合同真值需人确认(确认前按较保守的 50µm 判)。**S4c** 换向总误差 78µm > 派生预算 40µm ⇒ **落点回差是最大单项误差源(比导程误差大 2.5 倍)**。**S5a** 目录 ball screw SFU1605 的 1000mm 规格在**任何已发布组合下都造不出**(Ø16+C5 制造长度上限 700mm@G1;Ø16+C7 上限 500mm@G2)⇒ 该选型行**不可下单**。",
+  "Benchmark B6 的其余 GAP(权威未发布/条件不可比,已如实登记,**未编数**):厂商未发布「整套丝杠+螺母」的单一保证定位误差(只分解成导程精度+轴向间隙+轴向刚性);本机现役 **T8×4 是梯形丝杠**,ISO 3408-3 不管它 ⇒ 等级表只作**量级标尺**、不是合同指标;THK 轴向刚性 11.6µm 算例条件不可比;iso.org 403 ⇒ 只核到厂商转述表、**未核标准原文**;空间真源没有「丝杠有效螺纹长度」字段 ⇒ 以工作行程代替(偏保守)",
+  "Benchmark M(凸轮-从动件 Hertz 线接触 · MDPI 开放论文两篇 + AmesWeb 公式页):**对拍 16/16 过 + 10 项未覆盖**;**独立数值权威只有 3 行**(Ciulli 2019:凸轮曲率半径 14mm/轴宽 8mm/载荷 30N ⇒ Hertz 接触带宽 **66 µm**、压力 **73 MPa**;Kang 2023:τ_max 出现在 **0.786b** 深处、τ_max/σ_max=**0.304**)⇒ 其余行只是**公式转写复核**(只抓量纲/系数笔误,**不能**冒充独立权威)。**两个口径发现(已按权威改并留档)**:① 相对半径用**外切**口径 1/R'=(1/R+1/r')⁻¹(差号口径 1/R−1/r' 只适用**内凹座**)② 接触面积 **A=2b·L**(不是 b·L)⇒ p_max/(F/A)=4/π 才自洽。**未覆盖**:权威未发布材料弹性常数/E'/b/R'/A/平均压强/τ_max/von Mises/压力角与法向-切向力分解 ⇒ 这 10 项**不可判**。★ **L3 的物理内核已落地(本轮)**：`kernel-rs/src/hertz.rs`（Rust 线接触闭式：约化模量/相对半径(外切口径)/接触半宽/最大压力/接触面积/体内主应力/最大剪应力深度 + **5 条直接引用权威值的单元测试** ⇒ 内核侧可复算，不再只是文献说法）；★ **接触扩展 `le.hertz_contact@1.0` 已注册**（`settings.contact` 的挂载点 · Hertz 线接触闭式 · 权威对拍在 `kernel-rs/src/hertz.rs`）⇒ **但空间还没声明接触输入量、也还没进判据链** ⇒ 「齿面接触应力」在 L3 **依然不可见**⇒ 「齿面接触应力」在 L3 依然**不可见**。",
+  "★ **L3 接触已经算出来并进判据链（本轮）**：laser 空间声明 `settings.contact` ⇒ `le.hertz_contact@1.0` 对候选对逐对算 Hertz 线接触 ⇒ 接触带宽 **31.2 µm** / 接触面积 1.25e-6 m² / **p_max 450.1 MPa** / τ_max 135 MPa / von Mises 250 MPa(法向力 441 N = 机架自重 45 kg × g)⇒ **判据 `contact_pressure_below_tensile_ok` 读得到**（见证里就是这个数）",
+  "★ **450 MPa 的口径必须一起读**：模型把「机架脚 × 台面」当作**圆角线接触**(脚棱 R2 mm × 平面)⇒ 真实平底脚掌是**面接触** ⇒ 该值是**上界性质的模型值**，不是实测；且**接触疲劳/温度依赖模量/多点接触与粗糙度未建模** ⇒ 「支架会不会压溃」目前**只能读到模型值，不能当结论**",
+  "★ **接触结果已进判据链（本轮闭合）**：`settings.contact` 的**写集**(`writes`)已支持 ⇒ 扩展把 p_max/带宽/τ_max/von Mises 写进**空间声明的对级量** ⇒ 它们**成为状态量** ⇒ 判据 `contact_pressure_below_tensile_ok` 直接读到 **450.1 MPa**（信封 `probes.contacts` 与判据见证**同一份数**）⇒ ★ **C ABI 未变**（复用了普通行为的写槽机制）",
+  "★ **接触压力的『许用值』没有权威出处**：判据阈值暂用 **S45C 抗拉强度下限 690 MPa**(KHK 表 9.1)作**代理上限** ⇒ 真实许用接触压力通常远低于抗拉强度 ⇒ **『接触安全与否』当前仍不可判**；对外承诺前必须换成材料手册/厂商的许用接触压力（有出处 + 访问日期）",
+  "gear.mesh_contact@1.0(物理模型库组合件 · 单级直齿轮啮合):p_max(夹具对,节点)= 328.2 MPa ≤ 代理上限 690 MPa ⇒ 结论只到'没超过抗拉强度量级'(阈值性质=代理上限,**不等于**接触安全);出处 tools/validate/benchmark_gear_mesh.py G5",
+  "F-2 接触刚度 contact_stiffness:接口未接(P1 为库内纯函数、尚无 C-ABI 调用面)⇒ 空间里恒 0,消费方不得使用",
+  "F-3 齿面接触斑沿接触线的积分:未建模(需沿啮合线逐点 Hertz 积分与载荷分配,属 L3+)",
+  "F-4 轴挠曲/支承刚度 ⇒ 齿宽方向载荷分配不均:未建模(单点刚度口径)",
+  "F-5 润滑(EHL):未建模(干接触 Hertz 口径)",
+  "F-6 冲击/换向瞬态:明确不支持(手册 §6 D-5)"
+ ],
+ "levels": {
+  "L0": "机构级:机构整体工作正常(全假定)",
+  "L1": "尺寸级:几何只到尺寸/包络;啮合与接触为假定",
+  "L2": "几何级:真几何面(齿廓/孔/圆角);接触仍为假定",
+  "L3": "接触级:接触力学(法向力/接触点/滑移)为结果",
+  "L4": "制造级:公差/粗糙/装配偏差进入模型"
+ },
+ "members": {
+  "driven_gear_z60": {
+   "assumes": [
+    "啮合正常(不判根切/干涉)",
+    "齿面接触用包络"
+   ],
+   "coverage": [
+    "transmission_ratio",
+    "center_distance"
+   ],
+   "invariants": {
+    "d_a_mm": 49.6,
+    "face_width_mm": 8.0,
+    "module_mm": 0.8,
+    "pressure_angle_deg": 20.0,
+    "shaft_d_mm": 8.0,
+    "teeth": 60
+   },
+   "level": "L1",
+   "projection": "envelope_mm"
+  },
+  "motor_pinion_z12": {
+   "assumes": [
+    "啮合正常(不判根切/干涉)",
+    "齿面接触用包络"
+   ],
+   "coverage": [
+    "transmission_ratio",
+    "center_distance"
+   ],
+   "invariants": {
+    "d_a_mm": 11.2,
+    "face_width_mm": 8.0,
+    "module_mm": 0.8,
+    "pressure_angle_deg": 20.0,
+    "shaft_d_mm": 8.0,
+    "teeth": 12
+   },
+   "level": "L1",
+   "projection": "envelope_mm"
+  }
+ },
+ "model_level": "L1",
+ "model_level_reason": "空间里的齿轮/丝杠是**圆柱**(geometry.shape=cylinder)⇒ 齿形与啮合现象**不可见**;真齿廓只存在于 artifacts/gear-design-A(L2 产物),不参与运行期仿真",
+ "note": "★ **粒度声明**：本模型在哪些**现象**上可判、哪些只是**假定**；跨级不变量的守恒清单。格式与语义见 docs/design/fidelity-levels-and-cross-level-invariants.md。 ★ **v2.0**:新增 relations(关系级基座)/ functions(函数级基座)/ coverage_tables(覆盖表进真源)。全局层表由本文件的 levels 顺序声明(工具不再硬编码)⇒ 可按需增级。",
+ "parts_ownership_note": "件→成员归属: 共 0 条, 已由 simspace:simulation-decided 判定 (member=0 · family=0 · subpart=0 · none=0) ⇒ **无待人工确认项**; 原则「不能出现没有仿真的零件」⇒ none 必须为 0; 同成员多件、几何装不进等**发现**已在本表点名(编号 P-<part_id>)。",
+ "relations": {
+  "frame_bench": {
+   "assumes": [
+    "支撑为刚体(间隙/承载为代数式)"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "frame",
+    "bench"
+   ]
+  },
+  "gear_gear": {
+   "assumes": [
+    "啮合正常(不判根切/干涉)",
+    "齿面接触用包络"
+   ],
+   "invariants": {
+    "module_mm": 0.8,
+    "pressure_angle_deg": 20.0
+   },
+   "level": "L1",
+   "members": [
+    "motor_pinion_z12",
+    "driven_gear_z60"
+   ],
+   "projection": "envelope_mm(圆柱对)"
+  },
+  "head_axis": {
+   "assumes": [
+    "轴为刚体丝杠(回差/柔度为参数)",
+    "不建模齿面接触"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "head",
+    "axis_a"
+   ]
+  },
+  "head_projector": {
+   "assumes": [
+    "投影仪噪声/偏置为参数",
+    "无镜头畸变"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "head",
+    "projector"
+   ]
+  },
+  "head_workpiece": {
+   "assumes": [
+    "beam_power 恒定",
+    "无熔池几何(刻深/切缝为代数式)"
+   ],
+   "invariants": {},
+   "level": "L1",
+   "members": [
+    "head",
+    "workpiece"
+   ]
+  }
+ },
+ "schema": "simspace-fidelity-decl/2.0"
+}

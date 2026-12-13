@@ -525,6 +525,23 @@ engine-rendering(E1/E2/E3 · A17 · R3 外观真实性) ───┘
 ★ 本轮的第一个实例是**程序化生成**的(`tools/gen_env_map.py`)⇒ 许可 CC0、46 KB、可复现;
 真实 HDRI 将来走"下载 + lockfile"这条路(§5)。
 
+### 6.10 ★ G8 的**跨实现参考帧**(mitsuba · BSD-3-Clause · 观测侧)
+
+> ★ **这是"派生(⑤)"类**的一个实例:字节由**第三方渲染器**生成 ⇒ 继承上游的全部义务
+>   (BSD-3-Clause ⇒ **署名义务** + 免责声明随附)。★ **第三方只在观测侧**:
+>   mitsuba 装在 `/tmp` 的 venv 里 ⇒ **不进仓库、不进运行时、内核零依赖不破**。
+
+| 项 | 内容 |
+|---|---|
+| 上游 | **mitsuba 3.9.1**(渲染器)· 许可 **BSD-3-Clause**(三条:不端称"mitsuba 的官方产品" / 保留版权声明 / 免责) |
+| 派生字节(进仓) | `apps/benchmark/refs/<场景>/ours.rgb` · `theirs.rgb`(8bit sRGB 派生帧) · `report.json` · `reference_meta.json` |
+| 生成器(进仓) | `tools/g8_mitsuba_render.py`(参考侧)· `tools/g8_bench.py`(三段流水线)· `tools/g8_compare.py`(对拍) |
+| 场景(进仓) | `apps/benchmark/scenes/*`(程序化生成 · CC0-1.0)· `apps/benchmark/assets/meshes/sphere.mesh.json`(程序化 · CC0-1.0) |
+| 义务记录 | `attribution_required: true` · **attribution**: `Reference frames rendered with mitsuba 3.9.1 (BSD-3-Clause); see apps/benchmark/refs/<scene>/reference_meta.json` · `attribution_included_in`: ① 每份 `reference_meta.json` 的 `renderer` / `mitsuba_version` / `note` 字段 ② 本节 ③ `docs/design/g8-cross-implementation-equivalence.md` 的抬头 |
+| 免责声明 | BSD-3-Clause 的免责条款随附:THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND(逐帧元数据里已注明"观测侧产物 · 非交付件") |
+| 不可复现的地方 | ★ **逐字节不可复现**:mitsuba 的采样是随机的(种子固定也依赖其内部序列)⇒ 仓库里的 `theirs.rgb` 是**一次**渲染的留存 ⇒ 复跑得到的是**统计意义上相同**的帧,不是逐字节相同 ⇒ 报告里的数有**采样噪声**(⇒ 阈值按实测留了余量) |
+| 红线 | ★ L-1:不许把 mitsuba 的**字节本体**当我们的资产 ⇒ 只进**派生帧 + 元数据**;★ 第三方**不进** `Cargo.toml` / `kernel-rs` / `renderkit` 的依赖 |
+
 ### 7.1 目录布局
 
 | 路径 | 进仓库？ | 谁写 | 说明 |

@@ -121,7 +121,89 @@ def speckle(width: int, height: int, seed: int):
     return albedo, roughness, normal
 
 
-KINDS = {"brushed": brushed, "speckle": speckle}
+def height_field(width: int, height: int, seed: int):
+    """★ **独立的高度场**(G3)—— 专用 height 通道的来源。
+
+    ★ **故意与 albedo 的亮度不同**:albedo 是"划痕 + 颗粒"的亮度图,
+      高度场是"**大尺度鼓包 + 细颗粒**"(另一个种子、另一个空间频率)
+      ⇒ 位移的轮廓**由高度图决定**,而不是由亮度代理决定
+      ⇒ 机检能分辨"真位移"与"亮度代理"(见 store-checks §63)。
+
+    ★ 128(0.5)= 中性 = 零位移(与渲染器一致的口径)。
+    """
+    field = []
+    for y in range(height):
+        row = []
+        for x in range(width):
+            # 大尺度:两个方向的余弦乘积(几个波长 ⇒ 几道鼓包)。
+            big = math.cos(2.0 * math.pi * x / max(1.0, width / 4.0)) * math.cos(
+                2.0 * math.pi * y / max(1.0, height / 4.0)
+            )
+            grain = hash_noise(x, y, seed + 31) - 0.5
+            value = 0.5 + big * 0.28 + grain * 0.16
+            row.append(max(0.0, min(1.0, value)))
+        field.append(row)
+    return field
+
+
+def fine(width: int, height: int, seed: int):
+    """★ **细噪声**(G3 各向异性过滤的测试件)—— 中等幅度的白噪声(**不饱和**)。
+
+    ★ **为什么不饱和很关键**:mip 层是"2×2 平均"⇒ 若原图黑白饱和,
+      平均之后**还是**黑白(对比度不降)⇒ 各向同性滤波(按长轴选 mip)
+      也"看起来很清楚"(其实是走样);只有**中等幅度**的噪声才会被 mip 真的抹平
+      ⇒ 各向异性滤波(按短轴选 mip + 沿长轴抽样)保住的细节才**量得出来**。
+    ★ 幅度 ±0.25 ⇒ 不触到 0/255 ⇒ mip 层的对比度按 1/2、1/4 … 递减。
+    """
+    albedo = []
+    roughness = []
+    normal = []
+    for y in range(height):
+        for x in range(width):
+            grain = hash_noise(x, y, seed) - 0.5
+            blotch = hash_noise(x // 32, y // 32, seed + 5) - 0.5
+            value = 0.5 + grain * 0.5 + blotch * 0.25
+            level = int(round(max(0.0, min(1.0, value)) * 255))
+            albedo.append([level, level, level])
+            rough = 0.5 + (value - 0.5) * 0.4
+            roughness.append(int(round(max(0.0, min(1.0, rough)) * 255)))
+            left = hash_noise(max(0, x - 1), y, seed) - hash_noise(min(width - 1, x + 1), y, seed)
+            up = hash_noise(x, max(0, y - 1), seed) - hash_noise(x, min(height - 1, y + 1), seed)
+            nx, ny, nz = left * 4.0, up * 4.0, 1.0
+            length = math.sqrt(nx * nx + ny * ny + nz * nz)
+            normal.append([
+                int(round((nx / length * 0.5 + 0.5) * 255)),
+                int(round((ny / length * 0.5 + 0.5) * 255)),
+                int(round((nz / length * 0.5 + 0.5) * 255)),
+            ])
+    return albedo, roughness, normal
+
+
+def uvramp(width: int, height: int, seed: int):
+    """★ **UV 编码贴图**(G3)—— 把 UV 直接写进 albedo。
+
+    ★ **为什么**:要机检"图案按 UV 落位",就得能**从画面反解出 UV**。
+      这张贴图的 albedo = `(255·u, 255·v, 128)` ⇒ 用**平直着色 + 白色底 + multiply**
+      渲出来时,像素的 R 通道**就是**采样点的 u、G 通道**就是** v
+      ⇒ 机检可以把渲染结果反解成 UV 图,再核"落位 / 无拉伸"。
+
+    ★ roughness = 128(中性)· normal = 平(不扰动)⇒ 只剩 albedo 在说话。
+    ★ u/v 用**像素中心**取值 ⇒ 与采样器的双线性插值口径一致。
+    """
+    albedo = []
+    roughness = []
+    normal = []
+    for y in range(height):
+        for x in range(width):
+            u = x / max(1, width - 1)
+            v = y / max(1, height - 1)
+            albedo.append([int(round(u * 255)), int(round(v * 255)), 128])
+            roughness.append(128)
+            normal.append([128, 128, 255])
+    return albedo, roughness, normal
+
+
+KINDS = {"brushed": brushed, "speckle": speckle, "uvramp": uvramp, "fine": fine}
 
 
 def main() -> int:
@@ -136,6 +218,13 @@ def main() -> int:
     parser.add_argument(
         "--metallic", action="store_true",
         help="追加 **metallic 通道**(金属/粗糙工作流第四通道;128 = 中性)",
+    )
+    parser.add_argument(
+        "--height-channel", action="store_true",
+        help=(
+            "追加 **height 通道**(G3 · 专用高度图;128 = 中性 = 零位移)。"
+            "高度场**独立于 albedo 亮度** ⇒ 位移由高度图决定,不是亮度代理"
+        ),
     )
     args = parser.parse_args()
 
@@ -158,11 +247,28 @@ def main() -> int:
             for x in range(args.width)
         ]
 
+    # ★ **height 通道**(G3):独立高度场 ⇒ 每纹素一个字节(128 = 中性 = 零位移)。
+    height_bytes = None
+    if args.height_channel:
+        field = height_field(args.width, args.height, args.seed)
+        height_bytes = bytes(
+            int(round(max(0.0, min(1.0, field[y][x])) * 255))
+            for y in range(args.height)
+            for x in range(args.width)
+        )
+
     asset_id = args.id or f"asset://tex/detail_{args.kind}"
     # ★ 格式 `simspace-tex/1.0`:**二进制**(头 + 裸 RGB)——
     #   JSON 版一张 256×256 要 ~900 KB(纯数字与逗号),二进制只要 196 KB;
     #   加载也快一个量级(不用逐项解析 JSON)。
-    channels = ["albedo", "roughness"] + (["metallic"] if args.metallic else []) + ["normal"]
+    # ★ **段序固定**:albedo | roughness | metallic | normal | height
+    #   ⇒ 加 height 只在**末尾**追加 ⇒ 老贴图的字节布局不受影响(向后兼容)。
+    channels = (
+        ["albedo", "roughness"]
+        + (["metallic"] if args.metallic else [])
+        + ["normal"]
+        + (["height"] if args.height_channel else [])
+    )
     header = {
         "format": "simspace-tex/1.0",
         "id": asset_id,
@@ -180,7 +286,8 @@ def main() -> int:
             "note": (
                 f"程序化细节:{args.kind} · {args.width}×{args.height} · 种子 {args.seed}"
                 " · **中灰 128 = 中性** ⇒ overlay/mix 不改基色"
-                " · 将来可替换为真实扫描(同格式 ⇒ 渲染器不动)"
+                + (" · **带 height 通道**(专用高度图 · 128 = 零位移)" if args.height_channel else "")
+                + " · 将来可替换为真实扫描(同格式 ⇒ 渲染器不动)"
             ),
         },
     }
@@ -195,6 +302,8 @@ def main() -> int:
         body.extend(bytes(metallic))
     for pixel in normal:
         body.extend(bytes(pixel))
+    if height_bytes is not None:
+        body.extend(height_bytes)
     with open(args.out, "wb") as fh:
         fh.write(head)
         fh.write(bytes(body))

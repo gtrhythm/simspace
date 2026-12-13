@@ -1,0 +1,129 @@
+{
+  "format": "simspace-ab-blind-key/1.0",
+  "experiment": "g8_ab_multicam_multimaterial",
+  "seed": 20261126,
+  "created": "2026-11-26",
+  "note": "★ **换位表 + 盲名对照**(主档案侧)。评审者视图里**没有**这份文件 ⇒ 评审者看不到哪边是基准、也看不到旋钮名。",
+  "blind_of_variant": {
+    "hero/baseline": "58785e15931efc91.rgb",
+    "hero/lambert": "91df8c489dc21128.rgb",
+    "hero/pbr": "1e9e5de4c7ef7991.rgb",
+    "hero/metal_paint": "37f5d94c92df1512.rgb",
+    "iso/baseline": "1b7a50d7da4953af.rgb",
+    "iso/lambert": "e04d6de4e6b7ff8e.rgb",
+    "iso/pbr": "bfc09039afdbf89a.rgb",
+    "iso/metal_paint": "abc62ea880236941.rgb",
+    "front/baseline": "f52c1654e23aaf26.rgb",
+    "front/lambert": "c16c8245ef473a60.rgb",
+    "front/pbr": "be2b9ce7c6250a7f.rgb",
+    "front/metal_paint": "c398cb491c407708.rgb",
+    "detail_head/baseline": "6be2d11e7250b4da.rgb",
+    "detail_head/lambert": "ed9be0af35390bfe.rgb",
+    "detail_head/pbr": "1201e6194b363684.rgb",
+    "detail_head/metal_paint": "50dfd77942b5660f.rgb"
+  },
+  "pairs": [
+    {
+      "index": 1,
+      "a_variant": "hero/lambert",
+      "b_variant": "hero/baseline",
+      "swapped": true,
+      "a_path": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/hero/work/lambert/raw/frame_00000.rgb"
+    },
+    {
+      "index": 2,
+      "a_variant": "hero/baseline",
+      "b_variant": "hero/pbr",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/hero/work/pbr/raw/frame_00000.rgb"
+    },
+    {
+      "index": 3,
+      "a_variant": "hero/metal_paint",
+      "b_variant": "hero/baseline",
+      "swapped": true,
+      "a_path": "apps/benchmark/experiments/g8_ab/hero/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/hero/work/metal_paint/raw/frame_00000.rgb"
+    },
+    {
+      "index": 4,
+      "a_variant": "iso/lambert",
+      "b_variant": "iso/baseline",
+      "swapped": true,
+      "a_path": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/iso/work/lambert/raw/frame_00000.rgb"
+    },
+    {
+      "index": 5,
+      "a_variant": "iso/pbr",
+      "b_variant": "iso/baseline",
+      "swapped": true,
+      "a_path": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/iso/work/pbr/raw/frame_00000.rgb"
+    },
+    {
+      "index": 6,
+      "a_variant": "iso/baseline",
+      "b_variant": "iso/metal_paint",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/iso/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/iso/work/metal_paint/raw/frame_00000.rgb"
+    },
+    {
+      "index": 7,
+      "a_variant": "front/baseline",
+      "b_variant": "front/lambert",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/front/work/lambert/raw/frame_00000.rgb"
+    },
+    {
+      "index": 8,
+      "a_variant": "front/baseline",
+      "b_variant": "front/pbr",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/front/work/pbr/raw/frame_00000.rgb"
+    },
+    {
+      "index": 9,
+      "a_variant": "front/metal_paint",
+      "b_variant": "front/baseline",
+      "swapped": true,
+      "a_path": "apps/benchmark/experiments/g8_ab/front/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/front/work/metal_paint/raw/frame_00000.rgb"
+    },
+    {
+      "index": 10,
+      "a_variant": "detail_head/baseline",
+      "b_variant": "detail_head/lambert",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/detail_head/work/lambert/raw/frame_00000.rgb"
+    },
+    {
+      "index": 11,
+      "a_variant": "detail_head/baseline",
+      "b_variant": "detail_head/pbr",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/detail_head/work/pbr/raw/frame_00000.rgb"
+    },
+    {
+      "index": 12,
+      "a_variant": "detail_head/baseline",
+      "b_variant": "detail_head/metal_paint",
+      "swapped": false,
+      "a_path": "apps/benchmark/experiments/g8_ab/detail_head/work/baseline/raw/frame_00000.rgb",
+      "b_path": "apps/benchmark/experiments/g8_ab/detail_head/work/metal_paint/raw/frame_00000.rgb"
+    }
+  ],
+  "sheet_layout": {
+    "columns": 4,
+    "cell_width": 320,
+    "cell_height": 240,
+    "order": "按对号:第 2k 格 = 第 k 对的 A,第 2k+1 格 = B(0 起数)"
+  }
+}

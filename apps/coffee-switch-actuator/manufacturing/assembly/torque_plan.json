@@ -1,0 +1,454 @@
+{
+ "schema": "simspace-torque-plan/1.0",
+ "app": "coffee-switch-actuator",
+ "note": "★ 工程默认档的建议(**待确认**)⇒ 不等于已确认的扭矩;不编型号;catalog_candidates 只引用目录里真实存在的条目",
+ "catalog_fasteners": [
+  {
+   "id": "made-finger-seat",
+   "name": "压指座(带 M8×1 预压螺纹座)",
+   "thread": "M8×1",
+   "specs": {
+    "thread": "M8×1"
+   },
+   "source": "本仓库 tools/gen_cad.py 生成"
+  },
+  {
+   "id": "made-motor-mount",
+   "name": "电机座(抱箍夹 37D 减速箱)",
+   "thread": null,
+   "specs": {},
+   "source": "本仓库 tools/gen_cad.py 生成"
+  },
+  {
+   "id": "made-motor-plate",
+   "name": "电机安装板",
+   "thread": null,
+   "specs": {},
+   "source": "本仓库 tools/gen_cad.py 生成"
+  },
+  {
+   "id": "made-rail-support-rear",
+   "name": "导轨支撑座·后(Y=215)",
+   "thread": null,
+   "specs": {},
+   "source": "本仓库 tools/gen_cad.py 生成"
+  },
+  {
+   "id": "nrf52832-module",
+   "name": "nRF52832 BLE 模组（如 Raytac MDK-BT200C / E73-2G4M08S1C）",
+   "thread": null,
+   "specs": {},
+   "source": "https://www.adafruit.com/product/3406"
+  },
+  {
+   "id": "nrf52840-module",
+   "name": "nRF52840 BLE 模组（BLE 5.0，资源更足）",
+   "thread": null,
+   "specs": {},
+   "source": "https://www.adafruit.com/product/4062"
+  },
+  {
+   "id": "adafruit-bluefruit-le-feather-3406",
+   "name": "Adafruit Feather nRF52 Bluefruit LE 开发板（nRF52832）",
+   "thread": null,
+   "specs": {},
+   "source": "https://www.adafruit.com/product/3406"
+  },
+  {
+   "id": "lm2596-buck-module",
+   "name": "LM2596 可调降压模块（老牌方案）",
+   "thread": null,
+   "specs": {},
+   "source": null
+  },
+  {
+   "id": "me6211c33",
+   "name": "ME6211C33M5G 低静态电流 LDO（3.3 V，±80 mA）",
+   "thread": null,
+   "specs": {},
+   "source": null
+  },
+  {
+   "id": "ferrite-bead-blm21pg221",
+   "name": "铁氧体磁珠 BLM21PG221SN1D（220 Ω@100 MHz，2 A）",
+   "thread": null,
+   "specs": {},
+   "source": null
+  },
+  {
+   "id": "nut-t8-antibacklash",
+   "name": "T8 消隙(防间隙)梯形螺母",
+   "thread": "Tr8×2(可配 Tr8×1/×4)",
+   "specs": {
+    "thread": "Tr8×2(可配 Tr8×1/×4)",
+    "length_mm": 24
+   },
+   "source": "https://www.misumi-ec.com/"
+  },
+  {
+   "id": "coupling-jm5",
+   "name": "梅花型弹性联轴器 JM5(夹紧式)",
+   "thread": null,
+   "specs": {},
+   "source": "https://www.misumi-ec.com/"
+  },
+  {
+   "id": "screw-m3x10",
+   "name": "十字盘头螺钉 M3×10(不锈钢)",
+   "thread": "M3×0.5",
+   "specs": {
+    "thread": "M3×0.5",
+    "length_mm": 10,
+    "material": "304 不锈钢"
+   },
+   "source": "https://www.misumi-ec.com/"
+  },
+  {
+   "id": "screw-m2x6",
+   "name": "十字盘头螺钉 M2×6(不锈钢)",
+   "thread": "M2×0.4",
+   "specs": {
+    "thread": "M2×0.4",
+    "length_mm": 6
+   },
+   "source": "https://www.misumi-ec.com/"
+  },
+  {
+   "id": "screw-m4x12",
+   "name": "内六角圆柱头螺钉 M4×12(铝件用)",
+   "thread": "M4×0.7",
+   "specs": {
+    "thread": "M4×0.7",
+    "length_mm": 12
+   },
+   "source": "https://www.misumi-ec.com/"
+  },
+  {
+   "id": "heatset-insert-m3",
+   "name": "M3 热熔螺母(黄铜/不锈钢)",
+   "thread": "M3×0.5",
+   "specs": {
+    "thread": "M3×0.5",
+    "length_mm": 4
+   },
+   "source": "https://www.misumi-ec.com/"
+  }
+ ],
+ "rows": [
+  {
+   "parent": "machine",
+   "child": "ble",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "machine",
+   "child": "bracket",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "bracket",
+   "child": "camera",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "bracket",
+   "child": "drive",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_30",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_35",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_40",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "finger_seat",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "finger_seat",
+   "child": "lateral_seat",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "bracket",
+   "child": "lift_cam",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "limit_block_1",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "limit_block_2",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "drive",
+   "child": "limit_block_3",
+   "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.25,
+    0.4
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "bracket",
+   "child": "motor_mount",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  },
+  {
+   "parent": "machine",
+   "child": "power",
+   "fastener_family": "内六角螺钉 M3 + 尼龙锁紧螺母",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3x10"
+   ],
+   "primary_candidate": "screw-m3x10",
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "status": "bound-to-catalog-candidate"
+  }
+ ]
+}

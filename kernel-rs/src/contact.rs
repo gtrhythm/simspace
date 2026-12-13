@@ -15,7 +15,7 @@
 //! * 返回**集合**(1:1 与 1:N 同一机制);
 //! * 接触历史由**外部**维护成成员变量 —— 系统不记关系史。
 
-use crate::definitions::{Mode, OwnerKey, Space};
+use crate::definitions::{Mode, OwnerKey, QuantityKey, Space};
 use crate::errors::{definition_error, Result};
 use crate::ext::{self, Registry};
 use crate::json::Json;
@@ -360,22 +360,89 @@ impl Bvh {
 /// 求接触:返回接触对集合 + 见证点(**不写状态**;候选**带缓存**)。
 ///
 /// 候选只取决于**空间**(成员与包围信息)⇒ `cache` 跨步复用。
+/// 一条"**接触结果的落点**"：扩展写进写槽的数 ⇒ 由调用方落成**状态量**
+///   ⇒ 判据就**读得到**（这正是"接触结果进判据链"的那一跳）。
+#[derive(Clone, Debug)]
+pub struct ContactWrite {
+    pub qkey: QuantityKey,
+    pub qid: usize,
+    pub owners: Vec<OwnerKey>,
+    pub values: Vec<f64>,
+}
+
+/// **求接触（只读）** —— 扩展的写槽值**不落状态**（调用方拿不到就丢弃）。
 pub fn evaluate_contacts_cached(
     space: &Space,
     registry: &Registry,
     state: &StateStore,
     cache: &mut Option<CandidateSet>,
 ) -> Result<Json> {
+    let (result, _writes) = evaluate_contacts_core(space, registry, state, cache)?;
+    Ok(result)
+}
+
+/// **求接触并落成状态量** —— 扩展写进写槽的数 ⇒ 写进空间声明的对级量
+///   ⇒ **判据可以读接触结果**（如 `contact_p_max`）。
+pub fn evaluate_contacts_and_commit(
+    space: &Space,
+    registry: &Registry,
+    state: &mut StateStore,
+    cache: &mut Option<CandidateSet>,
+) -> Result<Json> {
+    let (result, writes) = evaluate_contacts_core(space, registry, state, cache)?;
+    for write in writes.iter() {
+        let mut wrote = 0usize;
+        for (index, owner) in write.owners.iter().enumerate() {
+            let value = match write.values.get(index) {
+                Some(value) => *value,
+                None => continue,
+            };
+            match state.write_num_by_qid(space, write.qid, &write.qkey, owner, value) {
+                Ok(()) => wrote += 1,
+                Err(error) => {
+                    // ★ 这个对**不拥有**该量 ⇒ 跳过（接触结果落在"声明了这个量的那个对"上）
+                    if error.code == "QUANTITY_NOT_OWNED" {
+                        continue;
+                    }
+                    return Err(error);
+                }
+            }
+        }
+        if wrote == 0 {
+            // ★ 声明了却**没有任何候选对**拥有它 ⇒ 挂载点写错了 ⇒ 结构化错误（不许静默）
+            return Err(definition_error(
+                "QUANTITY_NOT_OWNED",
+                "contact/writes",
+                format!(
+                    "接触结果量 {} 没有任何候选对拥有 ⇒ settings.contact.writes 写错了",
+                    space.names.get(write.qkey.name)
+                ),
+            ));
+        }
+    }
+    Ok(result)
+}
+
+/// 接触求值内核（只读）：返回求值结果 + **待落状态的写值**。
+fn evaluate_contacts_core(
+    space: &Space,
+    registry: &Registry,
+    state: &StateStore,
+    cache: &mut Option<CandidateSet>,
+) -> Result<(Json, Vec<ContactWrite>)> {
     let contact_spec = match &space.settings.contact {
         Some(spec) => spec,
         None => {
-            return Ok(jobj! {
-                "pairs" => Json::Arr(Vec::new()),
-                "witnesses" => Json::Arr(Vec::new()),
-                "unresolved" => Json::Arr(Vec::new()),
-                "candidates" => Json::from_i64(0),
-                "candidates_skipped" => Json::from_i64(0),
-            })
+            return Ok((
+                jobj! {
+                    "pairs" => Json::Arr(Vec::new()),
+                    "witnesses" => Json::Arr(Vec::new()),
+                    "unresolved" => Json::Arr(Vec::new()),
+                    "candidates" => Json::from_i64(0),
+                    "candidates_skipped" => Json::from_i64(0),
+                },
+                Vec::new(),
+            ))
         }
     };
     if contact_spec.reads.is_empty() {
@@ -402,13 +469,16 @@ pub fn evaluate_contacts_cached(
 
     let candidates = candidate_pairs_cached(space, cache);
     if candidates.pairs.is_empty() {
-        return Ok(jobj! {
-            "pairs" => Json::Arr(Vec::new()),
-            "witnesses" => Json::Arr(Vec::new()),
-            "unresolved" => Json::Arr(Vec::new()),
-            "candidates" => Json::from_i64(0),
-            "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
-        });
+        return Ok((
+            jobj! {
+                "pairs" => Json::Arr(Vec::new()),
+                "witnesses" => Json::Arr(Vec::new()),
+                "unresolved" => Json::Arr(Vec::new()),
+                "candidates" => Json::from_i64(0),
+                "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
+            },
+            Vec::new(),
+        ));
     }
 
     // 收集每个候选对的读槽
@@ -461,6 +531,16 @@ pub fn evaluate_contacts_cached(
         }
     }
 
+    // ---- 写槽：接触结果要能**成为状态量** ⇒ 扩展按普通行为的方式写槽 ----
+    let mut write_qids: Vec<usize> = Vec::with_capacity(contact_spec.writes.len());
+    for qkey in contact_spec.writes.iter() {
+        write_qids.push(space.quantity_index.get(qkey).copied().unwrap_or(u32::MAX) as usize);
+    }
+    let write_slots: Vec<ext::SlotData> = write_qids
+        .iter()
+        .map(|_| ext::SlotData::Num(vec![0.0; owners.len()]))
+        .collect();
+
     let input = ext::CallInput {
         kind: ext::SIMSPACE_CALL_CONTACT,
         time: 0.0,
@@ -480,12 +560,21 @@ pub fn evaluate_contacts_cached(
                 )
             })
             .collect(),
-        writes: Vec::new(),
+        writes: contact_spec
+            .writes
+            .iter()
+            .map(|qkey| {
+                (
+                    space.names.get(qkey.name).to_string(),
+                    qkey.mode.as_str().to_string(),
+                )
+            })
+            .collect(),
         read_slots: read_values
             .into_iter()
             .map(ext::SlotData::Num)
             .collect(),
-        write_slots: Vec::new(),
+        write_slots,
         params: None,
     };
     let mut call = ext::PreparedCall::from_input(input);
@@ -499,6 +588,21 @@ pub fn evaluate_contacts_cached(
         ));
     }
     let raw = result.result.unwrap_or(Json::obj());
+    // ---- 收集扩展写进写槽的值（⇒ 由调用方落成状态量） ----
+    let mut writes: Vec<ContactWrite> = Vec::new();
+    for (index, qkey) in contact_spec.writes.iter().enumerate() {
+        let qid = write_qids[index];
+        if qid == usize::MAX {
+            continue;
+        }
+        let values = call.write_values(index).to_vec();
+        writes.push(ContactWrite {
+            qkey: qkey.clone(),
+            qid,
+            owners: owners.clone(),
+            values,
+        });
+    }
     let points: &[Json] = match raw.get("contacts") {
         Some(Json::Arr(items)) => items.as_slice(),
         _ => {
@@ -541,11 +645,14 @@ pub fn evaluate_contacts_cached(
         }
     }
 
-    Ok(jobj! {
-        "pairs" => Json::Arr(pairs.clone()),
-        "witnesses" => Json::Arr(pairs),
-        "unresolved" => Json::Arr(unresolved),
-        "candidates" => Json::from_i64(candidates.pairs.len() as i64),
-        "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
-    })
+    Ok((
+        jobj! {
+            "pairs" => Json::Arr(pairs.clone()),
+            "witnesses" => Json::Arr(pairs),
+            "unresolved" => Json::Arr(unresolved),
+            "candidates" => Json::from_i64(candidates.pairs.len() as i64),
+            "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
+        },
+        writes,
+    ))
 }

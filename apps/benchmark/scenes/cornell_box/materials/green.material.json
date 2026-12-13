@@ -1,0 +1,53 @@
+{
+ "format": "material-dsl/1.0",
+ "id": "asset://mat/bench_green",
+ "version": "1.0.0",
+ "base": {
+  "base_color": [
+   0.12,
+   0.45,
+   0.15
+  ],
+  "base_color_b": [
+   0.12,
+   0.45,
+   0.15
+  ],
+  "metallic": 0.0,
+  "roughness": 0.9,
+  "process": "Cornell 盒绿墙:朗伯绿 · 粗糙度 0.9",
+  "color_source": "material"
+ },
+ "structure": {
+  "layers": [
+   {
+    "id": "base_pattern",
+    "pattern": "checker",
+    "coords": "box",
+    "params": {
+     "density": [
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "bindings": [
+  "back_wall"
+ ],
+ "notes": [
+  "Cornell 盒的后墙(绿)"
+ ],
+ "provenance": {
+  "kind": "procedural",
+  "source": {
+   "id": "gen_benchmark_scenes",
+   "version": "1.0"
+  },
+  "license": "CC0-1.0",
+  "author": "human",
+  "created": "2026-11-26",
+  "note": "G8 标准测试场景的材质(程序化生成 · 逐字节可复现)"
+ }
+}

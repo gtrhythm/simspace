@@ -1,0 +1,31 @@
+{
+ "format": "simspace-ab-model-answers/1.0",
+ "created": "2026-11-26",
+ "reviewer": {
+  "kind": "vlm",
+  "model": "MiniMax-M3.1-Flash",
+  "model_version": "g8.5-session",
+  "prompt_version": "legibility-v1",
+  "note": "★ **模型分类器口径** —— 本轮**没有真人** ⇒ 结论**不是**人评口径。★ 分类器**只分类不拟合偏好** ⇒ **没有** preference 答案(那一栏由人或单独的偏好适配器答)。★ 评审者与生成者**同源**(同一个模型)⇒ 结论只支持『模型自洽性检查』。"
+ },
+ "protocol": {
+  "blind": "★ 答题时只看得到 `blind/` 里的**哈希名**图与问项;换位表(`master/blind_key.json`)在答题之后才读。",
+  "no_leak": "★ 盲化视图里没有变体名 / note / 渲染参数 / 路径。",
+  "scale": "material / cleanliness / plausibility 三问(受控枚举)· 逐问一个档。",
+  "comparative_words": "★ 理由只描述**看到了什么**(不出现比较级词)。"
+ },
+ "answers": [
+  {"pair": 1, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "大面积是哑光的蓝色板面,表面没有可见的高光或颗粒。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色板面上有明暗渐变,仍然是哑光涂装表面,边缘是直线多边形。"}},
+  {"pair": 2, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装板面,颜色均匀,看不到金属反光。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装板面带明暗过渡,表面仍是哑光。"}},
+  {"pair": 3, "a": {"material": "说不清", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "主体是浅灰色的平色面,既没有可辨的涂装颜色,也没有金属反光。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装板面加暖色台面,边缘是直线多边形。"}},
+  {"pair": 4, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装立柱,表面有方向性的明暗。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装立柱,颜色平,没有高光。"}},
+  {"pair": 5, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装板面,带明暗过渡。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装板面,颜色平,边缘是直线多边形。"}},
+  {"pair": 6, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装板面,颜色均匀。"}, "b": {"material": "说不清", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "浅灰色平色面为主,看不到涂装颜色也看不到金属反光。"}},
+  {"pair": 7, "a": {"material": "木", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "主体是暖色的哑光台面,表面平整没有纹理颗粒。"}, "b": {"material": "木", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "暖色哑光台面加金属小件,表面没有使用痕迹。"}},
+  {"pair": 8, "a": {"material": "木", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "暖色哑光台面,平整无颗粒。"}, "b": {"material": "木", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "暖色哑光台面,颜色较深,没有磨损痕迹。"}},
+  {"pair": 9, "a": {"material": "说不清", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "浅灰色平色面与深色细条,没有可辨的材质线索。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装块面与红色头部,表面是哑光涂装。"}},
+  {"pair": 10, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装块面,面与面之间有明暗过渡。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色涂装块面与暖色台面,表面是哑光涂装。"}},
+  {"pair": 11, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "大面积蓝色哑光面,表面平。"}, "b": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "蓝色哑光块面,相邻面之间有明暗差。"}},
+  {"pair": 12, "a": {"material": "喷漆钢板", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "大面积蓝色哑光面。"}, "b": {"material": "说不清", "cleanliness": "崭新", "plausibility": "像渲染", "reason": "浅灰色平色面为主,没有材质线索。"}}
+ ]
+}

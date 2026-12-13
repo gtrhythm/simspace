@@ -154,6 +154,9 @@ def check_texture(path, problems, warnings):
         expect += pixels
     if "normal" in channels:
         expect += pixels * 3
+    # ★ **height 通道**(G3):每纹素一个字节(段序固定在 normal 之后)。
+    if "height" in channels:
+        expect += pixels
     actual = len(blob) - newline - 1
     if actual != expect:
         fail(
@@ -161,10 +164,54 @@ def check_texture(path, problems, warnings):
             f"{os.path.basename(path)}: 像素字节数 {actual} ≠ 期望 {expect}"
             f"({width}×{height} · 通道 {channels})",
         )
+        return
     if "normal" not in channels:
         warnings.append(f"{os.path.basename(path)}: 没有法线通道(表面不会有微观起伏)")
     if width and height and (width < 64 or height < 64):
         warnings.append(f"{os.path.basename(path)}: 尺寸偏小({width}×{height})")
+    # ★ **height 通道的域检查**(G3):位移专用通道必须"有域"——
+    #   ① **动态范围**:常数 height ⇒ 位移恒为零(契约破坏 ⇒ 报错);
+    #   ② **不是亮度代理**:height 与 albedo 亮度逐纹素相同 ⇒ 它其实还是代理(提醒);
+    #   ③ **中性值**:128 = 中性 = 零位移(域约定;偏离只提醒不报错)。
+    if "height" in channels and width and height:
+        body = blob[newline + 1:]
+        offset = pixels * 3
+        if "roughness" in channels:
+            offset += pixels
+        if "metallic" in channels:
+            offset += pixels
+        if "normal" in channels:
+            offset += pixels * 3
+        height_bytes = body[offset:offset + pixels]
+        values = list(height_bytes)
+        low = min(values)
+        high = max(values)
+        if high <= low:
+            fail(
+                problems,
+                f"{os.path.basename(path)}: height 通道是常数({low})⇒ 位移恒为零"
+                f"(专用高度图必须有动态范围)",
+            )
+        mean = sum(values) / len(values)
+        if abs(mean - 128.0) > 64.0:
+            warnings.append(
+                f"{os.path.basename(path)}: height 通道均值 {mean:.1f} 偏离中性 128"
+                f"(⇒ 整张图会有一个整体位移偏置)"
+            )
+        # ② 与 albedo 亮度逐纹素比较(⇒ 是不是"亮度代理"?)
+        albedo = body[: pixels * 3]
+        same = 0
+        for index in range(pixels):
+            level = (
+                albedo[index * 3] + albedo[index * 3 + 1] + albedo[index * 3 + 2]
+            ) / 3.0
+            if abs(level - values[index]) <= 1.0:
+                same += 1
+        if pixels and same >= pixels * 0.98:
+            warnings.append(
+                f"{os.path.basename(path)}: height 通道与 albedo 亮度逐纹素相同"
+                f"⇒ 它其实还是**亮度代理**(不是专用高度图)"
+            )
 
 
 def read_hdr_stats(path):

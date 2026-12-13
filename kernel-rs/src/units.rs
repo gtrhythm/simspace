@@ -281,6 +281,12 @@ fn unit_exponents(name: &str) -> Result<(Vec<(String, i32)>, f64), String> {
         let (exponents, _) = parse_expression(expr, expr)?;
         return Ok((exponents, *factor));
     }
+    // ★ 2026-12-09 补：**一转(revolution) = 无量纲计数** ⇒ `m/rev` ⇒ m(每转的米数 = 导程)
+    //   触发:coffee 空间 `drive.lead` 的量纲写作 "m/rev" ⇒ 装载期报"未知单位 rev" ⇒ 空间装不进来。
+    //   注:不能放进 DERIVED_UNITS —— 那张表的基表达式要走 parse_expression ⇒ "1" 解析不了 ⇒ 故在此特判为无量纲。
+    if name == "rev" {
+        return Ok((Vec::new(), 1.0));
+    }
     // 前缀 + 基单位
     let chars: Vec<char> = name.chars().collect();
     for plen in [2usize, 1usize] {

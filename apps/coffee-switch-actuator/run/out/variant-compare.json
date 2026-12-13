@@ -1,0 +1,120 @@
+{
+ "schema": "simspace-variant-compare/1.0",
+ "app": "coffee-switch-actuator",
+ "base": "A-belt-n20-slide",
+ "rows": [
+  {
+   "variant": "A-belt-n20-slide",
+   "n_criteria": 10,
+   "failing": [],
+   "action_time": 0.6857999999999571,
+   "parts": [
+    "belt-gt2-6mm",
+    "cn-n20-gearmotor-12v-100to1",
+    "pololu-20d-12v-cb-100to1",
+    "pololu-20d-12v-cb-250to1",
+    "pololu-20d-12v-cb-31to1",
+    "pololu-20d-12v-cb-488to1",
+    "pololu-37d-12v-30to1-encoder",
+    "pulley-gt2-16t"
+   ],
+   "added": [],
+   "removed": [],
+   "source": "run/out/results.json"
+  },
+  {
+   "variant": "F-servo-rack-slide",
+   "n_criteria": 10,
+   "failing": [],
+   "action_time": 0.9939999999999232,
+   "parts": [
+    "rack-m1"
+   ],
+   "added": [
+    "rack-m1"
+   ],
+   "removed": [
+    "belt-gt2-6mm",
+    "cn-n20-gearmotor-12v-100to1",
+    "pololu-20d-12v-cb-100to1",
+    "pololu-20d-12v-cb-250to1",
+    "pololu-20d-12v-cb-31to1",
+    "pololu-20d-12v-cb-488to1",
+    "pololu-37d-12v-30to1-encoder",
+    "pulley-gt2-16t"
+   ],
+   "source": "run/out/results.json"
+  },
+  {
+   "variant": "J-belt-stepper40t-slide",
+   "n_criteria": 10,
+   "failing": [],
+   "action_time": 0.4835999999999794,
+   "parts": [
+    "a4988-breakout-adafruit-6109",
+    "bearing-mr126",
+    "belt-htd5m-5mm-steel-core",
+    "block-mgn12h",
+    "bts7960-module",
+    "drv8825",
+    "drv8833",
+    "drv8833-breakout-adafruit-3297",
+    "drv8871",
+    "drv8871-breakout-adafruit-3190",
+    "drv8955",
+    "l298n-module",
+    "made-carriage",
+    "pololu-stepper-nema11-28x45",
+    "pololu-stepper-nema17-42x38",
+    "pololu-stepper-nema17-42x48",
+    "pololu-stepper-nema17-leadscrew-18cm",
+    "pololu-stepper-nema17-pancake-encoder",
+    "pulley-htd5m-16t",
+    "rail-mgn12h",
+    "tb6612fng",
+    "tb6612fng-carrier-pololu-713",
+    "tb6612fng-module-adafruit-2448",
+    "tmc2209-breakout-adafruit-6121",
+    "vnh5019-carrier-pololu-1451"
+   ],
+   "added": [
+    "a4988-breakout-adafruit-6109",
+    "bearing-mr126",
+    "belt-htd5m-5mm-steel-core",
+    "block-mgn12h",
+    "bts7960-module",
+    "drv8825",
+    "drv8833",
+    "drv8833-breakout-adafruit-3297",
+    "drv8871",
+    "drv8871-breakout-adafruit-3190",
+    "drv8955",
+    "l298n-module",
+    "made-carriage",
+    "pololu-stepper-nema11-28x45",
+    "pololu-stepper-nema17-42x38",
+    "pololu-stepper-nema17-42x48",
+    "pololu-stepper-nema17-leadscrew-18cm",
+    "pololu-stepper-nema17-pancake-encoder",
+    "pulley-htd5m-16t",
+    "rail-mgn12h",
+    "tb6612fng",
+    "tb6612fng-carrier-pololu-713",
+    "tb6612fng-module-adafruit-2448",
+    "tmc2209-breakout-adafruit-6121",
+    "vnh5019-carrier-pololu-1451"
+   ],
+   "removed": [
+    "belt-gt2-6mm",
+    "cn-n20-gearmotor-12v-100to1",
+    "pololu-20d-12v-cb-100to1",
+    "pololu-20d-12v-cb-250to1",
+    "pololu-20d-12v-cb-31to1",
+    "pololu-20d-12v-cb-488to1",
+    "pololu-37d-12v-30to1-encoder",
+    "pulley-gt2-16t"
+   ],
+   "source": "run/out/results.json"
+  }
+ ]
+}

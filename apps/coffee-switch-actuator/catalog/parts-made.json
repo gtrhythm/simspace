@@ -1,0 +1,730 @@
+{
+ "catalog_version": "1.0",
+ "catalog_id": "coffee-switch-actuator.parts-made",
+ "updated": "2026-11-24",
+ "scope": "自制件(3D 打印 / 激光切割)。现成件见 parts-mechanics.json / parts-motors.json / parts-electronics.json。 | ★ 每个件都有 primary_route:laser_cut(直接切)/flat_cut_or_print(棱柱件,平切优先)",
+ "companion_doc": "docs/layout-and-fixture.md(尺寸权威来源)",
+ "generator": "apps/coffee-switch-actuator/tools/gen_cad.py",
+ "currency": "CNY",
+ "price_basis": "unit_price_cny = 材料+加工的粗算(2026-11 行情),不是厂商报价;打印件按 PA-CF ¥0.18/g 估,铝件按 3mm 6061 ¥0.9/cm² 估。",
+ "field_spec": {
+  "id": "稳定短 id,供仿真空间引用",
+  "name": "中文品名",
+  "category": "分类 id(见 categories 列表)",
+  "vendor_model": "厂商 + 型号(真实型号优先;无单一厂商者写'通用件/行业标准')",
+  "key_specs": "关键规格,键名带单位后缀(_mm/_n/_nm/_deg/_cny/_pct ...)",
+  "unit_price_cny": "单件参考价(元),标称或推算,见 uncertainty",
+  "source_url": "规格出处 URL",
+  "source_checked": "核对日期 + 核对到什么程度",
+  "uncertainty": "low | medium | high + 原因",
+  "notes": "在本机构里用在哪、选型约束、坑",
+  "process": "制造工艺:fdm(3D 打印) / laser(激光切割)",
+  "qty": "装机数量",
+  "print_orientation": "打印方向(STL)或板材方向(DXF)",
+  "tolerance": "关键公差",
+  "files": "对应产物文件",
+  "surface_treatment": "表面处理;缺 ⇒ \"未声明(目录未给)\"",
+  "make_or_buy": "自制 | 外购(M3 制造信息轨)"
+ },
+ "categories": [
+  {
+   "id": "printed",
+   "name": "自制 3D 打印件"
+  },
+  {
+   "id": "cut_metal",
+   "name": "自制激光切割件"
+  }
+ ],
+ "items": [
+  {
+   "id": "made-finger-30",
+   "name": "压指本体 PA-CF 长 30 mm(3 档)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF 碳纤增强尼龙 FDM 打印",
+   "key_specs": {
+    "length_mm": 30.0,
+    "section_mm": 12.0,
+    "I_x_mm4": 1748,
+    "bore_d_mm": 8.2,
+    "chamber_d_mm": 12.0,
+    "pad_d_mm": 8.0,
+    "total_len_mm": 40.0
+   },
+   "unit_price_cny": 6.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验:三角面数/包围盒/体积/边流形全过",
+   "uncertainty": "low · 尺寸由布局稿参数表直接驱动;公差取决于打印精度",
+   "notes": "12×12 截面 + 4 条纵向加强筋,I_x=1748 mm⁴ ≥ 1500(布局稿 §7.2 要求);上端 M8×1 螺纹座调预压,下端 Ø8.2 柱塞导孔 + Ø12 跟随弹簧腔;配 Ø8×2 硅胶垫",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "Z 轴竖直(沿零件长轴)打印,筋沿 Z 通长",
+   "tolerance": "±0.2 mm(孔径 ±0.1);M8×1 螺纹需装配前攻丝或压入螺母",
+   "files": [
+    "media/stl/finger-30.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-finger-35",
+   "name": "压指本体 PA-CF 长 35 mm(3 档)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF 碳纤增强尼龙 FDM 打印",
+   "key_specs": {
+    "length_mm": 35.0,
+    "section_mm": 12.0,
+    "I_x_mm4": 1748,
+    "bore_d_mm": 8.2,
+    "chamber_d_mm": 12.0,
+    "pad_d_mm": 8.0,
+    "total_len_mm": 45.0
+   },
+   "unit_price_cny": 6.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验:三角面数/包围盒/体积/边流形全过",
+   "uncertainty": "low · 尺寸由布局稿参数表直接驱动;公差取决于打印精度",
+   "notes": "12×12 截面 + 4 条纵向加强筋,I_x=1748 mm⁴ ≥ 1500(布局稿 §7.2 要求);上端 M8×1 螺纹座调预压,下端 Ø8.2 柱塞导孔 + Ø12 跟随弹簧腔;配 Ø8×2 硅胶垫",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "Z 轴竖直(沿零件长轴)打印,筋沿 Z 通长",
+   "tolerance": "±0.2 mm(孔径 ±0.1);M8×1 螺纹需装配前攻丝或压入螺母",
+   "files": [
+    "media/stl/finger-35.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-finger-40",
+   "name": "压指本体 PA-CF 长 40 mm(3 档)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF 碳纤增强尼龙 FDM 打印",
+   "key_specs": {
+    "length_mm": 40.0,
+    "section_mm": 12.0,
+    "I_x_mm4": 1748,
+    "bore_d_mm": 8.2,
+    "chamber_d_mm": 12.0,
+    "pad_d_mm": 8.0,
+    "total_len_mm": 50.0
+   },
+   "unit_price_cny": 6.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验:三角面数/包围盒/体积/边流形全过",
+   "uncertainty": "low · 尺寸由布局稿参数表直接驱动;公差取决于打印精度",
+   "notes": "12×12 截面 + 4 条纵向加强筋,I_x=1748 mm⁴ ≥ 1500(布局稿 §7.2 要求);上端 M8×1 螺纹座调预压,下端 Ø8.2 柱塞导孔 + Ø12 跟随弹簧腔;配 Ø8×2 硅胶垫",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "Z 轴竖直(沿零件长轴)打印,筋沿 Z 通长",
+   "tolerance": "±0.2 mm(孔径 ±0.1);M8×1 螺纹需装配前攻丝或压入螺母",
+   "files": [
+    "media/stl/finger-40.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-finger-seat",
+   "name": "压指座(带 M8×1 预压螺纹座)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF 碳纤增强尼龙 FDM 打印",
+   "key_specs": {
+    "w_mm": 24.0,
+    "d_mm": 18.0,
+    "h_mm": 10.0,
+    "thread": "M8×1",
+    "nut": "M8×1.25 薄螺母压紧"
+   },
+   "unit_price_cny": 2.5,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "low · 尺寸由参数表驱动",
+   "notes": "装在滑架下表面,中央 M8×1 螺纹座调预压(连续 10 mm),顶部 M8×1.25 薄螺母 + 243 锁死;2×M4 压紧孔带 6×14 腰形孔给 X 向 ±3 mm 对中",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "任意(平面朝下)",
+   "tolerance": "±0.15 mm;M8×1 需装配前攻丝(底孔 Ø7)",
+   "files": [
+    "media/stl/finger-seat.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-lateral-seat",
+   "name": "侧向弹性座(2 mm 机械限位滑柱)",
+   "category": "printed",
+   "vendor_model": "自制件:POM / PA-CF FDM 打印",
+   "key_specs": {
+    "bore_d_mm": 8.2,
+    "travel_mm": 2.0,
+    "spring": "压缩弹簧 d1.1/D8/n7 k≈4 N/mm",
+    "preload_n": 1.5,
+    "f_cap_n": 9.5
+   },
+   "unit_price_cny": 2.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "medium · 限位量受打印精度影响",
+   "notes": "装在压指座下方,套在压指 Ø8 轴上;2 mm 让位腔 + 硬限位台阶 ⇒ 横向力封顶 1.5 + 4×2 = 9.5 N(布局稿 D23)",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "任意(平面朝下)",
+   "tolerance": "让位腔 ±0.1 mm(直接决定 9.5 N 上限)",
+   "files": [
+    "media/stl/lateral-seat.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-carriage",
+   "name": "滑架(横杆,装 MGN12H 滑块)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF 碳纤增强尼龙 FDM 打印",
+   "key_specs": {
+    "x_mm": "15.0..45.0",
+    "length_mm": 40.0,
+    "z_mm": "51.0..76.5",
+    "rail": "MGN12H(轨宽12/轨高8,块 27×32.5×12)",
+    "finger_axis_x": 30.0,
+    "align_slot_mm": "12×6 (±3 mm)"
+   },
+   "unit_price_cny": 18.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "medium · 滑块配合孔按 MGN12H 标准",
+   "notes": "悬臂下方的运动件:上夹 MGN12H 滑块,下表面装压指座;下缘 1 mm TPE 护条槽;前端凸耳撞限位块",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "Z 轴竖直(导轨槽竖直)打印",
+   "tolerance": "滑块沉槽 +0.2 mm;腰形孔 ±0.1",
+   "files": [
+    "media/stl/carriage.stl"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-limit-block-1",
+   "name": "机械限位块 档1(可调 ±5 mm)",
+   "category": "printed",
+   "vendor_model": "自制件:PETG / PA-CF FDM 打印",
+   "key_specs": {
+    "size_mm": [
+     20,
+     12,
+     10
+    ],
+    "slot_mm": "16×6 (±5 mm)",
+    "notches": 1
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "low · 几何简单",
+   "notes": "装在导轨上,M3 压紧;用 1/2/3 个定位缺口区分档位,便于现场换档",
+   "process": "fdm",
+   "qty": 3,
+   "print_orientation": "任意(平面朝下)",
+   "tolerance": "槽位 ±0.1 mm",
+   "files": [
+    "media/stl/limit-block-1.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-limit-block-2",
+   "name": "机械限位块 档2(可调 ±5 mm)",
+   "category": "printed",
+   "vendor_model": "自制件:PETG / PA-CF FDM 打印",
+   "key_specs": {
+    "size_mm": [
+     20,
+     12,
+     10
+    ],
+    "slot_mm": "16×6 (±5 mm)",
+    "notches": 2
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "low · 几何简单",
+   "notes": "装在导轨上,M3 压紧;用 1/2/3 个定位缺口区分档位,便于现场换档",
+   "process": "fdm",
+   "qty": 3,
+   "print_orientation": "任意(平面朝下)",
+   "tolerance": "槽位 ±0.1 mm",
+   "files": [
+    "media/stl/limit-block-2.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-limit-block-3",
+   "name": "机械限位块 档3(可调 ±5 mm)",
+   "category": "printed",
+   "vendor_model": "自制件:PETG / PA-CF FDM 打印",
+   "key_specs": {
+    "size_mm": [
+     20,
+     12,
+     10
+    ],
+    "slot_mm": "16×6 (±5 mm)",
+    "notches": 3
+   },
+   "unit_price_cny": 0.8,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "low · 几何简单",
+   "notes": "装在导轨上,M3 压紧;用 1/2/3 个定位缺口区分档位,便于现场换档",
+   "process": "fdm",
+   "qty": 3,
+   "print_orientation": "任意(平面朝下)",
+   "tolerance": "槽位 ±0.1 mm",
+   "files": [
+    "media/stl/limit-block-3.stl"
+   ],
+   "primary_route": "flat_cut_or_print",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-motor-mount",
+   "name": "电机座(抱箍夹 37D 减速箱)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF FDM 打印",
+   "key_specs": {
+    "bore_d_mm": 37.0,
+    "motor": "Pololu 37D Ø37×68",
+    "holes": "2×M4 长孔"
+   },
+   "unit_price_cny": 5.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "medium · 抱箍内径按 Ø37+0.3",
+   "notes": "装在电机板背面,抱住减速箱筒身;开口朝上便于装拆",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "抱箍轴线竖直",
+   "tolerance": "内径 +0.3/-0.1",
+   "files": [
+    "media/stl/motor-mount.stl"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF",
+   "material_basis": "目录 vendor_model 明示(自制件:PA-CF FDM 打印)"
+  },
+  {
+   "id": "made-elec-box",
+   "name": "电路仓(打印盒 + 铝盖)",
+   "category": "printed",
+   "vendor_model": "自制件:PETG / PLA FDM 打印",
+   "key_specs": {
+    "x_mm": "5.0..45.0",
+    "y_mm": "250.0..295.0",
+    "z_mm": "5.0..45.0",
+    "wall_mm": 2.5
+   },
+   "unit_price_cny": 4.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "low · 盒体简单",
+   "notes": "后侧电路仓(X5..45,Y250..295,Z5..45);顶部 1 mm 盖板台阶,盖用 2 mm 铝板另裁",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "开口朝上",
+   "tolerance": "±0.3 mm",
+   "files": [
+    "media/stl/electronics-box.stl"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PLA",
+   "material_basis": "推断:vendor_model 含 PLA"
+  },
+  {
+   "id": "made-lift-cam",
+   "name": "抬起凸轮(复位零受力)",
+   "category": "printed",
+   "vendor_model": "自制件:PA-CF 碳纤增强尼龙 FDM 打印",
+   "key_specs": {
+    "lift_mm": 1.5,
+    "ramp_mm": 3.0,
+    "crest_y_mm": 15.0,
+    "width_mm": 12.0
+   },
+   "unit_price_cny": 3.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · 脚本自校验通过",
+   "uncertainty": "medium · 斜坡角度影响进出平稳性",
+   "notes": "装在悬臂下 Y=15(停放位);复位时把压指抬起 1.5 mm ⇒ 离波形面 ≥0.5 mm,残余力 0 N",
+   "process": "fdm",
+   "qty": 1,
+   "print_orientation": "斜坡面朝上",
+   "tolerance": "抬起量 ±0.1 mm(直接决定残余接触)",
+   "files": [
+    "media/stl/lift-cam.stl"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.2,
+    "upper_mm": 0.2,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+   },
+   "material": "PA-CF(碳纤增强尼龙)",
+   "material_basis": "推断:vendor_model 含 PA-CF"
+  },
+  {
+   "id": "made-clamp-base",
+   "name": "夹持脊底板",
+   "category": "cut_metal",
+   "vendor_model": "自制件:铝 6061-T6 3 mm 激光切割",
+   "key_specs": {
+    "x_mm": "0.0..45.0",
+    "y_mm": "100.0..300.0",
+    "thickness_mm": 3.0,
+    "corner_r_mm": 6.0,
+    "pad_holes": "Ø14 @ (10,115) (10,200)",
+    "screw_slots": "12×6 腰形孔(±3 mm)",
+    "m4_holes": 4
+   },
+   "unit_price_cny": 12.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · DXF 重新解析校验:实体/图层/闭合",
+   "uncertainty": "low · 轮廓由参数表驱动",
+   "notes": "落点 P1(10,115)、P2(10,200)、P3 后缘钩(≥294);前 100 mm 零落点(布局稿 §6)",
+   "process": "laser",
+   "qty": 1,
+   "print_orientation": "板材 3 mm,切面朝上",
+   "tolerance": "±0.1 mm;孔位 ±0.2",
+   "files": [
+    "media/dxf/clamp-base.dxf"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.5,
+    "upper_mm": 0.5,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(钣金激光切割 ±0.5 mm;非实测)"
+   },
+   "material": "6061-T6 铝板(钣金折弯)",
+   "material_basis": "推断:由 id/类别词元(cut_metal)匹配规则「clamp-base|left-edge-clip|rail-support|rear-hook」;厂商规格页为准"
+  },
+  {
+   "id": "made-motor-plate",
+   "name": "电机安装板",
+   "category": "cut_metal",
+   "vendor_model": "自制件:铝 6061-T6 3 mm 激光切割",
+   "key_specs": {
+    "x_mm": "0.0..70.0",
+    "z_mm": "40.0..90.0",
+    "thickness_mm": 3.0,
+    "motor_face": "2×M3 @25",
+    "screw_seat": "BK15 4×M4 @23"
+   },
+   "unit_price_cny": 8.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · DXF 重新解析校验通过",
+   "uncertainty": "medium · 电机面板孔距待实测",
+   "notes": "竖立板(法向 Y),装在立柱侧面;电机输出轴过 Ø12 孔",
+   "process": "laser",
+   "qty": 1,
+   "print_orientation": "板材 3 mm",
+   "tolerance": "±0.15 mm",
+   "files": [
+    "media/dxf/motor-plate.dxf"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.5,
+    "upper_mm": 0.5,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(钣金激光切割 ±0.5 mm;非实测)"
+   },
+   "material": "铝 6061-T6 3 mm",
+   "material_basis": "目录 vendor_model 明示(自制件:铝 6061-T6 3 mm 激光切割)"
+  },
+  {
+   "id": "made-rail-support-rear",
+   "name": "导轨支撑座·后(Y=215)",
+   "category": "cut_metal",
+   "vendor_model": "自制件:铝 6061-T6 3 mm 激光切割",
+   "key_specs": {
+    "thickness_mm": 3.0,
+    "vertical_slot": "18×6 → Z ±5 mm",
+    "horizontal_slot": "10×6 → X ±2 mm",
+    "rail_clamp": "Ø8.2 + M3 夹紧"
+   },
+   "unit_price_cny": 5.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · DXF 重新解析校验通过",
+   "uncertainty": "low · 轮廓由参数表驱动",
+   "notes": "装在悬臂后端面:竖孔调横杆高度 ±5 mm(覆盖 40~50 mm 需求),横孔调横向 ±2 mm",
+   "process": "laser",
+   "qty": 1,
+   "print_orientation": "板材 3 mm",
+   "tolerance": "槽位 ±0.1 mm",
+   "files": [
+    "media/dxf/rail-support-rear.dxf"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.5,
+    "upper_mm": 0.5,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(钣金激光切割 ±0.5 mm;非实测)"
+   },
+   "material": "6061-T6 铝板(钣金折弯)",
+   "material_basis": "推断:由 id/类别词元(cut_metal)匹配规则「clamp-base|left-edge-clip|rail-support|rear-hook」;厂商规格页为准"
+  },
+  {
+   "id": "made-rail-support-mid",
+   "name": "导轨支撑座·中(U 形吊架,Y=120)",
+   "category": "cut_metal",
+   "vendor_model": "自制件:铝 6061-T6 3 mm 激光切割",
+   "key_specs": {
+    "thickness_mm": 3.0,
+    "vertical_slot": "18×8.6 → Z ±5 mm",
+    "mount_slots": "12×6 (±3 mm)"
+   },
+   "unit_price_cny": 5.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · DXF 重新解析校验通过",
+   "uncertainty": "low · 轮廓由参数表驱动",
+   "notes": "中支撑必须有(布局稿 §7.2:不加则导轨端部横向摆 0.73 mm)",
+   "process": "laser",
+   "qty": 1,
+   "print_orientation": "板材 3 mm",
+   "tolerance": "槽位 ±0.1 mm",
+   "files": [
+    "media/dxf/rail-support-mid.dxf"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.5,
+    "upper_mm": 0.5,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(钣金激光切割 ±0.5 mm;非实测)"
+   },
+   "material": "6061-T6 铝板(钣金折弯)",
+   "material_basis": "推断:由 id/类别词元(cut_metal)匹配规则「clamp-base|left-edge-clip|rail-support|rear-hook」;厂商规格页为准"
+  },
+  {
+   "id": "made-rear-hook",
+   "name": "后缘挂钩(两片折弯)",
+   "category": "cut_metal",
+   "vendor_model": "自制件:铝 6061-T6 2 mm 激光切割 + 折弯",
+   "key_specs": {
+    "thickness_mm": 2.0,
+    "x_mm": "5..40",
+    "web_h_mm": 16,
+    "flange_mm": "35×10"
+   },
+   "unit_price_cny": 4.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · DXF 重新解析校验通过",
+   "uncertainty": "medium · 折弯角度靠手工",
+   "notes": "P3 几何限位:勾住机器后缘翻边,吃 +Y 反力与俯仰力矩;下垫 PU 泡棉 2 mm",
+   "process": "laser",
+   "qty": 1,
+   "print_orientation": "板材 2 mm,两片各自成形后折 90°",
+   "tolerance": "±0.2 mm(折弯 ±1°)",
+   "files": [
+    "media/dxf/rear-hook.dxf"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.5,
+    "upper_mm": 0.5,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(钣金激光切割 ±0.5 mm;非实测)"
+   },
+   "material": "6061-T6 铝板(钣金折弯)",
+   "material_basis": "推断:由 id/类别词元(cut_metal)匹配规则「clamp-base|left-edge-clip|rail-support|rear-hook」;厂商规格页为准"
+  },
+  {
+   "id": "made-left-edge-clip",
+   "name": "左缘挂扣(两片折弯)",
+   "category": "cut_metal",
+   "vendor_model": "自制件:铝 6061-T6 2 mm 激光切割 + 折弯",
+   "key_specs": {
+    "thickness_mm": 2.0,
+    "y_mm": "130..180",
+    "cross_left_mm": 6
+   },
+   "unit_price_cny": 3.0,
+   "source_url": "本仓库 tools/gen_cad.py 生成",
+   "source_checked": "2026-11-23 · DXF 重新解析校验通过",
+   "uncertainty": "medium · 依赖左缘平整度(待实测)",
+   "notes": "P4 几何限位:跨住机器左缘,吃 ±X 向扰动;下缘贴硅胶垫",
+   "process": "laser",
+   "qty": 1,
+   "print_orientation": "板材 2 mm,折 90°",
+   "tolerance": "±0.2 mm",
+   "files": [
+    "media/dxf/left-edge-clip.dxf"
+   ],
+   "primary_route": "laser_cut",
+   "surface_treatment": "未声明(目录未给)",
+   "make_or_buy": "自制",
+   "tolerance_band": {
+    "nominal_mm": 0.0,
+    "lower_mm": -0.5,
+    "upper_mm": 0.5,
+    "class": "",
+    "basis": "工艺默认档",
+    "source": "工艺默认档(钣金激光切割 ±0.5 mm;非实测)"
+   },
+   "material": "6061-T6 铝板(钣金折弯)",
+   "material_basis": "推断:由 id/类别词元(cut_metal)匹配规则「clamp-base|left-edge-clip|rail-support|rear-hook」;厂商规格页为准"
+  }
+ ]
+}

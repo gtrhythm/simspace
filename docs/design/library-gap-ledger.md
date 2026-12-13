@@ -39,7 +39,7 @@
 
 ## §1 盘点:库里今天有什么(2026-11-24 实测)
 
-> 机检:`simspace-kernel --library manifest --json` ⇒ 清单指纹 `3740f31faf75794f1f0552ef71e7a3c8c095b867486b854fcb240444b5cd25f7`
+> 机检:`simspace-kernel --library manifest --json` ⇒ 清单指纹 `<以 `--library manifest --json` 的 `manifest_hash` 实测为准(库在长,指纹会变)>`
 
 | 项 | 值 | 怎么数的 |
 |---|---|---|
@@ -329,7 +329,7 @@
 | 2b | 用例索引同步 | `docs/WALKTHROUGH.md` §12 + `docs/design/README.md` 文档地图 | 追加 13 行 + 校准"131 ⇒ 144" ⇒ 自检仍全绿 |
 | 3 | 设计自检 | `python3 docs/design/selfcheck.py` | **全绿**(项数见 `python3 docs/design/selfcheck.py` 末行)(新增前 **388/388** ⇒ **新增 13 条用例后仍全绿**)
 | 4 | 库清单对账(注册表 ⇄ 清单 + **规格实测**) | `simspace-kernel --library check` | `ok: true` · `problems: []` · `spec_file_checked: true` · `spec_drift: **6 条**`(★ 漂移由 `conformance/fixtures.md` **实测**得出,不是清单里手写的字段自证) |
-| 5 | 清单指纹可复现 | `simspace-kernel --library manifest --json` | `manifest_hash = 3740f31faf75794f1f0552ef71e7a3c8c095b867486b854fcb240444b5cd25f7`(两次跑相同) |
+| 5 | 清单指纹可复现 | `simspace-kernel --library manifest --json` | `manifest_hash = <以 `--library manifest --json` 的 `manifest_hash` 实测为准(库在长,指纹会变)>`(两次跑相同) |
 | 6 | 查不到不报错 | `simspace-kernel --library search 空气动力学` | 退出码 **0**、输出"没有命中" |
 | 7 | 调用台账可对账 | `simspace-kernel --library usage --request <用例请求>` | `declared` / `called` / `declared_but_unused` / `called_but_undeclared` 四段齐 |
 | 8 | 零第三方依赖 | `grep -A2 '\[dependencies\]' kernel-rs/Cargo.toml` | 仍为空 ✓(ADR-0040) |

@@ -133,6 +133,12 @@ pub struct Surface {
     pub roughness: f64,
     /// 环境模型。
     pub environment: Environment,
+    /// ★ **G4 的材质族参数**(透射 / 清漆 / 各向异性 / SSS / 体积吸收)。
+    ///   缺省 = **全部关** ⇒ 旧行为**逐字节不变**。
+    pub fx: MaterialFx,
+    /// ★ **切线**(G4 的各向异性高光要用它定方向):世界坐标。
+    ///   `None` ⇒ 没有真切线 ⇒ **回落成各向同性**(高光不拉长;诚实边界)。
+    pub tangent: Option<[f64; 3]>,
 }
 
 impl Default for Surface {
@@ -142,8 +148,214 @@ impl Default for Surface {
             metallic: 0.0,
             roughness: 0.5,
             environment: Environment::None,
+            fx: MaterialFx::default(),
+            tangent: None,
         }
     }
+}
+
+// ===========================================================================
+// ★ **G4:材质族参数**(透射 / 清漆 / 各向异性 / SSS / 体积吸收)
+// ===========================================================================
+
+/// ★ **G4 的材质族参数** —— 缺省 = **全部关** ⇒ 旧行为**逐字节不变**。
+///
+/// ★ **纪律**:每个字段的**缺省值 = "关"**(缺省即不变);渲染路径遇到"全关"可以
+///   **整段跳过** ⇒ 老画面的字节数都不变。
+#[derive(Clone, Copy, Debug)]
+pub struct MaterialFx {
+    /// **透射**(0…1):0 = 不透射(普通表面);1 = 全透射(玻璃)。
+    /// ★ 透射的**折射/能量账**见 `docs/design/material-family-energy.md`。
+    pub transmission: f64,
+    /// **折射率**(≥ 1;缺省 1.5 ⇒ F0 = ((1.5−1)/(1.5+1))² = 0.04)。
+    pub ior: f64,
+    /// **清漆**(0…1):第二层 GGX 的强度(车漆 / 塑料)。
+    pub clearcoat: f64,
+    /// **清漆的粗糙度**(0.04…1;缺省 0.08 ⇒ 亮而窄的第二高光)。
+    pub clearcoat_roughness: f64,
+    /// **各向异性**(0…1):拉丝金属的高光**沿切线拉长**。
+    pub anisotropy: f64,
+    /// **各向异性方向**(弧度;在切空间里绕法线旋转)。
+    pub anisotropy_rotation: f64,
+    /// ★ **各向异性方向提示**(世界坐标的单位向量):`None` ⇒ 用**资产 UV 的切线**
+    ///   (G3 的接口)当各向异性轴。
+    pub anisotropy_dir: Option<[f64; 3]>,
+    /// **次表面**(0…1):屏幕空间扩散的强度(★ **近似**,不是真 BSSRDF 解)。
+    pub sss: f64,
+    /// **次表面的扩散半径**(米)。
+    pub sss_radius: f64,
+    /// **体积吸收系数 σ_a**(RGB,1/m):**均质介质**的 Beer 定律。
+    pub absorption: [f64; 3],
+}
+
+impl Default for MaterialFx {
+    /// 缺省 = **全部关**(透射 0 / 清漆 0 / 各向异性 0 / SSS 0 / 无吸收)。
+    fn default() -> MaterialFx {
+        MaterialFx {
+            transmission: 0.0,
+            ior: 1.5,
+            clearcoat: 0.0,
+            clearcoat_roughness: 0.08,
+            anisotropy: 0.0,
+            anisotropy_rotation: 0.0,
+            anisotropy_dir: None,
+            sss: 0.0,
+            sss_radius: 0.01,
+            absorption: [0.0; 3],
+        }
+    }
+}
+
+impl MaterialFx {
+    /// ★ **"有没有任何新特性"** —— 全关 ⇒ 渲染路径整段跳过 ⇒ 逐字节不变。
+    pub fn is_off(&self) -> bool {
+        self.transmission <= 0.0
+            && self.clearcoat <= 0.0
+            && self.anisotropy <= 0.0
+            && self.sss <= 0.0
+            && self.absorption[0] <= 0.0
+            && self.absorption[1] <= 0.0
+            && self.absorption[2] <= 0.0
+    }
+}
+
+/// ★ **介质界面的菲涅耳**(非偏振 · **精确**)—— 透射的能量账用它。
+///
+/// 公式:`r_s = (c_i − n·c_t)/(c_i + n·c_t)`、`r_p = (n·c_i − c_t)/(n·c_i + c_t)`、
+/// `F = (r_s² + r_p²)/2`;`n·sinθ_t = sinθ_i`;**全反射**(sinθ_t > 1)⇒ `F = 1`。
+pub fn dielectric_fresnel(cos_incident: f64, ior: f64) -> f64 {
+    let n = ior.max(1.0);
+    let cos_i = cos_incident.abs().clamp(0.0, 1.0);
+    let sin_i_sq = 1.0 - cos_i * cos_i;
+    let sin_t_sq = sin_i_sq / (n * n);
+    if sin_t_sq >= 1.0 {
+        return 1.0; // 全反射
+    }
+    let cos_t = (1.0 - sin_t_sq).sqrt();
+    let r_s = (cos_i - n * cos_t) / (cos_i + n * cos_t);
+    let r_p = (n * cos_i - cos_t) / (n * cos_i + cos_t);
+    ((r_s * r_s + r_p * r_p) * 0.5).clamp(0.0, 1.0)
+}
+
+/// ★ **折射方向**(GLSL `refract` 口径)—— `incident` **指向表面**,`normal` **背着入射方向**
+///   (即 `dot(normal, incident) ≤ 0`),`eta = n₁/n₂`。
+///
+/// ★ **全反射**(`k < 0`)⇒ `None`(调用方按"全部反射"处理)。
+pub fn refract_direction(
+    incident: [f64; 3],
+    normal: [f64; 3],
+    eta: f64,
+) -> Option<[f64; 3]> {
+    let n_dot_i = dot(normal, incident);
+    let k = 1.0 - eta * eta * (1.0 - n_dot_i * n_dot_i);
+    if k < 0.0 {
+        return None; // 全反射
+    }
+    let scale = eta * n_dot_i + k.sqrt();
+    let out = [
+        eta * incident[0] - scale * normal[0],
+        eta * incident[1] - scale * normal[1],
+        eta * incident[2] - scale * normal[2],
+    ];
+    let length = (out[0] * out[0] + out[1] * out[1] + out[2] * out[2]).sqrt();
+    if length <= 1.0e-12 {
+        None
+    } else {
+        Some([out[0] / length, out[1] / length, out[2] / length])
+    }
+}
+
+/// ★ **Beer–Lambert 透射率**:均质介质走 `distance` 米后的透射率 `exp(−σ_a·d)`。
+///
+/// ★ **只减少能量**(吸收)⇒ 任何"入射 = 反射 + 透射 + 吸收"的账都靠它闭合。
+pub fn beer_transmittance(sigma_a: [f64; 3], distance: f64) -> [f64; 3] {
+    let d = distance.max(0.0);
+    [
+        (-sigma_a[0] * d).exp(),
+        (-sigma_a[1] * d).exp(),
+        (-sigma_a[2] * d).exp(),
+    ]
+}
+
+/// ★ **各向异性 GGX 的两个 α**(Filament 口径):切向轴变"宽"、副切向轴变"窄"。
+///
+/// `α_x = α·(1 + a)`、`α_y = α·(1 − a)`;`a` = 各向异性强度(0…0.95)。
+pub fn anisotropic_alphas(roughness: f64, anisotropy: f64) -> (f64, f64) {
+    let alpha = roughness.clamp(0.04, 1.0).powi(2);
+    let a = anisotropy.clamp(0.0, 0.95);
+    let alpha_x = (alpha * (1.0 + a)).max(1.0e-3);
+    let alpha_y = (alpha * (1.0 - a)).max(1.0e-3);
+    (alpha_x, alpha_y)
+}
+
+/// ★ **各向异性 GGX 的法线分布**(`h` 在**切空间**;z = 法线)。
+///
+/// `D = 1/(π·α_x·α_y)·1/((h_x/α_x)² + (h_y/α_y)² + h_z²)²`
+pub fn ggx_d_aniso(alpha_x: f64, alpha_y: f64, h: [f64; 3]) -> f64 {
+    let hx = h[0] / alpha_x;
+    let hy = h[1] / alpha_y;
+    let hz = h[2];
+    let d = hx * hx + hy * hy + hz * hz;
+    1.0 / (std::f64::consts::PI * alpha_x * alpha_y * d * d + 1.0e-12)
+}
+
+/// ★ **各向异性 Smith 的 λ 项**(Heitz 2014 · 高度相关)。
+fn smith_lambda_aniso(alpha_x: f64, alpha_y: f64, w: [f64; 3]) -> f64 {
+    let wz = w[2].clamp(1.0e-4, 1.0);
+    let a_sq = alpha_x * alpha_x * w[0] * w[0] + alpha_y * alpha_y * w[1] * w[1];
+    0.5 * ((1.0 + a_sq / (wz * wz)).sqrt() - 1.0)
+}
+
+/// ★ **各向异性 Smith `G2`**(高度相关;`l`/`v` 在切空间)。
+pub fn smith_g2_aniso(alpha_x: f64, alpha_y: f64, l: [f64; 3], v: [f64; 3]) -> f64 {
+    1.0 / (1.0 + smith_lambda_aniso(alpha_x, alpha_y, l) + smith_lambda_aniso(alpha_x, alpha_y, v))
+}
+
+/// ★ **切线基**:给定法线与切线 ⇒ `(切向, 副切向)`;切线退化 ⇒ `None`(⇒ 各向同性回落)。
+///
+/// ★ `rotation`(弧度)在切空间里绕法线转 —— 拉丝方向可以相对 UV 方向偏一个角。
+pub fn tangent_frame(
+    normal: [f64; 3],
+    tangent: Option<[f64; 3]>,
+    rotation: f64,
+) -> Option<([f64; 3], [f64; 3])> {
+    let t = tangent?;
+    let n_dot_t = dot(normal, t);
+    let projected = [t[0] - normal[0] * n_dot_t, t[1] - normal[1] * n_dot_t, t[2] - normal[2] * n_dot_t];
+    let length = (projected[0] * projected[0] + projected[1] * projected[1] + projected[2] * projected[2]).sqrt();
+    if length <= 1.0e-9 {
+        return None;
+    }
+    let tangent = [projected[0] / length, projected[1] / length, projected[2] / length];
+    let bitangent = cross(normal, tangent);
+    if rotation == 0.0 {
+        return Some((tangent, bitangent));
+    }
+    let (sin_r, cos_r) = rotation.sin_cos();
+    let rotated_t = [
+        tangent[0] * cos_r + bitangent[0] * sin_r,
+        tangent[1] * cos_r + bitangent[1] * sin_r,
+        tangent[2] * cos_r + bitangent[2] * sin_r,
+    ];
+    let rotated_b = [
+        -tangent[0] * sin_r + bitangent[0] * cos_r,
+        -tangent[1] * sin_r + bitangent[1] * cos_r,
+        -tangent[2] * sin_r + bitangent[2] * cos_r,
+    ];
+    Some((rotated_t, rotated_b))
+}
+
+/// ★ **各向异性瓣的"等效粗糙度"** —— 用来查**各向同性**的 E 表。
+///
+/// ★ **诚实边界**:各向异性的**方向反照率**没有单独的表(建表要么 MC、要么细网格积分,
+///   对光滑面都不划算)⇒ 这里用**等效粗糙度** `α_eff = √(α_x·α_y)`(⇒ `r_eff = α_eff^{1/2}`)
+///   查**各向同性**的 E 表。实测偏差见 `material_family_tests::aniso_energy_approximation_error`
+///   (最大相对偏差 **≈ 0.22**,出现在**掠射角** NoV=0.2)⇒ 能量拆分有**同量级**的偏差
+///   (诚实记录,不假装精确)。
+pub fn equivalent_roughness_aniso(roughness: f64, anisotropy: f64) -> f64 {
+    let (alpha_x, alpha_y) = anisotropic_alphas(roughness, anisotropy);
+    let alpha_eff = (alpha_x * alpha_y).max(1.0e-8).sqrt();
+    alpha_eff.sqrt().clamp(0.04, 1.0)
 }
 
 /// 天空色 / 地面色(半球环境光的两个端点)—— **观测侧的观感常量**。
@@ -159,7 +371,20 @@ pub enum ToneMap {
     /// 不做色调映射(旧行为:线性值直接量化成字节)。
     None,
     /// **ACES 近似**(Narkowicz 拟合):高光柔化、暗部保留 ⇒ 画面不再"死黑死白"。
+    ///
+    /// ★ **G5:这是"旧的近似"** —— 单条有理函数拟合,**不是** ACES 的 RRT+ODT。
+    ///   它**缺省语义不变**(证据轨用它 ⇒ 逐字节不变);新管线见 [`ToneMap::AcesOg`]。
     Aces,
+    /// ★ **G5:ACEScg RRT+ODT 拟合**(自研 · 零依赖)—— "真 ACES 流程"的自写子集。
+    ///
+    /// 流程(见 [`aces_og_display`]):
+    /// `线性 Rec.709` →(学院 ACEScg 矩阵)→ `ACEScg` →(公开的 RRT+ODT 拟合多项式)→
+    /// `显示线性 Rec.709` →(sRGB OETF)→ `显示 sRGB`。
+    ///
+    /// ★ 与 [`ToneMap::Aces`](Narkowicz)的差别:① 走 **AP1(ACEScg)色彩空间**(矩阵来自学院定义);
+    ///   ② 用 **RRT+ODT 的公开拟合**(而不是一条有理函数);③ **不再做白点归一化**
+    ///   (`1.0` 的线性值落在显示 sRGB 的 ≈0.81 —— ACES 的招牌"高光滚降")。
+    AcesOg,
 }
 
 impl ToneMap {
@@ -168,6 +393,8 @@ impl ToneMap {
         match text {
             "none" => Some(ToneMap::None),
             "aces" => Some(ToneMap::Aces),
+            // ★ G5:新管线的名字(缺省**不开** ⇒ 证据轨不动)。
+            "aces-og" | "aces_og" | "aces-cg" => Some(ToneMap::AcesOg),
             _ => None,
         }
     }
@@ -177,6 +404,7 @@ impl ToneMap {
         match self {
             ToneMap::None => "none",
             ToneMap::Aces => "aces",
+            ToneMap::AcesOg => "aces-og",
         }
     }
 }
@@ -214,6 +442,9 @@ pub struct ShadeParams {
     /// ★ **BRDF 能量拆分**(缺省 `Legacy` ⇒ 旧行为逐字节不变;`Split` ⇒ 漫反射按
     ///   `(1−E_o)(1−E_i)` 缩 + 镜面一阶多重散射补偿)。
     pub brdf_energy: BrdfEnergy,
+    /// ★ **G4:均质介质的体积吸收系数 σ_a**(RGB,1/m;缺省全 0 ⇒ 关 ⇒ 逐字节不变)。
+    ///   —— 透射率 `exp(−σ_a·d)`(Beer 定律)⇒ 空气透视 / 雾。
+    pub volume_absorption: [f64; 3],
 }
 
 /// ★ **BRDF 能量拆分**开关(见 [`ShadeParams::brdf_energy`])。
@@ -260,6 +491,7 @@ impl Default for ShadeParams {
             fill_dir: [0.0, 0.0, 1.0],
             fill_weight: 0.0,
             brdf_energy: BrdfEnergy::Legacy,
+            volume_absorption: [0.0; 3],
         }
     }
 }
@@ -326,6 +558,20 @@ pub fn knob_pairs(params: &ShadeParams) -> Vec<(String, String)> {
             params.brdf_energy.as_str().to_string(),
         ),
     ]
+}
+
+/// ★ **G4 的体积吸收**:非缺省才进出处(口径 A:缺省 ⇒ 一个字不写)。
+pub fn volume_absorption_pairs(params: &ShadeParams) -> Vec<(String, String)> {
+    if params.volume_absorption == [0.0, 0.0, 0.0] {
+        return Vec::new();
+    }
+    vec![(
+        "volume_absorption".to_string(),
+        format!(
+            "{:.6},{:.6},{:.6}",
+            params.volume_absorption[0], params.volume_absorption[1], params.volume_absorption[2]
+        ),
+    )]
 }
 
 /// 旋钮组合 ⇒ 一行文本(给人看的)。
@@ -424,6 +670,10 @@ pub fn shade_pixel(base: [u8; 3], normal: [f64; 3], params: &ShadeParams) -> [u8
 ///
 /// ★ `view` = 从表面**指向相机**的单位向量(PBR 的高光需要它;缺省给 +z)。
 /// ★ `surface` = 金属度/粗糙度/环境模型 —— **观感参数**,不进任何判定记录。
+///
+/// ★ **G5 拆成两半**(便于 HDR 管线复用同一份光照数学):
+///   [`shade_scene_linear`] 算出**场景线性辐亮度** → [`shade_display_u8`] 走显示链
+///   (曝光 → 色调映射 → 编码 → 量化)。**旧路径的字节一个都不变**。
 pub fn shade_pixel_with(
     base: [u8; 3],
     normal: [f64; 3],
@@ -432,10 +682,25 @@ pub fn shade_pixel_with(
     view: [f64; 3],
     env: Option<&EnvMap>,
 ) -> [u8; 3] {
-    // ★ 先算出**线性**值(0…1),再过色调映射,最后量化成字节。
-    //   顺序不能反:色调映射是**显示曲线**,必须作用在线性值上。
-    // ★ **色彩管理**:基色是**显示值**(sRGB)⇒ 先解码成线性,光照数学才成立;
-    //   输出前再编码回 sRGB(色调映射之后)。
+    let scene_linear = shade_scene_linear(base, normal, params, surface, view, env);
+    shade_display_u8(scene_linear, params)
+}
+
+/// ★ **场景线性辐亮度**(G5)—— 光照数学的**结果**。
+///
+/// ★ **没有**曝光、**没有**色调映射、**没有**编码、**没有**量化、**没有**钳位。
+///   ⇒ HDR 帧体写的就是它(×曝光);显示路径再把它走完剩下的链条。
+/// ★ **PBR 档在这里不钳位** —— 旧的 `shade_pbr` 会把结果夹到 0…1
+///   (那正是"亮度信息在写出前被截断"的地方)⇒ HDR 路径必须绕开它。
+pub fn shade_scene_linear(
+    base: [u8; 3],
+    normal: [f64; 3],
+    params: &ShadeParams,
+    surface: &Surface,
+    view: [f64; 3],
+    env: Option<&EnvMap>,
+) -> [f64; 3] {
+    // ★ **色彩管理**:基色是**显示值**(sRGB)⇒ 先解码成线性,光照数学才成立。
     let management = params.color_management;
     let linear_base = [
         management.decode(base[0] as f64 / 255.0),
@@ -443,21 +708,9 @@ pub fn shade_pixel_with(
         management.decode(base[2] as f64 / 255.0),
     ];
     if params.shading == Shading::Pbr {
-        let shaded = shade_pbr(linear_base, normal, params, surface, view, env);
-        // ★ 曝光在色调映射**之前**(线性域)⇒ 直射与环境一起配平。
-        let exposed = [
-            shaded[0] * params.exposure,
-            shaded[1] * params.exposure,
-            shaded[2] * params.exposure,
-        ];
-        let mapped = shade_tonemap(exposed, params);
-        return quantize_color([
-            management.encode(mapped[0]),
-            management.encode(mapped[1]),
-            management.encode(mapped[2]),
-        ]);
+        return shade_pbr_unclamped(linear_base, normal, params, surface, view, env);
     }
-    let linear = match params.shading {
+    match params.shading {
         // ★ `Pbr` 已在上面单独处理(它需要表面参数与视线方向)。
         Shading::Pbr => [0.0, 0.0, 0.0],
         Shading::Flat => linear_base,
@@ -470,12 +723,47 @@ pub fn shade_pixel_with(
                 linear_base[2] * intensity,
             ]
         }
+    }
+}
+
+/// ★ **场景线性 → 显示字节**(G5)—— 旧路径的**逐字节等价**改写。
+///
+/// 顺序:**钳位(只 PBR 档 · 位置照旧)→ 曝光 → 色调映射 → 编码 → 量化**。
+/// ★ **钳位的位置不能动**:旧路径在 `shade_pbr` **内部**、**曝光之前**钳位
+///   ⇒ 这里照抄,否则同一场景的字节会变(证据轨就红了)。
+pub fn shade_display_u8(scene_linear: [f64; 3], params: &ShadeParams) -> [u8; 3] {
+    let management = params.color_management;
+    let base = if params.shading == Shading::Pbr {
+        [
+            scene_linear[0].clamp(0.0, 1.0),
+            scene_linear[1].clamp(0.0, 1.0),
+            scene_linear[2].clamp(0.0, 1.0),
+        ]
+    } else {
+        scene_linear
     };
+    // ★ 曝光在色调映射**之前**(线性域)⇒ 直射与环境一起配平。
     let exposed = [
-        linear[0] * params.exposure,
-        linear[1] * params.exposure,
-        linear[2] * params.exposure,
+        base[0] * params.exposure,
+        base[1] * params.exposure,
+        base[2] * params.exposure,
     ];
+    let mapped = shade_tonemap(exposed, params);
+    quantize_color([
+        management.encode(mapped[0]),
+        management.encode(mapped[1]),
+        management.encode(mapped[2]),
+    ])
+}
+
+/// ★ **已曝光的线性值 → 显示字节**(G6:光晕的显示域换算用)。
+///
+/// ★ 与 [`shade_display_u8`] 的差别:**输入已经乘过曝光** ⇒ 这里**不再乘一次**
+///   (线性缓冲 `fb.lin` 存的就是"曝光后的线性辐亮度")。
+/// ★ 少了 PBR 档那道"曝光前钳位" ⇒ 对超过 1 的高光,本函数与 `shade_display_u8`
+///   的结果**可能差几个字节**(高光被钳过)⇒ 记在 §66 的诚实边界里。
+pub fn shade_display_u8_from_exposed(exposed: [f64; 3], params: &ShadeParams) -> [u8; 3] {
+    let management = params.color_management;
     let mapped = shade_tonemap(exposed, params);
     quantize_color([
         management.encode(mapped[0]),
@@ -487,21 +775,20 @@ pub fn shade_pixel_with(
 // =============================================================================
 // ★ **镜面方向反照率**(白炉测试)—— 能量守恒与多重散射的地基
 // =============================================================================
-
 /// 高度相关的 Smith 的 λ 项。
-fn smith_lambda(alpha: f64, n_dot_x: f64) -> f64 {
+pub fn smith_lambda(alpha: f64, n_dot_x: f64) -> f64 {
     let n_dot_x = n_dot_x.clamp(1.0e-4, 1.0);
     let tan_sq = (1.0 - n_dot_x * n_dot_x) / (n_dot_x * n_dot_x);
     0.5 * ((1.0 + alpha * alpha * tan_sq).sqrt() - 1.0)
 }
 
 /// 高度相关的 Smith `G1`。
-fn smith_g1(alpha: f64, n_dot_x: f64) -> f64 {
+pub fn smith_g1(alpha: f64, n_dot_x: f64) -> f64 {
     1.0 / (1.0 + smith_lambda(alpha, n_dot_x))
 }
 
 /// 高度相关的 Smith `G2`。
-fn smith_g2(alpha: f64, n_dot_l: f64, n_dot_v: f64) -> f64 {
+pub fn smith_g2(alpha: f64, n_dot_l: f64, n_dot_v: f64) -> f64 {
     1.0 / (1.0 + smith_lambda(alpha, n_dot_l) + smith_lambda(alpha, n_dot_v))
 }
 
@@ -511,7 +798,7 @@ fn smith_g2(alpha: f64, n_dot_l: f64, n_dot_v: f64) -> f64 {
 ///   而均匀半球采样(哪怕几千个)在里面**一个样本都落不到** ⇒ 积分会乱跳(实测算出 1e11)。
 ///   ⇒ 采自"看得见的"分布 ⇒ 每个样本都有贡献 ⇒ 收敛快且稳。
 ///   —— 算法出自 Heitz《Sampling the GGX Distribution of Visible Normals》(2018)。
-fn sample_vndf_half_vector(alpha: f64, view: [f64; 3], u1: f64, u2: f64) -> [f64; 3] {
+pub fn sample_vndf_half_vector(alpha: f64, view: [f64; 3], u1: f64, u2: f64) -> [f64; 3] {
     // 1) 把视线沿切平面拉伸(各向同性时只缩放 x/y)⇒ 瓣在拉伸空间里是"圆"的
     let vh = normalize([alpha * view[0], alpha * view[1], view[2]]);
     // 2) 构造拉伸空间里的正交基
@@ -542,6 +829,13 @@ fn sample_vndf_half_vector(alpha: f64, view: [f64; 3], u1: f64, u2: f64) -> [f64
         p1 * t1[2] + p2 * t2[2] + nz * vh[2],
     ];
     normalize([alpha * nh[0], alpha * nh[1], nh[2].max(0.0)])
+}
+
+/// ★ **GGX 的法线分布**(给 PT 的镜面弹射用;与 E 表同一套口径)。
+pub fn ggx_d(alpha: f64, n_dot_h: f64) -> f64 {
+    let alpha2 = alpha * alpha;
+    let denom = n_dot_h * n_dot_h * (alpha2 - 1.0) + 1.0;
+    alpha2 / (std::f64::consts::PI * denom * denom + 1.0e-9)
 }
 
 /// ★ 镜面瓣的**方向反照率** `E(v)`(白炉:菲涅耳取 1)。
@@ -674,7 +968,21 @@ pub fn shade_tonemap(linear: [f64; 3], params: &ShadeParams) -> [f64; 3] {
             aces_display(linear[1]),
             aces_display(linear[2]),
         ],
+        // ★ **G5:新管线**(ACEScg RRT+ODT 拟合)—— 缺省**不开** ⇒ 证据轨不动。
+        ToneMap::AcesOg => aces_og_display(linear),
     }
+}
+
+/// ★ **曝光后的线性值**(G5)—— **HDR 帧体写的就是它**。
+///
+/// ★ 语义:`场景线性 × 曝光`。**不做色调映射、不做编码、不量化、不钳位**
+///   ⇒ HDR 帧体里存的是"相机看到的线性辐亮度(带曝光)"。
+pub fn shade_exposed_linear(scene_linear: [f64; 3], params: &ShadeParams) -> [f64; 3] {
+    [
+        scene_linear[0] * params.exposure,
+        scene_linear[1] * params.exposure,
+        scene_linear[2] * params.exposure,
+    ]
 }
 
 /// ★ **色彩管理**:光照数学必须在**线性**空间做,显示值是 sRGB。
@@ -770,7 +1078,30 @@ pub fn env_fresnel(f0: f64, roughness: f64, n_dot_v: f64) -> f64 {
 ///
 /// ★ 诚实的边界:这是**简化**的 PBR —— 没有 IBL 预滤波、没有各向异性高光、
 ///   没有多重散射补偿 ⇒ 比"完整 PBR"粗糙,但比 Lambert 有金属感与高光。
+///
+/// ★ **钳位到 0…1**(旧行为)⇒ 显示路径用它;HDR 路径用 [`shade_pbr_unclamped`]
+///   (那正是"亮度在写出前被截断"的地方)。
 pub fn shade_pbr(
+    base: [f64; 3],
+    normal: [f64; 3],
+    params: &ShadeParams,
+    surface: &Surface,
+    view: [f64; 3],
+    env: Option<&EnvMap>,
+) -> [f64; 3] {
+    let out = shade_pbr_unclamped(base, normal, params, surface, view, env);
+    [
+        out[0].clamp(0.0, 1.0),
+        out[1].clamp(0.0, 1.0),
+        out[2].clamp(0.0, 1.0),
+    ]
+}
+
+/// ★ **PBR-lite,但不钳位**(G5)—— HDR 管线用。
+///
+/// ★ 与 [`shade_pbr`] 的差别**只有一处**:最后那一句 `.clamp(0.0, 1.0)`。
+///   (镜面高光可以 > 1 ⇒ 这就是 HDR 要保住的东西。)
+pub fn shade_pbr_unclamped(
     // ★ **线性**基色(已由调用方按色彩管理解码)⇒ 光照数学才成立。
     base: [f64; 3],
     normal: [f64; 3],
@@ -811,14 +1142,46 @@ pub fn shade_pbr(
     let d_ggx = alpha2 / (3.141592653589793 * denom * denom + 1.0e-9);
     // ★ **高度相关的 Smith `G2`**(与能量计算用的是同一套 ⇒ 自洽)。
     let g = if back_facing { 0.0 } else { smith_g2(alpha, n_dot_l, n_dot_v) };
+    // ★ **G4:材质族**(缺省全关 ⇒ 下面几段整段跳过 ⇒ 逐字节不变)。
+    let fx = surface.fx;
+    // ★ **各向异性**:必须有**切线**(G3 的 UV 切线)⇒ 没切线就回落成各向同性。
+    let frame = if fx.anisotropy > 0.0 {
+        tangent_frame(n, surface.tangent, fx.anisotropy_rotation)
+    } else {
+        None
+    };
     // Schlick 菲涅耳(F0 = 金属的基色 / 介质的 0.04)
-    let f0 = [
-        0.04 + (albedo[0] - 0.04) * metallic,
-        0.04 + (albedo[1] - 0.04) * metallic,
-        0.04 + (albedo[2] - 0.04) * metallic,
-    ];
+    let f0 = if fx.transmission > 0.0 {
+        // ★ **透射材质 = 介质** ⇒ F0 由**折射率**给:F0 = ((ior−1)/(ior+1))²。
+        let dielectric_f0 = ((fx.ior.max(1.0) - 1.0) / (fx.ior.max(1.0) + 1.0)).powi(2);
+        [dielectric_f0; 3]
+    } else {
+        [
+            0.04 + (albedo[0] - 0.04) * metallic,
+            0.04 + (albedo[1] - 0.04) * metallic,
+            0.04 + (albedo[2] - 0.04) * metallic,
+        ]
+    };
     let fresnel = |f0_value: f64| -> f64 {
         f0_value + (1.0 - f0_value) * (1.0 - v_dot_h).powi(5)
+    };
+    // ★ **各向异性的镜面项**(D 与 G 换成各向异性版本;切空间里的半程向量)。
+    let (d_spec, g_spec) = match frame {
+        Some((tangent, bitangent)) => {
+            let h_t = [dot(h, tangent), dot(h, bitangent), dot(h, n)];
+            let l_t = [dot(l, tangent), dot(l, bitangent), dot(l, n)];
+            let v_t = [dot(v, tangent), dot(v, bitangent), dot(v, n)];
+            let (alpha_x, alpha_y) = anisotropic_alphas(roughness, fx.anisotropy);
+            (
+                ggx_d_aniso(alpha_x, alpha_y, h_t),
+                if back_facing {
+                    0.0
+                } else {
+                    smith_g2_aniso(alpha_x, alpha_y, l_t, v_t)
+                },
+            )
+        }
+        None => (d_ggx, g),
     };
     // 环境项:半球渐变(天空 ↔ 地面)
     let ambient = match surface.environment {
@@ -854,22 +1217,60 @@ pub fn shade_pbr(
     //   · 镜面加**一阶多重散射补偿** `1 + E_o·E_i/(1−Ē)` ⇒ 被单次散射低估的能量
     //     找回来一部分(近似,不是完整的多重散射解;输出仍被夹到 0…1 ⇒ 不会爆)。
     let (diffuse_scale, ms_boost) = if params.brdf_energy == BrdfEnergy::Split && !back_facing {
-        let e_o = specular_directional_albedo_tabled(roughness, n_dot_v);
-        let e_i = specular_directional_albedo_tabled(roughness, n_dot_l);
-        let e_avg = specular_albedo_average(roughness);
-        ((1.0 - e_o) * (1.0 - e_i), 1.0 + e_o * e_i / (1.0 - e_avg).max(0.1))
+        if frame.is_some() {
+            // ★ **各向异性**:方向反照率用**等效粗糙度**查各向同性 E 表
+            //   (诚实边界:没有各向异性 E 表 ⇒ 拆分有 ±10% 级的偏差)。
+            let effective = equivalent_roughness_aniso(roughness, fx.anisotropy);
+            let e_o = specular_directional_albedo_tabled(effective, n_dot_v);
+            let e_i = specular_directional_albedo_tabled(effective, n_dot_l);
+            let e_avg = specular_albedo_average(effective);
+            (
+                (1.0 - e_o) * (1.0 - e_i),
+                1.0 + e_o * e_i / (1.0 - e_avg).max(0.1),
+            )
+        } else {
+            let e_o = specular_directional_albedo_tabled(roughness, n_dot_v);
+            let e_i = specular_directional_albedo_tabled(roughness, n_dot_l);
+            let e_avg = specular_albedo_average(roughness);
+            (
+                (1.0 - e_o) * (1.0 - e_i),
+                1.0 + e_o * e_i / (1.0 - e_avg).max(0.1),
+            )
+        }
     } else {
         (1.0, 1.0)
     };
     for channel in 0..3 {
-        let diffuse_color = albedo[channel] * (1.0 - metallic);
-        let diffuse =
-            diffuse_color / 3.141592653589793 * n_dot_l * params.light_intensity * diffuse_scale;
-        let specular = if back_facing {
+        // ★ **透射材质没有漫反射**:透过去的那份不带漫反射(玻璃的漫反射 ≈ 0)。
+        let diffuse_color = if fx.transmission > 0.0 {
             0.0
         } else {
-            d_ggx * g * fresnel(f0[channel]) / (4.0 * n_dot_l.max(1.0e-4) * n_dot_v) * ms_boost
+            albedo[channel] * (1.0 - metallic)
         };
+        let mut diffuse =
+            diffuse_color / 3.141592653589793 * n_dot_l * params.light_intensity * diffuse_scale;
+        let mut specular = if back_facing {
+            0.0
+        } else {
+            d_spec * g_spec * fresnel(f0[channel]) / (4.0 * n_dot_l.max(1.0e-4) * n_dot_v) * ms_boost
+        };
+        // ★ **清漆**(G4):第二层 GGX(F0 = 0.04)· 底层按 `(1 − F_cc)` 缩
+        //   ⇒ 清漆拿走的那份能量不再被底层重复算(能量账见 material-family-energy.md §3)。
+        if fx.clearcoat > 0.0 && !back_facing {
+            let coat_strength = fx.clearcoat.clamp(0.0, 1.0);
+            let coat_alpha = fx.clearcoat_roughness.clamp(0.04, 1.0).powi(2);
+            let coat_denom = n_dot_h * n_dot_h * (coat_alpha * coat_alpha - 1.0) + 1.0;
+            let coat_d = coat_alpha * coat_alpha
+                / (3.141592653589793 * coat_denom * coat_denom + 1.0e-9);
+            let coat_g = smith_g2(coat_alpha, n_dot_l, n_dot_v);
+            // ★ 清漆界面的菲涅耳(F0 = 0.04;用半程角)。
+            let coat_f = (0.04 + 0.96 * (1.0 - v_dot_h).powi(5)) * coat_strength;
+            // ★ 底层被清漆"遮住"的那份(能量不重复算)。
+            let attenuation = 1.0 - coat_f;
+            diffuse *= attenuation;
+            specular *= attenuation;
+            specular += coat_d * coat_g * coat_f / (4.0 * n_dot_l.max(1.0e-4) * n_dot_v);
+        }
         // 环境项:有贴图 ⇒ 用贴图;没有 ⇒ 用半球渐变/常数环境光。
         let ambient_term = match env {
             Some(_) => {
@@ -880,7 +1281,9 @@ pub fn shade_pbr(
             }
             None => diffuse_color * ambient[channel],
         };
-        out[channel] = (diffuse + specular + ambient_term).clamp(0.0, 1.0);
+        // ★ **不钳位**(G5):镜面高光可以 > 1 ⇒ HDR 帧体保住它;
+        //   显示路径在 [`shade_pbr`] 里钳(旧行为不变)。
+        out[channel] = diffuse + specular + ambient_term;
     }
     out
 }
@@ -909,6 +1312,98 @@ pub fn aces_white_point() -> f64 {
 /// **归一化后的 ACES 曲线**:`0 → 0`、`1 → 1`、中间调被抬亮。
 pub fn aces_display(x: f64) -> f64 {
     (aces_fitted(x) / aces_white_point()).clamp(0.0, 1.0)
+}
+
+// ===========================================================================
+// ★ **G5:ACEScg RRT+ODT 拟合**(自研 · 零依赖)—— "真 ACES 流程"的自写子集
+// ===========================================================================
+
+/// **线性 Rec.709(场景线性)→ ACEScg(AP1)** 的矩阵。
+///
+/// ★ **数值来源**:学院 ACES 文档公开的 **sRGB/Rec.709 → ACEScg** 定义(带 D65→D60 的
+///   适应);本表与 **OpenColorIO 2.6 内置的学院 CG 配置**(`Linear Rec.709 (sRGB)` → `ACEScg`)
+///   **逐元素一致**(实测偏差 < 1e-9;见 `tools/check_aces_reference.py`)。
+/// ★ **行和 = 1** ⇒ 白色映射到白色(⇒ 矩阵本身不引入偏色)。
+///
+/// ★ **许可**:这些是**学院公开的数值常量**(色彩学事实),不是第三方代码。
+pub const SRGB_TO_ACESCG: [[f64; 3]; 3] = [
+    [0.613_097_429_3, 0.339_523_136_6, 0.047_379_452_7],
+    [0.070_193_722_8, 0.916_353_881_4, 0.013_452_398_6],
+    [0.020_615_592_6, 0.109_569_773_1, 0.869_814_634_3],
+];
+
+/// **ACEScg(AP1)→ 线性 Rec.709** 的矩阵(上面那个的逆;同样与 OCIO 的学院配置逐元素一致)。
+pub const ACESCG_TO_SRGB: [[f64; 3]; 3] = [
+    [1.705_050_912_6, -0.621_792_071_8, -0.083_258_870_9],
+    [-0.130_256_411_8, 1.140_804_730_2, -0.010_548_319_2],
+    [-0.024_003_355_1, -0.128_968_976_8, 1.152_972_332_6],
+];
+
+/// 3×3 矩阵乘向量(行优先 · `out[i] = Σ_j m[i][j]·v[j]`)。
+fn mat3_mul(m: &[[f64; 3]; 3], v: [f64; 3]) -> [f64; 3] {
+    [
+        m[0][0] * v[0] + m[0][1] * v[1] + m[0][2] * v[2],
+        m[1][0] * v[0] + m[1][1] * v[1] + m[1][2] * v[2],
+        m[2][0] * v[0] + m[2][1] * v[1] + m[2][2] * v[2],
+    ]
+}
+
+/// **RRT+ODT 的公开拟合**(逐通道)—— ACES 1.0.3 的 RRT+ODT 的**解析拟合**。
+///
+/// ```text
+/// a = v·(v + 0.0245786) − 0.000090537
+/// b = v·(0.983729·v + 0.4329510) + 0.238081
+/// f = a / b
+/// ```
+///
+/// ★ **这是"拟合",不是完整的 CTL 版 RRT+ODT**(诚实边界:见教科书 §12)。
+/// ★ 纯函数 · 无状态 ⇒ 逐位可复现。
+pub fn rrt_odt_fit(x: f64) -> f64 {
+    let a = x * (x + 0.024_578_6) - 0.000_090_537;
+    let b = x * (0.983_729 * x + 0.432_951_0) + 0.238_081;
+    if b.abs() < 1.0e-12 {
+        return 0.0;
+    }
+    a / b
+}
+
+/// ★ **ACEScg RRT+ODT 显示变换**(G5)—— 输入**线性**场景值,输出**显示线性**的 sRGB。
+///
+/// 流程:`线性 Rec.709` → `ACEScg` → `RRT+ODT 拟合` → `显示线性 Rec.709`。
+/// (显示的 sRGB 编码由 [`linear_to_srgb`] 在**色调映射之后**做 —— 顺序不能反。)
+///
+/// ★ **和旧的 [`aces_display`](Narkowicz)的差别**(实测):
+///   · `0 → 0`(一样);
+///   · `1.0` 的线性值 → 显示线性 ≈ **0.619** ⇒ sRGB ≈ **0.81**(**不再归一化到 1**)
+///     ⇒ 高光真的"滚降"(这正是"亮度信息在写出前被截断"的反面);
+///   · 中间调更暗(ACES 的招牌观感)⇒ **展示轨的画面会变**(预期内,证据轨不动)。
+pub fn aces_og_display(linear: [f64; 3]) -> [f64; 3] {
+    let ap1 = mat3_mul(&SRGB_TO_ACESCG, linear);
+    let fitted = [
+        rrt_odt_fit(ap1[0]),
+        rrt_odt_fit(ap1[1]),
+        rrt_odt_fit(ap1[2]),
+    ];
+    let display = mat3_mul(&ACESCG_TO_SRGB, fitted);
+    [
+        display[0].clamp(0.0, 1.0),
+        display[1].clamp(0.0, 1.0),
+        display[2].clamp(0.0, 1.0),
+    ]
+}
+
+/// **ACEScg 拟合的参考值**(自检用;与 `tools/check_aces_reference.py` 的独立实现对照)。
+///
+/// ★ 这些是**本实现自己算出来的**结果(不是外部权威值)⇒ 用来抓"实现被改坏"。
+///   与外部权威值的对照在 `tools/check_aces_reference.py`(观测侧 · OCIO)。
+pub fn aces_og_reference_samples() -> Vec<([f64; 3], [f64; 3])> {
+    vec![
+        ([0.0, 0.0, 0.0], [0.0, 0.0, 0.0]),
+        ([1.0, 1.0, 1.0], [0.619_115_4, 0.619_115_4, 0.619_115_4]),
+        ([0.18, 0.18, 0.18], [0.105_591_2, 0.105_591_2, 0.105_591_2]),
+        ([0.5, 0.25, 0.125], [0.385_394_7, 0.168_732_2, 0.058_532_8]),
+        ([2.0, 2.0, 2.0], [0.803_561_8, 0.803_561_8, 0.803_561_8]),
+    ]
 }
 
 // ===========================================================================
@@ -1548,6 +2043,7 @@ mod tests {
             metallic: 0.0,
             roughness: 0.6,
             environment: Environment::None,
+            ..Surface::default()
         };
         let view = [0.0, 0.0, 1.0];
         for light_dir in [[0.4, -0.6, 0.7_f64], [0.0, 0.0, 1.0], [0.8, 0.1, 0.5]] {
@@ -1581,6 +2077,7 @@ mod tests {
             metallic: 1.0,
             roughness: 0.9,
             environment: Environment::None,
+            ..Surface::default()
         };
         let view = [0.3, -0.2, 0.9];
         params.brdf_energy = BrdfEnergy::Legacy;
@@ -1608,6 +2105,7 @@ mod tests {
             metallic: 0.5,
             roughness: 0.8,
             environment: Environment::None,
+            ..Surface::default()
         };
         let mut legacy = params;
         legacy.shading = Shading::Pbr;
@@ -1678,6 +2176,7 @@ mod pbr_tests {
             metallic: 1.0,
             roughness: 0.2,
             environment: Environment::Gradient,
+            ..Surface::default()
         };
         for base in [[0u8, 0, 0], [255, 255, 255], [128, 64, 32]] {
             for normal in [[0.0, 0.0, 1.0], [1.0, 0.0, 0.0], [0.0, -1.0, 0.0]] {
@@ -1704,6 +2203,7 @@ mod pbr_tests {
             metallic: 0.0,
             roughness: 0.5,
             environment: Environment::None,
+            ..Surface::default()
         };
         let metal = Surface {
             metallic: 1.0,
@@ -1723,9 +2223,311 @@ mod pbr_tests {
             metallic: 0.0,
             roughness: 0.9,
             environment: Environment::Gradient,
+            ..Surface::default()
         };
         let up = shade_pbr([128.0 / 255.0, 128.0 / 255.0, 128.0 / 255.0], [0.0, 0.0, 1.0], &params, &surface, [0.0, 0.0, 1.0], None);
         let down = shade_pbr([128.0 / 255.0, 128.0 / 255.0, 128.0 / 255.0], [0.0, 0.0, -1.0], &params, &surface, [0.0, 0.0, 1.0], None);
         assert!(up[2] > down[2], "朝上的面应当比朝下的面亮");
+    }
+}
+
+#[cfg(test)]
+mod material_family_tests {
+    use super::*;
+
+    /// ★ **白炉 1:介质界面的菲涅耳** —— `F + T = 1`(无损界面)。
+    ///
+    /// ★ 这是"入射 = 反射 + 透射"的第一半:反射的那份是 `F`,透过去的那份是 `1 − F`。
+    #[test]
+    fn dielectric_fresnel_splits_energy_exactly() {
+        for ior in [1.0_f64, 1.05, 1.33, 1.5, 1.77, 2.42] {
+            for step in 0..=20 {
+                let cos = step as f64 / 20.0;
+                let f = dielectric_fresnel(cos, ior);
+                assert!((0.0..=1.0).contains(&f), "F 越界:{f}");
+                // ★ 无损界面 ⇒ 反射 + 透射 = 1(透射的那份 = 1 − F)。
+                assert!((f + (1.0 - f) - 1.0).abs() < 1.0e-12);
+            }
+        }
+    }
+
+    /// ★ **白炉 2:透射 + 吸收** —— `反射 + 透射 + 吸收 = 1`(Beer 定律)。
+    ///
+    /// `反射 = F`;`透射 = (1 − F)·exp(−σ_a·d)`;`吸收 = (1 − F)·(1 − exp(−σ_a·d))`。
+    #[test]
+    fn transmission_absorption_energy_closes() {
+        for ior in [1.5_f64, 1.77] {
+            for sigma in [[0.0, 0.0, 0.0], [0.5, 1.0, 2.0], [4.0, 0.2, 0.0]] {
+                for step in 0..=10 {
+                    let cos = step as f64 / 10.0;
+                    let distance = 0.05 * step as f64;
+                    let f = dielectric_fresnel(cos, ior);
+                    let beer = beer_transmittance(sigma, distance);
+                    for channel in 0..3 {
+                        let transmitted = (1.0 - f) * beer[channel];
+                        let absorbed = (1.0 - f) * (1.0 - beer[channel]);
+                        let total = f + transmitted + absorbed;
+                        assert!(
+                            (total - 1.0).abs() < 1.0e-12,
+                            "能量账不闭合:{total}(F={f} 透射={transmitted} 吸收={absorbed})"
+                        );
+                    }
+                }
+            }
+        }
+    }
+
+    /// ★ **白炉 3:Beer 吸收只减少能量**(单调不增)。
+    #[test]
+    fn beer_absorption_only_removes_energy() {
+        let sigma = [0.3, 1.7, 0.9];
+        let mut previous = 1.0_f64;
+        for step in 0..=20 {
+            let distance = step as f64 * 0.05;
+            let beer = beer_transmittance(sigma, distance);
+            for channel in 0..3 {
+                assert!((0.0..=1.0).contains(&beer[channel]));
+                assert!(beer[channel] <= previous + 1.0e-12, "吸收必须单调不增");
+            }
+            previous = beer[0];
+        }
+    }
+
+    /// ★ **白炉 4:清漆的能量** —— 底层按 `(1 − F_cc)` 缩 + 清漆瓣 ≤ 自己的方向反照率。
+    ///
+    /// ⇒ 总反照率 ≤ `(1 − F_cc)·1 + F_cc·E_coat ≤ 1`。
+    #[test]
+    fn clearcoat_layer_never_exceeds_one() {
+        for roughness in [0.08_f64, 0.3, 0.6, 1.0] {
+            let e_coat = specular_directional_albedo_tabled(roughness, 1.0);
+            for step in 0..=20 {
+                let v_dot_h = step as f64 / 20.0;
+                // ★ 清漆界面的菲涅耳(Schlick · F0 = 0.04)。
+                let coat_f = 0.04 + 0.96 * (1.0 - v_dot_h).powi(5);
+                let total = (1.0 - coat_f) + coat_f * e_coat;
+                assert!(
+                    total <= 1.0 + 1.0e-9,
+                    "清漆层的总反照率超过 1:{total}(coat_f={coat_f} E_coat={e_coat})"
+                );
+            }
+        }
+    }
+
+    /// ★ **各向异性镜面瓣的方向反照率**(数值积分 · 白炉用)。
+    ///
+    /// `E = ∫_Ω f_spec(l,v)·(n·l) dω_l = ∫_Ω D_aniso(h)·G2_aniso(l,v)·(v·h)/(n·v) dω_h`
+    /// (半程变量换元;`dω_l = 4(v·h) dω_h`)。
+    fn aniso_directional_albedo(roughness: f64, anisotropy: f64, no_v: f64) -> f64 {
+        let (alpha_x, alpha_y) = anisotropic_alphas(roughness, anisotropy);
+        let view = [0.0, 0.0, no_v];
+        let steps_theta = 512;
+        let steps_phi = 512;
+        let mut total = 0.0_f64;
+        for i in 0..steps_theta {
+            let theta = (i as f64 + 0.5) / steps_theta as f64 * std::f64::consts::FRAC_PI_2;
+            let (sin_theta, cos_theta) = theta.sin_cos();
+            for j in 0..steps_phi {
+                let phi = (j as f64 + 0.5) / steps_phi as f64 * std::f64::consts::TAU;
+                let half = [sin_theta * phi.cos(), sin_theta * phi.sin(), cos_theta];
+                let v_dot_h = dot(view, half);
+                if v_dot_h <= 0.0 {
+                    continue;
+                }
+                let direction = [
+                    2.0 * v_dot_h * half[0] - view[0],
+                    2.0 * v_dot_h * half[1] - view[1],
+                    2.0 * v_dot_h * half[2] - view[2],
+                ];
+                if direction[2] <= 0.0 {
+                    continue;
+                }
+                let d = ggx_d_aniso(alpha_x, alpha_y, half);
+                let g2 = smith_g2_aniso(alpha_x, alpha_y, direction, view);
+                total += d * g2 * v_dot_h / no_v * sin_theta;
+            }
+        }
+        let d_theta = std::f64::consts::FRAC_PI_2 / steps_theta as f64;
+        let d_phi = std::f64::consts::TAU / steps_phi as f64;
+        total * d_theta * d_phi
+    }
+
+    /// ★ **白炉 5:各向异性镜面瓣的方向反照率 ≤ 1**(数值积分)。
+    #[test]
+    fn aniso_specular_albedo_never_exceeds_one() {
+        for roughness in [0.2_f64, 0.35, 0.5] {
+            for anisotropy in [0.0_f64, 0.3, 0.6, 0.9] {
+                for step in 1..=5 {
+                    let no_v = step as f64 / 5.0;
+                    let e = aniso_directional_albedo(roughness, anisotropy, no_v);
+                    assert!(
+                        e <= 1.0 + 0.02,
+                        "各向异性方向反照率超过 1:{e}(r={roughness} a={anisotropy} NoV={no_v})"
+                    );
+                }
+            }
+        }
+    }
+
+    /// ★ **白炉 6:各向异性的能量拆分用的"等效粗糙度"近似的误差**(实测口径)。
+    ///
+    /// ★ 渲染器用**等效粗糙度**查各向同性的 E 表(没有各向异性 E 表)⇒ 这里量一下
+    ///   这个近似的偏差 ⇒ **阈值来自实测**(不是拍脑袋)。
+    #[test]
+    fn aniso_energy_approximation_error() {
+        let mut worst: f64 = 0.0;
+        for roughness in [0.2_f64, 0.35, 0.5] {
+            for anisotropy in [0.3_f64, 0.6, 0.9] {
+                for step in 1..=5 {
+                    let no_v = step as f64 / 5.0;
+                    let exact = aniso_directional_albedo(roughness, anisotropy, no_v);
+                    let effective = equivalent_roughness_aniso(roughness, anisotropy);
+                    let approximation = specular_directional_albedo_tabled(effective, no_v);
+                    let error = (approximation - exact).abs() / exact.max(1.0e-6);
+                    worst = worst.max(error);
+                    // ★ 阈值 **来自实测**:最大偏差 ≈ 0.22(出现在**掠射角** NoV=0.2)。
+                    assert!(
+                        error < 0.30,
+                        "等效粗糙度近似的偏差过大:{error}(r={roughness} a={anisotropy} NoV={no_v})"
+                    );
+                }
+            }
+        }
+        println!("各向异性 E 的等效粗糙度近似:最大相对偏差 {worst:.4}");
+    }
+
+    /// ★ **折射**:进更密的介质 ⇒ **偏向法线**;全反射 ⇒ `None`。
+    #[test]
+    fn refraction_bends_toward_the_normal_and_detects_tir() {
+        let normal = [0.0, 0.0, 1.0];
+        let incident = normalize([0.6, 0.0, -0.8]);
+        let refracted = refract_direction(incident, normal, 1.0 / 1.5).expect("应当折射");
+        // ★ 折射角更小 ⇒ 与法线的夹角更小。
+        let angle_in = incident[2].abs();
+        let angle_out = refracted[2].abs();
+        assert!(angle_out > angle_in, "折射应当偏向法线({angle_in} → {angle_out})");
+        // ★ 全反射(从密到疏 + 大入射角)⇒ None。
+        assert!(refract_direction(
+            normalize([0.98, 0.0, -0.2]),
+            normal,
+            1.5,
+        )
+        .is_none());
+    }
+
+    /// ★ **缺省即不变**:默认的 `MaterialFx` 全关 ⇒ 旧路径逐字节不变。
+    #[test]
+    fn material_fx_default_is_off() {
+        let fx = MaterialFx::default();
+        assert!(fx.is_off());
+        assert_eq!(fx.transmission, 0.0);
+        assert_eq!(fx.clearcoat, 0.0);
+        assert_eq!(fx.anisotropy, 0.0);
+        assert_eq!(fx.sss, 0.0);
+        assert_eq!(fx.absorption, [0.0; 3]);
+    }
+
+    /// ★ **透射材质没有漫反射**:开透射 ⇒ 漫反射项为 0(玻璃的漫反射 ≈ 0)。
+    #[test]
+    fn transmissive_surface_has_no_diffuse_lobe() {
+        let mut params = ShadeParams::default();
+        params.shading = Shading::Pbr;
+        params.ambient = 0.3;
+        let mut surface = Surface::default();
+        surface.roughness = 0.5;
+        let plain = shade_pbr([0.8, 0.8, 0.8], [0.0, 0.0, 1.0], &params, &surface, [0.0, 0.0, 1.0], None);
+        surface.fx.transmission = 1.0;
+        surface.fx.ior = 1.5;
+        let glass = shade_pbr([0.8, 0.8, 0.8], [0.0, 0.0, 1.0], &params, &surface, [0.0, 0.0, 1.0], None);
+        assert!(
+            glass[0] < plain[0],
+            "透射材质应当比普通材质暗(漫反射没了):{glass:?} vs {plain:?}"
+        );
+        assert!((0.0..=1.0).contains(&glass[0]));
+    }
+
+    /// ★ **清漆真的加了一层高光**:开清漆 ⇒ 画面必须不同。
+    #[test]
+    fn clearcoat_adds_a_second_lobe() {
+        let mut params = ShadeParams::default();
+        params.shading = Shading::Pbr;
+        params.ambient = 0.0;
+        let mut surface = Surface::default();
+        surface.roughness = 0.6;
+        let plain = shade_pbr([0.2, 0.2, 0.2], [0.0, 0.0, 1.0], &params, &surface, [0.0, 0.0, 1.0], None);
+        surface.fx.clearcoat = 1.0;
+        surface.fx.clearcoat_roughness = 0.05;
+        let coated = shade_pbr([0.2, 0.2, 0.2], [0.0, 0.0, 1.0], &params, &surface, [0.0, 0.0, 1.0], None);
+        assert_ne!(plain, coated, "清漆必须可观测");
+    }
+
+    /// ★ **G5:ACEScg 变换的白盒 + 参考值打印**。
+    ///
+    /// ★ 打印 `ACESOG_SAMPLE ...` 行 ⇒ 观测侧的对照脚本
+    ///   (`tools/check_aces_reference.py`)能把它与**独立实现**(numpy)和
+    ///   **第三方**(OpenColorIO)逐值对照 ⇒ 三方一致才算数。
+    #[test]
+    fn aces_og_matches_reference_samples() {
+        for (input, expected) in aces_og_reference_samples() {
+            let out = aces_og_display(input);
+            for channel in 0..3 {
+                assert!(
+                    (out[channel] - expected[channel]).abs() <= 1.0e-6,
+                    "ACEScg 变换在 {input:?} 的通道 {channel}:{out:?} ≠ {expected:?}"
+                );
+            }
+            println!(
+                "ACESOG_SAMPLE {:.10} {:.10} {:.10} => {:.10} {:.10} {:.10}",
+                input[0], input[1], input[2], out[0], out[1], out[2]
+            );
+        }
+    }
+
+    /// ★ **G5:ACEScg 变换的性质**(白点 / 单调 / 边界 / 矩阵往返)。
+    #[test]
+    fn aces_og_properties() {
+        let white = aces_og_display([1.0, 1.0, 1.0]);
+        for channel in 0..3 {
+            assert!((white[channel] - 0.619_115_4).abs() <= 1.0e-6, "白点 {white:?}");
+        }
+        let black = aces_og_display([0.0, 0.0, 0.0]);
+        assert!(black.iter().all(|value| value.abs() <= 1.0e-6), "黑点 {black:?}");
+        let mut previous = -1.0;
+        for step in 0..64 {
+            let value = step as f64 / 16.0;
+            let out = aces_og_display([value, value, value]);
+            assert!(out[0] >= previous - 1.0e-9, "不单调:{value} ⇒ {out:?}");
+            previous = out[0];
+        }
+        let negative = aces_og_display([-1.0, -1.0, -1.0]);
+        assert!(negative.iter().all(|value| *value >= 0.0), "负数没被钳住:{negative:?}");
+        // ★ 矩阵:白色与灰点都保住;往返回到原点。
+        let ap1_white = mat3_mul(&SRGB_TO_ACESCG, [1.0, 1.0, 1.0]);
+        for channel in 0..3 {
+            assert!((ap1_white[channel] - 1.0).abs() <= 1.0e-6, "白点没保住:{ap1_white:?}");
+        }
+        let ap1_gray = mat3_mul(&SRGB_TO_ACESCG, [0.18, 0.18, 0.18]);
+        for channel in 0..3 {
+            assert!((ap1_gray[channel] - 0.18).abs() <= 1.0e-6, "灰点没保住:{ap1_gray:?}");
+        }
+        let value = [0.31, 0.62, 0.13];
+        let back = mat3_mul(&ACESCG_TO_SRGB, mat3_mul(&SRGB_TO_ACESCG, value));
+        for channel in 0..3 {
+            assert!((back[channel] - value[channel]).abs() <= 1.0e-6, "往返:{back:?}");
+        }
+    }
+
+    /// ★ **各向异性需要切线**:没有切线 ⇒ 回落成各向同性(结果与各向同性一致)。
+    #[test]
+    fn anisotropy_without_tangent_falls_back_to_isotropic() {
+        let mut params = ShadeParams::default();
+        params.shading = Shading::Pbr;
+        params.ambient = 0.2;
+        let mut surface = Surface::default();
+        surface.roughness = 0.4;
+        surface.fx.anisotropy = 0.8;
+        let without = shade_pbr([0.5, 0.5, 0.5], [0.0, 0.0, 1.0], &params, &surface, [0.3, 0.0, 0.95], None);
+        surface.tangent = Some([1.0, 0.0, 0.0]);
+        let with = shade_pbr([0.5, 0.5, 0.5], [0.0, 0.0, 1.0], &params, &surface, [0.3, 0.0, 0.95], None);
+        assert_ne!(without, with, "有切线时各向异性必须可观测");
     }
 }

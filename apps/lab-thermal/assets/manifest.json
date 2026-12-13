@@ -1,0 +1,305 @@
+{
+  "format": "simspace-asset-manifest/1.0",
+  "app": "lab-thermal",
+  "root": "..",
+  "created": "2026-11-21",
+  "policy": {
+    "license_allowlist": [
+      "CC0-1.0",
+      "MIT",
+      "Apache-2.0",
+      "BSD-3-Clause",
+      "CC-BY-4.0"
+    ],
+    "bytes_in_repo": "本清单里的资产都是仓库内自产的(程序化生成)⇒ 字节在仓库里;将来下载的资产默认**不进仓库**,由获取脚本 + lockfile 管",
+    "evidence_allowed": "能不能进证据轨(可反查 + 可复现)",
+    "display_allowed": "能不能进展示轨(只影响观感)"
+  },
+  "assets": [
+    {
+      "asset_id": "asset://mesh/camera",
+      "kind": "geometry",
+      "path": "assets/meshes/camera.mesh.json",
+      "sha256": "sha256:2142abf7f98e113d93655231ce932cb81a99932ad2c2df8a836364a643b31b23",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/chiller",
+      "kind": "geometry",
+      "path": "assets/meshes/chiller.mesh.json",
+      "sha256": "sha256:d4bdb84d9096079efcaeb73fb5522852a9c25ba47c3a60e29d50b9c36dd2f52e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/dev_01_box",
+      "kind": "geometry",
+      "path": "assets/meshes/dev_01_box.mesh.json",
+      "sha256": "sha256:0f8b6646b2bd6f2c563106be7b3090baaa029d8b92e28c77c28be6aa05518850",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/dev_02_box",
+      "kind": "geometry",
+      "path": "assets/meshes/dev_02_box.mesh.json",
+      "sha256": "sha256:2330ecabd4f0b7cb62f446573bd4fc82ef7f470400941818505c1cd0357f5be6",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/dev_03_box",
+      "kind": "geometry",
+      "path": "assets/meshes/dev_03_box.mesh.json",
+      "sha256": "sha256:1bcc9efc3083bc365c7659a241f7b17fa560d2486b7ff8c0372bc3f272b59f46",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/dev_04_box",
+      "kind": "geometry",
+      "path": "assets/meshes/dev_04_box.mesh.json",
+      "sha256": "sha256:900c0e4c6c6d173f9b9683989333da9bbc781b0e62dd9f6074b407cef1100192",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/exhaust_fan",
+      "kind": "geometry",
+      "path": "assets/meshes/exhaust_fan.mesh.json",
+      "sha256": "sha256:686d8c7ef34f0a14cba6f74a597e5c0a3462a6801dec2c3656aef91a8b827d1e",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/fan",
+      "kind": "geometry",
+      "path": "assets/meshes/fan.mesh.json",
+      "sha256": "sha256:04e944f04ce8a952d928ed2529cf4ec89c1094a150a71660579ce78385dd935d",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/heater",
+      "kind": "geometry",
+      "path": "assets/meshes/heater.mesh.json",
+      "sha256": "sha256:1432f270d6e5a5c6ccbed1e2ad9b6471b7b7d0bfa2346168cc965f963c537695",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/power",
+      "kind": "geometry",
+      "path": "assets/meshes/power.mesh.json",
+      "sha256": "sha256:4c5e2c9cc542eda121e495c8042281b8ace2bd69a07ba9a4575398c62f01c024",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/rack",
+      "kind": "geometry",
+      "path": "assets/meshes/rack.mesh.json",
+      "sha256": "sha256:83f8f8e22973558e5a85c308fc0ef1024fd6406bf4d184248e78b8e3be2b019c",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/sensor_01_probe",
+      "kind": "geometry",
+      "path": "assets/meshes/sensor_01_probe.mesh.json",
+      "sha256": "sha256:a82807804cfa559bc79f7f681d7da9e5926835fcd1c2bf78cbd7d0dea6a70286",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/sensor_02_probe",
+      "kind": "geometry",
+      "path": "assets/meshes/sensor_02_probe.mesh.json",
+      "sha256": "sha256:9762cb840e7ad266f2d3af0f8aac58a6ce3288f2be3c7dd2d4b7c73130da30c1",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/sensor_03_probe",
+      "kind": "geometry",
+      "path": "assets/meshes/sensor_03_probe.mesh.json",
+      "sha256": "sha256:db80a23513cdb29b2183d8dbae99b14de87aeb7ac80742115c5509c13e37006b",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    },
+    {
+      "asset_id": "asset://mesh/sensor_04_probe",
+      "kind": "geometry",
+      "path": "assets/meshes/sensor_04_probe.mesh.json",
+      "sha256": "sha256:3b7402313948ab35e46b92b580b075f724a6b1f50b3b0152358a61e3a708d1b8",
+      "license": "CC0-1.0",
+      "source": {
+        "id": "meshgen",
+        "version": "1.0"
+      },
+      "author": "human",
+      "acquired_on": "2026-11-21",
+      "applies_to_backends": [
+        "cprime"
+      ],
+      "evidence_allowed": true,
+      "display_allowed": true,
+      "note": "真几何资产(件局部坐标;渲染时平移到件中心)"
+    }
+  ]
+}

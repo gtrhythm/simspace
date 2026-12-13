@@ -768,6 +768,7 @@
     }
   ],
   "exit_code": 0,
+  "kernel_issued": "465a5d4415055352495e51115f07584b0d474b105c1d15081b541c00544012500e5f1f045b0a12465f0f47480350001a5956425b525c490c4110405c1c40001d",
   "probes": {
     "ledger": {
       "budget_used": {
@@ -775,13 +776,13 @@
           "extension_calls": 150,
           "steps": 1,
           "time": 0.1,
-          "wall_seconds": 0.000717
+          "wall_seconds": 0.000502
         },
         "v_b": {
           "extension_calls": 150,
           "steps": 1,
           "time": 0.1,
-          "wall_seconds": 0.000649
+          "wall_seconds": 0.000412
         }
       },
       "records": {
@@ -1436,7 +1437,7 @@
       "extension_calls": 150,
       "steps": 1,
       "time": 0.1,
-      "wall_seconds": 0.003866
+      "wall_seconds": 0.002684
     },
     "conclusion_counts": {
       "不成立": 0,

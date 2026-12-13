@@ -147,6 +147,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_shell_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.24,
+       0.0,
+       0.0425
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -235,7 +307,7 @@
     },
     "backlash_deg": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "owner": {
       "pair": [
        "glove_link_thumb",
@@ -381,6 +453,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_pulley_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "hand_finger_thumb",
+      "frame": "mount",
+      "offset": [
+       0.045,
+       0.0,
+       -0.0325
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 0.6,
@@ -455,7 +599,7 @@
     },
     "backlash_deg_in": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -544,7 +688,7 @@
     },
     "assist_gain": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "owner": {
       "pair": [
        "clutch",
@@ -704,6 +848,78 @@
     "backlash_deg": {
      "dim": null,
      "value": 0.25,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/shaft_drum_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "glove_link_thumb",
+      "frame": "mount",
+      "offset": [
+       -0.045,
+       -0.06,
+       0.01
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1008,6 +1224,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/encoder_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "master_shaft_thumb",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       -0.045,
+       -0.015
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1062,7 +1350,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "arm_guide_1",
@@ -1173,7 +1461,7 @@
     },
     "material": {
      "dim": null,
-     "value": "steel 7x7",
+     "value": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1189,7 +1477,7 @@
     },
     "friction_coef_nominal": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1222,6 +1510,78 @@
     "breaking_load": {
      "dim": "N",
      "value": 1400.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.35,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/tendon_sheath_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.24,
+       0.055,
+       0.175
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1269,7 +1629,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 413.56724848780647,
+     "value": 509.92295407079155,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1317,7 +1677,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1560,6 +1920,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.0389,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_motor_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.24,
+       0.6,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "motor_omega": {
      "dim": null,
      "value": 0.0,
@@ -1723,6 +2155,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_spool_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_thumb",
+      "frame": "shaft-x:3",
+      "offset": [
+       0.0,
+       -0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -1773,7 +2277,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 413.56724848780647,
+     "value": 509.92295407079155,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1981,6 +2485,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.039,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_link_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_thumb",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -2035,7 +2611,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "remote_finger_thumb",
@@ -2152,6 +2728,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.06,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端指身:remote.finger_len/thumb",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_finger_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "shaft_angle_out@pair:glove_link_thumb+master_shaft_thumb",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-x",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.24,
+       0.7,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -2202,7 +2866,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 413.56724848780647,
+     "value": 509.92295407079155,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -2250,7 +2914,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -2461,6 +3125,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指垫(parts-made finger-pad-soft/hard)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/pad_thumb.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_finger_thumb",
+      "frame": "flush+z:0",
+      "offset": [
+       0.0,
+       0.0,
+       0.033
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "pad_gap": {
      "dim": "m",
      "value": 0.0,
@@ -2487,7 +3223,7 @@
     },
     "human_force_N": {
      "dim": "N",
-     "value": 6.044056998129784,
+     "value": 4.90196411529454,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -2655,6 +3391,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_shell_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.16999999999999998,
+       0.0,
+       0.0425
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -2743,7 +3551,7 @@
     },
     "backlash_deg": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "owner": {
       "pair": [
        "glove_link_index",
@@ -2889,6 +3697,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_pulley_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "hand_finger_index",
+      "frame": "mount",
+      "offset": [
+       0.045,
+       0.0,
+       -0.0325
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 0.9,
@@ -2963,7 +3843,7 @@
     },
     "backlash_deg_in": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3052,7 +3932,7 @@
     },
     "assist_gain": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "owner": {
       "pair": [
        "clutch",
@@ -3217,6 +4097,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/shaft_drum_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "glove_link_index",
+      "frame": "mount",
+      "offset": [
+       -0.045,
+       -0.06,
+       0.01
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 0.9,
@@ -3283,7 +4235,7 @@
     },
     "assist_gain_in": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3452,6 +4404,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/encoder_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "master_shaft_index",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       -0.045,
+       -0.015
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -3506,7 +4530,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "arm_guide_2",
@@ -3617,7 +4641,7 @@
     },
     "material": {
      "dim": null,
-     "value": "steel 7x7",
+     "value": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3633,7 +4657,7 @@
     },
     "friction_coef_nominal": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3666,6 +4690,78 @@
     "breaking_load": {
      "dim": "N",
      "value": 1400.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.35,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/tendon_sheath_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.16999999999999998,
+       0.055,
+       0.175
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3713,7 +4809,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3761,7 +4857,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -4004,6 +5100,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.0389,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_motor_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.16999999999999998,
+       0.6,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "motor_omega": {
      "dim": null,
      "value": 0.0,
@@ -4167,6 +5335,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_spool_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_index",
+      "frame": "shaft-x:3",
+      "offset": [
+       0.0,
+       -0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -4217,7 +5457,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -4425,6 +5665,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.039,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_link_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_index",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -4479,7 +5791,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "remote_finger_index",
@@ -4596,6 +5908,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.075,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端指身:remote.finger_len/index",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_finger_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "shaft_angle_out@pair:glove_link_index+master_shaft_index",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-x",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.16999999999999998,
+       0.7,
+       0.0375
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -4646,7 +6046,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -4694,7 +6094,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -4905,6 +6305,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指垫(parts-made finger-pad-soft/hard)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/pad_index.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_finger_index",
+      "frame": "flush+z:0",
+      "offset": [
+       0.0,
+       0.0,
+       0.0405
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "pad_gap": {
      "dim": "m",
      "value": 0.0,
@@ -4931,7 +6403,7 @@
     },
     "human_force_N": {
      "dim": "N",
-     "value": 11.332606871493347,
+     "value": 9.191182716177263,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -5099,6 +6571,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_shell_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.09999999999999998,
+       0.0,
+       0.0425
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -5187,7 +6731,7 @@
     },
     "backlash_deg": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "owner": {
       "pair": [
        "glove_link_middle",
@@ -5333,6 +6877,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_pulley_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "hand_finger_middle",
+      "frame": "mount",
+      "offset": [
+       0.045,
+       0.0,
+       -0.0325
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 1.0,
@@ -5407,7 +7023,7 @@
     },
     "backlash_deg_in": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -5496,7 +7112,7 @@
     },
     "assist_gain": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "owner": {
       "pair": [
        "clutch",
@@ -5661,6 +7277,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/shaft_drum_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "glove_link_middle",
+      "frame": "mount",
+      "offset": [
+       -0.045,
+       -0.06,
+       0.01
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 1.0,
@@ -5727,7 +7415,7 @@
     },
     "assist_gain_in": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -5896,6 +7584,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/encoder_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "master_shaft_middle",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       -0.045,
+       -0.015
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -5950,7 +7710,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "arm_guide_3",
@@ -6061,7 +7821,7 @@
     },
     "material": {
      "dim": null,
-     "value": "steel 7x7",
+     "value": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6077,7 +7837,7 @@
     },
     "friction_coef_nominal": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6110,6 +7870,78 @@
     "breaking_load": {
      "dim": "N",
      "value": 1400.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.35,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/tendon_sheath_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.09999999999999998,
+       0.055,
+       0.175
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6157,7 +7989,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6205,7 +8037,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6448,6 +8280,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.0389,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_motor_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.09999999999999998,
+       0.6,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "motor_omega": {
      "dim": null,
      "value": 0.0,
@@ -6611,6 +8515,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_spool_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_middle",
+      "frame": "shaft-x:3",
+      "offset": [
+       0.0,
+       -0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -6661,7 +8637,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6869,6 +8845,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.039,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_link_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_middle",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -6923,7 +8971,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "remote_finger_middle",
@@ -7040,6 +9088,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端指身:remote.finger_len/middle",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_finger_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "shaft_angle_out@pair:glove_link_middle+master_shaft_middle",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-x",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.09999999999999998,
+       0.7,
+       0.0425
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -7090,7 +9226,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7138,7 +9274,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7349,6 +9485,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指垫(parts-made finger-pad-soft/hard)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/pad_middle.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_finger_middle",
+      "frame": "flush+z:0",
+      "offset": [
+       0.0,
+       0.0,
+       0.045500000000000006
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "pad_gap": {
      "dim": "m",
      "value": 0.0,
@@ -7375,7 +9583,7 @@
     },
     "human_force_N": {
      "dim": "N",
-     "value": 14.270690134473103,
+     "value": 11.574081938889886,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7543,6 +9751,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_shell_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.02999999999999997,
+       0.0,
+       0.0425
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -7631,7 +9911,7 @@
     },
     "backlash_deg": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "owner": {
       "pair": [
        "glove_link_ring",
@@ -7777,6 +10057,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_pulley_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "hand_finger_ring",
+      "frame": "mount",
+      "offset": [
+       0.045,
+       0.0,
+       -0.0325
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 1.0,
@@ -7851,7 +10203,7 @@
     },
     "backlash_deg_in": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7940,7 +10292,7 @@
     },
     "assist_gain": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "owner": {
       "pair": [
        "clutch",
@@ -8105,6 +10457,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/shaft_drum_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "glove_link_ring",
+      "frame": "mount",
+      "offset": [
+       -0.045,
+       -0.06,
+       0.01
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 1.0,
@@ -8171,7 +10595,7 @@
     },
     "assist_gain_in": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8340,6 +10764,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/encoder_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "master_shaft_ring",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       -0.045,
+       -0.015
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -8394,7 +10890,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "arm_guide_4",
@@ -8505,7 +11001,7 @@
     },
     "material": {
      "dim": null,
-     "value": "steel 7x7",
+     "value": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8521,7 +11017,7 @@
     },
     "friction_coef_nominal": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8554,6 +11050,78 @@
     "breaking_load": {
      "dim": "N",
      "value": 1400.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.35,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/tendon_sheath_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.02999999999999997,
+       0.055,
+       0.175
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8601,7 +11169,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8649,7 +11217,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8892,6 +11460,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.0389,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_motor_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.02999999999999997,
+       0.6,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "motor_omega": {
      "dim": null,
      "value": 0.0,
@@ -9055,6 +11695,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_spool_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_ring",
+      "frame": "shaft-x:3",
+      "offset": [
+       0.0,
+       -0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -9105,7 +11817,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -9313,6 +12025,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.039,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_link_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_ring",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -9367,7 +12151,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "remote_finger_ring",
@@ -9484,6 +12268,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端指身:remote.finger_len/ring",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_finger_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "shaft_angle_out@pair:glove_link_ring+master_shaft_ring",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-x",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.02999999999999997,
+       0.7,
+       0.04
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -9534,7 +12406,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -9582,7 +12454,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -9793,6 +12665,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指垫(parts-made finger-pad-soft/hard)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/pad_ring.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_finger_ring",
+      "frame": "flush+z:0",
+      "offset": [
+       0.0,
+       0.0,
+       0.043000000000000003
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "pad_gap": {
      "dim": "m",
      "value": 0.0,
@@ -9819,7 +12763,7 @@
     },
     "human_force_N": {
      "dim": "N",
-     "value": 13.431237773621742,
+     "value": 10.893253589543422,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -9987,6 +12931,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_shell_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.040000000000000036,
+       0.0,
+       0.0425
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -10075,7 +13091,7 @@
     },
     "backlash_deg": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "owner": {
       "pair": [
        "glove_link_pinky",
@@ -10221,6 +13237,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/glove_pulley_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "hand_finger_pinky",
+      "frame": "mount",
+      "offset": [
+       0.045,
+       0.0,
+       -0.0325
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 0.9,
@@ -10295,7 +13383,7 @@
     },
     "backlash_deg_in": {
      "dim": null,
-     "value": 0.2516943180513154,
+     "value": 0.25094128780628633,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10384,7 +13472,7 @@
     },
     "assist_gain": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "owner": {
       "pair": [
        "clutch",
@@ -10549,6 +13637,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/shaft_drum_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "glove_link_pinky",
+      "frame": "mount",
+      "offset": [
+       -0.045,
+       -0.06,
+       0.01
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "ratio": {
      "dim": null,
      "value": 0.9,
@@ -10615,7 +13775,7 @@
     },
     "assist_gain_in": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10784,6 +13944,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/encoder_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "master_shaft_pinky",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       -0.045,
+       -0.015
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -10838,7 +14070,7 @@
     },
     "material": {
      "dim": null,
-     "value": "steel 7x7",
+     "value": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10854,7 +14086,7 @@
     },
     "friction_coef_nominal": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10887,6 +14119,78 @@
     "breaking_load": {
      "dim": "N",
      "value": 1400.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.35,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/tendon_sheath_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.040000000000000036,
+       0.055,
+       0.175
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10934,7 +14238,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10982,7 +14286,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -11225,6 +14529,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0204,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.0389,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_motor_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.040000000000000036,
+       0.6,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "motor_omega": {
      "dim": null,
      "value": 0.0,
@@ -11388,6 +14764,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_spool_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_pinky",
+      "frame": "shaft-x:3",
+      "offset": [
+       0.0,
+       -0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -11438,7 +14886,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -11646,6 +15094,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.039,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_link_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_motor_pinky",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -11700,7 +15220,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "remote_finger_pinky",
@@ -11817,6 +15337,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.065,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端指身:remote.finger_len/pinky",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/remote_finger_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "shaft_angle_out@pair:glove_link_pinky+master_shaft_pinky",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-x",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.040000000000000036,
+       0.7,
+       0.0325
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -11867,7 +15475,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -11915,7 +15523,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -12126,6 +15734,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.016,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.006,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "指垫(parts-made finger-pad-soft/hard)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/pad_pinky.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "remote_finger_pinky",
+      "frame": "flush+z:0",
+      "offset": [
+       0.0,
+       0.0,
+       0.035500000000000004
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "pad_gap": {
      "dim": "m",
      "value": 0.0,
@@ -12152,7 +15832,7 @@
     },
     "human_force_N": {
      "dim": "N",
-     "value": 9.8215926219609,
+     "value": 7.965691687353628,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -12416,6 +16096,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.18000000000000002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tube_1.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "bend_angle@pair:arm_guide_1+arm_seg_1",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-y",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.1,
+       0.15,
+       0.1
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "wrap_angle": {
      "dim": null,
      "value": 0.0,
@@ -12426,7 +16194,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -12579,6 +16347,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.18000000000000002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tube_2.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "bend_angle@pair:arm_guide_2+arm_seg_2",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-y",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_joint_1",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "inertia": {
      "dim": null,
      "value": 0.00012,
@@ -12701,7 +16557,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -12790,6 +16646,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.18000000000000002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tube_3.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "bend_angle@pair:arm_guide_3+arm_seg_3",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-y",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_joint_2",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "inertia": {
      "dim": null,
      "value": 0.00012,
@@ -12912,7 +16856,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13001,6 +16945,94 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.18000000000000002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tube_4.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "bend_angle@pair:arm_guide_4+arm_seg_4",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-y",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_joint_3",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "inertia": {
      "dim": null,
      "value": 0.00012,
@@ -13123,7 +17155,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13207,6 +17239,94 @@
     "mass": {
      "dim": "kg",
      "value": 0.095,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.18000000000000002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tube_5.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "bend_angle@pair:arm_guide_5+arm_seg_5",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-y",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_joint_4",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13537,6 +17657,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.043,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_joint_1.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_1",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "applied_torque": {
      "dim": "N*m",
      "value": 0.0,
@@ -13825,6 +18017,78 @@
     "max_torque": {
      "dim": "N*m",
      "value": 4.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.043,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_joint_2.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_2",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14123,6 +18387,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.043,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_joint_3.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_3",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "applied_torque": {
      "dim": "N*m",
      "value": 0.0,
@@ -14416,6 +18752,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.043,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_joint_4.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_4",
+      "frame": "mount",
+      "offset": [
+       0.1,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "applied_torque": {
      "dim": "N*m",
      "value": 0.0,
@@ -14557,7 +18965,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14566,6 +18974,78 @@
     "bend_radius": {
      "dim": "m",
      "value": 0.03,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_guide_1.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_1",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.0,
+       0.025
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14597,7 +19077,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 413.56724848780647,
+     "value": 509.92295407079155,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14745,6 +19225,78 @@
     "take_up": {
      "dim": "m",
      "value": 0.002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "张紧座(arm.tensioner k=50 preload=2N)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tensioner_1.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_1",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14922,7 +19474,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14931,6 +19483,78 @@
     "bend_radius": {
      "dim": "m",
      "value": 0.03,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_guide_2.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_2",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.0,
+       0.025
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14962,7 +19586,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15110,6 +19734,78 @@
     "take_up": {
      "dim": "m",
      "value": 0.002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "张紧座(arm.tensioner k=50 preload=2N)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tensioner_2.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_2",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15287,7 +19983,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15296,6 +19992,78 @@
     "bend_radius": {
      "dim": "m",
      "value": 0.03,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_guide_3.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_3",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.0,
+       0.025
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15327,7 +20095,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15475,6 +20243,78 @@
     "take_up": {
      "dim": "m",
      "value": 0.002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "张紧座(arm.tensioner k=50 preload=2N)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tensioner_3.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_3",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15652,7 +20492,7 @@
     },
     "friction_coef": {
      "dim": null,
-     "value": 0.18,
+     "value": 0.1,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15661,6 +20501,78 @@
     "bend_radius": {
      "dim": "m",
      "value": 0.03,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_guide_4.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_4",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.0,
+       0.025
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15692,7 +20604,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 294.44196554908,
+     "value": 363.04305387863394,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -15844,6 +20756,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "张紧座(arm.tensioner k=50 preload=2N)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tensioner_4.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_4",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -15898,7 +20882,7 @@
     },
     "loss_frac": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "owner": {
       "pair": [
        "arm_guide_5",
@@ -16031,6 +21015,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_guide_5.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_5",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.0,
+       0.025
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "tendon_len": {
      "dim": "m",
      "value": 0.04,
@@ -16057,7 +21113,7 @@
     },
     "tension_out": {
      "dim": "N",
-     "value": 314.29617937220104,
+     "value": 387.5230372439935,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16105,7 +21161,7 @@
     },
     "loss_frac_in": {
      "dim": null,
-     "value": 0.3757715663514303,
+     "value": 0.23033458750676017,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16189,6 +21245,78 @@
     "take_up": {
      "dim": "m",
      "value": 0.002,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.022,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "张紧座(arm.tensioner k=50 preload=2N)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/arm_tensioner_5.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "arm_seg_5",
+      "frame": "mount",
+      "offset": [
+       0.0,
+       0.035,
+       0.0
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16293,6 +21421,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "单向棘轮离合座(parts-made clutch-housing;鼓 ∅8)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/clutch_housing.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.32,
+       0.05
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "clutch_capacity": {
      "dim": "N*m",
      "value": 3.0,
@@ -16335,7 +21535,7 @@
     },
     "assist_gain_in": {
      "dim": null,
-     "value": 3.7807239194296227,
+     "value": 3.255274705682466,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16540,6 +21740,78 @@
     "free_len": {
      "dim": "m",
      "value": 0.06,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "助力弹簧:stroke 40mm(assist.spring_stroke)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/assist_spring_coil.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.04,
+       0.32,
+       0.05
+      ]
+     },
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16846,6 +22118,78 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.092,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.046,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "助力电机+减速箱:media/stl motor-box 实测 92×46×34 ⇒ 包络盒(parts-motors gearmotor-12v-100-assist)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/assist_motor_body.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.02,
+       0.32,
+       0.05
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "spring_k": {
      "dim": "N/m",
      "value": 2000.0,
@@ -17017,6 +22361,114 @@
       "version": "1.0"
      }
     },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "抓取物 0.5kg,80mm 立方示意(remote.object_mass)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "csg",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/object_block.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.8,
+       0.04
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.csg": {
+     "dim": null,
+     "value": {
+      "op": "subtract",
+      "a": {
+       "prim": "box",
+       "size": [
+        {
+         "$attr": "geom_size_x"
+        },
+        {
+         "$attr": "geom_size_y"
+        },
+        {
+         "$attr": "geom_size_z"
+        }
+       ]
+      },
+      "b": {
+       "prim": "cylinder",
+       "center": [
+        0,
+        0,
+        0
+       ],
+       "diameter": 0.02,
+       "height": {
+        "$attr": "geom_size_z"
+       }
+      }
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "pad_gap": {
      "dim": "m",
      "value": 0.0,
@@ -17043,7 +22495,7 @@
     },
     "human_force_N": {
      "dim": "N",
-     "value": 9.8215926219609,
+     "value": 7.965691687353628,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17179,6 +22631,78 @@
       "id": "telehand.mech-v1",
       "version": "1.0"
      }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.046,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.031,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.031,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "腕部相机+抱箍座:media/stl camera-mount-wrist 实测 28×30.15×30 ⇒ 包络盒 46×31×31(本体 OpenMV H7 Plus)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera_wrist_body.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.25,
+       0.66,
+       0.1
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -17237,6 +22761,1023 @@
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.011,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "掌部相机 OpenMV H4 Plus 36×36mm 量级(parts-electronics camera-openmv-h4)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera_palm_body.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.1,
+       0.7,
+       0.006
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    }
+   }
+  },
+  {
+   "id": "camera",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "camera",
+    "sensor"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "camera",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "type": {
+     "dim": null,
+     "value": "rgb",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "resolution_x_px": {
+     "dim": null,
+     "value": 1280.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "resolution_y_px": {
+     "dim": null,
+     "value": 720.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "pixel_size_um": {
+     "dim": null,
+     "value": 2.2,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "lens_focal_len": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.045,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "主观测相机本体(观测口径成员;内参为渲染向属性,§2.2)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera_body.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.32,
+       0.66,
+       0.1
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    }
+   }
+  },
+  {
+   "id": "plate_assist",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "assist"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "assist_mount_plate",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.118,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "铝 6061-T6 3 mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.03071,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.03071,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "助力模块安装板(激光切割 6061 3 mm):外廓 34×118 mm(apps/telehand/media/dxf/assist-plate.dxf;外廓 rrect(-17,0,17,118) ⇒ 34×118;孔:Ø11.2 + 腰形孔 16×6.2);净切割面积 3791.9 mm² ⇒ 体积 11375.7 mm³ ⇒ 质量 30.71 g(ρ=2700 kg/m³,apps/telehand/tools/gen_cad.py DESIGN.alu_density);★ 仿真侧为**包络盒**(几何/材料/质量在,安装孔与安装姿态未建模);★ 位置:助力模块分区(assist_y=0.32),板平面取 DXF 自身平面(XY),厚 3 mm 沿 Z;· 出处:catalog/parts-made.json#made-assist-plate(几何文件 media/dxf/assist-plate.dxf)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.32,
+       0.0285
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-assist-plate · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/dxf/assist-plate.dxf · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    }
+   }
+  },
+  {
+   "id": "plate_master_back",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "hand"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "palm_backplate",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.132,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.092,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "铝 6061-T6 3 mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.091,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.091,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "穿戴端掌板铝背板(激光切割 6061 3 mm):外廓 132×92 mm(media/dxf/master-backplate.dxf;外廓 rrect(-52,-14,80,78) ⇒ 132×92;孔:5×Ø12.8 轴塔 + 10×Ø4.6 + 2 腰形孔);净切割面积 11234.7 mm² ⇒ 体积 33704.1 mm³ ⇒ 质量 91.00 g(ρ=2700);★ 与打印掌板 made-master-palm-plate **叠合**(gen_cad.py dxf_master_backplate:『与打印掌板叠合,提高刚度 + 落安装点』)⇒ 是**独立件**(不是掌板的一部分)⇒ 仿真侧独立成员;叠合侧在 Z 负向(掌板之下);· 出处:catalog/parts-made.json#made-master-backplate(几何文件 media/dxf/master-backplate.dxf)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.0,
+       -0.0025
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-master-backplate · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/dxf/master-backplate.dxf · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    }
+   }
+  },
+  {
+   "id": "plate_master_palm",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "hand"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "palm_plate",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.132,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.104,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "PA-CF",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.04854,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.04854,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "穿戴端掌板(FDM PA-CF:平板 + 走线槽 + 腕带座 + 5 个输出轴塔):STL media/stl/master-palm-plate.stl 包围盒 132×104×10 mm;catalog/parts-made.json#made-master-palm-plate:volume_mm3=44123.5 ⇒ 质量 48.54 g(ρ=1.10 g/cm³ = 1100 kg/m³);★ 仿真侧为**包络盒**(轴塔/走线槽/腕带座的细部几何未建模)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.0,
+       0.005
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-master-palm-plate · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/stl/master-palm-plate.stl · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    }
+   }
+  },
+  {
+   "id": "plate_motor",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "remote"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "motor_mount_plate",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.092,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "铝 6061-T6 3 mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.00653,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.00653,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端电机安装板(激光切割 6061 3 mm):外廓 92×34 mm(media/dxf/motor-plate.dxf;外廓 rrect(-W/2,0,W/2,34),W=DESIGN.motor_box_w=92;孔:5×Ø23 电机法兰 + 5×Ø6.4 + 5×Ø4.2);净切割面积 805.6 mm² ⇒ 体积 2416.8 mm³ ⇒ 质量 6.53 g(ρ=2700);★ 登记发现:DXF 内 5 个 Ø23 法兰孔的 X(-22/0/22/44/66)超出外廓 X(-46..46)⇒ 生成器与板外形不自洽(不改 catalog,登记为发现);★ 位置:远端电机排(remote_y=0.6,电机轴高 z=0.03);· 出处:catalog/parts-made.json#made-motor-plate(几何文件 media/dxf/motor-plate.dxf)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.6,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-motor-plate · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/dxf/motor-plate.dxf · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    }
+   }
+  },
+  {
+   "id": "plate_remote_back",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "remote"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "palm_backplate",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.108,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.066,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "铝 6061-T6 3 mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.0564,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.0564,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端掌板铝背板(激光切割 6061 3 mm):外廓 108×66 mm(media/dxf/remote-backplate.dxf;外廓 rrect(-34,-10,74,56) ⇒ 108×66;孔:5×Ø5.6 指根孔);净切割面积 6963.0 mm² ⇒ 体积 20889.0 mm³ ⇒ 质量 56.40 g(ρ=2700);★ 与打印掌板 made-remote-palm-plate 叠合 ⇒ 独立件 ⇒ 仿真侧独立成员;· 出处:catalog/parts-made.json#made-remote-backplate(几何文件 media/dxf/remote-backplate.dxf)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.7,
+       -0.0025
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-remote-backplate · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/dxf/remote-backplate.dxf · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    }
+   }
+  },
+  {
+   "id": "plate_remote_palm",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "remote"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "palm_plate",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.109,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.108,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "PA-CF",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.05857,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.05857,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "远端掌板(FDM PA-CF:5 指根座 + 电机盒口 + 相机座):STL media/stl/remote-palm-plate.stl 包围盒 109×108×10 mm;catalog/parts-made.json#made-remote-palm-plate:volume_mm3=53241.9 ⇒ 质量 58.57 g(ρ=1100 kg/m³);★ 仿真侧为**包络盒**;位置取远端掌分区(remote_y=0.7,与 camera_palm 同侧)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.7,
+       0.005
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-remote-palm-plate · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/stl/remote-palm-plate.stl · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    }
+   }
+  },
+  {
+   "id": "bracket_wrist",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "hand"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "wrist_bracket",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.07,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.032,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "铝 6061-T6 3 mm",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 0.01723,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_kg": {
+     "dim": "kg",
+     "value": 0.01723,
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "腕带铝支架(激光切割 6061 3 mm):外廓 70×32 mm(media/dxf/wrist-bracket.dxf;外廓 rrect(-30,-16,40,16) ⇒ 70×32;孔:2 腰形孔 14×6.2 + Ø6.4);净切割面积 2127.1 mm² ⇒ 体积 6381.3 mm³ ⇒ 质量 17.23 g(ρ=2700);★ 位置:穿戴端(master)腕带处 —— 掌板(y=0)与臂段第一段(arm_y=0.15)之间;★ 仿真侧为包络盒;· 出处:catalog/parts-made.json#made-wrist-bracket(几何文件 media/dxf/wrist-bracket.dxf)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       -0.1,
+       0.075,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "part_source": {
+     "dim": null,
+     "value": "件 made-wrist-bracket · 真源 apps/telehand/catalog/parts-made.json · 几何文件 media/dxf/wrist-bracket.dxf · 几何/质量推导见 geom_note",
+     "source": {
+      "id": "catalog/parts-made.json",
+      "version": "telehand-parts-made/1.0 (2026-12-03)"
      }
     }
    }
@@ -17985,7 +24526,7 @@
     "id": "master_drive_thumb"
    },
    "dim": null,
-   "value": 0.2516943180513154,
+   "value": 0.25094128780628633,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -18177,7 +24718,7 @@
     "id": "master_clutch_thumb"
    },
    "dim": null,
-   "value": 3.7807239194296227,
+   "value": 3.255274705682466,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -18401,7 +24942,7 @@
     "id": "bowden_thumb"
    },
    "dim": "N",
-   "value": 413.56724848780647,
+   "value": 509.92295407079155,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -18497,7 +25038,7 @@
     "id": "bowden_thumb"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -18673,7 +25214,7 @@
     "id": "remote_tendon_thumb"
    },
    "dim": "N",
-   "value": 413.56724848780647,
+   "value": 509.92295407079155,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -18769,7 +25310,7 @@
     "id": "remote_tendon_thumb"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -19185,7 +25726,7 @@
     "id": "pad_contact_thumb"
    },
    "dim": "N",
-   "value": 6.044056998129784,
+   "value": 4.90196411529454,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -19505,7 +26046,7 @@
     "id": "master_drive_index"
    },
    "dim": null,
-   "value": 0.2516943180513154,
+   "value": 0.25094128780628633,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -19697,7 +26238,7 @@
     "id": "master_clutch_index"
    },
    "dim": null,
-   "value": 3.7807239194296227,
+   "value": 3.255274705682466,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -19921,7 +26462,7 @@
     "id": "bowden_index"
    },
    "dim": "N",
-   "value": 314.29617937220104,
+   "value": 387.5230372439935,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -20017,7 +26558,7 @@
     "id": "bowden_index"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -20193,7 +26734,7 @@
     "id": "remote_tendon_index"
    },
    "dim": "N",
-   "value": 314.29617937220104,
+   "value": 387.5230372439935,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -20289,7 +26830,7 @@
     "id": "remote_tendon_index"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -20705,7 +27246,7 @@
     "id": "pad_contact_index"
    },
    "dim": "N",
-   "value": 11.332606871493347,
+   "value": 9.191182716177263,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -21025,7 +27566,7 @@
     "id": "master_drive_middle"
    },
    "dim": null,
-   "value": 0.2516943180513154,
+   "value": 0.25094128780628633,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -21217,7 +27758,7 @@
     "id": "master_clutch_middle"
    },
    "dim": null,
-   "value": 3.7807239194296227,
+   "value": 3.255274705682466,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -21441,7 +27982,7 @@
     "id": "bowden_middle"
    },
    "dim": "N",
-   "value": 294.44196554908,
+   "value": 363.04305387863394,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -21537,7 +28078,7 @@
     "id": "bowden_middle"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -21713,7 +28254,7 @@
     "id": "remote_tendon_middle"
    },
    "dim": "N",
-   "value": 294.44196554908,
+   "value": 363.04305387863394,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -21809,7 +28350,7 @@
     "id": "remote_tendon_middle"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -22225,7 +28766,7 @@
     "id": "pad_contact_middle"
    },
    "dim": "N",
-   "value": 14.270690134473103,
+   "value": 11.574081938889886,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -22545,7 +29086,7 @@
     "id": "master_drive_ring"
    },
    "dim": null,
-   "value": 0.2516943180513154,
+   "value": 0.25094128780628633,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -22737,7 +29278,7 @@
     "id": "master_clutch_ring"
    },
    "dim": null,
-   "value": 3.7807239194296227,
+   "value": 3.255274705682466,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -22961,7 +29502,7 @@
     "id": "bowden_ring"
    },
    "dim": "N",
-   "value": 294.44196554908,
+   "value": 363.04305387863394,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -23057,7 +29598,7 @@
     "id": "bowden_ring"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -23233,7 +29774,7 @@
     "id": "remote_tendon_ring"
    },
    "dim": "N",
-   "value": 294.44196554908,
+   "value": 363.04305387863394,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -23329,7 +29870,7 @@
     "id": "remote_tendon_ring"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -23745,7 +30286,7 @@
     "id": "pad_contact_ring"
    },
    "dim": "N",
-   "value": 13.431237773621742,
+   "value": 10.893253589543422,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -24065,7 +30606,7 @@
     "id": "master_drive_pinky"
    },
    "dim": null,
-   "value": 0.2516943180513154,
+   "value": 0.25094128780628633,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -24257,7 +30798,7 @@
     "id": "master_clutch_pinky"
    },
    "dim": null,
-   "value": 3.7807239194296227,
+   "value": 3.255274705682466,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -24481,7 +31022,7 @@
     "id": "bowden_pinky"
    },
    "dim": "N",
-   "value": 314.29617937220104,
+   "value": 387.5230372439935,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -24577,7 +31118,7 @@
     "id": "bowden_pinky"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -24753,7 +31294,7 @@
     "id": "remote_tendon_pinky"
    },
    "dim": "N",
-   "value": 314.29617937220104,
+   "value": 387.5230372439935,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -24849,7 +31390,7 @@
     "id": "remote_tendon_pinky"
    },
    "dim": null,
-   "value": 0.3757715663514303,
+   "value": 0.23033458750676017,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -25265,7 +31806,7 @@
     "id": "pad_contact_pinky"
    },
    "dim": "N",
-   "value": 9.8215926219609,
+   "value": 7.965691687353628,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -25473,7 +32014,7 @@
     "id": "arm_bend_1"
    },
    "dim": null,
-   "value": 0.18,
+   "value": 0.1,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -25921,7 +32462,7 @@
     "id": "arm_bend_2"
    },
    "dim": null,
-   "value": 0.18,
+   "value": 0.1,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -26369,7 +32910,7 @@
     "id": "arm_bend_3"
    },
    "dim": null,
-   "value": 0.18,
+   "value": 0.1,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -26817,7 +33358,7 @@
     "id": "arm_bend_4"
    },
    "dim": null,
-   "value": 0.18,
+   "value": 0.1,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"

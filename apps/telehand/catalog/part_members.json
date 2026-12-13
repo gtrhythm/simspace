@@ -1,0 +1,674 @@
+{
+ "app": "telehand",
+ "assignments": [
+  {
+   "basis": "catalog group=dxf(激光切割板件)⇒ 原判『形状板件⇒随形状走』;该件在仿真侧已有**独立成员** plate_assist(几何取自 media/dxf/assist-plate.dxf 外廓)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "plate_assist"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "assist",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "plate_assist",
+   "name": "助力模块安装板",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 plate_assist ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-assist-plate",
+   "suggested_member_id": "plate_assist"
+  },
+  {
+   "basis": "候选 20 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_thumb",
+    "remote_spool_thumb",
+    "remote_link_thumb",
+    "remote_finger_thumb",
+    "remote_motor_index",
+    "remote_spool_index",
+    "remote_link_index",
+    "remote_finger_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [
+    "pad_index",
+    "pad_middle",
+    "pad_pinky",
+    "pad_ring",
+    "pad_thumb"
+   ],
+   "member_id": null,
+   "name": "指垫(硬,PA-CF)",
+   "note": "simulation-decided: R4a 组 'remote' 无同名成员(该族不带组前缀) ⇒ 按词元族放宽 ; R4 词元 'pad'→成员词元 'pad' ⇒ 命中族 5 个(pad_index, pad_middle, pad_pinky, pad_ring…) ⇒ 同一设计的多个实例(族) ⇒ 归属整族",
+   "ownership_kind": "family",
+   "parent_member_id": null,
+   "part_id": "made-finger-pad-hard",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 20 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_thumb",
+    "remote_spool_thumb",
+    "remote_link_thumb",
+    "remote_finger_thumb",
+    "remote_motor_index",
+    "remote_spool_index",
+    "remote_link_index",
+    "remote_finger_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [
+    "pad_index",
+    "pad_middle",
+    "pad_pinky",
+    "pad_ring",
+    "pad_thumb"
+   ],
+   "member_id": null,
+   "name": "指垫(软,TPU 85A)",
+   "note": "simulation-decided: R4a 组 'remote' 无同名成员(该族不带组前缀) ⇒ 按词元族放宽 ; R4 词元 'pad'→成员词元 'pad' ⇒ 命中族 5 个(pad_index, pad_middle, pad_pinky, pad_ring…) ⇒ 同一设计的多个实例(族) ⇒ 归属整族",
+   "ownership_kind": "family",
+   "parent_member_id": null,
+   "part_id": "made-finger-pad-soft",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "catalog group=dxf(激光切割板件)⇒ 原判『形状板件⇒随形状走』;该件在仿真侧已有**独立成员** plate_master_back(几何取自 media/dxf/master-backplate.dxf 外廓)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "plate_master_back"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "plate_master_back",
+   "name": "穿戴端掌板铝背板",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 plate_master_back ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-master-backplate",
+   "suggested_member_id": "plate_master_back"
+  },
+  {
+   "basis": "原判『壳/板/座类⇒由所属成员代表』;该件在仿真侧已有**独立成员** plate_master_palm(几何取自 media/stl/master-palm-plate.stl 包围盒)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "plate_master_palm"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "choose",
+   "lineage_params": [
+    "hand.link_ratio",
+    "hand.shaft.rope_drum_radius"
+   ],
+   "member_family": [],
+   "member_id": "plate_master_palm",
+   "name": "穿戴端掌板(平板 + 走线槽 + 腕带座)",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 plate_master_palm ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-master-palm-plate",
+   "suggested_member_id": "plate_master_palm"
+  },
+  {
+   "basis": "候选 20 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_thumb",
+    "remote_spool_thumb",
+    "remote_link_thumb",
+    "remote_finger_thumb",
+    "remote_motor_index",
+    "remote_spool_index",
+    "remote_link_index",
+    "remote_finger_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.motor"
+   ],
+   "member_family": [
+    "remote_motor_index",
+    "remote_motor_middle",
+    "remote_motor_pinky",
+    "remote_motor_ring",
+    "remote_motor_thumb"
+   ],
+   "member_id": null,
+   "name": "远端电机盒(5 路)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 7 收窄到 5 ; R4 词元 'motor'→成员词元 'motor' ⇒ 命中族 5 个(remote_motor_index, remote_motor_middle, remote_motor_pinky, remote_motor_ring…) ⇒ 同一设计的多个实例(族) ⇒ 归属整族",
+   "ownership_kind": "family",
+   "parent_member_id": null,
+   "part_id": "made-motor-box",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "catalog group=dxf(激光切割板件)⇒ 原判『形状板件⇒随形状走』;该件在仿真侧已有**独立成员** plate_motor(几何取自 media/dxf/motor-plate.dxf 外廓)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "plate_motor"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "plate_motor",
+   "name": "远端电机安装板",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 plate_motor ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-motor-plate",
+   "suggested_member_id": "plate_motor"
+  },
+  {
+   "basis": "catalog group=dxf(激光切割板件)⇒ 原判『形状板件⇒随形状走』;该件在仿真侧已有**独立成员** plate_remote_back(几何取自 media/dxf/remote-backplate.dxf 外廓)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "plate_remote_back"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "plate_remote_back",
+   "name": "远端掌板铝背板",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 plate_remote_back ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-backplate",
+   "suggested_member_id": "plate_remote_back"
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_index",
+    "remote_spool_index",
+    "remote_link_index",
+    "remote_finger_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_index",
+   "name": "远端耦合连杆 A(近-中)(index)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'index' ⇒ 唯一成员 remote_link_index ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-a-index",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_middle",
+    "remote_spool_middle",
+    "remote_link_middle",
+    "remote_finger_middle"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_middle",
+   "name": "远端耦合连杆 A(近-中)(middle)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'middle' ⇒ 唯一成员 remote_link_middle ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-a-middle",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_pinky",
+    "remote_spool_pinky",
+    "remote_link_pinky",
+    "remote_finger_pinky"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_pinky",
+   "name": "远端耦合连杆 A(近-中)(pinky)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'pinky' ⇒ 唯一成员 remote_link_pinky ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-a-pinky",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_ring",
+    "remote_spool_ring",
+    "remote_link_ring",
+    "remote_finger_ring"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_ring",
+   "name": "远端耦合连杆 A(近-中)(ring)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'ring' ⇒ 唯一成员 remote_link_ring ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-a-ring",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_thumb",
+    "remote_spool_thumb",
+    "remote_link_thumb",
+    "remote_finger_thumb"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_thumb",
+   "name": "远端耦合连杆 A(近-中)(thumb)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'thumb' ⇒ 唯一成员 remote_link_thumb ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-a-thumb",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_index",
+    "remote_spool_index",
+    "remote_link_index",
+    "remote_finger_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_index",
+   "name": "远端耦合连杆 B(中-远)(index)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'index' ⇒ 唯一成员 remote_link_index ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-b-index",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_middle",
+    "remote_spool_middle",
+    "remote_link_middle",
+    "remote_finger_middle"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_middle",
+   "name": "远端耦合连杆 B(中-远)(middle)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'middle' ⇒ 唯一成员 remote_link_middle ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-b-middle",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_pinky",
+    "remote_spool_pinky",
+    "remote_link_pinky",
+    "remote_finger_pinky"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_pinky",
+   "name": "远端耦合连杆 B(中-远)(pinky)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'pinky' ⇒ 唯一成员 remote_link_pinky ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-b-pinky",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_ring",
+    "remote_spool_ring",
+    "remote_link_ring",
+    "remote_finger_ring"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_ring",
+   "name": "远端耦合连杆 B(中-远)(ring)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'ring' ⇒ 唯一成员 remote_link_ring ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-b-ring",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 4 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_thumb",
+    "remote_spool_thumb",
+    "remote_link_thumb",
+    "remote_finger_thumb"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "remote_link_thumb",
+   "name": "远端耦合连杆 B(中-远)(thumb)",
+   "note": "simulation-decided: R4a 组 'remote' 优先 ⇒ 族由 10 收窄到 5 ; R3 词元 'coupler'→成员词元 'link' + 槽位 'thumb' ⇒ 唯一成员 remote_link_thumb ✓ ⇒ 词元+槽位唯一命中",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-coupler-b-thumb",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "原判『壳/板/座类⇒由所属成员代表』;该件在仿真侧已有**独立成员** plate_remote_palm(几何取自 media/stl/remote-palm-plate.stl 包围盒)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "plate_remote_palm"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "remote.finger_len"
+   ],
+   "member_family": [],
+   "member_id": "plate_remote_palm",
+   "name": "远端掌板",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 plate_remote_palm ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-remote-palm-plate",
+   "suggested_member_id": "plate_remote_palm"
+  },
+  {
+   "basis": "候选 5 个 ⇒ 需人工选",
+   "candidates": [
+    "master_shaft_thumb",
+    "master_shaft_index",
+    "master_shaft_middle",
+    "master_shaft_ring",
+    "master_shaft_pinky"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "choose",
+   "lineage_params": [
+    "hand.shaft.diameter"
+   ],
+   "member_family": [
+    "master_shaft_index",
+    "master_shaft_middle",
+    "master_shaft_pinky",
+    "master_shaft_ring",
+    "master_shaft_thumb"
+   ],
+   "member_id": null,
+   "name": "输出轴座(轴承块 + 离合轮位 + 编码器位)",
+   "note": "simulation-decided: R4 词元 'shaft'→成员词元 'shaft' ⇒ 命中族 5 个(master_shaft_index, master_shaft_middle, master_shaft_pinky, master_shaft_ring…) ⇒ 同一设计的多个实例(族) ⇒ 归属整族",
+   "ownership_kind": "family",
+   "parent_member_id": null,
+   "part_id": "made-shaft-housing",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "catalog group=master + 名称手指位=index ⇒ 唯一匹配空间成员",
+   "candidates": [
+    "master_shaft_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "auto",
+   "member_family": [],
+   "member_id": "master_shaft_index",
+   "name": "输出轴塔(index) 板 + 轴承孔 + 绳鼓让位腔",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 master_shaft_index ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-shaft-tower-index",
+   "suggested_member_id": "master_shaft_index"
+  },
+  {
+   "basis": "catalog group=master + 名称手指位=middle ⇒ 唯一匹配空间成员",
+   "candidates": [
+    "master_shaft_middle"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "auto",
+   "member_family": [],
+   "member_id": "master_shaft_middle",
+   "name": "输出轴塔(middle) 板 + 轴承孔 + 绳鼓让位腔",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 master_shaft_middle ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-shaft-tower-middle",
+   "suggested_member_id": "master_shaft_middle"
+  },
+  {
+   "basis": "catalog group=master + 名称手指位=pinky ⇒ 唯一匹配空间成员",
+   "candidates": [
+    "master_shaft_pinky"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "auto",
+   "member_family": [],
+   "member_id": "master_shaft_pinky",
+   "name": "输出轴塔(pinky) 板 + 轴承孔 + 绳鼓让位腔",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 master_shaft_pinky ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-shaft-tower-pinky",
+   "suggested_member_id": "master_shaft_pinky"
+  },
+  {
+   "basis": "catalog group=master + 名称手指位=ring ⇒ 唯一匹配空间成员",
+   "candidates": [
+    "master_shaft_ring"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "auto",
+   "member_family": [],
+   "member_id": "master_shaft_ring",
+   "name": "输出轴塔(ring) 板 + 轴承孔 + 绳鼓让位腔",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 master_shaft_ring ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-shaft-tower-ring",
+   "suggested_member_id": "master_shaft_ring"
+  },
+  {
+   "basis": "catalog group=master + 名称手指位=thumb ⇒ 唯一匹配空间成员",
+   "candidates": [
+    "master_shaft_thumb"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "auto",
+   "member_family": [],
+   "member_id": "master_shaft_thumb",
+   "name": "输出轴塔(thumb) 板 + 轴承孔 + 绳鼓让位腔",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 master_shaft_thumb ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-shaft-tower-thumb",
+   "suggested_member_id": "master_shaft_thumb"
+  },
+  {
+   "basis": "候选 20 个 ⇒ 需人工选",
+   "candidates": [
+    "remote_motor_thumb",
+    "remote_spool_thumb",
+    "remote_link_thumb",
+    "remote_finger_thumb",
+    "remote_motor_index",
+    "remote_spool_index",
+    "remote_link_index",
+    "remote_finger_index"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "remote",
+   "kind": "choose",
+   "lineage_params": [
+    "assist.cable_tension_sensor"
+   ],
+   "member_family": [],
+   "member_id": null,
+   "name": "拉力传感器座(弹簧片 + 霍尔)",
+   "note": "simulation-decided: R5 壳/板/座类词元 'mount' ⇒ 须并入父件(原则:不能没有仿真) ; 几何包含:件包围盒装得进成员 arm_tensioner_1(余量 0.022 m) ; R6 判定为**并入父件 arm_tensioner_1 的子特征** ⇒ 壳/板/座类 ⇒ 并入父件 arm_tensioner_1(几何包含证据)⇒ 零件被仿真",
+   "ownership_kind": "subpart",
+   "parent_member_id": "arm_tensioner_1",
+   "part_id": "made-tension-sensor-mount",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "候选 5 个 ⇒ 需人工选",
+   "candidates": [
+    "master_shaft_thumb",
+    "master_shaft_index",
+    "master_shaft_middle",
+    "master_shaft_ring",
+    "master_shaft_pinky"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "master",
+   "kind": "choose",
+   "lineage_params": [
+    "hand.shaft.tensioner"
+   ],
+   "member_family": [
+    "arm_tensioner_1",
+    "arm_tensioner_2",
+    "arm_tensioner_3",
+    "arm_tensioner_4",
+    "arm_tensioner_5"
+   ],
+   "member_id": null,
+   "name": "恒力张紧器座(每指 1 个)",
+   "note": "simulation-decided: R4a 组 'master' 无同名成员(该族不带组前缀) ⇒ 按词元族放宽 ; R4 词元 'tensioner'→成员词元 'tensioner' ⇒ 命中族 5 个(arm_tensioner_1, arm_tensioner_2, arm_tensioner_3, arm_tensioner_4…) ⇒ 同一设计的多个实例(族) ⇒ 归属整族",
+   "ownership_kind": "family",
+   "parent_member_id": null,
+   "part_id": "made-tensioner-seat",
+   "suggested_member_id": null
+  },
+  {
+   "basis": "catalog group=dxf(激光切割板件)⇒ 原判『形状板件⇒随形状走』;该件在仿真侧已有**独立成员** bracket_wrist(几何取自 media/dxf/wrist-bracket.dxf 外廓)⇒ 候选 1 个 ⇒ 已选定",
+   "candidates": [
+    "bracket_wrist"
+   ],
+   "confirmed": true,
+   "decided_by": "simspace:simulation-decided",
+   "group": "wrist",
+   "kind": "choose",
+   "member_family": [],
+   "member_id": "bracket_wrist",
+   "name": "腕带铝支架",
+   "note": "simulation-decided: R2 catalog 唯一匹配建议 bracket_wrist ⇒ 成员存在 ✓ ⇒ 机器唯一匹配(catalog 已给建议) ⇒ 归属该成员",
+   "ownership_kind": "member",
+   "parent_member_id": null,
+   "part_id": "made-wrist-bracket",
+   "suggested_member_id": "bracket_wrist"
+  }
+ ],
+ "counts": {
+  "auto_suggested": 5,
+  "decided_by_simulation": 27,
+  "made_total": 75,
+  "needs_choice": 18,
+  "ownership_family": 5,
+  "ownership_member": 22,
+  "ownership_none": 0,
+  "pending_human": 0,
+  "shape_like": 5,
+  "without_member": 28
+ },
+ "note": "件→装配成员 归属。★ **机器只给建议**：真源里这些件没有声明成员（catalog member_id 空 · visual-map 无同名项 · BOM linked=false）⇒ 人确认后把 `member_id` 填上并置 `confirmed: true` 才生效。kind=shape 的行是形状板件（随形状走），通常标 `随所属形状` 即可。 〔2026-12-09〕归属已由 simspace:simulation-decided 判定：member=22 / family=5 / none=0；**证据写在每行 note 里**；none 的件须在 app 的 fidelity.json 登记 not_modeled。",
+ "schema": "simspace-part-member-table/1.0"
+}

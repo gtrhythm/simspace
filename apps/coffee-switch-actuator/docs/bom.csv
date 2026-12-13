@@ -1,0 +1,64 @@
+item_no,category,name,vendor_model,qty,unit,material,process,unit_price_cny,extended_cny,source_ref,notes
+001,自制件,夹持底座(左缘脊 X0..45 × Y100..300),layout ①,1,件,铝 6061 3 mm + PA-CF 加强筋,激光切割 + 3D打印 + 攻丝,24.00,24.00,docs/layout-and-fixture.md §5.3.2 ①;catalog/parts-mechanics.json#material-alu-plate-6061-3mm,材料+加工合并价【估】:铝件重 73 g≈¥20.3(按 3 mm 板 ¥45/张折)+ 激光切割 0.02 h + PA-CF 加强筋 10 g≈¥1.8 + 攻丝/去毛刺/压平;平面度 ≤0.15 mm/100 mm
+002,自制件,后缘挂钩(P3 几何限位 勾后顶角),layout ①b,1,件,铝 6061 2 mm,激光切割 + 倒角,1.50,1.50,docs/layout-and-fixture.md §5.3.2 ①b,材料 2.6 g≈¥0.4 + 切割/去毛刺【估】;下缘贴 PU 泡棉 2 mm;与漆面之间只允许软垫接触
+003,自制件,左缘挂扣(P4 X 向几何限位),layout ①c,1,件,铝 6061 2 mm,激光切割 + 倒角,1.50,1.50,docs/layout-and-fixture.md §5.3.2 ①c,跨左缘 6 mm Y130..180;下缘贴硅胶垫;严禁硬碰漆面
+004,自制件,立柱(20×20×2 铝方管 Z0..67.5 + 底座法兰),layout ②,1,件,铝方管 20×20×2 + 铝 3 mm 法兰,裁切 + 激光切割 + 焊接/铆接,4.00,4.00,docs/layout-and-fixture.md §5.3.2 ②;§7.3,方管 67.5 mm 摊 ¥0.8 + 法兰 ¥2 + 裁切 ¥1.2【估】;垂直度 ≤0.3°
+005,自制件,悬臂(20×20×2 铝方管 Y−20..215 Z67.5..87.5),layout ③,1,件,铝方管 20×20×2,裁切 + 去毛刺,5.50,5.50,docs/layout-and-fixture.md §5.3.2 ③;§7.1,管料 235 mm 摊 ¥2.8 + 裁切/锉平 ¥2.7【估】;截面惯性矩 7872 mm⁴(FS 400)不用加厚
+006,自制件,导轨支撑座(后 Y215 + 中 Y120 竖向长圆孔 18×6),layout ③b,2,件,铝 6061 3 mm,激光切割 + 攻丝,6.50,13.00,docs/layout-and-fixture.md §5.3.2 ③b;§9 A1b,每件 14.6 g≈¥4.1 + 切割/攻丝/长圆孔 ¥2.4【估】;竖向长圆孔 18×6(12×6 只给 ±3 mm)⇒ 横杆高度 ±5 mm 可调的唯一手段(40~50 mm 整档)
+007,自制件,电机板(X0..70 Y215..225 电机法兰孔 + 轴承座孔),layout ⑲,1,件,铝 6061 3 mm,激光切割 + 攻丝 + 压平,11.00,11.00,docs/layout-and-fixture.md §5.3.2 ⑲,28 g≈¥7.8 + 切割/攻丝/压平 ¥3.2【估】;必须压平 否则电机法兰与板不共面 0.3 mm
+008,自制件,滑架/横杆(带 2×MGN12H 安装面 + 压指 M8×1 螺纹座),layout ⑩,1,件,PA-CF,3D打印 + 热熔螺母,3.50,3.50,docs/layout-and-fixture.md §5.3.2 ⑩;catalog/parts-mechanics.json#material-pa-cf-filament,PA-CF 13 g≈¥2.3 + 打印工时 0.3 h≈¥0.4 + M8 嵌件【估】;打印方向长边沿 X 平放(见 §3.1)
+009,自制件,压指本体(12×12 截面 I≥1500 mm⁴ 长 40/45/50 三档),layout ⑪,3,件,PA-CF,3D打印 + 热熔黄铜螺母,1.50,4.50,docs/layout-and-fixture.md §5.3.2 ⑪;§7.2,每件 7 g≈¥1.26 + 工时 0.15 h【估】;口径按 §5.1 D13 的 40/45/50(§5.3.2 写 30/35/40 冲突 见 manufacturing-plan §10 Q4)
+010,自制件,侧向弹性座滑柱(孔 Ø8.10 行程 2 mm 硬限位台阶),layout ⑫,1,件,PETG 或 POM,3D打印,1.00,1.00,docs/layout-and-fixture.md §5.3.2 ⑫;§8.2,8 g≈¥0.6 + 工时 0.2 h【估】;k=4 N/mm 侧向簧压在此座上 行程上限 2 mm ⇒ 机械封顶 9.5 N
+011,自制件,抬起凸轮(停放让位 抬起 1.5 mm 斜坡 3 mm),layout ⑭,1,件,PA-CF,3D打印,1.00,1.00,docs/layout-and-fixture.md §5.3.2 ⑭;§8.3,4 g≈¥0.7 + 工时【估】;斜坡面必须去毛刺否则停放时刮波形面
+012,自制件,限动块(压缩上限 0.8/1.2/2.0 mm 三档 ⇒ 4.7/6.3/9.5 N),layout ⑫b,3,件,PA-CF,3D打印,1.20,3.60,docs/force-and-tolerance-budget.md §8.2;§9.2,每件 2 g≈¥0.36 + 工时【估】;机械档与电气档串联取小
+013,自制件,同步带张紧座(带滚轮轴座),layout ⑳,1,件,PA-CF,3D打印 + 热熔螺母,1.50,1.50,docs/layout-and-fixture.md §5.3.2(新增件 说明见 manufacturing-plan §2),6 g≈¥1.1 + 工时【估】;张紧量 3~5 N(手指能压下 3~5 mm)
+014,自制件,电路仓盒 + 铝盖(X5..45 Y250..295 Z5..45),layout 电路仓,1,件,PA-CF + 铝 2 mm 盖,3D打印 + 激光切割,6.50,6.50,docs/layout-and-fixture.md §5.3.2 电路仓,PA-CF 25 g≈¥4.5 + 工时 0.6 h + 铝盖【估】;仓内须留 10 mm 散热间隙
+015,自制件,实体按钮面板(立柱左侧面 X=0 外侧 Z=40),layout ⑱b,1,件,铝 6061 2 mm,激光切割 + 倒角,1.50,1.50,docs/layout-and-fixture.md §5.3.2 ⑱b;§10,按钮安装孔按开关实测外径开孔;面板不得与漆面硬碰
+016,自制件,装配治具与间隙检查样板(摊销),工装,1,套,亚克力 3 mm + PETG,激光切割 + 打印,3.00,3.00,docs/layout-and-fixture.md §11.1;catalog/parts-mechanics.json#material-acrylic-3mm,亚克力只做治具/样板不做受力件【估】¥3/台摊销;含等高对刀样板与波形仿形样板
+017,标准件,NEMA 17 混合式步进电机 42×38 mm 1.8° 1.7 A/相 保持 0.363 N·m,Pololu #2267 / 国产 NEMA17 42×38 同规,1,台,— ,— ,57.50,57.50,catalog/parts-motors.json#pololu-stepper-nema17-42x38,价格取 catalog price_cny_range 35-80(国产)区间中值推算【估】;Pololu 官网版 ¥249;轴 Ø5 mm 与 16T 带轮孔 5 配
+018,标准件,HTD-5M 同步带轮 16T(孔 5 mm 分度圆 Ø25.46 r_p=12.73),通用件(HTD-5M 16T 孔 5),2,个,铝合金,机加工,9.00,18.00,catalog/parts-mechanics.json#pulley-htd5m-40t(同系列价);docs/drive-and-transmission.md §4.1,★目录缺 16T 条目 按同系列 HTD-5M 20T(¥9)同价估列【估】;选 16T 的理由见 notes:力窗口要求 r_p∈[10.62 13.76] mm ⇒ GT2-40T 或 HTD-5M-16T;目录里的 HTD-5M 40T(r_p=31.83)会让 K 掉到 3.05 N/A 出力不足
+019,标准件,HTD-5M 同步带 5 mm 宽 钢芯 600 mm 一段,通用件(HTD-5M 钢芯 5 mm),1,段,钢芯橡胶,成品件,18.00,18.00,catalog/parts-mechanics.json#belt-htd5m-5mm-steel-core,catalog 标 ¥18/按 1 m 估;按 600 mm 段约 ¥12【估】;跨距 200 mm ⇒ 环长 ≈480 mm;★必须钢芯(玻纤芯伸长 0.238 mm 超 0.05 mm 重复性预算)
+020,标准件,微型直线导轨 MGN12H 300 mm 段(轨宽 12 高 8),上银 HIWIN MGN12H,1,段,合金钢,成品件,54.00,54.00,catalog/parts-mechanics.json#rail-mgn12h,catalog unit_price_cny=18 是 100 mm 段推算价;需 ≥240 mm(200 跨距+27 行程+两端余量)按 300 mm 段线性折算 ¥54【估】
+021,标准件,微型直线导轨滑块 MGN12H(27×32.5 C=500 N),上银 HIWIN MGN12H,2,个,合金钢,成品件,28.00,56.00,catalog/parts-mechanics.json#block-mgn12h,侧向跳动 0.005~0.02 mm;装在滑架(008)上
+022,标准件,深沟球轴承 608ZZ(8×22×7 惰轮),通用件(国产 608ZZ),1,个,轴承钢,成品件,0.80,0.80,catalog/parts-mechanics.json#bearing-608zz,用作同步带张紧惰轮;兼作电机轴后支撑
+023,标准件,压缩弹簧 线径1.1 中径8 有效圈7(k≈4.05 N/mm),通用件(碳素弹簧钢丝),1,个,弹簧钢丝 SWOCH/65Mn,成品件,1.80,1.80,catalog/parts-mechanics.json#spring-comp-d1.1-d8-n7,侧向限动簧:预压 1.5 N + 4.05 N/mm×2 mm = 机械封顶 9.5 N;刚度为公式推算 必须实测标定
+024,标准件,拉簧 线径0.5 中径4 自由长15(k≈0.4 N/mm),通用件(国产拉簧),1,个,弹簧钢丝,成品件,2.00,2.00,catalog/parts-mechanics.json#spring-ext-light,压指竖直跟随拉簧;常态把压指拉向波形面 预压 0.5~0.8 N;驱动稿 §6.1 指定件
+025,标准件,硅胶减震垫片 30×20×3 mm(邵氏 50A),通用件(裁切型硅胶垫),1,片,硅胶 A50,裁切,3.00,3.00,catalog/parts-mechanics.json#silicone-cushion-30x20x3,裁成 2 块 Ø14×3 作 P1/P2 夹持胶垫(每块 150 mm²);压强 = 6 N/150 mm² = 0.04 MPa
+026,标准件,自粘硅胶减震脚 6×6×3 mm(邵氏 50A),通用件(Kegi 风格硅胶脚),2,个,硅胶 A50,成品件,0.60,1.20,catalog/parts-mechanics.json#silicone-bumper-6x6x3,①作压指硅胶接触垫(裁至 Ø8 面积 50 mm²)②作左缘挂扣隔漆垫;★绝不允许上油
+027,标准件,PU 泡棉片 Poron 4701-30 厚 2 mm 300×300,Rogers / 国产 PORON 等效,1,片,PU 泡棉,裁切,14.00,14.00,catalog/parts-mechanics.json#pu-foam-poron-4701-30,裁 20×10 作后缘钩(P3)垫;余料留用;不用在主承力路径
+028,标准件,毛毡垫 1 mm(300×200),通用件(工业毛毡),1,片,羊毛毡,裁切,5.00,5.00,catalog/parts-mechanics.json#felt-pad,底座下贴 1 mm 毛毡吸振;与硅胶垫串联
+029,标准件,3M VHB 4905 双面胶带 厚 1 mm 宽 12 长 300,3M VHB 4905,1,卷,压敏胶,成品件,9.00,9.00,catalog/parts-mechanics.json#adhesive-3m-vhb-4905,胶垫粘贴用;★禁用 3M 300LPE(残胶);撕除应无痕
+030,标准件,乐泰 243 螺纹锁固剂 20 ml(中强度可拆),Loctite 243,1,支,— ,— ,18.00,18.00,catalog/parts-mechanics.json#adhesive-loctite-243,所有调好的螺钉上 243 并划线;★不得沾到硅胶垫(会脱粘)
+031,标准件,锂基润滑脂(导轨/轴承/齿面),通用件(美孚 EP2 / 国产锂基脂),1,罐,— ,— ,12.00,12.00,catalog/parts-mechanics.json#consumable-lubricant-grease,只涂导轨/轴承/齿面;硅胶垫与 VHB 处禁止上油
+032,标准件,十字盘头螺钉 M3×10(304 不锈钢 A2-70),通用件(ISO 标准件),12,个,304 不锈钢,成品件,0.15,1.80,catalog/parts-mechanics.json#screw-m3x10,靠机器一侧必须用不锈钢避免锈迹染漆
+033,标准件,十字盘头螺钉 M2×6(304 不锈钢),通用件(ISO 标准件),8,个,304 不锈钢,成品件,0.12,0.96,catalog/parts-mechanics.json#screw-m2x6,电路仓盖/小件固定
+034,标准件,内六角圆柱头螺钉 M4×12(304 不锈钢),通用件(ISO 标准件),6,个,304 不锈钢,成品件,0.20,1.20,catalog/parts-mechanics.json#screw-m4x12,电机座/限位块/支撑座固定
+035,标准件,M3 热熔铜螺母(黄铜 长 4 外径 4.0),通用件(国产 M3 热熔螺母),16,个,黄铜,成品件,0.60,9.60,catalog/parts-mechanics.json#heatset-insert-m3,打印件的可拆连接;压入深度 = 螺母长 80~100%
+036,标准件,M3 螺母 + 平垫 + 弹簧垫套装,通用件(ISO 标准件),1,包,304 不锈钢,成品件,3.00,3.00,catalog/parts-mechanics.json#fastener 类;docs/layout-and-fixture.md §5.3.1,价格与数量按目录同级件行情估列【估】;螺母/平垫各 12 只 弹垫 6 只
+037,标准件,M4 螺母 + 平垫 套装,通用件(ISO 标准件),1,套,304 不锈钢,成品件,1.20,1.20,catalog/parts-mechanics.json#fastener 类,数量按目录同级件行情估列【估】;螺母/平垫各 6 只
+038,标准件,12 mm 金属按钮(自复位)+ 3 mm 硅胶防水罩,通用件(12 mm 金属自复位按钮),1,套,金属 + 硅胶,成品件,8.00,8.00,docs/layout-and-fixture.md §5.3.1 ⑱,装在立柱左侧面;短按=拨一档 长按 2 s=回中位;★必须机械自复位不锁存
+039,标准件,拨码开关(物理总闸 直接串驱动使能回路),通用件(微型拨码开关),1,个,塑料 + 金属,成品件,1.00,1.00,docs/electrical-and-control.md §7.4;§7b.2,★硬件回路切断 nSLEEP/EN MCU 绕不过去;价格估列【估】
+040,电气件,ESP32-C3-MINI-1 无线模组(BLE 5.0 + Wi-Fi),Espressif ESP32-C3-MINI-1,1,片,— ,SMD 贴片,14.00,14.00,catalog/parts-electronics.json#esp32-c3-mini-1,必须禁 Wi-Fi 并把射频功率降到 0 dBm;天线区四周禁铺铜 ≥5 mm
+041,电气件,TMC2209 静音步进驱动 breakout(可 UART 读回电流),Adafruit Product ID 6121,1,块,PCB,成品模块,64.00,64.00,catalog/parts-electronics.json#tmc2209-breakout-adafruit-6121,StealthChop 静音;★三档力靠 UART 改电流;量产可换 TMC2209 芯片自画板(¥18 芯片 + ¥12 PCB)⇒ 100 台时省 ¥46/台
+042,电气件,0.1 Ω 1% 合金分流电阻 2512 1 W,通用件(WSL2512R0100FEA 类),1,个,合金,2512 贴片,0.15,0.15,catalog/parts-electronics.json#shunt-resistor-0r1-1pct,必须四端 Kelvin 接法;0.1 Ω×0.3 A²=9 mW 可忽略
+043,电气件,INA181A1 电流检测放大器 20 V/V(SOT-23-5),TI INA181A1IDBVR,1,个,— ,SOT-23-5,1.80,1.80,catalog/parts-electronics.json#ina181a1-opamp,0.1 Ω 分流 → 2 V/A;重档 0.218 A 输出 0.44 V 落在 ESP32-C3 ATTEN0(750 mV)内;★不能用 A2(50×)
+044,电气件,MLCC 陶瓷电容 100 nF / 50 V X7R 0805,通用件(0805 X7R 104K 50 V),6,个,陶瓷,0805 贴片,0.06,0.36,catalog/parts-electronics.json#mlcc-100nf-50v-x7r,三处必用:电机两端子共轭/各 IC 去耦/MCU 3.3 V;★电机端跨接电容建议 ≥100 V 型号
+045,电气件,电解电容 470 µF / 25 V 低 ESR + 1 µF 陶瓷,通用件(直插铝电解),1,只,铝电解,直插,0.90,0.90,catalog/parts-electronics.json#electrolytic-470uf-25v,电机轨储能 防换向时母线跌落触发欠压误保护;必须并 0.1 µF + 1 µF 陶瓷
+046,电气件,49E 霍尔开关(TO-92 单极常闭)+ Φ3-4 钕磁铁,通用件(A3144/49E),2,套,— ,TO-92 + 磁铁,1.60,3.20,catalog/parts-electronics.json#hall-switch-49e,装在滑架两端做端点检测;输出开集 必须加 10 kΩ 上拉 + RC 低通
+047,电气件,光耦读数组件(GL5528 + PC817 + 10 kΩ 分压),通用件(光敏电阻 + 光耦),1,套,— ,成品件,1.60,1.60,catalog/parts-electronics.json#photocoupler-indicator-sense,"读咖啡机指示灯验证""真的拨对了"";需遮光罩"
+048,电气件,9 V / 2 A 开关电源适配器(CCC 认证 5.5×2.1 mm),通用件(明纬/创联等),1,个,— ,成品件,15.00,15.00,catalog/parts-electronics.json#adapter-9v-2a,★必须 CCC 认证;确认空载不超过 10.8 V(DRV8833 上限);默认外接适配器不配电池(免电池认证)
+049,电气件,MP1584 可调降压模块(9 V→3.3 V),MP1584EN 模块,1,块,PCB,成品模块,4.00,4.00,catalog/parts-electronics.json#mp1584-buck-module,★输出必须实测校准到 3.3 V ±2%;★不要用 AMS1117(效率 37% 静态 5 mA)
+050,电气件,SS54 肖特基二极管(SMA 5 A/40 V),通用件(SS54),2,个,硅,DO-214AC,0.20,0.40,catalog/parts-electronics.json#ss54-schottky,输入防反接 + 电机端续流
+051,电气件,共模扼流圈 100 µH / 600 Ω@100 MHz(TDK ACT45B-101),TDK ACT45B-101-2P,1,个,磁粉芯,0805 贴片,1.20,1.20,catalog/parts-electronics.json#common-mode-choke-act45b-101,★电机两根线必须一起穿过同一颗;只穿一根无效
+052,电气件,铁氧体磁珠 BLM21PG221SN1D(220 Ω@100 MHz),Murata BLM21PG221SN1D,3,个,铁氧体,0805 贴片,0.20,0.60,catalog/parts-electronics.json#ferrite-bead-blm21pg221,3 只:电机轨 1 + 3.3 V 分叉 2(3V3A 给 ADC/霍尔 3V3B 给 MCU)
+053,电气件,安规 Y 电容 10 nF / 1 kV,通用件(X2/Y 安规电容),2,个,安规电容,贴片,0.80,1.60,catalog/parts-electronics.json#cap-y-10nf-1kv,电机端子对虚拟地各并一个;无 PE 时接信号地不接真地
+054,电气件,TVS 二极管 SMAJ5.0A,通用件(SMAJ5.0A),1,个,硅,DO-214AC,0.30,0.30,catalog/parts-electronics.json#tvs-smaj-5v,9 V 输入端过压保护(用户换错适配器/热插拔浪涌)
+055,电气件,接线端子 5.08 mm 2P(KF301-2P),通用件(KF301-2P),2,个,塑料+镀锌,螺钉压接,0.40,0.80,catalog/parts-electronics.json#terminal-block-5mm-2p,电机输出与 9 V 输入
+056,电气件,JST-PH 2.0 mm 4P 连接器 + 对插线,JST PH-4P,1,套,塑料,压接,0.80,0.80,catalog/parts-electronics.json#connector-jst-ph-4p,电机电源与逻辑分两根线走
+057,电气件,2.54 mm 排针(1×6),通用件(2.54 排针切条),1,条,黄铜+塑,成品件,0.15,0.15,catalog/parts-electronics.json#header-2p54,模组转接/调试用
+058,电气件,主控 PCB(自画 2 层 沉铜 含丝印与 JST/端子),自画(立创/嘉立创 打样),1,块,FR-4,2 层沉金/沉铜 板,12.00,12.00,docs/electrical-and-control.md §1 §2;§7.2,★推算价【估】:小批量 2 层板 ¥8~20;100 台可按 ¥8/片 下单
+059,线材耗材,电机引线 24 AWG(双绞 0.2 mm²),通用件(硅胶线 双绞),1,m,硅胶绝缘,成品线,2.00,2.00,catalog/parts-electronics.json#wire-motor-24awg,★双绞且尽量短(<15 cm);换向尖峰辐射与线长环路面积成正比
+060,线材耗材,硅胶软线 26 AWG(0.13 mm² 信号用),通用件(多色硅胶线),1,m,硅胶绝缘,成品线,1.20,1.20,catalog/parts-electronics.json#wire-silicone-26awg,信号线用它;耐热 180 ℃
+061,线材耗材,硅胶管 内径 4 / 外径 6 mm,通用件(硅胶套管),1,m,硅胶,成品件,0.40,0.40,catalog/parts-electronics.json#silicone-tube-4x2,套在可能磨到漆面/塑料的部位;也可当弹性衬套
+062,线材耗材,热缩管 + 焊锡 + 助焊剂,通用件,1,套,— ,— ,2.00,2.00,catalog/parts-electronics.json#wire 类;docs/electrical-and-control.md §1,★价格估列【估】;焊点须过拉力检查(>2 N 不脱)
+TOTAL,合计,总 BOM 成本(推荐中档方案:HTD-5M 同步带 + NEMA17 步进 + MGN12H 导轨),— ,1,台,— ,— ,512.12,512.12,docs/bom.csv;docs/layout-and-fixture.md §5.3.1;docs/drive-and-transmission.md §8.2,自制件 86.60(打印 21.60 + 铝件 62.00 + 治具 3.00)+ 标准件 297.06 + 电气件 122.86 + 线材耗材 5.60;不含人工/工装/测试工时/认证;低档 ¥327.88 高档 ¥804.62 见 manufacturing-plan.md §8

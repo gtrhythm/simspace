@@ -1,0 +1,17 @@
+{
+ "_note": "D:同一只 N20 直流电机 + T8 丝杠 —— 检验限流电流能不能低到把力压进窗口",
+ "mech@member:drive": "screw",
+ "motor_kind@member:drive": "dc",
+ "gear_ratio@member:drive": 30.0,
+ "lead@member:drive": 0.008,
+ "tau_stall_out@member:drive": 0.55,
+ "rpm_free@member:drive": 200.0,
+ "stroke@member:drive": 0.03,
+ "spring_k@member:drive": 4000.0,
+ "preload@member:drive": 1.5,
+ "spring_travel_max@member:drive": 0.002,
+ "park_lift@member:drive": 0.001,
+ "i_stall@member:drive": 1.2,
+ "i_free@member:drive": 0.12,
+ "cmd_target@member:drive": 1.0
+}

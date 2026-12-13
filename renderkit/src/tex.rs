@@ -137,6 +137,16 @@ pub struct Material {
     /// ★ **基色取哪儿**:`material`(材质的本色)/ `part`(装配件的漆色)。
     ///   ★ 喷漆件看的是**漆**(装配件的颜色),裸金属看的是**材质本色**。
     pub color_source: String,
+    /// ★ **自发光辐亮度**(材质 DSL 的 `base.emissive` 段;G2)—— 缺省 = 不发光(旧行为)。
+    ///
+    /// ★ 这是"**把件变成真实面光源**"的入口:材质声明自发光 ⇒ 该件的三角面在路径追踪里
+    ///   **发光**(辐亮度 = 这里给的值)⇒ 面积光可以**显式采样 + MIS 加权**(不再是
+    ///   "方向光的角直径"近似)。规格见 `docs/design/material-dsl-spec.md` §6.1。
+    pub emission: Option<[f64; 3]>,
+    /// ★ **G4 的材质族参数**(透射 / 清漆 / 各向异性 / SSS / 体积吸收)。
+    ///   缺省 = **全部关** ⇒ 旧行为**逐字节不变**。
+    ///   规格见 `docs/design/material-dsl-spec.md` §6.2c。
+    pub fx: crate::shade::MaterialFx,
 }
 
 /// **细节层**的声明(来自材质 DSL 的 `residual` 段)。
@@ -214,6 +224,8 @@ pub fn build_mips(texture: &DetailTexture) -> Vec<MipLevel> {
     let mut roughness: Option<Vec<u8>> = texture.roughness.clone();
     let mut metallic: Option<Vec<u8>> = texture.metallic.clone();
     let mut normal: Option<Vec<[u8; 3]>> = texture.normal.clone();
+    // ★ **height 通道**(G3):专用高度图 ⇒ 也进 mip 塔(否则远处的位移会闪)。
+    let mut height_map: Option<Vec<u8>> = texture.height_map.clone();
     while width > 1 || height > 1 {
         let new_width = (width / 2).max(1);
         let new_height = (height / 2).max(1);
@@ -221,6 +233,7 @@ pub fn build_mips(texture: &DetailTexture) -> Vec<MipLevel> {
         let rough_grid = roughness.clone();
         let metallic_grid = metallic.clone();
         let normal_grid = normal.clone();
+        let height_grid = height_map.clone();
         let mut next_roughness: Option<Vec<u8>> = rough_grid
             .as_ref()
             .map(|grid| Vec::with_capacity(new_width * new_height));
@@ -229,6 +242,8 @@ pub fn build_mips(texture: &DetailTexture) -> Vec<MipLevel> {
             .map(|grid| Vec::with_capacity(new_width * new_height));
         let mut next_normal: Option<Vec<[u8; 3]>> =
             normal_grid.as_ref().map(|grid| Vec::with_capacity(new_width * new_height));
+        let mut next_height: Option<Vec<u8>> =
+            height_grid.as_ref().map(|grid| Vec::with_capacity(new_width * new_height));
         for y in 0..new_height {
             for x in 0..new_width {
                 let x0 = (x * 2).min(width - 1);
@@ -272,6 +287,13 @@ pub fn build_mips(texture: &DetailTexture) -> Vec<MipLevel> {
                     }
                     next_normal.as_mut().unwrap().push(pixel);
                 }
+                if let Some(grid) = &height_grid {
+                    let sum = grid[y0 * width + x0] as u32
+                        + grid[y0 * width + x1] as u32
+                        + grid[y1 * width + x0] as u32
+                        + grid[y1 * width + x1] as u32;
+                    next_height.as_mut().unwrap().push(((sum + 2) / 4) as u8);
+                }
             }
         }
         width = new_width;
@@ -280,6 +302,7 @@ pub fn build_mips(texture: &DetailTexture) -> Vec<MipLevel> {
         roughness = next_roughness;
         metallic = next_metallic;
         normal = next_normal;
+        height_map = next_height;
         levels.push(MipLevel {
             width,
             height,
@@ -287,6 +310,7 @@ pub fn build_mips(texture: &DetailTexture) -> Vec<MipLevel> {
             roughness: roughness.clone(),
             metallic: metallic.clone(),
             normal: normal.clone(),
+            height_map: height_map.clone(),
         });
     }
     levels
@@ -312,6 +336,11 @@ pub struct DetailTexture {
     pub metallic: Option<Vec<u8>>,
     /// 可选:切空间法线图(0…255 ⇒ -1…1)。
     pub normal: Option<Vec<[u8; 3]>>,
+    /// ★ **可选:高度图**(G3 · 专用高度通道;0…255;**128 = 中性 = 零位移**)。
+    ///
+    /// ★ 这是"**真位移**"的入口:位移不再拿 albedo 的亮度当代理。
+    ///   老贴图**没有**这个通道 ⇒ 读取端回落成旧的亮度代理(缺省即不变)。
+    pub height_map: Option<Vec<u8>>,
     /// ★ **mip 金字塔**(第 0 层 = 本体;后面每层减半)⇒ 远处不再"沙沙响"。
     pub levels: Vec<MipLevel>,
 }
@@ -331,6 +360,107 @@ pub struct MipLevel {
     pub metallic: Option<Vec<u8>>,
     /// 可选:法线。
     pub normal: Option<Vec<[u8; 3]>>,
+    /// ★ 可选:高度图(G3;128 = 中性 = 零位移)。
+    pub height_map: Option<Vec<u8>>,
+}
+
+// ===========================================================================
+// ★ G3:各向异性过滤 —— 足迹(footprint)与多抽样
+// ===========================================================================
+
+/// ★ **像素足迹**(G3)—— 一个像素在贴图上覆盖的**椭圆**(用长轴/短轴描述)。
+///
+/// ★ **怎么来的**:屏幕空间的 UV 导数(`du/dx, dv/dx, du/dy, dv/dy`,单位 = UV/像素)
+///   ⇒ 换算到**纹素空间**(u 方向乘宽、v 方向乘高)⇒ 得到两个像素步向量 `A`(屏幕 x 方向)
+///   与 `B`(屏幕 y 方向)⇒ 足迹 = 它们张成的平行四边形。
+///   它的两个**奇异值**就是足迹的**长轴**与**短轴**(纹素)——
+///   `AᵀA = [[P,R],[R,Q]]` 的两个特征值 λ₁ ≥ λ₂ ⇒ 长轴 = √λ₁ · 短轴 = √λ₂。
+///
+/// ★ **为什么用"解析导数"而不是"邻像素差分"**:
+///   邻像素差分要跨像素取值 ⇒ 在**分带并行**下会跨带 ⇒ 线程数会改结果。
+///   解析导数**只依赖本三角面** ⇒ 同一个像素无论谁算都一样 ⇒ **线程数不改结果**。
+#[derive(Clone, Copy, Debug)]
+pub struct Footprint {
+    /// 长轴长度(纹素)。
+    pub major: f64,
+    /// 短轴长度(纹素)。
+    pub minor: f64,
+    /// 长轴方向(纹素空间;x = U 方向、y = V 方向;单位向量)。
+    pub direction: [f64; 2],
+}
+
+impl Footprint {
+    /// ★ 由**屏幕空间 UV 导数**与贴图尺寸算出足迹(纹素空间)。
+    ///
+    /// * `dudx/dvdx` = 屏幕 x 方向走一个像素时 UV 的变化;
+    /// * `dudy/dvdy` = 屏幕 y 方向走一个像素时 UV 的变化。
+    pub fn from_derivatives(
+        dudx: f64,
+        dvdx: f64,
+        dudy: f64,
+        dvdy: f64,
+        width: usize,
+        height: usize,
+    ) -> Footprint {
+        // 屏幕一个像素步在**纹素空间**里的位移。
+        let ax = dudx * width as f64;
+        let ay = dvdx * height as f64;
+        let bx = dudy * width as f64;
+        let by = dvdy * height as f64;
+        // AᵀA 的三个独立元素。
+        let p = ax * ax + ay * ay;
+        let q = bx * bx + by * by;
+        let r = ax * bx + ay * by;
+        let half = (p + q) * 0.5;
+        let diff = (p - q) * 0.5;
+        let root = (diff * diff + r * r).sqrt();
+        let lambda1 = (half + root).max(0.0);
+        let lambda2 = (half - root).max(0.0);
+        let major = lambda1.sqrt();
+        let minor = lambda2.sqrt();
+        // 长轴方向 = AᵀA 对 λ₁ 的特征向量:(R, λ₁ − P)(R ≈ 0 时退化 ⇒ 取坐标轴)。
+        let direction = if r.abs() > 1.0e-12 {
+            let vx = r;
+            let vy = lambda1 - p;
+            let length = (vx * vx + vy * vy).sqrt();
+            if length > 1.0e-12 {
+                [vx / length, vy / length]
+            } else {
+                [1.0, 0.0]
+            }
+        } else if p >= q {
+            [1.0, 0.0]
+        } else {
+            [0.0, 1.0]
+        };
+        Footprint {
+            major,
+            minor,
+            direction,
+        }
+    }
+
+    /// ★ **各向异性比**(长轴 / 短轴;1 = 各向同性)。
+    pub fn ratio(&self) -> f64 {
+        if self.minor > 1.0e-12 {
+            self.major / self.minor
+        } else {
+            f64::INFINITY
+        }
+    }
+}
+
+/// ★ **一次采样出来的四个通道**(albedo / roughness / metallic / normal)。
+#[derive(Clone, Debug)]
+pub struct DetailSample {
+    /// 基色(0…1)。
+    pub albedo: [f64; 3],
+    /// 粗糙度(0…1;没有粗糙度图 ⇒ None)。
+    pub roughness: Option<f64>,
+    /// 金属度(0…1;没有金属度图 ⇒ None)。
+    pub metallic: Option<f64>,
+    /// 切空间法线;没有法线图 ⇒ None。
+    pub normal: Option<[f64; 3]>,
 }
 
 impl DetailTexture {
@@ -353,6 +483,7 @@ impl DetailTexture {
             roughness: None,
             metallic: None,
             normal: None,
+            height_map: None,
             levels: Vec::new(),
         })
     }
@@ -406,6 +537,30 @@ impl DetailTexture {
         self.metallic = metallic;
         self.levels = build_mips(&self);
         Ok(self)
+    }
+
+    /// ★ **挂上高度图**(G3 · 专用 height 通道;128 = 中性 = 零位移)。
+    ///
+    /// ★ 独立的挂载口(不动 `with_channels` 的签名)⇒ 旧调用方零改动;
+    ///   老贴图**没有**这个通道 ⇒ 位移回落成旧的"albedo 亮度代理"(缺省即不变)。
+    pub fn with_height(mut self, height: Option<Vec<u8>>) -> Result<DetailTexture, String> {
+        if let Some(grid) = &height {
+            if grid.len() != self.width * self.height {
+                return Err(format!(
+                    "高度图长度 {} ≠ 宽 × 高 = {}",
+                    grid.len(),
+                    self.width * self.height
+                ));
+            }
+        }
+        self.height_map = height;
+        self.levels = build_mips(&self);
+        Ok(self)
+    }
+
+    /// ★ **有没有高度通道**(G3)—— 位移据此选"真高度"还是"亮度代理"。
+    pub fn has_height(&self) -> bool {
+        self.height_map.is_some()
     }
 
     /// 按 **LOD** 采样 albedo(0 = 最细层)。
@@ -473,9 +628,205 @@ impl DetailTexture {
         Some(out)
     }
 
+    /// 按 **LOD** 采样高度图(G3;0…1;**128 = 中性 = 零位移**;缺省图 ⇒ None)。
+    pub fn sample_level_height(&self, u: f64, v: f64, lod: usize) -> Option<f64> {
+        if self.levels.is_empty() || lod == 0 {
+            return self.sample_height(u, v);
+        }
+        let level = &self.levels[lod.min(self.levels.len() - 1)];
+        let grid = level.height_map.as_ref()?;
+        let (x0, y0, x1, y1, tx, ty) = bilinear_coords(grid.len(), level.width, level.height, u, v);
+        Some(
+            (grid[y0 * level.width + x0] as f64 * (1.0 - tx) * (1.0 - ty)
+                + grid[y0 * level.width + x1] as f64 * tx * (1.0 - ty)
+                + grid[y1 * level.width + x0] as f64 * (1.0 - tx) * ty
+                + grid[y1 * level.width + x1] as f64 * tx * ty)
+                / 255.0,
+        )
+    }
+
+    /// 采样**高度图**(G3;0…1;**128 = 中性 = 零位移**;缺省图 ⇒ None)。
+    pub fn sample_height(&self, u: f64, v: f64) -> Option<f64> {
+        let grid = self.height_map.as_ref()?;
+        let (x0, y0, x1, y1, tx, ty) = self.bilinear_coords(u, v);
+        let value = grid[y0 * self.width + x0] as f64 * (1.0 - tx) * (1.0 - ty)
+            + grid[y0 * self.width + x1] as f64 * tx * (1.0 - ty)
+            + grid[y1 * self.width + x0] as f64 * (1.0 - tx) * ty
+            + grid[y1 * self.width + x1] as f64 * tx * ty;
+        Some(value / 255.0)
+    }
+
     /// **mip 层数**(0 = 只有本体)。
     pub fn max_lod(&self) -> usize {
         self.levels.len()
+    }
+
+    /// ★ **某一 LOD 的数据**(LOD 0 = 本体;LOD n = `levels[n-1]`)。
+    fn level_data(&self, lod: usize) -> (&[[u8; 3]], usize, usize) {
+        if lod == 0 || self.levels.is_empty() {
+            (&self.data, self.width, self.height)
+        } else {
+            let level = &self.levels[(lod - 1).min(self.levels.len() - 1)];
+            (&level.data, level.width, level.height)
+        }
+    }
+
+    /// ★ **某一 LOD 的粗糙度图**。
+    fn level_roughness(&self, lod: usize) -> Option<&Vec<u8>> {
+        if lod == 0 || self.levels.is_empty() {
+            self.roughness.as_ref()
+        } else {
+            let level = &self.levels[(lod - 1).min(self.levels.len() - 1)];
+            level.roughness.as_ref()
+        }
+    }
+
+    /// ★ **某一 LOD 的金属度图**。
+    fn level_metallic(&self, lod: usize) -> Option<&Vec<u8>> {
+        if lod == 0 || self.levels.is_empty() {
+            self.metallic.as_ref()
+        } else {
+            let level = &self.levels[(lod - 1).min(self.levels.len() - 1)];
+            level.metallic.as_ref()
+        }
+    }
+
+    /// ★ **某一 LOD 的法线图**。
+    fn level_normal(&self, lod: usize) -> Option<&Vec<[u8; 3]>> {
+        if lod == 0 || self.levels.is_empty() {
+            self.normal.as_ref()
+        } else {
+            let level = &self.levels[(lod - 1).min(self.levels.len() - 1)];
+            level.normal.as_ref()
+        }
+    }
+
+    /// ★ **某一 LOD 的高度图**(G3)。
+    fn level_height(&self, lod: usize) -> Option<&Vec<u8>> {
+        if lod == 0 || self.levels.is_empty() {
+            self.height_map.as_ref()
+        } else {
+            let level = &self.levels[(lod - 1).min(self.levels.len() - 1)];
+            level.height_map.as_ref()
+        }
+    }
+
+    /// ★ **单次采样(全部通道)**(给定 LOD;双线性)。
+    pub fn sample_channels_at(&self, u: f64, v: f64, lod: usize) -> DetailSample {
+        let (data, width, height) = self.level_data(lod);
+        let albedo = bilinear_rgb(data, width, height, u, v);
+        let roughness = self.level_roughness(lod).map(|grid| {
+            let (x0, y0, x1, y1, tx, ty) = bilinear_coords(grid.len(), width, height, u, v);
+            (grid[y0 * width + x0] as f64 * (1.0 - tx) * (1.0 - ty)
+                + grid[y0 * width + x1] as f64 * tx * (1.0 - ty)
+                + grid[y1 * width + x0] as f64 * (1.0 - tx) * ty
+                + grid[y1 * width + x1] as f64 * tx * ty)
+                / 255.0
+        });
+        let metallic = self.level_metallic(lod).map(|grid| {
+            let (x0, y0, x1, y1, tx, ty) = bilinear_coords(grid.len(), width, height, u, v);
+            (grid[y0 * width + x0] as f64 * (1.0 - tx) * (1.0 - ty)
+                + grid[y0 * width + x1] as f64 * tx * (1.0 - ty)
+                + grid[y1 * width + x0] as f64 * (1.0 - tx) * ty
+                + grid[y1 * width + x1] as f64 * tx * ty)
+                / 255.0
+        });
+        let normal = self.level_normal(lod).map(|grid| {
+            let (x0, y0, x1, y1, tx, ty) = bilinear_coords(grid.len(), width, height, u, v);
+            let mut out = [0.0_f64; 3];
+            for channel in 0..3 {
+                let value = grid[y0 * width + x0][channel] as f64 * (1.0 - tx) * (1.0 - ty)
+                    + grid[y0 * width + x1][channel] as f64 * tx * (1.0 - ty)
+                    + grid[y1 * width + x0][channel] as f64 * (1.0 - tx) * ty
+                    + grid[y1 * width + x1][channel] as f64 * tx * ty;
+                out[channel] = value / 127.5 - 1.0;
+            }
+            out
+        });
+        DetailSample {
+            albedo,
+            roughness,
+            metallic,
+            normal,
+        }
+    }
+
+    /// ★ **按足迹采样**(G3 · 各向异性过滤)。
+    ///
+    /// * **各向同性**(`taps = 1`):LOD 由**长轴**决定 ⇒ 掠射角下宁可糊也不要闪
+    ///   (经典做法:各向同性滤波按足迹的**最大**跨度选 mip)。
+    /// * **各向异性**(`taps > 1`):LOD 由**短轴**决定(细的方向不欠采样)
+    ///   + 沿**长轴**均匀抽 `taps` 个点(抽点数 = 长短轴比,钳到 `taps`)
+    ///   ⇒ 长轴方向上的细节被**正确地平均掉**(不是随机采样 ⇒ 不闪)。
+    ///
+    /// ★ `taps = 1` ⇒ 单次双线性 ⇒ 与旧路径同口径。
+    /// ★ 全部是**逐像素独立**的浮点运算(顺序固定)⇒ 确定性 ⇒ 线程数不改结果。
+    pub fn sample_footprint(
+        &self,
+        u: f64,
+        v: f64,
+        footprint: &Footprint,
+        taps: usize,
+    ) -> DetailSample {
+        let max_lod = self.max_lod();
+        let span = if taps <= 1 {
+            footprint.major
+        } else {
+            footprint.minor
+        };
+        let lod = if span > 1.0 {
+            (span.log2().floor() as usize).min(max_lod)
+        } else {
+            0
+        };
+        let ratio = footprint.ratio();
+        let count = if taps <= 1 || !ratio.is_finite() {
+            1
+        } else {
+            (ratio.ceil() as usize).clamp(1, taps)
+        };
+        let mut acc_albedo = [0.0_f64; 3];
+        let mut acc_roughness: Option<f64> = None;
+        let mut acc_metallic: Option<f64> = None;
+        let mut acc_normal: Option<[f64; 3]> = None;
+        for index in 0..count {
+            let step = if count == 1 {
+                0.0
+            } else {
+                (index as f64 + 0.5) / count as f64 - 0.5
+            };
+            // 长轴上的偏移(纹素)⇒ 换回 UV。
+            let offset = step * footprint.major;
+            let du = footprint.direction[0] * offset / self.width as f64;
+            let dv = footprint.direction[1] * offset / self.height as f64;
+            let sample = self.sample_channels_at(u + du, v + dv, lod);
+            for channel in 0..3 {
+                acc_albedo[channel] += sample.albedo[channel];
+            }
+            if let Some(value) = sample.roughness {
+                acc_roughness = Some(acc_roughness.unwrap_or(0.0) + value);
+            }
+            if let Some(value) = sample.metallic {
+                acc_metallic = Some(acc_metallic.unwrap_or(0.0) + value);
+            }
+            if let Some(value) = sample.normal {
+                let slot = acc_normal.get_or_insert([0.0_f64; 3]);
+                for channel in 0..3 {
+                    slot[channel] += value[channel];
+                }
+            }
+        }
+        let scale = 1.0 / count as f64;
+        DetailSample {
+            albedo: [
+                acc_albedo[0] * scale,
+                acc_albedo[1] * scale,
+                acc_albedo[2] * scale,
+            ],
+            roughness: acc_roughness.map(|value| value * scale),
+            metallic: acc_metallic.map(|value| value * scale),
+            normal: acc_normal.map(|value| [value[0] * scale, value[1] * scale, value[2] * scale]),
+        }
     }
 
     /// 采样**粗糙度**(0…1;缺省图 ⇒ 返回 None)。
@@ -842,6 +1193,9 @@ fn selftest() -> i64 {
             note: String::new(),
         residual: None,
         color_source: "material".to_string(),
+        emission: None,
+        // ★ **G4 的材质族参数**:自检材质不带新特性(全关)。
+        fx: crate::shade::MaterialFx::default(),
     };
     // 棋盘格:同一格里同色,跨格换色(uv_scale = 1 ⇒ 一格 = 1 米)。
     let a = sample(&material, [0.1, 0.1, 0.0], [0.0, 0.0, 1.0]);
@@ -1035,6 +1389,76 @@ mod mip_tests {
             .unwrap()
             .with_metallic(Some(vec![0u8; 3]));
         assert!(bad.is_err(), "长度不匹配的金属度图必须报错");
+    }
+
+    /// ★ **height 通道**(G3):挂载 · 采样 · mip · 长度校验。
+    #[test]
+    fn height_channel_samples_and_mips() {
+        let width = 8usize;
+        let height = 8usize;
+        let data = vec![[128u8; 3]; width * height];
+        // 高度图 = 沿 v 的斜坡(第 y 行 = y×32)⇒ 可逐点核对。
+        let grid: Vec<u8> = (0..width * height)
+            .map(|i| ((i / width) * 32) as u8)
+            .collect();
+        let texture = DetailTexture::with_channels(width, height, data, None, None)
+            .unwrap()
+            .with_height(Some(grid.clone()))
+            .unwrap();
+        assert!(texture.has_height(), "挂了 height 通道就要认出来");
+        // 采样:v = 0 ⇒ 第 0 行(高度 0);v = 0.5 ⇒ 第 3/4 行之间(3.5×32/255)。
+        //   ★ 采样器按 mod 1 **环绕**(u/v 都绕)⇒ v = 1 与 v = 0 等价(不是 1)。
+        let low = texture.sample_height(0.5, 0.0).unwrap();
+        let mid = texture.sample_height(0.5, 0.5).unwrap();
+        assert!(low < 0.01, "v=0 处高度应接近 0,实际 {low}");
+        assert!(
+            (mid - 3.5 * 32.0 / 255.0).abs() < 0.01,
+            "v=0.5 处高度应 ≈ 3.5×32/255,实际 {mid}"
+        );
+        // mip:height 通道也进金字塔(否则远处的位移会闪)。
+        assert!(texture.levels[0].height_map.is_some(), "mip 层里也该有 height");
+        // 长度不对 ⇒ 明确报错。
+        let bad = DetailTexture::with_channels(width, height, vec![[128u8; 3]; width * height], None, None)
+            .unwrap()
+            .with_height(Some(vec![0u8; 3]));
+        assert!(bad.is_err(), "长度不匹配的 height 图必须报错");
+    }
+
+    /// ★ **足迹**(G3):长轴/短轴/方向 —— 用**已知的雅可比**核对。
+    #[test]
+    fn footprint_from_known_jacobian() {
+        // 屏幕一个像素在纹素空间里走 (2, 0) 与 (0, 1) ⇒ 长轴 2、短轴 1、方向 = U 轴。
+        let footprint = Footprint::from_derivatives(2.0 / 8.0, 0.0, 0.0, 1.0 / 8.0, 8, 8);
+        assert!((footprint.major - 2.0).abs() < 1.0e-9, "长轴应 = 2,实际 {}", footprint.major);
+        assert!((footprint.minor - 1.0).abs() < 1.0e-9, "短轴应 = 1,实际 {}", footprint.minor);
+        assert!((footprint.ratio() - 2.0).abs() < 1.0e-9);
+        assert!((footprint.direction[0].abs() - 1.0).abs() < 1.0e-9, "长轴方向应是 U 轴");
+        // 各向同性:长轴 = 短轴。
+        let iso = Footprint::from_derivatives(1.0 / 8.0, 0.0, 0.0, 1.0 / 8.0, 8, 8);
+        assert!((iso.major - 1.0).abs() < 1.0e-9);
+        assert!((iso.minor - 1.0).abs() < 1.0e-9);
+    }
+
+    /// ★ **各向异性抽样**:多抽样点沿长轴铺开 ⇒ 结果落在两个端点之间(不是随机)。
+    #[test]
+    fn anisotropic_taps_average_along_major_axis() {
+        let width = 16usize;
+        let height = 16usize;
+        // 一张"横向渐变"的图(沿 u 线性)⇒ 沿长轴抽样会得到平均值。
+        let data: Vec<[u8; 3]> = (0..width * height)
+            .map(|i| [(i % width) as u8 * 16, 128, 128])
+            .collect();
+        let texture = DetailTexture::with_channels(width, height, data, None, None).unwrap();
+        // 足迹:长轴沿 u(16 纹素)、短轴 1 纹素。
+        let footprint = Footprint::from_derivatives(1.0, 0.0, 0.0, 1.0 / 16.0, width, height);
+        let aniso = texture.sample_footprint(0.5, 0.5, &footprint, 8);
+        let bilinear = texture.sample_footprint(0.5, 0.5, &footprint, 1);
+        // 各向异性版本的 R 通道应低于单次采样(沿长轴平均掉了细节)但不为零。
+        assert!(
+            aniso.albedo[0] < bilinear.albedo[0] + 1.0e-9,
+            "各向异性抽样应沿长轴平均(不是单点)"
+        );
+        assert!(aniso.albedo[0] >= 0.0);
     }
 }
 

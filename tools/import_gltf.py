@@ -146,7 +146,7 @@ def normalize(vector):
 
 
 def collect_meshes(gltf, buffers):
-    """遍历节点树 ⇒ 把每个 primitive 烘成 (顶点, 法线, 三角面, 材质色)。"""
+    """遍历节点树 ⇒ 把每个 primitive 烘成 (顶点, 法线, 三角面, 材质色, UV)。"""
     out = []
     scene = gltf.get("scenes", [{}])[gltf.get("scene", 0)]
     nodes = gltf.get("nodes", [])
@@ -164,6 +164,10 @@ def collect_meshes(gltf, buffers):
                 normals = None
                 if "NORMAL" in attributes:
                     normals, _ = read_accessor(gltf, buffers, attributes["NORMAL"])
+                # ★ **G3:UV**(`TEXCOORD_0`)—— 有 ⇒ 写进 `uvs[]`(真 UV 映射的原料)。
+                uvs = None
+                if "TEXCOORD_0" in attributes:
+                    uvs, _ = read_accessor(gltf, buffers, attributes["TEXCOORD_0"])
                 indices = None
                 if "indices" in primitive:
                     indices, _ = read_accessor(gltf, buffers, primitive["indices"])
@@ -210,7 +214,7 @@ def collect_meshes(gltf, buffers):
                     if area2 < 1.0e-12:
                         continue
                     triangles.append(triangle)
-                out.append((vertices, vertex_normals, triangles, color))
+                out.append((vertices, vertex_normals, triangles, color, uvs))
         for child in node.get("children", []):
             walk(child, matrix)
 
@@ -234,6 +238,20 @@ def main() -> int:
     parser.add_argument("--scale", type=float, default=1.0, help="整体缩放(米/单位)")
     parser.add_argument("--center", action="store_true", help="把几何平移到质心(件局部坐标)")
     parser.add_argument("--created", default="2026-11-22", help="出处里的创建日期")
+    parser.add_argument(
+        "--flip-v", action="store_true",
+        help=(
+            "翻转 V 轴(默认**不翻转**:glTF 的 UV 原点在左上、"
+            "simspace-tex 的布局是 row0=v0 ⇒ 两个约定一致)"
+        ),
+    )
+    parser.add_argument(
+        "--up-axis", choices=["y", "z"], default="y",
+        help=(
+            "源资产的上轴:y = 不转换(缺省 · 与既有烘焙件逐字节一致);"
+            "z = 做 Y-up → Z-up 转换(本仓库的世界坐标是 Z 向上)"
+        ),
+    )
     args = parser.parse_args()
 
     gltf, buffers = load_gltf(args.gltf)
@@ -245,7 +263,16 @@ def main() -> int:
     normals = []
     triangles = []
     colors = []
-    for verts, norms, tris, color in meshes:
+    uvs = []
+    # ★ **G3:有的 primitive 有 UV、有的没有 ⇒ 导入器不猜** ⇒ 明确报错。
+    has_uv = [m[4] is not None for m in meshes]
+    if any(has_uv) and not all(has_uv):
+        raise SystemExit(
+            "❌ 这个 glTF 里有的 primitive 带 TEXCOORD_0、有的没有 ⇒ 导入器不猜"
+            "(要么全有、要么全没有)"
+        )
+    flip_v = args.flip_v
+    for verts, norms, tris, color, texcoords in meshes:
         offset = len(vertices)
         for vertex in verts:
             vertices.append([vertex[0] * args.scale, vertex[1] * args.scale, vertex[2] * args.scale])
@@ -257,6 +284,17 @@ def main() -> int:
         for triangle in tris:
             triangles.append([triangle[0] + offset, triangle[1] + offset, triangle[2] + offset])
         colors.append(color)
+        if texcoords is not None:
+            for texcoord in texcoords:
+                u = texcoord[0] if len(texcoord) > 0 else 0.0
+                v = texcoord[1] if len(texcoord) > 1 else 0.0
+                # ★ **V 轴约定**:glTF 的 UV 原点在**左上**(v 向下);
+                #   本仓库的 `simspace-tex/1.0` 布局是"**row0 = v0**"(第一行 = v 0)
+                #   ⇒ 两个约定**一致** ⇒ **默认不翻转**。
+                #   `--flip-v` 给那些"第一行在底部"的贴图用(明确声明,不猜)。
+                if flip_v:
+                    v = 1.0 - v
+                uvs.append([round(u, 9), round(v, 9)])
 
     if args.center:
         center = [
@@ -265,6 +303,19 @@ def main() -> int:
             sum(vertex[2] for vertex in vertices) / len(vertices),
         ]
         vertices = [[v[0] - center[0], v[1] - center[1], v[2] - center[2]] for v in vertices]
+
+    # ★ **G3:上轴转换**(glTF 是 **Y 向上**;本仓库的世界坐标是 **Z 向上**)。
+    #   **缺省 `y` = 不转换**(与本工具既有行为逐字节一致 ⇒ 已烘焙的资产不受影响);
+    #   `--up-axis z` ⇒ 做 Y-up → Z-up 的转换(x,z,y 的循环 + 手性翻转)。
+    if args.up_axis == "z":
+        flipped = [[v[0], v[2], v[1]] for v in vertices]
+        vertices = flipped
+        normals = [[n[0], n[2], n[1]] for n in normals]
+        for normal in normals:
+            if normal[1] < 0.0 or (normal[1] == 0.0 and normal[0] < 0.0):
+                normal[0] = -normal[0]
+                normal[1] = -normal[1]
+                normal[2] = -normal[2]
 
     name = os.path.splitext(os.path.basename(args.gltf))[0]
     asset_id = args.id or f"asset://mesh/{name}"
@@ -290,10 +341,17 @@ def main() -> int:
                 f" · {len(vertices)} 顶点 / {len(triangles)} 三角面"
                 f" · 缩放 {args.scale}"
                 f" · 材质基色 {colors}"
-                " · ★ **许可待核对**:导入件不自动获得许可"
+                + (f" · **带 UV**({len(uvs)} 个顶点 UV)" if uvs else "")
+                + (" · V 轴**已翻转**" if flip_v else "")
+                + (" · 上轴已转成 Z-up" if args.up_axis == "z" else "")
+                + " · ★ **许可待核对**:导入件不自动获得许可"
             ),
         },
     }
+    # ★ **G3:UV 段**(可选;渲染器据此走**真 UV 映射**,不是盒投影)。
+    #   没有 UV ⇒ **不写这个键**(老读者零影响)。
+    if uvs:
+        asset["uvs"] = uvs
     os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(asset, fh, ensure_ascii=False, separators=(",", ":"))

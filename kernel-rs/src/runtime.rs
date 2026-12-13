@@ -71,6 +71,15 @@ pub struct Run<'a> {
     scopes: HashMap<usize, ScopeEntry>,
     /// 接触候选(只取决于空间 ⇒ 算一次)
     contact_candidates: Option<contact::CandidateSet>,
+    /// ★ **成员作用域的候选顺序**(按成员名排序)—— **跨步恒定** ⇒ 只算一次。
+    ///
+    /// ★ **为什么**(实测:`docs/design/perf-baseline.md` §6.3 **M1**):
+    ///   作用域冻结每步要把**全体成员按名字排序**一遍(旧写法)⇒ 每步 O(函数数 × 成员数 × log)
+    ///   次**字符串比较** ⇒ 实测每步固定开销里最大的一块(telehand:9 函数 × 84 成员)。
+    ///   ⇒ 顺序是**空间的常量** ⇒ 算一次、每步复用 ⇒ **输出顺序逐字不变**(同一个序)。
+    member_scope_order: Vec<OwnerKey>,
+    /// ★ **函数下标的执行顺序**(按函数 id 排序)—— 同样**跨步恒定** ⇒ 只算一次。
+    function_order: Vec<usize>,
 }
 
 impl<'a> Run<'a> {
@@ -95,6 +104,17 @@ impl<'a> Run<'a> {
                 state.put_external(&key, value);
             }
         }
+        // ★ **跨步恒定的两个顺序**:成员作用域候选序(按成员名)· 函数执行序(按函数 id)
+        //   ⇒ 每步不再重排(实测依据:`docs/design/perf-baseline.md` §6.3 M1)。
+        let mut member_scope_order: Vec<OwnerKey> =
+            (0..space.members.len() as u32).map(OwnerKey::member).collect();
+        member_scope_order.sort_by(|a, b| {
+            space
+                .member_name(a.index)
+                .cmp(space.member_name(b.index))
+        });
+        let mut function_order: Vec<usize> = (0..space.functions.len()).collect();
+        function_order.sort_by(|a, b| space.functions[*a].id.cmp(&space.functions[*b].id));
         Run {
             space,
             registry,
@@ -115,6 +135,8 @@ impl<'a> Run<'a> {
             wall_start: std::time::Instant::now(),
             scopes: HashMap::new(),
             contact_candidates: None,
+            member_scope_order,
+            function_order,
         }
     }
 
@@ -470,23 +492,16 @@ impl<'a> Run<'a> {
         t: f64,
         scopes: &mut HashMap<usize, ScopeEntry>,
     ) -> Result<()> {
-        let mut function_ids: Vec<usize> = (0..self.space.functions.len()).collect();
-        function_ids.sort_by(|a, b| {
-            self.space.functions[*a].id.cmp(&self.space.functions[*b].id)
-        });
+        // ★ 顺序**跨步恒定** ⇒ 用预先算好的(不再每步重排;实测依据 perf-baseline §6.3 M1)
+        let function_ids: Vec<usize> = self.function_order.clone();
         for fid in function_ids {
             let function = &self.space.functions[fid];
             if !function.active_at(t) {
                 continue;
             }
             let candidates: Vec<OwnerKey> = match function.scope.kind {
-                Mode::Member => {
-                    let mut members: Vec<u32> = (0..self.space.members.len() as u32).collect();
-                    members.sort_by(|a, b| {
-                        self.space.member_name(*a).cmp(self.space.member_name(*b))
-                    });
-                    members.into_iter().map(OwnerKey::member).collect()
-                }
+                // ★ 成员作用域候选序:**按成员名排序,只算一次**(`Run::new`)。
+                Mode::Member => self.member_scope_order.clone(),
                 Mode::Pair => self.space.pair_scope_order(),
             };
             let mut selected: Vec<OwnerKey> = Vec::new();
@@ -617,6 +632,31 @@ impl<'a> Run<'a> {
         }
     }
 
+    /// ★ **读侧对账**(ADR-0061):声明读集 − (**用到** ∪ **作用域谓词消费**)。
+    ///
+    /// ★ **"用到"= 取过值(`read_mask`) ∨ 解析过槽(`resolve_mask`)**
+    /// —— 后者让**条件读**(只在某个分支里才取值)不被误判成"声明了没用"
+    /// (实测:`le.projector_pose` 的 `tilt_x`/`tilt_y` 只在"装了投影头"分支里取值)。
+    ///
+    /// ★ **为什么豁免「谓词读」**——这是**先审检查本身**的结果:
+    /// 框架**自己**的契约就写着"**谓词读的量必须写进函数的读集**"
+    /// (`loader.rs` 的 `PREDICATE_READ_NOT_DECLARED` ⇒ 装载期就红)
+    /// ⇒ 谓词读的量是被**框架**消费的(用来圈定作用对象)⇒ **不是"声明了没用"**。
+    /// ⇒ 没有这条豁免,合法的谓词读会被误判成洞(实测会误判 `conf.claim` / `conf.hold`
+    /// / `conf.work` / `le.laser_heat` 四个行为)。
+    ///
+    /// ⇒ 剩下的才是真洞:**扩展自己声明了却既不取值也不找槽** —— 咖啡机 cs-v1 的
+    /// `span_max` / `detent_force_max` 正是这一类(已登记为 G-1);
+    /// `le.projector_pose` 声明 `head_temp` 却去找不存在的 `projector_temp`
+    /// ⇒ **投影头温度漂移修正项一直是 0**(真缺陷,已由本机制抓出)。
+    fn unread_reads(&self, function: &FunctionDecl, used_mask: u64) -> Vec<String> {
+        let predicate_reads = function.scope.predicate.read_set();
+        unused_read_indices(&function.reads, used_mask, &predicate_reads)
+            .into_iter()
+            .map(|index| self.space.quantity_text(&function.reads[index]))
+            .collect()
+    }
+
     fn invoke_batch(
         &mut self,
         registration: &ext::Registration,
@@ -670,6 +710,20 @@ impl<'a> Run<'a> {
             .with_suggestion("写侧对账:声明写 X 必须真写 X")
             .with_detail(crate::jobj! {
                 "missing" => Json::Arr(missing.iter().map(|m| Json::from_str(m)).collect()),
+            }));
+        }
+        // ★ **读侧对账**(ADR-0061):声明读集 − (扩展实际消费 ∪ 作用域谓词消费) ⇒ 非空 ⇒ 红。
+        //   与写侧**同形** ⇒ 读集从"许愿清单"变成"契约"。
+        let unread = self.unread_reads(function, result.read_mask | result.resolve_mask);
+        if !unread.is_empty() {
+            return Err(definition_error(
+                "READ_NOT_PERFORMED",
+                &format!("function/{}", function.id),
+                format!("声明读 {} 却没读", unread.join(", ")),
+            )
+            .with_suggestion("读侧对账:声明读 X 必须真读 X")
+            .with_detail(crate::jobj! {
+                "missing" => Json::Arr(unread.iter().map(|m| Json::from_str(m)).collect()),
             }));
         }
         // 应用写
@@ -815,6 +869,23 @@ impl<'a> Run<'a> {
                 .with_suggestion("写侧对账:声明写 X 必须真写 X")
                 .with_detail(crate::jobj! {
                     "missing" => Json::Arr(missing.iter().map(|m| Json::from_str(m)).collect()),
+                });
+                if !self.handle_failure(function, std::slice::from_ref(owner), err) {
+                    return false;
+                }
+                continue;
+            }
+            // ★ **读侧对账**(ADR-0061):与写侧**同形** ⇒ 声明读却没读 ⇒ 红。
+            let unread = self.unread_reads(function, result.read_mask | result.resolve_mask);
+            if !unread.is_empty() {
+                let err = definition_error(
+                    "READ_NOT_PERFORMED",
+                    &format!("function/{}", function.id),
+                    format!("声明读 {} 却没读", unread.join(", ")),
+                )
+                .with_suggestion("读侧对账:声明读 X 必须真读 X")
+                .with_detail(crate::jobj! {
+                    "missing" => Json::Arr(unread.iter().map(|m| Json::from_str(m)).collect()),
                 });
                 if !self.handle_failure(function, std::slice::from_ref(owner), err) {
                     return false;
@@ -1019,10 +1090,12 @@ impl<'a> Run<'a> {
         if self.space.settings.contact.is_none() {
             return;
         }
-        let result = contact::evaluate_contacts_cached(
+        // ★ **落成状态量**：接触结果写进空间声明的对级量 ⇒ **判据读得到**
+        //   （写槽机制与普通行为一样 ⇒ C ABI 不变 ⇒ 只扩了"接触路径"这一种用法）。
+        let result = contact::evaluate_contacts_and_commit(
             self.space,
             self.registry,
-            &self.state,
+            &mut self.state,
             &mut self.contact_candidates,
         );
         let result = match result {
@@ -1473,4 +1546,65 @@ fn read_ledger_json(ledger: &crate::definitions::ReadLedger) -> Json {
 /// C 字符串(内部有 NUL ⇒ 截断;ABI 的指针**步内稳定**)。
 pub(crate) fn cstring(text: &str) -> CString {
     CString::new(text).unwrap_or_default()
+}
+
+/// ★ **读侧对账的纯判定**(ADR-0061):哪些声明读**没用上**。
+///
+/// * `reads` —— 函数的声明读集(顺序 = 槽下标);
+/// * `used_mask` —— 第 i 位 = 第 i 条声明读**被用到**(取过值 ∨ 解析过槽);
+/// * `predicate_reads` —— **作用域谓词**读到的量(框架消费 ⇒ 不算"没用")。
+///
+/// ⇒ 返回**没用上**的读集下标(顺序与 `reads` 一致)。
+pub fn unused_read_indices(
+    reads: &[crate::definitions::QuantityKey],
+    used_mask: u64,
+    predicate_reads: &[crate::definitions::QuantityKey],
+) -> Vec<usize> {
+    let mut unused: Vec<usize> = Vec::new();
+    for (index, qkey) in reads.iter().enumerate() {
+        if used_mask & (1u64 << index) != 0 {
+            continue; // 扩展用到过(取值或解析槽)
+        }
+        if predicate_reads.contains(qkey) {
+            continue; // 框架(作用域谓词)消费过
+        }
+        unused.push(index);
+    }
+    unused
+}
+
+#[cfg(test)]
+mod read_reconcile_tests {
+    use super::*;
+    use crate::definitions::{Mode, QuantityKey};
+
+    fn key(name: u32) -> QuantityKey {
+        QuantityKey { name, mode: Mode::Member }
+    }
+
+    /// ★ **读侧对账**(ADR-0061)的三条判据,白盒逐条钉住:
+    /// ① 用到(取值 ∨ 解析槽)⇒ 不算没用;
+    /// ② **作用域谓词**读过 ⇒ 不算没用(框架消费);
+    /// ③ 都没 ⇒ 算没用(⇒ 运行期报红 `READ_NOT_PERFORMED`)。
+    #[test]
+    fn unused_reads_follows_used_and_predicate() {
+        let reads = vec![key(0), key(1), key(2), key(3)];
+        // ① 只"用"了第 0 条(位 0)
+        assert_eq!(unused_read_indices(&reads, 0b0001, &[]), vec![1, 2, 3]);
+        // ② 第 1 条是谓词读的 ⇒ 豁免
+        assert_eq!(unused_read_indices(&reads, 0b0001, &[key(1)]), vec![2, 3]);
+        // ③ 第 2 条也被用到 ⇒ 也不在结果里
+        assert_eq!(unused_read_indices(&reads, 0b0101, &[key(1)]), vec![3]);
+        // 全部用到 ⇒ 没有没用上的
+        assert!(unused_read_indices(&reads, 0b1111, &[]).is_empty());
+    }
+
+    /// ★ **掩码位与槽下标同序**——`runtime.rs` 建读槽时按 `function.reads` 的顺序推
+    /// ⇒ 第 i 位**就是**第 i 条声明读 ⇒ 对账不会错位。
+    #[test]
+    fn mask_bits_align_with_read_order() {
+        let reads = vec![key(0), key(1)];
+        // 只用到第 1 条(位 1)⇒ 没用上的是第 0 条
+        assert_eq!(unused_read_indices(&reads, 0b10, &[]), vec![0]);
+    }
 }

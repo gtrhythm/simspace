@@ -1,0 +1,65 @@
+{
+ "note": "配合声明（公差带进模型的第一批）。**用途**：把「造出来的实物有偏差」变成可计算区间 —— 间隙带 → 轴向窜动 → 与模型的刚性假设对比。口径：ISO 286-2 公差配合（轴/孔）；螺纹按 GB/T 197 的 6H/6g 牙侧间隙带。**没有声明的配合对 = 模型按刚性处理且未登记 ⇒ 门禁会报出来**。",
+ "fits": [
+  {
+   "id": "z_screw_in_z_nut_seat",
+   "shaft_member": "z_screw",
+   "hole_member": "z_nut_seat",
+   "nominal_mm": 8.0,
+   "shaft_class": "f7",
+   "hole_class": "H8",
+   "thread": {
+    "lead_mm": 8.0,
+    "screw_class": "6H",
+    "nut_class": "6g"
+   },
+   "source": "ISO 286-2 (∅8 H8/f7);丝杠螺母牙侧 GB/T 197 6H/6g;导程 8mm(T8×8)取自 assets/meshes/z_screw.mesh.json 声明",
+   "shaft_band": {
+    "nominal_mm": 8.0,
+    "lower_mm": -0.035,
+    "upper_mm": -0.02,
+    "class": "f7",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅8 f7(轴);配合 z_screw_in_z_nut_seat"
+   },
+   "hole_band": {
+    "nominal_mm": 8.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.022,
+    "class": "H8",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅8 H8(孔);配合 z_screw_in_z_nut_seat"
+   }
+  },
+  {
+   "id": "x_screw_in_x_nut",
+   "shaft_member": "x_screw",
+   "hole_member": "x_nut_seat",
+   "nominal_mm": 8.0,
+   "shaft_class": "f7",
+   "hole_class": "H8",
+   "thread": {
+    "lead_mm": 8.0,
+    "screw_class": "6H",
+    "nut_class": "6g"
+   },
+   "source": "ISO 286-2 (∅8 H8/f7);牙侧 GB/T 197 6H/6g",
+   "shaft_band": {
+    "nominal_mm": 8.0,
+    "lower_mm": -0.035,
+    "upper_mm": -0.02,
+    "class": "f7",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅8 f7(轴);配合 x_screw_in_x_nut"
+   },
+   "hole_band": {
+    "nominal_mm": 8.0,
+    "lower_mm": 0.0,
+    "upper_mm": 0.022,
+    "class": "H8",
+    "basis": "ISO 286-2",
+    "source": "ISO 286-2 ∅8 H8(孔);配合 x_screw_in_x_nut"
+   }
+  }
+ ]
+}

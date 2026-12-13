@@ -1,1317 +1,2932 @@
 {
-  "catalog_version": "1.0",
-  "updated": "2026-11-14",
-  "note": "所有数值取自公开数据手册/厂商规格页;source 字段写明出处(厂商 + 型号 + 规格页 URL + 访问日期)。凡标注 '_note' 的规格值为工程估算或社区经验值,不是厂商标称,详见 README.md「出处与不确定性」。每个条目在仿真空间里对应一个成员,其 specs 对应该成员的属性(只读参数)。",
-  "categories": [
+ "catalog_version": "1.0",
+ "updated": "2026-11-14",
+ "note": "所有数值取自公开数据手册/厂商规格页;source 字段写明出处(厂商 + 型号 + 规格页 URL + 访问日期)。凡标注 '_note' 的规格值为工程估算或社区经验值,不是厂商标称,详见 README.md「出处与不确定性」。每个条目在仿真空间里对应一个成员,其 specs 对应该成员的属性(只读参数)。",
+ "categories": [
+  {
+   "category": "frame",
+   "items": [
     {
-      "category": "frame",
-      "items": [
-        {
-          "id": "alu-profile-2020",
-          "name": "铝型材 2020",
-          "vendor": "米思 MISUMI(HFS 系列,日/中两地同系列)",
-          "model": "HFS5-2020",
-          "source": { "doc": "MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "profile_size_mm": [20, 20],
-            "material": "6063-T5 铝合金",
-            "thermal_expansion_coeff_per_K": 23.0e-6,
-            "density_kg_per_m3": 2700,
-            "stock_length_mm": [1000, 2000, 3000],
-            "_note": "型材前缀(HFS5/HFS8/HSF)随地区目录不同,截面尺寸与材料一致;热膨胀系数取 6063 常用手册值(23~23.6e-6 /K 区间)"
-          },
-          "used_for": "小型机架(20×20 cm 级)的立柱与横梁;决定 X/Y/Z 机架的跨距与刚度,是行程的第一道限制"
-        },
-        {
-          "id": "alu-profile-2040",
-          "name": "铝型材 2040",
-          "vendor": "米思 MISUMI(HFS 系列)",
-          "model": "HFS5-2040",
-          "source": { "doc": "MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "profile_size_mm": [20, 40],
-            "material": "6063-T5 铝合金",
-            "thermal_expansion_coeff_per_K": 23.0e-6,
-            "density_kg_per_m3": 2700,
-            "stock_length_mm": [1000, 2000, 3000],
-            "_note": "40 mm 边承力,适合承重横梁与丝杠座安装面"
-          },
-          "used_for": "中型机架的立柱/横梁;40 mm 边用于安装丝杠座、导轨与直线模组"
-        },
-        {
-          "id": "alu-profile-4040",
-          "name": "铝型材 4040",
-          "vendor": "米思 MISUMI(HFS 系列)",
-          "model": "HFS5-4040",
-          "source": { "doc": "MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "profile_size_mm": [40, 40],
-            "material": "6063-T5 铝合金",
-            "thermal_expansion_coeff_per_K": 23.0e-6,
-            "density_kg_per_m3": 2700,
-            "stock_length_mm": [1000, 2000, 3000]
-          },
-          "used_for": "50×50 cm 级机架的立柱与主横梁;40×40 截面是长行程机器的默认立柱"
-        },
-        {
-          "id": "alu-profile-4080",
-          "name": "铝型材 4080",
-          "vendor": "米思 MISUMI(HFS 系列)",
-          "model": "HFS8-4080",
-          "source": { "doc": "MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "profile_size_mm": [40, 80],
-            "material": "6063-T5 铝合金",
-            "thermal_expansion_coeff_per_K": 23.0e-6,
-            "density_kg_per_m3": 2700,
-            "stock_length_mm": [2000, 3000, 4000],
-            "_note": "长料(2 m 以上)需要拼接与接缝加强,运输与装夹是主要成本"
-          },
-          "used_for": "大尺寸/高刚度机架(50×50×50 cm 级)的立柱与底座;80 mm 边可放 T 型槽工作台面"
-        }
-      ]
+     "id": "alu-profile-2020",
+     "name": "铝型材 2020",
+     "vendor": "米思 MISUMI(HFS 系列,日/中两地同系列)",
+     "model": "HFS5-2020",
+     "source": {
+      "doc": "MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "profile_size_mm": [
+       20,
+       20
+      ],
+      "material": "6063-T5 铝合金",
+      "thermal_expansion_coeff_per_K": 2.3e-05,
+      "density_kg_per_m3": 2700,
+      "stock_length_mm": [
+       1000,
+       2000,
+       3000
+      ],
+      "_note": "型材前缀(HFS5/HFS8/HSF)随地区目录不同,截面尺寸与材料一致;热膨胀系数取 6063 常用手册值(23~23.6e-6 /K 区间)"
+     },
+     "used_for": "小型机架(20×20 cm 级)的立柱与横梁;决定 X/Y/Z 机架的跨距与刚度,是行程的第一道限制",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS5-2020),https://www.misumi-ec.com/(访问 2026-11-14)"
+     },
+     "material": "6063-T5 铝合金(型材)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「frame|profile|extrusion」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
     },
     {
-      "category": "linear_motion",
-      "items": [
-        {
-          "id": "linear-rail-mgn12h",
-          "name": "微型直线导轨 MGN12H",
-          "vendor": "上银 HIWIN(等效国产件 MGN12 / MGN12H)",
-          "model": "MGN12H",
-          "source": { "doc": "HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx", "accessed": "2026-11-14" },
-          "specs": {
-            "rail_width_mm": 12,
-            "mounting_hole_pitch_mm": [20, 30, 40, 50],
-            "repeatability_mm": 0.01,
-            "rail_length_mm": [100, 200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500],
-            "accuracy_grade": "P(普通级)",
-            "_note": "repeatability_mm 取普通精度等级(P)的标称反向重复定位精度 ±0.01 mm;实际值随安装与个体差异波动"
-          },
-          "used_for": "轻载滑台(相机 XY 台、升降 Z 轴);决定这些轴的直线度与重复定位误差上限"
-        },
-        {
-          "id": "linear-rail-hgr20",
-          "name": "重载直线导轨 HGR20",
-          "vendor": "上银 HIWIN",
-          "model": "HGR20",
-          "source": { "doc": "HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx", "accessed": "2026-11-14" },
-          "specs": {
-            "rail_width_mm": 20,
-            "mounting_hole_pitch_mm": [20, 30, 40, 50, 60],
-            "repeatability_mm": 0.01,
-            "rail_length_mm": [200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500, 2000],
-            "accuracy_grade": "P(普通级)"
-          },
-          "used_for": "承载主滑台(X/Y 行程);刚度与承载直接决定激光头移动时的振幅与最终雕刻精度"
-        },
-        {
-          "id": "linear-bearing-lm8uu",
-          "name": "直线轴承 LM8UU(配 8 mm 光轴)",
-          "vendor": "通用件(行业标准 LM8UU;McMaster-Carr 等有同规格产品)",
-          "model": "LM8UU / 8 mm 冷拉光轴",
-          "source": { "doc": "McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/", "accessed": "2026-11-14" },
-          "specs": {
-            "bore_diameter_mm": 8,
-            "outer_diameter_mm": 16,
-            "bearing_length_mm": 24,
-            "shaft_diameter_mm": 8,
-            "shaft_length_mm": [100, 150, 200, 300, 400, 500],
-            "shaft_tolerance": "h5(磨光光轴)",
-            "_note": "LM8UU 的 8×16×24 mm 为行业通用外形;光轴直线度/圆度按 h5 公差"
-          },
-          "used_for": "低成本 Z 轴 / 对位轴 / 手动调节轴;是入门机最省的方案,刚度与寿命明显低于导轨"
-        }
-      ]
+     "id": "alu-profile-2040",
+     "name": "铝型材 2040",
+     "vendor": "米思 MISUMI(HFS 系列)",
+     "model": "HFS5-2040",
+     "source": {
+      "doc": "MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "profile_size_mm": [
+       20,
+       40
+      ],
+      "material": "6063-T5 铝合金",
+      "thermal_expansion_coeff_per_K": 2.3e-05,
+      "density_kg_per_m3": 2700,
+      "stock_length_mm": [
+       1000,
+       2000,
+       3000
+      ],
+      "_note": "40 mm 边承力,适合承重横梁与丝杠座安装面"
+     },
+     "used_for": "中型机架的立柱/横梁;40 mm 边用于安装丝杠座、导轨与直线模组",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS5-2040),https://www.misumi-ec.com/(访问 2026-11-14)"
+     },
+     "material": "6063-T5 铝合金(型材)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「frame|profile|extrusion」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
     },
     {
-      "category": "lead_screw",
-      "items": [
-        {
-          "id": "leadscrew-t8-4start",
-          "name": "T8 梯形丝杠(四头)",
-          "vendor": "通用件(中国产 T8 梯形丝杠;同类:THK TR 系列梯形丝杠)",
-          "model": "T8×4(Tr8×4)",
-          "source": { "doc": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "major_diameter_mm": 8,
-            "pitch_mm": 2.0,
-            "starts": 4,
-            "lead_mm_per_rev": 8.0,
-            "screw_length_mm": [300, 500, 700, 1000, 1200],
-            "end_support": "两端固定(KF08 轴承座)",
-            "_note": "T8×4 指大径 8 mm、单头螺距 2 mm、四头 ⇒ 导程 8 mm/rev;这是 DIY 机器最常见的写法"
-          },
-          "used_for": "Z 轴与部分 Y 轴;决定 Z 行程与抬升速度(四头导程比单头快 4 倍,但同样的扭矩行程减半)"
-        },
-        {
-          "id": "leadscrew-t8-single",
-          "name": "T8 梯形丝杠(单头)",
-          "vendor": "通用件(中国产 T8 梯形丝杠;同类:THK TR 系列梯形丝杠)",
-          "model": "T8×1(Tr8×8,单头)",
-          "source": { "doc": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "major_diameter_mm": 8,
-            "pitch_mm": 8.0,
-            "starts": 1,
-            "lead_mm_per_rev": 8.0,
-            "screw_length_mm": [300, 500, 700, 1000, 1200],
-            "end_support": "两端固定(KF08 轴承座)"
-          },
-          "used_for": "Z 轴(慢速、大扭矩、分辨率高);同样 8 mm/rev 的导程但单头自锁性更好、步进分辨率更细"
-        },
-        {
-          "id": "ballscrew-sfu1605",
-          "name": "滚珠丝杠 SFU1605",
-          "vendor": "上银 HIWIN(及 SFU1605 行业标准件)",
-          "model": "SFU1605",
-          "source": { "doc": "HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx", "accessed": "2026-11-14" },
-          "specs": {
-            "lead_mm_per_rev": 5.0,
-            "screw_outer_diameter_mm": 16,
-            "ball_diameter_mm": 3.175,
-            "nut_flange_size_mm": [48, 48],
-            "nut_flange_thickness_mm": 13,
-            "accuracy_grade": "C5 / C7",
-            "screw_length_mm": [300, 500, 700, 1000],
-            "_note": "SFU1605 = 公称直径 16 mm、导程 5 mm;C5/C7 是精度等级代号(导程误差量级不同)"
-          },
-          "used_for": "需要更高效率与更高定位精度的 Z/X/Y 轴;效率与发热明显优于梯形丝杠,但成本高、无自锁"
-        },
-        {
-          "id": "nut-antibacklash-t8",
-          "name": "T8 四头抗间隙螺母",
-          "vendor": "通用件(米思 MISUMI 等有防间隙型梯形螺母)",
-          "model": "T8×4 防间隙(消隙)螺母",
-          "source": { "doc": "米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "thread": "Tr8×4",
-            "pitch_mm": 2.0,
-            "lead_mm_per_rev": 8.0,
-            "preload_type": "弹簧式 / 切片式",
-            "backlash_mm": 0.02,
-            "material": "黄铜 / 合金钢(带弹片或弹簧预压)",
-            "_note": "backlash_mm 为该类防间隙螺母的标称消隙目标值,实际残余间隙随预压与磨损变化"
-          },
-          "used_for": "与 T8 丝杠配对;直接决定 Z 轴换向时的定位误差(间隙型螺母可达 0.1 mm 以上)"
-        }
+     "id": "alu-profile-4040",
+     "name": "铝型材 4040",
+     "vendor": "米思 MISUMI(HFS 系列)",
+     "model": "HFS5-4040",
+     "source": {
+      "doc": "MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "profile_size_mm": [
+       40,
+       40
+      ],
+      "material": "6063-T5 铝合金",
+      "thermal_expansion_coeff_per_K": 2.3e-05,
+      "density_kg_per_m3": 2700,
+      "stock_length_mm": [
+       1000,
+       2000,
+       3000
       ]
+     },
+     "used_for": "50×50 cm 级机架的立柱与主横梁;40×40 截面是长行程机器的默认立柱",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS5-4040),https://www.misumi-ec.com/(访问 2026-11-14)"
+     },
+     "material": "6063-T5 铝合金(型材)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「frame|profile|extrusion」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
     },
     {
-      "category": "belt_drive",
-      "items": [
-        {
-          "id": "belt-gt2-6mm",
-          "name": "同步带 GT2(齿距 2 mm)",
-          "vendor": "三星皮带 MITSUBOSHI(S2M 系列,2 mm 齿距)/ GT2 通用件",
-          "model": "S2M(GT2 等效)",
-          "source": { "doc": "三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "pitch_mm": 2.0,
-            "belt_width_mm": 6.0,
-            "tooth_profile": "圆弧齿(GT 齿形)",
-            "loop_length_mm": [300, 400, 500, 600, 700, 800, 1000],
-            "_note": "GT2 是市场通用叫法,对应 2 mm 齿距圆弧齿带;带宽常见 6/9/15 mm,具体规格随厂商"
-          },
-          "used_for": "X/Y 轴主传动;齿距越小 ⇒ 同转数位移越细,但拉力上限与抗磨损略低"
-        },
-        {
-          "id": "belt-gt3-9mm",
-          "name": "同步带 GT3(齿距 3 mm)",
-          "vendor": "三星皮带 MITSUBOSHI(S3M 系列,3 mm 齿距)/ GT3 通用件",
-          "model": "S3M(GT3 等效)",
-          "source": { "doc": "三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "pitch_mm": 3.0,
-            "belt_width_mm": 9.0,
-            "tooth_profile": "圆弧齿(GT 齿形)",
-            "loop_length_mm": [400, 500, 600, 700, 800, 1000, 1200]
-          },
-          "used_for": "中大行程 X/Y 轴;3 mm 齿距承载与寿命更好,同转数位移是 GT2 的 1.5 倍"
-        },
-        {
-          "id": "belt-htd3m-15mm",
-          "name": "同步带 HTD-3M(齿距 3 mm)",
-          "vendor": "欧皮特 OPTIBELT(HTD 3M 系列)",
-          "model": "HTD 3M(宽 15 mm)",
-          "source": { "doc": "OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts", "accessed": "2026-11-14" },
-          "specs": {
-            "pitch_mm": 3.0,
-            "belt_width_mm": 15.0,
-            "tooth_profile": "HTD(圆弧齿,牙高较大)",
-            "loop_length_mm": [500, 600, 700, 800, 1000, 1200, 1500]
-          },
-          "used_for": "重载/高速传动(长行程大机器);牙高更大 ⇒ 啮合容错与寿命更好,同样齿距下分辨率与 GT3 相同"
-        },
-        {
-          "id": "pulley-gt2-20t",
-          "name": "同步带轮 GT2 20 齿",
-          "vendor": "通用件(GT2 齿形带轮,常见 20/16/24 齿)",
-          "model": "GT2-20T(带宽 6 mm 型)",
-          "source": { "doc": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "tooth_count": 20,
-            "pitch_mm": 2.0,
-            "pitch_diameter_mm": 12.73,
-            "bore_diameter_mm": 5,
-            "belt_width_mm": 6.0,
-            "_note": "节圆直径 = 齿数 × 齿距 / π = 12.73 mm;外径比节圆大约 0.5~0.8 mm(齿形相关)"
-          },
-          "used_for": "步进电机 → 同步带换算(传动比);齿数越小位移分辨率越高但扭矩越低"
-        },
-        {
-          "id": "pulley-gt2-16t",
-          "name": "同步带轮 GT2 16 齿",
-          "vendor": "通用件(GT2 齿形带轮,常见 16/20/24 齿)",
-          "model": "GT2-16T(带宽 6 mm 型)",
-          "source": { "doc": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "tooth_count": 16,
-            "pitch_mm": 2.0,
-            "pitch_diameter_mm": 10.19,
-            "travel_per_rev_mm": 32.0,
-            "bore_diameter_mm": 5,
-            "belt_width_mm": 6.0,
-            "_note": "每转直线位移 = 齿数 × 齿距 = 32 mm;节圆直径 = 16 × 2 / π = 10.19 mm"
-          },
-          "used_for": "X/Y 皮带传动比(16 齿 → 每转 32 mm);配 16 细分时约 10 µm/步"
-        }
-      ]
-    },
-    {
-      "category": "stepper",
-      "items": [
-        {
-          "id": "stepper-nema17-4238",
-          "name": "步进电机 NEMA 17(42×38 mm)",
-          "vendor": "Pololu",
-          "model": "Pololu #2267(42×38 mm NEMA 17,双极混合式)",
-          "source": { "doc": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267", "accessed": "2026-11-14" },
-          "specs": {
-            "frame_size_mm": 42,
-            "body_length_mm": 38,
-            "step_angle_deg": 1.8,
-            "steps_per_rev": 200,
-            "rated_current_per_phase_a": 1.7,
-            "rated_voltage_v": 2.8,
-            "holding_torque_nm": 0.363,
-            "shaft_diameter_mm": 5,
-            "winding": "双极(bipolar)",
-            "_note": "中国市场同尺寸常称「42-40」(机座 42 mm、长 40 mm);保持力矩 3.7 kg·cm = 0.363 N·m"
-          },
-          "used_for": "X/Y/Z 主驱动;扭矩与细分数共同决定可推的负载(丝杠)与速度(同步带)"
-        },
-        {
-          "id": "stepper-nema17-4248",
-          "name": "步进电机 NEMA 17(42×48 mm)",
-          "vendor": "Pololu",
-          "model": "Pololu #1200(42×48 mm NEMA 17,单极/双极)",
-          "source": { "doc": "Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200", "accessed": "2026-11-14" },
-          "specs": {
-            "frame_size_mm": 42,
-            "body_length_mm": 48,
-            "step_angle_deg": 1.8,
-            "steps_per_rev": 200,
-            "rated_current_per_phase_a": 1.2,
-            "rated_voltage_v": 4.0,
-            "holding_torque_nm": 0.314,
-            "shaft_diameter_mm": 5,
-            "winding": "单极/双极均可"
-          },
-          "used_for": "长机身、扭矩略大的场合;与中国市场的「42-48」对应,是 50 cm 级机器的常见选择"
-        },
-        {
-          "id": "stepper-nema14-3526",
-          "name": "步进电机 NEMA 14(35×26 mm)",
-          "vendor": "Pololu",
-          "model": "Pololu #1207(35×26 mm NEMA 14,双极混合式)",
-          "source": { "doc": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207", "accessed": "2026-11-14" },
-          "specs": {
-            "frame_size_mm": 35,
-            "body_length_mm": 26,
-            "step_angle_deg": 1.8,
-            "steps_per_rev": 200,
-            "rated_current_per_phase_a": 0.28,
-            "rated_voltage_v": 7.4,
-            "holding_torque_nm": 0.064,
-            "shaft_diameter_mm": 5,
-            "winding": "双极(bipolar)"
-          },
-          "used_for": "小型机(20 cm 级)的 X/Y 轴或相机云台;扭矩小,只带同步带或轻载丝杠"
-        },
-        {
-          "id": "stepper-28byj48",
-          "name": "步进电机 28BYJ-48(5.625° 步距,带减速)",
-          "vendor": "通用件(市场通用品,配套 ULN2003 驱动板)",
-          "model": "28BYJ-48",
-          "source": { "doc": "28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页", "accessed": "2026-11-14" },
-          "specs": {
-            "step_angle_deg": 5.625,
-            "output_steps_per_rev": 64,
-            "gear_ratio": 64,
-            "phases": 4,
-            "rated_voltage_dc": 5,
-            "winding": "单极,5 线(BLUE/RED/WHITE/ORANGE/YELLOW)",
-            "driver": "ULN2003 达林顿阵列(七路,每路 500 mA)",
-            "_note": "注意:这是 5.625° 步距角 + 1/64 减速,输出分辨率极细但扭矩很小;不要与 1.8° 的 35BYJ 类 NEMA14 混用"
-          },
-          "used_for": "小负载、对位/微调轴(相机对位、Z 微调);不适合作为雕刻机的 X/Y 主驱动"
-        }
-      ]
-    },
-    {
-      "category": "driver",
-      "items": [
-        {
-          "id": "drv-a4988",
-          "name": "步进驱动器 A4988",
-          "vendor": "Allegro MicroSystems",
-          "model": "A4988",
-          "source": { "doc": "Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers", "accessed": "2026-11-14" },
-          "specs": {
-            "vm_max_v": 35,
-            "output_current_max_a": 2.0,
-            "current_limit_method": "电位器设定(Vref)",
-            "on_board_microstep": 16,
-            "max_microstep": 32,
-            "interface": "STEP/DIR(带 EN)",
-            "drive_type": "整流/整流与斩波混合",
-            "_note": "2 A/相需外加散热片与强制风冷;常见用法 ≤1 A/相;无过流/过温保护(短路易烧),是入门最常见也最易坏的驱动"
-          },
-          "used_for": "入门机主驱动;细分数上限(1/32)与电流上限决定速度与扭矩边界"
-        },
-        {
-          "id": "drv-drv8825",
-          "name": "步进驱动器 DRV8825",
-          "vendor": "Texas Instruments",
-          "model": "DRV8825",
-          "source": { "doc": "TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825", "accessed": "2026-11-14" },
-          "specs": {
-            "vm_max_v": 24.8,
-            "continuous_current_per_coil_a": 1.5,
-            "peak_current_per_coil_a": 2.2,
-            "max_microstep": 32,
-            "min_pulse_width_us": 1.9,
-            "interface": "STEP/DIR + nSLEEP/M0/M1/M2",
-            "protection": "过流/过温/欠压保护",
-            "decay": "混合衰减(mixed decay)"
-          },
-          "used_for": "主流 DIY 机器的 X/Y/Z 驱动;比 A4988 电流大、保护全、发热小,适合长行程大负载"
-        },
-        {
-          "id": "drv-tb67s579ftg",
-          "name": "步进驱动器 TB67S579FTG",
-          "vendor": "Toshiba(Pololu 有全引脚转接板)",
-          "model": "TB67S579FTG",
-          "source": { "doc": "Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249", "accessed": "2026-11-14" },
-          "specs": {
-            "vm_max_v": 24.0,
-            "peak_current_per_coil_a": 2.0,
-            "max_microstep": 32,
-            "interface": "STEP/DIR + M1/M2 细分选择",
-            "decay": "动态混合衰减(dynamic mixed decay)",
-            "protection": "过流/过温保护",
-            "_note": "细分档位由 M1/M2 引脚选择(最高 1/32);Pololu 页标注 2 A 峰值/相、无需散热片即可连续工作"
-          },
-          "used_for": "替代 A4988/DRV8825 的更高电流方案(大负载丝杠);混合衰减可显著降低高速时的中频共振"
-        },
-        {
-          "id": "drv-mp6603",
-          "name": "步进驱动器 MP6603",
-          "vendor": "Monolithic Power Systems(Pololu 有转接板)",
-          "model": "MP6603",
-          "source": { "doc": "Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690", "accessed": "2026-11-14" },
-          "specs": {
-            "vm_max_v": 24.0,
-            "max_microstep": 256,
-            "interface": "STEP/DIR + SPI 写配置(UART)",
-            "decay": "自适应混合衰减",
-            "_note": "细分数可到 1/256,是需要细分调参(静音、分辨率)的机器的选项"
-          },
-          "used_for": "追求细分数与静音的机器;1/256 细分可把 1.8° 步距角细分到 0.007° 量级"
-        },
-        {
-          "id": "drv-tb6600",
-          "name": "步进驱动器 TB6600(通用模块)",
-          "vendor": "通用模块(型号统一为 TB6600,多家 OEM 生产)",
-          "model": "TB6600",
-          "source": { "doc": "TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249", "accessed": "2026-11-14" },
-          "specs": {
-            "vm_max_v": 24.0,
-            "output_current_a": 3.0,
-            "peak_current_a": 4.0,
-            "max_microstep": 256,
-            "max_pulse_freq_khz": 100,
-            "interface": "STEP/DIR + PUL/EN(5 V TTL 兼容)",
-            "control": "拨码开关设定电流与细分(常见 1/16~1/256)",
-            "_note": "市场通用模块,规格由模块版本决定(有的标 3 A 连续/4 A 峰值,有的标 1.5~4 A);选用时以实际模块说明书为准"
-          },
-          "used_for": "国产机的默认驱动(大电流、便宜);与 DRV8825/ TB67S 相比电流上限更高,但静音与细分质量一般"
-        }
-      ]
-    },
-    {
-      "category": "controller",
-      "items": [
-        {
-          "id": "mcu-arduino-uno-r3",
-          "name": "主控板 Arduino Uno R3",
-          "vendor": "Arduino",
-          "model": "Arduino Uno Rev3(ATmega328P)",
-          "source": { "doc": "Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/", "accessed": "2026-11-14" },
-          "specs": {
-            "mcu": "ATmega328P",
-            "clock_mhz": 16,
-            "flash_kb": 32,
-            "sram_kb": 2,
-            "logic_voltage_v": 5,
-            "pwm_outputs": 6,
-            "digital_io_pins": 14,
-            "serial": "USB-B(USB 2.0)"
-          },
-          "used_for": "GRBL 经典搭配的主控;算力与内存只够跑 GRBL(不含相机视觉)"
-        },
-        {
-          "id": "mcu-esp32-devkitc-v4",
-          "name": "主控板 ESP32-DevKitC V4",
-          "vendor": "Espressif(乐鑫)",
-          "model": "ESP32-DevKitC V4(ESP32-WROOM-32)",
-          "source": { "doc": "Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc", "accessed": "2026-11-14" },
-          "specs": {
-            "mcu": "ESP32-WROOM-32(双核 Xtensa LX6)",
-            "clock_mhz": 240,
-            "sram_kb": 520,
-            "wifi": "802.11 b/g/n",
-            "bluetooth": true,
-            "logic_voltage_v": 3.3,
-            "digital_io_pins": 34,
-            "serial": "USB-C / UART(原生 USB 需特殊配置)"
-          },
-          "used_for": "带激光功率 PWM 与快速通信的主控(FluidNC / grblHAL);WiFi 可直接推 G-code 与相机帧"
-        },
-        {
-          "id": "mcu-raspberry-pi-pico",
-          "name": "主控板 Raspberry Pi Pico(RP2040)",
-          "vendor": "Raspberry Pi",
-          "model": "Raspberry Pi Pico(RP2040)",
-          "source": { "doc": "Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf", "accessed": "2026-11-14" },
-          "specs": {
-            "mcu": "RP2040(双核 Cortex-M0+)",
-            "clock_mhz": 133,
-            "sram_kb": 264,
-            "flash_mb": 2,
-            "gpio": 26,
-            "adc": "3 × 12 位 ADC",
-            "serial": "USB-C"
-          },
-          "used_for": "Smoothieware 一类的精简固件主控;PIO 可用于精确脉冲输出"
-        },
-        {
-          "id": "shield-cnc-v3",
-          "name": "CNC 扩展板 v3(GRBL 专用)",
-          "vendor": "SunFounder(原型设计:Protoneer 的 CNC Shield v3.0)",
-          "model": "CNC Shield v3.0(Arduino 兼容)",
-          "source": { "doc": "SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "compatible_board": "Arduino Uno R3 / Nano",
-            "axis_count": 3,
-            "spindle_pwm_pin": "D12",
-            "laser_enable_pin": "D11",
-            "step_pins": ["D2", "D3", "D4", "D5"],
-            "limits": "X/Y/Z 各一组限位输入",
-            "_note": "该板把 GRBL 的 step/dir/限位/主轴 PWM 引到 Arduino 排针上;常见扩展再加 Z 轴使能与激光使能"
-          },
-          "used_for": "Arduino + GRBL 的接线骨架;决定了哪些引脚能同时输出激光功率 PWM"
-        },
-        {
-          "id": "fw-grbl-v1.1",
-          "name": "固件 GRBL v1.1",
-          "vendor": "gnea(社区固件)",
-          "model": "GRBL v1.1",
-          "source": { "doc": "GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl", "accessed": "2026-11-14" },
-          "specs": {
-            "axes": 3,
-            "streaming_protocol": "Grbl 串行协议(实时规划器,行缓冲)",
-            "max_feed_rate_mm_per_min": 3000,
-            "acceleration": "$111 可配置(默认量级 25 mm/s²,随固件与配置变化)",
-            "microstep_compensation": "支持 $28/$29 误差补偿",
-            "laser_power": "主轴 PWM(spindle)通道用于激光功率"
-          },
-          "used_for": "最经典的运动固件;加速度/进给上限与细分设置共同决定可达精度与速度"
-        },
-        {
-          "id": "fw-grblhal",
-          "name": "固件 grblHAL",
-          "vendor": "grblHAL 社区",
-          "model": "grblHAL(基于 GRBL 1.1 扩展)",
-          "source": { "doc": "grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core", "accessed": "2026-11-14" },
-          "specs": {
-            "axes": "3~6(可扩展)",
-            "streaming_protocol": "Grbl / FluidNC 兼容串行协议",
-            "laser_power": "多路 PWM / 模拟功率输出",
-            "camera": "可接相机做工件坐标标定"
-          },
-          "used_for": "带相机标定与多路激光功率控制的机器;功能是 GRBL 的超集,固件换装只改一行 impl"
-        },
-        {
-          "id": "fw-fluidnc",
-          "name": "固件 FluidNC",
-          "vendor": "bdring(社区固件)",
-          "model": "FluidNC",
-          "source": { "doc": "FluidNC 官方仓库,https://github.com/bdring/FluidNC", "accessed": "2026-11-14" },
-          "specs": {
-            "axes": "3~9",
-            "host_interface": "WiFi / 以太网 / 串口 / CAN",
-            "laser_power": "支持 TTL / PWM / 模拟功率",
-            "camera": "内置摄像头对位(camera-based probing/alignment)"
-          },
-          "used_for": "长行程机器的网络化控制;通信快、适合高频下发轨迹与回传状态"
-        },
-        {
-          "id": "fw-smoothieware-v3",
-          "name": "固件 Smoothieware v3",
-          "vendor": "Smoothieware 社区",
-          "model": "Smoothieware v3(Smoothie3)",
-          "source": { "doc": "Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware", "accessed": "2026-11-14" },
-          "specs": {
-            "axes": 3,
-            "streaming_protocol": "Smoothie 串行协议(行缓冲 + 校验)",
-            "laser_power": "支持 spindle PWM 与模拟量"
-          },
-          "used_for": "以 RP2040/ESP32 为核心的精简机器;配置式(ini)定义轴参数,便于批量换机"
-        }
-      ]
-    },
-    {
-      "category": "laser_module",
-      "items": [
-        {
-          "id": "laser-co2-tube-40w",
-          "name": "CO2 玻璃管激光器 40 W(K40 型)",
-          "vendor": "Cohesion3D(K40 套件)",
-          "model": "K40 40 W CO2 激光管",
-          "source": { "doc": "Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_um": 10.6,
-            "rated_power_w": 40,
-            "source_type": "CO2 玻璃管(气体激光,需高压启动)",
-            "requires_high_voltage_psu": true,
-            "requires_water_cooling": true,
-            "requires_air_assist": true,
-            "power_control": "TTL/PWM 数字功率控制",
-            "typical_spot_mm": "0.2 ~ 0.4(聚焦后,取决于焦镜)",
-            "safety_class": "封闭腔体 1 类;开腔加工按 4 类管理",
-            "_note": "管长、点火电压、镜片反射率等随具体批次差异大,未在此固定取值"
-          },
-          "used_for": "切割/雕刻主力模块;10.6 µm 波长决定了大部分材料的吸收率,是「功率档」的主开关"
-        },
-        {
-          "id": "laser-co2-industrial-48s",
-          "name": "工业 CO2 激光器(48S 系列)",
-          "vendor": "Synrad(Novanta 旗下)",
-          "model": "Synrad 48S",
-          "source": { "doc": "Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_um": 10.6,
-            "output_power_w": [20, 30, 40, 50, 60, 80, 100],
-            "source_type": "封腔式 CO2 激光器(不需外部高压电源)",
-            "requires_water_cooling": true,
-            "power_control": "模拟 0–10 V / TTL / 数字",
-            "_note": "封腔机型自带电源与风冷,省掉高压与管路,是工业化机器的换档方向"
-          },
-          "used_for": "把机器从「玻璃管玩具」换成「工业光源」的档位;功率上限从 40 W 提到 100 W 级,切割厚度与速度上限随之提高"
-        },
-        {
-          "id": "laser-diode-808nm-1w",
-          "name": "红外二极管激光模块 808 nm / 1 W",
-          "vendor": "通用二极管模块(Coherent / Thorlabs 等同波段产品可参)",
-          "model": "808 nm 1 W 二极管模块(带 TTL 调光与准直输出)",
-          "source": { "doc": "Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 808,
-            "rated_power_w": 1.0,
-            "source_type": "半导体二极管(近红外,准直输出)",
-            "focused_spot_diameter_mm": 0.2,
-            "requires_water_cooling": false,
-            "cooling": "风冷(强制对流 + 散热片)",
-            "power_control": "TTL/PWM 模拟调光",
-            "safety_class": "3B(开光)/4(近距离直视危险)",
-            "_note": "1~2 W 的 808 nm 成品模块是市场通行档位,焦点光斑 ~0.1~0.3 mm;不切透大部分材料,只做标记/浅刻"
-          },
-          "used_for": "低成本标记机、只刻不切的应用;低功率低风险,但换材料与换功率都要重新标定"
-        },
-        {
-          "id": "laser-dpss-355nm-5w",
-          "name": "二极管泵浦紫外(蓝光)激光器 355 nm / 5 W",
-          "vendor": "Coherent(UV 激光源产品线)",
-          "model": "355 nm 5 W 级 UV 激光源",
-          "source": { "doc": "Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 355,
-            "rated_power_w": 5,
-            "source_type": "DPSS(1064 nm 泵浦 → 三倍频 355 nm)",
-            "focused_spot_diameter_mm": 0.15,
-            "requires_water_cooling": true,
-            "cooling": "水冷 + 专用 UV 滤光(镜片/防护窗必须透 355 nm)",
-            "power_control": "模拟/TTL",
-            "_note": "355 nm 属 UV-C 边缘,石英玻璃透过、树脂不透;UV 对皮肤与眼睛的伤害远大于 1064 nm"
-          },
-          "used_for": "精细雕刻/打标(焦点更小、边缘更锐);从 808 nm 换到 355 nm 是「更贵但更精细」的一档"
-        },
-        {
-          "id": "laser-fiber-1064nm-20w",
-          "name": "光纤激光器 1064 nm / 20 W",
-          "vendor": "锐科 Raycus / IPG Photonics",
-          "model": "Raycus CW 光纤激光器(高功率连续型)20 W 级",
-          "source": { "doc": "Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 1064,
-            "rated_power_w": 20,
-            "source_type": "掺铒单模光纤激光(需准直器 + 聚焦镜筒)",
-            "beam_quality_m2": 1.3,
-            "focused_spot_diameter_mm": 0.05,
-            "requires_water_cooling": true,
-            "cooling": "闭式冷水机 chiller",
-            "power_control": "0–10 V 模拟 / TTL",
-            "safety_class": "4(1064 nm 不可见,反射危害高)",
-            "_note": "M² 与实际光斑按准直/聚焦光学计算;光纤机的安全等级最高,必须配 1064 nm 专用防护镜"
-          },
-          "used_for": "工业级打标与切割;20 W 连续光纤的功率密度远高于 1~2 W 二极管,是「从标记机升级到加工机」的一档"
-        }
-      ]
-    },
-    {
-      "category": "optics",
-      "items": [
-        {
-          "id": "lens-focusing-f1064-f4",
-          "name": "聚焦焦镜 f=106.4 mm F#4",
-          "vendor": "Edmund Optics(F# 系列)/ 中国产通用 F#4 焦镜",
-          "model": "F#4 聚焦透镜 f=106.4 mm(通光口径 1 英寸)",
-          "source": { "doc": "Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "focal_length_mm": 106.4,
-            "f_number": 4.0,
-            "clear_aperture_mm": 25.4,
-            "wavelength_nm": 1064,
-            "_note": "1064 nm 专用镀膜(fused silica 基材);透过率与镀膜波段需与激光波长匹配"
-          },
-          "used_for": "1064 nm 光纤/二极管光路的聚焦;焦距与 F# 共同决定焦点光斑大小(越小越细、但焦深越浅)"
-        },
-        {
-          "id": "lens-aspheric-f80",
-          "name": "胶合非球面透镜 f=80 mm",
-          "vendor": "Thorlabs",
-          "model": "N-BK7 非球面透镜 LA1172(f=80 mm,Ø25.4 mm)",
-          "source": { "doc": "Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "focal_length_mm": 80,
-            "clear_aperture_mm": 25.4,
-            "material": "N-BK7 硼硅玻璃",
-            "wavelength_range_nm": [400, 1100],
-            "_note": "非球面镜在 808~1064 nm 均可透过;具体焦距/口径以厂商当前数据手册为准"
-          },
-          "used_for": "中小功率(≤ 5 W)模块的聚焦,焦距短 ⇒ 工作距离小、装调方便"
-        },
-        {
-          "id": "lens-quartz-fused-silica",
-          "name": "熔融石英透镜(355/808 nm 适用)",
-          "vendor": "Thorlabs",
-          "model": "熔融石英(fused silica)透镜 LA 系列",
-          "source": { "doc": "Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "熔融石英(fused silica)",
-            "wavelength_range_nm": [190, 2500],
-            "clear_aperture_mm": 25.4,
-            "_note": "普通玻璃(K9/BK7)在 355 nm 附近吸收严重,必须换石英;石英也贵、易碎"
-          },
-          "used_for": "355 nm UV 与 808 nm 近红外的聚焦/保护窗;材料选择错了光会直接被吸收"
-        },
-        {
-          "id": "laser-alignment-crosshair-650nm",
-          "name": "十字线对位激光模块 650 nm / 5 mW",
-          "vendor": "通用可见光二极管模块(Thorlabs 等有同波段产品)",
-          "model": "650 nm 5 mW 十字线模块(TTL 调光)",
-          "source": { "doc": "Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 650,
-            "output_power_mw": 5,
-            "beam_shape": "十字线(带分光窗)",
-            "power_control": "TTL 开关/调光",
-            "cooling": "风冷",
-            "safety_class": "2(5 mW 可见光,仍不可直视)",
-            "_note": "5 mW / 650 nm 是市场通行的对位模块档位;型号命名各厂不一"
-          },
-          "used_for": "装调对位:把激光光斑与相机看到的工作台基准对齐,建立「机器坐标 ↔ 图像坐标」的映射"
-        },
-        {
-          "id": "align-ir-light-850nm",
-          "name": "红外对位光源 850 nm",
-          "vendor": "Thorlabs(850 nm LED 源)/ 通用红外补光板",
-          "model": "850 nm LED 源(M850 系列)",
-          "source": { "doc": "Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 850,
-            "source_type": "红外 LED(不干扰可见光观察)",
-            "irradiance_note": "输出光功率按型号(M850 系列)不同",
-            "_note": "对位时用红外照明可避免可见光影响雕刻视线,但相机需对 850 nm 敏感(IR-cut 滤镜需关)"
-          },
-          "used_for": "相机对位时的均匀照明;IR-cut 滤镜可切换是选相机时的硬指标"
-        },
-        {
-          "id": "camera-lens-12mm",
-          "name": "机器视觉镜头 12 mm",
-          "vendor": "Computar(工业镜头厂商)",
-          "model": "12 mm 机器视觉镜头(C/CS 接口,1/4\"~1/1.8\" 靶面系列)",
-          "source": { "doc": "Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products", "accessed": "2026-11-14" },
-          "specs": {
-            "focal_length_mm": 12,
-            "f_number": [1.4, 2.8],
-            "sensor_size_inch": [0.25, 0.5],
-            "mount": "C / CS",
-            "_note": "同一焦距下光圈与靶面覆盖有多个档位,选型以厂商型号表为准;焦距与工作距离一起决定「每像素多少毫米」"
-          },
-          "used_for": "相机的成像镜头;与 `camera` 类的 `pixel_size_um` 一起决定定位分辨率(12 mm 镜头、工作距离 100 mm ⇒ 放大约 0.14,4 µm 像素对应物面每像素约 0.03 mm)"
-        }
-      ]
-    },
-    {
-      "category": "camera",
-      "items": [
-        {
-          "id": "cam-ov2640-usb",
-          "name": "USB 摄像头 OV2640",
-          "vendor": "OmniVision(模组为通用 USB 摄像头)",
-          "model": "OV2640(2 MP 图像传感器)",
-          "source": { "doc": "OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "resolution_px": [1600, 1200],
-            "sensor_size_inch": 0.25,
-            "pixel_size_um": 2.2,
-            "max_fps": 30,
-            "shutter": "滚动快门(rolling shutter)",
-            "interface": "USB 2.0(模组自带 MCU 压缩输出)"
-          },
-          "used_for": "入门机的主相机;分辨率足够做标定与工件定位,滚动快门在快速运动时会有形变"
-        },
-        {
-          "id": "cam-ov9281-global-shutter",
-          "name": "全局快门相机 OV9281",
-          "vendor": "OmniVision",
-          "model": "OV9281(1280×800,全局快门)",
-          "source": { "doc": "OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "resolution_px": [1280, 800],
-            "sensor_size_inch": 0.25,
-            "pixel_size_um": 4.0,
-            "max_fps": 120,
-            "shutter": "全局快门(global shutter)",
-            "interface": "MIPI CSI-2 / USB 2.0(视模组而定)"
-          },
-          "used_for": "机器视觉主相机;4 µm 像素 + 全局快门 = 运动下不形变,是标定与工件识别的首选"
-        },
-        {
-          "id": "cam-openmv-h7-r2",
-          "name": "开源智能相机 OpenMV H7 R2",
-          "vendor": "OpenMV",
-          "model": "OpenMV H7 R2",
-          "source": { "doc": "OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2", "accessed": "2026-11-14" },
-          "specs": {
-            "mcu": "STM32H7II(480 MHz)",
-            "sram_kb": 1024,
-            "sensor": "OV5640",
-            "max_resolution_px": [1920, 1080],
-            "max_fps": 60,
-            "interface": "USB 2.0 High-Speed / CSI / UART",
-            "_note": "60 fps 为 QVGA 量级下的帧率;1080p 下帧率显著下降"
-          },
-          "used_for": "一体化视觉主控(自带 MCU 跑识别算法);既能当相机也能当上位机,是「相机即控制器」的方案"
-        },
-        {
-          "id": "cam-flir-blackfly-s-bfsu3-51s5m",
-          "name": "工业 USB3 相机 Blackfly S BFS-U3-51S5M",
-          "vendor": "Teledyne FLIR(FLIR)",
-          "model": "BFS-U3-51S5M(Sony IMX264,5 MP)",
-          "source": { "doc": "Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "resolution_px": [2448, 2048],
-            "sensor": "Sony IMX264(全局快门)",
-            "sensor_size_inch": 0.55,
-            "pixel_size_um": 4.9,
-            "max_fps": 60,
-            "interface": "USB 3.1 Vision"
-          },
-          "used_for": "工业级视觉:大靶面 + 全局快门 ⇒ 景深大、畸变小、标定更稳;也是「精度档」最贵的一档"
-        }
-      ]
-    },
-    {
-      "category": "projector",
-      "items": [
-        {
-          "id": "proj-dlp4500-dmd",
-          "name": "DLP 微显示 DMD 0.45\" WXGA",
-          "vendor": "Texas Instruments",
-          "model": "DLP4500(0.45-inch WXGA DMD)",
-          "source": { "doc": "TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500", "accessed": "2026-11-14" },
-          "specs": {
-            "dmd_size_inch": 0.45,
-            "native_resolution_px": [1920, 1080],
-            "light_source": "蓝光 LED",
-            "micro_mirror_count": 2368320,
-            "_note": "DMD 本体不含光源与驱动;整机亮度取决于 LED 光源与散热"
-          },
-          "used_for": "结构光/投影式标定的成像核心;分辨率决定投影图案的像素粒度"
-        },
-        {
-          "id": "proj-dlp-lightcrafter-4500",
-          "name": "DLP LightCrafter 4500 评估板",
-          "vendor": "Texas Instruments",
-          "model": "DLPLCR4500EVM(DLP LightCrafter™ 4500)",
-          "source": { "doc": "TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM", "accessed": "2026-11-14" },
-          "specs": {
-            "dmd": "DLP4500(0.45\" WXGA)",
-            "native_resolution_px": [1920, 1080],
-            "light_source": "蓝光 LED",
-            "pattern_rate_fps": 22,
-            "pattern_modes": "内部图形/视频/外部触发",
-            "_note": "内部图案模式最高约 22 fps,外部视频输入可达 60 fps;是「投影法工件坐标标定」的可买原型"
-          },
-          "used_for": "投影式标定的整机原型:投影结构光图案 + 相机拾取 ⇒ 求出工件坐标系"
-        },
-        {
-          "id": "proj-uv-led-405nm",
-          "name": "405 nm UV LED 图案板 + 步进 XY 平台",
-          "vendor": "自制机构 + Thorlabs 405 nm 光源(光源段)",
-          "model": "UV LED 图案掩膜板(XY 步进平台带动)",
-          "source": { "doc": "Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 405,
-            "pattern_area_mm": [100, 100],
-            "drive": "步进电机 XY 平台(带编码器可选)",
-            "power_control": "LED PWM 调光",
-            "_note": "405 nm 属近 UV,树脂/普通 PC 不透;结构为自制,参数按设计目标给出"
-          },
-          "used_for": "低成本投影标定:逐行扫描投影条纹,相机拾取后拟合工件坐标"
-        },
-        {
-          "id": "proj-laser-grid-650nm",
-          "name": "650 nm 激光点阵/网格投影(振镜或 XY 平台)",
-          "vendor": "通用可见光二极管模块 + 自制扫描机构",
-          "model": "650 nm 5 mW 指示激光 + 步进 XY 画网格",
-          "source": { "doc": "Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件", "accessed": "2026-11-14" },
-          "specs": {
-            "wavelength_nm": 650,
-            "output_power_mw": 5,
-            "scan": "步进 XY 平台(慢、稳)或振镜(快、需标定)",
-            "pattern_area_mm": [200, 200],
-            "power_control": "TTL 开关"
-          },
-          "used_for": "散斑/点阵式结构光标定:不用专用 DLP,靠采样的点阵反求坐标关系"
-        }
-      ]
-    },
-    {
-      "category": "calibration_target",
-      "items": [
-        {
-          "id": "target-aruco-100x100",
-          "name": "ArUco 标定板 100×100 mm",
-          "vendor": "打印/亚克力激光刻字自制(标记字典:OpenCV ArUco)",
-          "model": "ArUco 4×4_50,单标记边长 50 mm",
-          "source": { "doc": "OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html", "accessed": "2026-11-14" },
-          "specs": {
-            "board_size_mm": [100, 100],
-            "marker_edge_mm": 50,
-            "dictionary": "ArUco 4x4_50",
-            "marker_count": 4,
-            "surface": "哑光相纸 或 亚克力激光刻字(不反光)",
-            "_note": "边长需实测(打印缩放是主要误差源);亚克力刻字版可长期使用且尺寸稳定"
-          },
-          "used_for": "工件坐标系标定:给出 4 个已知点的图像坐标,用于解「机器坐标 ↔ 像素」映射"
-        },
-        {
-          "id": "target-apriltag-36h11",
-          "name": "AprilTag 36h11 标定板 100×100 mm",
-          "vendor": "打印/激光刻字自制(标记族:AprilTag 36h11)",
-          "model": "AprilTag 36h11",
-          "source": { "doc": "AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag", "accessed": "2026-11-14" },
-          "specs": {
-            "board_size_mm": [100, 100],
-            "family": "36h11",
-            "marker_edge_mm": 50,
-            "marker_count": 4,
-            "detection": "单标签即可 ID 识别(无需整张板的多标签几何)",
-            "_note": "36h11 是 11×11 bit、36 个标签的族号;边缘留白需 ≥ 标签边长的 1/4"
-          },
-          "used_for": "与 ArUco 等价的替代标记族;若上位机已集成 AprilTag 检测,优先用它"
-        },
-        {
-          "id": "target-chessboard-a3",
-          "name": "棋盘格标定板 A3",
-          "vendor": "打印自制(标准棋盘格图案)",
-          "model": "A3 棋盘格(10×14 内角点,格边 20 mm)",
-          "source": { "doc": "OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html", "accessed": "2026-11-14" },
-          "specs": {
-            "board_size_mm": [297, 420],
-            "inner_corners": [10, 14],
-            "square_size_mm": 20,
-            "surface": "哑光打印(裱在硬板上)",
-            "_note": "A3 = 297×420 mm;10×14 内角点对应 11×15 = 22×30 cm 图案区,四周留白"
-          },
-          "used_for": "相机内参标定(焦距/畸变);标定后才有资格谈毫米级定位精度"
-        },
-        {
-          "id": "target-cnc-aluminum-plate",
-          "name": "CNC 加工铝标定板 6061",
-          "vendor": "自制(CNC 加工件)",
-          "model": "6061 铝标定板 100×100×5 mm + ArUco 激光刻码",
-          "source": { "doc": "本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html", "accessed": "2026-11-14" },
-          "specs": {
-            "board_size_mm": [100, 100],
-            "thickness_mm": 5,
-            "material": "6061-T6 铝合金",
-            "flatness_tolerance_mm": 0.05,
-            "surface": "阳极氧化黑 + 激光刻码(白色填充)",
-            "_note": "平面度与刻码深度是这台机器自身的误差源,应作为参数进入仿真"
-          },
-          "used_for": "长期使用的「机器自检靶」:每次开工前拍一张,验证相机→机器坐标的映射还准不准"
-        }
-      ]
-    },
-    {
-      "category": "workholding",
-      "items": [
-        {
-          "id": "wh-spoilboard-mdf",
-          "name": "牺牲板 MDF 6 mm(自制)",
-          "vendor": "自制(CNC 加工/拼装)",
-          "model": "MDF 牺牲板 + 铝压条压紧",
-          "source": { "doc": "本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目", "accessed": "2026-11-14" },
-          "specs": {
-            "thickness_mm": 6,
-            "material": "MDF 中密度纤维板",
-            "size_mm": [500, 300],
-            "flatness_tolerance_mm": 0.5,
-            "_note": "牺牲板会被切穿,需要定期更换;平面度误差直接变成工件高度误差"
-          },
-          "used_for": "承载待加工板材;切割时把「材料被破坏」这件事变成一个可预期的损耗"
-        },
-        {
-          "id": "wh-honeycomb-bed",
-          "name": "蜂窝铝工作台(自制)",
-          "vendor": "自制(六角铝蜂窝 + 铝面板)",
-          "model": "Φ6 mm 蜂窝铝工作台 500×300 mm",
-          "source": { "doc": "本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目", "accessed": "2026-11-14" },
-          "specs": {
-            "cell_diameter_mm": 6,
-            "cell_pitch_mm": 19,
-            "plate_thickness_mm": 19,
-            "material": "6061-T6 铝合金",
-            "size_mm": [500, 300],
-            "_note": "蜂窝台面能显著降低材料背面被支撑点压伤/反光烧灼的风险"
-          },
-          "used_for": "薄板(亚克力/碳纤维)的支撑,减少热变形;对仿真来说它是「支撑约束分布」"
-        },
-        {
-          "id": "wh-clamp-toggle",
-          "name": "夹紧件(可调压夹/凸轮夹)",
-          "vendor": "McMaster-Carr(夹具产品线)",
-          "model": "Toggle Clamp / 可调压紧夹(夹持力可调型)",
-          "source": { "doc": "McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/", "accessed": "2026-11-14" },
-          "specs": {
-            "clamp_force_range_n": [220, 2200],
-            "hold_down_height_mm": [50, 150],
-            "mount": "T 型槽 / M6 螺栓",
-            "_note": "夹持力范围随具体型号变化,这里给的是该类产品线的常见量级"
-          },
-          "used_for": "把工件固定在台面上;夹持力不足 ⇒ 切割振动位移;夹持力过大 ⇒ 薄板变形"
-        },
-        {
-          "id": "wh-vacuum-table",
-          "name": "真空吸附台(自制)",
-          "vendor": "自制(真空泵 + 海绵台面)",
-          "model": "真空吸附工作台 500×300 mm",
-          "source": { "doc": "本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别", "accessed": "2026-11-14" },
-          "specs": {
-            "table_size_mm": [500, 300],
-            "target_vacuum_kpa": -60,
-            "pump_flow_m3_per_h": 120,
-            "seal": "周边硅胶密封条 + 海绵台面",
-            "_note": "负压值与漏气量有关;漏气会让真空建立变慢,影响开机节拍"
-          },
-          "used_for": "薄板与轻质材料的整体夹持,夹持力分布均匀,不压出局部凹坑"
-        }
-      ]
-    },
-    {
-      "category": "cooling_exhaust",
-      "items": [
-        {
-          "id": "exhaust-fume-extractor",
-          "name": "工业排烟(单点抽烟)",
-          "vendor": "Nederman",
-          "model": "Nederman 单点排烟系列",
-          "source": { "doc": "Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors", "accessed": "2026-11-14" },
-          "specs": {
-            "hose_diameter_mm": 100,
-            "airflow_m3_per_h": [800, 2200],
-            "filter": "外部除尘(filter box)或直接排风",
-            "_note": "风量按机型分档;烟雾量大的材料(亚克力/纤维板)需要按排烟量选型"
-          },
-          "used_for": "把雕刻产生的烟尘排走;排烟不足 ⇒ 材料表面污染、镜头积碳、触发烟雾报警"
-        },
-        {
-          "id": "exhaust-hose-100mm",
-          "name": "耐温排烟软管 Φ100",
-          "vendor": "通用件(Guline 等工业软管厂商)",
-          "model": "Φ100 耐温软管(铝箔/PVC/PU)",
-          "source": { "doc": "Guline 官方站(工业软管产品目录),https://www.guline.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "diameter_mm": 100,
-            "temperature_rating_c": [-20, 120],
-            "material": "PVC 螺旋钢丝 / 铝箔 / PU",
-            "_note": "靠近切割点的管段温度最高,材质与隔热层决定寿命"
-          },
-          "used_for": "连接排烟口与切割区;软管长度与弯折会改变风阻(风量下降)"
-        },
-        {
-          "id": "chiller-water-2l",
-          "name": "激光冷水机(冷却水循环)",
-          "vendor": "通用件(工业冷水机;DIY 常用 2~4 L 级)",
-          "model": "2 L/min 级工业冷水机",
-          "source": { "doc": "本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目", "accessed": "2026-11-14" },
-          "specs": {
-            "cooling_capacity_w": 500,
-            "flow_l_per_min": 2.0,
-            "setpoint_range_c": [15, 35],
-            "outlet_temp_stability_k": 1.0,
-            "_note": "冷却能力需覆盖激光器发热量;CO2 40 W 机的典型排热量在数百瓦量级"
-          },
-          "used_for": "CO2 玻璃管与光路的水冷;水温过高 ⇒ 镜片镀膜损伤、功率下降"
-        },
-        {
-          "id": "assist-air-pump",
-          "name": "气辅气泵",
-          "vendor": "通用件(小型隔膜/活塞气泵)",
-          "model": "微型气泵(带调压阀)",
-          "source": { "doc": "本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目", "accessed": "2026-11-14" },
-          "specs": {
-            "flow_l_per_min": 25,
-            "max_pressure_bar": 0.8,
-            "power_w": 25,
-            "control": "针阀调压 + 电磁阀通断(TTL/信号控制)"
-          },
-          "used_for": "给切割点吹气:带走熔渣与烟雾、保护镜片;气压与风量直接影响切缝宽度"
-        },
-        {
-          "id": "assist-nozzle-8mm",
-          "name": "气嘴 Φ8 mm(单孔/多孔)",
-          "vendor": "通用件(铜/不锈钢喷嘴)",
-          "model": "Φ8 mm 单孔喷嘴 / Φ8 mm 多孔阵列喷嘴",
-          "source": { "doc": "本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目", "accessed": "2026-11-14" },
-          "specs": {
-            "nozzle_diameter_mm": 8,
-            "hole_count": [1, 5],
-            "standoff_mm": [5, 15],
-            "material": "铜 / 304 不锈钢",
-            "_note": "单孔嘴风速高、聚焦好;多孔嘴覆盖面积大、周边烟雾清理好"
-          },
-          "used_for": "决定气流落点与切缝形状;喷嘴离工件太远会让气流「散掉」,保护效果下降"
-        },
-        {
-          "id": "smoke-detector",
-          "name": "烟雾报警器",
-          "vendor": "Ei Electronics",
-          "model": "Ei Electronics 光电式烟雾报警器",
-          "source": { "doc": "Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "detection_type": "光电式烟雾",
-            "power": "9 V 备份电池 / 220 V 供电",
-            "interlink": "可多机有线级联",
-            "_note": "此类报警器对高浓度烟雾会误报/触发,是排烟系统的硬约束"
-          },
-          "used_for": "安全联锁:排烟故障 ⇒ 切断激光使能;它把「排烟能力」变成一个能判定的约束"
-        }
-      ]
-    },
-    {
-      "category": "material",
-      "items": [
-        {
-          "id": "mat-basswood-panel",
-          "name": "椴木层板 3 mm",
-          "vendor": "通用木料(椴木 Tilia spp.)",
-          "model": "椴木(Basswood)薄板",
-          "source": { "doc": "USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "椴木(Basswood)",
-            "density_kg_per_m3": 450,
-            "thickness_options_mm": [3, 5, 9],
-            "thermal_conductivity_w_per_mk": 0.12,
-            "engraving_energy_density_j_per_mm2": [0.05, 0.3],
-            "cutthrough_energy_density_j_per_mm2": [0.5, 2.0],
-            "needs_air_assist": false,
-            "_note": "能量密度为工程估算区间(非厂商标称);椴木是最典型的「入门雕刻材料」"
-          },
-          "used_for": "浅雕刻与薄板切割的标准材料;能量密度低 ⇒ 功率档位的下界参照"
-        },
-        {
-          "id": "mat-birch-plywood",
-          "name": "桦木胶合板 3/5/9/12 mm",
-          "vendor": "UPM(桦木胶合板产品线)",
-          "model": "UPM Grada 桦木胶合板",
-          "source": { "doc": "UPM 官方站(桦木胶合板产品线),https://www.upm.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "桦木(Betula)胶合板,酚醛胶",
-            "density_kg_per_m3": 690,
-            "thickness_options_mm": [3, 5, 9, 12],
-            "engraving_energy_density_j_per_mm2": [0.1, 0.5],
-            "cutthrough_energy_density_j_per_mm2": [0.8, 3.0],
-            "needs_air_assist": true,
-            "_note": "胶层在切透时会烧焦发黑,气辅能明显改善切边"
-          },
-          "used_for": "结构件与箱体类雕刻;多层胶合板的能量需求高于椴木,决定功率档位"
-        },
-        {
-          "id": "mat-mdf",
-          "name": "MDF 密度板 3/6/9 mm",
-          "vendor": "UPM(MDF 产品线)",
-          "model": "UPM MDF 标准板",
-          "source": { "doc": "UPM 官方站(MDF 产品线),https://www.upm.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "中密度纤维板(MDF)",
-            "density_kg_per_m3": 750,
-            "thickness_options_mm": [3, 6, 9, 12, 18],
-            "engraving_energy_density_j_per_mm2": [0.2, 1.0],
-            "cutthrough_energy_density_j_per_mm2": [1.5, 5.0],
-            "needs_air_assist": true,
-            "_note": "纤维断面易起毛燃烧、边缘焦黑明显;能量密度在同类板材里偏高"
-          },
-          "used_for": "最常见的雕刻板材(便宜、幅面大);也用作牺牲板"
-        },
-        {
-          "id": "mat-acrylic-pmma",
-          "name": "亚克力 PMMA 3/5 mm",
-          "vendor": "Evonik(PLEXIGLAS®)",
-          "model": "PLEXIGLAS® 浇铸/挤塑板(PMMA)",
-          "source": { "doc": "Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "聚甲基丙烯酸甲酯(PMMA)",
-            "density_kg_per_m3": 1180,
-            "thickness_options_mm": [2, 3, 5, 8, 10],
-            "glass_transition_temp_c": 105,
-            "engraving_energy_density_j_per_mm2": [0.3, 1.0],
-            "cutthrough_energy_density_j_per_mm2": [1.5, 4.0],
-            "needs_air_assist": true,
-            "_note": "CO2 对 PMMA 吸收好、切边光亮;红色/蓝色等染料会改变吸收率"
-          },
-          "used_for": "非金属切割的标杆材料;能量需求中等但边缘质量最容易被「看出差别」"
-        },
-        {
-          "id": "mat-carbonfiber-epoxy",
-          "name": "碳纤维板(碳纤维 + 环氧)2/3 mm",
-          "vendor": "Toray / Hexcel(碳纤维预浸料体系)",
-          "model": "碳纤维/环氧 预浸料压制板",
-          "source": { "doc": "Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "碳纤维增强环氧树脂(CFRP)",
-            "density_kg_per_m3": 1550,
-            "thickness_options_mm": [2, 3, 4],
-            "thermal_expansion_coeff_per_K": 3.0e-6,
-            "engraving_energy_density_j_per_mm2": [1.0, 4.0],
-            "cutthrough_energy_density_j_per_mm2": [5.0, 15.0],
-            "needs_air_assist": true,
-            "_note": "激光主要烧蚀环氧基体 ⇒ 大量烟雾与飞溅,必须气辅 + 强排烟;碳纤维本身几乎不吸收 CO2 激光"
-          },
-          "used_for": "难加工材料的极限档;用它来标定「功率 + 气辅 + 排烟」的组合上限"
-        },
-        {
-          "id": "mat-anodized-aluminum",
-          "name": "阳极氧化铝板(激光打标用)",
-          "vendor": "通用铝材(6061-T6 阳极氧化)",
-          "model": "6061-T6 阳极氧化铝板 1/2 mm",
-          "source": { "doc": "本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目", "accessed": "2026-11-14" },
-          "specs": {
-            "material": "6061-T6 铝合金(阳极氧化膜)",
-            "density_kg_per_m3": 2700,
-            "thickness_options_mm": [1, 2, 3],
-            "melting_point_c": 660,
-            "engraving_energy_density_j_per_mm2": [5.0, 20.0],
-            "cutthrough_energy_density_j_per_mm2": [20.0, 60.0],
-            "needs_air_assist": true,
-            "_note": "CO2 激光打标铝靠去掉阳极层显色,不切透;能量需求远高于木材"
-          },
-          "used_for": "金属打标档位;也用来标定「同功率下不同材料吸收率」的差别"
-        }
-      ]
-    },
-    {
-      "category": "fastener",
-      "items": [
-        {
-          "id": "fastener-tnut-m5",
-          "name": "T 型槽螺母 M5(弹簧滚珠型)",
-          "vendor": "米思 MISUMI(HFS/HSF 配套 T 型螺母)",
-          "model": "M5 T 型螺母(压入式,带弹簧)",
-          "source": { "doc": "米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/", "accessed": "2026-11-14" },
-          "specs": {
-            "thread": "M5×0.8",
-            "length_mm": 10,
-            "shaft_size_mm": 5,
-            "type": "压入式 T 型螺母(带弹簧滚珠)",
-            "material": "碳钢(镀锌)/ 不锈钢",
-            "_note": "与 20/40 宽型材的槽宽匹配;槽宽不符则拧不到底"
-          },
-          "used_for": "型材框架的所有连接点;刚度与预紧力影响机架在振动下的微位移"
-        },
-        {
-          "id": "fastener-shcs-m4x20",
-          "name": "内六角圆柱头螺钉 ISO 4762 M4×20",
-          "vendor": "McMaster-Carr(内六角圆柱头螺钉产品线)",
-          "model": "ISO 4762 / DIN 912 M4×20(不锈钢 A2-70)",
-          "source": { "doc": "McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/", "accessed": "2026-11-14" },
-          "specs": {
-            "thread": "M4×0.7",
-            "length_mm": 20,
-            "head_diameter_mm": 7,
-            "head_height_mm": 4,
-            "material": "不锈钢 A2-70(304)/ 合金钢 12.9 级",
-            "_note": "同一标准件不同强度等级(8.8 / 10.9 / 12.9)预紧力差别很大"
-          },
-          "used_for": "运动部件与承力件连接;预紧力不足 ⇒ 运动中松动、间隙增大"
-        },
-        {
-          "id": "fastener-heatinsert-m3",
-          "name": "黄铜热熔螺母 M3",
-          "vendor": "McMaster-Carr(螺纹嵌件产品线)",
-          "model": "M3×0.5 热熔式黄铜螺母(长 4 mm)",
-          "source": { "doc": "McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/", "accessed": "2026-11-14" },
-          "specs": {
-            "thread": "M3×0.5",
-            "length_mm": 4,
-            "outer_diameter_mm": 4.6,
-            "material": "黄铜",
-            "install": "热熔压入(烙铁)或超声焊接",
-            "_note": "嵌件与板材的热膨胀系数不同 ⇒ 温差大时会松动"
-          },
-          "used_for": "铝件/亚克力等非金属件的螺纹连接;反复拆装不会像直接打孔那样磨损"
-        },
-        {
-          "id": "fastener-lhx-m3",
-          "name": "内六角扳手(对边 3 mm)",
-          "vendor": "通用工具件",
-          "model": "3 mm 内六角扳手(ISO 4762 对边)",
-          "source": { "doc": "McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/", "accessed": "2026-11-14" },
-          "specs": {
-            "hex_size_mm": 3,
-            "length_mm": [65, 75, 90],
-            "material": "铬钒钢 / S2 工具钢",
-            "_note": "工具件,不参与物理仿真;列出仅为了完整记录装配辅料"
-          },
-          "used_for": "装配辅料(不进入仿真);记录在此以便复现装配过程"
-        }
-      ]
+     "id": "alu-profile-4080",
+     "name": "铝型材 4080",
+     "vendor": "米思 MISUMI(HFS 系列)",
+     "model": "HFS8-4080",
+     "source": {
+      "doc": "MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "profile_size_mm": [
+       40,
+       80
+      ],
+      "material": "6063-T5 铝合金",
+      "thermal_expansion_coeff_per_K": 2.3e-05,
+      "density_kg_per_m3": 2700,
+      "stock_length_mm": [
+       2000,
+       3000,
+       4000
+      ],
+      "_note": "长料(2 m 以上)需要拼接与接缝加强,运输与装夹是主要成本"
+     },
+     "used_for": "大尺寸/高刚度机架(50×50×50 cm 级)的立柱与底座;80 mm 边可放 T 型槽工作台面",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);MISUMI 铝型材 HFS 系列规格页(HFS8-4080),https://www.misumi-ec.com/(访问 2026-11-14)"
+     },
+     "material": "6063-T5 铝合金(型材)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「frame|profile|extrusion」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
     }
-  ]
+   ]
+  },
+  {
+   "category": "linear_motion",
+   "items": [
+    {
+     "id": "linear-rail-mgn12h",
+     "name": "微型直线导轨 MGN12H",
+     "vendor": "上银 HIWIN(等效国产件 MGN12 / MGN12H)",
+     "model": "MGN12H",
+     "source": {
+      "doc": "HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "rail_width_mm": 12,
+      "mounting_hole_pitch_mm": [
+       20,
+       30,
+       40,
+       50
+      ],
+      "repeatability_mm": 0.01,
+      "rail_length_mm": [
+       100,
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       1000,
+       1200,
+       1500
+      ],
+      "accuracy_grade": "P(普通级)",
+      "_note": "repeatability_mm 取普通精度等级(P)的标称反向重复定位精度 ±0.01 mm;实际值随安装与个体差异波动"
+     },
+     "used_for": "轻载滑台(相机 XY 台、升降 Z 轴);决定这些轴的直线度与重复定位误差上限",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);HIWIN 直线滑块/直线导轨产品与规格页(MGN / HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)"
+     },
+     "material": "45# 钢导轨 + 铝滑块(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「linear_motion|linear-rail」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "linear-rail-hgr20",
+     "name": "重载直线导轨 HGR20",
+     "vendor": "上银 HIWIN",
+     "model": "HGR20",
+     "source": {
+      "doc": "HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "rail_width_mm": 20,
+      "mounting_hole_pitch_mm": [
+       20,
+       30,
+       40,
+       50,
+       60
+      ],
+      "repeatability_mm": 0.01,
+      "rail_length_mm": [
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       1000,
+       1200,
+       1500,
+       2000
+      ],
+      "accuracy_grade": "P(普通级)"
+     },
+     "used_for": "承载主滑台(X/Y 行程);刚度与承载直接决定激光头移动时的振幅与最终雕刻精度",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);HIWIN 直线滑块/直线导轨产品与规格页(HGR 系列),https://www.hiwin.tw/products/linear_guideway/linear_guideway_list.aspx(访问 2026-11-14)"
+     },
+     "material": "45# 钢导轨 + 铝滑块(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「linear_motion|linear-rail」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "linear-bearing-lm8uu",
+     "name": "直线轴承 LM8UU(配 8 mm 光轴)",
+     "vendor": "通用件(行业标准 LM8UU;McMaster-Carr 等有同规格产品)",
+     "model": "LM8UU / 8 mm 冷拉光轴",
+     "source": {
+      "doc": "McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "bore_diameter_mm": 8,
+      "outer_diameter_mm": 16,
+      "bearing_length_mm": 24,
+      "shaft_diameter_mm": 8,
+      "shaft_length_mm": [
+       100,
+       150,
+       200,
+       300,
+       400,
+       500
+      ],
+      "shaft_tolerance": "h5(磨光光轴)",
+      "_note": "LM8UU 的 8×16×24 mm 为行业通用外形;光轴直线度/圆度按 h5 公差"
+     },
+     "used_for": "低成本 Z 轴 / 对位轴 / 手动调节轴;是入门机最省的方案,刚度与寿命明显低于导轨",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);McMaster-Carr 直线轴承产品页(8 mm 直线轴承,LM8UU 通用外形 8×16×24 mm),https://www.mcmaster.com/products/linear-bearings/(访问 2026-11-14)"
+     },
+     "material": "GCr15 轴承钢 + A2 不锈钢壳",
+     "material_basis": "推断:由 id/类别词元()匹配规则「bearing|pulley-od」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "x_nut_seat",
+     "name": "螺母座(x 丝杠 ∅8,孔 H8;规格来自 fits.json#x_screw_in_x_nut)",
+     "vendor": "自制(车削 6061-T6)",
+     "model": "",
+     "source": {
+      "doc": "M9 实体化:规格来自 catalog/fits.json 配合声明(真源)",
+      "accessed": "2026-12-01"
+     },
+     "tolerance_band": {
+      "nominal_mm": 8.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.022,
+      "class": "H8",
+      "basis": "ISO 286-2",
+      "source": "ISO 286-2 ∅8 H8(孔);M9 实体化"
+     },
+     "make_or_buy": "自制",
+     "tolerance": "孔 ∅8 H8(+0.022/0)(ISO 286-2;M9 实体化)",
+     "material": "6061-T6(车削)+H8 攻丝孔",
+     "material_basis": "推断:由 id/类别词元()匹配规则「nut-seat|nut_seat」;厂商规格页为准",
+     "process": "车削 + 攻丝"
+    },
+    {
+     "id": "z_nut_seat",
+     "name": "螺母座(z 丝杠 T8×8,孔 H8;规格来自 fits.json#z_screw_in_z_nut_seat)",
+     "vendor": "自制(车削 6061-T6)",
+     "model": "",
+     "source": {
+      "doc": "M9 实体化:规格来自 catalog/fits.json 配合声明(真源)",
+      "accessed": "2026-12-01"
+     },
+     "tolerance_band": {
+      "nominal_mm": 8.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.022,
+      "class": "H8",
+      "basis": "ISO 286-2",
+      "source": "ISO 286-2 ∅8 H8(孔);M9 实体化"
+     },
+     "make_or_buy": "自制",
+     "tolerance": "孔 ∅8 H8(+0.022/0)(ISO 286-2;M9 实体化)",
+     "material": "6061-T6(车削)+H8 攻丝孔",
+     "material_basis": "推断:由 id/类别词元()匹配规则「nut-seat|nut_seat」;厂商规格页为准",
+     "process": "车削 + 攻丝"
+    }
+   ]
+  },
+  {
+   "category": "lead_screw",
+   "items": [
+    {
+     "id": "leadscrew-t8-4start",
+     "name": "T8 梯形丝杠(四头)",
+     "vendor": "通用件(中国产 T8 梯形丝杠;同类:THK TR 系列梯形丝杠)",
+     "model": "T8×4(Tr8×4)",
+     "source": {
+      "doc": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "major_diameter_mm": 8,
+      "pitch_mm": 2.0,
+      "starts": 4,
+      "lead_mm_per_rev": 8.0,
+      "screw_length_mm": [
+       300,
+       500,
+       700,
+       1000,
+       1200
+      ],
+      "end_support": "两端固定(KF08 轴承座)",
+      "_note": "T8×4 指大径 8 mm、单头螺距 2 mm、四头 ⇒ 导程 8 mm/rev;这是 DIY 机器最常见的写法"
+     },
+     "used_for": "Z 轴与部分 Y 轴;决定 Z 行程与抬升速度(四头导程比单头快 4 倍,但同样的扭矩行程减半)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)"
+     },
+     "material": "45# 钢(表面淬火;螺母铜合金)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「leadscrew」;厂商规格页为准",
+     "process": "车削/滚轧(按厂商规格)",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "leadscrew-t8-single",
+     "name": "T8 梯形丝杠(单头)",
+     "vendor": "通用件(中国产 T8 梯形丝杠;同类:THK TR 系列梯形丝杠)",
+     "model": "T8×1(Tr8×8,单头)",
+     "source": {
+      "doc": "THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "major_diameter_mm": 8,
+      "pitch_mm": 8.0,
+      "starts": 1,
+      "lead_mm_per_rev": 8.0,
+      "screw_length_mm": [
+       300,
+       500,
+       700,
+       1000,
+       1200
+      ],
+      "end_support": "两端固定(KF08 轴承座)"
+     },
+     "used_for": "Z 轴(慢速、大扭矩、分辨率高);同样 8 mm/rev 的导程但单头自锁性更好、步进分辨率更细",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);THK 梯形丝杠规格页(Tr 梯形螺纹规格),https://www.thk.com/(访问 2026-11-14)"
+     },
+     "material": "45# 钢(表面淬火;螺母铜合金)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「leadscrew」;厂商规格页为准",
+     "process": "车削/滚轧(按厂商规格)",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "ballscrew-sfu1605",
+     "name": "滚珠丝杠 SFU1605",
+     "vendor": "上银 HIWIN(及 SFU1605 行业标准件)",
+     "model": "SFU1605",
+     "source": {
+      "doc": "HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "lead_mm_per_rev": 5.0,
+      "screw_outer_diameter_mm": 16,
+      "ball_diameter_mm": 3.175,
+      "nut_flange_size_mm": [
+       48,
+       48
+      ],
+      "nut_flange_thickness_mm": 13,
+      "accuracy_grade": "C5 / C7",
+      "screw_length_mm": [
+       300,
+       500,
+       700,
+       1000
+      ],
+      "_note": "SFU1605 = 公称直径 16 mm、导程 5 mm;C5/C7 是精度等级代号(导程误差量级不同)"
+     },
+     "used_for": "需要更高效率与更高定位精度的 Z/X/Y 轴;效率与发热明显优于梯形丝杠,但成本高、无自锁",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);HIWIN 滚珠螺杆产品与规格页(SFU / 1605 系列),https://www.hiwin.tw/products/ballscrew/ballscrew_list.aspx(访问 2026-11-14)"
+     },
+     "material": "45# 钢(表面淬火;螺母铜合金)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「lead_screw|ballscrew」;厂商规格页为准",
+     "process": "车削/滚轧(按厂商规格)",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "nut-antibacklash-t8",
+     "name": "T8 四头抗间隙螺母",
+     "vendor": "通用件(米思 MISUMI 等有防间隙型梯形螺母)",
+     "model": "T8×4 防间隙(消隙)螺母",
+     "source": {
+      "doc": "米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "thread": "Tr8×4",
+      "pitch_mm": 2.0,
+      "lead_mm_per_rev": 8.0,
+      "preload_type": "弹簧式 / 切片式",
+      "backlash_mm": 0.02,
+      "material": "黄铜 / 合金钢(带弹片或弹簧预压)",
+      "_note": "backlash_mm 为该类防间隙螺母的标称消隙目标值,实际残余间隙随预压与磨损变化"
+     },
+     "used_for": "与 T8 丝杠配对;直接决定 Z 轴换向时的定位误差(间隙型螺母可达 0.1 mm 以上)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);米思 MISUMI 螺母/紧固件产品页(防间隙梯形螺母),https://www.misumi-ec.com/(访问 2026-11-14)"
+     }
+    }
+   ]
+  },
+  {
+   "category": "belt_drive",
+   "items": [
+    {
+     "id": "belt-gt2-6mm",
+     "name": "同步带 GT2(齿距 2 mm)",
+     "vendor": "三星皮带 MITSUBOSHI(S2M 系列,2 mm 齿距)/ GT2 通用件",
+     "model": "S2M(GT2 等效)",
+     "source": {
+      "doc": "三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "pitch_mm": 2.0,
+      "belt_width_mm": 6.0,
+      "tooth_profile": "圆弧齿(GT 齿形)",
+      "loop_length_mm": [
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       1000
+      ],
+      "_note": "GT2 是市场通用叫法,对应 2 mm 齿距圆弧齿带;带宽常见 6/9/15 mm,具体规格随厂商"
+     },
+     "used_for": "X/Y 轴主传动;齿距越小 ⇒ 同转数位移越细,但拉力上限与抗磨损略低",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);三星皮带 产品与规格页(SUPER TORQUE S 系列 2 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)"
+     },
+     "material": "聚氨酯 + 钢芯(同步带)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "belt-gt3-9mm",
+     "name": "同步带 GT3(齿距 3 mm)",
+     "vendor": "三星皮带 MITSUBOSHI(S3M 系列,3 mm 齿距)/ GT3 通用件",
+     "model": "S3M(GT3 等效)",
+     "source": {
+      "doc": "三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "pitch_mm": 3.0,
+      "belt_width_mm": 9.0,
+      "tooth_profile": "圆弧齿(GT 齿形)",
+      "loop_length_mm": [
+       400,
+       500,
+       600,
+       700,
+       800,
+       1000,
+       1200
+      ]
+     },
+     "used_for": "中大行程 X/Y 轴;3 mm 齿距承载与寿命更好,同转数位移是 GT2 的 1.5 倍",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);三星皮带 产品与规格页(SUPER TORQUE S 系列 3 mm 齿距),https://product.mitsuboshi.com/(访问 2026-11-14)"
+     },
+     "material": "聚氨酯 + 钢芯(同步带)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "belt-htd3m-15mm",
+     "name": "同步带 HTD-3M(齿距 3 mm)",
+     "vendor": "欧皮特 OPTIBELT(HTD 3M 系列)",
+     "model": "HTD 3M(宽 15 mm)",
+     "source": {
+      "doc": "OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "pitch_mm": 3.0,
+      "belt_width_mm": 15.0,
+      "tooth_profile": "HTD(圆弧齿,牙高较大)",
+      "loop_length_mm": [
+       500,
+       600,
+       700,
+       800,
+       1000,
+       1200,
+       1500
+      ]
+     },
+     "used_for": "重载/高速传动(长行程大机器);牙高更大 ⇒ 啮合容错与寿命更好,同样齿距下分辨率与 GT3 相同",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);OPTIBELT 同步带产品与规格页(HTD 齿形 3 mm),https://www.optibelt.com/en/all-products/timing-belts(访问 2026-11-14)"
+     },
+     "material": "聚氨酯 + 钢芯(同步带)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「belt_drive|belt|band-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "pulley-gt2-20t",
+     "name": "同步带轮 GT2 20 齿",
+     "vendor": "通用件(GT2 齿形带轮,常见 20/16/24 齿)",
+     "model": "GT2-20T(带宽 6 mm 型)",
+     "source": {
+      "doc": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "tooth_count": 20,
+      "pitch_mm": 2.0,
+      "pitch_diameter_mm": 12.73,
+      "bore_diameter_mm": 5,
+      "belt_width_mm": 6.0,
+      "_note": "节圆直径 = 齿数 × 齿距 / π = 12.73 mm;外径比节圆大约 0.5~0.8 mm(齿形相关)"
+     },
+     "used_for": "步进电机 → 同步带换算(传动比);齿数越小位移分辨率越高但扭矩越低",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)"
+     },
+     "material": "铝轮 + 轴承(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「pulley-gt2|pulley」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    },
+    {
+     "id": "pulley-gt2-16t",
+     "name": "同步带轮 GT2 16 齿",
+     "vendor": "通用件(GT2 齿形带轮,常见 16/20/24 齿)",
+     "model": "GT2-16T(带宽 6 mm 型)",
+     "source": {
+      "doc": "三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "tooth_count": 16,
+      "pitch_mm": 2.0,
+      "pitch_diameter_mm": 10.19,
+      "travel_per_rev_mm": 32.0,
+      "bore_diameter_mm": 5,
+      "belt_width_mm": 6.0,
+      "_note": "每转直线位移 = 齿数 × 齿距 = 32 mm;节圆直径 = 16 × 2 / π = 10.19 mm"
+     },
+     "used_for": "X/Y 皮带传动比(16 齿 → 每转 32 mm);配 16 细分时约 10 µm/步",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);三星皮带 同步带轮产品与规格页(S 系列带轮),https://product.mitsuboshi.com/(访问 2026-11-14)"
+     },
+     "material": "铝轮 + 轴承(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「pulley-gt2|pulley」;厂商规格页为准",
+     "process": "按厂商规格",
+     "alt_source": "同类替代:同规格国产件(需工程确认)",
+     "lead_time_days": 14.0
+    }
+   ]
+  },
+  {
+   "category": "stepper",
+   "items": [
+    {
+     "id": "stepper-nema17-4238",
+     "name": "步进电机 NEMA 17(42×38 mm)",
+     "vendor": "Pololu",
+     "model": "Pololu #2267(42×38 mm NEMA 17,双极混合式)",
+     "source": {
+      "doc": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "frame_size_mm": 42,
+      "body_length_mm": 38,
+      "step_angle_deg": 1.8,
+      "steps_per_rev": 200,
+      "rated_current_per_phase_a": 1.7,
+      "rated_voltage_v": 2.8,
+      "holding_torque_nm": 0.363,
+      "shaft_diameter_mm": 5,
+      "winding": "双极(bipolar)",
+      "_note": "中国市场同尺寸常称「42-40」(机座 42 mm、长 40 mm);保持力矩 3.7 kg·cm = 0.363 N·m"
+     },
+     "used_for": "X/Y/Z 主驱动;扭矩与细分数共同决定可推的负载(丝杠)与速度(同步带)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 42×38mm, 2.8V, 1.7 A/Phase(#2267),https://www.pololu.com/product/2267(访问 2026-11-14)"
+     },
+     "material": "铁壳 + 铜绕组(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「stepper|gearmotor|n20|motor(?!-driver)|servo」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "stepper-nema17-4248",
+     "name": "步进电机 NEMA 17(42×48 mm)",
+     "vendor": "Pololu",
+     "model": "Pololu #1200(42×48 mm NEMA 17,单极/双极)",
+     "source": {
+      "doc": "Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "frame_size_mm": 42,
+      "body_length_mm": 48,
+      "step_angle_deg": 1.8,
+      "steps_per_rev": 200,
+      "rated_current_per_phase_a": 1.2,
+      "rated_voltage_v": 4.0,
+      "holding_torque_nm": 0.314,
+      "shaft_diameter_mm": 5,
+      "winding": "单极/双极均可"
+     },
+     "used_for": "长机身、扭矩略大的场合;与中国市场的「42-48」对应,是 50 cm 级机器的常见选择",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Pololu 产品页 Stepper Motor: Unipolar/Bipolar, 200 Steps/Rev, 42×48mm, 4V, 1.2 A/Phase(#1200),https://www.pololu.com/product/1200(访问 2026-11-14)"
+     },
+     "material": "铁壳 + 铜绕组(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「stepper|gearmotor|n20|motor(?!-driver)|servo」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "stepper-nema14-3526",
+     "name": "步进电机 NEMA 14(35×26 mm)",
+     "vendor": "Pololu",
+     "model": "Pololu #1207(35×26 mm NEMA 14,双极混合式)",
+     "source": {
+      "doc": "Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "frame_size_mm": 35,
+      "body_length_mm": 26,
+      "step_angle_deg": 1.8,
+      "steps_per_rev": 200,
+      "rated_current_per_phase_a": 0.28,
+      "rated_voltage_v": 7.4,
+      "holding_torque_nm": 0.064,
+      "shaft_diameter_mm": 5,
+      "winding": "双极(bipolar)"
+     },
+     "used_for": "小型机(20 cm 级)的 X/Y 轴或相机云台;扭矩小,只带同步带或轻载丝杠",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Pololu 产品页 Stepper Motor: Bipolar, 200 Steps/Rev, 35×26mm, 7.4V, 0.28 A/Phase(#1207),https://www.pololu.com/product/1207(访问 2026-11-14)"
+     },
+     "material": "铁壳 + 铜绕组(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「stepper|gearmotor|n20|motor(?!-driver)|servo」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "stepper-28byj48",
+     "name": "步进电机 28BYJ-48(5.625° 步距,带减速)",
+     "vendor": "通用件(市场通用品,配套 ULN2003 驱动板)",
+     "model": "28BYJ-48",
+     "source": {
+      "doc": "28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "step_angle_deg": 5.625,
+      "output_steps_per_rev": 64,
+      "gear_ratio": 64,
+      "phases": 4,
+      "rated_voltage_dc": 5,
+      "winding": "单极,5 线(BLUE/RED/WHITE/ORANGE/YELLOW)",
+      "driver": "ULN2003 达林顿阵列(七路,每路 500 mA)",
+      "_note": "注意:这是 5.625° 步距角 + 1/64 减速,输出分辨率极细但扭矩很小;不要与 1.8° 的 35BYJ 类 NEMA14 混用"
+     },
+     "used_for": "小负载、对位/微调轴(相机对位、Z 微调);不适合作为雕刻机的 X/Y 主驱动",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);28BYJ-48 + ULN2003 驱动板通用规格(5.625° 步距角、1/64 减速;ULN2003 资料见 ST ULN2003 数据手册);本条为市场通用型号,未绑定单一厂商规格页(访问 2026-11-14)"
+     },
+     "material": "铁壳 + 铜绕组(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「stepper|gearmotor|n20|motor(?!-driver)|servo」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "driver",
+   "items": [
+    {
+     "id": "drv-a4988",
+     "name": "步进驱动器 A4988",
+     "vendor": "Allegro MicroSystems",
+     "model": "A4988",
+     "source": {
+      "doc": "Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "vm_max_v": 35,
+      "output_current_max_a": 2.0,
+      "current_limit_method": "电位器设定(Vref)",
+      "on_board_microstep": 16,
+      "max_microstep": 32,
+      "interface": "STEP/DIR(带 EN)",
+      "drive_type": "整流/整流与斩波混合",
+      "_note": "2 A/相需外加散热片与强制风冷;常见用法 ≤1 A/相;无过流/过温保护(短路易烧),是入门最常见也最易坏的驱动"
+     },
+     "used_for": "入门机主驱动;细分数上限(1/32)与电流上限决定速度与扭矩边界",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Allegro MicroSystems 电机驱动产品页与 A4988 数据手册(A4988 Stepper Motor Driver),https://www.allegromicro.com/en/products/motor-drivers(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 功率元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「drv-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "drv-drv8825",
+     "name": "步进驱动器 DRV8825",
+     "vendor": "Texas Instruments",
+     "model": "DRV8825",
+     "source": {
+      "doc": "TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "vm_max_v": 24.8,
+      "continuous_current_per_coil_a": 1.5,
+      "peak_current_per_coil_a": 2.2,
+      "max_microstep": 32,
+      "min_pulse_width_us": 1.9,
+      "interface": "STEP/DIR + nSLEEP/M0/M1/M2",
+      "protection": "过流/过温/欠压保护",
+      "decay": "混合衰减(mixed decay)"
+     },
+     "used_for": "主流 DIY 机器的 X/Y/Z 驱动;比 A4988 电流大、保护全、发热小,适合长行程大负载",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);TI 产品页与数据手册 DRV8825(45 V max? 官方:VM 4.5–24.8 V,1.5 A/相连续,1/32 细分),https://www.ti.com/product/DRV8825(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 功率元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「drv-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "drv-tb67s579ftg",
+     "name": "步进驱动器 TB67S579FTG",
+     "vendor": "Toshiba(Pololu 有全引脚转接板)",
+     "model": "TB67S579FTG",
+     "source": {
+      "doc": "Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "vm_max_v": 24.0,
+      "peak_current_per_coil_a": 2.0,
+      "max_microstep": 32,
+      "interface": "STEP/DIR + M1/M2 细分选择",
+      "decay": "动态混合衰减(dynamic mixed decay)",
+      "protection": "过流/过温保护",
+      "_note": "细分档位由 M1/M2 引脚选择(最高 1/32);Pololu 页标注 2 A 峰值/相、无需散热片即可连续工作"
+     },
+     "used_for": "替代 A4988/DRV8825 的更高电流方案(大负载丝杠);混合衰减可显著降低高速时的中频共振",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Pololu 转接板产品页 + Toshiba 数据手册(TB67S579FTG microstepping bipolar driver),https://www.pololu.com/product/5249(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 功率元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「drv-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "drv-mp6603",
+     "name": "步进驱动器 MP6603",
+     "vendor": "Monolithic Power Systems(Pololu 有转接板)",
+     "model": "MP6603",
+     "source": {
+      "doc": "Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "vm_max_v": 24.0,
+      "max_microstep": 256,
+      "interface": "STEP/DIR + SPI 写配置(UART)",
+      "decay": "自适应混合衰减",
+      "_note": "细分数可到 1/256,是需要细分调参(静音、分辨率)的机器的选项"
+     },
+     "used_for": "追求细分数与静音的机器;1/256 细分可把 1.8° 步距角细分到 0.007° 量级",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Pololu 转接板产品页 + MP6603 数据手册,https://www.pololu.com/product/5690(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 功率元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「drv-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "drv-tb6600",
+     "name": "步进驱动器 TB6600(通用模块)",
+     "vendor": "通用模块(型号统一为 TB6600,多家 OEM 生产)",
+     "model": "TB6600",
+     "source": {
+      "doc": "TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "vm_max_v": 24.0,
+      "output_current_a": 3.0,
+      "peak_current_a": 4.0,
+      "max_microstep": 256,
+      "max_pulse_freq_khz": 100,
+      "interface": "STEP/DIR + PUL/EN(5 V TTL 兼容)",
+      "control": "拨码开关设定电流与细分(常见 1/16~1/256)",
+      "_note": "市场通用模块,规格由模块版本决定(有的标 3 A 连续/4 A 峰值,有的标 1.5~4 A);选用时以实际模块说明书为准"
+     },
+     "used_for": "国产机的默认驱动(大电流、便宜);与 DRV8825/ TB67S 相比电流上限更高,但静音与细分质量一般",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);TB6600 通用模块规格书(各 OEM 印刷版本一致;无单一厂商规格页);同类有权威数据手册的替代件见 drv-tb67s579ftg(Toshiba),https://www.pololu.com/product/5249(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 功率元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「drv-」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "controller",
+   "items": [
+    {
+     "id": "mcu-arduino-uno-r3",
+     "name": "主控板 Arduino Uno R3",
+     "vendor": "Arduino",
+     "model": "Arduino Uno Rev3(ATmega328P)",
+     "source": {
+      "doc": "Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "mcu": "ATmega328P",
+      "clock_mhz": 16,
+      "flash_kb": 32,
+      "sram_kb": 2,
+      "logic_voltage_v": 5,
+      "pwm_outputs": 6,
+      "digital_io_pins": 14,
+      "serial": "USB-B(USB 2.0)"
+     },
+     "used_for": "GRBL 经典搭配的主控;算力与内存只够跑 GRBL(不含相机视觉)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Arduino 官方文档 Uno Rev3 硬件页,https://docs.arduino.cc/hardware/uno-rev3/(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 模块元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "mcu-esp32-devkitc-v4",
+     "name": "主控板 ESP32-DevKitC V4",
+     "vendor": "Espressif(乐鑫)",
+     "model": "ESP32-DevKitC V4(ESP32-WROOM-32)",
+     "source": {
+      "doc": "Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "mcu": "ESP32-WROOM-32(双核 Xtensa LX6)",
+      "clock_mhz": 240,
+      "sram_kb": 520,
+      "wifi": "802.11 b/g/n",
+      "bluetooth": true,
+      "logic_voltage_v": 3.3,
+      "digital_io_pins": 34,
+      "serial": "USB-C / UART(原生 USB 需特殊配置)"
+     },
+     "used_for": "带激光功率 PWM 与快速通信的主控(FluidNC / grblHAL);WiFi 可直接推 G-code 与相机帧",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Espressif 官方开发板页 ESP32-DevKitC Board,https://www.espressif.com/en/products/devkits/esp32-devkitc(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 模块元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "mcu-raspberry-pi-pico",
+     "name": "主控板 Raspberry Pi Pico(RP2040)",
+     "vendor": "Raspberry Pi",
+     "model": "Raspberry Pi Pico(RP2040)",
+     "source": {
+      "doc": "Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "mcu": "RP2040(双核 Cortex-M0+)",
+      "clock_mhz": 133,
+      "sram_kb": 264,
+      "flash_mb": 2,
+      "gpio": 26,
+      "adc": "3 × 12 位 ADC",
+      "serial": "USB-C"
+     },
+     "used_for": "Smoothieware 一类的精简固件主控;PIO 可用于精确脉冲输出",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Raspberry Pi Pico 数据手册(RP2040),https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 模块元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「ble-module|mcu|esp32|nrf|hc-0|hc-1|jdy|feather|wroom」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "shield-cnc-v3",
+     "name": "CNC 扩展板 v3(GRBL 专用)",
+     "vendor": "SunFounder(原型设计:Protoneer 的 CNC Shield v3.0)",
+     "model": "CNC Shield v3.0(Arduino 兼容)",
+     "source": {
+      "doc": "SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "compatible_board": "Arduino Uno R3 / Nano",
+      "axis_count": 3,
+      "spindle_pwm_pin": "D12",
+      "laser_enable_pin": "D11",
+      "step_pins": [
+       "D2",
+       "D3",
+       "D4",
+       "D5"
+      ],
+      "limits": "X/Y/Z 各一组限位输入",
+      "_note": "该板把 GRBL 的 step/dir/限位/主轴 PWM 引到 Arduino 排针上;常见扩展再加 Z 轴使能与激光使能"
+     },
+     "used_for": "Arduino + GRBL 的接线骨架;决定了哪些引脚能同时输出激光功率 PWM",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);SunFounder 官方站(CNC Shield v3.0 / GRBL 扩展板产品线),https://www.sunfounder.com/(访问 2026-11-14)"
+     },
+     "material": "扩展板(FR-4 PCB)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「shield-cnc|shield|cnc-shield」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fw-grbl-v1.1",
+     "name": "固件 GRBL v1.1",
+     "vendor": "gnea(社区固件)",
+     "model": "GRBL v1.1",
+     "source": {
+      "doc": "GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "axes": 3,
+      "streaming_protocol": "Grbl 串行协议(实时规划器,行缓冲)",
+      "max_feed_rate_mm_per_min": 3000,
+      "acceleration": "$111 可配置(默认量级 25 mm/s²,随固件与配置变化)",
+      "microstep_compensation": "支持 $28/$29 误差补偿",
+      "laser_power": "主轴 PWM(spindle)通道用于激光功率"
+     },
+     "used_for": "最经典的运动固件;加速度/进给上限与细分设置共同决定可达精度与速度",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);GRBL 官方仓库(README 列出 v1.1 的规划器/速度/加速度参数),https://github.com/gnea/grbl(访问 2026-11-14)"
+     },
+     "material": "软件工件(无实体材料)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「software|\\bfw-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fw-grblhal",
+     "name": "固件 grblHAL",
+     "vendor": "grblHAL 社区",
+     "model": "grblHAL(基于 GRBL 1.1 扩展)",
+     "source": {
+      "doc": "grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "axes": "3~6(可扩展)",
+      "streaming_protocol": "Grbl / FluidNC 兼容串行协议",
+      "laser_power": "多路 PWM / 模拟功率输出",
+      "camera": "可接相机做工件坐标标定"
+     },
+     "used_for": "带相机标定与多路激光功率控制的机器;功能是 GRBL 的超集,固件换装只改一行 impl",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);grblHAL 官方仓库(核心代码与 Wiki 主仓),https://github.com/grblHAL/core(访问 2026-11-14)"
+     },
+     "material": "软件工件(无实体材料)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「software|\\bfw-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fw-fluidnc",
+     "name": "固件 FluidNC",
+     "vendor": "bdring(社区固件)",
+     "model": "FluidNC",
+     "source": {
+      "doc": "FluidNC 官方仓库,https://github.com/bdring/FluidNC",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "axes": "3~9",
+      "host_interface": "WiFi / 以太网 / 串口 / CAN",
+      "laser_power": "支持 TTL / PWM / 模拟功率",
+      "camera": "内置摄像头对位(camera-based probing/alignment)"
+     },
+     "used_for": "长行程机器的网络化控制;通信快、适合高频下发轨迹与回传状态",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);FluidNC 官方仓库,https://github.com/bdring/FluidNC(访问 2026-11-14)"
+     },
+     "material": "软件工件(无实体材料)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「software|\\bfw-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fw-smoothieware-v3",
+     "name": "固件 Smoothieware v3",
+     "vendor": "Smoothieware 社区",
+     "model": "Smoothieware v3(Smoothie3)",
+     "source": {
+      "doc": "Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "axes": 3,
+      "streaming_protocol": "Smoothie 串行协议(行缓冲 + 校验)",
+      "laser_power": "支持 spindle PWM 与模拟量"
+     },
+     "used_for": "以 RP2040/ESP32 为核心的精简机器;配置式(ini)定义轴参数,便于批量换机",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Smoothieware 官方仓库,https://github.com/Smoothieware/Smoothieware(访问 2026-11-14)"
+     },
+     "material": "软件工件(无实体材料)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「software|\\bfw-」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "laser_module",
+   "items": [
+    {
+     "id": "laser-co2-tube-40w",
+     "name": "CO2 玻璃管激光器 40 W(K40 型)",
+     "vendor": "Cohesion3D(K40 套件)",
+     "model": "K40 40 W CO2 激光管",
+     "source": {
+      "doc": "Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_um": 10.6,
+      "rated_power_w": 40,
+      "source_type": "CO2 玻璃管(气体激光,需高压启动)",
+      "requires_high_voltage_psu": true,
+      "requires_water_cooling": true,
+      "requires_air_assist": true,
+      "power_control": "TTL/PWM 数字功率控制",
+      "typical_spot_mm": "0.2 ~ 0.4(聚焦后,取决于焦镜)",
+      "safety_class": "封闭腔体 1 类;开腔加工按 4 类管理",
+      "_note": "管长、点火电压、镜片反射率等随具体批次差异大,未在此固定取值"
+     },
+     "used_for": "切割/雕刻主力模块;10.6 µm 波长决定了大部分材料的吸收率,是「功率档」的主开关",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Cohesion3D 官方站(K40 Laser 产品线),https://www.cohesion3d.com/(访问 2026-11-14)"
+     },
+     "material": "CO2 激光玻璃管",
+     "material_basis": "推断:由 id/类别词元()匹配规则「laser-co2」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "laser-co2-industrial-48s",
+     "name": "工业 CO2 激光器(48S 系列)",
+     "vendor": "Synrad(Novanta 旗下)",
+     "model": "Synrad 48S",
+     "source": {
+      "doc": "Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_um": 10.6,
+      "output_power_w": [
+       20,
+       30,
+       40,
+       50,
+       60,
+       80,
+       100
+      ],
+      "source_type": "封腔式 CO2 激光器(不需外部高压电源)",
+      "requires_water_cooling": true,
+      "power_control": "模拟 0–10 V / TTL / 数字",
+      "_note": "封腔机型自带电源与风冷,省掉高压与管路,是工业化机器的换档方向"
+     },
+     "used_for": "把机器从「玻璃管玩具」换成「工业光源」的档位;功率上限从 40 W 提到 100 W 级,切割厚度与速度上限随之提高",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Synrad 48S 系列 CO2 激光器产品页(10.6 µm,风冷 + 水冷),https://www.synrad.com/series-48s/(访问 2026-11-14)"
+     },
+     "material": "CO2 激光玻璃管",
+     "material_basis": "推断:由 id/类别词元()匹配规则「laser-co2」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "laser-diode-808nm-1w",
+     "name": "红外二极管激光模块 808 nm / 1 W",
+     "vendor": "通用二极管模块(Coherent / Thorlabs 等同波段产品可参)",
+     "model": "808 nm 1 W 二极管模块(带 TTL 调光与准直输出)",
+     "source": {
+      "doc": "Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 808,
+      "rated_power_w": 1.0,
+      "source_type": "半导体二极管(近红外,准直输出)",
+      "focused_spot_diameter_mm": 0.2,
+      "requires_water_cooling": false,
+      "cooling": "风冷(强制对流 + 散热片)",
+      "power_control": "TTL/PWM 模拟调光",
+      "safety_class": "3B(开光)/4(近距离直视危险)",
+      "_note": "1~2 W 的 808 nm 成品模块是市场通行档位,焦点光斑 ~0.1~0.3 mm;不切透大部分材料,只做标记/浅刻"
+     },
+     "used_for": "低成本标记机、只刻不切的应用;低功率低风险,但换材料与换功率都要重新标定",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 激光光源/二极管模块产品页(808 nm 级单模二极管模块),https://www.thorlabs.com/(访问 2026-11-14)"
+     },
+     "material": "铝壳 + 激光二极管(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「laser_module|laser-diode」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "laser-dpss-355nm-5w",
+     "name": "二极管泵浦紫外(蓝光)激光器 355 nm / 5 W",
+     "vendor": "Coherent(UV 激光源产品线)",
+     "model": "355 nm 5 W 级 UV 激光源",
+     "source": {
+      "doc": "Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 355,
+      "rated_power_w": 5,
+      "source_type": "DPSS(1064 nm 泵浦 → 三倍频 355 nm)",
+      "focused_spot_diameter_mm": 0.15,
+      "requires_water_cooling": true,
+      "cooling": "水冷 + 专用 UV 滤光(镜片/防护窗必须透 355 nm)",
+      "power_control": "模拟/TTL",
+      "_note": "355 nm 属 UV-C 边缘,石英玻璃透过、树脂不透;UV 对皮肤与眼睛的伤害远大于 1064 nm"
+     },
+     "used_for": "精细雕刻/打标(焦点更小、边缘更锐);从 808 nm 换到 355 nm 是「更贵但更精细」的一档",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Coherent 官方站(355 nm 紫外激光源产品线),https://www.coherent.com/(访问 2026-11-14)"
+     },
+     "material": "激光晶体 + 金属壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「laser-dpss|laser-fiber」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "laser-fiber-1064nm-20w",
+     "name": "光纤激光器 1064 nm / 20 W",
+     "vendor": "锐科 Raycus / IPG Photonics",
+     "model": "Raycus CW 光纤激光器(高功率连续型)20 W 级",
+     "source": {
+      "doc": "Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 1064,
+      "rated_power_w": 20,
+      "source_type": "掺铒单模光纤激光(需准直器 + 聚焦镜筒)",
+      "beam_quality_m2": 1.3,
+      "focused_spot_diameter_mm": 0.05,
+      "requires_water_cooling": true,
+      "cooling": "闭式冷水机 chiller",
+      "power_control": "0–10 V 模拟 / TTL",
+      "safety_class": "4(1064 nm 不可见,反射危害高)",
+      "_note": "M² 与实际光斑按准直/聚焦光学计算;光纤机的安全等级最高,必须配 1064 nm 专用防护镜"
+     },
+     "used_for": "工业级打标与切割;20 W 连续光纤的功率密度远高于 1~2 W 二极管,是「从标记机升级到加工机」的一档",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Raycus 英文站(CW 光纤激光器产品线),https://en.raycuslaser.com/(访问 2026-11-14)"
+     },
+     "material": "激光晶体 + 金属壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「laser-dpss|laser-fiber」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "optics",
+   "items": [
+    {
+     "id": "lens-focusing-f1064-f4",
+     "name": "聚焦焦镜 f=106.4 mm F#4",
+     "vendor": "Edmund Optics(F# 系列)/ 中国产通用 F#4 焦镜",
+     "model": "F#4 聚焦透镜 f=106.4 mm(通光口径 1 英寸)",
+     "source": {
+      "doc": "Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "focal_length_mm": 106.4,
+      "f_number": 4.0,
+      "clear_aperture_mm": 25.4,
+      "wavelength_nm": 1064,
+      "_note": "1064 nm 专用镀膜(fused silica 基材);透过率与镀膜波段需与激光波长匹配"
+     },
+     "used_for": "1064 nm 光纤/二极管光路的聚焦;焦距与 F# 共同决定焦点光斑大小(越小越细、但焦深越浅)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Edmund Optics 官方站(F# 系列聚焦透镜产品线),https://www.edmundoptics.com/(访问 2026-11-14)"
+     },
+     "material": "光学玻璃/铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「optics|lens|mirror」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "lens-aspheric-f80",
+     "name": "胶合非球面透镜 f=80 mm",
+     "vendor": "Thorlabs",
+     "model": "N-BK7 非球面透镜 LA1172(f=80 mm,Ø25.4 mm)",
+     "source": {
+      "doc": "Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "focal_length_mm": 80,
+      "clear_aperture_mm": 25.4,
+      "material": "N-BK7 硼硅玻璃",
+      "wavelength_range_nm": [
+       400,
+       1100
+      ],
+      "_note": "非球面镜在 808~1064 nm 均可透过;具体焦距/口径以厂商当前数据手册为准"
+     },
+     "used_for": "中小功率(≤ 5 W)模块的聚焦,焦距短 ⇒ 工作距离小、装调方便",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 官方站(透镜产品线与 LA 系列规格),https://www.thorlabs.com/(访问 2026-11-14)"
+     },
+     "material": "光学玻璃/铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「optics|lens|mirror」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "lens-quartz-fused-silica",
+     "name": "熔融石英透镜(355/808 nm 适用)",
+     "vendor": "Thorlabs",
+     "model": "熔融石英(fused silica)透镜 LA 系列",
+     "source": {
+      "doc": "Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "熔融石英(fused silica)",
+      "wavelength_range_nm": [
+       190,
+       2500
+      ],
+      "clear_aperture_mm": 25.4,
+      "_note": "普通玻璃(K9/BK7)在 355 nm 附近吸收严重,必须换石英;石英也贵、易碎"
+     },
+     "used_for": "355 nm UV 与 808 nm 近红外的聚焦/保护窗;材料选择错了光会直接被吸收",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 官方站(熔融石英光学件产品线),https://www.thorlabs.com/(访问 2026-11-14)"
+     },
+     "material": "光学玻璃/铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「optics|lens|mirror」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "laser-alignment-crosshair-650nm",
+     "name": "十字线对位激光模块 650 nm / 5 mW",
+     "vendor": "通用可见光二极管模块(Thorlabs 等有同波段产品)",
+     "model": "650 nm 5 mW 十字线模块(TTL 调光)",
+     "source": {
+      "doc": "Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 650,
+      "output_power_mw": 5,
+      "beam_shape": "十字线(带分光窗)",
+      "power_control": "TTL 开关/调光",
+      "cooling": "风冷",
+      "safety_class": "2(5 mW 可见光,仍不可直视)",
+      "_note": "5 mW / 650 nm 是市场通行的对位模块档位;型号命名各厂不一"
+     },
+     "used_for": "装调对位:把激光光斑与相机看到的工作台基准对齐,建立「机器坐标 ↔ 图像坐标」的映射",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 可见光激光二极管模块产品页(红光 635~650 nm 级),https://www.thorlabs.com/(访问 2026-11-14)"
+     },
+     "material": "激光二极管模块(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「laser-alignment|laser_module」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "align-ir-light-850nm",
+     "name": "红外对位光源 850 nm",
+     "vendor": "Thorlabs(850 nm LED 源)/ 通用红外补光板",
+     "model": "850 nm LED 源(M850 系列)",
+     "source": {
+      "doc": "Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 850,
+      "source_type": "红外 LED(不干扰可见光观察)",
+      "irradiance_note": "输出光功率按型号(M850 系列)不同",
+      "_note": "对位时用红外照明可避免可见光影响雕刻视线,但相机需对 850 nm 敏感(IR-cut 滤镜需关)"
+     },
+     "used_for": "相机对位时的均匀照明;IR-cut 滤镜可切换是选相机时的硬指标",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 官方站(850 nm LED 光源产品线),https://www.thorlabs.com/(访问 2026-11-14)"
+     },
+     "material": "激光/LED 模块(铝壳 + 二极管,复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「align-ir|proj-laser|proj-uv」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "camera-lens-12mm",
+     "name": "机器视觉镜头 12 mm",
+     "vendor": "Computar(工业镜头厂商)",
+     "model": "12 mm 机器视觉镜头(C/CS 接口,1/4\"~1/1.8\" 靶面系列)",
+     "source": {
+      "doc": "Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "focal_length_mm": 12,
+      "f_number": [
+       1.4,
+       2.8
+      ],
+      "sensor_size_inch": [
+       0.25,
+       0.5
+      ],
+      "mount": "C / CS",
+      "_note": "同一焦距下光圈与靶面覆盖有多个档位,选型以厂商型号表为准;焦距与工作距离一起决定「每像素多少毫米」"
+     },
+     "used_for": "相机的成像镜头;与 `camera` 类的 `pixel_size_um` 一起决定定位分辨率(12 mm 镜头、工作距离 100 mm ⇒ 放大约 0.14,4 µm 像素对应物面每像素约 0.03 mm)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Computar 官方产品页(12 mm 机器视觉镜头系列:1/1.8\" F1.4、2/3\" F2.8 等),https://www.computar.com/products(访问 2026-11-14)"
+     },
+     "material": "光学玻璃/铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「optics|lens|mirror」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "camera",
+   "items": [
+    {
+     "id": "cam-ov2640-usb",
+     "name": "USB 摄像头 OV2640",
+     "vendor": "OmniVision(模组为通用 USB 摄像头)",
+     "model": "OV2640(2 MP 图像传感器)",
+     "source": {
+      "doc": "OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "resolution_px": [
+       1600,
+       1200
+      ],
+      "sensor_size_inch": 0.25,
+      "pixel_size_um": 2.2,
+      "max_fps": 30,
+      "shutter": "滚动快门(rolling shutter)",
+      "interface": "USB 2.0(模组自带 MCU 压缩输出)"
+     },
+     "used_for": "入门机的主相机;分辨率足够做标定与工件定位,滚动快门在快速运动时会有形变",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);OmniVision 官方站(OV2640 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)"
+     },
+     "material": "光学玻璃 + 铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「camera|cam-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "cam-ov9281-global-shutter",
+     "name": "全局快门相机 OV9281",
+     "vendor": "OmniVision",
+     "model": "OV9281(1280×800,全局快门)",
+     "source": {
+      "doc": "OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "resolution_px": [
+       1280,
+       800
+      ],
+      "sensor_size_inch": 0.25,
+      "pixel_size_um": 4.0,
+      "max_fps": 120,
+      "shutter": "全局快门(global shutter)",
+      "interface": "MIPI CSI-2 / USB 2.0(视模组而定)"
+     },
+     "used_for": "机器视觉主相机;4 µm 像素 + 全局快门 = 运动下不形变,是标定与工件识别的首选",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);OmniVision 官方站(OV9281 产品与数据手册),https://www.ovt.com/(访问 2026-11-14)"
+     },
+     "material": "光学玻璃 + 铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「camera|cam-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "cam-openmv-h7-r2",
+     "name": "开源智能相机 OpenMV H7 R2",
+     "vendor": "OpenMV",
+     "model": "OpenMV H7 R2",
+     "source": {
+      "doc": "OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "mcu": "STM32H7II(480 MHz)",
+      "sram_kb": 1024,
+      "sensor": "OV5640",
+      "max_resolution_px": [
+       1920,
+       1080
+      ],
+      "max_fps": 60,
+      "interface": "USB 2.0 High-Speed / CSI / UART",
+      "_note": "60 fps 为 QVGA 量级下的帧率;1080p 下帧率显著下降"
+     },
+     "used_for": "一体化视觉主控(自带 MCU 跑识别算法);既能当相机也能当上位机,是「相机即控制器」的方案",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);OpenMV 官方产品页 OpenMV H7 R2,https://openmv.io/products/openmv-h7-r2(访问 2026-11-14)"
+     },
+     "material": "光学玻璃 + 铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「camera|cam-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "cam-flir-blackfly-s-bfsu3-51s5m",
+     "name": "工业 USB3 相机 Blackfly S BFS-U3-51S5M",
+     "vendor": "Teledyne FLIR(FLIR)",
+     "model": "BFS-U3-51S5M(Sony IMX264,5 MP)",
+     "source": {
+      "doc": "Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "resolution_px": [
+       2448,
+       2048
+      ],
+      "sensor": "Sony IMX264(全局快门)",
+      "sensor_size_inch": 0.55,
+      "pixel_size_um": 4.9,
+      "max_fps": 60,
+      "interface": "USB 3.1 Vision"
+     },
+     "used_for": "工业级视觉:大靶面 + 全局快门 ⇒ 景深大、畸变小、标定更稳;也是「精度档」最贵的一档",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Teledyne FLIR 官方站(Blackfly S USB3 相机产品线),https://www.flir.com/(访问 2026-11-14)"
+     },
+     "material": "光学玻璃 + 铝壳(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「camera|cam-」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "projector",
+   "items": [
+    {
+     "id": "proj-dlp4500-dmd",
+     "name": "DLP 微显示 DMD 0.45\" WXGA",
+     "vendor": "Texas Instruments",
+     "model": "DLP4500(0.45-inch WXGA DMD)",
+     "source": {
+      "doc": "TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "dmd_size_inch": 0.45,
+      "native_resolution_px": [
+       1920,
+       1080
+      ],
+      "light_source": "蓝光 LED",
+      "micro_mirror_count": 2368320,
+      "_note": "DMD 本体不含光源与驱动;整机亮度取决于 LED 光源与散热"
+     },
+     "used_for": "结构光/投影式标定的成像核心;分辨率决定投影图案的像素粒度",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);TI 产品页 DLP4500(0.45-inch WXGA DLP digital micromirror device),https://www.ti.com/product/DLP4500(访问 2026-11-14)"
+     },
+     "material": "DMD + 光机(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「proj-dlp|dmd」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "proj-dlp-lightcrafter-4500",
+     "name": "DLP LightCrafter 4500 评估板",
+     "vendor": "Texas Instruments",
+     "model": "DLPLCR4500EVM(DLP LightCrafter™ 4500)",
+     "source": {
+      "doc": "TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "dmd": "DLP4500(0.45\" WXGA)",
+      "native_resolution_px": [
+       1920,
+       1080
+      ],
+      "light_source": "蓝光 LED",
+      "pattern_rate_fps": 22,
+      "pattern_modes": "内部图形/视频/外部触发",
+      "_note": "内部图案模式最高约 22 fps,外部视频输入可达 60 fps;是「投影法工件坐标标定」的可买原型"
+     },
+     "used_for": "投影式标定的整机原型:投影结构光图案 + 相机拾取 ⇒ 求出工件坐标系",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);TI 评估板页 DLPLCR4500EVM(DLP LightCrafter 4500),https://www.ti.com/tool/DLPLCR4500EVM(访问 2026-11-14)"
+     },
+     "material": "DMD + 光机(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「proj-dlp|dmd」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "proj-uv-led-405nm",
+     "name": "405 nm UV LED 图案板 + 步进 XY 平台",
+     "vendor": "自制机构 + Thorlabs 405 nm 光源(光源段)",
+     "model": "UV LED 图案掩膜板(XY 步进平台带动)",
+     "source": {
+      "doc": "Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 405,
+      "pattern_area_mm": [
+       100,
+       100
+      ],
+      "drive": "步进电机 XY 平台(带编码器可选)",
+      "power_control": "LED PWM 调光",
+      "_note": "405 nm 属近 UV,树脂/普通 PC 不透;结构为自制,参数按设计目标给出"
+     },
+     "used_for": "低成本投影标定:逐行扫描投影条纹,相机拾取后拟合工件坐标",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 官方站(405 nm LED/激光光源产品线),https://www.thorlabs.com/;机构部分为本目录自制件(按图纸加工)(访问 2026-11-14)"
+     },
+     "material": "激光/LED 模块(铝壳 + 二极管,复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「align-ir|proj-laser|proj-uv」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "proj-laser-grid-650nm",
+     "name": "650 nm 激光点阵/网格投影(振镜或 XY 平台)",
+     "vendor": "通用可见光二极管模块 + 自制扫描机构",
+     "model": "650 nm 5 mW 指示激光 + 步进 XY 画网格",
+     "source": {
+      "doc": "Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "wavelength_nm": 650,
+      "output_power_mw": 5,
+      "scan": "步进 XY 平台(慢、稳)或振镜(快、需标定)",
+      "pattern_area_mm": [
+       200,
+       200
+      ],
+      "power_control": "TTL 开关"
+     },
+     "used_for": "散斑/点阵式结构光标定:不用专用 DLP,靠采样的点阵反求坐标关系",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Thorlabs 可见光激光二极管模块产品页(635~650 nm 级),https://www.thorlabs.com/;扫描机构为本目录自制件(访问 2026-11-14)"
+     },
+     "material": "激光/LED 模块(铝壳 + 二极管,复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「align-ir|proj-laser|proj-uv」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "calibration_target",
+   "items": [
+    {
+     "id": "target-aruco-100x100",
+     "name": "ArUco 标定板 100×100 mm",
+     "vendor": "打印/亚克力激光刻字自制(标记字典:OpenCV ArUco)",
+     "model": "ArUco 4×4_50,单标记边长 50 mm",
+     "source": {
+      "doc": "OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "board_size_mm": [
+       100,
+       100
+      ],
+      "marker_edge_mm": 50,
+      "dictionary": "ArUco 4x4_50",
+      "marker_count": 4,
+      "surface": "哑光相纸 或 亚克力激光刻字(不反光)",
+      "_note": "边长需实测(打印缩放是主要误差源);亚克力刻字版可长期使用且尺寸稳定"
+     },
+     "used_for": "工件坐标系标定:给出 4 个已知点的图像坐标,用于解「机器坐标 ↔ 像素」映射",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);OpenCV ArUco 检测与标定板生成文档(ArucoMarker / CharucoBoard),https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)"
+     },
+     "material": "打印纸/亚光纸(标记靶,打印)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「target-apriltag|target-aruco|target」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "target-apriltag-36h11",
+     "name": "AprilTag 36h11 标定板 100×100 mm",
+     "vendor": "打印/激光刻字自制(标记族:AprilTag 36h11)",
+     "model": "AprilTag 36h11",
+     "source": {
+      "doc": "AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "board_size_mm": [
+       100,
+       100
+      ],
+      "family": "36h11",
+      "marker_edge_mm": 50,
+      "marker_count": 4,
+      "detection": "单标签即可 ID 识别(无需整张板的多标签几何)",
+      "_note": "36h11 是 11×11 bit、36 个标签的族号;边缘留白需 ≥ 标签边长的 1/4"
+     },
+     "used_for": "与 ArUco 等价的替代标记族;若上位机已集成 AprilTag 检测,优先用它",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);AprilTag 官方仓库(36h11 标记族的编码与检测说明),https://github.com/AprilRobotics/apriltag(访问 2026-11-14)"
+     },
+     "material": "打印纸/亚光纸(标记靶,打印)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「target-apriltag|target-aruco|target」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "target-chessboard-a3",
+     "name": "棋盘格标定板 A3",
+     "vendor": "打印自制(标准棋盘格图案)",
+     "model": "A3 棋盘格(10×14 内角点,格边 20 mm)",
+     "source": {
+      "doc": "OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "board_size_mm": [
+       297,
+       420
+      ],
+      "inner_corners": [
+       10,
+       14
+      ],
+      "square_size_mm": 20,
+      "surface": "哑光打印(裱在硬板上)",
+      "_note": "A3 = 297×420 mm;10×14 内角点对应 11×15 = 22×30 cm 图案区,四周留白"
+     },
+     "used_for": "相机内参标定(焦距/畸变);标定后才有资格谈毫米级定位精度",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);OpenCV 相机标定教程(棋盘格内角点与亚像素标定),https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「controller|board| electronics」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "target-cnc-aluminum-plate",
+     "name": "CNC 加工铝标定板 6061",
+     "vendor": "自制(CNC 加工件)",
+     "model": "6061 铝标定板 100×100×5 mm + ArUco 激光刻码",
+     "source": {
+      "doc": "本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "board_size_mm": [
+       100,
+       100
+      ],
+      "thickness_mm": 5,
+      "material": "6061-T6 铝合金",
+      "flatness_tolerance_mm": 0.05,
+      "surface": "阳极氧化黑 + 激光刻码(白色填充)",
+      "_note": "平面度与刻码深度是这台机器自身的误差源,应作为参数进入仿真"
+     },
+     "used_for": "长期使用的「机器自检靶」:每次开工前拍一张,验证相机→机器坐标的映射还准不准",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录自制件图纸说明(尺寸为设计目标,非厂商标称);标记图案同 OpenCV ArUco,https://docs.opencv.org/4.x/d5/dae/tutorial_aruco_detection.html(访问 2026-11-14)"
+     },
+     "material": "打印纸/亚光纸(标记靶,打印)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「target-apriltag|target-aruco|target」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "workholding",
+   "items": [
+    {
+     "id": "wh-spoilboard-mdf",
+     "name": "牺牲板 MDF 6 mm(自制)",
+     "vendor": "自制(CNC 加工/拼装)",
+     "model": "MDF 牺牲板 + 铝压条压紧",
+     "source": {
+      "doc": "本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "thickness_mm": 6,
+      "material": "MDF 中密度纤维板",
+      "size_mm": [
+       500,
+       300
+      ],
+      "flatness_tolerance_mm": 0.5,
+      "_note": "牺牲板会被切穿,需要定期更换;平面度误差直接变成工件高度误差"
+     },
+     "used_for": "承载待加工板材;切割时把「材料被破坏」这件事变成一个可预期的损耗",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录自制件图纸说明;MDF 材料参数见 material 类别 mat-mdf 条目(访问 2026-11-14)"
+     },
+     "material": "FR-4 PCB + 元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「controller|board| electronics」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "wh-honeycomb-bed",
+     "name": "蜂窝铝工作台(自制)",
+     "vendor": "自制(六角铝蜂窝 + 铝面板)",
+     "model": "Φ6 mm 蜂窝铝工作台 500×300 mm",
+     "source": {
+      "doc": "本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "cell_diameter_mm": 6,
+      "cell_pitch_mm": 19,
+      "plate_thickness_mm": 19,
+      "material": "6061-T6 铝合金",
+      "size_mm": [
+       500,
+       300
+      ],
+      "_note": "蜂窝台面能显著降低材料背面被支撑点压伤/反光烧灼的风险"
+     },
+     "used_for": "薄板(亚克力/碳纤维)的支撑,减少热变形;对仿真来说它是「支撑约束分布」",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录自制件图纸说明(蜂窝铝工作台通用结构);铝型材参数见 frame 类别条目(访问 2026-11-14)"
+     },
+     "material": "6061-T6 铝合金 + 橡胶密封(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「wh-clamp|wh-vacuum|wh-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "wh-clamp-toggle",
+     "name": "夹紧件(可调压夹/凸轮夹)",
+     "vendor": "McMaster-Carr(夹具产品线)",
+     "model": "Toggle Clamp / 可调压紧夹(夹持力可调型)",
+     "source": {
+      "doc": "McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "clamp_force_range_n": [
+       220,
+       2200
+      ],
+      "hold_down_height_mm": [
+       50,
+       150
+      ],
+      "mount": "T 型槽 / M6 螺栓",
+      "_note": "夹持力范围随具体型号变化,这里给的是该类产品线的常见量级"
+     },
+     "used_for": "把工件固定在台面上;夹持力不足 ⇒ 切割振动位移;夹持力过大 ⇒ 薄板变形",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);McMaster-Carr 夹具/压夹产品页,https://www.mcmaster.com/products/clamps/(访问 2026-11-14)"
+     },
+     "material": "6061-T6 铝合金 + 橡胶密封(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「wh-clamp|wh-vacuum|wh-」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "wh-vacuum-table",
+     "name": "真空吸附台(自制)",
+     "vendor": "自制(真空泵 + 海绵台面)",
+     "model": "真空吸附工作台 500×300 mm",
+     "source": {
+      "doc": "本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "table_size_mm": [
+       500,
+       300
+      ],
+      "target_vacuum_kpa": -60,
+      "pump_flow_m3_per_h": 120,
+      "seal": "周边硅胶密封条 + 海绵台面",
+      "_note": "负压值与漏气量有关;漏气会让真空建立变慢,影响开机节拍"
+     },
+     "used_for": "薄板与轻质材料的整体夹持,夹持力分布均匀,不压出局部凹坑",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录自制件图纸说明(负压吸附台通用结构);气路件见 cooling_exhaust 类别(访问 2026-11-14)"
+     },
+     "material": "6061-T6 铝合金 + 橡胶密封(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「wh-clamp|wh-vacuum|wh-」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "cooling_exhaust",
+   "items": [
+    {
+     "id": "exhaust-fume-extractor",
+     "name": "工业排烟(单点抽烟)",
+     "vendor": "Nederman",
+     "model": "Nederman 单点排烟系列",
+     "source": {
+      "doc": "Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "hose_diameter_mm": 100,
+      "airflow_m3_per_h": [
+       800,
+       2200
+      ],
+      "filter": "外部除尘(filter box)或直接排风",
+      "_note": "风量按机型分档;烟雾量大的材料(亚克力/纤维板)需要按排烟量选型"
+     },
+     "used_for": "把雕刻产生的烟尘排走;排烟不足 ⇒ 材料表面污染、镜头积碳、触发烟雾报警",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Nederman 排烟产品页(Single-point fume extractors),https://www.nederman.com/en/products/fume-extraction/single-point-fume-extractors(访问 2026-11-14)"
+     },
+     "material": "钣金 + 风机(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「exhaust-fume|fume」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "exhaust-hose-100mm",
+     "name": "耐温排烟软管 Φ100",
+     "vendor": "通用件(Guline 等工业软管厂商)",
+     "model": "Φ100 耐温软管(铝箔/PVC/PU)",
+     "source": {
+      "doc": "Guline 官方站(工业软管产品目录),https://www.guline.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "diameter_mm": 100,
+      "temperature_rating_c": [
+       -20,
+       120
+      ],
+      "material": "PVC 螺旋钢丝 / 铝箔 / PU",
+      "_note": "靠近切割点的管段温度最高,材质与隔热层决定寿命"
+     },
+     "used_for": "连接排烟口与切割区;软管长度与弯折会改变风阻(风量下降)",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Guline 官方站(工业软管产品目录),https://www.guline.com/(访问 2026-11-14)"
+     }
+    },
+    {
+     "id": "chiller-water-2l",
+     "name": "激光冷水机(冷却水循环)",
+     "vendor": "通用件(工业冷水机;DIY 常用 2~4 L 级)",
+     "model": "2 L/min 级工业冷水机",
+     "source": {
+      "doc": "本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "cooling_capacity_w": 500,
+      "flow_l_per_min": 2.0,
+      "setpoint_range_c": [
+       15,
+       35
+      ],
+      "outlet_temp_stability_k": 1.0,
+      "_note": "冷却能力需覆盖激光器发热量;CO2 40 W 机的典型排热量在数百瓦量级"
+     },
+     "used_for": "CO2 玻璃管与光路的水冷;水温过高 ⇒ 镜片镀膜损伤、功率下降",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录自制/配套件说明(冷却水回路规格);冷却对象与需求功率见 laser_module 类别条目(访问 2026-11-14)"
+     },
+     "material": "钣金/ABS + 铜管(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「cooling_exhaust|chiller|air-pump|water」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "assist-air-pump",
+     "name": "气辅气泵",
+     "vendor": "通用件(小型隔膜/活塞气泵)",
+     "model": "微型气泵(带调压阀)",
+     "source": {
+      "doc": "本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "flow_l_per_min": 25,
+      "max_pressure_bar": 0.8,
+      "power_w": 25,
+      "control": "针阀调压 + 电磁阀通断(TTL/信号控制)"
+     },
+     "used_for": "给切割点吹气:带走熔渣与烟雾、保护镜片;气压与风量直接影响切缝宽度",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录配套件说明(气辅气路通用规格);气嘴件见 assist-nozzle 条目(访问 2026-11-14)"
+     },
+     "material": "钣金/ABS + 铜管(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「cooling_exhaust|chiller|air-pump|water」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "assist-nozzle-8mm",
+     "name": "气嘴 Φ8 mm(单孔/多孔)",
+     "vendor": "通用件(铜/不锈钢喷嘴)",
+     "model": "Φ8 mm 单孔喷嘴 / Φ8 mm 多孔阵列喷嘴",
+     "source": {
+      "doc": "本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "nozzle_diameter_mm": 8,
+      "hole_count": [
+       1,
+       5
+      ],
+      "standoff_mm": [
+       5,
+       15
+      ],
+      "material": "铜 / 304 不锈钢",
+      "_note": "单孔嘴风速高、聚焦好;多孔嘴覆盖面积大、周边烟雾清理好"
+     },
+     "used_for": "决定气流落点与切缝形状;喷嘴离工件太远会让气流「散掉」,保护效果下降",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录配套件说明(气嘴通用规格,Φ8 孔径为行业常用);喷嘴结构见 optics 类别条目(访问 2026-11-14)"
+     }
+    },
+    {
+     "id": "smoke-detector",
+     "name": "烟雾报警器",
+     "vendor": "Ei Electronics",
+     "model": "Ei Electronics 光电式烟雾报警器",
+     "source": {
+      "doc": "Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "detection_type": "光电式烟雾",
+      "power": "9 V 备份电池 / 220 V 供电",
+      "interlink": "可多机有线级联",
+      "_note": "此类报警器对高浓度烟雾会误报/触发,是排烟系统的硬约束"
+     },
+     "used_for": "安全联锁:排烟故障 ⇒ 切断激光使能;它把「排烟能力」变成一个能判定的约束",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Ei Electronics 官方站(烟雾报警系统产品线),https://www.eielectronics.com/(访问 2026-11-14)"
+     },
+     "material": "ABS 外壳 + 传感元件(复合)",
+     "material_basis": "推断:由 id/类别词元()匹配规则「smoke-detector|detector」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  },
+  {
+   "category": "material",
+   "items": [
+    {
+     "id": "mat-basswood-panel",
+     "name": "椴木层板 3 mm",
+     "vendor": "通用木料(椴木 Tilia spp.)",
+     "model": "椴木(Basswood)薄板",
+     "source": {
+      "doc": "USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "椴木(Basswood)",
+      "density_kg_per_m3": 450,
+      "thickness_options_mm": [
+       3,
+       5,
+       9
+      ],
+      "thermal_conductivity_w_per_mk": 0.12,
+      "engraving_energy_density_j_per_mm2": [
+       0.05,
+       0.3
+      ],
+      "cutthrough_energy_density_j_per_mm2": [
+       0.5,
+       2.0
+      ],
+      "needs_air_assist": false,
+      "_note": "能量密度为工程估算区间(非厂商标称);椴木是最典型的「入门雕刻材料」"
+     },
+     "used_for": "浅雕刻与薄板切割的标准材料;能量密度低 ⇒ 功率档位的下界参照",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);USDA Wood Handbook(FPL-GTR-282)椴木类物理性质;木材真值区间为手册值,雕刻能量为工程估算(访问 2026-11-14)"
+     }
+    },
+    {
+     "id": "mat-birch-plywood",
+     "name": "桦木胶合板 3/5/9/12 mm",
+     "vendor": "UPM(桦木胶合板产品线)",
+     "model": "UPM Grada 桦木胶合板",
+     "source": {
+      "doc": "UPM 官方站(桦木胶合板产品线),https://www.upm.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "桦木(Betula)胶合板,酚醛胶",
+      "density_kg_per_m3": 690,
+      "thickness_options_mm": [
+       3,
+       5,
+       9,
+       12
+      ],
+      "engraving_energy_density_j_per_mm2": [
+       0.1,
+       0.5
+      ],
+      "cutthrough_energy_density_j_per_mm2": [
+       0.8,
+       3.0
+      ],
+      "needs_air_assist": true,
+      "_note": "胶层在切透时会烧焦发黑,气辅能明显改善切边"
+     },
+     "used_for": "结构件与箱体类雕刻;多层胶合板的能量需求高于椴木,决定功率档位",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);UPM 官方站(桦木胶合板产品线),https://www.upm.com/(访问 2026-11-14)"
+     }
+    },
+    {
+     "id": "mat-mdf",
+     "name": "MDF 密度板 3/6/9 mm",
+     "vendor": "UPM(MDF 产品线)",
+     "model": "UPM MDF 标准板",
+     "source": {
+      "doc": "UPM 官方站(MDF 产品线),https://www.upm.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "中密度纤维板(MDF)",
+      "density_kg_per_m3": 750,
+      "thickness_options_mm": [
+       3,
+       6,
+       9,
+       12,
+       18
+      ],
+      "engraving_energy_density_j_per_mm2": [
+       0.2,
+       1.0
+      ],
+      "cutthrough_energy_density_j_per_mm2": [
+       1.5,
+       5.0
+      ],
+      "needs_air_assist": true,
+      "_note": "纤维断面易起毛燃烧、边缘焦黑明显;能量密度在同类板材里偏高"
+     },
+     "used_for": "最常见的雕刻板材(便宜、幅面大);也用作牺牲板",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);UPM 官方站(MDF 产品线),https://www.upm.com/(访问 2026-11-14)"
+     }
+    },
+    {
+     "id": "mat-acrylic-pmma",
+     "name": "亚克力 PMMA 3/5 mm",
+     "vendor": "Evonik(PLEXIGLAS®)",
+     "model": "PLEXIGLAS® 浇铸/挤塑板(PMMA)",
+     "source": {
+      "doc": "Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "聚甲基丙烯酸甲酯(PMMA)",
+      "density_kg_per_m3": 1180,
+      "thickness_options_mm": [
+       2,
+       3,
+       5,
+       8,
+       10
+      ],
+      "glass_transition_temp_c": 105,
+      "engraving_energy_density_j_per_mm2": [
+       0.3,
+       1.0
+      ],
+      "cutthrough_energy_density_j_per_mm2": [
+       1.5,
+       4.0
+      ],
+      "needs_air_assist": true,
+      "_note": "CO2 对 PMMA 吸收好、切边光亮;红色/蓝色等染料会改变吸收率"
+     },
+     "used_for": "非金属切割的标杆材料;能量需求中等但边缘质量最容易被「看出差别」",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Evonik PLEXIGLAS® 官方站(产品数据与物性),https://www.plexiglas.de/(访问 2026-11-14)"
+     }
+    },
+    {
+     "id": "mat-carbonfiber-epoxy",
+     "name": "碳纤维板(碳纤维 + 环氧)2/3 mm",
+     "vendor": "Toray / Hexcel(碳纤维预浸料体系)",
+     "model": "碳纤维/环氧 预浸料压制板",
+     "source": {
+      "doc": "Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "碳纤维增强环氧树脂(CFRP)",
+      "density_kg_per_m3": 1550,
+      "thickness_options_mm": [
+       2,
+       3,
+       4
+      ],
+      "thermal_expansion_coeff_per_K": 3e-06,
+      "engraving_energy_density_j_per_mm2": [
+       1.0,
+       4.0
+      ],
+      "cutthrough_energy_density_j_per_mm2": [
+       5.0,
+       15.0
+      ],
+      "needs_air_assist": true,
+      "_note": "激光主要烧蚀环氧基体 ⇒ 大量烟雾与飞溅,必须气辅 + 强排烟;碳纤维本身几乎不吸收 CO2 激光"
+     },
+     "used_for": "难加工材料的极限档;用它来标定「功率 + 气辅 + 排烟」的组合上限",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);Hexcel 官方站(碳纤维复合材料产品线;材料密度按碳纤维/环氧体系),https://www.hexcel.com/(访问 2026-11-14)"
+     },
+     "material": "PA-CF(碳纤增强尼龙)",
+     "material_basis": "推断:vendor_model 含 PA-CF",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "mat-anodized-aluminum",
+     "name": "阳极氧化铝板(激光打标用)",
+     "vendor": "通用铝材(6061-T6 阳极氧化)",
+     "model": "6061-T6 阳极氧化铝板 1/2 mm",
+     "source": {
+      "doc": "本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "material": "6061-T6 铝合金(阳极氧化膜)",
+      "density_kg_per_m3": 2700,
+      "thickness_options_mm": [
+       1,
+       2,
+       3
+      ],
+      "melting_point_c": 660,
+      "engraving_energy_density_j_per_mm2": [
+       5.0,
+       20.0
+      ],
+      "cutthrough_energy_density_j_per_mm2": [
+       20.0,
+       60.0
+      ],
+      "needs_air_assist": true,
+      "_note": "CO2 激光打标铝靠去掉阳极层显色,不切透;能量需求远高于木材"
+     },
+     "used_for": "金属打标档位;也用来标定「同功率下不同材料吸收率」的差别",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);本目录材料条目(阳极氧化铝为行业通用打标材料);铝材参数见 frame 类别条目(访问 2026-11-14)"
+     }
+    }
+   ]
+  },
+  {
+   "category": "fastener",
+   "items": [
+    {
+     "id": "fastener-tnut-m5",
+     "name": "T 型槽螺母 M5(弹簧滚珠型)",
+     "vendor": "米思 MISUMI(HFS/HSF 配套 T 型螺母)",
+     "model": "M5 T 型螺母(压入式,带弹簧)",
+     "source": {
+      "doc": "米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "thread": "M5×0.8",
+      "length_mm": 10,
+      "shaft_size_mm": 5,
+      "type": "压入式 T 型螺母(带弹簧滚珠)",
+      "material": "碳钢(镀锌)/ 不锈钢",
+      "_note": "与 20/40 宽型材的槽宽匹配;槽宽不符则拧不到底"
+     },
+     "used_for": "型材框架的所有连接点;刚度与预紧力影响机架在振动下的微位移",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);米思 MISUMI 紧固件产品页(铝型材 T 型槽螺母),https://www.misumi-ec.com/(访问 2026-11-14)"
+     },
+     "material": "A2-70 不锈钢",
+     "material_basis": "推断:由 id/类别词元()匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fastener-shcs-m4x20",
+     "name": "内六角圆柱头螺钉 ISO 4762 M4×20",
+     "vendor": "McMaster-Carr(内六角圆柱头螺钉产品线)",
+     "model": "ISO 4762 / DIN 912 M4×20(不锈钢 A2-70)",
+     "source": {
+      "doc": "McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "thread": "M4×0.7",
+      "length_mm": 20,
+      "head_diameter_mm": 7,
+      "head_height_mm": 4,
+      "material": "不锈钢 A2-70(304)/ 合金钢 12.9 级",
+      "_note": "同一标准件不同强度等级(8.8 / 10.9 / 12.9)预紧力差别很大"
+     },
+     "used_for": "运动部件与承力件连接;预紧力不足 ⇒ 运动中松动、间隙增大",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);McMaster-Carr 内六角圆柱头螺钉产品页(ISO 4762 / DIN 912),https://www.mcmaster.com/products/socket-head-cap-screws/(访问 2026-11-14)"
+     },
+     "material": "A2-70 不锈钢",
+     "material_basis": "推断:由 id/类别词元()匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fastener-heatinsert-m3",
+     "name": "黄铜热熔螺母 M3",
+     "vendor": "McMaster-Carr(螺纹嵌件产品线)",
+     "model": "M3×0.5 热熔式黄铜螺母(长 4 mm)",
+     "source": {
+      "doc": "McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "thread": "M3×0.5",
+      "length_mm": 4,
+      "outer_diameter_mm": 4.6,
+      "material": "黄铜",
+      "install": "热熔压入(烙铁)或超声焊接",
+      "_note": "嵌件与板材的热膨胀系数不同 ⇒ 温差大时会松动"
+     },
+     "used_for": "铝件/亚克力等非金属件的螺纹连接;反复拆装不会像直接打孔那样磨损",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);McMaster-Carr 螺纹嵌件产品页(黄铜热熔式螺母),https://www.mcmaster.com/products/threaded-inserts/(访问 2026-11-14)"
+     },
+     "material": "A2-70 不锈钢",
+     "material_basis": "推断:由 id/类别词元()匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+     "process": "按厂商规格"
+    },
+    {
+     "id": "fastener-lhx-m3",
+     "name": "内六角扳手(对边 3 mm)",
+     "vendor": "通用工具件",
+     "model": "3 mm 内六角扳手(ISO 4762 对边)",
+     "source": {
+      "doc": "McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/",
+      "accessed": "2026-11-14"
+     },
+     "specs": {
+      "hex_size_mm": 3,
+      "length_mm": [
+       65,
+       75,
+       90
+      ],
+      "material": "铬钒钢 / S2 工具钢",
+      "_note": "工具件,不参与物理仿真;列出仅为了完整记录装配辅料"
+     },
+     "used_for": "装配辅料(不进入仿真);记录在此以便复现装配过程",
+     "tolerance": "未声明(目录未给)",
+     "surface_treatment": "未声明(目录未给)",
+     "make_or_buy": "外购",
+     "tolerance_band": {
+      "nominal_mm": 0.0,
+      "lower_mm": 0.0,
+      "upper_mm": 0.0,
+      "class": "",
+      "basis": "厂商规格",
+      "source": "按厂商规格页验收(免带);McMaster-Carr 内六角扳手产品页(ISO 4762),https://www.mcmaster.com/products/hex-wrenches/(访问 2026-11-14)"
+     },
+     "material": "A2-70 不锈钢",
+     "material_basis": "推断:由 id/类别词元()匹配规则「fastener|screw$|nut$|bolt」;厂商规格页为准",
+     "process": "按厂商规格"
+    }
+   ]
+  }
+ ]
 }

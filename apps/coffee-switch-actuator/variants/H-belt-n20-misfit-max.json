@@ -1,0 +1,20 @@
+{
+ "_note": "H:容差压力测试:A + 最大安装误差(横向 1.5 mm / 高 2 mm / 倾 0.05 rad)",
+ "mech@member:drive": "belt",
+ "motor_kind@member:drive": "dc",
+ "gear_ratio@member:drive": 30.0,
+ "pulley_r@member:drive": 0.0051,
+ "tau_stall_out@member:drive": 0.55,
+ "rpm_free@member:drive": 200.0,
+ "stroke@member:drive": 0.03,
+ "spring_k@member:drive": 4000.0,
+ "preload@member:drive": 1.5,
+ "spring_travel_max@member:drive": 0.002,
+ "park_lift@member:drive": 0.001,
+ "i_stall@member:drive": 1.2,
+ "i_free@member:drive": 0.12,
+ "cmd_target@member:drive": 1.0,
+ "misfit_dx@member:machine": 0.0015,
+ "misfit_dz@member:machine": 0.002,
+ "misfit_tilt@member:machine": 0.05
+}

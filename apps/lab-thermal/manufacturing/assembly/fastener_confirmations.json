@@ -1,0 +1,48 @@
+{
+ "schema": "simspace-fastener-confirmations/1.0",
+ "app": "lab-thermal",
+ "note": "★ 确认 = 人签字:fastener_id 取目录真实条目;torque_nm 取建议值或按厂商件改;classes 按类批量确认;edges 逐条覆盖(键=父|子)",
+ "classes": {
+  "内六角螺钉 M3 + 尼龙锁紧螺母|": {
+   "connections": 10,
+   "confirmed": false,
+   "fastener_id": "",
+   "torque_nm": 0.6,
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手(小量程)"
+   ],
+   "procurement_spec": {
+    "spec": "M3",
+    "thread": "M3×0.7",
+    "head": "内六角(ISO 4762)",
+    "grade": "A2-70(不锈钢,防锈优先)",
+    "length_hint_mm": null,
+    "note": "★ 这是**规格建议**不是型号:按此挑一件(记录型号+厂商页+单价+交期)",
+    "search_hint": "M3 内六角螺钉 A2-70 M3×10 mm"
+   }
+  },
+  "热熔螺母 M3 + 机牙/自攻螺钉|": {
+   "connections": 4,
+   "confirmed": false,
+   "fastener_id": "",
+   "torque_nm": 0.25,
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "PA-CF/PLA 热熔螺母建议区间(厂商件为准)",
+    "电动螺丝刀(低扭矩档) + 扭力扳手"
+   ],
+   "procurement_spec": {
+    "spec": "M3",
+    "thread": "M3×0.7",
+    "head": "内六角(ISO 4762)",
+    "grade": "黄铜(热熔螺母)",
+    "length_hint_mm": null,
+    "note": "★ 这是**规格建议**不是型号:按此挑一件(记录型号+厂商页+单价+交期)",
+    "search_hint": "M3 内六角螺钉 A2-70 M3×10 mm"
+   }
+  }
+ },
+ "edges": {}
+}

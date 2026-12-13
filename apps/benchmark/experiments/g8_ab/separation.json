@@ -1,0 +1,138 @@
+{
+  "format": "simspace-ab-separation/1.0",
+  "reading_instability": {
+    "images_with_conflicting_readings": [
+      "images/f52c1654e23aaf26.rgb"
+    ],
+    "note": "★ 同一张图在不同的**对**里被读出不同的枚举答案 ⇒ **读解有上下文依赖**(基准图在 12 对里出现多次)⇒ 这是**如实记下**的事实,不是错误。"
+  },
+  "experiment": "g8_ab_multicam_multimaterial",
+  "created": "2026-11-26",
+  "level": "L1",
+  "level_meaning": "★ 对照物 = **同一个模型**在**盲化视图**上的读解(不是人 · 不是别的实现) ⇒ 只支持『**模型分类器口径**的读解』,**不是**人评口径,**不是**跨实现对照。",
+  "reviewer_kind": "vlm",
+  "reviewer_model": "MiniMax-M3.1-Flash",
+  "prompt_version": "legibility-v1",
+  "pairs_total": 12,
+  "cameras": 4,
+  "variants": 3,
+  "leak_protection": {
+    "blind_view": "评审者视图与主档**物理分开**(blind/ vs master/)",
+    "swap": "每对**掷硬币换位**(种子 20261126 · 换位表在主档侧)",
+    "hash_names": "图按**内容哈希**改名(盲视图里看不出旋钮)",
+    "no_variant_names": "盲视图与盲侧答案文件里**没有**变体名 / note / 渲染参数 / 路径"
+  },
+  "identifiability": {
+    "basis": "★ **辨识侧**的读解(材料/洁净度/照片感);按换位表折回到『基准 vs 变体』",
+    "by_factor": {
+      "lambert": {
+        "pairs": 4,
+        "material_unclear_rate": {
+          "baseline": 0.0,
+          "variant": 0.0
+        },
+        "material_distribution": {
+          "baseline": {
+            "喷漆钢板": 3,
+            "木": 1
+          },
+          "variant": {
+            "喷漆钢板": 3,
+            "木": 1
+          }
+        },
+        "cleanliness_distribution": {
+          "baseline": {
+            "崭新": 4
+          },
+          "variant": {
+            "崭新": 4
+          }
+        },
+        "plausibility_distribution": {
+          "baseline": {
+            "像渲染": 4
+          },
+          "variant": {
+            "像渲染": 4
+          }
+        }
+      },
+      "metal_paint": {
+        "pairs": 4,
+        "material_unclear_rate": {
+          "baseline": 0.0,
+          "variant": 1.0
+        },
+        "material_distribution": {
+          "baseline": {
+            "喷漆钢板": 4
+          },
+          "variant": {
+            "说不清": 4
+          }
+        },
+        "cleanliness_distribution": {
+          "baseline": {
+            "崭新": 4
+          },
+          "variant": {
+            "崭新": 4
+          }
+        },
+        "plausibility_distribution": {
+          "baseline": {
+            "像渲染": 4
+          },
+          "variant": {
+            "像渲染": 4
+          }
+        }
+      },
+      "pbr": {
+        "pairs": 4,
+        "material_unclear_rate": {
+          "baseline": 0.0,
+          "variant": 0.0
+        },
+        "material_distribution": {
+          "baseline": {
+            "喷漆钢板": 3,
+            "木": 1
+          },
+          "variant": {
+            "喷漆钢板": 3,
+            "木": 1
+          }
+        },
+        "cleanliness_distribution": {
+          "baseline": {
+            "崭新": 4
+          },
+          "variant": {
+            "崭新": 4
+          }
+        },
+        "plausibility_distribution": {
+          "baseline": {
+            "像渲染": 4
+          },
+          "variant": {
+            "像渲染": 4
+          }
+        }
+      }
+    }
+  },
+  "preference": {
+    "collected": false,
+    "why": "★ 分类器**只分类不拟合偏好**(计划 §3)⇒ 偏好那一栏**故意留空**;本轮**也没有真人** ⇒ 偏好数据没有来源。",
+    "consequence": "★ ⇒ **『辨识 vs 偏好』的分离度本轮不可计算**(汇总器只能出表格、出不了结论)。★ 这不是缺陷,是**协议要求**:没有真人就没有偏好数据(§2.2:人不可为 0)。"
+  },
+  "honest_boundary": [
+    "★ 本轮**没有真人** ⇒ 全部数字是「模型分类器口径」,**不是**人评口径。",
+    "★ 评审者与生成者**同源**(同一个模型)⇒ 结论只支持『模型自洽性检查』。",
+    "★ 样本量小(每因素 4 对 × 1 个模型 × 1 次)⇒ 只看**方向**,不报显著性。",
+    "★ 洁净度这一问在本轮的刺激上**没有区分度**(没有脏污场)⇒ 不给洁净度层面的结论。"
+  ]
+}

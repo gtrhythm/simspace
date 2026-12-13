@@ -1,6 +1,6 @@
 {
   "schema": "telehand-parts-made/1.0",
-  "generated": "2026-11-24",
+  "generated": "2026-12-10",
   "generator": "apps/telehand/tools/gen_cad.py",
   "source_of_truth": "catalog/params.json(所有数值只从那里读;本清单不含第二份尺寸真源)",
   "units": {
@@ -32,8 +32,8 @@
     "parts": 75,
     "printed_parts": 69,
     "cut_parts": 6,
-    "total_mass_g": 486.8,
-    "total_material_cost_cny": 265.09,
+    "total_mass_g": 702.6,
+    "total_material_cost_cny": 312.57,
     "note": "质量只统计自制件(打印件按网格体积×密度;铝件按 3 mm 板重量折算,未含螺钉/轴承/电机)"
   },
   "items": [
@@ -46,15 +46,24 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/master-palm-plate.stl",
-      "volume_mm3": 47791.8,
-      "mass_g": 52.57,
-      "material_cost_cny": 13.07,
-      "extended_cost_cny": 13.07,
+      "volume_mm3": 44123.5,
+      "mass_g": 48.54,
+      "material_cost_cny": 12.18,
+      "extended_cost_cny": 12.18,
       "source_params": [
         "hand.link_ratio",
         "hand.shaft.rope_drum_radius"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M02",
@@ -65,14 +74,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/shaft-housing.stl",
-      "volume_mm3": 5521.2,
-      "mass_g": 6.07,
-      "material_cost_cny": 2.84,
-      "extended_cost_cny": 2.84,
+      "volume_mm3": 5608.9,
+      "mass_g": 6.17,
+      "material_cost_cny": 2.86,
+      "extended_cost_cny": 2.86,
       "source_params": [
         "hand.shaft.diameter"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M02-thumb",
@@ -83,12 +101,21 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/shaft-tower-thumb.stl",
-      "volume_mm3": 8000.1,
-      "mass_g": 8.8,
-      "material_cost_cny": 3.44,
-      "extended_cost_cny": 3.44,
+      "volume_mm3": 7872.4,
+      "mass_g": 8.66,
+      "material_cost_cny": 3.41,
+      "extended_cost_cny": 3.41,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M02-index",
@@ -99,12 +126,21 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/shaft-tower-index.stl",
-      "volume_mm3": 8002.4,
-      "mass_g": 8.8,
-      "material_cost_cny": 3.44,
-      "extended_cost_cny": 3.44,
+      "volume_mm3": 7872.4,
+      "mass_g": 8.66,
+      "material_cost_cny": 3.41,
+      "extended_cost_cny": 3.41,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M02-middle",
@@ -115,12 +151,21 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/shaft-tower-middle.stl",
-      "volume_mm3": 8002.4,
-      "mass_g": 8.8,
-      "material_cost_cny": 3.44,
-      "extended_cost_cny": 3.44,
+      "volume_mm3": 7872.4,
+      "mass_g": 8.66,
+      "material_cost_cny": 3.41,
+      "extended_cost_cny": 3.41,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M02-ring",
@@ -131,12 +176,21 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/shaft-tower-ring.stl",
-      "volume_mm3": 8002.4,
-      "mass_g": 8.8,
-      "material_cost_cny": 3.44,
-      "extended_cost_cny": 3.44,
+      "volume_mm3": 7872.4,
+      "mass_g": 8.66,
+      "material_cost_cny": 3.41,
+      "extended_cost_cny": 3.41,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M02-pinky",
@@ -147,12 +201,21 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/shaft-tower-pinky.stl",
-      "volume_mm3": 8002.4,
-      "mass_g": 8.8,
-      "material_cost_cny": 3.44,
-      "extended_cost_cny": 3.44,
+      "volume_mm3": 7872.4,
+      "mass_g": 8.66,
+      "material_cost_cny": 3.41,
+      "extended_cost_cny": 3.41,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M03-thumb",
@@ -168,7 +231,17 @@
       "material_cost_cny": 2.89,
       "extended_cost_cny": 2.89,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 34.0,
+        "lower_mm": -0.016,
+        "upper_mm": 0.0,
+        "class": "h6",
+        "basis": "ISO 286-2",
+        "source": "ISO 286-2 ∅34 h6(轴);配合 master_shaft_drum_on_shaft",
+        "fit_id": "master_shaft_drum_on_shaft"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M03-index",
@@ -184,7 +257,16 @@
       "material_cost_cny": 2.03,
       "extended_cost_cny": 2.03,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M03-middle",
@@ -200,7 +282,16 @@
       "material_cost_cny": 1.99,
       "extended_cost_cny": 1.99,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M03-ring",
@@ -216,7 +307,16 @@
       "material_cost_cny": 1.99,
       "extended_cost_cny": 1.99,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M03-pinky",
@@ -232,7 +332,16 @@
       "material_cost_cny": 1.94,
       "extended_cost_cny": 1.94,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M04",
@@ -243,15 +352,24 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/clutch-housing.stl",
-      "volume_mm3": 838.5,
-      "mass_g": 0.92,
-      "material_cost_cny": 1.7,
-      "extended_cost_cny": 1.7,
+      "volume_mm3": 2045.2,
+      "mass_g": 2.25,
+      "material_cost_cny": 2.0,
+      "extended_cost_cny": 2.0,
       "source_params": [
         "assist.clutch_capacity",
         "assist.clutch_drum_radius"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M05",
@@ -262,14 +380,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/clutch-link-rod.stl",
-      "volume_mm3": 444.2,
+      "volume_mm3": 444.0,
       "mass_g": 0.49,
       "material_cost_cny": 1.61,
       "extended_cost_cny": 1.61,
       "source_params": [
         "assist.clutch_type"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M06",
@@ -280,15 +407,24 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/assist-housing.stl",
-      "volume_mm3": 15637.2,
-      "mass_g": 17.2,
-      "material_cost_cny": 5.28,
-      "extended_cost_cny": 5.28,
+      "volume_mm3": 28355.0,
+      "mass_g": 31.19,
+      "material_cost_cny": 8.36,
+      "extended_cost_cny": 8.36,
       "source_params": [
         "assist.spring_k",
         "assist.motor"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M07",
@@ -299,14 +435,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/tensioner-seat.stl",
-      "volume_mm3": 3796.6,
-      "mass_g": 4.18,
+      "volume_mm3": 3787.0,
+      "mass_g": 4.17,
       "material_cost_cny": 2.42,
       "extended_cost_cny": 2.42,
       "source_params": [
         "hand.shaft.tensioner"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M08",
@@ -317,12 +462,21 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/wrist-strap.stl",
-      "volume_mm3": 11336.2,
-      "mass_g": 12.47,
-      "material_cost_cny": 4.24,
-      "extended_cost_cny": 4.24,
+      "volume_mm3": 13806.8,
+      "mass_g": 15.19,
+      "material_cost_cny": 4.84,
+      "extended_cost_cny": 4.84,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M09",
@@ -333,15 +487,24 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-proximal-thumb.stl",
-      "volume_mm3": 8283.8,
-      "mass_g": 9.11,
-      "material_cost_cny": 3.5,
-      "extended_cost_cny": 3.5,
+      "volume_mm3": 36274.0,
+      "mass_g": 39.9,
+      "material_cost_cny": 10.28,
+      "extended_cost_cny": 10.28,
       "source_params": [
         "hand.phalange_len",
         "hand.link_ratio"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M10",
@@ -352,14 +515,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-proximal-index.stl",
-      "volume_mm3": 5999.6,
-      "mass_g": 6.6,
-      "material_cost_cny": 2.95,
-      "extended_cost_cny": 2.95,
+      "volume_mm3": 22475.0,
+      "mass_g": 24.72,
+      "material_cost_cny": 6.94,
+      "extended_cost_cny": 6.94,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M11",
@@ -370,14 +542,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-proximal-middle.stl",
-      "volume_mm3": 6582.1,
-      "mass_g": 7.24,
-      "material_cost_cny": 3.09,
-      "extended_cost_cny": 3.09,
+      "volume_mm3": 24530.5,
+      "mass_g": 26.98,
+      "material_cost_cny": 7.44,
+      "extended_cost_cny": 7.44,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M12",
@@ -388,14 +569,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-proximal-ring.stl",
-      "volume_mm3": 5999.6,
-      "mass_g": 6.6,
-      "material_cost_cny": 2.95,
-      "extended_cost_cny": 2.95,
+      "volume_mm3": 22475.0,
+      "mass_g": 24.72,
+      "material_cost_cny": 6.94,
+      "extended_cost_cny": 6.94,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M13",
@@ -406,14 +596,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-proximal-pinky.stl",
-      "volume_mm3": 5318.4,
-      "mass_g": 5.85,
-      "material_cost_cny": 2.79,
-      "extended_cost_cny": 2.79,
+      "volume_mm3": 18658.4,
+      "mass_g": 20.52,
+      "material_cost_cny": 6.01,
+      "extended_cost_cny": 6.01,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M14",
@@ -424,14 +623,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-middle-thumb.stl",
-      "volume_mm3": 4525.5,
-      "mass_g": 4.98,
-      "material_cost_cny": 2.6,
-      "extended_cost_cny": 2.6,
+      "volume_mm3": 20560.5,
+      "mass_g": 22.62,
+      "material_cost_cny": 6.48,
+      "extended_cost_cny": 6.48,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M15",
@@ -442,14 +650,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-middle-index.stl",
-      "volume_mm3": 3309.7,
-      "mass_g": 3.64,
-      "material_cost_cny": 2.3,
-      "extended_cost_cny": 2.3,
+      "volume_mm3": 12511.8,
+      "mass_g": 13.76,
+      "material_cost_cny": 4.53,
+      "extended_cost_cny": 4.53,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M16",
@@ -460,14 +677,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-middle-middle.stl",
-      "volume_mm3": 3236.2,
-      "mass_g": 3.56,
-      "material_cost_cny": 2.28,
-      "extended_cost_cny": 2.28,
+      "volume_mm3": 13713.8,
+      "mass_g": 15.09,
+      "material_cost_cny": 4.82,
+      "extended_cost_cny": 4.82,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M17",
@@ -478,14 +704,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-middle-ring.stl",
-      "volume_mm3": 3309.7,
-      "mass_g": 3.64,
-      "material_cost_cny": 2.3,
-      "extended_cost_cny": 2.3,
+      "volume_mm3": 12511.8,
+      "mass_g": 13.76,
+      "material_cost_cny": 4.53,
+      "extended_cost_cny": 4.53,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M18",
@@ -496,14 +731,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-middle-pinky.stl",
-      "volume_mm3": 2787.9,
-      "mass_g": 3.07,
-      "material_cost_cny": 2.18,
-      "extended_cost_cny": 2.18,
+      "volume_mm3": 10275.7,
+      "mass_g": 11.3,
+      "material_cost_cny": 3.99,
+      "extended_cost_cny": 3.99,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M19",
@@ -514,14 +758,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-distal-thumb.stl",
-      "volume_mm3": 3562.8,
-      "mass_g": 3.92,
-      "material_cost_cny": 2.36,
-      "extended_cost_cny": 2.36,
+      "volume_mm3": 15537.7,
+      "mass_g": 17.09,
+      "material_cost_cny": 5.26,
+      "extended_cost_cny": 5.26,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M20",
@@ -532,14 +785,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-distal-index.stl",
-      "volume_mm3": 2551.6,
-      "mass_g": 2.81,
-      "material_cost_cny": 2.12,
-      "extended_cost_cny": 2.12,
+      "volume_mm3": 9478.1,
+      "mass_g": 10.43,
+      "material_cost_cny": 3.79,
+      "extended_cost_cny": 3.79,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M21",
@@ -550,14 +812,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-distal-middle.stl",
-      "volume_mm3": 3625.6,
-      "mass_g": 3.99,
-      "material_cost_cny": 2.38,
-      "extended_cost_cny": 2.38,
+      "volume_mm3": 10383.5,
+      "mass_g": 11.42,
+      "material_cost_cny": 4.01,
+      "extended_cost_cny": 4.01,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M22",
@@ -568,14 +839,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-distal-ring.stl",
-      "volume_mm3": 2551.6,
-      "mass_g": 2.81,
-      "material_cost_cny": 2.12,
-      "extended_cost_cny": 2.12,
+      "volume_mm3": 9478.1,
+      "mass_g": 10.43,
+      "material_cost_cny": 3.79,
+      "extended_cost_cny": 3.79,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "M23",
@@ -586,14 +866,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/sleeve-distal-pinky.stl",
-      "volume_mm3": 2154.3,
-      "mass_g": 2.37,
-      "material_cost_cny": 2.02,
-      "extended_cost_cny": 2.02,
+      "volume_mm3": 7793.2,
+      "mass_g": 8.57,
+      "material_cost_cny": 3.39,
+      "extended_cost_cny": 3.39,
       "source_params": [
         "hand.phalange_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "A01",
@@ -604,14 +893,23 @@
       "process": "FDM 打印",
       "qty": 5,
       "file": "media/stl/tube-clamp.stl",
-      "volume_mm3": 5810.3,
-      "mass_g": 6.39,
-      "material_cost_cny": 2.91,
-      "extended_cost_cny": 14.53,
+      "volume_mm3": 5401.1,
+      "mass_g": 5.94,
+      "material_cost_cny": 2.81,
+      "extended_cost_cny": 14.03,
       "source_params": [
         "arm.tube.outer_diameter"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "A02",
@@ -622,14 +920,23 @@
       "process": "FDM 打印",
       "qty": 4,
       "file": "media/stl/joint-yoke.stl",
-      "volume_mm3": 3096.6,
-      "mass_g": 3.41,
-      "material_cost_cny": 2.25,
-      "extended_cost_cny": 9.0,
+      "volume_mm3": 3419.0,
+      "mass_g": 3.76,
+      "material_cost_cny": 2.33,
+      "extended_cost_cny": 9.31,
       "source_params": [
         "arm.joint.max_bend_deg"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "A03",
@@ -640,14 +947,23 @@
       "process": "FDM 打印",
       "qty": 5,
       "file": "media/stl/guide-pulley-bracket.stl",
-      "volume_mm3": 4795.0,
-      "mass_g": 5.27,
-      "material_cost_cny": 2.66,
-      "extended_cost_cny": 13.3,
+      "volume_mm3": 4387.0,
+      "mass_g": 4.83,
+      "material_cost_cny": 2.56,
+      "extended_cost_cny": 12.81,
       "source_params": [
         "arm.guide_pulley.diameter"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "A04",
@@ -658,14 +974,23 @@
       "process": "FDM 打印",
       "qty": 5,
       "file": "media/stl/arm-tensioner-seat.stl",
-      "volume_mm3": 2091.7,
+      "volume_mm3": 2090.3,
       "mass_g": 2.3,
       "material_cost_cny": 2.01,
       "extended_cost_cny": 10.03,
       "source_params": [
         "arm.tensioner"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "A05",
@@ -676,14 +1001,23 @@
       "process": "FDM 打印",
       "qty": 5,
       "file": "media/stl/cable-clip.stl",
-      "volume_mm3": 4575.1,
-      "mass_g": 5.03,
-      "material_cost_cny": 2.61,
-      "extended_cost_cny": 13.03,
+      "volume_mm3": 4150.5,
+      "mass_g": 4.57,
+      "material_cost_cny": 2.51,
+      "extended_cost_cny": 12.53,
       "source_params": [
         "arm.cable.outer_diameter"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R01",
@@ -694,14 +1028,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-palm-plate.stl",
-      "volume_mm3": 53844.3,
-      "mass_g": 59.23,
-      "material_cost_cny": 14.53,
-      "extended_cost_cny": 14.53,
+      "volume_mm3": 53241.9,
+      "mass_g": 58.57,
+      "material_cost_cny": 14.39,
+      "extended_cost_cny": 14.39,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R02",
@@ -712,14 +1055,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-prox-thumb.stl",
-      "volume_mm3": 3644.8,
-      "mass_g": 4.01,
-      "material_cost_cny": 2.38,
-      "extended_cost_cny": 2.38,
+      "volume_mm3": 3927.7,
+      "mass_g": 4.32,
+      "material_cost_cny": 2.45,
+      "extended_cost_cny": 2.45,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R03",
@@ -730,14 +1082,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-prox-index.stl",
-      "volume_mm3": 4274.1,
-      "mass_g": 4.7,
-      "material_cost_cny": 2.53,
-      "extended_cost_cny": 2.53,
+      "volume_mm3": 4623.2,
+      "mass_g": 5.09,
+      "material_cost_cny": 2.62,
+      "extended_cost_cny": 2.62,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R04",
@@ -748,14 +1109,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-prox-middle.stl",
-      "volume_mm3": 4816.2,
-      "mass_g": 5.3,
-      "material_cost_cny": 2.67,
-      "extended_cost_cny": 2.67,
+      "volume_mm3": 5086.9,
+      "mass_g": 5.6,
+      "material_cost_cny": 2.73,
+      "extended_cost_cny": 2.73,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R05",
@@ -766,14 +1136,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-prox-ring.stl",
-      "volume_mm3": 4500.3,
-      "mass_g": 4.95,
-      "material_cost_cny": 2.59,
-      "extended_cost_cny": 2.59,
+      "volume_mm3": 4855.1,
+      "mass_g": 5.34,
+      "material_cost_cny": 2.67,
+      "extended_cost_cny": 2.67,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R06",
@@ -784,14 +1163,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-prox-pinky.stl",
-      "volume_mm3": 3820.8,
-      "mass_g": 4.2,
-      "material_cost_cny": 2.42,
-      "extended_cost_cny": 2.42,
+      "volume_mm3": 4159.6,
+      "mass_g": 4.58,
+      "material_cost_cny": 2.51,
+      "extended_cost_cny": 2.51,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R07",
@@ -802,14 +1190,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-mid-thumb.stl",
-      "volume_mm3": 2540.9,
-      "mass_g": 2.79,
-      "material_cost_cny": 2.11,
-      "extended_cost_cny": 2.11,
+      "volume_mm3": 2660.1,
+      "mass_g": 2.93,
+      "material_cost_cny": 2.14,
+      "extended_cost_cny": 2.14,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R08",
@@ -820,14 +1217,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-mid-index.stl",
-      "volume_mm3": 2952.3,
-      "mass_g": 3.25,
-      "material_cost_cny": 2.21,
-      "extended_cost_cny": 2.21,
+      "volume_mm3": 3075.9,
+      "mass_g": 3.38,
+      "material_cost_cny": 2.24,
+      "extended_cost_cny": 2.24,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R09",
@@ -838,14 +1244,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-mid-middle.stl",
-      "volume_mm3": 3200.2,
-      "mass_g": 3.52,
-      "material_cost_cny": 2.27,
-      "extended_cost_cny": 2.27,
+      "volume_mm3": 3353.1,
+      "mass_g": 3.69,
+      "material_cost_cny": 2.31,
+      "extended_cost_cny": 2.31,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R10",
@@ -856,14 +1271,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-mid-ring.stl",
-      "volume_mm3": 3082.7,
-      "mass_g": 3.39,
-      "material_cost_cny": 2.25,
-      "extended_cost_cny": 2.25,
+      "volume_mm3": 3214.5,
+      "mass_g": 3.54,
+      "material_cost_cny": 2.28,
+      "extended_cost_cny": 2.28,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R11",
@@ -874,14 +1298,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-mid-pinky.stl",
-      "volume_mm3": 2677.3,
-      "mass_g": 2.94,
-      "material_cost_cny": 2.15,
-      "extended_cost_cny": 2.15,
+      "volume_mm3": 2798.7,
+      "mass_g": 3.08,
+      "material_cost_cny": 2.18,
+      "extended_cost_cny": 2.18,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R12",
@@ -892,14 +1325,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-dist-thumb.stl",
-      "volume_mm3": 2346.4,
-      "mass_g": 2.58,
-      "material_cost_cny": 2.07,
-      "extended_cost_cny": 2.07,
+      "volume_mm3": 2441.3,
+      "mass_g": 2.69,
+      "material_cost_cny": 2.09,
+      "extended_cost_cny": 2.09,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R13",
@@ -910,14 +1352,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-dist-index.stl",
-      "volume_mm3": 2834.3,
-      "mass_g": 3.12,
+      "volume_mm3": 2857.6,
+      "mass_g": 3.14,
       "material_cost_cny": 2.19,
       "extended_cost_cny": 2.19,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R14",
@@ -928,14 +1379,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-dist-middle.stl",
-      "volume_mm3": 3146.4,
-      "mass_g": 3.46,
+      "volume_mm3": 3135.1,
+      "mass_g": 3.45,
       "material_cost_cny": 2.26,
       "extended_cost_cny": 2.26,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R15",
@@ -946,14 +1406,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-dist-ring.stl",
-      "volume_mm3": 3004.7,
-      "mass_g": 3.31,
+      "volume_mm3": 2996.3,
+      "mass_g": 3.3,
       "material_cost_cny": 2.23,
       "extended_cost_cny": 2.23,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R16",
@@ -964,14 +1433,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-link-dist-pinky.stl",
-      "volume_mm3": 2486.0,
-      "mass_g": 2.73,
-      "material_cost_cny": 2.1,
-      "extended_cost_cny": 2.1,
+      "volume_mm3": 2580.1,
+      "mass_g": 2.84,
+      "material_cost_cny": 2.12,
+      "extended_cost_cny": 2.12,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R17",
@@ -982,14 +1460,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-a-thumb.stl",
-      "volume_mm3": 592.0,
+      "volume_mm3": 593.5,
       "mass_g": 0.65,
       "material_cost_cny": 1.64,
       "extended_cost_cny": 1.64,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R18",
@@ -1000,14 +1487,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-a-index.stl",
-      "volume_mm3": 709.3,
+      "volume_mm3": 710.8,
       "mass_g": 0.78,
       "material_cost_cny": 1.67,
       "extended_cost_cny": 1.67,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R19",
@@ -1018,14 +1514,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-a-middle.stl",
-      "volume_mm3": 788.2,
+      "volume_mm3": 789.6,
       "mass_g": 0.87,
       "material_cost_cny": 1.69,
       "extended_cost_cny": 1.69,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R20",
@@ -1036,14 +1541,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-a-ring.stl",
-      "volume_mm3": 748.7,
-      "mass_g": 0.82,
+      "volume_mm3": 750.1,
+      "mass_g": 0.83,
       "material_cost_cny": 1.68,
       "extended_cost_cny": 1.68,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R21",
@@ -1054,14 +1568,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-a-pinky.stl",
-      "volume_mm3": 630.8,
-      "mass_g": 0.69,
+      "volume_mm3": 632.4,
+      "mass_g": 0.7,
       "material_cost_cny": 1.65,
       "extended_cost_cny": 1.65,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R22",
@@ -1072,14 +1595,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-b-thumb.stl",
-      "volume_mm3": 305.0,
+      "volume_mm3": 306.2,
       "mass_g": 0.34,
       "material_cost_cny": 1.57,
       "extended_cost_cny": 1.57,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R23",
@@ -1090,14 +1622,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-b-index.stl",
-      "volume_mm3": 395.4,
-      "mass_g": 0.43,
-      "material_cost_cny": 1.59,
-      "extended_cost_cny": 1.59,
+      "volume_mm3": 396.6,
+      "mass_g": 0.44,
+      "material_cost_cny": 1.6,
+      "extended_cost_cny": 1.6,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R24",
@@ -1108,14 +1649,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-b-middle.stl",
-      "volume_mm3": 457.1,
+      "volume_mm3": 458.4,
       "mass_g": 0.5,
       "material_cost_cny": 1.61,
       "extended_cost_cny": 1.61,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R25",
@@ -1126,14 +1676,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-b-ring.stl",
-      "volume_mm3": 457.7,
-      "mass_g": 0.5,
-      "material_cost_cny": 1.61,
-      "extended_cost_cny": 1.61,
+      "volume_mm3": 427.4,
+      "mass_g": 0.47,
+      "material_cost_cny": 1.6,
+      "extended_cost_cny": 1.6,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R26",
@@ -1144,14 +1703,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/remote-coupler-b-pinky.stl",
-      "volume_mm3": 334.8,
+      "volume_mm3": 335.9,
       "mass_g": 0.37,
       "material_cost_cny": 1.58,
       "extended_cost_cny": 1.58,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R27",
@@ -1162,14 +1730,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/finger-pad-soft.stl",
-      "volume_mm3": 359.3,
-      "mass_g": 0.4,
-      "material_cost_cny": 1.59,
-      "extended_cost_cny": 1.59,
+      "volume_mm3": 1025.6,
+      "mass_g": 1.13,
+      "material_cost_cny": 1.75,
+      "extended_cost_cny": 1.75,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R28",
@@ -1180,14 +1757,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/finger-pad-hard.stl",
-      "volume_mm3": 309.3,
-      "mass_g": 0.34,
-      "material_cost_cny": 1.57,
-      "extended_cost_cny": 1.57,
+      "volume_mm3": 679.6,
+      "mass_g": 0.75,
+      "material_cost_cny": 1.67,
+      "extended_cost_cny": 1.67,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R29",
@@ -1198,14 +1784,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/motor-box.stl",
-      "volume_mm3": 23506.9,
-      "mass_g": 25.86,
-      "material_cost_cny": 7.19,
-      "extended_cost_cny": 7.19,
+      "volume_mm3": 25334.8,
+      "mass_g": 27.87,
+      "material_cost_cny": 7.63,
+      "extended_cost_cny": 7.63,
       "source_params": [
         "remote.motor"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R30",
@@ -1216,14 +1811,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/camera-mount-wrist.stl",
-      "volume_mm3": 1991.4,
-      "mass_g": 2.19,
-      "material_cost_cny": 1.98,
-      "extended_cost_cny": 1.98,
+      "volume_mm3": 3339.4,
+      "mass_g": 3.67,
+      "material_cost_cny": 2.31,
+      "extended_cost_cny": 2.31,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R31",
@@ -1234,14 +1838,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/camera-mount-palm.stl",
-      "volume_mm3": 3070.1,
-      "mass_g": 3.38,
+      "volume_mm3": 3056.3,
+      "mass_g": 3.36,
       "material_cost_cny": 2.24,
       "extended_cost_cny": 2.24,
       "source_params": [
         "remote.finger_len"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "R32",
@@ -1252,14 +1865,23 @@
       "process": "FDM 打印",
       "qty": 1,
       "file": "media/stl/tension-sensor-mount.stl",
-      "volume_mm3": 3037.3,
-      "mass_g": 3.34,
+      "volume_mm3": 3028.9,
+      "mass_g": 3.33,
       "material_cost_cny": 2.23,
       "extended_cost_cny": 2.23,
       "source_params": [
         "assist.cable_tension_sensor"
       ],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.2,
+        "upper_mm": 0.2,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(FDM ±0.2 mm;非实测;目录未给 key_specs ⇒ 名义随特征各自取)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "D01",
@@ -1275,7 +1897,16 @@
       "material_cost_cny": 2.0,
       "extended_cost_cny": 2.0,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.1,
+        "upper_mm": 0.1,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+      },
+      "tolerance": "标称 ±0.5 mm(钣金默认档)"
     },
     {
       "item_no": "D02",
@@ -1291,7 +1922,16 @@
       "material_cost_cny": 2.0,
       "extended_cost_cny": 2.0,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.1,
+        "upper_mm": 0.1,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+      },
+      "tolerance": "标称 ±0.5 mm(钣金默认档)"
     },
     {
       "item_no": "D03",
@@ -1307,7 +1947,16 @@
       "material_cost_cny": 2.0,
       "extended_cost_cny": 16.0,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.1,
+        "upper_mm": 0.1,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+      },
+      "tolerance": "标称 ±0.2 mm(FDM 默认档)"
     },
     {
       "item_no": "D04",
@@ -1323,7 +1972,16 @@
       "material_cost_cny": 2.0,
       "extended_cost_cny": 2.0,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.1,
+        "upper_mm": 0.1,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+      },
+      "tolerance": "标称 ±0.5 mm(钣金默认档)"
     },
     {
       "item_no": "D05",
@@ -1339,7 +1997,16 @@
       "material_cost_cny": 2.0,
       "extended_cost_cny": 2.0,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.1,
+        "upper_mm": 0.1,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+      },
+      "tolerance": "标称 ±0.5 mm(钣金默认档)"
     },
     {
       "item_no": "D06",
@@ -1355,7 +2022,16 @@
       "material_cost_cny": 2.0,
       "extended_cost_cny": 2.0,
       "source_params": [],
-      "notes": ""
+      "notes": "",
+      "tolerance_band": {
+        "nominal_mm": 0.0,
+        "lower_mm": -0.1,
+        "upper_mm": 0.1,
+        "class": "",
+        "basis": "工艺默认档",
+        "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
+      },
+      "tolerance": "标称 ±0.5 mm(钣金默认档)"
     }
   ]
 }

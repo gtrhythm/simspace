@@ -70,6 +70,18 @@ bad=[k for k,v in d.items() if v.get('error') or v.get('failures')]
 print(len(bad))
 " 2>/dev/null || echo 1)
     if [[ "$BAD" == "0" ]]; then pass "内核实跑无失败项"; else fail "$BAD 个内核实跑项带失败"; fi
+    # ★ 判据层面的失败(**原来没人查** ⇒ 假绿):由判定记录算出来的"不成立"
+    CBAD=$(python3 -c "
+import json
+d=json.load(open('$APP/run/out/kernel-run-summary.json'))
+bad=[(k,len(v.get('criterion_failures') or [])) for k,v in d.items() if v.get('criterion_failures')]
+print('%d|%s' % (len(bad), ';'.join('%s:%d'%(k,n) for k,n in bad[:8])))
+" 2>/dev/null || echo "1|?")
+    if [[ "${CBAD%%|*}" == "0" ]]; then
+      pass "判据逐条全成立(无'不成立'记录)"
+    else
+      fail "有 ${CBAD%%|*} 个判据项不成立:${CBAD#*|}  ⇒ 造出来也过不了自己的判据(见 gaps.md)"
+    fi
   else
     fail "内核实跑失败(见 /tmp/th_kernel_run.log)"
   fi

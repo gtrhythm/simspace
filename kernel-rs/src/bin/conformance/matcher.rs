@@ -18,6 +18,10 @@ pub const VOLATILE_PATHS: &[&str] = &[
     "$.probes.performance",
     "$.probes.hot_loop",
     "$.probes.ledger.budget_used.*.wall_seconds",
+    // ★ `kernel_issued` = 信封内容(含上面那些**易变量**)的签名 ⇒ **逐次运行都不同**
+    //   ⇒ 它**不能**当"内容一致"的判据(否则 conformance 永远红)⇒ 列为易变量。
+    //   ★ 语义一致性由**其余字段逐字段比对**保证(这才是快照比对的真判据)。
+    "$.kernel_issued",
 ];
 
 /// 错误信封的**全部**字段(常设检查:有错误信封的用例必须逐字段钉住)。

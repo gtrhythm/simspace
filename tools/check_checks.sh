@@ -228,23 +228,168 @@ fi
 
 # ================================================================
 step "6g · 破坏**台账**(引用不存在的文件)⇒ 台账自检必须失败"
-LEDGER="docs/design/goal-ledger.md"
-backup "$LEDGER"
-python3 - "$LEDGER" <<'PYEOF'
+# ★ 每册台账都要有牙(逐册破坏,逐册必须被抓到)
+for LEDGER in docs/design/goal-ledger.md docs/design/goal-ledger-2.md; do
+  backup "$LEDGER"
+  python3 - "$LEDGER" <<'PYEOF'
 import sys
 path = sys.argv[1]
 text = open(path, encoding="utf-8").read()
 text = text.replace("`tools/check_soiling.sh`", "`tools/check_does_not_exist.sh`", 1)
 open(path, "w", encoding="utf-8").write(text)
 PYEOF
-if bash tools/check_goal_ledger.sh >"$WORK/ledger.log" 2>&1; then
-  bad "台账引用了不存在的文件,台账自检仍然'通过'"
-else
-  ok "台账引用不存在的文件 ⇒ 台账自检**失败**(有牙)"
-fi
-restore
+  if bash tools/check_goal_ledger.sh >"$WORK/ledger.log" 2>&1; then
+    bad "台账[$LEDGER]引用了不存在的文件,台账自检仍然'通过'"
+  else
+    ok "台账[$LEDGER]引用了不存在的文件 ⇒ 台账自检**失败**(有牙)"
+  fi
+  restore
+done
 
 # ================================================================
+# ================================================================
+step "6g2 · 破坏**粒度基座声明** ⇒ 粒度覆盖守卫(G6/G7/G8)必须失败"
+FID="apps/laser-engraver/catalog/fidelity.json"
+backup "$FID"
+python3 - "$FID" <<'PYEOF2'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+# ① G6:把函数基座降到作用域单元之下 ⇒ 基座与依赖图对不上
+d["functions"]["laser_cut"]["base"]["level"] = "L0"
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PYEOF2
+expect_fail "G6 基座自洽(函数基座低于作用域单元)" python3 tools/validate/fidelity_guard.py
+restore
+
+backup "$FID"
+python3 - "$FID" <<'PYEOF3'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+# ② G8:细级检出的缺陷(D2 制造不可能)对应的现象从粗级未覆盖清单里抹掉
+d["known_uncovered"] = [x for x in d.get("known_uncovered", [])
+                         if "manufacturability_of_gear" not in x]
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PYEOF3
+expect_fail "G8 跨级结论一致(细级缺陷未在粗级登记未覆盖)" python3 tools/validate/fidelity_guard.py
+restore
+
+step "6g3 · 破坏**另一台**(coffee)的函数基座 ⇒ G6 对四台同样有牙(不是只对 laser 有效)"
+# ★ 另三台(telehand/coffee/lab)现已补齐 relations/functions ⇒ G6/G8/G9 对四台都生效。
+#   这里把 coffee 的函数基座压到作用域单元之下 ⇒ 守卫**必须**报错;并检查报的是**预期那条**。
+FID2="apps/coffee-switch-actuator/catalog/fidelity.json"
+SAVE2="$WORK/coffee-fidelity.bak"
+cp "$FID2" "$SAVE2"
+python3 - "$FID2" <<'PYEOF4'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+# G6:函数基座低于其作用域单元(关系 drive_machine 是 L1)⇒ 基座与依赖图对不上
+d["functions"]["actuate"]["base"]["level"] = "L0"
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PYEOF4
+expect_fail "G6 基座自洽(coffee 函数基座低于作用域单元)" python3 tools/validate/fidelity_guard.py
+if grep -q "函数 actuate" "$WORK/out.log"; then
+  ok "负向测试命中的正是**预期的**那条错误(不是别的错)"
+else
+  bad "负向测试命中的不是预期错误 ⇒ 断言不精确"
+fi
+cp "$SAVE2" "$FID2"
+
+step "6g4 · 破坏**真源一致性登记** ⇒ P7 对账机检必须失败(有牙)"
+# ★ Benchmark B6 行 id S2i 抓到两个真源矛盾(模型 50µm vs 目录 20µm)⇒ 这里把"已登记"抹掉
+#   ⇒ 矛盾就变成**未登记** ⇒ 机检必须报红;并检查报的是**预期那条**。
+SA="apps/laser-engraver/catalog/source-agreement.json"
+SAVE3="$WORK/source-agreement.bak"
+cp "$SA" "$SAVE3"
+python3 - "$SA" <<'PYEOF5'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+for c in d.get("checks", []):
+    if c.get("id") == "backlash_screw_vs_antibacklash_nut":
+        c.pop("status", None)
+        c.pop("reason", None)
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PYEOF5
+expect_fail "P7 真源一致性(未登记的矛盾必须被抓)" python3 tools/validate/check_source_agreement.py
+if grep -q "backlash_screw_vs_antibacklash_nut" "$WORK/out.log"; then
+  ok "负向测试命中的正是**预期的**那条矛盾(不是别的错)"
+else
+  bad "负向测试命中的不是预期矛盾 ⇒ 断言不精确"
+fi
+cp "$SAVE3" "$SA"
+
+step "6g5 · 破坏**粒度声明的载体(carrier)** ⇒ G10 差集机检必须失败"
+# ★ P-A：fidelity 声明了一个空间里没有的函数 ⇒ 除非它显式写 carrier 指向承载它的行为
+#   ⇒ 把 carrier 改成不存在的函数 ⇒ G10 必须报红，且报的是**预期那条**。
+FID3="apps/laser-engraver/catalog/fidelity.json"
+SAVE4="$WORK/laser-fidelity-g10.bak"
+cp "$FID3" "$SAVE4"
+python3 - "$FID3" <<'PYEOF6'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+d["functions"]["support_hertz_contact"]["carrier"] = "no_such_behavior"
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PYEOF6
+expect_fail "G10 声明↔空间差集(carrier 指向不存在的行为)" python3 tools/validate/fidelity_guard.py
+if grep -q "carrier" "$WORK/out.log"; then
+  ok "负向测试命中的正是**预期的**那条错(不是别的错)"
+else
+  bad "负向测试命中的不是预期错误 ⇒ 断言不精确"
+fi
+cp "$SAVE4" "$FID3"
+
+step "6g6 · 破坏**请求的顶层通道** ⇒ 通道契约机检必须失败"
+# ★ P-B：顶层是**白名单**(与 J-13 同源) ⇒ 顶层多出一个键 ⇒ 必须报红。
+REQ="apps/laser-engraver/run/out/small.request.json"
+SAVE5="$WORK/small.request.json"
+cp "$REQ" "$SAVE5"
+python3 - "$SAVE5" <<'PYEOF7'
+import json, sys
+p = sys.argv[1]
+d = json.load(open(p, encoding="utf-8"))
+d["not_a_channel"] = 1          # ★ 顶层白名单外 ⇒ 必须被抓住
+json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+PYEOF7
+expect_fail "R1 通道契约(顶层多出未列的通道)" python3 tools/validate/check_request_schema.py --file "$SAVE5"
+if grep -q "not_a_channel" "$WORK/out.log"; then
+  ok "负向测试命中的正是**预期的**那条(顶层白名单外的通道)"
+else
+  bad "负向测试命中的不是预期错误 ⇒ 断言不精确"
+fi
+cp "$SAVE5" "$REQ"
+
+step "6g8 · 归属几何比较的**自检** ⇒ 比较逻辑本身要能抓住装不下"
+# ★ P-E：真实归属今天是 0 件 ⇒ 逻辑必须先有牙(自检造一个"装不下"的合成案)
+if python3 tools/validate/check_part_ownership.py --selftest >"$WORK/own.log" 2>&1; then
+  ok "归属几何比较自检通过(能装下/装不下都判对)"
+else
+  bad "归属几何比较自检失败 ⇒ 比较逻辑没牙"
+fi
+
+step "6g7 · 篡改**交付形态的存储** ⇒ 交付形态机检必须失败"
+# ★ P-D：剥掉的通道只留**指针** ⇒ 指针带 sha256 ⇒ 存储被动过必须被抓
+DEL="$WORK/delivery_neg"
+EVN="apps/telehand/run/out/A-baseline.assist_gain_ok.envelope.json"
+python3 tools/package/build_delivery.py --envelope "$EVN" --out "$DEL" >/dev/null
+python3 - "$DEL/events/events.bin" <<'PYEOF8'
+import sys
+p = sys.argv[1]
+data = bytearray(open(p, "rb").read())
+data[len(data) // 2] ^= 0xFF          # ★ 改一个字节 ⇒ 证据被动过
+open(p, "wb").write(bytes(data))
+PYEOF8
+expect_fail "R5 交付形态(存储被动过 ⇒ sha256 不符)" python3 tools/validate/check_delivery_envelope.py --delivery "$DEL"
+if grep -q "sha256" "$WORK/out.log"; then
+  ok "负向测试命中的正是**预期的**那条(存储被动过)"
+else
+  bad "负向测试命中的不是预期错误 ⇒ 断言不精确"
+fi
+
+
 step "6h · 新后端验收脚本:对**不合契约**的后端必须失败"
 # ★ alt_raster 是不吃交接面的老后端 ⇒ 验收脚本必须拒绝它(而不是"通过")。
 if bash tools/check_new_backend.sh kernel-rs/target/release/alt_raster >"$WORK/nb.log" 2>&1; then

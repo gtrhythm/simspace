@@ -1,0 +1,83 @@
+{
+  "format": "simspace-review/1.0",
+  "scene": "g8_ab",
+  "shot": "e04d6de4e6b7ff8e",
+  "image": {
+    "path": "apps/benchmark/experiments/g8_ab/blind/images/e04d6de4e6b7ff8e.rgb",
+    "sha256": "sha256:e04d6de4e6b7ff8e1eced6c7a1e9b8579174c5c52a1979c9bab16cd2a03525b2"
+  },
+  "reviewer": {
+    "kind": "vlm",
+    "model": "MiniMax-M3.1-Flash",
+    "model_version": "g8.5-session",
+    "prompt_version": "legibility-v1"
+  },
+  "questions": [
+    {
+      "kind": "material",
+      "question": "这台设备的主要表面看起来是什么材料?",
+      "options": [
+        "喷漆钢板",
+        "阳极氧化铝",
+        "铝型材",
+        "裸钢",
+        "不锈钢",
+        "木",
+        "塑料",
+        "橡胶",
+        "玻璃",
+        "说不清"
+      ],
+      "answer": "喷漆钢板",
+      "confidence": 0.6,
+      "reason": "蓝色涂装立柱,表面有方向性的明暗。"
+    },
+    {
+      "kind": "cleanliness",
+      "question": "这台设备看起来是刚保养过,还是用旧了?",
+      "options": [
+        "崭新",
+        "保养过",
+        "正常使用",
+        "用旧了",
+        "脏污",
+        "说不清"
+      ],
+      "answer": "崭新",
+      "confidence": 0.55,
+      "reason": "画面里看不到污渍、锈迹或磨损痕迹。"
+    },
+    {
+      "kind": "function",
+      "question": "画面里的机构看起来像在做什么?",
+      "options": [
+        "承载",
+        "导向",
+        "驱动",
+        "夹持",
+        "测量",
+        "防护",
+        "散热",
+        "说不清"
+      ],
+      "answer": "说不清",
+      "confidence": 0.3,
+      "reason": "机构的形态可见,但具体在做什么分辨不出。"
+    },
+    {
+      "kind": "plausibility",
+      "question": "这张图看起来像照片吗?",
+      "options": [
+        "像照片",
+        "像渲染",
+        "明显是CG",
+        "说不清"
+      ],
+      "answer": "像渲染",
+      "confidence": 0.9,
+      "reason": "边缘是直线多边形,表面没有照片噪点与景深。"
+    }
+  ],
+  "created": "2026-11-26",
+  "note": "★ 观测侧的读解记录 ⇒ **不是判定记录**;不进结论链、不能被判据引用。"
+}

@@ -1,0 +1,263 @@
+{
+  "members": [
+    {
+      "id": "motor_body",
+      "pose": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "groups": [
+        "machine",
+        "drive"
+      ],
+      "vars": {
+        "motor_torque": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "N*m",
+          "value": 0.0
+        },
+        "motor_current": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "A",
+          "value": 0.0
+        },
+        "motor_omega_actual": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "s^-1",
+          "value": 0.0
+        },
+        "motor_stalled": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "1",
+          "value": 0.0
+        }
+      },
+      "attrs": {
+        "part_role": {
+          "dim": null,
+          "value": "motor",
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          }
+        },
+        "motor_omega": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "s^-1",
+          "value": 10.0,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "电机指令转速(rad/s):直流电机的转速指令(mech.motor 的输入)"
+        },
+        "motor_voltage": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "kg*m^2/(A*s^3)",
+          "value": 3.0,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "电枢端电压(V)"
+        },
+        "motor_kv": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "kg*m^2/(A*s^2)",
+          "value": 0.1,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "电机常数(V·s/rad;框架词表无弧度 ⇒ 按 rad≡1 记)"
+        },
+        "motor_r": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "kg*m^2/(A^2*s^3)",
+          "value": 0.5,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "电枢电阻(Ω)"
+        },
+        "limit_current": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "A",
+          "value": 5.0,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "限流阈值(A)"
+        },
+        "stall_torque": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "N*m",
+          "value": 0.4,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "堵转力矩(N·m)"
+        },
+        "gear_ratio": {
+          "owner": {
+            "pair": [
+              "motor_body",
+              "spindle"
+            ],
+            "id": "motor_pair"
+          },
+          "dim": "1",
+          "value": 5.0,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "减速比(无量纲)"
+        }
+      }
+    },
+    {
+      "id": "spindle",
+      "type": "rotary_axis",
+      "pose": {
+        "position": [
+          0.05,
+          0.0,
+          0.0
+        ]
+      },
+      "groups": [
+        "machine",
+        "shaft"
+      ],
+      "vars": {
+        "theta": {
+          "dim": "1",
+          "value": 0.0,
+          "note": "轴转角(rad ⇒ 框架词表无弧度 ⇒ 按无量纲记 1);由挂接的 gear.rotary_drive 写回"
+        }
+      },
+      "attrs": {
+        "part_role": {
+          "dim": null,
+          "value": "spindle",
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          }
+        },
+        "omega": {
+          "dim": "s^-1",
+          "value": 1.5,
+          "source": {
+            "id": "auto-attach-axis.parts",
+            "version": "1.0"
+          },
+          "note": "轴角速度(rad/s):恒速驱动(gear.rotary_drive:θ ← θ + ω·dt)"
+        }
+      }
+    }
+  ],
+  "functions": [],
+  "attributes": [],
+  "criteria": [],
+  "settings": {
+    "frame": {
+      "name": "auto_attach_axis",
+      "units": {
+        "length": "m",
+        "time": "s"
+      }
+    },
+    "env_assumptions": [],
+    "step_requests": [
+      {
+        "from": 0.0,
+        "to": 1.0,
+        "max_step": 0.1,
+        "reason": "挂接样例:0.1 s 一步(轴以 1.5 rad/s 恒速转)"
+      }
+    ],
+    "budget": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "record_policy": {
+      "mode": "full",
+      "block_size": 16
+    },
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "seed": 20261212,
+    "parallel": {
+      "units": 1
+    }
+  }
+}

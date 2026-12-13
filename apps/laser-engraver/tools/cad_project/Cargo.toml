@@ -1,0 +1,24 @@
+# F_cad · laser-engraver CAD 投影器(task-8 P3 · Rust 迁移)
+# ★ 独立小 workspace(`[workspace]` 空表 = 不进根 workspace 成员 ⇒ 不改任何既有配置)。
+# ★ 零第三方依赖(ADR-0040 同族纪律):仅 std + `simspace-kernel` 路径依赖(第一方)。
+#   出处哈希直接用内核 canonical_hash(与 G1 gcode_export.rs / P2 系列同一做法;
+#   Lead 2026-11-27 指令:投影器一律 Rust,弃用 Python provenance.py 与 cad_project.py)。
+# ★ 最强回归验收:本工具产出的齿廓 CSV 与 Python 版(G2,2026-11-26 验收)既有产物
+#   **逐字节一致**(基准 + gear-plan-b + gear-long-stroke 三套全比)。
+[package]
+name = "cad-project-laser-engraver"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "SimSpace laser-engraver F_cad —— 从 gear-train-A 空间定义只读投影制造级齿轮几何"
+license = "MIT"
+
+[dependencies]
+simspace-kernel = { path = "../../../../kernel-rs" }
+
+# 独立 workspace:本 crate 自成根,不参与 /opt/simspace 的 workspace。
+[workspace]
+
+[[bin]]
+name = "cad-project"
+path = "src/main.rs"

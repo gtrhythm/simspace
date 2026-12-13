@@ -1,0 +1,29 @@
+{
+ "schema": "simspace-catalog-fill/1.0",
+ "app": "coffee-switch-actuator",
+ "class": "motor-driver",
+ "note": "★ 填 defaults 即可整类生效(逐件例外写 items_override);字段空字符串 = 不改。字段含义:material 材料 · material_basis 材料依据 · vendor_model 厂商型号 · unit_price_cny 单价(元) · lead_time_days 交期(天) · alt_source 备选来源 · gauge 检验量具 · print_time_h 打印工时(h)",
+ "fields": [
+  "alt_source",
+  "lead_time_days"
+ ],
+ "defaults": {
+  "alt_source": "",
+  "lead_time_days": ""
+ },
+ "items": [
+  "a4988-breakout-adafruit-6109",
+  "drv8825",
+  "drv8833",
+  "drv8833-breakout-adafruit-3297",
+  "drv8871",
+  "drv8871-breakout-adafruit-3190",
+  "drv8955",
+  "tb6612fng",
+  "tb6612fng-carrier-pololu-713",
+  "tb6612fng-module-adafruit-2448",
+  "tmc2209-breakout-adafruit-6121",
+  "vnh5019-carrier-pololu-1451"
+ ],
+ "items_override": {}
+}

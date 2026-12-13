@@ -14,6 +14,8 @@
 //! | [`light`] | 平行光与阴影深度图(Poisson PCF) |
 //! | [`tex`] | 程序化图案 + 细节贴图(三通道 + mip/LOD) |
 //! | [`material`] | **材质 DSL**(`material-dsl/1.0`)的校验/lint/断言/编译 |
+//! | [`parallel`] | **帧内并行**的小工具(分片 / 行带 / 线程数;只在 `statistical` 模式启用) |
+//! | [`pt`] | ★ **多弹射路径追踪**(G2):MIS 加权 · 命中面真实采样(带阴影)· 发光体 |
 //!
 //! # 依赖方向(重要)
 //!
@@ -34,9 +36,21 @@ pub mod obs;
 // ★ **调用面**:宿主程序可以直接调它(不必起子进程、不必走 CLI)。
 pub use obs::{render, FrameOutput, RenderOutput, RenderRequest};
 
+/// ★ **G6:相机与镜头效果** —— 薄透镜景深(光圈多边形采样)+ 线性域多尺度光晕。
+/// ★ **G7:自适应采样**(按逐像素方差分配样本预算 · 零第三方依赖)。
+pub mod adaptive;
+pub mod camera_fx;
+/// ★ **G7:降噪器**(自研联合双边滤波 · 零第三方依赖)。
+pub mod denoise;
 pub mod env;
 pub mod gi;
+/// ★ **G5:线性 HDR 帧体**(`.exr` · half float RGB)—— 自写的写码器 + 读回器(零第三方依赖)。
+pub mod hdr;
 pub mod light;
 pub mod material;
+/// ★ **帧内并行的小工具**(G1):分片 / 线程数 / 行带切分(零第三方依赖)。
+pub mod parallel;
+/// ★ **多弹射路径追踪**(G2):MIS 加权 · 命中面真实采样 · 发光体(推导见 `docs/design/path-tracing-mis.md`)。
+pub mod pt;
 pub mod shade;
 pub mod tex;
