@@ -104,6 +104,9 @@ run "CAD 位姿一致性 P1–P4" bash -c '
 run "标杆算例(齿轮/丝杠/曲柄/凸轮)"  python3 tools/validate/benchmark_gate.py
 # ★ 标杆算例的**文档**必须等于脚本输出(手抄的表会开始说谎 ⇒ 机检拦住)
 run "标杆算例 · 文档一致性"         python3 tools/validate/benchmark_doc.py --check
+# ★ **梁挠曲链**(咖啡机承载结构):闭式 ↔ 数值积分对拍 + **把文档里的数钉住**
+#   ⇒ 2026-12-13 落地即抓到布局稿的一处**手算滑差**(导轨力矩项的转角少了 1/2 ⇒ 合计 0.209° 应为 0.275°)
+run "梁挠曲链对拍(闭式↔数值积分)"   python3 tools/validate/benchmark_beam_chain.py
 # ★ 动态 CAD 产物：多姿态 STEP(逐位姿装配) + GLB 关键帧动画 ⇒ 必须**真的产出且真的在动**
 run "动态 CAD 产物 D1–D5" bash -c '
   set -e
