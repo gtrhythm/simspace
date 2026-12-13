@@ -15,6 +15,11 @@ QUICK=0
 PASS=0; FAIL=0; declare -a FAILED
 LOGDIR=/tmp/check_all_logs
 mkdir -p "$LOGDIR"
+# ★ 门禁把报告写在 artifacts/ 下 ⇒ **目录必须先在** ⇒ 否则真源/对账类机检会
+#   因"目录不存在"报假红(实测:换一条工作区路径跑 ⇒ 12 项红,全是 FileNotFoundError)
+#   ⇒ artifacts/ 是**派生产物目录**(不入版本库)⇒ 谁在哪个路径跑闸都先把它建出来
+mkdir -p "$ROOT"/artifacts/{benchmark,audit,delivery,order-packages,telehand,lab-thermal,laser-engraver,coffee-switch-actuator} \
+         "$ROOT"/artifacts/gear-design-A/profiles "$ROOT"/artifacts/laser-engraver/gear-train-A
 run() { # run <名称> <命令...>
   local name="$1"; shift
   local t0=$(date +%s)

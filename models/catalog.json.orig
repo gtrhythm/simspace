@@ -1,0 +1,2118 @@
+{
+ "domains": [
+  [
+   "geometry",
+   "几何(成形/切除/公差)"
+  ],
+  [
+   "contact",
+   "接触力学"
+  ],
+  [
+   "friction",
+   "摩擦/传动损失"
+  ],
+  [
+   "elastic",
+   "变形/刚度"
+  ],
+  [
+   "strength",
+   "强度/疲劳"
+  ],
+  [
+   "kinematics",
+   "运动学/传动"
+  ],
+  [
+   "thermal",
+   "热学"
+  ],
+  [
+   "fluid",
+   "流体/气体"
+  ],
+  [
+   "electromagnetic",
+   "电磁"
+  ],
+  [
+   "sensing",
+   "传感/控制/统计"
+  ],
+  [
+   "fixtures",
+   "反例与夹具(conf.* 等;非物理模型)"
+  ]
+ ],
+ "entries": [
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "elastic",
+   "id": "asm.seat_shift",
+   "kind": "function",
+   "reads": [
+    "stiffness"
+   ],
+   "scope": "member",
+   "spec": "§1.1",
+   "summary": "成员级:就位微移(按刚度算一个纳米级偏移,让接触面先贴上)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "assembly",
+    "stiffness",
+    "micro-shift"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "seat_shift"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "contact",
+   "id": "asm.preload",
+   "kind": "function",
+   "reads": [
+    "nominal_gap",
+    "stiffness",
+    "seat_shift",
+    "part_role"
+   ],
+   "scope": "pair",
+   "spec": "§1.2",
+   "summary": "成员对级:预紧(名义间隙 + 就位微移 ⇒ 初始接触力)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "assembly",
+    "preload",
+    "gap"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "gap",
+    "preload_force"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "asm.preload"
+   ],
+   "domain": "contact",
+   "id": "asm.contact_eval",
+   "kind": "function",
+   "reads": [
+    "gap",
+    "preload_force",
+    "contact_limit"
+   ],
+   "scope": "pair",
+   "spec": "§1.3",
+   "summary": "成员对级:接触判定(间隙 ≤ 接触容差 ⇒ 接触/接触面积/法向力)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "assembly",
+    "contact",
+    "normal-force"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "contact_state",
+    "contact_area",
+    "normal_force"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "asm.contact_eval"
+   ],
+   "domain": "friction",
+   "id": "asm.friction",
+   "kind": "function",
+   "reads": [
+    "contact_state",
+    "target_friction",
+    "slip"
+   ],
+   "scope": "pair",
+   "spec": "§1.4",
+   "summary": "成员对级:摩擦系数(接触时取目标摩擦)+ 滑移累积",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "assembly",
+    "friction",
+    "slip"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "friction_coeff",
+    "slip"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "contact",
+   "id": "asm.contact",
+   "kind": "contact",
+   "reads": [
+    "gap",
+    "contact_limit"
+   ],
+   "scope": "pair",
+   "spec": "§1.5",
+   "summary": "外部接触定义:给出一个接触点(无接触则不给)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "contact",
+    "contact-point"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "contact",
+   "id": "asm.gap_criterion",
+   "kind": "criterion",
+   "reads": [
+    "gap"
+   ],
+   "scope": "pair",
+   "spec": "§1.6",
+   "summary": "判据:接触面容差(间隙 ≤ 阈值)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "gap",
+    "tolerance"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "asm.aggregate_criterion",
+   "kind": "criterion",
+   "reads": [
+    "gap"
+   ],
+   "scope": "pair",
+   "spec": "§1.7",
+   "summary": "反面判据:跨作用对象读间隙(必被能力式供给挡下 ⇒ 判不了)",
+   "supported": false,
+   "supported_reason": "故意违约的反面判据(跨作用对象读 ⇒ 必被能力式供给挡下);登记供机检用,不可交付",
+   "tags": [
+    "counterexample",
+    "cross-target-read"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.setter",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§2.1",
+   "summary": "通用写者:把声明的写槽全部目标写成 1.0",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "generic-writer"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.setter_zero",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": null,
+   "summary": "通用写者:把声明的写槽全部目标写成 0.0(⚠ 无规格:注册表与规格漂移)",
+   "supported": false,
+   "supported_reason": "⚠ 无规格出处(注册表与 conformance/fixtures.md 漂移;fixtures.rs 内已标注)",
+   "tags": [
+    "counterexample",
+    "generic-writer"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.toggle",
+   "kind": "function",
+   "reads": [
+    "connected"
+   ],
+   "scope": "member",
+   "spec": "§2.2",
+   "summary": "反复连断:connected 在 0/1 之间翻转",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "state-flip"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "connected"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§2.3",
+   "summary": "通用判据:第一个读槽的值 ≤ 阈值",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "generic-criterion"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.load_time",
+   "kind": "load",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§2.4",
+   "summary": "装载期扩展:产出一个带变量与属性的成员",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "load-time-extension"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.overreach",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:越权读(读别的作用对象的量 ⇒ CROSS_TARGET_READ)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "cross-target-read"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.cross_target",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:跨目标读",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "cross-target-read"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.declared_no_write",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:声明写 X 却没写 X(写侧对账 ⇒ WRITE_NOT_PERFORMED)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "write-audit"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.undeclared_write",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:写没在写集里声明的量",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "write-audit"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.cross_target_write",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:写别的作用对象",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "write-audit"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.crash",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:崩溃",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "crash"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.non_finite",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§3",
+   "summary": "会犯错的扩展:写非有限值(NaN)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "non-finite"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.non_finite_result",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§4",
+   "summary": "会犯错的判据:返回非有限值",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "non-finite"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.bad_result",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§4",
+   "summary": "会犯错的扩展:返回值不是对象",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "bad-result"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.crash_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§4",
+   "summary": "会犯错的判据:崩溃",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "crash"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.bad_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§4",
+   "summary": "会犯错的判据:返回的结论不合法",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "bad-conclusion"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.no_witness",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§4",
+   "summary": "会犯错的判据:不给见证点",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "witness"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.witness_outside",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§4",
+   "summary": "会犯错的判据:见证点引用读集外的量",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "witness",
+    "read-set"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.foreign_criterion",
+   "kind": "criterion",
+   "reads": [
+    "gap"
+   ],
+   "scope": "pair",
+   "spec": "§4",
+   "summary": "会犯错的判据:读别的作用对象",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "cross-target-read"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.unresolved_contact",
+   "kind": "contact",
+   "reads": [
+    "pair_slot"
+   ],
+   "scope": "pair",
+   "spec": "§5",
+   "summary": "会犯错的接触定义:给出无法解析的接触",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "unresolved-contact"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.pair_contact",
+   "kind": "contact",
+   "reads": [
+    "pair_slot"
+   ],
+   "scope": "pair",
+   "spec": null,
+   "summary": "会犯错的接触定义:把成员对当接触点(⚠ 无规格:注册表与 conformance/fixtures.md 漂移)",
+   "supported": false,
+   "supported_reason": "⚠ 无规格出处(注册表与 conformance/fixtures.md 漂移;fixtures.rs 内已标注)",
+   "tags": [
+    "counterexample",
+    "contact-shape"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.bad_contact_result",
+   "kind": "contact",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§5",
+   "summary": "会犯错的接触定义:返回值不是集合",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "counterexample",
+    "bad-result"
+   ],
+   "tier": "fixture",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fluid",
+   "id": "conf.fan_curve",
+   "kind": "function",
+   "reads": [
+    "rpm"
+   ],
+   "scope": "pair",
+   "spec": "§7.1",
+   "summary": "风扇曲线:转速 ⇒ 风量 / 压升",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "fan",
+    "curve",
+    "pressure-rise"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m3/s",
+   "version": "1.0",
+   "writes": [
+    "fan_flow",
+    "fan_dp"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fluid",
+   "id": "conf.channel",
+   "kind": "function",
+   "reads": [
+    "fan_dp",
+    "part_role",
+    "channel_R"
+   ],
+   "scope": "pair",
+   "spec": "§7.2",
+   "summary": "风道:压差 ⇒ 流量(风阻关系)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "air-path",
+    "resistance"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "Pa",
+   "version": "1.0",
+   "writes": [
+    "path_dp",
+    "path_flow"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "conf.fan_curve",
+    "conf.channel"
+   ],
+   "domain": "fluid",
+   "id": "conf.air_flow",
+   "kind": "function",
+   "reads": [
+    "path_flow",
+    "v",
+    "air_dt",
+    "path_length",
+    "path_area",
+    "core_heat",
+    "rho",
+    "cp",
+    "temp_rise"
+   ],
+   "scope": "pair",
+   "spec": "§7.3",
+   "summary": "一维平流:风速 + 温升",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "advection",
+    "heat-transport"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "m/s",
+   "version": "1.0",
+   "writes": [
+    "v",
+    "temp_rise"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fluid",
+   "id": "conf.fan_force",
+   "kind": "function",
+   "reads": [
+    "v",
+    "cd",
+    "rho",
+    "blade_area"
+   ],
+   "scope": "pair",
+   "spec": "§7.4",
+   "summary": "抽风力:局部风速 ⇒ 叶片受力",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "wind-load",
+    "drag"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "blade_load"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.min_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§7.5",
+   "summary": "判据:下限(值 ≥ 阈值)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "lower-bound"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "thermal",
+   "id": "conf.cross_heat",
+   "kind": "function",
+   "reads": [
+    "core_temp",
+    "coupling",
+    "cross_heat_total"
+   ],
+   "scope": "pair",
+   "spec": "§7.8",
+   "summary": "邻座互热:声明期关系对上的跨成员影响",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "neighbor-heating",
+    "coupling"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "W",
+   "version": "1.0",
+   "writes": [
+    "cross_heat",
+    "cross_heat_total"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "fixtures",
+   "id": "conf.formula",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§8",
+   "summary": "声明式公式:场景 JSON 里直接写公式 + 参数表 + 量纲",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "declarative-formula",
+    "dimension-analysis"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [
+    "conf.formula"
+   ],
+   "domain": "fixtures",
+   "id": "conf.formula_rounded",
+   "kind": "function",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§8.5",
+   "summary": "同一个公式的另一个实现(结果四舍五入到 3 位小数)—— 证明『换实现只改 impl.id』",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "declarative-formula",
+    "impl-swap"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "sub.clamp_protocol",
+   "kind": "function",
+   "reads": [
+    "clamp_amp",
+    "clamp_period",
+    "clamp_pattern"
+   ],
+   "scope": "pair",
+   "spec": null,
+   "summary": "训练结构:端口钳制协议(⚠ 无规格:注册表与 conformance/fixtures.md 漂移)",
+   "supported": false,
+   "supported_reason": "⚠ 无规格出处(fixtures.rs 内已标注);实验性训练结构,不可作物理真值",
+   "tags": [
+    "training",
+    "clamp"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "clamp_i"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "sub.training_step",
+   "kind": "function",
+   "reads": [
+    "s",
+    "clamp_i",
+    "tau",
+    "g_ref",
+    "nbr_map",
+    "part_role",
+    "target_v"
+   ],
+   "scope": "pair",
+   "spec": null,
+   "summary": "训练结构:一步训练更新(⚠ 无规格:规格文件写的是 sub.diffuse_signal / sub.conductance_plasticity)",
+   "supported": false,
+   "supported_reason": "⚠ 无规格出处(fixtures.rs 内已标注);实验性训练结构,不可作物理真值",
+   "tags": [
+    "training",
+    "plasticity",
+    "update"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "s",
+    "err"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "sub.conductance_report",
+   "kind": "function",
+   "reads": [],
+   "scope": "pair",
+   "spec": null,
+   "summary": "训练结构:端口镜像 ⇒ 配对级电导报告(⚠ 无规格:注册表与 conformance/fixtures.md 漂移)",
+   "supported": false,
+   "supported_reason": "⚠ 无规格出处(fixtures.rs 内已标注);实验性训练结构,不可作物理真值",
+   "tags": [
+    "training",
+    "conductance",
+    "report"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "S",
+   "version": "1.0",
+   "writes": [
+    "g",
+    "dw_total",
+    "g_sat"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "le.gcode_motion",
+   "kind": "function",
+   "reads": [
+    "pos_target",
+    "cmd_vel",
+    "prog_index",
+    "max_speed",
+    "max_accel",
+    "lead",
+    "steps_per_rev",
+    "microsteps",
+    "travel"
+   ],
+   "scope": "member",
+   "spec": "§9.1",
+   "summary": "轨迹生成:按路点走一条梯形速度剖面",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "trajectory",
+    "trapezoid-profile",
+    "waypoints"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "pos_target",
+    "cmd_vel",
+    "prog_index"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "thermal",
+   "id": "le.laser_heat",
+   "kind": "function",
+   "reads": [
+    "laser_power",
+    "duty",
+    "thermal_res",
+    "thermal_tau",
+    "ambient_temp",
+    "derate_start",
+    "derate_span",
+    "head_temp"
+   ],
+   "scope": "member",
+   "spec": "§9.2",
+   "summary": "一阶滞后热状态 + 热降额",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "first-order-lag",
+    "derate"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "K",
+   "version": "1.0",
+   "writes": [
+    "head_temp",
+    "beam_power"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "thermal",
+   "id": "le.gantry_tilt",
+   "kind": "function",
+   "reads": [
+    "head_temp",
+    "ambient_temp",
+    "tilt_coef"
+   ],
+   "scope": "member",
+   "spec": "§9.3",
+   "summary": "机架热倾斜(真值)",
+   "supported": true,
+   "supported_reason": "★主输出是角度,而框架量纲词表**没有弧度**(units.rs 无 rad)⇒ 角度按 SI 无量纲记 1",
+   "tags": [
+    "thermal-tilt",
+    "frame"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "tilt_x",
+    "tilt_y"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "le.projector_pose",
+   "kind": "function",
+   "reads": [
+    "proj_installed",
+    "proj_sigma",
+    "proj_tilt_bias",
+    "proj_tilt_drift",
+    "ambient_temp",
+    "span",
+    "part_role",
+    "tilt_x",
+    "tilt_y",
+    "projector_temp"
+   ],
+   "scope": "pair",
+   "spec": "§9.4",
+   "summary": "投影头测头的姿态(带噪声与偏置)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "observation",
+    "noise",
+    "drift",
+    "bias"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "tilt_meas_x",
+    "tilt_meas_y"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "le.gcode_motion"
+   ],
+   "domain": "sensing",
+   "id": "le.axis_closed_loop",
+   "kind": "function",
+   "reads": [
+    "pos_act",
+    "backlash_err",
+    "lost_err",
+    "cal_corr",
+    "cal_dist",
+    "dir_state",
+    "cal_interval",
+    "part_role",
+    "pos_target",
+    "cmd_vel",
+    "head_temp",
+    "tilt_x",
+    "tilt_meas_x",
+    "ambient_temp",
+    "cam_sigma",
+    "lead",
+    "steps_per_rev",
+    "microsteps",
+    "backlash",
+    "pitch_err_ppm",
+    "thermal_coeff",
+    "axial_compliance",
+    "cut_force",
+    "holding_torque",
+    "tilt_coupling",
+    "travel",
+    "cal_temp_delta",
+    "cal_temp"
+   ],
+   "scope": "pair",
+   "spec": "§9.5",
+   "summary": "轴的闭环:运动 + 观测 + 标定校正(一步延迟)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "closed-loop",
+    "backlash",
+    "calibration",
+    "thermal-error"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "pos_act",
+    "pos_prev",
+    "backlash_err",
+    "pitch_err",
+    "thermal_err",
+    "defl_err",
+    "lost_err",
+    "tilt_err",
+    "err_total",
+    "err_abs",
+    "cam_obs",
+    "cal_corr",
+    "cal_new",
+    "cal_resid",
+    "cal_dist",
+    "dir_state",
+    "cal_temp"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "geometry",
+   "id": "le.laser_cut",
+   "kind": "function",
+   "reads": [
+    "beam_power",
+    "beam_dia",
+    "feed_rate",
+    "absorbance",
+    "thickness",
+    "engrave_energy",
+    "cut_energy",
+    "kerf_factor"
+   ],
+   "scope": "pair",
+   "spec": "§9.6",
+   "summary": "材料响应:能量 ⇒ 切缝 / 刻深 / 分辨率",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "material-response",
+    "kerf",
+    "energy-density"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "energy_density",
+    "engrave_res",
+    "kerf",
+    "mark_depth"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "contact",
+   "id": "le.support_contact",
+   "kind": "function",
+   "reads": [
+    "base_z",
+    "mass",
+    "support_top_z",
+    "load_capacity",
+    "mu_support"
+   ],
+   "scope": "pair",
+   "spec": null,
+   "summary": "支撑关系:机架 × 台面的接触(与 (轴,头) 同一形状的第三对;⚠ 无规格:规格写在 conformance/store-checks.md)",
+   "supported": false,
+   "supported_reason": "⚠ 无规格出处(规格写在 conformance/store-checks.md;fixtures.rs 内已标注)",
+   "tags": [
+    "support",
+    "seat-gap",
+    "bearing-margin"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "seat_gap",
+    "bearing_margin",
+    "mu_pair",
+    "bearing_violation"
+   ]
+  },
+  {
+   "authority": {
+    "note": "对拍: Ciulli et al. 2019, Lubricants 7(4):29(带宽 66 µm/压力 73 MPa);Kang et al. 2023, Machines 11(2):150 式(27)–(31)(τ_max/σ_max=0.304 @0.786b);权威值写成单元测试,机检可复算",
+    "source": "kernel-rs/src/hertz.rs(权威对拍基准,benchmark M)"
+   },
+   "depends": [],
+   "domain": "contact",
+   "id": "le.hertz_contact",
+   "kind": "contact",
+   "reads": [
+    "contact_force",
+    "contact_length",
+    "curvature_a",
+    "curvature_b",
+    "modulus_a",
+    "poisson_a",
+    "modulus_b",
+    "poisson_b"
+   ],
+   "scope": "pair",
+   "spec": null,
+   "summary": "接触扩展(L3):Hertz 线接触闭式(带宽/最大压力/最大剪应力/von Mises)· 权威对拍见 kernel-rs/src/hertz.rs",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "hertz",
+    "line-contact",
+    "pmax",
+    "von-mises",
+    "L3"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "Pa",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "le.abs_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§9.7",
+   "summary": "判据:绝对值上限(|值| ≤ 阈值)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "absolute-bound"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "mech.revolute",
+   "kind": "function",
+   "reads": [
+    "joint_angle",
+    "joint_rate",
+    "applied_torque",
+    "inertia",
+    "damping",
+    "limit_low",
+    "limit_high"
+   ],
+   "scope": "pair",
+   "spec": "§11.1",
+   "summary": "转动副:积分 + 限位钳位(半隐式欧拉)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "joint",
+    "semi-implicit-euler",
+    "limits"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "rad",
+   "version": "1.0",
+   "writes": [
+    "joint_angle",
+    "joint_rate",
+    "joint_torque",
+    "at_limit"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "mech.gear_ratio",
+   "kind": "function",
+   "reads": [
+    "shaft_angle_in",
+    "shaft_rate_in",
+    "shaft_torque_in",
+    "ratio",
+    "efficiency",
+    "backlash",
+    "last_dir"
+   ],
+   "scope": "pair",
+   "spec": "§11.2",
+   "summary": "传动:比 + 效率 + 换向回差(状态量 last_dir 自读自写)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "gear",
+    "ratio",
+    "efficiency",
+    "backlash"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "rad/s",
+   "version": "1.0",
+   "writes": [
+    "shaft_angle_out",
+    "shaft_rate_out",
+    "shaft_torque_out",
+    "trans_loss",
+    "last_dir"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "friction",
+   "id": "mech.tendon",
+   "kind": "function",
+   "reads": [
+    "tendon_len",
+    "tendon_stretch_k",
+    "pulley_r",
+    "wrap_angle",
+    "friction_coef"
+   ],
+   "scope": "pair",
+   "spec": "§11.3",
+   "summary": "腱/索:弹性 + 绞盘效应(F_out = F_in·e^{μβ})",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "tendon",
+    "capstan",
+    "elastic"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "tendon_force",
+    "tendon_torque",
+    "guide_loss"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "elastic",
+   "id": "mech.spring",
+   "kind": "function",
+   "reads": [
+    "spring_len",
+    "free_len",
+    "spring_k"
+   ],
+   "scope": "pair",
+   "spec": "§11.4",
+   "summary": "线性弹簧:F = k(L − L0)(正 = 伸长方向的拉力)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "spring",
+    "linear"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "spring_force"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "mech.overrunning_clutch",
+   "kind": "function",
+   "reads": [
+    "shaft_torque",
+    "assist_torque",
+    "clutch_capacity"
+   ],
+   "scope": "pair",
+   "spec": "§11.5",
+   "summary": "单向离合:同号才传力,异号传 0(★ 人不被顶手)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "clutch",
+    "one-way"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": [
+    "clutch_torque",
+    "clutch_state"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "electromagnetic",
+   "id": "mech.motor",
+   "kind": "function",
+   "reads": [
+    "motor_omega",
+    "motor_voltage",
+    "motor_kv",
+    "motor_r",
+    "gear_ratio",
+    "limit_current",
+    "stall_torque"
+   ],
+   "scope": "pair",
+   "spec": "§11.6",
+   "summary": "直流电机:力矩-转速 + 限流 + 堵转",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "dc-motor",
+    "torque-speed",
+    "current-limit",
+    "stall"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": [
+    "motor_torque",
+    "motor_current",
+    "motor_omega_actual",
+    "motor_stalled"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "contact",
+   "id": "mech.finger_pad",
+   "kind": "function",
+   "reads": [
+    "pad_gap",
+    "pad_stiffness",
+    "object_stiffness",
+    "pad_friction_coef",
+    "pad_slip"
+   ],
+   "scope": "pair",
+   "spec": "§11.7",
+   "summary": "指垫:法向接触(串联刚度)+ 摩擦粘滑(pad_slip 自读自写)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "contact",
+    "stiffness",
+    "stick-slip",
+    "friction"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "pad_force",
+    "pad_contact",
+    "pad_slip",
+    "pad_shear"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "mech.freeze",
+   "kind": "function",
+   "reads": [
+    "angle_err_deg_in",
+    "assist_gain_in",
+    "backlash_deg_in",
+    "energy_J_in",
+    "loss_frac_in",
+    "tension_var_in",
+    "tip_force_N_in"
+   ],
+   "scope": "pair",
+   "spec": "§11.9",
+   "summary": "预算冻结通道:把外部算好的量从『属性』搬进『状态』(同名对应搬运;读缺失写 0)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "budget-freeze",
+    "channel",
+    "external-formula"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "angle_err_deg",
+    "assist_gain",
+    "backlash_deg",
+    "energy_J",
+    "loss_frac",
+    "tension_var",
+    "tip_force_N"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "friction",
+   "id": "mech.bend_loss",
+   "kind": "function",
+   "reads": [
+    "wrap_angle",
+    "friction_coef",
+    "tendon_force",
+    "seg_len"
+   ],
+   "scope": "pair",
+   "spec": "§11.8",
+   "summary": "弯折节点:绞盘损耗(取『单位节段长度』口径 ⇒ 可按弯折角分组取证)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "capstan",
+    "bend",
+    "segment"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "bend_loss",
+    "bend_angle"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "mech.range_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§11.10",
+   "summary": "判据:区间(min ≤ 值 ≤ max)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "range"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "mech.fidelity_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§11.11",
+   "summary": "判据:保真度(|误差| ≤ 阈值)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "fidelity"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "sensing",
+   "id": "mech.ratio_criterion",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§11.12",
+   "summary": "判据:助力增益(增益 ≥ 阈值)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "gain"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": {
+    "note": "权威:KHK §3.5 z_min=17.10 · Kang 2023 Machines 11(2):150 式27/30 · JIS B1701-2:1999",
+    "source": "tools/validate/benchmark_gear_mesh.py(20 行:authority 7 + cross-check 7 + finding 6)"
+   },
+   "depends": [],
+   "domain": "kinematics",
+   "id": "gear.rotary_drive",
+   "kind": "function",
+   "reads": [
+    "theta",
+    "omega"
+   ],
+   "scope": "member",
+   "spec": "docs/design/model-library/gear-mesh.md",
+   "summary": "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+   "supported": true,
+   "supported_reason": "权威可对拍 · ★主输出是角度,而框架量纲词表**没有弧度**(units.rs 无 rad)⇒ 角度按 SI 无量纲记 1",
+   "tags": [
+    "gear",
+    "library-composite",
+    "pair-scope"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": [
+    "theta"
+   ]
+  },
+  {
+   "authority": {
+    "note": "权威:KHK §3.5 z_min=17.10 · Kang 2023 Machines 11(2):150 式27/30 · JIS B1701-2:1999",
+    "source": "tools/validate/benchmark_gear_mesh.py(20 行:authority 7 + cross-check 7 + finding 6)"
+   },
+   "depends": [],
+   "domain": "contact",
+   "id": "gear.mesh_contact",
+   "kind": "function",
+   "reads": [
+    "theta",
+    "z",
+    "module",
+    "pressure_angle",
+    "profile_shift",
+    "face_width",
+    "young_modulus",
+    "poisson",
+    "drive_torque",
+    "theta_used",
+    "pair_role"
+   ],
+   "scope": "pair",
+   "spec": "docs/design/model-library/gear-mesh.md",
+   "summary": "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+   "supported": true,
+   "supported_reason": "权威可对拍",
+   "tags": [
+    "gear",
+    "library-composite",
+    "pair-scope"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "mesh_phase",
+    "contact_s",
+    "contact_x",
+    "contact_y",
+    "normal_force",
+    "rho_prime",
+    "p_max",
+    "eps_alpha",
+    "contact_stiffness",
+    "theta_used"
+   ]
+  },
+  {
+   "authority": {
+    "note": "权威:KHK §3.5 z_min=17.10 · Kang 2023 Machines 11(2):150 式27/30 · JIS B1701-2:1999",
+    "source": "tools/validate/benchmark_gear_mesh.py(20 行:authority 7 + cross-check 7 + finding 6)"
+   },
+   "depends": [],
+   "domain": "kinematics",
+   "id": "gear.mesh_ok",
+   "kind": "criterion",
+   "reads": [
+    "eps_alpha"
+   ],
+   "scope": "member",
+   "spec": "docs/design/model-library/gear-mesh.md",
+   "summary": "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+   "supported": true,
+   "supported_reason": "权威可对拍",
+   "tags": [
+    "gear",
+    "library-composite",
+    "pair-scope"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": {
+    "note": "权威:KHK §3.5 z_min=17.10 · Kang 2023 Machines 11(2):150 式27/30 · JIS B1701-2:1999",
+    "source": "tools/validate/benchmark_gear_mesh.py(20 行:authority 7 + cross-check 7 + finding 6)"
+   },
+   "depends": [],
+   "domain": "strength",
+   "id": "gear.contact_pressure_ok",
+   "kind": "criterion",
+   "reads": [
+    "p_max"
+   ],
+   "scope": "member",
+   "spec": "docs/design/model-library/gear-mesh.md",
+   "summary": "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
+   "supported": true,
+   "supported_reason": "权威可对拍",
+   "tags": [
+    "gear",
+    "library-composite",
+    "pair-scope"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "Pa",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": {
+    "note": "权威仅覆盖带宽 66µm 与 p_max 73MPa(Ciulli 2019 Lubricants 7(4)29);δ 与 k 为 derived(出处待核),不伪称权威",
+    "source": "tools/validate/benchmark_contact_stiffness.py(7 行:3 权威 + 4 derived)"
+   },
+   "depends": [
+    "le.hertz_contact"
+   ],
+   "domain": "contact",
+   "id": "contact.stiffness",
+   "kind": "primitive",
+   "reads": [
+    "contact_force",
+    "contact_length",
+    "curvature_a",
+    "curvature_b",
+    "modulus_a",
+    "poisson_a",
+    "modulus_b",
+    "poisson_b"
+   ],
+   "scope": "pair",
+   "spec": "docs/design/model-library/contact-stiffness.md",
+   "summary": "接触刚度原语(库内纯函数,尚无 C-ABI 调用面):由 Hertz 线接触推导 δ=b²/(2R′)=2F/(πE′L) ⇒ k=F/δ=πE′L/2;口径逐函数复用 kernel-rs/src/hertz.rs",
+   "supported": true,
+   "supported_reason": "权威仅覆盖 b 与 p_max;δ/k 为 derived(Johnson §5.3 式号未核)⇒ 标 derived,不伪称权威",
+   "tags": [
+    "hertz",
+    "contact-stiffness",
+    "library-primitive",
+    "no-c-abi"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N/m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": {
+    "note": "示例参数(absorbance 0.85 · 阈值 3e7/2e7 J/m²)= derived/工程量级,出处待核;权威=MODEL.md §2.6 文本 + le_v1 实现",
+    "source": "kernel-rs/src/models/declared_law.rs(4 测试:cross-check 三工作点 vs le.laser_cut 逐位一致 · 量纲断言 · 非法公式报错)"
+   },
+   "depends": [
+    "le.laser_cut"
+   ],
+   "domain": "thermal",
+   "id": "law.material_energy",
+   "kind": "primitive",
+   "reads": [],
+   "scope": "member",
+   "spec": "docs/design/model-library/declared-laws.md",
+   "summary": "声明式公式律:公式串(空间属性)+ 参数表(带量纲属性)⇒ 求值(零 loader 改动)",
+   "supported": true,
+   "supported_reason": "cross-check 与 le.laser_cut 逐位一致;示例参数 derived 待核。★ 运行期入口未接线:空间 functions 为空 + 模型尚无 extern 包装 ⇒ 目前只能被 Rust 侧调用/测试",
+   "tags": [
+    "declared-formula",
+    "material-law",
+    "definition-language",
+    "library-primitive",
+    "no-c-abi",
+    "runtime-entry-missing"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": {
+    "note": "★ 非文献权威:能量平衡 ΔT=P·dt/(m·c) 是本仓库自有口径(与 conf.air_flow 的 ΔT=P·dt/(ṁ·cp) 同源,特化到固体节点)",
+    "source": "tools/validate/benchmark_joint.py(14 行:解析闭式对照 11 + derived 1 + 交叉核对 2)"
+   },
+   "depends": [
+    "asm.friction",
+    "asm.preload",
+    "contact.stiffness"
+   ],
+   "domain": "thermal",
+   "id": "heat.from_power",
+   "kind": "function",
+   "reads": [
+    "power",
+    "mass",
+    "specific_heat",
+    "dt"
+   ],
+   "scope": "pair",
+   "spec": "docs/design/model-library/joint-coupling.md",
+   "summary": "摩擦生热原语(T2):ΔT = P·dt/(m·c)(固体节点集中热容;见 docs/design/model-library/joint-coupling.md)",
+   "supported": true,
+   "supported_reason": "μ(T) 系数是 derived(出处待核);一步延迟 ≠ 瞬时耦合(数值滞后+扩散);热容为集中参数(温度只升不散)",
+   "tags": [
+    "thermal",
+    "friction-heating",
+    "t2",
+    "composite-primitive"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "K",
+   "version": "1.0",
+   "writes": [
+    "temp",
+    "temp_rise"
+   ]
+  },
+  {
+   "authority": {
+    "note": "权威:ISO 2533:1975 标准大气表(0 m / 11 km)· NIST Chemistry WebBook Cp° · CODATA/SI 2019 R_u;★ 孔口律式号未核(ISO 5167-2/AGA-3 未见副本)⇒ 出处只到'式形+推导路线';C_d 无权威出处",
+    "source": "tools/validate/benchmark_gas.py(29 行:权威 6 · 闭式 13 · 自洽 4 · 负向 3 · derived 3)"
+   },
+   "depends": [],
+   "domain": "fluid",
+   "id": "gas.lumped_flow",
+   "kind": "function",
+   "reads": [
+    "p_supply",
+    "v_tank",
+    "v_line",
+    "temp",
+    "a_in",
+    "a_out",
+    "cd_in",
+    "cd_out",
+    "gamma",
+    "r_spec",
+    "p_ref",
+    "t_ref",
+    "q_demand"
+   ],
+   "scope": "pair",
+   "spec": "docs/design/model-library/fluids.md",
+   "summary": "0-D 集总气路(T2 逐帧积分):可压缩薄板孔口流量 + 质量守恒(见 docs/design/model-library/fluids.md)",
+   "supported": true,
+   "supported_reason": "C_d 为算例输入(无权威);孔口律式号未核;显式不支持:冲击/激波(压比≲0.30 ⇒ model_valid=0)、两相、湍流、界面",
+   "tags": [
+    "fluid",
+    "gas",
+    "lumped",
+    "t2"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "Pa",
+   "version": "1.0",
+   "writes": [
+    "v_gas",
+    "m_line",
+    "p_tank",
+    "m_gas",
+    "p_line",
+    "p_tank_lag",
+    "p_line_lag"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "domain": "contact",
+   "name": "接触刚度 k=F/δ",
+   "note": "现有 asm.contact_eval 用阈值判接触、asm.preload 用名义刚度线性化;缺真实的法向接触刚度非线性模型"
+  },
+  {
+   "domain": "contact",
+   "name": "齿面接触斑沿接触线积分",
+   "note": "le.hertz_contact 只有线接触闭式的单点峰值(带宽/最大压力);缺沿啮合线的载荷分布积分(与 LTCA 相关)"
+  },
+  {
+   "domain": "elastic",
+   "name": "轴挠曲与支承刚度",
+   "note": "mech.spring 是理想线性弹簧;缺梁挠曲(Euler-Bernoulli/Timoshenko)与轴承刚度"
+  },
+  {
+   "domain": "strength",
+   "name": "应力集中系数",
+   "note": "无任何强度域条目;缺齿根/键槽/圆角的 Kt/Kf"
+  },
+  {
+   "domain": "strength",
+   "name": "疲劳 S-N 与点蚀",
+   "note": "无疲劳寿命模型(S-N 曲线、Miner 累积、点蚀 ISO 6336)"
+  },
+  {
+   "domain": "contact",
+   "name": "弹流油膜 EHL",
+   "note": "le.hertz_contact 是干接触闭式;缺油膜厚度(hmin/Hamrock-Dowson)与摩擦修正"
+  },
+  {
+   "domain": "friction",
+   "name": "齿面摩擦效率随工况",
+   "note": "mech.gear_ratio 的 efficiency 是常量参数;缺随载荷/速度/油温变化的啮合摩擦效率"
+  },
+  {
+   "domain": "thermal",
+   "name": "导热/对流/辐射与接触热阻",
+   "note": "le.laser_heat/conf.air_flow/conf.cross_heat 只有一阶滞后与平流;缺传导网络、对流系数估计、辐射与接触热阻"
+  },
+  {
+   "domain": "thermal",
+   "name": "相变",
+   "note": "无熔化/汽化潜热模型(激光切割目前用能量阈值近似,le.laser_cut 未显式相变)"
+  },
+  {
+   "domain": "electromagnetic",
+   "name": "步进电机细分与编码器",
+   "note": "le.axis_closed_loop 有闭环+标定,但电机本体只有 mech.motor(直流力矩-转速);缺细分微步距误差与编码器量化模型"
+  },
+  {
+   "domain": "sensing",
+   "name": "蒙特卡洛",
+   "note": "judgement 链只走单路径;缺参数不确定性传播(批量采样 + 分布收敛判据)"
+  }
+ ],
+ "note": "2026-12-09 实测条目数 = 69(le 9 / mech 12 / asm 7 / sub 3 / conf 30);任务书上的 62 为计数口径误差,以源码为准",
+ "schema": "simspace-model-catalog/1.0",
+ "source": "kernel-rs/src/fixtures.rs library_manifest()(逐字提取 id/version/kind/scope/reads/writes/summary/spec)"
+}

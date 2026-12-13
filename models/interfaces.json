@@ -1,0 +1,94 @@
+{
+  "schema": "simspace-part-interfaces-binding/1.0",
+  "note": "类型 → 可用库条目的**绑定表**(纯数据)。零件显式声明自己的类型 ⇒ 表里的库条目自动成为它可用的物理;条目反过来必须只使用该类型量表里的量名(否则红)。",
+  "types_source": "kernel-rs/src/interfaces/interfaces.json(类型定义:标准量名 + 量纲 + 归属)",
+  "catalog_source": "models/catalog.json(库条目:id@version / kind / scope / reads / writes)",
+  "rules": [
+    "① 每个引用的 id@version 必须存在于 models/catalog.json(否则红)。",
+    "② 每个类型至少被一个条目覆盖;每个被引用的条目至少属于一个类型(否则红:空壳类型 / 接不到任何零件的条目)。",
+    "③ ★ 反向检查:条目的 reads/writes 里出现的每个量名,必须属于该类型的量表(否则红)—— 这就是『接口需求』的机检。",
+    "④ 被引用的条目必须 supported=true(不可交付的条目不进接口面,见 ADR-0054 决策 4)。",
+    "⑤ 条目的 scope=member 时,它写的量必须在该类型里是 member 归属(member 条目不得写成员对上的量)。"
+  ],
+  "scope_hint": "本表【不】引入数量/拓扑推理,也不做类型自动推断:挂接关系是纯数据,由零件显式声明类型后查表得到。",
+  "types": [
+    {
+      "type": "rotary_axis",
+      "title": "旋转轴接口",
+      "entries": [
+        {
+          "ref": "gear.rotary_drive@1.0",
+          "note": "接口需求:零件要提供成员级 theta(rad)与 omega(rad/s);条目写回 theta(θ ← θ + ω·dt)。出处:kernel-rs/src/models/gear_mesh.rs:237"
+        },
+        {
+          "ref": "mech.motor@1.0",
+          "note": "接口需求:零件要提供 motor_omega/motor_voltage/motor_kv/motor_r/gear_ratio/limit_current/stall_torque;条目写回 motor_torque/motor_current/motor_omega_actual/motor_stalled。出处:kernel-rs/src/fixtures.rs:3391-3394, :3402-3444"
+        }
+      ]
+    },
+    {
+      "type": "linear_axis",
+      "title": "直线轴接口",
+      "entries": [
+        {
+          "ref": "le.gcode_motion@1.0",
+          "note": "接口需求:零件要提供 pos_target/cmd_vel/prog_index;读 max_speed/max_accel/lead/steps_per_rev/microsteps/travel。出处:kernel-rs/src/laser.rs:693-709"
+        },
+        {
+          "ref": "le.axis_closed_loop@1.0",
+          "note": "接口需求:零件要提供轴位置与全部误差/标定/观测量(pos_act…cal_temp_delta);另需上下文量 head_temp/tilt_x/tilt_meas_x/ambient_temp/cam_sigma/part_role。出处:kernel-rs/src/laser.rs:853-902"
+        }
+      ]
+    },
+    {
+      "type": "contact_body",
+      "title": "接触体接口",
+      "entries": [
+        {
+          "ref": "asm.preload@1.0",
+          "note": "接口需求:零件对要提供 nominal_gap;两个成员各提供 stiffness 与 seat_shift;条目写回 gap 与 preload_force。出处:kernel-rs/src/fixtures.rs:99-171"
+        },
+        {
+          "ref": "asm.contact_eval@1.0",
+          "note": "接口需求:零件对要提供 gap/preload_force/contact_limit;条目写回 contact_state/contact_area/normal_force。出处:kernel-rs/src/fixtures.rs:173-230"
+        },
+        {
+          "ref": "asm.friction@1.0",
+          "note": "接口需求:零件对要提供 contact_state/target_friction/slip;条目写回 friction_coeff/slip。出处:kernel-rs/src/fixtures.rs:232-281"
+        },
+        {
+          "ref": "contact.stiffness@1.0",
+          "note": "接口需求:零件对要提供 contact_force/contact_length/curvature_a/curvature_b/modulus_a/poisson_a/modulus_b/poisson_b。出处:kernel-rs/src/models/contact_stiffness.rs:78-116"
+        },
+        {
+          "ref": "mech.spring@1.0",
+          "note": "接口需求:零件对要提供 spring_len/free_len/spring_k;条目写回 spring_force。出处:kernel-rs/src/fixtures.rs:3245-3296"
+        }
+      ]
+    },
+    {
+      "type": "heat_source",
+      "title": "热源接口",
+      "entries": [
+        {
+          "ref": "le.laser_heat@1.0",
+          "note": "接口需求:零件要提供 laser_power/duty/thermal_res/thermal_tau/ambient_temp/derate_start/derate_span;条目写回 head_temp/beam_power。出处:kernel-rs/src/laser.rs:508-518"
+        },
+        {
+          "ref": "le.gantry_tilt@1.0",
+          "note": "接口需求:零件要提供 head_temp/ambient_temp/tilt_coef;条目写回 tilt_x/tilt_y。出处:kernel-rs/src/le_v1.rs:459-515"
+        }
+      ]
+    },
+    {
+      "type": "engrave_head",
+      "title": "激光加工头接口",
+      "entries": [
+        {
+          "ref": "law.material_energy@1.0",
+          "note": "接口需求:零件要提供 beam_power(W)/absorbance(1)/feed_rate(m/s)/beam_dia(m)/thickness(m)/engrave_energy(J/m^2)/cut_energy(J/m^2)/kerf_factor(1);条目写回 energy_density(J/m^2)/mark_depth(m)/kerf(m)。★ 2026-12-12 新增,闭合挂接缺口 ⑩(task-53)。出处:kernel-rs/src/fixtures.rs law.material_energy 读/写集 + kernel-rs/src/laser.rs:406-491,610-613(量纲口径)"
+        }
+      ]
+    }
+  ]
+}
