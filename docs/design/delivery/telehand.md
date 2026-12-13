@@ -107,6 +107,7 @@
 - P-made-shaft-tower-pinky: 件 made-shaft-tower-pinky(STL 真源)装不进成员 master_shaft_pinky ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现
 - P-made-shaft-tower-ring: 件 made-shaft-tower-ring(STL 真源)装不进成员 master_shaft_ring ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现
 - P-made-shaft-tower-thumb: 件 made-shaft-tower-thumb(STL 真源)装不进成员 master_shaft_thumb ⇒ 轴 y: 件跨度 0.0453327 m > 成员 0.034 m ⇒ **两套真源的差异**(catalog 实物 vs 运行期声明尺寸) ⇒ 登记为发现
+- 本 app 的**基线工况**(A-baseline.assist_gain_ok)在内核 20 步内 **418 个声明量逐帧全不变** ⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何与状态都是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 lab(状态动)/laser(几何动)不同
 
 ## 还没定的
 

@@ -372,6 +372,35 @@
 
 ★ **诚实的边界**：材质/颜色/细节属**视觉层**(SP-55)⇒ **不进空间定义、不被物理函数读到**；预览帧是渲染器**另跑一次**内核得到的（同空间/同映射表/同种子）⇒ 与 CAD 的帧**可对齐但不是同一份信封**；多姿态 STEP 单份 42MB ⇒ 仓里留首份、其余逐字节可重建。
 
+### 3ac · 2026-12-13：**动态 CAD 覆盖四台设备** + 门禁 D6–D9 + 「动」的载体按 app 声明
+
+★ **起因**：3ab 把动态 CAD 交付包做出来了，但**只导了 laser 一台** ⇒ ⇒ 交付口径是「**四台设备各一套可下单制造包**」⇒ ⇒ **动态 CAD 也必须每台一套**（否则交付物本身就不齐）。
+
+★ **第一件事：把 telehand 判成"没在动"，查清是真不动还是管道坏**：
+- 内核补 `probes=["snapshots"]` 重跑 `A-baseline.assist_gain_ok`：`status=normal` · 20 帧 · **418 个声明量首末帧差异 = 0**；
+- 位姿表 `pose_00000.json` vs `pose_00001.json`：**83 个成员全部相同**。
+⇒ ⇒ **两路独立证据一致** ⇒ **telehand 的物理在时间上确实不动**（不是管道 bug）⇒ 与 coffee 同属「无时间演化」口径（coffee 的物理是**外部闭式算式** `budget.py`）。
+
+★ ★ **「动」的载体按 app 自己的声明判（不许硬套"必须在动"）** —— 三档：
+| app | 动的载体 | 依据 |
+|---|---|---|
+| laser-engraver | **geometry** | 几何（位姿/旋转）在动 |
+| lab-thermal | **state** | 几何不动，但 **15 个状态量在变**（热/流/力） |
+| coffee-switch-actuator | **none** | 物理是外部闭式算式 ⇒ 无逐帧时间演化 |
+| telehand | **none** | 基线工况 20 步内 418 个声明量逐帧全不变 |
+
+⇒ ⇒ **none 档必须给理由，且理由要逐字出现在该 app 的 `catalog/fidelity.json` 里**（telehand 那条理由已**写进 fidelity.json**）⇒ ⇒ **不许临时编个理由把门禁哄过去** ⇒ 这是本轮新门禁 `tools/validate/check_dynamic_cad_delivery.py`（D6–D9，已接 `tools/check_all.sh`）的核心：**四台都要有包 · 口径自洽 · 材质机检逐包复跑**。
+
+★ ★ **顺带抓出并修掉两个真缺陷**（都是"检查自己先于改代码"抓出来的）：
+① `tools/package/build_dynamic_cad.py`：位姿表比较用 `tuple(r.get("accumulated_rot_deg") or ())` ⇒ 遇到**标量**抛 `TypeError` ⇒ 被 `except` 吞掉 ⇒ **误判成"在动"** ⇒ 改为 `_norm()` 归一化（标量 → `(float(v),)`）。
+② `tools/validate/check_cad_material.py`：动画通道只把 `translation` 算作在动 ⇒ **旋转被忽略** ⇒ 改为 `("translation","rotation")` ⇒ telehand 那种靠旋转动的包不再被误判。
+
+★ **manifest 瘦身（诚实登记）**：laser 的请求有 **30000 步** ⇒ 逐帧状态表把 `manifest.json` 撑到 **47 MB**（整个包 203 MB）⇒ ⇒ 改为**采样入册**（上限 64 帧：首帧+末帧+等距采样）并**逐字声明采样口径**（`state.table_sampling` 写明总量/保留数/规则）⇒ **不静默丢数据**：全表可由 `request+space` **确定性重跑复现**，重建命令写进每个包的 `README.md`。
+
+★ ★ **仓库真相（两条路径其实是两个仓库）**：`/opt/simspace` 是**符号链接农场**（`apps`/`tools`/`docs` 指向 `/simspace-root/projects/simspace`，其中 `apps`/`tools` 在 git 里只是**一个符号链接**）；**真正的内容仓库**是 `/simspace-root/projects/simspace`（7878 跟踪文件 · HEAD `a3b0736`）⇒ ⇒ 本轮改动与提交都落在**真仓库**（`b6b7181`）。★ 3ab 里写的「828 文件 · 65MB」是**符号链接农场**那个仓库的计数 ⇒ 口径不同、不可混谈。
+
+★ **入库取舍（派生件不进版本库，逐条登记）**：逐姿态 STEP（单份 26–115 MB）· 14 GB 逐帧信封 · 292 MB「瘦身」信封（其实没瘦）· 爆炸装配 STEP ⇒ 全部**由脚本确定性重建** ⇒ `.gitignore` 逐条写明理由；信封改为**只留 request**（22 MB，判据输入）⇒ 结论由 `docs/design/delivery/*.md` 承载。
+
 ## 4 · 续跑入口
 
 - 分层契约正文：[`layer-contract.md`](./layer-contract.md)（七层契约 · 今日机检守的边界 · 五条缝 · 每层代价 · 待拍板五条）

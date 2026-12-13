@@ -101,6 +101,7 @@
 - P-made-limit-block-2: 件 made-limit-block-2(机械限位块 档2(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_2**(几何 20×12×10 mm 取自 media/stl/limit-block-2.stl;质量 1.95 g = 体积 1769.03 mm³ × ρ1100)⇒ 不再「运行期不建模」
 - P-made-limit-block-3: 件 made-limit-block-3(机械限位块 档3(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_3**(几何 20×12×10 mm 取自 media/stl/limit-block-3.stl;质量 1.95 g = 体积 1768.58 mm³ × ρ1100)⇒ 不再「运行期不建模」
 - P-made-motor-mount: 件 made-motor-mount(电机座(抱箍夹 37D 减速箱))⇒ **已补仿真:新增独立成员 motor_mount**(几何 44×44.213×14 mm 取自 media/stl/motor-mount.stl;质量 6.30 g = 体积 5731.42 mm³ × ρ1100;装在电机板背面、抱住减速箱)⇒ 不再「运行期不建模」
+- 本 app 的物理是**外部闭式算式**(budget.py)⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 telehand(几何动)/lab(状态动)不同
 
 ## 还没定的
 
