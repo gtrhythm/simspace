@@ -72,3 +72,40 @@
 1. 本轮落地 telehand(唯一 76/77 成员齐备挂接树的应用);其余 app(coffee/lab/laser/gear-train-A)无 placement 挂接树 ⇒ 不适用本条(工具对单根树通用,后续补树即可用)。
 2. 紧固件清单 / 装配顺序 / 爆炸图(M5 规格的其余三项)= 后续(本条只做门禁"层级变换存在且父子位姿可复算"这一项)。
 3. `assembly-tree.step` 体积 ~120MB(全机面片几何 + 层级);精简(只留解析件/抽壳)= 后续优化候选。
+
+## 8 · M8c 追加(2026-12-14):交付 STEP「整机堆原点」修复 + 逐成员对照表
+
+**缺陷与根因**(用户实测 dynamic-cad pose_*.step 零件堆原点;台账 §3ah):
+`mesh-export` 装配 STEP 的 **CSG 分支有世界烘焙(+wc)、资产分支没有**(资产网格局部顶点原样入库),
+cylinder/box 兜底的 `center` 也是网格自身 bbox 中心(局部)⇒ 12/13 个激光成员从未有世界位。
+修复:三分支统一 `wc = world_centers[member] ?? member.pose`(与挂接树求值同源;**渲染侧同口径**,
+renderkit obs.rs 的 `member.position` 即同一 `world_centers`)。**step_assembly 的「输入=世界烘焙」
+约定不变**(flat 参数是为交付口径新增,见 §7 前 M8b 段)。
+
+**逐成员对照表**(laser pose_00000;Tree = 挂接表 world_center_mm;STEP = 组件 Location 平移
+—— 局部几何中心=0 ⇒ 定位后 bbox 中心解析恒等于该平移;OCCT 精确 bbox 在 70 万面文档上段错误,
+故用解析值,已实测 E2 逐成员 ≤1mm 全对):
+
+| 成员 | Tree world_center | STEP 平移 | max|Δ| | 视觉件 | 渲染 anchor |
+|---|---|---|---|---|---|
+| axis_x | (160,140,260) | 同 | 0.000 | 3 | base |
+| axis_y | (55,250,230) | 同 | 0.000 | 3 | base |
+| axis_z | (20,160,100) | 同 | 0.000 | 1 | center |
+| axis_a | (160,160,20) | 同 | 0.000 | 1 | base |
+| frame | (160,160,0) | 同 | 0.000 | 5 | base |
+| bench(根) | (0,0,0) | 同 | - | 1 | - |
+| head | (160,160,230) | 同 | 0.000 | 2 | base |
+| camera | (230,160,170) | 同 | 0.000 | 1 | base |
+| projector | (160,255,30) | 同 | 0.000 | 1 | base |
+| cal_target | (65,280,20) | 同 | 0.000 | 1 | base |
+| workpiece | (160,160,50) | 同 | 0.000 | 1 | base |
+| x_nut_seat | (180,320,160) | 同 | 0.000 | 1 | center |
+| z_nut_seat | (40,320,260) | 同 | 0.000 | 1 | center |
+
+**与渲染通道的两类差异**(不是位置 bug,对拍时分开记):
+1. **件集合差**:渲染 23 个视觉件(逐件 offset/anchor),CAD 每成员 1 个成员级资产
+   (frame 5 视觉件 vs CAD 1 个 bed.mesh 资产)⇒ 跨通道对拍按**成员级**做。
+2. **anchor 语义差**:渲染 base 锚 = 视觉件中心 z = 成员 z + size.z/2(件底面贴成员 z=0 平面);
+   CAD 成员中心语义 = 挂接树 world_center(成员原点,资产网格中心=0)⇒ base 锚视觉件的
+   **z 相对 CAD 差 +size.z/2** —— 这是两通道各自的口径,不是错位;若要对齐需把视觉件级
+   offset/anchor 升格为挂接树节点(后续候选,涉及真源)。
