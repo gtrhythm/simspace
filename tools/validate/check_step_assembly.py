@@ -139,8 +139,12 @@ def load_xcaf(step_path):
         if b is not None:
             items.append((name, b, trans))
 
-    for i in range(n_top):
-        collect(tops.Value(i + 1))
+    if n_top == 1:
+        for ch in children(referred(tops.Value(1))):
+            collect(ch)
+    else:
+        for i in range(n_top):
+            collect(tops.Value(i + 1))
     total = None
     for _, b, _tr in items:
         if total is None:
@@ -239,8 +243,33 @@ def check_pose(app, step_path, tree_path):
     if len(mismatched) > 5:
         reds.append(f"① 名级:…共 {len(mismatched)} 个成员超差(其余略)")
     if missing_named:
-        notes.append(f"名级不可比对 {len(missing_named)} 个成员(XCAF 取不到真名,由名集核对+②③兜底):"
-                     f" {missing_named[:5]}{' …' if len(missing_named) > 5 else ''}")
+        # XCAF 取不到真名的成员 ⇒ 用**Location 平移 1:1 配对**兜底(结构量,不是 bbox;
+        # 贪心最近、不复用 ⇒ 期望中心配不到任何平移 ⇒ 红 —— 这条保证负向自证有牙)
+        trs = [tr for _n, _b, tr in items]  # 全部组件的 Location 平移(与名字无关)
+        used = [False] * len(trs)
+        unpaired_nm = []
+        for k in missing_named:
+            p = expected[k]
+            best, best_dev = None, None
+            for j, t in enumerate(trs):
+                if used[j]:
+                    continue
+                dev = max(abs(t[i] - p[i]) for i in range(3))
+                if best_dev is None or dev < best_dev:
+                    best, best_dev = j, dev
+            if best is not None and best_dev <= POS_TOL_MM:
+                used[best] = True
+            else:
+                unpaired_nm.append((k, p, best_dev))
+        if unpaired_nm:
+            for k, p, dev in unpaired_nm[:5]:
+                reds.append(f"① 名级(平移配对):{k} 期望中心 {tuple(round(x,1) for x in p)} "
+                            f"配不到 Δ≤{POS_TOL_MM} mm 的成员 Location 平移(最近偏差 "
+                            f"{dev:.2f} mm)")
+            if len(unpaired_nm) > 5:
+                reds.append(f"① 名级(平移配对):…共 {len(unpaired_nm)} 个配对失败(其余略)")
+        notes.append(f"名级不可比对 {len(missing_named)} 个成员(XCAF 取不到真名 ⇒ 平移配对兜底:"
+                     f"{len(missing_named)-len(unpaired_nm)}/{len(missing_named)} 配上)")
     notes.append(f"参考信息:bbox 中心(不作判据 —— 资产几何的 bbox 中心 ≠ 成员原点):"
                  + "; ".join(f"{k} bbox中心={tuple(round(x,1) for x in c)} vs 期望 {tuple(round(x,1) for x in p)}"
                              for k, p, c in bbox_ref[:3]) + (" …" if len(bbox_ref) > 3 else ""))
