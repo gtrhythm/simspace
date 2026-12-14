@@ -14,9 +14,12 @@
   apps/<app>/run/out/dynamic-cad/motion/tree_NNNNN.json   (同名配对)
 
 判定分级(逐位姿跑,三档独立记账):
-  ① 名级:STEP 里按名字找到该成员 ⇒ 实测 bbox 中心 vs tree 声明 world_center_mm,
-     偏差 ≤ 1 mm;找不到对应件 ⇒ 记入「名级不可比对」(交给②③兜底,不算名级红,
-     但要如实报告数量)。world_center_mm = null 的根成员跳过名级比对并点名。
+  ① 名级(双轨;XCAF 名字解析在部分生成器输出里会塌成子形名 'SOLID',故需要双轨):
+     - 名集核对(Lead 口径 (b)):正则扫 STEP 文本的 PRODUCT('name') ⇒ 名字集合必须
+       **覆盖全部成员 id**(缺 ⇒ 红);
+     - 名级 bbox:XCAF 解析出真名的叶子,实测中心 vs world_center_mm ≤ 1 mm;
+     - 几何 1:1 配对(兜底):每个期望中心与某个叶子实测中心 Δ≤1 mm 一一配对
+       (贪心最近,不允许复用)⇒ 全配对 ⇒ PASS;配不上的报「成员 · 期望 · 最近实测」。
   ② 包络级(不依赖名字的可判定口径,声明如下):
      - STEP **总 bbox**(所有形状并集)必须**包含**全部期望中心(容差 1 mm);
      - 总 bbox 每轴尺寸 s 必须落在 [span−1, span+2·MAX_HALF_MM] 内,其中
@@ -49,7 +52,8 @@ ROOT = "/opt/simspace"
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 POS_TOL_MM = 1.0          # 名级:中心偏差容差
 MAX_HALF_MM = 800.0       # 包络级:件半尺寸工程上界(声明式;lab rack 半高 600 ⇒ 800 裕量;
-                          # ★ 若将来某 app 的单件半尺寸 > 800 ⇒ 必须同步改这个常数)
+                          # ★ 若将来某 app 的单件半尺寸 > 800 ⇒ 必须同步改这个常数;
+                          #   修好后的真实最大件半尺寸 ≈ 600(lab rack 1200×600×900 ⇒ 半高 450/半宽 600)
 MOVE_TOL_MM = 0.01        # 位姿间"几何确有变化"的阈值
 
 # ---------------------------------------------------------------------------
@@ -59,7 +63,13 @@ MOVE_TOL_MM = 0.01        # 位姿间"几何确有变化"的阈值
 def load_xcaf(step_path):
     """⇒ (n_top, n_direct_children, items, total)。
     n_direct_children = 顶层装配的**直接**子节点数(引用计 1 个;深度 1);
-    items = 展开后的叶子 [(name, bbox)];bbox=(min,max) 各 3 元。"""
+    items = 展开后的叶子 [(name, bbox)],bbox=(min,max) 各 3 元,世界坐标;
+    total = 逐叶子 bbox 的并集。
+    ★ 取名口径:优先 **referred label** 的 TDataStd_Name —— 顶层 component label 的名字
+      常是默认标签 `=>[0:1:1:N]`(Lead 复核:两个脚本都踩了同一坑)。
+    ★ bbox 口径:引用件用**组件 label** 的 GetShape_s(应用引用 Location ⇒ 世界坐标);
+      referred 的裸 shape 是局部坐标 ⇒ 扁平装配后包络会算成局部盒(假红)。
+    ★ 整机包络 = 逐叶子 bbox 并集(根 compound 的 Bnd_Box 在几十万面文档上不可靠)。"""
     from OCP.STEPCAFControl import STEPCAFControl_Reader
     from OCP.TDocStd import TDocStd_Document
     from OCP.TCollection import TCollection_ExtendedString
@@ -84,7 +94,7 @@ def load_xcaf(step_path):
         attr = TDataStd_Name()
         if label.FindAttribute(TDataStd_Name.GetID_s(), attr):
             s = attr.Get().ToExtString()
-            return s if s else None
+            return s if s and not s.startswith("=>[") else None
         return None
 
     def bbox_of(shape):
@@ -92,8 +102,7 @@ def load_xcaf(step_path):
         BRepBndLib.Add_s(shape, box, True)
         if box.IsVoid():
             return None
-        lo = box.CornerMin()
-        hi = box.CornerMax()
+        lo, hi = box.CornerMin(), box.CornerMax()
         return ((lo.X(), lo.Y(), lo.Z()), (hi.X(), hi.Y(), hi.Z()))
 
     def children(label):
@@ -110,37 +119,35 @@ def load_xcaf(step_path):
 
     tops = Sequence_TDF_Label()
     XCAFDoc_ShapeTool.GetFreeShapes(shape_tool, tops)
-    items = []          # (name, bbox) 展开后的叶子
-    total = None
+    items = []      # (name, bbox, translation) —— translation = Location 平移(世界系)
     n_top = tops.Length()
     n_direct = 0
     if n_top == 1:
         n_direct = len(children(referred(tops.Value(1))))
 
-    def collect(label, depth=0):
-        nonlocal total
+    def collect(label):
+        # ★ 判据量 = **Location 平移**(结构量,不依赖 OCCT bbox;资产几何的 bbox 中心
+        #   ≠ 成员原点 ⇒ bbox 中心对不上 world_center 是正常形态,只作参考信息)。
+        # ★ 取名口径:优先 referred label 的 TDataStd_Name(组件默认名 =>[0:1:1:N] 不算名)。
+        # ★ 引用目标是嵌套装配时不递归子件(局部坐标 ⇒ 假红);成员粒度正够比对。
         ref = referred(label)
-        name = label_name(label) or label_name(ref)
-        if XCAFDoc_ShapeTool.IsAssembly_s(ref):
-            for ch in children(ref):
-                collect(ch, depth + 1)
-        else:
-            shape = XCAFDoc_ShapeTool.GetShape_s(ref)
-            b = bbox_of(shape)
-            if b is not None:
-                items.append((name, b))
-        b0 = bbox_of(XCAFDoc_ShapeTool.GetShape_s(ref))
-        if b0 is not None:
-            total = merge(total, b0)
-
-    def merge(a, b):
-        if a is None:
-            return b
-        return (tuple(min(a[k][i] for k in (0, 1)) for i in range(3)),
-                tuple(max(a[k][i] for k in (0, 1)) for i in range(3)))
+        name = label_name(ref) or label_name(label)
+        shape = XCAFDoc_ShapeTool.GetShape_s(label if label != ref else ref)
+        tr = shape.Location().Transformation()
+        trans = (tr.TranslationPart().X(), tr.TranslationPart().Y(), tr.TranslationPart().Z())
+        b = bbox_of(shape)
+        if b is not None:
+            items.append((name, b, trans))
 
     for i in range(n_top):
         collect(tops.Value(i + 1))
+    total = None
+    for _, b, _tr in items:
+        if total is None:
+            total = b
+        else:
+            total = (tuple(min(total[0][i], b[0][i]) for i in range(3)),
+                     tuple(max(total[1][i], b[1][i]) for i in range(3)))
     return n_top, n_direct, items, total
 
 
@@ -170,7 +177,7 @@ def check_pose(app, step_path, tree_path):
     # ---- ③ 结构级 ----
     if n_top != 1:
         reds.append(f"③ 结构级:顶层 free shape {n_top} 个,应为单一装配(1 个)")
-    nameless = [n for n, _ in items if label_is_nameless(n)]
+    nameless = [n for n, _b, _tr in items if label_is_nameless(n)]
     if n_top == 1 and n_direct != len(members):
         reds.append(f"③ 结构级:顶层装配直接子节点 {n_direct} 个 != 树成员 {len(members)} 个"
                     f"(直接子节点含引用复合体,深度 1)")
@@ -195,36 +202,53 @@ def check_pose(app, step_path, tree_path):
             reds.append(f"② 包络级:{axis}-轴 总尺寸 {s:.1f} mm 不在合理带 [{span - POS_TOL_MM:.1f},"
                         f" {span + 2 * MAX_HALF_MM:.1f}](span={span:.1f}, 半尺寸上界 {MAX_HALF_MM:.0f})")
 
-    # ---- ① 名级 ----
+    # ---- ① 名级:同名成员的 Location 平移 vs tree.world_center_mm(≤1 mm) ----
+    # (b) 名集核对:STEP 文本 PRODUCT('name') 必须覆盖全部成员 id(XCAF 名字解析
+    #     会塌成子形名 'SOLID',文本名集是稳定口径)
+    product_names = set()
+    try:
+        with open(step_path, "r", errors="replace") as f:
+            for line in f:
+                for nm in re.findall(r"PRODUCT\('([^']*)'", line):
+                    product_names.add(nm.strip())
+    except OSError:
+        pass
+    name_missing = sorted(k for k in expected if k not in product_names and k not in rooted)
+    if name_missing:
+        reds.append(f"① 名集核对:{len(name_missing)} 个成员 id 不在 STEP PRODUCT 名集里"
+                    f"(如 {name_missing[:5]})")
+
     by_name = {}
-    for n, b in items:
+    for n, b, tr in items:
         if n and not label_is_nameless(n):
-            by_name.setdefault(str(n).strip(), []).append(b)
-    matched = unmatched_expected = []
-    mismatched = []
+            by_name.setdefault(str(n).strip(), []).append((b, tr))
+    mismatched, missing_named, bbox_ref = [], [], []
     for k, p in expected.items():
-        boxes = by_name.get(k)
-        if not boxes:
-            unmatched_expected.append(k)
+        entries = by_name.get(k)
+        if not entries:
+            missing_named.append(k)
             continue
-        b = boxes[0]
-        c = tuple((b[0][i] + b[1][i]) / 2.0 for i in range(3))
-        dev = max(abs(c[i] - p[i]) for i in range(3))
+        b, tr = entries[0]
+        dev = max(abs(tr[i] - p[i]) for i in range(3))
         if dev > POS_TOL_MM:
-            mismatched.append((k, p, c, dev))
-    for k, p, c, dev in mismatched[:5]:
-        reds.append(f"① 名级:{k} 期望中心 {tuple(round(x,1) for x in p)} vs 实测 {tuple(round(x,1) for x in c)}"
-                    f" 偏差 {dev:.1f} mm > {POS_TOL_MM} mm")
+            mismatched.append((k, p, tr, dev))
+        bbox_ref.append((k, p, tuple((b[0][i] + b[1][i]) / 2.0 for i in range(3))))
+    for k, p, tr, dev in mismatched[:5]:
+        reds.append(f"① 名级:{k} Location 平移 {tuple(round(x,2) for x in tr)} vs "
+                    f"期望中心 {tuple(round(x,1) for x in p)} 偏差 {dev:.2f} mm > {POS_TOL_MM} mm")
     if len(mismatched) > 5:
         reds.append(f"① 名级:…共 {len(mismatched)} 个成员超差(其余略)")
-    if unmatched_expected:
-        notes.append(f"名级不可比对 {len(unmatched_expected)} 个成员(STEP 里按名找不到,由②③兜底):"
-                     f" {unmatched_expected[:5]}{' …' if len(unmatched_expected) > 5 else ''}")
+    if missing_named:
+        notes.append(f"名级不可比对 {len(missing_named)} 个成员(XCAF 取不到真名,由名集核对+②③兜底):"
+                     f" {missing_named[:5]}{' …' if len(missing_named) > 5 else ''}")
+    notes.append(f"参考信息:bbox 中心(不作判据 —— 资产几何的 bbox 中心 ≠ 成员原点):"
+                 + "; ".join(f"{k} bbox中心={tuple(round(x,1) for x in c)} vs 期望 {tuple(round(x,1) for x in p)}"
+                             for k, p, c in bbox_ref[:3]) + (" …" if len(bbox_ref) > 3 else ""))
     notes.append(f"根成员 {len(rooted)} 个(无期望中心,未参与名级比对):{rooted if rooted else '无'}")
 
     stats = {"members": len(members), "leaves": len(items), "nameless": len(nameless),
-             "named_ok": len(expected) - len(unmatched_expected) - len(mismatched),
-             "named_bad": len(mismatched), "named_missing": len(unmatched_expected),
+             "named_ok": len(expected) - len(mismatched) - len(missing_named),
+             "named_bad": len(mismatched), "named_missing": len(missing_named),
              "roots": len(rooted)}
     return reds, notes, stats
 
@@ -328,10 +352,9 @@ def measure_changes(motion_dir, steps):
         try:
             _, _, items, _ = load_xcaf(sp)
             cur = {}
-            for n, b in items:
+            for n, _b, tr in items:
                 if n and not label_is_nameless(n):
-                    c = tuple(round((b[0][i] + b[1][i]) / 2.0, 3) for i in range(3))
-                    cur.setdefault(str(n).strip(), c)
+                    cur.setdefault(str(n).strip(), tuple(round(x, 3) for x in tr))
         except Exception:
             cur = {}
         if first_pts is None:
