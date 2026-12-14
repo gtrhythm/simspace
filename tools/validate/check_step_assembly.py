@@ -26,9 +26,13 @@
   ③ 结构级:顶层应是**单一装配**(free shapes == 1);顶层子节点数 == 树成员数;
      子节点不得出现无名标签(空名或 `=>[0:1:1:N]` 形态)。
 
-位姿一致性:逐位姿跑①③;另报「位姿间几何确有变化的成员数」(按实测 bbox 中心或
-  包络变化 > 0.01 mm 计)。laser-engraver 的位姿本来要动 ⇒ 变化数 0 判红;
+位姿一致性:逐位姿跑①③;「位姿间几何确有变化」以**顶点集合差**为准
+  (★ Lead 复核口径:bbox 会被包络内的运动掩盖 —— laser pose0 vs pose4 总 bbox 完全不变
+  但 CARTESIAN_POINT 只在 pose0 的有 571 个、只在 pose4 的有 575 个 ⇒ 几何确实变了;
+  bbox 口径必然误判「没动」)。正则扫 STEP 的 CARTESIAN_POINT,两两位姿比差集,
+  差集 > 0 ⇒ 确有变化。laser-engraver 位姿本来要动 ⇒ 零变化判红;
   telehand/lab/coffee 位姿本来不动 ⇒ 允许 0,**不判红**。
+  (名级修好后可加件级口径:逐成员 bbox 中心+累计旋转;当前名字丢了,退顶点级。)
 
 负向自证(--selftest):故意把一个成员的期望中心改掉 +50 mm ⇒ 检查必须报红
   ⇒ 证明这道检查有牙。
@@ -44,7 +48,8 @@ import sys
 ROOT = "/opt/simspace"
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 POS_TOL_MM = 1.0          # 名级:中心偏差容差
-MAX_HALF_MM = 800.0       # 包络级:件半尺寸工程上界(声明式;lab rack 半高 600 ⇒ 800 裕量)
+MAX_HALF_MM = 800.0       # 包络级:件半尺寸工程上界(声明式;lab rack 半高 600 ⇒ 800 裕量;
+                          # ★ 若将来某 app 的单件半尺寸 > 800 ⇒ 必须同步改这个常数)
 MOVE_TOL_MM = 0.01        # 位姿间"几何确有变化"的阈值
 
 # ---------------------------------------------------------------------------
@@ -168,9 +173,10 @@ def check_pose(app, step_path, tree_path):
     nameless = [n for n, _ in items if label_is_nameless(n)]
     if n_top == 1 and n_direct != len(members):
         reds.append(f"③ 结构级:顶层装配直接子节点 {n_direct} 个 != 树成员 {len(members)} 个"
-                    f"(实测样例口径:直接子节点含引用复合体,深度 1)")
-    if len(items) != len(members):
-        reds.append(f"③ 结构级:展开叶子 {len(items)} 个 != 树成员 {len(members)} 个")
+                    f"(直接子节点含引用复合体,深度 1)")
+    # ★ 展开叶子数只作参考信息,**不判红**:嵌套装配展开后叶子数与成员数本来就不同源
+    #   (lab 展开 615 vs 成员 15),判红会对嵌套装配永远假红。
+    notes.append(f"参考信息:展开叶子 {len(items)} 个(嵌套装配展开,不参与判定)")
     if nameless:
         reds.append(f"③ 结构级:无名标签 {len(nameless)} 个(如 {nameless[:3]} …)—— 零件名应可见")
 
@@ -263,14 +269,16 @@ def main():
                 lines.append(f"[{app}/{tag}] · {n}")
             app_reds += reds
             per_pose_stats.append((tag, stats))
-        changed, env_changed = measure_changes(motion, steps)
-        lines.append(f"[{app}] 位姿间几何确有变化:名级成员 {changed} 个 · 包络级"
-                     f"{'有变化' if env_changed else '无变化'}"
-                     f"{'(位姿本来要动,应 >0 / 有变化)' if app == 'laser-engraver' else '(位姿本来不动,允许 0)'}")
-        if app == "laser-engraver" and len(steps) >= 2 and changed == 0 and not env_changed:
-            app_reds.append("位姿一致性:laser-engraver 位姿间名级与包络级均无变化(位姿本来要动,应 >0)")
-        summary[app] = {"reds": len(app_reds), "poses": len(steps), "changed": changed,
-                        "envelope_changed": env_changed}
+        ch = measure_changes(motion, steps)
+        det = "; ".join(f"{t}:新点 {n}/{pts}" for t, n, pts in ch["vertex_detail"][:3])
+        lines.append(f"[{app}] 位姿间几何确有变化(顶点集合差):"
+                     f"{'有(累计新点 %d)%s' % (ch['vertex_new_total'], ' · ' + det if det else '') if ch['changed'] else '无'}"
+                     f" · 名级成员变化 {ch['named_changed']} 个"
+                     f"{'(位姿本来要动,应有变化)' if app == 'laser-engraver' else '(位姿本来不动,允许 0)'}")
+        if app == "laser-engraver" and len(steps) >= 2 and not ch["changed"]:
+            app_reds.append("位姿一致性:laser-engraver 位姿间顶点集合差为 0 且名级无变化"
+                            "(位姿本来要动,应 >0)")
+        summary[app] = {"reds": len(app_reds), "poses": len(steps), **{k: v for k, v in ch.items() if k != "vertex_detail"}}
         red_total += len(app_reds)
 
     # ---- 负向自证 ----
@@ -290,34 +298,73 @@ def main():
     return 0 if red_total == 0 else 1
 
 
+CART_PAT = re.compile(r"CARTESIAN_POINT\s*\(\s*''\s*,\s*\(([-0-9.eE+]+),([-0-9.eE+]+),([-0-9.eE+]+)\)\)")
+
+
+def read_cartesian_points(step_path):
+    """正则扫 STEP 的 CARTESIAN_POINT ⇒ 不可变点集(顶点级几何指纹;bbox 会被包络内运动掩盖)。"""
+    pts = set()
+    with open(step_path, "r", errors="replace") as f:
+        for line in f:
+            m = CART_PAT.search(line)
+            if m:
+                pts.add((round(float(m.group(1)), 6), round(float(m.group(2)), 6),
+                         round(float(m.group(3)), 6)))
+    return pts
+
+
 def measure_changes(motion_dir, steps):
-    """⇒ (named_changed, envelope_changed)。
-    named_changed:按名级匹配上的成员,实测中心跨位姿变化 > MOVE_TOL_MM 的个数;
-    envelope_changed:总 bbox 任一轴变化 > MOVE_TOL_MM(名字丢了也能测"动没动"的兜底口径)。"""
+    """⇒ dict(几何级口径)。
+    vertex_new_total:各后位姿相对首位姿的「只在后者的点数」之和;>0 ⇒ 确有几何变化
+      (旋转/平移都能抓到 —— 顶点集合差,bbox 口径的假阴性的反例见模块头注释);
+    named_changed:名级可比对成员的实测中心变化个数(名级修好前的值不可信,如实报 0)。"""
+    first_pts = None
     first_named = None
-    first_env = None
     named_changed = set()
-    envelope_changed = False
+    vertex_new_total = 0
+    vertex_detail = []
     for sp in steps:
+        pts = read_cartesian_points(sp)
         try:
-            _, _, items, total = load_xcaf(sp)
+            _, _, items, _ = load_xcaf(sp)
+            cur = {}
+            for n, b in items:
+                if n and not label_is_nameless(n):
+                    c = tuple(round((b[0][i] + b[1][i]) / 2.0, 3) for i in range(3))
+                    cur.setdefault(str(n).strip(), c)
         except Exception:
+            cur = {}
+        if first_pts is None:
+            first_pts, first_named = pts, cur
             continue
-        cur = {}
-        for n, b in items:
-            if n and not label_is_nameless(n):
-                c = tuple(round((b[0][i] + b[1][i]) / 2.0, 3) for i in range(3))
-                cur.setdefault(str(n).strip(), c)
-        if first_named is None:
-            first_named, first_env = cur, total
-            continue
+        new = len(pts - first_pts)
+        vertex_new_total += new
+        vertex_detail.append((os.path.basename(sp), new, len(pts)))
         for k, c in cur.items():
             if k in first_named and max(abs(c[i] - first_named[k][i]) for i in range(3)) > MOVE_TOL_MM:
                 named_changed.add(k)
-        if total and first_env:
-            if max(abs(total[k][i] - first_env[k][i]) for k in (0, 1) for i in range(3)) > MOVE_TOL_MM:
-                envelope_changed = True
-    return len(named_changed), envelope_changed
+    return {"named_changed": len(named_changed),
+            "vertex_new_total": vertex_new_total,
+            "vertex_detail": vertex_detail,
+            "changed": vertex_new_total > 0 or len(named_changed) > 0}
+
+
+def selftest_rotation_case():
+    """反例自证(几何级口径):构造「只有旋转、总 bbox 不变」的两份点集
+    (把点集绕 Z 轴转 90°:整组点落在关于原点对称的框上 ⇒ bbox 完全不变),
+    新口径(顶点集合差)必须判「有变化」,bbox 口径则看不出 ⇒ 证明新口径有牙。"""
+    import math
+    pts_a = {(x, y, 0.0) for x in (-100.0, 100.0) for y in (-50.0, 50.0)}
+    pts_a.add((3.0, 7.0, 0.0))          # 打破对称的点,旋转后必然移动
+    pts_b = {(round(x * math.cos(math.pi / 2) - y * math.sin(math.pi / 2), 6),
+              round(x * math.sin(math.pi / 2) + y * math.cos(math.pi / 2), 6), 0.0)
+             for x, y, _ in pts_a}
+    def bbox(ps):
+        return (min(p[0] for p in ps), max(p[0] for p in ps),
+                min(p[1] for p in ps), max(p[1] for p in ps))
+    bbox_same = bbox(pts_a) == bbox(pts_b)
+    diff = len(pts_b - pts_a)
+    return bbox_same and diff > 0, f"bbox 相同={bbox_same} · 顶点集合差={diff} 个"
 
 
 def selftest_run():
@@ -340,7 +387,11 @@ def selftest_run():
     target["placement"]["world_center_mm"] = [orig[0] + 50.0, orig[1], orig[2]]
     # 直接用内存里的 tree 跑同一套判定(不落盘、不改交付包)
     reds, _, _ = check_pose("laser-engraver", step, _tree_to_tmp(tree))
-    return len(reds) > 0
+    named_ok = len(reds) > 0
+    rot_ok, rot_detail = selftest_rotation_case()
+    print(f"[selftest] 反例(只有旋转、bbox 不变):{rot_detail} ⇒ "
+          f"{'几何级口径判「有变化」✓' if rot_ok else '几何级口径失效 ✗'}")
+    return named_ok and rot_ok
 
 
 def _tree_to_tmp(tree):

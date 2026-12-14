@@ -202,6 +202,23 @@ def main():
              "| `docs-design/tolerance-stackup.md` | **公差累积（stack-up）**：机器级蒙特卡洛与数据缺口 |",
              "| `artifacts/delivery/<app>/` | **交付形态**：信封只留**判据与出处**（311 KB），事件流/执行顺序/帧外置成列式存储 + 指针可解析（P-D）|",
              "| `tools-src/` | 生成与校验这套东西的全部工具（可复跑） |",
+             "| `dynamic-cad/<app>/` | **动态 CAD**：每台 `animation.glb`（能转视角·能播）+ `motion/pose_*.step`（CAD 互操作·逐姿态）+ `preview/frame_*.png`（看效果）|",
+             "", "## 动态 CAD 怎么打开（三个文件各管一件事，别混着比）", "",
+             "| 文件 | 是什么 | 用什么打开 | 能不能转视角 / 播动画 |",
+             "|---|---|---|---|",
+             "| `dynamic-cad/<app>/animation.glb` | glTF 关键帧动画：逐件 PBR 材质 + 颜色 + 细节子几何 | Blender / Windows 3D Viewer / 网页看图器 | ✅ 能自由轨道旋转；**只有 laser-engraver 是真在动**（5 关键帧 / 60 s） |",
+             "| `dynamic-cad/<app>/motion/pose_*.step` | 逐姿态装配 STEP（AP214 · 带 `COLOUR_RGB` 颜色 + 装配层级） | SolidWorks / Fusion 360 / FreeCAD / Rhino | ❌ CAD 软件不播动画（一个位姿一个文件）|",
+             "| `dynamic-cad/<app>/preview/frame_*.png` | 渲染器出的真实帧（程序化木纹/拉丝/冲孔/螺纹上屏） | 看图器 | — |",
+             "",
+             "★ **三条常见误解（2026-12-14 实测）**：",
+             "",
+             "1. **预览 PNG 不是从 CAD 文件渲染出来的** ⇒ 它是渲染器 `cprime_raster` **另跑一次内核**画的"
+             "（同空间 / 同视觉映射表 / 同确定性种子 ⇒ 可对齐，但**不是同一份信封**）⇒ **不能拿它判断 CAD 对不对**。",
+             "2. **`animation.glb` 也不是从 STEP 转出来的** ⇒ 它由 `pose_glb.py` 从**同一套网格 + 位姿表**独立生成"
+             "⇒ 几何与位姿同源，但**渲染路径不同**（GLB 带 PBR 与细节；STEP 只有几何 + 颜色）。",
+             "3. **四台里只有 laser-engraver 的几何在动** ⇒ lab-thermal 的「动」是**状态量**（热/流/力，逐帧在 `manifest.json` 的 state 表里）；"
+             "telehand 基线工况 20 步内 418 个量全不变；coffee 是**外部闭式算式**（无逐帧演化）"
+             "⇒ 每个包的 `manifest.json` 里 `motion.expected` + `motion.why` 都逐字写明了原因。",
              "", "## 怎么核验", "",
              "```bash",
              "cd " + EXP,

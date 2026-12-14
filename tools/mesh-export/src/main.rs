@@ -2168,6 +2168,13 @@ fn run() -> Result<i32, String> {
                     .unwrap_or(([0.55, 0.56, 0.58], false));
                 let color = cidx.0;
                 let center = part_center(part);
+                // ★ M8c 修复:装配 STEP 必须**世界烘焙**(约定见本文件尾部注释与
+                //   tools/validate/step_assembly.py 的「世界→局部」回退)。此前资产/兜底
+                //   分支写的是局部顶点 ⇒ 整机堆在原点(交付缺陷,用户实测)。
+                let (wc, _wr, _wa) = world_centers
+                    .get(&part.member_id)
+                    .cloned()
+                    .unwrap_or((mm.pose_mm, 0.0, "z".to_string()));
                 let is_csg = part.geometry_source.starts_with("csg");
                 let is_asset = part.geometry_source.starts_with("asset");
                 let _ = is_asset;
@@ -2247,6 +2254,12 @@ fn run() -> Result<i32, String> {
                     }
                 } else if is_asset {
                     let (mut v, mut f) = faceted_from(&part.mesh, center);
+                    // ★ 世界烘焙:资产网格是局部几何(中心=0)⇒ 平移到世界中心(与 CSG 分支同口径)
+                    for vtx in v.iter_mut() {
+                        vtx[0] += wc[0];
+                        vtx[1] += wc[1];
+                        vtx[2] += wc[2];
+                    }
                     // 退化三角形剔除(与 geo-kernel 同口径:面积≈0 或顶点重合)
                     let mut kept: Vec<Vec<usize>> = Vec::new();
                     let mut skipped = 0usize;
@@ -2305,10 +2318,12 @@ fn run() -> Result<i32, String> {
                         member_solids.push((part.member_id.clone(), v, f, true, boundary == 0 && nonmanifold == 0));
                     }
                 } else if mm.mapping == "cylinder" {
-                    let (v, f) = cyl_solid(center, mm.size_mm[0] / 2.0, mm.size_mm[2], 24);
+                    let wc_center = [center[0] + wc[0], center[1] + wc[1], center[2] + wc[2]];
+                    let (v, f) = cyl_solid(wc_center, mm.size_mm[0] / 2.0, mm.size_mm[2], 24);
                     member_solids.push((part.member_id.clone(), v, f, false, true));
                 } else {
-                    let (v, f) = box_solid(center, mm.size_mm);
+                    let wc_center = [center[0] + wc[0], center[1] + wc[1], center[2] + wc[2]];
+                    let (v, f) = box_solid(wc_center, mm.size_mm);
                     member_solids.push((part.member_id.clone(), v, f, false, true));
                 }
                 // 归类计数 + solids 元数据

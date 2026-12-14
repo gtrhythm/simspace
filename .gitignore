@@ -56,3 +56,9 @@ apps/*/manufacturing/assembly/exploded.step
 
 # ★ 构建中间目录(构建结束会自删,中断时会残留)⇒ 不进版本库
 apps/*/run/out/dynamic-cad/_work/
+
+# ★ 渲染器输出目录(以分辨率命名的 stray:某次调用把 --out 写成了分辨率)⇒ 不入库
+kernel-rs/120/
+kernel-rs/160x120/
+kernel-rs/240/
+kernel-rs/320x240/

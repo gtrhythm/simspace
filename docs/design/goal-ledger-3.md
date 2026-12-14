@@ -480,6 +480,37 @@
   ⇒ 台账 A-5 里写明了这一点；⇒ 下一步（若做）= 把三段的 (L,E,I) 变成空间里的**声明式公式**（`conf.formula`）
   ⇒ 那样它就与其它结论同源（**不用新增库条目、不改扩展 C ABI**）。
 
+### 3ah · 2026-12-14：**CAD 交付通道的装配 STEP 是错的** —— 整机零件堆在原点（用户报「打开 motion 里的 CAD 感觉不太对」）
+
+★ **怎么发现的**：用户打开 `dynamic-cad/<app>/motion/pose_*.step` 说"感觉不太对" ⇒ 我用 `cadquery-ocp`（OCCT）把交付包里的 STEP
+**逐件读出来量 bbox**，对交付包自带的 `tree_*.json` 里 `placement.world_center_mm`：
+
+| app | STEP 顶层子节点 | 树里成员 | 实测 |
+|---|---|---|---|
+| laser-engraver | **3** | 13 | `frame` bbox x[−160,160] y[−250,250] z[−140,140] mm = 各资产网格的**局部** bbox；期望世界中心 [160,160,0] |
+| telehand | **35** | 83 | `hand_finger_thumb` bbox x[−17,17]（局部）⇒ 期望 [−240,0,42.5] |
+| coffee-switch-actuator | **4** | 16 | 同病（`ble` bbox x[−9,9] ⇒ 期望 [35,140,45]） |
+
+★ **根因（定位到行）**：`tools/mesh-export/src/main.rs`
+- **CSG 分支**把叶子顶点加了世界中心：`all_v.push([vtx[0] + wc[0], …])`（≈2213 行）；
+- **资产分支**（`is_csg` 的 else，≈2300 行 `member_solids.push((part.member_id.clone(), v, f, true, …))`）**原样写局部顶点，没有 `+ wc`**
+  ⇒ 而激光 12/13 个成员是资产件 ⇒ **装配 STEP 从来没有世界位**；
+- 同文件 ≈2380 行的注释写明约定：「CAD 装配导出(OCCT step_assembly.py)用它把**世界烘焙的几何**回退成局部几何 + 层级 Location ⇒ 父动子随」
+  ⇒ `tools/validate/step_assembly.py` 按这个约定实现（`local_shape_of` 做 `R⁻¹∘T(−wc)`；`local_location` 做 `T(wc_x−wc_p)∘R_x∘R_p⁻¹`）
+  ⇒ ★ **输入若是局部几何，这两步正好抵消** ⇒ 逐姿态 STEP 里零件全回原点（旋转还残留 ⇒ 看着"动了一点但整体是散的"）。
+
+★ **为什么现有门禁没抓到**：`tools/validate/validate_external.py::check_step` 只查「OCCT 读得出 / 有 solid / 有颜色 / XCAF 子节点数 ≥ 成员数」
+⇒ ★ **位置对不对没人查** ⇒ 覆盖缺口。
+
+★ **分工**：**g2-cad** 修投影器（资产分支补 `+ wc` + 件名要进 CAD + 重跑四台 + OCCT 对账证据）；
+**p3-dxf** 写**独立**门禁 `tools/validate/check_step_assembly.py`（名级 / 包络级 / 结构级三档 + `--selftest` 负向自证 + 缺文件如实报跳过）。
+
+★ **顺带澄清两件用户会问的事**（实测）：
+- **预览 PNG 不是从 CAD 文件来的** ⇒ 它是渲染器 `cprime_raster` **另跑一次内核**画的（同空间/同映射表/同种子 ⇒ 可对齐但不是同一份信封）
+  ⇒ 程序化材质（木纹/拉丝/冲孔/螺纹）+ 光照 ⇒ 看着比 STEP "精细"；
+- **`animation.glb` 也不是从 STEP 来的** ⇒ 它由 `pose_glb.py` 从**同一套网格 + 位姿表**独立生成 ⇒ 实测节点平移在**米**口径下与期望世界中心一致
+  ⇒ ★ **GLB/预览是对的，STEP 错** ⇒ 用户看到的"不对"精确地落在 STEP 这一条链上。
+
 ## 4 · 续跑入口
 
 - 分层契约正文：[`layer-contract.md`](./layer-contract.md)（七层契约 · 今日机检守的边界 · 五条缝 · 每层代价 · 待拍板五条）
