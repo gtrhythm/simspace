@@ -169,6 +169,10 @@ run "库真源三方一致"            python3 tools/validate/check_library_trut
 run "库清单⇄空间读集对账 L-11"   python3 tools/validate/check_space_library_reads.py
 
 run "高速基线自洽"              bash tools/perf_gate.sh
+# ★ **M8c 交付门禁**:CAD 装配 STEP 的**位置/结构/命名/在动**四档判定
+#   (2026-12-14 用户实测「motion 里的 CAD 感觉不太对」⇒ 根因:资产分支没把世界中心烘进顶点
+#    ⇒ 整机堆在原点 ⇒ 已修;此门禁把这类缺陷钉住:无参扫四台 apps/<app>/run/out/dynamic-cad/motion)
+run "交付 STEP 位置/结构门禁 M8c" python3 tools/validate/check_pose_world.py
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
 if [[ $QUICK -eq 0 ]]; then
   run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py

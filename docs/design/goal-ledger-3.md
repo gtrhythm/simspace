@@ -505,11 +505,39 @@
 ★ **分工**：**g2-cad** 修投影器（资产分支补 `+ wc` + 件名要进 CAD + 重跑四台 + OCCT 对账证据）；
 **p3-dxf** 写**独立**门禁 `tools/validate/check_step_assembly.py`（名级 / 包络级 / 结构级三档 + `--selftest` 负向自证 + 缺文件如实报跳过）。
 
+★ **★ 修复结果（2026-12-14 15:5x，lead 独立复核）**：
+- **修法**：`tools/mesh-export/src/main.rs` 三条分支（资产 / cylinder 兜底 / box 兜底）统一先取 `wc = world_centers[member] ?? mm.pose_mm` 再烘焙（与 CSG 分支同口径）；
+  `tools/validate/step_assembly.py` 新增 **`flat` 模式**（顶层直接子 == 全部成员、每成员 Location = 复合世界位姿）供 pose 交付用；
+  **既有嵌套模式零改动**（m5 层级装配与「父动子随」仍在原路径）⇒ **两条产物两种读法**。
+- **lead 独立复核（不依赖门禁自证）**：OCCT 直读交付包 `dynamic-cad/laser-engraver/motion/pose_00000.step`
+  ⇒ **顶层直接子节点 13**（= 树成员数）· **逐成员 Location 平移 == 树里 `world_center_mm`（12/12，Δ=0.000；根成员 bench = (0,0,0)）**
+  ⇒ **STEP 文本里 13 个成员名可见**（`PRODUCT('axis_x'`…，共 37 个 PRODUCT）⇒ ★ **用户报的「motion 里的 CAD 不对」已修好**。
+- **两道新门禁**：`tools/validate/check_pose_world.py`（g2-cad：无参可跑 · E1 结构+命名 · E2 逐成员 Location ≤1mm · E3 按 `motion.expected` 分档 · `--selftest` 四例负向自证）
+  与 `tools/validate/check_step_assembly.py`（p3-dxf：名级/包络级/结构级三档 · `--selftest` 两例负向自证）
+  ⇒ ★ **两条都曾因「门禁自身口径没跟上扁平装配」而误报红**（无参崩溃 / 顶层 component 默认名 `=>[0:1:1:N]` / 总 bbox 算成单件盒）⇒ 已修（取名改 PRODUCT 文本 ∨ referred label、包络改逐子节点求并集、E2 改读 Location）⇒ **先审检查本身再改代码**的一条实例。
+
 ★ **顺带澄清两件用户会问的事**（实测）：
 - **预览 PNG 不是从 CAD 文件来的** ⇒ 它是渲染器 `cprime_raster` **另跑一次内核**画的（同空间/同映射表/同种子 ⇒ 可对齐但不是同一份信封）
   ⇒ 程序化材质（木纹/拉丝/冲孔/螺纹）+ 光照 ⇒ 看着比 STEP "精细"；
 - **`animation.glb` 也不是从 STEP 来的** ⇒ 它由 `pose_glb.py` 从**同一套网格 + 位姿表**独立生成 ⇒ 实测节点平移在**米**口径下与期望世界中心一致
   ⇒ ★ **GLB/预览是对的，STEP 错** ⇒ 用户看到的"不对"精确地落在 STEP 这一条链上。
+
+### 3ai · 2026-12-14：**渲染通道与 CAD 通道的「源头」对照** —— 几何同源，**摆件位置是两套公式**（用户问「CAD 导出是不是该参考渲染那边的逻辑」）
+
+| | 渲染侧（`cprime_raster`/`cprime_studio`） | CAD 侧（`mesh-export` → `step_assembly`） |
+|---|---|---|
+| 几何 | `apps/<app>/assets/meshes/*.mesh.json` | **同一份** ✔ |
+| 颜色/材质 | `catalog/visual-map.json`（color + materials + 纹理 + 环境贴图） | 同一张表的 color（**只有平涂色**） |
+| 摆件位置 | **成员世界位（空间挂接树）+ 件级 `offset`/`anchor`（visual-map）**（`renderkit/src/obs.rs:2166-2175`：`base = member.position`；`center = base + offset`；`anchor=base` 时 z 再加 `size.z/2`） | **成员世界位（同一棵挂接树）** + 资产网格局部原点 ⇒ ★ **此前漏了成员世界位 ⇒ 堆原点（§3ah 已修）** |
+| 粒度 | **视觉件**（laser 23 个） | **成员/资产网格**（laser 13 个） |
+| 帧 | 信封快照 / `--state` | 信封快照（位姿表） |
+
+★ **结论**：渲染之所以"对"，是因为它**两步都做了**；CAD 只做了一半 ⇒ ⇒ **用户直觉成立**，但落点**不是抄渲染代码**，而是三条：
+1. **位置真源只一份** = 空间的挂接树（成员世界位）⇒ 渲染已读、CAD 现已读 ⇒ 已对齐；
+2. **件级偏移是另一层**，两边**粒度与锚语义本就不同**（laser `frame`：渲染 5 个视觉件 vs CAD 1 个 `bed.mesh` 资产；`anchor=base` 的 z 半 size）⇒ ⇒ **这是「几何覆盖差」不是错位** ⇒ 对齐须靠 `catalog/part_members.json`（激光/咖啡都有）⇒ **不得混进位置结论**；
+3. **⇒ 下一步：跨通道对账机检** —— 渲染器已把每件 `offset` 写进 manifest（`parts[].offset` + `member_id`）⇒ 拿它当**第二实现**，逐件比「渲染件中心」vs「CAD STEP 实体中心」⇒ 分叉即红 ⇒ ⇒ "预览对、CAD 错"以后当场暴露，而不是等人打开 CAD 才发现。
+
+★ **诚实边界**：**对齐 ≠ 正确** —— visual-map 的布局也是手工维护的，它自己可能就错 ⇒ 真正权威是**挂接树 + 零件几何** ⇒ 方向上应是「挂接树 → visual-map 派生」，否则两份手工抄本迟早分叉，只是把分叉推迟。
 
 ## 4 · 续跑入口
 
