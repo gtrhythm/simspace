@@ -56,7 +56,7 @@ def main():
         with open(tree_path_out, "w", encoding="utf-8") as fh:
             json.dump(tree, fh, ensure_ascii=False, indent=1)
         step_out = os.path.join(out_dir, "pose_%05d.step" % k)
-        step_assembly.run(assembly, tree_path_out, step_out, quiet=True)
+        step_assembly.run(assembly, tree_path_out, step_out, quiet=True, flat=True)
         manifest.append({"pose_index": k, "step": pose.get("step"), "time_s": pose.get("time_s"),
                          "tree": os.path.basename(tree_path_out),
                          "step_file": os.path.basename(step_out),

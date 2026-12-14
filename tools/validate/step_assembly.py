@@ -87,7 +87,8 @@ def _rotate_vec(trsf, v):
     return [vn.X(), vn.Y(), vn.Z()]
 
 
-def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, quiet=False):
+def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, quiet=False,
+        flat=False):
     """explode_map: {member_id: (world_dir_mm[3], distance_mm)} —— M8b 爆炸图用(可选)。
     非空时每个成员的组件 Location 追加 L_x ∘ T(R_x⁻¹·dir·dist)(装配轴向外推)。"""
     explode_map = explode_map or {}
@@ -239,6 +240,86 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
     out_doc = TDocStd_Document(TCollection_ExtendedString("XmlXCAF"))
     st = XCAFDoc_DocumentTool.ShapeTool_s(out_doc.Main())
     ct = XCAFDoc_DocumentTool.ColorTool_s(out_doc.Main())
+    if flat:
+        # ★ M8c:动态 CAD 交付口径 —— **顶层直接子 == 全部成员**(扁平装配),
+        #   每成员 Location = 复合世界位姿 W_x = W_parent ∘ L_x(父动子随由位姿表驱动,
+        #   m5 层级装配(嵌套)仍走 flat=False 的既有路径 —— 两条产物、两种读法)。
+        world = {}
+        def world_trsf(mid):
+            if mid in world:
+                return world[mid]
+            p = pl.get(mid)
+            if not p:
+                world[mid] = gp_Trsf()
+                return world[mid]
+            wp = world_trsf(p["parent"])
+            world[mid] = wp.Multiplied(local_location(mid))
+            return world[mid]
+        b = BRep_Builder()
+        rootc = TopoDS_Compound()
+        b.MakeCompound(rootc)
+        for mid in node_shapes:
+            # ★ 扁平:每成员只放**自身**局部 solids(子件在顶层各有自己的组件 ⇒ 不重复几何)
+            own = BRep_Builder()
+            mc = TopoDS_Compound()
+            own.MakeCompound(mc)
+            p = pl.get(mid)
+            wc = p["world_center_mm"] if p else [0.0] * 3
+            rot = p.get("accumulated_rot_deg", 0.0) if p else 0.0
+            axis = p.get("joint_axis", "z") if p else "z"
+            inv = trsf_rotate(axis, -rot).Multiplied(trsf_translate([-wc[0], -wc[1], -wc[2]]))
+            names = sorted(n for n in solids if n == mid or n.startswith(f"{mid}_leaf"))
+            for n in names:
+                local = BRepBuilderAPI_Transform(solids[n], inv, True).Shape()
+                own.Add(mc, local)
+            b.Add(rootc, mc.Moved(TopLoc_Location(world_trsf(mid))))
+        root_label = st.AddShape(rootc, True)
+        set_name(root_label, root_member)
+        world_tr = {mid: world_trsf(mid) for mid in node_shapes}
+        cs = Sequence_TDF_Label()
+        st.GetComponents_s(root_label, cs)
+        used = set()
+        for i in range(1, cs.Length() + 1):
+            comp = cs.Value(i)
+            trsf = st.GetShape_s(comp).Location().Transformation()
+            match = None
+            for mid, wt in world_tr.items():
+                if mid in used:
+                    continue
+                if same_trsf(trsf, wt):
+                    match = mid
+                    break
+            if match is None:
+                continue
+            used.add(match)
+            ref = TDF_Label()
+            st.GetReferredShape_s(comp, ref)
+            target = ref if not ref.IsNull() else comp
+            set_name(target, match)
+            col = members.get(match, {}).get("color_rgb")
+            if col and len(col) == 3:
+                qc = Quantity_Color(col[0], col[1], col[2], Quantity_TOC_RGB)
+                ct.SetColor(st.GetShape_s(comp), qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
+                if not ref.IsNull():
+                    ct.SetColor(st.GetShape_s(ref), qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
+        # 扁平模式无子层可装饰;摘要按扁平口径
+        n_geo = sum(1 for mid in pl
+                    if any(n == mid or n.startswith(f"{mid}_leaf") for n in solids))
+        summary = {"members": len(members), "members_with_geometry": n_geo,
+                   "solids_source": len(solids), "root": root_member, "mode": "flat",
+                   "rot_nonzero_members": sum(1 for p in pl.values()
+                                              if p and abs(p.get("accumulated_rot_deg", 0.0)) > 1e-12)}
+        print(json.dumps(summary, ensure_ascii=False))
+        if uncovered_path:
+            with open(uncovered_path, "w", encoding="utf-8") as fh:
+                json.dump({"uncovered": uncovered}, fh, ensure_ascii=False, indent=2)
+        w = STEPCAFControl_Writer()
+        w.SetNameMode(True)
+        w.SetColorMode(True)
+        w.Transfer(out_doc, STEPControl_StepModelType.STEPControl_AsIs)
+        w.Write(step_out)
+        print(f"step_assembly:{step_out} · 扁平成员 {len(members)} · 带几何 {n_geo}")
+        return None
     root_label = st.AddShape(node_shapes[root_member], True)
     set_name(root_label, root_member)
 
