@@ -558,3 +558,19 @@
 | 6 | 四台对账结果:位置错 **0**;件集合差登记(tele 0 多件 · lab 0 · laser 4 · coffee 3);锚语义差 62 件 | `check_cross_channel.py` 四台输出(2026-12-14) |
 | 7 | ★ 诚实边界:本门禁证「两通道不打架」,不证「渲染 offset 对」(视觉层数据自证无效);真源裁决归工程 | 脚本 header 诚实边界段 |
 
+### §3ai-补-2 · M8d 复核与**门禁自身缺陷**修复(lead,2026-12-14)
+
+> 复核 g2-cad 的 M8d 后,**先审检查本身**:门禁首版在四台上报了「位置错」⇒ 查下来是**门禁自己的三个缺陷**,不是产物缺陷。逐条修完并补自证。
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 8 | **交付包必须带渲染清单**:`dynamic-cad/render/manifest.json` ⇒ 门禁才有**独立第二实现**(渲染器的真实输出)。无它 ⇒ 降级档 | `tools/package/build_dynamic_cad.py`(复制 render manifest 进包 + README 表 + `manifest.contents.render_manifest`);四台包 19:50 已重建;`check_cross_channel.py` `--render-manifest` 档 |
+| 9 | **缺陷①(假红)**:渲染清单的 `offset` **已折 anchor**,门禁又加了一次 `size/2` ⇒ 折半高算两遍。修法:期望差 = **声明 offset + 折半高**,折半高按渲染器的解析顺序取 | `check_cross_channel.py` `fold_mm()` + `compare_members()`;实测 laser 位置错 9→0 |
+| 10 | **缺陷②(假红)**:折半高一律取 visual-map 的 `size`,而 map 的 `size` **常为 null**(cal_target/workpiece/bracket_wrist…)=> 折半量=0 ⇒ 必假红。正确来源顺序:**map.size → `assets/meshes/<part_id>.mesh.json` 包围盒半高 → 成员 geometry_source 网格 → 都拿不到 = 不可判定 ⇒ 登记不判红**(不许拿兜底值硬比) | 同上 `fold_mm()` / `build_part_half_by_part()`;实测证据:cal_target 渲染 z 偏移 22.5mm = 声明 20 + 网格高 5/2;bracket_wrist 1.5mm = 网格高 3/2(自造件 `geometry_source=envelope(box)` ⇒ 只能按 part_id 找网格);coffee finger_30 15mm = 30/2 |
+| 11 | **缺陷③(自证力)**:B 档(visual-map 复算)的中心与期望差**同源** ⇒ 只证自洽、不证对 ⇒ 一律标「降级档」并**退出码 2** ⇒ 总闸不许被它哄绿 | `check_cross_channel.py` `main()` 末尾 `if not mode_a: return 2` |
+| 12 | 负向自证扩到 **7/7**:新增「模式A 好清单 ⇒ 绿」「**模式A 清单偏移被篡改 +50mm ⇒ 位置错被红**」「折半高不可判定 ⇒ 登记不判红」⇒ 测的是**总闸真正用的那条判据**(不是另一条路径) | `check_cross_channel.py --selftest`(exit 0) |
+| 13 | 四台对账(强档 A):位置错 **0**(可比成员 laser 9 · tele 83 · lab 15 · coffee 13),全绿 exit 0;件集合差/锚语义差仍**登记不判红** | `python3 tools/validate/check_cross_channel.py`(2026-12-14 20:4x) |
+| 14 | 第三道 CAD 门禁已接入总闸(两条 CAD 门禁口径不同 + 本条跨通道 ⇒ 互为交叉验证) | `tools/check_all.sh`「跨通道对账门禁 M8d」 |
+| 15 | **边界不变**:本门禁证「渲染偏移 == 声明 offset + 网格解析的折半高」且「两通道不打架」;**不证**「渲染那边对」——visual-map 布局仍是手工维护(方向应是「挂接树 → visual-map 派生」) | 本节 7 + `check_cross_channel.py` header |
+
+

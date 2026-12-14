@@ -1,0 +1,574 @@
+{
+  "format": "cprime-frames/1.1",
+  "assets": [],
+  "renderer": {
+    "name": "cprime",
+    "version": "1.0",
+    "seed": 0,
+    "note": "单线程 · 定点像素判定 · 先写者胜 · 逐字节可复现",
+    "track": "evidence",
+    "deterministic": "byte-reproducible",
+    "deterministic_claim": "同样的空间定义 + 视觉映射表 + 交接面 + 旋钮 ⇒ 逐字节相同(无时间、无随机、无并发顺序依赖)",
+    "mode": "deterministic",
+    "capabilities": {
+      "shading": [
+        "flat",
+        "lambert",
+        "pbr"
+      ],
+      "color_management": [
+        "none",
+        "srgb"
+      ],
+      "brdf_energy": [
+        "legacy",
+        "split"
+      ],
+      "aa": [
+        "none",
+        "ssaa2"
+      ],
+      "tone_mapping": [
+        "none",
+        "reinhard",
+        "aces"
+      ],
+      "shadows": true,
+      "ssao": true,
+      "detail_maps": true,
+      "geometry": [
+        "box",
+        "prism",
+        "cylinder",
+        "mesh"
+      ],
+      "asset_formats": [
+        "simspace-mesh/1.0",
+        "simspace-tex/1.0",
+        "simspace-env/1.0",
+        "radiance-hdr",
+        "gltf-2.0"
+      ],
+      "gi": false,
+      "displacement": false,
+      "post": []
+    }
+  },
+  "camera": {
+    "member_id": "camera",
+    "resolution_x_px": 1600,
+    "resolution_y_px": 1200,
+    "pixel_size_um": 2.2,
+    "lens_focal_len_m": 0.012,
+    "extrinsic": {
+      "eye": [
+        -4.4846795057351905,
+        15.526705642410398,
+        5.757787296158139
+      ],
+      "target": [
+        0.5273333333333333,
+        0.31166666666666665,
+        0.9519999999999998
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "provenance": {
+    "space_id": "lab-thermal",
+    "definition_hash": "fnv1a64:41dc972e7318662e",
+    "variant": "",
+    "overrides": [],
+    "parallelism_cost": "逐帧全局计算 ⇒ 并行度 = 1",
+    "occlusion": "z 缓冲(几何仍是盒近似);被完全遮挡的件该帧不可观测 ⇒ 进未覆盖槽",
+    "mask_index_convention": "掩码每像素 u16 = 装配件序号;0 = 背景;序号 = manifest.parts 数组下标 + 1;见 parts[].mask_id",
+    "parts_without_dynamics": [
+      "camera",
+      "chiller",
+      "dev_01_box",
+      "dev_02_box",
+      "dev_03_box",
+      "dev_04_box",
+      "exhaust_fan",
+      "fan",
+      "heater",
+      "power",
+      "rack",
+      "sensor_01_probe",
+      "sensor_02_probe",
+      "sensor_03_probe",
+      "sensor_04_probe"
+    ],
+    "state_source": "内核快照(snapshots 探针)· 跑 2 步 · 每步一帧 · 帧的 step/time 取自该步快照",
+    "pixel_scale_m": 0.0030661823126317453,
+    "resolution_override": "无(用 camera 成员的 resolution_x_px/resolution_y_px = 1600x1200)",
+    "parts_not_drawn": [
+      "sensor_01_probe",
+      "sensor_02_probe",
+      "sensor_03_probe"
+    ],
+    "declarations_consumed": [
+      "空间定义:15 个成员",
+      "几何属性:15 个成员的 geom_shape / geom_size_x / geom_size_y / geom_size_z",
+      "相机内参(成员 camera):resolution_x_px=1600 / resolution_y_px=1200 / pixel_size_um=2.2 / lens_focal_len=0.012",
+      "视觉映射表:15 条装配件条目;角色 motion/sensing/structure/target",
+      "装配件级覆盖:0 项",
+      "属性覆盖:0 项已应用(逐项见 overrides)",
+      "未画(own_part=false 而跳过):0 件",
+      "外部参数:相机外参(eye/target/up)由命令行或确定性自动取景给定"
+    ],
+    "geometry": "box",
+    "cylinder_size": "diameter",
+    "cylinder_size_convention": "成员级圆柱的 geom_size_x 解释为**diameter**(真源未声明 ⇒ 观测侧约定;换约定会改画面)",
+    "shading": "lambert",
+    "ambient": 0.25,
+    "light_dir": [
+      0.3980148760839957,
+      -0.5970223141259935,
+      0.6965260331469924
+    ],
+    "ssaa": 1,
+    "mask_rule": "nearest_depth"
+  },
+  "parts": [
+    {
+      "part_id": "camera",
+      "member_id": "camera",
+      "role": "sensing",
+      "color": [
+        0.15,
+        0.15,
+        0.17
+      ],
+      "size": [
+        0.04,
+        0.03,
+        0.02
+      ],
+      "offset": [
+        0.35,
+        0.85,
+        1.56
+      ],
+      "mask_id": 1,
+      "visible_pixels": 149,
+      "visible_pixels_by_frame": [
+        149,
+        149
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "chiller",
+      "member_id": "chiller_01",
+      "role": "motion",
+      "color": [
+        0.25,
+        0.42,
+        0.6
+      ],
+      "size": [
+        0.09,
+        0.09,
+        0.07
+      ],
+      "offset": [
+        0.95,
+        0.4,
+        0.935
+      ],
+      "mask_id": 2,
+      "visible_pixels": 1073,
+      "visible_pixels_by_frame": [
+        1073,
+        1073
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dev_01_box",
+      "member_id": "dev_01",
+      "role": "target",
+      "color": [
+        0.78,
+        0.36,
+        0.25
+      ],
+      "size": [
+        0.12,
+        0.1,
+        0.06
+      ],
+      "offset": [
+        0.45,
+        0.1,
+        0.93
+      ],
+      "mask_id": 3,
+      "visible_pixels": 1133,
+      "visible_pixels_by_frame": [
+        1133,
+        1133
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dev_02_box",
+      "member_id": "dev_02",
+      "role": "target",
+      "color": [
+        0.78,
+        0.36,
+        0.25
+      ],
+      "size": [
+        0.15,
+        0.15,
+        0.08
+      ],
+      "offset": [
+        0.7,
+        0.1,
+        0.9400000000000001
+      ],
+      "mask_id": 4,
+      "visible_pixels": 1240,
+      "visible_pixels_by_frame": [
+        1240,
+        1240
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dev_03_box",
+      "member_id": "dev_03",
+      "role": "target",
+      "color": [
+        0.78,
+        0.36,
+        0.25
+      ],
+      "size": [
+        0.16,
+        0.12,
+        0.09
+      ],
+      "offset": [
+        0.97,
+        0.1,
+        0.9450000000000001
+      ],
+      "mask_id": 5,
+      "visible_pixels": 2180,
+      "visible_pixels_by_frame": [
+        2180,
+        2180
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dev_04_box",
+      "member_id": "dev_04",
+      "role": "target",
+      "color": [
+        0.78,
+        0.36,
+        0.25
+      ],
+      "size": [
+        0.14,
+        0.14,
+        0.16
+      ],
+      "offset": [
+        0.2,
+        0.4,
+        0.98
+      ],
+      "mask_id": 6,
+      "visible_pixels": 3527,
+      "visible_pixels_by_frame": [
+        3527,
+        3527
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "exhaust_fan",
+      "member_id": "exhaust_fan_01",
+      "role": "motion",
+      "color": [
+        0.3,
+        0.35,
+        0.5
+      ],
+      "size": [
+        0.12,
+        0.12,
+        0.12
+      ],
+      "offset": [
+        0.6,
+        0.4,
+        0.96
+      ],
+      "mask_id": 7,
+      "visible_pixels": 2327,
+      "visible_pixels_by_frame": [
+        2327,
+        2327
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "fan",
+      "member_id": "fan_01",
+      "role": "motion",
+      "color": [
+        0.35,
+        0.4,
+        0.55
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "offset": [
+        0.45,
+        0.4,
+        0.9400000000000001
+      ],
+      "mask_id": 8,
+      "visible_pixels": 1032,
+      "visible_pixels_by_frame": [
+        1032,
+        1032
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "heater",
+      "member_id": "heater_01",
+      "role": "motion",
+      "color": [
+        0.72,
+        0.45,
+        0.15
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.06
+      ],
+      "offset": [
+        0.8,
+        0.4,
+        0.93
+      ],
+      "mask_id": 9,
+      "visible_pixels": 833,
+      "visible_pixels_by_frame": [
+        833,
+        833
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "power",
+      "member_id": "power_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.58,
+        0.6
+      ],
+      "size": [
+        0.2,
+        0.15,
+        0.3
+      ],
+      "offset": [
+        0.12,
+        0.075,
+        1.05
+      ],
+      "mask_id": 10,
+      "visible_pixels": 7664,
+      "visible_pixels_by_frame": [
+        7664,
+        7664
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "rack",
+      "member_id": "rack_01",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        1.2,
+        0.6,
+        0.9
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.45
+      ],
+      "mask_id": 11,
+      "visible_pixels": 130717,
+      "visible_pixels_by_frame": [
+        130717,
+        130717
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "sensor_01_probe",
+      "member_id": "sensor_01",
+      "role": "sensing",
+      "color": [
+        0.25,
+        0.55,
+        0.35
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.03
+      ],
+      "offset": [
+        0.45,
+        0.3,
+        0.915
+      ],
+      "mask_id": 12,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "sensor_02_probe",
+      "member_id": "sensor_02",
+      "role": "sensing",
+      "color": [
+        0.25,
+        0.55,
+        0.35
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.03
+      ],
+      "offset": [
+        0.7,
+        0.3,
+        0.915
+      ],
+      "mask_id": 13,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "sensor_03_probe",
+      "member_id": "sensor_03",
+      "role": "sensing",
+      "color": [
+        0.25,
+        0.55,
+        0.35
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.03
+      ],
+      "offset": [
+        0.97,
+        0.3,
+        0.915
+      ],
+      "mask_id": 14,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "sensor_04_probe",
+      "member_id": "sensor_04",
+      "role": "sensing",
+      "color": [
+        0.25,
+        0.55,
+        0.35
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.03
+      ],
+      "offset": [
+        0.2,
+        0.55,
+        0.915
+      ],
+      "mask_id": 15,
+      "visible_pixels": 87,
+      "visible_pixels_by_frame": [
+        87,
+        87
+      ],
+      "dynamics": []
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": 0,
+      "step": 1,
+      "timestamp": 0.1,
+      "camera_id": "camera",
+      "width": 1600,
+      "height": 1200,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00000.rgb",
+      "mask_file": "raw/frame_00000.mask",
+      "mask_format": "u16_part_index"
+    },
+    {
+      "frame_id": 1,
+      "step": 2,
+      "timestamp": 0.2,
+      "camera_id": "camera",
+      "width": 1600,
+      "height": 1200,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00001.rgb",
+      "mask_file": "raw/frame_00001.mask",
+      "mask_format": "u16_part_index"
+    }
+  ]
+}

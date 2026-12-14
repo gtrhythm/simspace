@@ -5,6 +5,7 @@
   "animation_glb": "animation.glb",
   "motion_dir": "motion/",
   "preview_dir": "preview/",
+  "render_manifest": "render/manifest.json",
   "poses": 2,
   "preview_frames": [
    "frame_00000.png",
@@ -506,11 +507,11 @@
   },
   "envelope": {
    "path": "apps/lab-thermal/run/out/A-baseline.blade_load_ok.envelope.json",
-   "sha256": "sha256:22e8ec93a6e13a38d6b7e08f6e49ae276f5942be7683e4c738048ad98aae1ef4"
+   "sha256": "sha256:c445a9043d5cf95015925a38581c74a713f152d768ec2b061164181e4b23eb94"
   },
   "envelope_used_for_poses": {
    "path": "/simspace-root/projects/simspace/apps/lab-thermal/run/out/dynamic-cad/_work/snapshot.envelope.json",
-   "sha256": "sha256:449aa2542b72f9cac83e2681afc1b472cdf4bf9dffed7d159eb498e1022208bc"
+   "sha256": "sha256:365451920548917e1beff1592d07fb0348aaa396f41140d79d4cb035e59f3bbf"
   },
   "renderer_definition_hash": "fnv1a64:41dc972e7318662e",
   "renderer_seed": 0,

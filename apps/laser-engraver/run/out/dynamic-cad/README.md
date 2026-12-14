@@ -10,6 +10,7 @@
 | `motion/pose_*.step` | **多姿态 STEP**：每帧一份装配（带颜色） | CAD 里逐帧看运动 |
 | `motion/motion-manifest.json` | 帧 ⇄ 时间 ⇄ 位姿对照表 | 核对"动画里的位姿 == 仿真帧里的位姿" |
 | `preview/frame_*.png` | **渲染器出的真实帧**（程序化材质上屏：木纹/拉丝/冲孔/螺纹） | 直接看 |
+| `render/manifest.json` | **渲染器自己的输出清单**（逐件 `offset`/`anchor`/`size` + 相机 + 帧表） | 跨通道对账：拿它当**第二实现**核 CAD 的位置 |
 | `manifest.json` | **出处**：空间/映射表/信封的 sha256、工具清单、各类计数 | 核对这份东西是从哪来的 |
 
 ## 怎么重新生成

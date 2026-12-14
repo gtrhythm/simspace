@@ -176,6 +176,11 @@ run "交付 STEP 位置/结构门禁 M8c" python3 tools/validate/check_pose_worl
 # ★ 同一条缺陷的**独立第二实现**（另一套取值口径：PRODUCT 名集 ∨ referred label + 逐叶子 bbox 并集）
 #   ⇒ 两道门禁口径不同、互为交叉验证（一条改坏不会同时骗过两条）
 run "装配 STEP 三档门禁(独立实现)" python3 tools/validate/check_step_assembly.py
+# ★ **M8d 跨通道门禁**:渲染通道 ⇄ CAD 通道**成员级**对账(第三道 CAD 门禁)
+#   第二实现 = **渲染器自己的输出**(交付包里的 render/manifest.json,件中心偏移已折 anchor)
+#   ⇒ 与 CAD 的 Location/声明 offset/资产网格半高三方对照 ⇒ 位置错 = 红
+#   ⇒ 降级档(没有渲染清单)只证自洽 ⇒ 退出码 2 ⇒ 不许被它哄绿
+run "跨通道对账门禁 M8d" python3 tools/validate/check_cross_channel.py
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
 if [[ $QUICK -eq 0 ]]; then
   run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py

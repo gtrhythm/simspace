@@ -243,6 +243,15 @@ def main():
         cmd += ["--up", args.up]
     run(cmd)
     rman = json.load(open(os.path.join(render_dir, "manifest.json"), encoding="utf-8"))
+    # ★ M8d:**把渲染器自己的 manifest 放进交付包** ⇒ 跨通道对账门禁可以直接拿
+    #   **渲染器的真实输出**(parts[].offset/anchor 折算后的件中心偏移)当第二实现,
+    #   而不是从 visual-map 复刻渲染公式(复刻 = 可能复刻同一个误解 ⇒ 自证力弱)。
+    #   诚实边界:渲染 manifest 是**视觉层**数据 ⇒ 它自己可能就错 ⇒ 这道门禁只保证
+    #   「两通道不打架」,不保证「渲染那边对」。
+    render_sub = os.path.join(out, "render")
+    os.makedirs(render_sub, exist_ok=True)
+    render_manifest_path = os.path.join(render_sub, "manifest.json")
+    shutil.copyfile(os.path.join(render_dir, "manifest.json"), render_manifest_path)
     cam = (rman.get("camera") or {})
     res = (cam.get("resolution_x_px", 1600), cam.get("resolution_y_px", 1200))
     pngs = []
@@ -307,6 +316,7 @@ def main():
             "animation_glb": os.path.relpath(glb_path, out),
             "motion_dir": "motion/",
             "preview_dir": "preview/",
+            "render_manifest": "render/manifest.json",
             "poses": len(motion_man.get("poses") or []),
             "preview_frames": pngs,
         },
@@ -390,6 +400,7 @@ def main():
 | `motion/pose_*.step` | **多姿态 STEP**：每帧一份装配（带颜色） | CAD 里逐帧看运动 |
 | `motion/motion-manifest.json` | 帧 ⇄ 时间 ⇄ 位姿对照表 | 核对"动画里的位姿 == 仿真帧里的位姿" |
 | `preview/frame_*.png` | **渲染器出的真实帧**（程序化材质上屏：木纹/拉丝/冲孔/螺纹） | 直接看 |
+| `render/manifest.json` | **渲染器自己的输出清单**（逐件 `offset`/`anchor`/`size` + 相机 + 帧表） | 跨通道对账：拿它当**第二实现**核 CAD 的位置 |
 | `manifest.json` | **出处**：空间/映射表/信封的 sha256、工具清单、各类计数 | 核对这份东西是从哪来的 |
 
 ## 怎么重新生成

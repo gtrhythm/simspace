@@ -1,0 +1,2483 @@
+{
+  "format": "cprime-frames/1.1",
+  "assets": [],
+  "renderer": {
+    "name": "cprime",
+    "version": "1.0",
+    "seed": 0,
+    "note": "单线程 · 定点像素判定 · 先写者胜 · 逐字节可复现",
+    "track": "evidence",
+    "deterministic": "byte-reproducible",
+    "deterministic_claim": "同样的空间定义 + 视觉映射表 + 交接面 + 旋钮 ⇒ 逐字节相同(无时间、无随机、无并发顺序依赖)",
+    "mode": "deterministic",
+    "capabilities": {
+      "shading": [
+        "flat",
+        "lambert",
+        "pbr"
+      ],
+      "color_management": [
+        "none",
+        "srgb"
+      ],
+      "brdf_energy": [
+        "legacy",
+        "split"
+      ],
+      "aa": [
+        "none",
+        "ssaa2"
+      ],
+      "tone_mapping": [
+        "none",
+        "reinhard",
+        "aces"
+      ],
+      "shadows": true,
+      "ssao": true,
+      "detail_maps": true,
+      "geometry": [
+        "box",
+        "prism",
+        "cylinder",
+        "mesh"
+      ],
+      "asset_formats": [
+        "simspace-mesh/1.0",
+        "simspace-tex/1.0",
+        "simspace-env/1.0",
+        "radiance-hdr",
+        "gltf-2.0"
+      ],
+      "gi": false,
+      "displacement": false,
+      "post": []
+    }
+  },
+  "camera": {
+    "member_id": "camera",
+    "resolution_x_px": 1280,
+    "resolution_y_px": 720,
+    "pixel_size_um": 2.2,
+    "lens_focal_len_m": 0.003,
+    "extrinsic": {
+      "eye": [
+        2.1887647329387048,
+        3.533524087656595,
+        1.212949919989234
+      ],
+      "target": [
+        0.07403846153846157,
+        0.28179487179487195,
+        0.04928205128205124
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "provenance": {
+    "space_id": "telehand",
+    "definition_hash": "fnv1a64:d23185210f1d1b00",
+    "variant": "",
+    "overrides": [],
+    "parallelism_cost": "逐帧全局计算 ⇒ 并行度 = 1",
+    "occlusion": "z 缓冲(几何仍是盒近似);被完全遮挡的件该帧不可观测 ⇒ 进未覆盖槽",
+    "mask_index_convention": "掩码每像素 u16 = 装配件序号;0 = 背景;序号 = manifest.parts 数组下标 + 1;见 parts[].mask_id",
+    "parts_without_dynamics": [
+      "arm_guide_1",
+      "arm_guide_2",
+      "arm_guide_3",
+      "arm_guide_4",
+      "arm_guide_5",
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4",
+      "arm_tensioner_1",
+      "arm_tensioner_2",
+      "arm_tensioner_3",
+      "arm_tensioner_4",
+      "arm_tensioner_5",
+      "arm_tube_1",
+      "arm_tube_2",
+      "arm_tube_3",
+      "arm_tube_4",
+      "arm_tube_5",
+      "assist_motor_body",
+      "assist_spring_coil",
+      "camera_body",
+      "camera_palm_body",
+      "camera_wrist_body",
+      "clutch_housing",
+      "encoder_index",
+      "encoder_middle",
+      "encoder_pinky",
+      "encoder_ring",
+      "encoder_thumb",
+      "glove_pulley_index",
+      "glove_pulley_middle",
+      "glove_pulley_pinky",
+      "glove_pulley_ring",
+      "glove_pulley_thumb",
+      "glove_shell_index",
+      "glove_shell_middle",
+      "glove_shell_pinky",
+      "glove_shell_ring",
+      "glove_shell_thumb",
+      "made-assist-plate",
+      "made-master-backplate",
+      "made-master-palm-plate",
+      "made-motor-plate",
+      "made-remote-backplate",
+      "made-remote-palm-plate",
+      "made-wrist-bracket",
+      "object_block",
+      "pad_index",
+      "pad_middle",
+      "pad_pinky",
+      "pad_ring",
+      "pad_thumb",
+      "remote_finger_index",
+      "remote_finger_middle",
+      "remote_finger_pinky",
+      "remote_finger_ring",
+      "remote_finger_thumb",
+      "remote_link_index",
+      "remote_link_middle",
+      "remote_link_pinky",
+      "remote_link_ring",
+      "remote_link_thumb",
+      "remote_motor_index",
+      "remote_motor_middle",
+      "remote_motor_pinky",
+      "remote_motor_ring",
+      "remote_motor_thumb",
+      "remote_spool_index",
+      "remote_spool_middle",
+      "remote_spool_pinky",
+      "remote_spool_ring",
+      "remote_spool_thumb",
+      "shaft_drum_index",
+      "shaft_drum_middle",
+      "shaft_drum_pinky",
+      "shaft_drum_ring",
+      "shaft_drum_thumb",
+      "tendon_sheath_index",
+      "tendon_sheath_middle",
+      "tendon_sheath_pinky",
+      "tendon_sheath_ring",
+      "tendon_sheath_thumb"
+    ],
+    "state_source": "内核快照(snapshots 探针)· 跑 2 步 · 每步一帧 · 帧的 step/time 取自该步快照",
+    "pixel_scale_m": 0.0029697675880580076,
+    "resolution_override": "无(用 camera 成员的 resolution_x_px/resolution_y_px = 1280x720)",
+    "parts_not_drawn": [
+      "encoder_index",
+      "encoder_middle",
+      "encoder_pinky",
+      "encoder_ring",
+      "encoder_thumb",
+      "made-motor-plate",
+      "made-remote-backplate",
+      "made-wrist-bracket"
+    ],
+    "declarations_consumed": [
+      "空间定义:84 个成员",
+      "几何属性:84 个成员的 geom_shape / geom_size_x / geom_size_y / geom_size_z",
+      "相机内参(成员 camera):resolution_x_px=1280 / resolution_y_px=720 / pixel_size_um=2.2 / lens_focal_len=0.003",
+      "视觉映射表:83 条装配件条目;角色 decorative/motion/sensing/structure/target",
+      "装配件级覆盖:0 项",
+      "属性覆盖:0 项已应用(逐项见 overrides)",
+      "未画(own_part=false 而跳过):7 件",
+      "外部参数:相机外参(eye/target/up)由命令行或确定性自动取景给定"
+    ],
+    "geometry": "box",
+    "cylinder_size": "diameter",
+    "cylinder_size_convention": "成员级圆柱的 geom_size_x 解释为**diameter**(真源未声明 ⇒ 观测侧约定;换约定会改画面)",
+    "shading": "lambert",
+    "ambient": 0.25,
+    "light_dir": [
+      0.3980148760839957,
+      -0.5970223141259935,
+      0.6965260331469924
+    ],
+    "ssaa": 1,
+    "mask_rule": "nearest_depth"
+  },
+  "parts": [
+    {
+      "part_id": "arm_guide_1",
+      "member_id": "arm_guide_1",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.044
+      ],
+      "offset": [
+        0.1,
+        0.15,
+        0.125
+      ],
+      "mask_id": 1,
+      "visible_pixels": 241,
+      "visible_pixels_by_frame": [
+        241,
+        241
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_guide_2",
+      "member_id": "arm_guide_2",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.044
+      ],
+      "offset": [
+        0.30000000000000004,
+        0.15,
+        0.125
+      ],
+      "mask_id": 2,
+      "visible_pixels": 247,
+      "visible_pixels_by_frame": [
+        247,
+        247
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_guide_3",
+      "member_id": "arm_guide_3",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.044
+      ],
+      "offset": [
+        0.5,
+        0.15,
+        0.125
+      ],
+      "mask_id": 3,
+      "visible_pixels": 260,
+      "visible_pixels_by_frame": [
+        260,
+        260
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_guide_4",
+      "member_id": "arm_guide_4",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.044
+      ],
+      "offset": [
+        0.7000000000000001,
+        0.15,
+        0.125
+      ],
+      "mask_id": 4,
+      "visible_pixels": 272,
+      "visible_pixels_by_frame": [
+        272,
+        272
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_guide_5",
+      "member_id": "arm_guide_5",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.044
+      ],
+      "offset": [
+        0.9,
+        0.15,
+        0.125
+      ],
+      "mask_id": 5,
+      "visible_pixels": 285,
+      "visible_pixels_by_frame": [
+        285,
+        285
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_joint_1",
+      "member_id": "arm_joint_1",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.043,
+        0.034,
+        0.034
+      ],
+      "offset": [
+        0.2,
+        0.15,
+        0.1
+      ],
+      "mask_id": 6,
+      "visible_pixels": 196,
+      "visible_pixels_by_frame": [
+        196,
+        196
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_joint_2",
+      "member_id": "arm_joint_2",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.043,
+        0.034,
+        0.034
+      ],
+      "offset": [
+        0.4,
+        0.15,
+        0.1
+      ],
+      "mask_id": 7,
+      "visible_pixels": 211,
+      "visible_pixels_by_frame": [
+        211,
+        211
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_joint_3",
+      "member_id": "arm_joint_3",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.043,
+        0.034,
+        0.034
+      ],
+      "offset": [
+        0.6000000000000001,
+        0.15,
+        0.1
+      ],
+      "mask_id": 8,
+      "visible_pixels": 225,
+      "visible_pixels_by_frame": [
+        225,
+        225
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_joint_4",
+      "member_id": "arm_joint_4",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.043,
+        0.034,
+        0.034
+      ],
+      "offset": [
+        0.8,
+        0.15,
+        0.1
+      ],
+      "mask_id": 9,
+      "visible_pixels": 248,
+      "visible_pixels_by_frame": [
+        248,
+        248
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tensioner_1",
+      "member_id": "arm_tensioner_1",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.022,
+        0.022
+      ],
+      "offset": [
+        0.1,
+        0.185,
+        0.1
+      ],
+      "mask_id": 10,
+      "visible_pixels": 124,
+      "visible_pixels_by_frame": [
+        124,
+        124
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tensioner_2",
+      "member_id": "arm_tensioner_2",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.022,
+        0.022
+      ],
+      "offset": [
+        0.30000000000000004,
+        0.185,
+        0.1
+      ],
+      "mask_id": 11,
+      "visible_pixels": 127,
+      "visible_pixels_by_frame": [
+        127,
+        127
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tensioner_3",
+      "member_id": "arm_tensioner_3",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.022,
+        0.022
+      ],
+      "offset": [
+        0.5,
+        0.185,
+        0.1
+      ],
+      "mask_id": 12,
+      "visible_pixels": 137,
+      "visible_pixels_by_frame": [
+        137,
+        137
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tensioner_4",
+      "member_id": "arm_tensioner_4",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.022,
+        0.022
+      ],
+      "offset": [
+        0.7000000000000001,
+        0.185,
+        0.1
+      ],
+      "mask_id": 13,
+      "visible_pixels": 143,
+      "visible_pixels_by_frame": [
+        143,
+        143
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tensioner_5",
+      "member_id": "arm_tensioner_5",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.036,
+        0.022,
+        0.022
+      ],
+      "offset": [
+        0.9,
+        0.185,
+        0.1
+      ],
+      "mask_id": 14,
+      "visible_pixels": 154,
+      "visible_pixels_by_frame": [
+        154,
+        154
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tube_1",
+      "member_id": "arm_seg_1",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.18000000000000002,
+        0.025,
+        0.025
+      ],
+      "offset": [
+        0.1,
+        0.15,
+        0.1
+      ],
+      "mask_id": 15,
+      "visible_pixels": 353,
+      "visible_pixels_by_frame": [
+        353,
+        353
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tube_2",
+      "member_id": "arm_seg_2",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.18000000000000002,
+        0.025,
+        0.025
+      ],
+      "offset": [
+        0.30000000000000004,
+        0.15,
+        0.1
+      ],
+      "mask_id": 16,
+      "visible_pixels": 349,
+      "visible_pixels_by_frame": [
+        349,
+        349
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tube_3",
+      "member_id": "arm_seg_3",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.18000000000000002,
+        0.025,
+        0.025
+      ],
+      "offset": [
+        0.5,
+        0.15,
+        0.1
+      ],
+      "mask_id": 17,
+      "visible_pixels": 373,
+      "visible_pixels_by_frame": [
+        373,
+        373
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tube_4",
+      "member_id": "arm_seg_4",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.18000000000000002,
+        0.025,
+        0.025
+      ],
+      "offset": [
+        0.7000000000000001,
+        0.15,
+        0.1
+      ],
+      "mask_id": 18,
+      "visible_pixels": 417,
+      "visible_pixels_by_frame": [
+        417,
+        417
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "arm_tube_5",
+      "member_id": "arm_seg_5",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.18000000000000002,
+        0.025,
+        0.025
+      ],
+      "offset": [
+        0.9,
+        0.15,
+        0.1
+      ],
+      "mask_id": 19,
+      "visible_pixels": 548,
+      "visible_pixels_by_frame": [
+        548,
+        548
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "assist_motor_body",
+      "member_id": "assist_motor",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.092,
+        0.046,
+        0.034
+      ],
+      "offset": [
+        0.02,
+        0.32,
+        0.05
+      ],
+      "mask_id": 20,
+      "visible_pixels": 510,
+      "visible_pixels_by_frame": [
+        510,
+        510
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "assist_spring_coil",
+      "member_id": "assist_spring",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.04
+      ],
+      "offset": [
+        -0.04,
+        0.32,
+        0.05
+      ],
+      "mask_id": 21,
+      "visible_pixels": 114,
+      "visible_pixels_by_frame": [
+        114,
+        114
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "camera_body",
+      "member_id": "camera",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.045,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        0.32,
+        0.66,
+        0.1
+      ],
+      "mask_id": 22,
+      "visible_pixels": 176,
+      "visible_pixels_by_frame": [
+        176,
+        176
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "camera_palm_body",
+      "member_id": "camera_palm",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.036,
+        0.036,
+        0.011
+      ],
+      "offset": [
+        0.1,
+        0.7,
+        0.0115
+      ],
+      "mask_id": 23,
+      "visible_pixels": 129,
+      "visible_pixels_by_frame": [
+        129,
+        129
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "camera_wrist_body",
+      "member_id": "camera_wrist",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.046,
+        0.031,
+        0.031
+      ],
+      "offset": [
+        0.25,
+        0.66,
+        0.1
+      ],
+      "mask_id": 24,
+      "visible_pixels": 291,
+      "visible_pixels_by_frame": [
+        291,
+        291
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "clutch_housing",
+      "member_id": "clutch",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.04,
+        0.04
+      ],
+      "offset": [
+        -0.1,
+        0.32,
+        0.05
+      ],
+      "mask_id": 25,
+      "visible_pixels": 322,
+      "visible_pixels_by_frame": [
+        322,
+        322
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "encoder_index",
+      "member_id": "encoder_index",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.022,
+        0.018,
+        0.01
+      ],
+      "offset": [
+        -0.16999999999999998,
+        -0.105,
+        0.005
+      ],
+      "mask_id": 26,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "encoder_middle",
+      "member_id": "encoder_middle",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.022,
+        0.018,
+        0.01
+      ],
+      "offset": [
+        -0.09999999999999998,
+        -0.105,
+        0.005
+      ],
+      "mask_id": 27,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "encoder_pinky",
+      "member_id": "encoder_pinky",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.022,
+        0.018,
+        0.01
+      ],
+      "offset": [
+        0.040000000000000036,
+        -0.105,
+        0.005
+      ],
+      "mask_id": 28,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "encoder_ring",
+      "member_id": "encoder_ring",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.022,
+        0.018,
+        0.01
+      ],
+      "offset": [
+        -0.02999999999999997,
+        -0.105,
+        0.005
+      ],
+      "mask_id": 29,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "encoder_thumb",
+      "member_id": "encoder_thumb",
+      "role": "sensing",
+      "color": [
+        0.16,
+        0.45,
+        0.75
+      ],
+      "size": [
+        0.022,
+        0.018,
+        0.01
+      ],
+      "offset": [
+        -0.24,
+        -0.105,
+        0.005
+      ],
+      "mask_id": 30,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_pulley_index",
+      "member_id": "glove_link_index",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        -0.12499999999999999,
+        0.0,
+        0.01
+      ],
+      "mask_id": 31,
+      "visible_pixels": 8,
+      "visible_pixels_by_frame": [
+        8,
+        8
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_pulley_middle",
+      "member_id": "glove_link_middle",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        -0.05499999999999998,
+        0.0,
+        0.01
+      ],
+      "mask_id": 32,
+      "visible_pixels": 8,
+      "visible_pixels_by_frame": [
+        8,
+        8
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_pulley_pinky",
+      "member_id": "glove_link_pinky",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        0.08500000000000003,
+        0.0,
+        0.01
+      ],
+      "mask_id": 33,
+      "visible_pixels": 67,
+      "visible_pixels_by_frame": [
+        67,
+        67
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_pulley_ring",
+      "member_id": "glove_link_ring",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        0.015000000000000027,
+        0.0,
+        0.01
+      ],
+      "mask_id": 34,
+      "visible_pixels": 8,
+      "visible_pixels_by_frame": [
+        8,
+        8
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_pulley_thumb",
+      "member_id": "glove_link_thumb",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.02,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        -0.195,
+        0.0,
+        0.01
+      ],
+      "mask_id": 35,
+      "visible_pixels": 16,
+      "visible_pixels_by_frame": [
+        16,
+        16
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_shell_index",
+      "member_id": "hand_finger_index",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.085
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.0,
+        0.0425
+      ],
+      "mask_id": 36,
+      "visible_pixels": 381,
+      "visible_pixels_by_frame": [
+        381,
+        381
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_shell_middle",
+      "member_id": "hand_finger_middle",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.085
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.0,
+        0.0425
+      ],
+      "mask_id": 37,
+      "visible_pixels": 326,
+      "visible_pixels_by_frame": [
+        326,
+        326
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_shell_pinky",
+      "member_id": "hand_finger_pinky",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.085
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.0,
+        0.0425
+      ],
+      "mask_id": 38,
+      "visible_pixels": 162,
+      "visible_pixels_by_frame": [
+        162,
+        162
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_shell_ring",
+      "member_id": "hand_finger_ring",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.085
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.0,
+        0.0425
+      ],
+      "mask_id": 39,
+      "visible_pixels": 133,
+      "visible_pixels_by_frame": [
+        133,
+        133
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "glove_shell_thumb",
+      "member_id": "hand_finger_thumb",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.032,
+        0.032,
+        0.085
+      ],
+      "offset": [
+        -0.24,
+        0.0,
+        0.0425
+      ],
+      "mask_id": 40,
+      "visible_pixels": 378,
+      "visible_pixels_by_frame": [
+        378,
+        378
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-assist-plate",
+      "member_id": "plate_assist",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.6,
+        0.55
+      ],
+      "size": [
+        0.034,
+        0.118,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "mask_id": 41,
+      "visible_pixels": 13,
+      "visible_pixels_by_frame": [
+        13,
+        13
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-master-backplate",
+      "member_id": "plate_master_back",
+      "role": "structure",
+      "color": [
+        0.5,
+        0.55,
+        0.62
+      ],
+      "size": [
+        0.132,
+        0.092,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "mask_id": 42,
+      "visible_pixels": 8,
+      "visible_pixels_by_frame": [
+        8,
+        8
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-master-palm-plate",
+      "member_id": "plate_master_palm",
+      "role": "structure",
+      "color": [
+        0.6,
+        0.58,
+        0.52
+      ],
+      "size": [
+        0.132,
+        0.104,
+        0.01
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "mask_id": 43,
+      "visible_pixels": 78,
+      "visible_pixels_by_frame": [
+        78,
+        78
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-motor-plate",
+      "member_id": "plate_motor",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.57,
+        0.6
+      ],
+      "size": [
+        0.092,
+        0.034,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "mask_id": 44,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-remote-backplate",
+      "member_id": "plate_remote_back",
+      "role": "structure",
+      "color": [
+        0.62,
+        0.6,
+        0.55
+      ],
+      "size": [
+        0.108,
+        0.066,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "mask_id": 45,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-remote-palm-plate",
+      "member_id": "plate_remote_palm",
+      "role": "structure",
+      "color": [
+        0.5,
+        0.55,
+        0.62
+      ],
+      "size": [
+        0.109,
+        0.108,
+        0.01
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.005
+      ],
+      "mask_id": 46,
+      "visible_pixels": 193,
+      "visible_pixels_by_frame": [
+        193,
+        193
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "made-wrist-bracket",
+      "member_id": "bracket_wrist",
+      "role": "structure",
+      "color": [
+        0.6,
+        0.58,
+        0.52
+      ],
+      "size": [
+        0.07,
+        0.032,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0015
+      ],
+      "mask_id": 47,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "object_block",
+      "member_id": "object",
+      "role": "target",
+      "color": [
+        0.6,
+        0.35,
+        0.2
+      ],
+      "size": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "offset": [
+        0.0,
+        0.8,
+        0.04
+      ],
+      "mask_id": 48,
+      "visible_pixels": 1460,
+      "visible_pixels_by_frame": [
+        1460,
+        1460
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pad_index",
+      "member_id": "pad_index",
+      "role": "target",
+      "color": [
+        0.6,
+        0.35,
+        0.2
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.006
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.7,
+        0.078
+      ],
+      "mask_id": 49,
+      "visible_pixels": 27,
+      "visible_pixels_by_frame": [
+        27,
+        27
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pad_middle",
+      "member_id": "pad_middle",
+      "role": "target",
+      "color": [
+        0.6,
+        0.35,
+        0.2
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.006
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.7,
+        0.08800000000000001
+      ],
+      "mask_id": 50,
+      "visible_pixels": 26,
+      "visible_pixels_by_frame": [
+        26,
+        26
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pad_pinky",
+      "member_id": "pad_pinky",
+      "role": "target",
+      "color": [
+        0.6,
+        0.35,
+        0.2
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.006
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.7,
+        0.068
+      ],
+      "mask_id": 51,
+      "visible_pixels": 28,
+      "visible_pixels_by_frame": [
+        28,
+        28
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pad_ring",
+      "member_id": "pad_ring",
+      "role": "target",
+      "color": [
+        0.6,
+        0.35,
+        0.2
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.006
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.7,
+        0.083
+      ],
+      "mask_id": 52,
+      "visible_pixels": 27,
+      "visible_pixels_by_frame": [
+        27,
+        27
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pad_thumb",
+      "member_id": "pad_thumb",
+      "role": "target",
+      "color": [
+        0.6,
+        0.35,
+        0.2
+      ],
+      "size": [
+        0.016,
+        0.016,
+        0.006
+      ],
+      "offset": [
+        -0.24,
+        0.7,
+        0.063
+      ],
+      "mask_id": 53,
+      "visible_pixels": 25,
+      "visible_pixels_by_frame": [
+        25,
+        25
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_finger_index",
+      "member_id": "remote_finger_index",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.075
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.7,
+        0.0375
+      ],
+      "mask_id": 54,
+      "visible_pixels": 224,
+      "visible_pixels_by_frame": [
+        224,
+        224
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_finger_middle",
+      "member_id": "remote_finger_middle",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.085
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.7,
+        0.0425
+      ],
+      "mask_id": 55,
+      "visible_pixels": 106,
+      "visible_pixels_by_frame": [
+        106,
+        106
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_finger_pinky",
+      "member_id": "remote_finger_pinky",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.065
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.7,
+        0.0325
+      ],
+      "mask_id": 56,
+      "visible_pixels": 214,
+      "visible_pixels_by_frame": [
+        214,
+        214
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_finger_ring",
+      "member_id": "remote_finger_ring",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.08
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.7,
+        0.04
+      ],
+      "mask_id": 57,
+      "visible_pixels": 72,
+      "visible_pixels_by_frame": [
+        72,
+        72
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_finger_thumb",
+      "member_id": "remote_finger_thumb",
+      "role": "structure",
+      "color": [
+        0.42,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.018,
+        0.018,
+        0.06
+      ],
+      "offset": [
+        -0.24,
+        0.7,
+        0.03
+      ],
+      "mask_id": 58,
+      "visible_pixels": 182,
+      "visible_pixels_by_frame": [
+        182,
+        182
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_link_index",
+      "member_id": "remote_link_index",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.039,
+        0.006
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.635,
+        0.03
+      ],
+      "mask_id": 59,
+      "visible_pixels": 64,
+      "visible_pixels_by_frame": [
+        64,
+        64
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_link_middle",
+      "member_id": "remote_link_middle",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.039,
+        0.006
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.635,
+        0.03
+      ],
+      "mask_id": 60,
+      "visible_pixels": 29,
+      "visible_pixels_by_frame": [
+        29,
+        29
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_link_pinky",
+      "member_id": "remote_link_pinky",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.039,
+        0.006
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.635,
+        0.03
+      ],
+      "mask_id": 61,
+      "visible_pixels": 121,
+      "visible_pixels_by_frame": [
+        121,
+        121
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_link_ring",
+      "member_id": "remote_link_ring",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.039,
+        0.006
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.635,
+        0.03
+      ],
+      "mask_id": 62,
+      "visible_pixels": 63,
+      "visible_pixels_by_frame": [
+        63,
+        63
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_link_thumb",
+      "member_id": "remote_link_thumb",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.039,
+        0.006
+      ],
+      "offset": [
+        -0.24,
+        0.635,
+        0.03
+      ],
+      "mask_id": 63,
+      "visible_pixels": 60,
+      "visible_pixels_by_frame": [
+        60,
+        60
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_motor_index",
+      "member_id": "remote_motor_index",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.0204,
+        0.0204,
+        0.0389
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.6,
+        0.03
+      ],
+      "mask_id": 64,
+      "visible_pixels": 34,
+      "visible_pixels_by_frame": [
+        34,
+        34
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_motor_middle",
+      "member_id": "remote_motor_middle",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.0204,
+        0.0204,
+        0.0389
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.6,
+        0.03
+      ],
+      "mask_id": 65,
+      "visible_pixels": 41,
+      "visible_pixels_by_frame": [
+        41,
+        41
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_motor_pinky",
+      "member_id": "remote_motor_pinky",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.0204,
+        0.0204,
+        0.0389
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.6,
+        0.03
+      ],
+      "mask_id": 66,
+      "visible_pixels": 106,
+      "visible_pixels_by_frame": [
+        106,
+        106
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_motor_ring",
+      "member_id": "remote_motor_ring",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.0204,
+        0.0204,
+        0.0389
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.6,
+        0.03
+      ],
+      "mask_id": 67,
+      "visible_pixels": 72,
+      "visible_pixels_by_frame": [
+        72,
+        72
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_motor_thumb",
+      "member_id": "remote_motor_thumb",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.0204,
+        0.0204,
+        0.0389
+      ],
+      "offset": [
+        -0.24,
+        0.6,
+        0.03
+      ],
+      "mask_id": 68,
+      "visible_pixels": 55,
+      "visible_pixels_by_frame": [
+        55,
+        55
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_spool_index",
+      "member_id": "remote_spool_index",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.565,
+        0.03
+      ],
+      "mask_id": 69,
+      "visible_pixels": 18,
+      "visible_pixels_by_frame": [
+        18,
+        18
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_spool_middle",
+      "member_id": "remote_spool_middle",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.565,
+        0.03
+      ],
+      "mask_id": 70,
+      "visible_pixels": 18,
+      "visible_pixels_by_frame": [
+        18,
+        18
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_spool_pinky",
+      "member_id": "remote_spool_pinky",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.565,
+        0.03
+      ],
+      "mask_id": 71,
+      "visible_pixels": 19,
+      "visible_pixels_by_frame": [
+        19,
+        19
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_spool_ring",
+      "member_id": "remote_spool_ring",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.565,
+        0.03
+      ],
+      "mask_id": 72,
+      "visible_pixels": 19,
+      "visible_pixels_by_frame": [
+        19,
+        19
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "remote_spool_thumb",
+      "member_id": "remote_spool_thumb",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.008,
+        0.008,
+        0.012
+      ],
+      "offset": [
+        -0.24,
+        0.565,
+        0.03
+      ],
+      "mask_id": 73,
+      "visible_pixels": 18,
+      "visible_pixels_by_frame": [
+        18,
+        18
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_drum_index",
+      "member_id": "master_shaft_index",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.034,
+        0.034,
+        0.016
+      ],
+      "offset": [
+        -0.16999999999999998,
+        -0.06,
+        0.02
+      ],
+      "mask_id": 74,
+      "visible_pixels": 8,
+      "visible_pixels_by_frame": [
+        8,
+        8
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_drum_middle",
+      "member_id": "master_shaft_middle",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.034,
+        0.034,
+        0.016
+      ],
+      "offset": [
+        -0.09999999999999998,
+        -0.06,
+        0.02
+      ],
+      "mask_id": 75,
+      "visible_pixels": 5,
+      "visible_pixels_by_frame": [
+        5,
+        5
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_drum_pinky",
+      "member_id": "master_shaft_pinky",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.034,
+        0.034,
+        0.016
+      ],
+      "offset": [
+        0.040000000000000036,
+        -0.06,
+        0.02
+      ],
+      "mask_id": 76,
+      "visible_pixels": 9,
+      "visible_pixels_by_frame": [
+        9,
+        9
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_drum_ring",
+      "member_id": "master_shaft_ring",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.034,
+        0.034,
+        0.016
+      ],
+      "offset": [
+        -0.02999999999999997,
+        -0.06,
+        0.02
+      ],
+      "mask_id": 77,
+      "visible_pixels": 2,
+      "visible_pixels_by_frame": [
+        2,
+        2
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_drum_thumb",
+      "member_id": "master_shaft_thumb",
+      "role": "motion",
+      "color": [
+        0.75,
+        0.62,
+        0.2
+      ],
+      "size": [
+        0.034,
+        0.034,
+        0.016
+      ],
+      "offset": [
+        -0.24,
+        -0.06,
+        0.02
+      ],
+      "mask_id": 78,
+      "visible_pixels": 16,
+      "visible_pixels_by_frame": [
+        16,
+        16
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "tendon_sheath_index",
+      "member_id": "cable_index",
+      "role": "decorative",
+      "color": [
+        0.55,
+        0.55,
+        0.58
+      ],
+      "size": [
+        0.005,
+        0.005,
+        0.35
+      ],
+      "offset": [
+        -0.16999999999999998,
+        0.055,
+        0.175
+      ],
+      "mask_id": 79,
+      "visible_pixels": 215,
+      "visible_pixels_by_frame": [
+        215,
+        215
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "tendon_sheath_middle",
+      "member_id": "cable_middle",
+      "role": "decorative",
+      "color": [
+        0.55,
+        0.55,
+        0.58
+      ],
+      "size": [
+        0.005,
+        0.005,
+        0.35
+      ],
+      "offset": [
+        -0.09999999999999998,
+        0.055,
+        0.175
+      ],
+      "mask_id": 80,
+      "visible_pixels": 290,
+      "visible_pixels_by_frame": [
+        290,
+        290
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "tendon_sheath_pinky",
+      "member_id": "cable_pinky",
+      "role": "decorative",
+      "color": [
+        0.55,
+        0.55,
+        0.58
+      ],
+      "size": [
+        0.005,
+        0.005,
+        0.35
+      ],
+      "offset": [
+        0.040000000000000036,
+        0.055,
+        0.175
+      ],
+      "mask_id": 81,
+      "visible_pixels": 210,
+      "visible_pixels_by_frame": [
+        210,
+        210
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "tendon_sheath_ring",
+      "member_id": "cable_ring",
+      "role": "decorative",
+      "color": [
+        0.55,
+        0.55,
+        0.58
+      ],
+      "size": [
+        0.005,
+        0.005,
+        0.35
+      ],
+      "offset": [
+        -0.02999999999999997,
+        0.055,
+        0.175
+      ],
+      "mask_id": 82,
+      "visible_pixels": 198,
+      "visible_pixels_by_frame": [
+        198,
+        198
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "tendon_sheath_thumb",
+      "member_id": "cable_thumb",
+      "role": "decorative",
+      "color": [
+        0.55,
+        0.55,
+        0.58
+      ],
+      "size": [
+        0.005,
+        0.005,
+        0.35
+      ],
+      "offset": [
+        -0.24,
+        0.055,
+        0.175
+      ],
+      "mask_id": 83,
+      "visible_pixels": 235,
+      "visible_pixels_by_frame": [
+        235,
+        235
+      ],
+      "dynamics": []
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": 0,
+      "step": 1,
+      "timestamp": 0.001,
+      "camera_id": "camera",
+      "width": 1280,
+      "height": 720,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00000.rgb",
+      "mask_file": "raw/frame_00000.mask",
+      "mask_format": "u16_part_index"
+    },
+    {
+      "frame_id": 1,
+      "step": 2,
+      "timestamp": 0.002,
+      "camera_id": "camera",
+      "width": 1280,
+      "height": 720,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00001.rgb",
+      "mask_file": "raw/frame_00001.mask",
+      "mask_format": "u16_part_index"
+    }
+  ]
+}
