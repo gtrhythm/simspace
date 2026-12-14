@@ -353,18 +353,15 @@ def selftest_rotation_case():
     """反例自证(几何级口径):构造「只有旋转、总 bbox 不变」的两份点集
     (把点集绕 Z 轴转 90°:整组点落在关于原点对称的框上 ⇒ bbox 完全不变),
     新口径(顶点集合差)必须判「有变化」,bbox 口径则看不出 ⇒ 证明新口径有牙。"""
-    import math
-    pts_a = {(x, y, 0.0) for x in (-100.0, 100.0) for y in (-50.0, 50.0)}
-    pts_a.add((3.0, 7.0, 0.0))          # 打破对称的点,旋转后必然移动
-    pts_b = {(round(x * math.cos(math.pi / 2) - y * math.sin(math.pi / 2), 6),
-              round(x * math.sin(math.pi / 2) + y * math.cos(math.pi / 2), 6), 0.0)
-             for x, y, _ in pts_a}
+    # B = A 绕自身中心 (5,5) 旋转 180°(纯旋转;bbox 严格不变,点集不同)
+    pts_a = {(0.0, 0.0, 0.0), (10.0, 10.0, 0.0), (2.0, 7.0, 0.0)}
+    pts_b = {(10.0 - x, 10.0 - y, z) for x, y, z in pts_a}
     def bbox(ps):
         return (min(p[0] for p in ps), max(p[0] for p in ps),
                 min(p[1] for p in ps), max(p[1] for p in ps))
     bbox_same = bbox(pts_a) == bbox(pts_b)
     diff = len(pts_b - pts_a)
-    return bbox_same and diff > 0, f"bbox 相同={bbox_same} · 顶点集合差={diff} 个"
+    return bbox_same and diff > 0, f"纯旋转 180° · bbox 相同={bbox_same} · 顶点集合差={diff} 个"
 
 
 def selftest_run():
@@ -388,9 +385,11 @@ def selftest_run():
     # 直接用内存里的 tree 跑同一套判定(不落盘、不改交付包)
     reds, _, _ = check_pose("laser-engraver", step, _tree_to_tmp(tree))
     named_ok = len(reds) > 0
+    print(f"[selftest] 名级负向:期望中心 +50 mm ⇒ "
+          f"{'检查报红(有牙)✓' if named_ok else '没报红 ✗'}")
     rot_ok, rot_detail = selftest_rotation_case()
     print(f"[selftest] 反例(只有旋转、bbox 不变):{rot_detail} ⇒ "
-          f"{'几何级口径判「有变化」✓' if rot_ok else '几何级口径失效 ✗'}")
+          f"{'几何级(顶点集合差)判「有变化」✓' if rot_ok else '几何级口径失效 ✗'}")
     return named_ok and rot_ok
 
 
