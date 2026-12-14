@@ -258,13 +258,19 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
         b = BRep_Builder()
         rootc = TopoDS_Compound()
         b.MakeCompound(rootc)
+        flat_order = []   # ★ 成员加入顺序(命名兜底配对用;主匹配走变换相等)
         for mid in node_shapes:
             # ★ 扁平:每成员只放**自身**局部 solids(子件在顶层各有自己的组件 ⇒ 不重复几何)
             # ★ M8c 裁决:无几何成员(如场景容器 scenario_cond,**树外成员**)不产生组件 ——
             #   空 compound 写成组件 = 交付里多一个 (0,0,0) 空件(实测 telehand 84 vs 83);
             #   修在建组件这一步,不是特判 telehand(任何 app 的无几何成员都跳过)。
             names = sorted(n for n in solids if n == mid or n.startswith(f"{mid}_leaf"))
-            if not names or mid == root_member:
+            # ★ 2026-12-14 修正(M8c 误伤):原判据还有 `or mid == root_member` ⇒ 把**有实体的真根**
+            #   (lab rack_01 / laser bench / coffee machine —— 都在 tree members 内、solid_count=1)
+            #   一并跳过 ⇒ 顶层组件少 1(实测 14/15、12/13、15/16)⇒ 交付 STEP 结构门禁 E1 红。
+            #   正确判据只有一条:**没有实体就不出组件**。telehand 的根 scenario_cond 是**树外**容器、
+            #   本就无实体 ⇒ 由 `not names` 覆盖 ⇒ 去掉 root 特判对它零影响(不引入 84/83 回归)。
+            if not names:
                 continue
             own = BRep_Builder()
             mc = TopoDS_Compound()
@@ -278,23 +284,31 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
                 local = BRepBuilderAPI_Transform(solids[n], inv, True).Shape()
                 own.Add(mc, local)
             b.Add(rootc, mc.Moved(TopLoc_Location(world_trsf(mid))))
+            flat_order.append(mid)   # ★ 加入顺序 == 顶层组件顺序(命名按序号对应,不用变换相等)
         root_label = st.AddShape(rootc, True)
         set_name(root_label, root_member)
         world_tr = {mid: world_trsf(mid) for mid in node_shapes}
         cs = Sequence_TDF_Label()
         st.GetComponents_s(root_label, cs)
         used = set()
+        # ★ 匹配优先级:**根优先**。根的世界变换 = 单位变换,任何"恰好在原点且无旋转"的成员
+        #   都与它同变换 ⇒ 根先挑 ⇒ 不会把根的名字发给别的成员。
+        #   实测四台里没有成员的世界变换是单位变换 ⇒ 根独占(根此前被整体跳过,连名字都没有)。
+        match_order = ([root_member] if root_member in world_tr else []) + \
+                      [m for m in world_tr if m != root_member]
+        unmatched_comps = []
         for i in range(1, cs.Length() + 1):
             comp = cs.Value(i)
             trsf = st.GetShape_s(comp).Location().Transformation()
             match = None
-            for mid, wt in world_tr.items():
+            for mid in match_order:
                 if mid in used:
                     continue
-                if same_trsf(trsf, wt):
+                if same_trsf(trsf, world_tr[mid]):
                     match = mid
                     break
             if match is None:
+                unmatched_comps.append(comp)
                 continue
             used.add(match)
             ref = TDF_Label()
@@ -307,6 +321,22 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
                 ct.SetColor(st.GetShape_s(comp), qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
                 if not ref.IsNull():
                     ct.SetColor(st.GetShape_s(ref), qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
+        # ★ 兜底配对:若仍有成员没配到组件、仍有组件没配到成员(数量相等)⇒ 按加入顺序配对。
+        #   只影响**名字归属**(位置由组件自身 Location 决定,不受影响)⇒ 保证交付里名字齐全。
+        left_members = [m for m in flat_order if m not in used]
+        if len(left_members) == len(unmatched_comps):
+            for mid, comp in zip(left_members, unmatched_comps):
+                used.add(mid)
+                ref = TDF_Label()
+                st.GetReferredShape_s(comp, ref)
+                target = ref if not ref.IsNull() else comp
+                set_name(target, mid)
+                col = members.get(mid, {}).get("color_rgb")
+                if col and len(col) == 3:
+                    qc = Quantity_Color(col[0], col[1], col[2], Quantity_TOC_RGB)
+                    ct.SetColor(st.GetShape_s(comp), qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
+                    if not ref.IsNull():
+                        ct.SetColor(st.GetShape_s(ref), qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
         # 扁平模式无子层可装饰;摘要按扁平口径
         n_geo = sum(1 for mid in pl
                     if any(n == mid or n.startswith(f"{mid}_leaf") for n in solids))

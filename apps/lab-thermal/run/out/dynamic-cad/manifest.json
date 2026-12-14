@@ -506,12 +506,19 @@
    "sha256": "sha256:055dd12896c587065d9399c46753c7d676890bf5c1e96a9d7b41eb8bd62cebcc"
   },
   "envelope": {
-   "path": "apps/lab-thermal/run/out/A-baseline.blade_load_ok.envelope.json",
-   "sha256": "sha256:c445a9043d5cf95015925a38581c74a713f152d768ec2b061164181e4b23eb94"
+   "requested_path": "apps/lab-thermal/run/out/A-baseline.blade_load_ok.envelope.json",
+   "requested_exists": true,
+   "path": "/simspace-root/projects/simspace/apps/lab-thermal/run/out/dynamic-cad/_work/snapshot.envelope.json",
+   "sha256": "sha256:99dbbd4018972b2e92e9b61caaba16efe5174d4dea4bdc37a8b0c813cade052d",
+   "regenerated_from_request": false
   },
   "envelope_used_for_poses": {
    "path": "/simspace-root/projects/simspace/apps/lab-thermal/run/out/dynamic-cad/_work/snapshot.envelope.json",
-   "sha256": "sha256:365451920548917e1beff1592d07fb0348aaa396f41140d79d4cb035e59f3bbf"
+   "sha256": "sha256:99dbbd4018972b2e92e9b61caaba16efe5174d4dea4bdc37a8b0c813cade052d"
+  },
+  "request": {
+   "path": "apps/lab-thermal/run/out/A-baseline.blade_load_ok.request.json",
+   "sha256": "sha256:2334ddc73194e04bccc7b87529816d77fc41cfb936a158d05096b333cae09b42"
   },
   "renderer_definition_hash": "fnv1a64:41dc972e7318662e",
   "renderer_seed": 0,

@@ -184,21 +184,21 @@
     {
       "axis_unit_world": [
         0.0,
-        -0.509041,
-        0.860742
+        0.0,
+        1.0
       ],
       "explode_mm": 24.0,
       "member": "pad_thumb",
       "parent": "remote_finger_thumb",
       "world_center_exploded_mm": [
         -240.0,
-        670.984639,
-        79.062296
+        700.0,
+        87.0
       ],
       "world_center_mm": [
         -240.0,
-        683.2016332802377,
-        58.40448689113014
+        700.0,
+        63.0
       ]
     },
     {
@@ -384,21 +384,21 @@
     {
       "axis_unit_world": [
         0.0,
-        -0.932639,
-        0.360811
+        0.0,
+        1.0
       ],
       "explode_mm": 24.0,
       "member": "pad_index",
       "parent": "remote_finger_index",
       "world_center_exploded_mm": [
         -170.0,
-        639.844783,
-        60.772298
+        700.0,
+        102.0
       ],
       "world_center_mm": [
         -169.99999999999997,
-        662.2281195627047,
-        52.11283847274949
+        700.0,
+        78.0
       ]
     },
     {
@@ -584,21 +584,21 @@
     {
       "axis_unit_world": [
         0.0,
-        -0.996195,
-        0.087156
+        0.0,
+        1.0
       ],
       "explode_mm": 24.0,
       "member": "pad_middle",
       "parent": "remote_finger_middle",
       "world_center_exploded_mm": [
         -100.0,
-        630.764468,
-        48.557324
+        700.0,
+        112.0
       ],
       "world_center_mm": [
         -99.99999999999997,
-        654.6731412368256,
-        46.46558629501845
+        700.0,
+        88.0
       ]
     },
     {
@@ -784,21 +784,21 @@
     {
       "axis_unit_world": [
         0.0,
-        -0.996195,
-        0.087156
+        0.0,
+        1.0
       ],
       "explode_mm": 24.0,
       "member": "pad_ring",
       "parent": "remote_finger_ring",
       "world_center_exploded_mm": [
         -30.0,
-        633.254955,
-        45.839435
+        700.0,
+        107.0
       ],
       "world_center_mm": [
         -29.99999999999997,
-        657.1636279820549,
-        43.7476969381493
+        700.0,
+        83.0
       ]
     },
     {
@@ -984,21 +984,21 @@
     {
       "axis_unit_world": [
         0.0,
-        -0.932639,
-        0.360811
+        0.0,
+        1.0
       ],
       "explode_mm": 24.0,
       "member": "pad_pinky",
       "parent": "remote_finger_pinky",
       "world_center_exploded_mm": [
         40.0,
-        644.507978,
-        53.968244
+        700.0,
+        92.0
       ],
       "world_center_mm": [
         40.000000000000036,
-        666.8913146784201,
-        45.308784340311284
+        700.0,
+        68.0
       ]
     },
     {
@@ -1675,11 +1675,11 @@
       },
       {
         "path": "../../artifacts/telehand/csg-tree.json",
-        "sha256": "db83732256771e6342c495e3a754792b6e40376a8762705b7de60fe94497a518"
+        "sha256": "c64fdaab2960fd8c37c6a9da78bdddf87e671cc6159986029e441cd0eb90399c"
       },
       {
         "path": "../../artifacts/telehand/assembly.step",
-        "sha256": "ae50a025c34654ca6f9bf33c9c7d724268c438198b002aa867a2832d2c0fdcbd"
+        "sha256": "e8f63db60644ecf5196032aa6e51d847afa932b73953ba045bd2076c4a47b689"
       }
     ],
     "packer": {

@@ -67,6 +67,25 @@ PY
     fi
     ENV_ARG=(--envelope "$LE_ENV" --step 2000)
   elif [[ -n "$ENV" ]]; then
+    # ★ 2026-12-15:这个信封(telehand 的 pose-snapshots)历史上**没有生成入口**
+    #   —— 是一次性工作区文件,而总闸却依赖它 ⇒ 被「清理派生件」删掉后**总闸必红**
+    #   (实测:mesh-export 失败 + manifest/STL 不幂等 + N4 旋钮失效 + N2b 读不到快照)。
+    #   治本:缺失 ⇒ 由 request **现场生成**(probes=[snapshots];确定性 ⇒ 可复现)。
+    if [ ! -s "$ROOT/$ENV" ]; then
+      python3 - "$ROOT" > "$TMP/tele-snap.request.json" <<'PY'
+import json,sys
+r=json.load(open(sys.argv[1]+'/apps/telehand/run/out/A-baseline.assist_gain_ok.request.json'))
+r['probes']=['snapshots']
+json.dump(r,open('/dev/stdout','w'))
+PY
+      if "$ROOT/kernel-rs/target/release/simspace-kernel" --request "$TMP/tele-snap.request.json" \
+           --envelope > "$ROOT/$ENV" 2>/dev/null \
+           && python3 -c "import json;e=json.load(open('$ROOT/$ENV'));sn=e.get('probes',{}).get('snapshots',[]);exit(0 if sn else 1)"; then
+        pass "pose-snapshots 信封现场生成(A-baseline request 派生 probes=[snapshots];确定性)"
+      else
+        fail "pose-snapshots 信封生成失败"
+      fi
+    fi
     ENV_ARG=(--envelope "$ROOT/$ENV")
     # 判定链不变实证:重生成的快照信封判定记录 == 既有 A-baseline 信封(逐字段)
     python3 - "$ROOT" > "$TMP/tele-snap.request.json" <<'PY'

@@ -2090,12 +2090,19 @@
    "sha256": "sha256:b82a9c213774b98fb0a875bb2061d37168efaa5d320e00ad6f3e8016bd111ce3"
   },
   "envelope": {
+   "requested_path": "apps/coffee-switch-actuator/run/out/cs-baseline.envelope.json",
+   "requested_exists": true,
    "path": "apps/coffee-switch-actuator/run/out/cs-baseline.envelope.json",
-   "sha256": "sha256:1b790ad2e4f59a1be51a2e58311f75cfe4b39ad7b553547eb21bc0c33ab5a67b"
+   "sha256": "sha256:0d24dc3984f3a6307d1cd81b6c5e3ba000a4551826049335c3c4452a45d5c91c",
+   "regenerated_from_request": false
   },
   "envelope_used_for_poses": {
    "path": "apps/coffee-switch-actuator/run/out/cs-baseline.envelope.json",
-   "sha256": "sha256:1b790ad2e4f59a1be51a2e58311f75cfe4b39ad7b553547eb21bc0c33ab5a67b"
+   "sha256": "sha256:0d24dc3984f3a6307d1cd81b6c5e3ba000a4551826049335c3c4452a45d5c91c"
+  },
+  "request": {
+   "path": "apps/coffee-switch-actuator/run/out/cs-baseline.request.json",
+   "sha256": "sha256:dbd0c9528dd6c2a15c11c7dc0e35d04c67928150f3d58e10186d7e1403984b55"
   },
   "renderer_definition_hash": "fnv1a64:904eae12e230ccc8",
   "renderer_seed": 0,

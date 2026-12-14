@@ -113,11 +113,16 @@ def ensure_snapshot_envelope(envelope, request, work):
     ⇒ mesh-export 抽不出位姿 ⇒ ⇒ 这不是工具的毛病，是**信封的两种用途**不同。
     ⇒ ⇒ 这里按需补一份**带快照**的(同一请求 + 同一确定性 ⇒ 结果一致，只是多了帧记录)。
     """
-    if envelope_has_snapshots(envelope):
+    # ★ 2026-12-14:信封文件**可能根本不存在** —— envelope 是**派生件**(体积大、不进 git),
+    #   交付包里只有 request ⇒ 工具必须能自己重跑一份;否则 README 里那条重建命令开箱即失效。
+    if envelope and os.path.exists(envelope) and envelope_has_snapshots(envelope):
         return envelope
     if not request or not os.path.exists(request):
-        raise SystemExit("信封里没有 snapshots 探针，且没给 --request 可重跑 ⇒ 抽不出位姿")
-    print("  · 信封无 snapshots 探针 ⇒ 用请求重跑一份带快照的")
+        raise SystemExit("信封里没有 snapshots 探针(或信封文件不存在)，且没给 --request 可重跑 ⇒ 抽不出位姿")
+    if envelope and not os.path.exists(envelope):
+        print(f"  · 信封文件不存在({envelope})⇒ 用请求重跑一份带快照的")
+    else:
+        print("  · 信封无 snapshots 探针 ⇒ 用请求重跑一份带快照的")
     with open(request, "r", encoding="utf-8") as f:
         req = json.load(f)
     probes = list(req.get("probes") or [])
@@ -342,8 +347,18 @@ def main():
         "provenance": {
             "space": {"path": args.space, "sha256": sha256(args.space)},
             "visual_map": {"path": args.map, "sha256": sha256(args.map)},
-            "envelope": {"path": args.envelope, "sha256": sha256(args.envelope)},
+            # ★ 2026-12-14:信封可能**根本不存在**(它是派生件)⇒ 实际用的是「由 request 重跑出来的那份」。
+            #   出处锚点必须指向**入库的 request**(稳定),而不是临时信封(_work 构建后自删)。
+            "envelope": {
+                "requested_path": args.envelope,
+                "requested_exists": os.path.exists(args.envelope),
+                "path": envelope,
+                "sha256": sha256(envelope),
+                "regenerated_from_request": not os.path.exists(args.envelope),
+            },
             "envelope_used_for_poses": {"path": envelope, "sha256": sha256(envelope)},
+            "request": ({"path": args.request, "sha256": sha256(args.request)}
+                        if args.request and os.path.exists(args.request) else None),
             "renderer_definition_hash": (rman.get("provenance") or {}).get("definition_hash"),
             "renderer_seed": (rman.get("renderer") or {}).get("seed"),
             "tools": ["kernel-rs/target/release/mesh-export",

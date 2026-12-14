@@ -145,10 +145,19 @@ def render_centers(parts, tree_centers_mm, render_manifest_parts=None, zero_base
     if render_manifest_parts:
         for p in render_manifest_parts:
             mid = p.get("member_id")
-            off = p.get("offset") or [0.0, 0.0, 0.0]
             base = tree_centers_mm.get(mid)
             if base is None:
-                continue
+                # ★ 2026-12-14 修正(mode A 漏了 mode B 的隐含根兜底 ⇒ 两档口径不一致):
+                #   根成员**没有 placement** ⇒ 不在 tree_centers_mm 里 ⇒ 此前被 `continue` 丢弃
+                #   ⇒ CAD 侧一旦把根导成顶层组件(有实体的真根,如 lab rack_01),
+                #   渲染侧却找不到对应件 ⇒ 报「渲染件缺失」(**假红**)。
+                #   根的绝对位 = 世界原点(与 CAD 侧根组件 Location = 单位变换一致)
+                #   ⇒ 两档统一按 zero_base_members 兜底。
+                if mid in zero_base_members:
+                    base = (0.0, 0.0, 0.0)  # 隐含根:绝对位 = 世界原点
+                else:
+                    continue
+            off = p.get("offset") or [0.0, 0.0, 0.0]
             c = [base[i] + off[i] * 1000.0 for i in range(3)]
             out.setdefault(mid, []).append((p.get("part_id"), c))
         return out
@@ -420,6 +429,29 @@ def selftest():
         render_centers(vm_null, {"gizmo": (0.0, 0.0, 0.0)}, None, (), None, None),
         None, None)
     out.append(("折半高不可判定 ⇒ 登记不判红(不假红)", len(pw_u) == 0 and und_u == ["gizmo"]))
+
+    # ★ 2026-12-14 新增(第 8/9 条):**隐含根**(无 placement ⇒ 不在 tree_centers_mm)必须参与位置对账。
+    #   背景:mode A 分支此前把隐含根的渲染件静默丢弃 ⇒ CAD 侧一旦把根导成顶层组件
+    #   (有实体的真根,如 lab 的 rack_01),渲染侧却找不到对应件 ⇒ 报「渲染件缺失」(**假红**)。
+    #   正向:根件 offset=0 ⇒ 中心 == 世界原点 == CAD 根 Location ⇒ 绿;
+    #   负向:根件 offset 被篡改 ⇒ 必须报的是**位置偏移**,而**不是**「渲染件缺失」
+    #         (若实现仍丢弃根 ⇒ 正向会红、负向会报「渲染件缺失」⇒ 两条一起失效 ⇒ 测得出来)。
+    root_vis = {"rack": [{"part_id": "rack.mesh", "member_id": "rack", "anchor": "center",
+                           "offset": [0.0, 0.0, 0.0], "size": [1.0, 1.0, 1.0]}]}
+    root_cad = {"rack": (0.0, 0.0, 0.0)}
+    rm_root_good = [{"part_id": "rack.mesh", "member_id": "rack", "offset": [0.0, 0.0, 0.0]}]
+    pw_r, _, _, _, _ = compare_members(
+        root_vis, root_cad,
+        render_centers(root_vis["rack"], {}, rm_root_good, ("rack",), None, None),
+        None, None)
+    out.append(("隐含根(无 placement)参与对账 ⇒ 好数据绿", len(pw_r) == 0))
+    rm_root_bad = [{"part_id": "rack.mesh", "member_id": "rack", "offset": [0.0, 0.0, 0.05]}]
+    pw_rb, _, _, _, _ = compare_members(
+        root_vis, root_cad,
+        render_centers(root_vis["rack"], {}, rm_root_bad, ("rack",), None, None),
+        None, None)
+    out.append(("隐含根的渲染偏移被篡改 +50mm ⇒ 报位置错(不是『渲染件缺失』)",
+                len(pw_rb) > 0 and pw_rb[0].get("问题") != "渲染件缺失"))
     fails = 0
     for name, ok in out:
         print(f"[{'PASS' if ok else 'FAIL'}] selftest · {name}")

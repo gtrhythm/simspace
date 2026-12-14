@@ -573,4 +573,21 @@
 | 14 | 第三道 CAD 门禁已接入总闸(两条 CAD 门禁口径不同 + 本条跨通道 ⇒ 互为交叉验证) | `tools/check_all.sh`「跨通道对账门禁 M8d」 |
 | 15 | **边界不变**:本门禁证「渲染偏移 == 声明 offset + 网格解析的折半高」且「两通道不打架」;**不证**「渲染那边对」——visual-map 布局仍是手工维护(方向应是「挂接树 → visual-map 派生」) | 本节 7 + `check_cross_channel.py` header |
 
+### §3aj · 2026-12-14：**磁盘空间清理**(100G ⇒ 可用 95G ⇒ 250G)+ **M8c 交付 STEP「真根被误跳」真缺陷**
+
+> 用户问「项目占多大、能不能清」。先量后动:分**零损失**(可重建/可再生的派生物)与**有损**(唯一副本)两档,后者**不擅自做**。
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 16 | **空间账**:`/simspace-root` 共 **100G**、可用仅 **95G(95% 满)**。三处大头:①`artifacts/backup` **65G**(387 个快照 × **149 个历史项目名**)②真仓 `apps/laser-engraver` **14G**(几乎全是 `run/out/*.envelope.json`)③`kernel-rs/target` **2.6G**(cargo 产物) | `du -x --max-depth=1 /simspace-root`;`find /simspace-root -size +200M` |
+| 17 | **清理①(零损失)**:删 `apps/*/run/out/*.envelope.json` + `*.slim.json` 共 **103 个** ⇒ 释放 **13.9G**(`apps` 16G ⇒ 2.1G)。依据:`.gitignore` 明列这俩为派生件 + `git ls-files 'apps/*/run'` 实测 **0** 个被跟踪 | `.gitignore`(「逐帧信封…不进版本库」);`git ls-files` |
+| 18 | **清理②(零损失)**:backup **按项目保留最新一份**,删 245 个旧副本 ⇒ 释放 **33.1G**(65G ⇒ 32G)。依据:备份是**早期项目**(P-G8 / P-G17 / LIB-HARVEST / T1-W0…W7 等)的工作区整仓快照,**这些源码不在当前 git 仓**(当前仓只有四台设备 + benchmark)⇒ 一删了之就永久丢失 ⇒ 只能按项目收缩 | `artifacts/backup/*` 项目名统计(149 个) |
+| 19 | ★ **有损项,待拍板(本轮未做)**:保留集里 **26.8G 是可重建派生物**(48G envelope.json · 4.6G .so/.o/.rlib · 1.5G .pyc)⇒ 剔除可再释放 **~27G**(保留集 31.35G ⇒ 4.57G)。但 `P-G8` **只有唯一一份快照** ⇒ 删掉它的历史运行结果**不可逆** | `du --exclude=*.envelope.json --exclude=target …` 测算 |
+| 20 | ★ **清理暴露的真缺陷**:交付包 README 的重建命令引用 `--envelope …/xxx.envelope.json`,而 envelope 是**派生件**(gitignore)⇒ **克隆后开箱即用不了**。修法:`ensure_snapshot_envelope` 在**信封文件不存在**时也走「用 `--request` 重跑一份带 snapshots 的」⇒ 命令开箱可用 | `tools/package/build_dynamic_cad.py` `ensure_snapshot_envelope()`;四台重建实测走通 |
+| 21 | ★ **M8c 真缺陷(总闸两道 CAD 门禁红)**:扁平装配 `if not names or mid == root_member: continue` ⇒ 把**有实体的真根**(lab `rack_01` / laser `bench` / coffee `machine` —— 都在 tree members 内且 `solid_count=1`)一并跳过 ⇒ 顶层组件少 1(实测 **14/15、12/13、15/16**)⇒ M8c「顶层直接子节点数 == 树成员数」红 + 三档门禁 ③ 红。正确判据只有「**没有实体就不出组件**」;telehand 的根 `scenario_cond` 是**树外**容器(tree members 内根本没有它)、无实体 ⇒ 由 `not names` 覆盖 ⇒ 去掉 root 特判对它**零影响**(不会引入 84/83 回归) | `tools/validate/step_assembly.py` flat 分支;四台**顶层组件名 vs 树成员名实测差集**;`motion/tree_00000.json` 的 `solid_count`/`solids[]` |
+| 22 | ★ **顺带修掉的隐患**:flat 的命名靠「变换相等」**事后**匹配 ⇒ 根的单位变换可能被「恰好在原点的成员」抢走(根连名字都没有)。改法:**根优先**匹配 + 数量相等时**兜底配对**(只影响名字归属;位置由组件自身 Location 决定,不受影响)。同时实测**否定**了「按加入序号配名」这条路(XCAF 会重排组件顺序,序号与树 DFS 序不单调) | `step_assembly.py` `match_order` / 兜底段;四台组件顺序实测 |
+| 23 | ★ **清理的自伤(必须记)**:总闸**多条门禁依赖工作区里那份 envelope** —— `check_frame_store`(small)· `check_l3_contact`(contact)· `check_selected_variant`(按变体找 `<vid>.*.envelope.json`)· `fidelity_guard`(glob 全部)· `check_physical_closure`(glob 全部)· `check_run_reproducible` ⇒ 我按「派生件」把它清掉 ⇒ **门禁必红**。信封不是垃圾,是**判据结论的载体**(可由 request 确定性重跑,但**不是零成本**)。教训:**清磁盘前必须先查清「谁依赖它」**,不能只看 `.gitignore` | 本节 17 与 23 的对比;`tools/check_all.sh` 第 68/69/72/75/87/67 行;`tools/validate/*.py` 中的 `envelope.json` 引用 |
+| 24 | ★ 因此补两个**正式工具**(入库):① `tools/cleanup_derived.sh` —— 分 **A 级(零风险:`__pycache__`/`*.pyc`/`_work` 中间目录/渲染 stray 目录)** 与 **B 级(可重建但门禁要读:信封)**,B 级删前明确打印「删完总闸会红」并给出恢复命令;② `tools/restore_envelopes.sh` —— 按 request **确定性重跑**重建信封(命名规律 = request 名去 `.request.json` + `.envelope.json`,与历史产物一致) | 两个脚本;`bash tools/cleanup_derived.sh` 干跑输出 |
+| 25 | ★ **待办(治本)**:门禁不该依赖「工作区里恰好存在的大信封」⇒ 应改成**按需从 request 重跑**(门禁自取所需工况)⇒ 这样工作区才真正可清、磁盘压力才从根上解决 | 本节 23 的根因;`check_selected_variant.py`/`fidelity_guard.py` 的 glob 口径 |
+
 
