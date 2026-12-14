@@ -545,3 +545,16 @@
 - 粒度守卫：`python3 tools/validate/fidelity_guard.py`（**G1–G10**）
 - 负向测试套件：`bash tools/check_checks.sh`（含 **6g5**＝G10 的负向测试 · **6j**＝L-11 的负向测试）
 - 总闸：`bash tools/check_all.sh` · 文档一致性：`python3 docs/design/selfcheck.py` · 台账自检：`bash tools/check_goal_ledger.sh`
+
+### §3ai-补 · M8d 跨通道对账门禁结论(g2-cad,2026-12-14,回填)
+
+| # | 结论 | 出处(文件·位置·门禁项·结果) |
+|---|---|---|
+| 1 | 渲染件中心公式两档输入:`render manifest parts[].offset`(已折 anchor)∨ visual-map 复算(obs.rs:2166-2175:center/base/size.z±) | `tools/validate/check_cross_channel.py` header + `render_centers()`;实测口径行"[口径] 第二实现输入" |
+| 2 | 成员级对账口径:1:1 成员(视觉件==1)做位置对账(渲染中心 − CAD Location == 设计 offset + anchor 期望差,≤1mm);多件成员=**件集合差登记不判红**(粒度错配必假红) | 同上 `main()` 成员级判定;实测 laser 位置可比 9 · 件集合差登记 4(frame 等) |
+| 3 | base 锚 z 差 +size/2 = **锚语义差登记不判红**(通道口径) | 同上 `[登记] 锚语义差`(tele 18 · lab 15 · laser 19 · coffee 10 件) |
+| 4 | 隐含根成员(无 placement)绝对位 = 世界原点(如 bench/rack_01/machine/scenario_cond) | 同上 `render_centers(zero_base_members)`;实测 laser bench 行 Δ=0 |
+| 5 | 负向自证:篡改 offset +50mm ⇒ 位置错被红;设计 offset 一致 ⇒ 绿 | `--selftest` 4/4 全过(exit 0) |
+| 6 | 四台对账结果:位置错 **0**;件集合差登记(tele 0 多件 · lab 0 · laser 4 · coffee 3);锚语义差 62 件 | `check_cross_channel.py` 四台输出(2026-12-14) |
+| 7 | ★ 诚实边界:本门禁证「两通道不打架」,不证「渲染 offset 对」(视觉层数据自证无效);真源裁决归工程 | 脚本 header 诚实边界段 |
+
