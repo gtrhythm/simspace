@@ -260,6 +260,12 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
         b.MakeCompound(rootc)
         for mid in node_shapes:
             # ★ 扁平:每成员只放**自身**局部 solids(子件在顶层各有自己的组件 ⇒ 不重复几何)
+            # ★ M8c 裁决:无几何成员(如场景容器 scenario_cond,**树外成员**)不产生组件 ——
+            #   空 compound 写成组件 = 交付里多一个 (0,0,0) 空件(实测 telehand 84 vs 83);
+            #   修在建组件这一步,不是特判 telehand(任何 app 的无几何成员都跳过)。
+            names = sorted(n for n in solids if n == mid or n.startswith(f"{mid}_leaf"))
+            if not names or mid == root_member:
+                continue
             own = BRep_Builder()
             mc = TopoDS_Compound()
             own.MakeCompound(mc)
@@ -268,7 +274,6 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
             rot = p.get("accumulated_rot_deg", 0.0) if p else 0.0
             axis = p.get("joint_axis", "z") if p else "z"
             inv = trsf_rotate(axis, -rot).Multiplied(trsf_translate([-wc[0], -wc[1], -wc[2]]))
-            names = sorted(n for n in solids if n == mid or n.startswith(f"{mid}_leaf"))
             for n in names:
                 local = BRepBuilderAPI_Transform(solids[n], inv, True).Shape()
                 own.Add(mc, local)

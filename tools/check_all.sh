@@ -173,6 +173,9 @@ run "高速基线自洽"              bash tools/perf_gate.sh
 #   (2026-12-14 用户实测「motion 里的 CAD 感觉不太对」⇒ 根因:资产分支没把世界中心烘进顶点
 #    ⇒ 整机堆在原点 ⇒ 已修;此门禁把这类缺陷钉住:无参扫四台 apps/<app>/run/out/dynamic-cad/motion)
 run "交付 STEP 位置/结构门禁 M8c" python3 tools/validate/check_pose_world.py
+# ★ 同一条缺陷的**独立第二实现**（另一套取值口径：PRODUCT 名集 ∨ referred label + 逐叶子 bbox 并集）
+#   ⇒ 两道门禁口径不同、互为交叉验证（一条改坏不会同时骗过两条）
+run "装配 STEP 三档门禁(独立实现)" python3 tools/validate/check_step_assembly.py
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
 if [[ $QUICK -eq 0 ]]; then
   run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py

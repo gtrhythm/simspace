@@ -197,11 +197,8 @@ def check_target(app, motion):
         check(f"[{app}] 环境缺失:tree 解析失败({exc})", False, motion)
         return False
     tree_members = {m["member_id"] for m in tree.get("members", [])}
-    # 隐含根:被引用为 parent、自身无 placement ⇒ 也在装配上(step_assembly 会给它建纯装配节点)
-    implied_roots = ({p["parent"] for p in
-                      (m.get("placement") for m in tree.get("members", [])) if p}
-                     - tree_members)
-    tree_members |= implied_roots
+    # ★ M8c 裁决:顶层直接子节点数 == **树成员数**(树里没有的无几何成员——如场景容器
+    #   scenario_cond——不得出现在交付件里 ⇒ 修导出,不开白名单)
     centers = {m["member_id"]: m["placement"]["world_center_mm"]
                for m in tree.get("members", []) if m.get("placement")}
     root_member = tree_members - {m["member_id"] for m in tree.get("members", [])
