@@ -589,5 +589,25 @@
 | 23 | ★ **清理的自伤(必须记)**:总闸**多条门禁依赖工作区里那份 envelope** —— `check_frame_store`(small)· `check_l3_contact`(contact)· `check_selected_variant`(按变体找 `<vid>.*.envelope.json`)· `fidelity_guard`(glob 全部)· `check_physical_closure`(glob 全部)· `check_run_reproducible` ⇒ 我按「派生件」把它清掉 ⇒ **门禁必红**。信封不是垃圾,是**判据结论的载体**(可由 request 确定性重跑,但**不是零成本**)。教训:**清磁盘前必须先查清「谁依赖它」**,不能只看 `.gitignore` | 本节 17 与 23 的对比;`tools/check_all.sh` 第 68/69/72/75/87/67 行;`tools/validate/*.py` 中的 `envelope.json` 引用 |
 | 24 | ★ 因此补两个**正式工具**(入库):① `tools/cleanup_derived.sh` —— 分 **A 级(零风险:`__pycache__`/`*.pyc`/`_work` 中间目录/渲染 stray 目录)** 与 **B 级(可重建但门禁要读:信封)**,B 级删前明确打印「删完总闸会红」并给出恢复命令;② `tools/restore_envelopes.sh` —— 按 request **确定性重跑**重建信封(命名规律 = request 名去 `.request.json` + `.envelope.json`,与历史产物一致) | 两个脚本;`bash tools/cleanup_derived.sh` 干跑输出 |
 | 25 | ★ **待办(治本)**:门禁不该依赖「工作区里恰好存在的大信封」⇒ 应改成**按需从 request 重跑**(门禁自取所需工况)⇒ 这样工作区才真正可清、磁盘压力才从根上解决 | 本节 23 的根因;`check_selected_variant.py`/`fidelity_guard.py` 的 glob 口径 |
+| 26 | ★ **用户批准后执行**:backup 保留集里剔除**可重建派生物**(`*.envelope.json`/`*.slim.json`/`*.pyc`/`__pycache__`/`target`/`*.so`/`*.o`/`*.rlib`)—— **4463 项 · 26.78G** ⇒ backup **65G → 4.6G**。**源码与设计全部保留**(抽样 `flap-plane`:`check_consistency.py`·`design`·`docs`·`drawings`·`ext`·`lib`·`models`·`models-ext`·`rebuild.sh` 俱在)⇒ 代价:`P-G8` 的历史**运行结果**不可逆丢失(用户知情批准) | 本节 18/19;清理脚本日志(4463 项 / 26.78G);`du -sh artifacts/backup` 前后对比 |
+| 27 | ★ **总闸复验**:`check_all.sh` run51 = **PASS=50 FAIL=0 全链全绿**(run50 的 4 个红是它与信封恢复并行抢资源所致 ⇒ 干净复跑全过)⇒ 根成员修复 + 跨通道门禁修复 + p3-check 治本**全部生效** | `/tmp/gate_run51.log` 末行「结果:PASS=50 FAIL=0 / 全链全绿」 |
+
+### §3aj-补 · 术语表(给不熟悉内部叫法的人)
+
+> 这些词在本项目里反复出现 ⇒ 固化在此,免得每次都要重新解释。
+
+| 词 | 大白话 | 具体指什么 |
+|---|---|---|
+| **仿真内核** | 一台「算题目的机器」 | `kernel-rs/target/release/simspace-kernel`:给它一份**题目**(`request`)和一份**零件清单**(`space`),它吐出**一份答卷** |
+| **空间定义** | 零件清单 | `apps/<app>/space/*.json`:有哪些零件、什么材料、装在谁身上、判据是什么 |
+| **request** | 题目 | `apps/<app>/run/out/*.request.json`:算什么、算几步、要哪些结论。**入库、稳定** |
+| **信封(envelope)** | 答卷 | `*.envelope.json`:每条判据成立/不成立 + 见证点数值。**派生件**(可由 request 重跑出来) |
+| **快照信封** | 答卷里附带的**逐帧录像** | 额外记录每一步每个量 ⇒ 用来抽位姿做 CAD 动画;体积大(几百 MB 级) |
+| **总闸** | 一排出厂检验 | `tools/check_all.sh`:50 项自动检查(装配位置、几何、判据、材料、公差……)⇒ **全绿才算这一批可信**;每改一处代码都要全跑一遍(约 30–40 分钟) |
+| **门禁** | 出厂检验里的**一项** | 多为**两个独立算出来的结果互相对照**(例如「CAD 里的机架位置」vs「渲染出来的机架位置」必须一致) |
+| **派生件** | 能重新算出来的文件 | 由 request/源码/几何可确定地重建 ⇒ **通常不进版本库**;但**一旦被门禁依赖,就不是随手可删的垃圾**(本轮踩过的坑) |
+| **挂接树** | 零件的装配关系树 | `motion/tree_*.json`:谁装在谁身上、每个在世界坐标的哪儿 |
+| **备份快照** | 早期开发时的整仓拷贝 | `artifacts/backup/`:147 份 × 149 个历史项目 ⇒ 已收缩到只留**每项目最新一份的源码与设计** |
+
 
 
