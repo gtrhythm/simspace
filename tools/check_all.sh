@@ -51,13 +51,16 @@ run "几何可复现性(头部无日期+哈希对账)" python3 tools/validate/ch
 # ★ **定义一致性**(④ 陈旧产物 / ⑦ 导出链路自证)：以前这项**没人跑** ⇒ 它的红没人看见
 #   (本轮修掉一个真 bug：它把**信封**也当请求扫 ⇒ 必然 FAIL)
 run "定义一致性 definition_check" kernel-rs/target/release/definition_check --space apps/laser-engraver/space/le-engraver.json
-# ★ **依赖顺序(2026-12-16 修正)**:装配层级(G8–G10)是 **`artifacts/<app>/assembly-tree.step` 的生产者**,
-#   而「精确档」的回归段里的**外部验证**要读那个产物来核「装配子节点数/逐件颜色」
-#   ⇒ 生产者排在消费者前面 ⇒ 否则外部验证读到的是**上一轮**的旧产物 ⇒ 必然报「产物陈旧」(假红)。
+# ★ **依赖顺序(2026-12-16 修正)**:装配产物的**生产者必须排在消费者前面**:
+#   ① `p3-check` → 产 `artifacts/<app>/csg-tree.json` + `assembly.step`(裸 STEP)
+#   ② `m5-check` → 读 csg-tree,产 `assembly-tree.step`(带 XCAF 装配与逐件颜色)
+#   ③ 「精确档」回归段里的**外部验证** → 读上面两个产物核「装配子节点数/逐件颜色」
+#   ⇒ 原顺序(精确档 → p3-check → m5-check)⇒ 外部验证读到的是**上一轮**的旧产物
+#      ⇒ 必然报「产物陈旧」(假红)⇒ 已按依赖链重排。
+run "装配投影 p3-check"        bash tools/mesh-export/p3-check.sh
 run "装配层级+装配包 G8–G10"    bash tools/validate/m5-check.sh
 run "精确档(解析 B-rep)+回归"  bash tools/validate/exact-check.sh
-echo "--- 投影与登记 ---"
-run "装配投影 p3-check"        bash tools/mesh-export/p3-check.sh
+echo "--- 登记与结算 ---"
 run "登记表 R1–R8"            bash tools/registry/check_registry.sh
 echo "--- 制造包 ---"
 run "制造包机检"               bash tools/check_manufacturing_parts.sh
