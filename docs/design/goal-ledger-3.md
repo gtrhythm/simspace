@@ -630,6 +630,7 @@
 | 12 | ★ **手填值 vs 网格真值:只登记、不接管** —— 门禁输出「手填 mass vs 网格体积×密度」对照;密度/材料名对不上的 ⇒ 登记「**不可判定**」⇒ **不猜、不兜底**;**差异不判红** ⇒ 采信哪个是**人的决定**(物理值一旦接管,判据结论会变 ⇒ 须经人裁决并重跑) | 门禁输出的「一致/差异/体积不可信/不可判定」四类 |
 | 13 | ★ **没做到的(诚实边界)**:本轮**物理仍然不吃几何** —— 只是把真值算出来并钉住;`bounds` 仍为 0 处 ⇒ 候选筛选仍是「全进候选」;D-5(冲击/互补接触)**不适配现有分层** ⇒ 「真几何-几何接触」是**能力缺口**,不在本轮与下一步范围 | ADR-0062「后果」段 |
 | 14 | ★ **下一步的前置决策(已查清,待拍板)**:要让 `bounds` 进空间,必须先定**世界位置的唯一真源** —— 内核的成员位置**只有 `pose.position`**(`loader.rs` 不处理 offset/parent/world)⇒ 而真实布局只在**投影侧**(visual-map 的 `parts[].offset` + placement 链 + 运行快照)⇒ ⇒ 三条候选:① 布局写回空间定义(空间变成"带布局的实例")② 装载期扩展读投影侧产物注入 ③ 内核支持 offset/parent 链。**未决 ⇒ 不擅自选** | `kernel-rs/src/loader.rs`(无 offset/parent 处理)· `catalog/visual-map.json` 的 `parts[].offset` · `motion/tree_*.json` 的 `placement.world_center_mm`(投影侧产物) |
+| 15 | ★ **总闸复验**:`check_all.sh` run52 = **PASS=51 FAIL=0 全链全绿**(新增第 51 项「几何→物理参数导出门禁(网格真值)」✓)⇒ 本轮新增能力**没有破坏任何既有门禁**;selfcheck **407/407**;`check_selected_variant` / `order_readiness` 全绿;fidelity_guard(G1–G9)全绿 | `/tmp/gate_run52.log` 末行「结果:PASS=51 FAIL=0 / 全链全绿」· `docs/design/selfcheck.py` 输出 |
 
 
 
