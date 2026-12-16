@@ -1,65 +1,78 @@
 {
- "attributes": [],
- "criteria": [],
- "functions": [],
  "members": [
   {
+   "id": "motor",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine",
+    "drive"
+   ],
+   "vars": {},
    "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "电机本体(方壳 90×40×40 mm,基准变体);包住电机筒与端盖,仅作包装投影。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "box",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "box"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.09,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.09
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.04,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.04
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.04,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.04
+     }
     },
-    "geometry.mapping": {
+    "geom_note": {
      "dim": null,
+     "value": "电机本体(方壳 90×40×40 mm,基准变体);包住电机筒与端盖,仅作包装投影。",
      "source": {
-      "id": "telehand.gear-train-A",
+      "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "box"
+     }
     },
     "part_role": {
      "dim": null,
+     "value": "drive",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "drive"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.gear-train-A",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
@@ -69,81 +82,81 @@
      0.0
     ],
     "radius": 0.053150729
+   }
+  },
+  {
+   "id": "motor_shaft",
+   "pose": {
+    "position": [
+     0.055,
+     0.0,
+     0.0
+    ]
    },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "machine",
-    "drive"
+    "shaft"
    ],
-   "id": "motor",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "电机轴 ⌀8×30 mm(生产包 §4.2:45 钢,k6 轴伸);geom_size_x/y = 直径,geom_size_z = 轴伸长。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "cylinder",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.008,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.008
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.008,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.008
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.03,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.03
+     }
     },
-    "geometry.mapping": {
+    "geom_note": {
      "dim": null,
+     "value": "电机轴 ⌀8×30 mm(生产包 §4.2:45 钢,k6 轴伸);geom_size_x/y = 直径,geom_size_z = 轴伸长。",
      "source": {
-      "id": "telehand.gear-train-A",
+      "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "part_role": {
      "dim": null,
+     "value": "shaft",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "shaft"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "cylinder",
+     "source": {
+      "id": "telehand.gear-train-A",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
@@ -153,137 +166,151 @@
      0.0
     ],
     "radius": 0.01603122
+   }
+  },
+  {
+   "id": "motor_pinion_z12",
+   "pose": {
+    "position": [
+     0.06,
+     0.0,
+     0.0
+    ]
    },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "machine",
-    "shaft"
+    "gear"
    ],
-   "id": "motor_shaft",
-   "pose": {
-    "position": [
-     0.055,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "gear_kind": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "involute_spur"
-    },
-    "gear_mate": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "driven_gear_z60"
-    },
-    "gear_module": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0008
-    },
-    "gear_pressure_angle_deg": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 20.0
-    },
-    "gear_profile_shift": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "gear_shaft_dia": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.008
-    },
-    "gear_teeth": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 12
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "小齿轮 z=12 m=0.8 b=8(基准变体,生产包 §1.1);geom_size_x/y = 齿顶圆 d_a=m(z+2)=11.2 mm,geom_size_z = 齿宽 b。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "cylinder",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.0112,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0112
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.0112,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0112
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.008,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.008
+     }
     },
-    "geometry.csg": {
+    "geom_note": {
      "dim": null,
+     "value": "小齿轮 z=12 m=0.8 b=8(基准变体,生产包 §1.1);geom_size_x/y = 齿顶圆 d_a=m(z+2)=11.2 mm,geom_size_z = 齿宽 b。",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "gear",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_kind": {
+     "dim": null,
+     "value": "involute_spur",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_teeth": {
+     "dim": null,
+     "value": 12,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_module": {
+     "dim": "m",
+     "value": 0.0008,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_profile_shift": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_pressure_angle_deg": {
+     "dim": null,
+     "value": 20.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_shaft_dia": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_mate": {
+     "dim": null,
+     "value": "driven_gear_z60",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "csg",
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
+     }
+    },
+    "geometry.csg": {
+     "dim": null,
      "value": {
+      "op": "subtract",
       "a": {
+       "prim": "extrude",
+       "profile_csv": "artifacts/gear-design-A/profiles/motor_pinion_z12.csv",
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "extrude",
-       "profile_csv": "artifacts/gear-design-A/profiles/motor_pinion_z12.csv"
+       }
       },
       "b": {
+       "prim": "cylinder",
        "center": [
         0,
         0,
@@ -294,27 +321,13 @@
        },
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "cylinder"
-      },
-      "op": "subtract"
-     }
-    },
-    "geometry.mapping": {
-     "dim": null,
+       }
+      }
+     },
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
-     "value": "csg"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "gear"
+     }
     }
    },
    "bounds": {
@@ -324,81 +337,81 @@
      0.0
     ],
     "radius": 0.008872429
+   }
+  },
+  {
+   "id": "gearbox_housing",
+   "pose": {
+    "position": [
+     0.0888,
+     0.0,
+     0.0
+    ]
    },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "machine",
-    "gear"
+    "housing"
    ],
-   "id": "motor_pinion_z12",
-   "pose": {
-    "position": [
-     0.06,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "减速箱壳 100×70×45 mm(基准变体;CAD 现状是实心块 —— 缺陷 D6,应为空腔+轴承座,真源里如实按实心块记)。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "box",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "box"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.1,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.1
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.07,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.07
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.045,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.045
+     }
     },
-    "geometry.mapping": {
+    "geom_note": {
      "dim": null,
+     "value": "减速箱壳 100×70×45 mm(基准变体;CAD 现状是实心块 —— 缺陷 D6,应为空腔+轴承座,真源里如实按实心块记)。",
      "source": {
-      "id": "telehand.gear-train-A",
+      "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "box"
+     }
     },
     "part_role": {
      "dim": null,
+     "value": "housing",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "housing"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.gear-train-A",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
@@ -408,15 +421,10 @@
      0.0
     ],
     "radius": 0.065048059
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "machine",
-    "housing"
-   ],
-   "id": "gearbox_housing",
+   }
+  },
+  {
+   "id": "driven_gear_z60",
    "pose": {
     "position": [
      0.0888,
@@ -424,121 +432,140 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine",
+    "gear"
+   ],
+   "vars": {},
    "attrs": {
-    "gear_kind": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "involute_spur"
-    },
-    "gear_mate": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "motor_pinion_z12"
-    },
-    "gear_module": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0008
-    },
-    "gear_pressure_angle_deg": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 20.0
-    },
-    "gear_profile_shift": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "gear_shaft_dia": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.01
-    },
-    "gear_teeth": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 60
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "大齿轮 z=60 m=0.8 b=8(基准变体,生产包 §1.1);geom_size_x/y = d_a=m(z+2)=49.6 mm,geom_size_z = 齿宽 b。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "cylinder",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.0496,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0496
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.0496,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0496
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.008,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.008
+     }
     },
-    "geometry.csg": {
+    "geom_note": {
      "dim": null,
+     "value": "大齿轮 z=60 m=0.8 b=8(基准变体,生产包 §1.1);geom_size_x/y = d_a=m(z+2)=49.6 mm,geom_size_z = 齿宽 b。",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "gear",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_kind": {
+     "dim": null,
+     "value": "involute_spur",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_teeth": {
+     "dim": null,
+     "value": 60,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_module": {
+     "dim": "m",
+     "value": 0.0008,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_profile_shift": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_pressure_angle_deg": {
+     "dim": null,
+     "value": 20.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_shaft_dia": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_mate": {
+     "dim": null,
+     "value": "motor_pinion_z12",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "csg",
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
+     }
+    },
+    "geometry.csg": {
+     "dim": null,
      "value": {
+      "op": "subtract",
       "a": {
+       "prim": "extrude",
+       "profile_csv": "artifacts/gear-design-A/profiles/driven_gear_z60.csv",
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "extrude",
-       "profile_csv": "artifacts/gear-design-A/profiles/driven_gear_z60.csv"
+       }
       },
       "b": {
+       "prim": "cylinder",
        "center": [
         0,
         0,
@@ -549,27 +576,13 @@
        },
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "cylinder"
-      },
-      "op": "subtract"
-     }
-    },
-    "geometry.mapping": {
-     "dim": null,
+       }
+      }
+     },
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
-     "value": "csg"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "gear"
+     }
     }
    },
    "bounds": {
@@ -579,6 +592,16 @@
      0.0
     ],
     "radius": 0.035299858
+   }
+  },
+  {
+   "id": "output_sprocket_z30",
+   "pose": {
+    "position": [
+     0.0888,
+     0.0,
+     0.032
+    ]
    },
    "env_accept": [
     "inertial"
@@ -587,129 +610,133 @@
     "machine",
     "gear"
    ],
-   "id": "driven_gear_z60",
-   "pose": {
-    "position": [
-     0.0888,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "gear_kind": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "involute_spur"
-    },
-    "gear_mate": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "drum_sprocket_z30"
-    },
-    "gear_module": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0016
-    },
-    "gear_pressure_angle_deg": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 20.0
-    },
-    "gear_profile_shift": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "gear_shaft_dia": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.01
-    },
-    "gear_teeth": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 30
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "输出链轮 z=30 m=1.6(基准变体,生产包 §1.1;缺陷 D4:BOM 说滚子链 p=5.0,CAD 说直齿轮 m=1.6 —— 真源按 CAD 记,矛盾写进投影报告);geom_size_x/y = d_a=m(z+2)=51.2 mm,geom_size_z = 轮宽。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "cylinder",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.0512,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0512
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.0512,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0512
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.006,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.006
+     }
     },
-    "geometry.csg": {
+    "geom_note": {
      "dim": null,
+     "value": "输出链轮 z=30 m=1.6(基准变体,生产包 §1.1;缺陷 D4:BOM 说滚子链 p=5.0,CAD 说直齿轮 m=1.6 —— 真源按 CAD 记,矛盾写进投影报告);geom_size_x/y = d_a=m(z+2)=51.2 mm,geom_size_z = 轮宽。",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "gear",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_kind": {
+     "dim": null,
+     "value": "involute_spur",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_teeth": {
+     "dim": null,
+     "value": 30,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_module": {
+     "dim": "m",
+     "value": 0.0016,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_profile_shift": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_pressure_angle_deg": {
+     "dim": null,
+     "value": 20.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_shaft_dia": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_mate": {
+     "dim": null,
+     "value": "drum_sprocket_z30",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "csg",
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
+     }
+    },
+    "geometry.csg": {
+     "dim": null,
      "value": {
+      "op": "subtract",
       "a": {
+       "prim": "extrude",
+       "profile_csv": "artifacts/gear-design-A/profiles/output_sprocket_z30.csv",
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "extrude",
-       "profile_csv": "artifacts/gear-design-A/profiles/output_sprocket_z30.csv"
+       }
       },
       "b": {
+       "prim": "cylinder",
        "center": [
         0,
         0,
@@ -720,27 +747,13 @@
        },
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "cylinder"
-      },
-      "op": "subtract"
-     }
-    },
-    "geometry.mapping": {
-     "dim": null,
+       }
+      }
+     },
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
-     "value": "csg"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "gear"
+     }
     }
    },
    "bounds": {
@@ -750,81 +763,81 @@
      0.032
     ],
     "radius": 0.036327951
+   }
+  },
+  {
+   "id": "drum",
+   "pose": {
+    "position": [
+     0.19,
+     0.0,
+     0.0
+    ]
    },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "machine",
-    "gear"
+    "drum"
    ],
-   "id": "output_sprocket_z30",
-   "pose": {
-    "position": [
-     0.0888,
-     0.0,
-     0.032
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "卷筒 ⌀80×60 mm(基准变体,生产包 §4.3);geom_size_x/y = 直径,geom_size_z = 筒长(行程由筒长×绳径决定,长行程档由 variants/gear-long-stroke.json 覆盖 geom_size_z)。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "cylinder",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.08,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.08
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.08,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.08
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.06,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.06
+     }
     },
-    "geometry.mapping": {
+    "geom_note": {
      "dim": null,
+     "value": "卷筒 ⌀80×60 mm(基准变体,生产包 §4.3);geom_size_x/y = 直径,geom_size_z = 筒长(行程由筒长×绳径决定,长行程档由 variants/gear-long-stroke.json 覆盖 geom_size_z)。",
      "source": {
-      "id": "telehand.gear-train-A",
+      "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "part_role": {
      "dim": null,
+     "value": "drum",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "drum"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "cylinder",
+     "source": {
+      "id": "telehand.gear-train-A",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
@@ -834,137 +847,151 @@
      0.0
     ],
     "radius": 0.064031242
+   }
+  },
+  {
+   "id": "drum_sprocket_z30",
+   "pose": {
+    "position": [
+     0.19,
+     0.0,
+     0.043
+    ]
    },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "machine",
-    "drum"
+    "gear"
    ],
-   "id": "drum",
-   "pose": {
-    "position": [
-     0.19,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "gear_kind": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "involute_spur"
-    },
-    "gear_mate": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "output_sprocket_z30"
-    },
-    "gear_module": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0016
-    },
-    "gear_pressure_angle_deg": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 20.0
-    },
-    "gear_profile_shift": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "gear_shaft_dia": {
-     "dim": "m",
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 0.01
-    },
-    "gear_teeth": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": 30
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "卷筒链轮 z=30 m=1.6(基准变体,生产包 §1.1;缺陷 D5:CAD 里它与卷筒实体轴向重叠 ≈36 mm —— 真源如实按标称位置记);geom_size_x/y = d_a,geom_size_z = 轮宽。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "cylinder",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "cylinder"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.0512,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0512
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.0512,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.0512
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.006,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.006
+     }
     },
-    "geometry.csg": {
+    "geom_note": {
      "dim": null,
+     "value": "卷筒链轮 z=30 m=1.6(基准变体,生产包 §1.1;缺陷 D5:CAD 里它与卷筒实体轴向重叠 ≈36 mm —— 真源如实按标称位置记);geom_size_x/y = d_a,geom_size_z = 轮宽。",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "gear",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_kind": {
+     "dim": null,
+     "value": "involute_spur",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_teeth": {
+     "dim": null,
+     "value": 30,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_module": {
+     "dim": "m",
+     "value": 0.0016,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_profile_shift": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_pressure_angle_deg": {
+     "dim": null,
+     "value": 20.0,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_shaft_dia": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "gear_mate": {
+     "dim": null,
+     "value": "output_sprocket_z30",
+     "source": {
+      "id": "gear-train-A.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "csg",
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
+     }
+    },
+    "geometry.csg": {
+     "dim": null,
      "value": {
+      "op": "subtract",
       "a": {
+       "prim": "extrude",
+       "profile_csv": "artifacts/gear-design-A/profiles/drum_sprocket_z30.csv",
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "extrude",
-       "profile_csv": "artifacts/gear-design-A/profiles/drum_sprocket_z30.csv"
+       }
       },
       "b": {
+       "prim": "cylinder",
        "center": [
         0,
         0,
@@ -975,27 +1002,13 @@
        },
        "height": {
         "$attr": "geom_size_z"
-       },
-       "prim": "cylinder"
-      },
-      "op": "subtract"
-     }
-    },
-    "geometry.mapping": {
-     "dim": null,
+       }
+      }
+     },
      "source": {
       "id": "telehand.gear-train-A",
       "version": "1.0"
-     },
-     "value": "csg"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "gear"
+     }
     }
    },
    "bounds": {
@@ -1005,81 +1018,80 @@
      0.043
     ],
     "radius": 0.036327951
+   }
+  },
+  {
+   "id": "payload_12kg",
+   "pose": {
+    "position": [
+     0.19,
+     0.0,
+     -0.25
+    ]
    },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "machine",
-    "gear"
+    "load"
    ],
-   "id": "drum_sprocket_z30",
-   "pose": {
-    "position": [
-     0.19,
-     0.0,
-     0.043
-    ]
-   },
-   "vars": {}
-  },
-  {
+   "vars": {},
    "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "gear-train-A.parts",
-      "version": "1.0"
-     },
-     "value": "吊挂载荷 12 kg 的货物箱(300×200×150 mm,标称);生产包 §2 D7 的溜车对象。"
-    },
     "geom_shape": {
      "dim": null,
+     "value": "box",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "box"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 0.3,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.3
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.2,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.2
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.15,
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": 0.15
+     }
     },
-    "geometry.mapping": {
+    "geom_note": {
      "dim": null,
+     "value": "吊挂载荷 12 kg 的货物箱(300×200×150 mm,标称);生产包 §2 D7 的溜车对象。",
      "source": {
-      "id": "telehand.gear-train-A",
+      "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "box"
+     }
     },
     "part_role": {
      "dim": null,
+     "value": "payload",
      "source": {
       "id": "gear-train-A.parts",
       "version": "1.0"
-     },
-     "value": "payload"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "telehand.gear-train-A",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
@@ -1089,51 +1101,39 @@
      -0.25
     ],
     "radius": 0.195256242
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "load"
-   ],
-   "id": "payload_12kg",
-   "pose": {
-    "position": [
-     0.19,
-     0.0,
-     -0.25
-    ]
-   },
-   "vars": {}
+   }
   }
  ],
+ "functions": [],
+ "attributes": [],
+ "criteria": [],
  "settings": {
-  "budget": {
-   "max_steps": 100000,
-   "max_substeps": 10000000
-  },
-  "env_assumptions": [
-   {
-    "id": "inertial"
-   }
-  ],
   "frame": {
    "name": "gear_train_A",
    "units": {
     "length": "m"
    }
   },
-  "parallel": {
-   "units": 1
+  "env_assumptions": [
+   {
+    "id": "inertial"
+   }
+  ],
+  "step_requests": [],
+  "budget": {
+   "max_steps": 100000,
+   "max_substeps": 10000000
+  },
+  "record_policy": {
+   "mode": "full",
+   "block_size": 16
   },
   "read_ledger": {
    "max_entries": 32
   },
-  "record_policy": {
-   "block_size": 16,
-   "mode": "full"
-  },
   "seed": 20261126,
-  "step_requests": []
+  "parallel": {
+   "units": 1
+  }
  }
 }

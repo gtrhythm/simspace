@@ -1,491 +1,3470 @@
 {
- "attributes": [
+ "members": [
   {
-   "dim": null,
-   "name": "axis_role",
-   "owner": {
-    "id": "head_x",
-    "pair": [
-     "axis_x",
-     "head"
+   "id": "axis_x",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
     ]
    },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "axis"
-  },
-  {
-   "dim": "m",
-   "name": "cal_interval",
-   "owner": {
-    "id": "head_x",
-    "pair": [
-     "axis_x",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": "K",
-   "name": "cal_temp_delta",
-   "owner": {
-    "id": "head_x",
-    "pair": [
-     "axis_x",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 2.0
-  },
-  {
-   "dim": null,
-   "name": "axis_role",
-   "owner": {
-    "id": "head_y",
-    "pair": [
-     "axis_y",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "axis"
-  },
-  {
-   "dim": "m",
-   "name": "cal_interval",
-   "owner": {
-    "id": "head_y",
-    "pair": [
-     "axis_y",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": "K",
-   "name": "cal_temp_delta",
-   "owner": {
-    "id": "head_y",
-    "pair": [
-     "axis_y",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 2.0
-  },
-  {
-   "dim": null,
-   "name": "axis_role",
-   "owner": {
-    "id": "head_z",
-    "pair": [
-     "axis_z",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "axis"
-  },
-  {
-   "dim": "m",
-   "name": "cal_interval",
-   "owner": {
-    "id": "head_z",
-    "pair": [
-     "axis_z",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": "K",
-   "name": "cal_temp_delta",
-   "owner": {
-    "id": "head_z",
-    "pair": [
-     "axis_z",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 2.0
-  },
-  {
-   "dim": null,
-   "name": "axis_role",
-   "owner": {
-    "id": "head_a",
-    "pair": [
-     "axis_a",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "axis"
-  },
-  {
-   "dim": "m",
-   "name": "cal_interval",
-   "owner": {
-    "id": "head_a",
-    "pair": [
-     "axis_a",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": "K",
-   "name": "cal_temp_delta",
-   "owner": {
-    "id": "head_a",
-    "pair": [
-     "axis_a",
-     "head"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": 2.0
-  },
-  {
-   "dim": null,
-   "name": "work_role",
-   "owner": {
-    "id": "head_work",
-    "pair": [
-     "head",
-     "workpiece"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "work"
-  },
-  {
-   "dim": null,
-   "name": "proj_pair_role",
-   "owner": {
-    "id": "head_proj",
-    "pair": [
-     "head",
-     "projector"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "head_projector"
-  },
-  {
-   "dim": null,
-   "name": "support_role",
-   "owner": {
-    "id": "frame_bench",
-    "pair": [
-     "bench",
-     "frame"
-    ]
-   },
-   "source": {
-    "id": "laser-engraver.le-v1",
-    "version": "1.0"
-   },
-   "value": "support"
-  }
- ],
- "criteria": [
-  {
-   "agg": "last",
-   "id": "accuracy_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "m",
-     "value": 0.0001
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "err_total"
-    }
+   "env_accept": [
+    "inertial"
    ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "max",
-   "id": "drift_bounded",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "m",
-     "value": 0.0001
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "err_abs"
-    }
+   "groups": [
+    "axis"
    ],
-   "window": {
-    "kind": "full"
-   }
-  },
-  {
-   "agg": "max",
-   "id": "cal_resid_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
+   "vars": {
+    "pos_target": {
      "dim": "m",
-     "value": 5e-05
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "cal_resid"
-    }
-   ],
-   "window": {
-    "kind": "full"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "resolution_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "m",
-     "value": 0.0001
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "engrave_res"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "kerf_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "m",
-     "value": 0.0003
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "kerf"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "max",
-   "id": "err_decomp",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "m",
-     "value": 1.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "backlash_err"
-    },
-    {
-     "mode": "pair",
-     "name": "pitch_err"
-    },
-    {
-     "mode": "pair",
-     "name": "thermal_err"
-    },
-    {
-     "mode": "pair",
-     "name": "defl_err"
-    },
-    {
-     "mode": "pair",
-     "name": "tilt_err"
-    },
-    {
-     "mode": "pair",
-     "name": "lost_err"
-    }
-   ],
-   "window": {
-    "kind": "full"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "support_gap_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "m",
-     "value": 0.0002
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "seat_gap"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "support_load_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
-   },
-   "params": {
-    "threshold": {
-     "dim": "N",
      "value": 0.0
+    },
+    "cmd_vel": {
+     "dim": "m/s",
+     "value": 0.0
+    },
+    "prog_index": {
+     "dim": null,
+     "value": 0.0
+    },
+    "pos_act": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "pos_prev": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "backlash_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "pitch_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "thermal_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "defl_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "lost_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "tilt_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "err_total": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "err_abs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "cam_obs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "cal_corr": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "cal_new": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "cal_resid": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "cal_dist": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "dir_state": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
+    },
+    "cal_temp": {
+     "dim": "K",
+     "value": 293.15,
+     "owner": {
+      "pair": [
+       "axis_x",
+       "head"
+      ],
+      "id": "head_x"
+     }
     }
    },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "bearing_violation"
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.2,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);X 轴行程体量:沿 X 的行程 200 mm(machine_layout.travel_x)× 型材截面 40 mm × 40 mm(PROFILE)。500 mm 档由 variants/large-500.json 的 geom_size_x@member:axis_x 覆盖为 0.5。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "axis",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "travel": {
+     "dim": "m",
+     "value": 0.2,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "lead": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "steps_per_rev": {
+     "dim": null,
+     "value": 200.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "microsteps": {
+     "dim": null,
+     "value": 16.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "backlash": {
+     "dim": "m",
+     "value": 5e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pitch_err_ppm": {
+     "dim": null,
+     "value": 100.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_coeff": {
+     "dim": null,
+     "value": 1.15e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "axial_compliance": {
+     "dim": "m/N",
+     "value": 4e-06,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cut_force": {
+     "dim": "N",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "holding_torque": {
+     "dim": null,
+     "value": 0.363,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_speed": {
+     "dim": "m/s",
+     "value": 0.3,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_accel": {
+     "dim": "m/s^2",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "motion": {
+     "dim": null,
+     "value": "lead_screw",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "tilt_coupling": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "pos_target@member:axis_x",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "translate-x",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/x_rail_a.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       0.0,
+       -0.02,
+       0.26
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
     }
-   ],
-   "window": {
-    "kind": "final"
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     -0.02,
+     0.98
+    ],
+    "radius": 0.121860576
    }
   },
   {
-   "agg": "last",
-   "id": "contact_pressure_below_tensile_ok",
-   "impl": {
-    "id": "le.abs_criterion",
-    "version": "1.0"
+   "id": "axis_y",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
    },
-   "note": "★ 阈值暂用 **S45C 抗拉强度下限 690 N/mm²**(KHK Gear Materials 表 9.1 · JIS S45C)作**代理上限**;★ **许用接触压力**尚无权威出处 ⇒ 本判据只能说明『接触压力没超过材料抗拉强度量级』，**不等于**『接触安全』(真实许用值通常远低于抗拉强度)⇒ 该限制已登记在 catalog/fidelity.json 的 known_uncovered。",
-   "params": {
-    "threshold": {
-     "dim": "Pa",
-     "value": 690000000.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "contact_p_max"
-    }
+   "env_accept": [
+    "inertial"
    ],
-   "window": {
-    "kind": "final"
+   "groups": [
+    "axis"
+   ],
+   "vars": {
+    "pos_target": {
+     "dim": "m",
+     "value": 0.0
+    },
+    "cmd_vel": {
+     "dim": "m/s",
+     "value": 0.0
+    },
+    "prog_index": {
+     "dim": null,
+     "value": 0.0
+    },
+    "pos_act": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "pos_prev": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "backlash_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "pitch_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "thermal_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "defl_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "lost_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "tilt_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "err_total": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "err_abs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "cam_obs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "cal_corr": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "cal_new": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "cal_resid": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "cal_dist": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "dir_state": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    },
+    "cal_temp": {
+     "dim": "K",
+     "value": 293.15,
+     "owner": {
+      "pair": [
+       "axis_y",
+       "head"
+      ],
+      "id": "head_y"
+     }
+    }
+   },
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.2,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);Y 轴行程体量:沿 Y 的行程 200 mm(machine_layout.travel_y)× 型材截面 40 mm × 40 mm(PROFILE)。500 mm 档由 variants/large-500.json 的 geom_size_y@member:axis_y 覆盖为 0.5。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "axis",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "travel": {
+     "dim": "m",
+     "value": 0.2,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "lead": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "steps_per_rev": {
+     "dim": null,
+     "value": 200.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "microsteps": {
+     "dim": null,
+     "value": 16.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "backlash": {
+     "dim": "m",
+     "value": 5e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pitch_err_ppm": {
+     "dim": null,
+     "value": 100.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_coeff": {
+     "dim": null,
+     "value": 1.15e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "axial_compliance": {
+     "dim": "m/N",
+     "value": 4e-06,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cut_force": {
+     "dim": "N",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "holding_torque": {
+     "dim": null,
+     "value": 0.363,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_speed": {
+     "dim": "m/s",
+     "value": 0.3,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_accel": {
+     "dim": "m/s^2",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "motion": {
+     "dim": null,
+     "value": "lead_screw",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "tilt_coupling": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "pos_target@member:axis_y",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "translate-y",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/y_rail_left.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       -0.105,
+       0.09,
+       0.23
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     -0.105,
+     0.09,
+     0.95
+    ],
+    "radius": 0.250898386
+   }
+  },
+  {
+   "id": "axis_z",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "axis"
+   ],
+   "vars": {
+    "pos_target": {
+     "dim": "m",
+     "value": 0.0
+    },
+    "cmd_vel": {
+     "dim": "m/s",
+     "value": 0.0
+    },
+    "prog_index": {
+     "dim": null,
+     "value": 0.0
+    },
+    "pos_act": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "pos_prev": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "backlash_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "pitch_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "thermal_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "defl_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "lost_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "tilt_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "err_total": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "err_abs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "cam_obs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "cal_corr": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "cal_new": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "cal_resid": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "cal_dist": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "dir_state": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    },
+    "cal_temp": {
+     "dim": "K",
+     "value": 293.15,
+     "owner": {
+      "pair": [
+       "axis_z",
+       "head"
+      ],
+      "id": "head_z"
+     }
+    }
+   },
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.12,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);Z 轴行程体量:沿 Z 的行程 100 mm(machine_layout.travel_z);截面取 z_mast 的 40 × 120 mm。500 mm 档由 variants/large-500.json 的 geom_size_z@member:axis_z 覆盖为 0.5。3D 模型里 Z 运动体现在头上(z_carriage/laser_head),本成员没有独立装配件。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "axis",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "travel": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "lead": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "steps_per_rev": {
+     "dim": null,
+     "value": 200.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "microsteps": {
+     "dim": null,
+     "value": 16.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "backlash": {
+     "dim": "m",
+     "value": 5e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pitch_err_ppm": {
+     "dim": null,
+     "value": 100.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_coeff": {
+     "dim": null,
+     "value": 1.15e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "axial_compliance": {
+     "dim": "m/N",
+     "value": 4e-06,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cut_force": {
+     "dim": "N",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "holding_torque": {
+     "dim": null,
+     "value": 0.363,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_speed": {
+     "dim": "m/s",
+     "value": 0.3,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_accel": {
+     "dim": "m/s^2",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "motion": {
+     "dim": null,
+     "value": "lead_screw",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "tilt_coupling": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "pos_target@member:axis_z",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "translate-z",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       -0.14,
+       0.0,
+       0.1
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     -0.14,
+     0.0,
+     0.82
+    ],
+    "radius": 0.105059737
+   }
+  },
+  {
+   "id": "axis_a",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "axis"
+   ],
+   "vars": {
+    "pos_target": {
+     "dim": "m",
+     "value": 0.0
+    },
+    "cmd_vel": {
+     "dim": "m/s",
+     "value": 0.0
+    },
+    "prog_index": {
+     "dim": null,
+     "value": 0.0
+    },
+    "pos_act": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "pos_prev": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "backlash_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "pitch_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "thermal_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "defl_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "lost_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "tilt_err": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "err_total": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "err_abs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "cam_obs": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "cal_corr": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "cal_new": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "cal_resid": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "cal_dist": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "dir_state": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    },
+    "cal_temp": {
+     "dim": "K",
+     "value": 293.15,
+     "owner": {
+      "pair": [
+       "axis_a",
+       "head"
+      ],
+      "id": "head_a"
+     }
+    }
+   },
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "cylinder",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.15,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.15,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "A 轴 = 旋转台:直径 150 mm(r=75 mm)× 高 30 mm,取自 machine_model.rs 的 rotary_table 圆柱;与行程无关(不随变体变),轴上无独立装配件本体,旋转台即其视觉件。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "axis",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "travel": {
+     "dim": "m",
+     "value": 0.3141592653589793,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "lead": {
+     "dim": "m",
+     "value": 0.008,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "steps_per_rev": {
+     "dim": null,
+     "value": 200.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "microsteps": {
+     "dim": null,
+     "value": 16.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "backlash": {
+     "dim": "m",
+     "value": 5e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pitch_err_ppm": {
+     "dim": null,
+     "value": 100.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_coeff": {
+     "dim": null,
+     "value": 1.15e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "axial_compliance": {
+     "dim": "m/N",
+     "value": 4e-06,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cut_force": {
+     "dim": "N",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "holding_torque": {
+     "dim": null,
+     "value": 0.363,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_speed": {
+     "dim": "m/s",
+     "value": 0.3,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "max_accel": {
+     "dim": "m/s^2",
+     "value": 2.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "motion": {
+     "dim": null,
+     "value": "rotary_screw",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "tilt_coupling": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "pos_target@member:axis_a",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-z",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/rotary_table.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.0,
+       0.02
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.74
+    ],
+    "radius": 0.076485293
+   }
+  },
+  {
+   "id": "frame",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine"
+   ],
+   "vars": {
+    "seat_gap": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "bearing_margin": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "mu_pair": {
+     "dim": null,
+     "value": 0.6,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "bearing_violation": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "contact_force": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "contact_length": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "curvature_a": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "curvature_b": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "modulus_a": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "poisson_a": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "modulus_b": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "poisson_b": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "contact_p_max": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "contact_width": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "contact_tau_max": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    },
+    "contact_von_mises": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "bench",
+       "frame"
+      ],
+      "id": "frame_bench"
+     }
+    }
+   },
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.32,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.32,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.35,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);机架外形包络:床身 320 × 320 mm(machine_layout.bed = 行程 200 mm + 两端各 60 mm)× 总高 350 mm(床板 20 mm + 立柱高 330 mm)。500 mm 档覆盖为 620 × 620 × 750 mm。含 bed/column_left/column_right/x_beam/z_mast 五件。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "frame",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "profile": {
+     "dim": null,
+     "value": "4040-6063",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "frame_material": {
+     "dim": null,
+     "value": "aluminum_6063",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_coeff": {
+     "dim": null,
+     "value": 2.3e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "base_z": {
+     "dim": "m",
+     "value": 0.0,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "mass": {
+     "dim": "kg",
+     "value": 45.0,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/bed.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "bench",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.0,
+       0.72
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    },
+    "foot_length": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "foot_edge_radius": {
+     "dim": "m",
+     "value": 0.002,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "frame_modulus": {
+     "dim": "Pa",
+     "value": 210000000000.0,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "frame_poisson": {
+     "dim": null,
+     "value": 0.3,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.72
+    ],
+    "radius": 0.228982575
+   }
+  },
+  {
+   "id": "bench",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine",
+    "support"
+   ],
+   "vars": {},
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.9,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.7,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.72,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "★ **支撑件(工作台)**:机器坐在它上面。台面 900 × 700 mm、台高 720 mm;台面顶面 z = 0 ⇒ 机器底面正好落在台面上。这一件**进真源**(不是渲染层加布景)⇒ 图与模型一致。★ 诚实边界:本仓库的内核**没有接触/承压模型** ⇒ 这里的 `bears_members` / `load_capacity`是**声明**(记录意图),不参与动力学。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "support",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "bears_members": {
+     "dim": null,
+     "value": [
+      "frame"
+     ],
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "load_capacity": {
+     "dim": "N",
+     "value": 1200.0,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "steel_frame_wood_top",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "support_top_z": {
+     "dim": "m",
+     "value": 0.0,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "mu_support": {
+     "dim": null,
+     "value": 0.6,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/bench.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "top_modulus": {
+     "dim": "Pa",
+     "value": 210000000000.0,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "top_poisson": {
+     "dim": null,
+     "value": 0.3,
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "radius": 0.672792474
+   }
+  },
+  {
+   "id": "head",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine"
+   ],
+   "vars": {
+    "head_temp": {
+     "dim": "K",
+     "value": 293.15
+    },
+    "tilt_x": {
+     "dim": null,
+     "value": 0.0
+    },
+    "tilt_y": {
+     "dim": null,
+     "value": 0.0
+    },
+    "tilt_meas_x": {
+     "dim": null,
+     "value": 0.0
+    },
+    "tilt_meas_y": {
+     "dim": null,
+     "value": 0.0
+    },
+    "beam_power": {
+     "dim": "W",
+     "value": 0.0
+    },
+    "energy_density": {
+     "dim": "J/m^2",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "head",
+       "workpiece"
+      ],
+      "id": "head_work"
+     }
+    },
+    "engrave_res": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "head",
+       "workpiece"
+      ],
+      "id": "head_work"
+     }
+    },
+    "kerf": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "head",
+       "workpiece"
+      ],
+      "id": "head_work"
+     }
+    },
+    "mark_depth": {
+     "dim": "m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "head",
+       "workpiece"
+      ],
+      "id": "head_work"
+     }
+    }
+   },
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.3,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "激光头 + Z 滑块:laser_head 90 × 90 × 150 mm(头高 150 mm,machine_layout.HEAD_HEIGHT)+ z_carriage 100 × 40 × 280 mm ⇒ 取 100 × 100 × 300 mm 的合成包络;与行程无关(不随变体变)。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "head",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "laser_power": {
+     "dim": "W",
+     "value": 20.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "duty": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "wavelength": {
+     "dim": "m",
+     "value": 1.064e-06,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "beam_dia": {
+     "dim": "m",
+     "value": 5e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "focal_len": {
+     "dim": "m",
+     "value": 0.1064,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cam_sigma": {
+     "dim": "m",
+     "value": 1e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cam_fov": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "feed_rate": {
+     "dim": "m/s",
+     "value": 0.25,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "derate_start": {
+     "dim": "K",
+     "value": 335.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "derate_span": {
+     "dim": "K",
+     "value": 30.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "ambient_temp": {
+     "dim": "K",
+     "value": 293.15,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_res": {
+     "dim": null,
+     "value": 1.5,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thermal_tau": {
+     "dim": "s",
+     "value": 30.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "tilt_coef": {
+     "dim": null,
+     "value": 3e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "span": {
+     "dim": "m",
+     "value": 0.2,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/z_carriage.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "axis_z",
+      "frame": "base",
+      "offset": [
+       0.14,
+       0.0,
+       0.13
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "tilt_x@member:head",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-x",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.95
+    ],
+    "radius": 0.148621664
+   }
+  },
+  {
+   "id": "camera",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine",
+    "sensor"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "camera",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "resolution_x_px": {
+     "dim": null,
+     "value": 1600.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "resolution_y_px": {
+     "dim": null,
+     "value": 1200.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pixel_size_um": {
+     "dim": null,
+     "value": 2.2,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "lens_focal_len": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "work_distance": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "相机本体 40 × 30 × 20 mm(工程估算:目录只给传感器与镜头参数,没给外壳尺寸);镜头焦距 12 mm、工作距离 100 mm 见 lens_focal_len / work_distance;与行程无关。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       0.07,
+       0.0,
+       0.17
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.07,
+     0.0,
+     0.89
+    ],
+    "radius": 0.044447068
+   }
+  },
+  {
+   "id": "projector",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.2
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine"
+   ],
+   "vars": {},
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "校正投影头:50 × 50 × 100 mm,取自 machine_model.rs 的 projector 方块;固定在机架后侧,故其成员位姿 z=0.2 m;与行程无关(不随变体变)。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "projector",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "proj_installed": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pattern_pitch": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "feature_res": {
+     "dim": "m",
+     "value": 0.0002,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "pose_err": {
+     "dim": "m",
+     "value": 5e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "proj_sigma": {
+     "dim": null,
+     "value": 3e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "frame_drift_ppm": {
+     "dim": null,
+     "value": 23.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "proj_tilt_bias": {
+     "dim": null,
+     "value": 2e-05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "proj_tilt_drift": {
+     "dim": null,
+     "value": 3e-06,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/projector.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.095,
+       0.03
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.095,
+     0.75
+    ],
+    "radius": 0.059026949
+   }
+  },
+  {
+   "id": "cal_target",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine"
+   ],
+   "vars": {},
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "标定靶标板:平面 50 mm(fiducial_size)× 50 mm,厚度按 5 mm 估(目录未给板厚);只画靶面,标定几何由 fiducial_size 决定;与行程无关。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "target",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "fiducial_size": {
+     "dim": "m",
+     "value": 0.05,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "target_x": {
+     "dim": "m",
+     "value": 0.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "target_y": {
+     "dim": "m",
+     "value": 0.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "target_z": {
+     "dim": "m",
+     "value": 0.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/cal_target.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "base",
+      "offset": [
+       -0.095,
+       0.12,
+       0.02
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     -0.095,
+     0.12,
+     0.74
+    ],
+    "radius": 0.03437181
+   }
+  },
+  {
+   "id": "workpiece",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "machine"
+   ],
+   "vars": {},
+   "attrs": {
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.24,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.16,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "板材:板厚 3 mm(thickness=0.003 m)= 物理量;平面取床身内净空 240 × 160 mm(床身 320 mm 减去两根 40 mm 立柱),避免板材与立柱几何重叠;只影响画出来的大小,不改物理。基准档值;500 mm 档由 variants/visual-large-500.json 的 geom_size_x@member:workpiece / geom_size_y@member:workpiece 覆盖为 540 × 360 mm。",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "part_role": {
+     "dim": null,
+     "value": "workpiece",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "birch_plywood",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "absorbance": {
+     "dim": null,
+     "value": 0.35,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "thickness": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "engrave_energy": {
+     "dim": "J/m^2",
+     "value": 300000.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "cut_energy": {
+     "dim": "J/m^2",
+     "value": 1900000.0,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "kerf_factor": {
+     "dim": null,
+     "value": 1.6,
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/workpiece.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "bench",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.0,
+       0.77
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.77
+    ],
+    "radius": 0.143671495
+   }
+  },
+  {
+   "id": "x_nut_seat",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "nut_seat"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "nut_seat",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "washer",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "PLA-CF(FDM 默认档;目录未给 ⇒ 显式登记;车削 6061 备选)",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/x_nut_seat.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "frame",
+      "frame": "mount",
+      "offset": [
+       0.02,
+       0.16,
+       0.16
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "M9:螺母座实体化 — 孔 ∅8(带 H8,引用 x_screw 真源),外径/高按 z_nut_seat 同族工程比;M9 前为孔位属性",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    }
+   },
+   "_note": "★ 出处统一:同一个量只能有**一个出处**(内核装载期 SOURCE_MISMATCH)⇒ 本成员的属性出处按**量名**跟随其它成员已有的出处;零件特有的量(material 等)仍留 parts 出处。",
+   "bounds": {
+    "center": [
+     0.02,
+     0.16,
+     0.88
+    ],
+    "radius": 0.020880613
+   }
+  },
+  {
+   "id": "z_nut_seat",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "nut_seat"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "nut_seat",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "washer",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    },
+    "material": {
+     "dim": null,
+     "value": "PLA-CF(FDM 默认档;目录未给 ⇒ 显式登记;车削 6061 备选)",
+     "source": {
+      "id": "laser-engraver.parts",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/z_nut_seat.mesh.json",
+     "source": {
+      "id": "laser-engraver.le-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "axis_z",
+      "frame": "mount",
+      "offset": [
+       0.02,
+       0.16,
+       0.16
+      ]
+     },
+     "source": {
+      "id": "laser-engraver.attach-tree-v1",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "M9:螺母座实体化 — 孔 ∅8(带 H8,引用 x_screw 真源),外径/高按 z_nut_seat 同族工程比;M9 前为孔位属性",
+     "source": {
+      "id": "simspace.machine_layout",
+      "version": "1.0"
+     }
+    }
+   },
+   "_note": "★ 出处统一:同一个量只能有**一个出处**(内核装载期 SOURCE_MISMATCH)⇒ 本成员的属性出处按**量名**跟随其它成员已有的出处;零件特有的量(material 等)仍留 parts 出处。",
+   "bounds": {
+    "center": [
+     -0.12,
+     0.16,
+     0.98
+    ],
+    "radius": 0.020880613
    }
   }
  ],
  "functions": [
   {
-   "failure_policy": "abort",
    "id": "gcode_motion",
    "impl": {
     "id": "le.gcode_motion",
     "version": "1.0"
    },
+   "scope": {
+    "kind": "member",
+    "predicate": {
+     "op": "in_group",
+     "group": "axis"
+    }
+   },
+   "reads": [
+    {
+     "name": "pos_target",
+     "mode": "member"
+    },
+    {
+     "name": "cmd_vel",
+     "mode": "member"
+    },
+    {
+     "name": "prog_index",
+     "mode": "member"
+    },
+    {
+     "name": "max_speed",
+     "mode": "member"
+    },
+    {
+     "name": "max_accel",
+     "mode": "member"
+    },
+    {
+     "name": "lead",
+     "mode": "member"
+    },
+    {
+     "name": "steps_per_rev",
+     "mode": "member"
+    },
+    {
+     "name": "microsteps",
+     "mode": "member"
+    },
+    {
+     "name": "travel",
+     "mode": "member"
+    }
+   ],
+   "writes": [
+    {
+     "name": "pos_target",
+     "mode": "member"
+    },
+    {
+     "name": "cmd_vel",
+     "mode": "member"
+    },
+    {
+     "name": "prog_index",
+     "mode": "member"
+    }
+   ],
+   "time_scope": "always",
    "params": {
     "program": {
-     "a": [
-      0.3,
-      0.7,
-      0.3
-     ],
      "x": [
       0.1,
       0.9,
@@ -502,548 +3481,493 @@
       0.02,
       0.12,
       0.02
+     ],
+     "a": [
+      0.3,
+      0.7,
+      0.3
      ]
     }
    },
-   "reads": [
-    {
-     "mode": "member",
-     "name": "pos_target"
-    },
-    {
-     "mode": "member",
-     "name": "cmd_vel"
-    },
-    {
-     "mode": "member",
-     "name": "prog_index"
-    },
-    {
-     "mode": "member",
-     "name": "max_speed"
-    },
-    {
-     "mode": "member",
-     "name": "max_accel"
-    },
-    {
-     "mode": "member",
-     "name": "lead"
-    },
-    {
-     "mode": "member",
-     "name": "steps_per_rev"
-    },
-    {
-     "mode": "member",
-     "name": "microsteps"
-    },
-    {
-     "mode": "member",
-     "name": "travel"
-    }
-   ],
-   "scope": {
-    "kind": "member",
-    "predicate": {
-     "group": "axis",
-     "op": "in_group"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "member",
-     "name": "pos_target"
-    },
-    {
-     "mode": "member",
-     "name": "cmd_vel"
-    },
-    {
-     "mode": "member",
-     "name": "prog_index"
-    }
-   ]
+   "failure_policy": "abort"
   },
   {
-   "failure_policy": "abort",
    "id": "laser_heat",
    "impl": {
     "id": "le.laser_heat",
     "version": "1.0"
    },
-   "reads": [
-    {
-     "mode": "member",
-     "name": "part_role"
-    },
-    {
-     "mode": "member",
-     "name": "laser_power"
-    },
-    {
-     "mode": "member",
-     "name": "duty"
-    },
-    {
-     "mode": "member",
-     "name": "thermal_res"
-    },
-    {
-     "mode": "member",
-     "name": "thermal_tau"
-    },
-    {
-     "mode": "member",
-     "name": "ambient_temp"
-    },
-    {
-     "mode": "member",
-     "name": "head_temp"
-    },
-    {
-     "mode": "member",
-     "name": "derate_start"
-    },
-    {
-     "mode": "member",
-     "name": "derate_span"
-    }
-   ],
    "scope": {
     "kind": "member",
     "predicate": {
      "op": "eq",
      "read": {
-      "mode": "member",
-      "name": "part_role"
+      "name": "part_role",
+      "mode": "member"
      },
      "value": "head"
     }
    },
-   "time_scope": "always",
-   "writes": [
+   "reads": [
     {
-     "mode": "member",
-     "name": "head_temp"
+     "name": "part_role",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "beam_power"
+     "name": "laser_power",
+     "mode": "member"
+    },
+    {
+     "name": "duty",
+     "mode": "member"
+    },
+    {
+     "name": "thermal_res",
+     "mode": "member"
+    },
+    {
+     "name": "thermal_tau",
+     "mode": "member"
+    },
+    {
+     "name": "ambient_temp",
+     "mode": "member"
+    },
+    {
+     "name": "head_temp",
+     "mode": "member"
+    },
+    {
+     "name": "derate_start",
+     "mode": "member"
+    },
+    {
+     "name": "derate_span",
+     "mode": "member"
     }
-   ]
+   ],
+   "writes": [
+    {
+     "name": "head_temp",
+     "mode": "member"
+    },
+    {
+     "name": "beam_power",
+     "mode": "member"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
   },
   {
-   "failure_policy": "abort",
    "id": "gantry_tilt",
    "impl": {
     "id": "le.gantry_tilt",
     "version": "1.0"
    },
-   "reads": [
-    {
-     "mode": "member",
-     "name": "part_role"
-    },
-    {
-     "mode": "member",
-     "name": "head_temp"
-    },
-    {
-     "mode": "member",
-     "name": "ambient_temp"
-    },
-    {
-     "mode": "member",
-     "name": "tilt_coef"
-    }
-   ],
    "scope": {
     "kind": "member",
     "predicate": {
      "op": "eq",
      "read": {
-      "mode": "member",
-      "name": "part_role"
+      "name": "part_role",
+      "mode": "member"
      },
      "value": "head"
     }
    },
-   "time_scope": "always",
-   "writes": [
+   "reads": [
     {
-     "mode": "member",
-     "name": "tilt_x"
+     "name": "part_role",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "tilt_y"
+     "name": "head_temp",
+     "mode": "member"
+    },
+    {
+     "name": "ambient_temp",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_coef",
+     "mode": "member"
     }
-   ]
+   ],
+   "writes": [
+    {
+     "name": "tilt_x",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_y",
+     "mode": "member"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
   },
   {
-   "failure_policy": "abort",
    "id": "projector_pose",
    "impl": {
     "id": "le.projector_pose",
     "version": "1.0"
    },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "proj_pair_role"
-    },
-    {
-     "mode": "member",
-     "name": "part_role"
-    },
-    {
-     "mode": "member",
-     "name": "tilt_x"
-    },
-    {
-     "mode": "member",
-     "name": "tilt_y"
-    },
-    {
-     "mode": "member",
-     "name": "head_temp"
-    },
-    {
-     "mode": "member",
-     "name": "proj_installed"
-    },
-    {
-     "mode": "member",
-     "name": "proj_sigma"
-    },
-    {
-     "mode": "member",
-     "name": "proj_tilt_bias"
-    },
-    {
-     "mode": "member",
-     "name": "proj_tilt_drift"
-    },
-    {
-     "mode": "member",
-     "name": "ambient_temp"
-    },
-    {
-     "mode": "member",
-     "name": "span"
-    }
-   ],
    "scope": {
     "kind": "pair",
     "predicate": {
      "op": "eq",
      "read": {
-      "mode": "pair",
-      "name": "proj_pair_role"
+      "name": "proj_pair_role",
+      "mode": "pair"
      },
      "value": "head_projector"
     }
    },
-   "time_scope": "always",
-   "writes": [
+   "reads": [
     {
-     "mode": "member",
-     "name": "tilt_meas_x"
+     "name": "proj_pair_role",
+     "mode": "pair"
     },
     {
-     "mode": "member",
-     "name": "tilt_meas_y"
+     "name": "part_role",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_x",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_y",
+     "mode": "member"
+    },
+    {
+     "name": "head_temp",
+     "mode": "member"
+    },
+    {
+     "name": "proj_installed",
+     "mode": "member"
+    },
+    {
+     "name": "proj_sigma",
+     "mode": "member"
+    },
+    {
+     "name": "proj_tilt_bias",
+     "mode": "member"
+    },
+    {
+     "name": "proj_tilt_drift",
+     "mode": "member"
+    },
+    {
+     "name": "ambient_temp",
+     "mode": "member"
+    },
+    {
+     "name": "span",
+     "mode": "member"
     }
-   ]
+   ],
+   "writes": [
+    {
+     "name": "tilt_meas_x",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_meas_y",
+     "mode": "member"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
   },
   {
-   "failure_policy": "abort",
    "id": "laser_cut",
    "impl": {
     "id": "le.laser_cut",
     "version": "1.0"
    },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "work_role"
-    },
-    {
-     "mode": "member",
-     "name": "beam_power"
-    },
-    {
-     "mode": "member",
-     "name": "beam_dia"
-    },
-    {
-     "mode": "member",
-     "name": "feed_rate"
-    },
-    {
-     "mode": "member",
-     "name": "absorbance"
-    },
-    {
-     "mode": "member",
-     "name": "thickness"
-    },
-    {
-     "mode": "member",
-     "name": "engrave_energy"
-    },
-    {
-     "mode": "member",
-     "name": "cut_energy"
-    },
-    {
-     "mode": "member",
-     "name": "kerf_factor"
-    }
-   ],
    "scope": {
     "kind": "pair",
     "predicate": {
      "op": "eq",
      "read": {
-      "mode": "pair",
-      "name": "work_role"
+      "name": "work_role",
+      "mode": "pair"
      },
      "value": "work"
     }
    },
-   "time_scope": "always",
+   "reads": [
+    {
+     "name": "work_role",
+     "mode": "pair"
+    },
+    {
+     "name": "beam_power",
+     "mode": "member"
+    },
+    {
+     "name": "beam_dia",
+     "mode": "member"
+    },
+    {
+     "name": "feed_rate",
+     "mode": "member"
+    },
+    {
+     "name": "absorbance",
+     "mode": "member"
+    },
+    {
+     "name": "thickness",
+     "mode": "member"
+    },
+    {
+     "name": "engrave_energy",
+     "mode": "member"
+    },
+    {
+     "name": "cut_energy",
+     "mode": "member"
+    },
+    {
+     "name": "kerf_factor",
+     "mode": "member"
+    }
+   ],
    "writes": [
     {
-     "mode": "pair",
-     "name": "energy_density"
+     "name": "energy_density",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "engrave_res"
+     "name": "engrave_res",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "kerf"
+     "name": "kerf",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "mark_depth"
+     "name": "mark_depth",
+     "mode": "pair"
     }
-   ]
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
   },
   {
-   "failure_policy": "abort",
    "id": "axis_closed_loop",
    "impl": {
     "id": "le.axis_closed_loop",
     "version": "1.0"
    },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "axis_role"
-    },
-    {
-     "mode": "pair",
-     "name": "pos_act"
-    },
-    {
-     "mode": "pair",
-     "name": "backlash_err"
-    },
-    {
-     "mode": "pair",
-     "name": "lost_err"
-    },
-    {
-     "mode": "pair",
-     "name": "cal_corr"
-    },
-    {
-     "mode": "pair",
-     "name": "cal_dist"
-    },
-    {
-     "mode": "pair",
-     "name": "dir_state"
-    },
-    {
-     "mode": "pair",
-     "name": "cal_interval"
-    },
-    {
-     "mode": "pair",
-     "name": "cal_temp_delta"
-    },
-    {
-     "mode": "pair",
-     "name": "cal_temp"
-    },
-    {
-     "mode": "member",
-     "name": "part_role"
-    },
-    {
-     "mode": "member",
-     "name": "pos_target"
-    },
-    {
-     "mode": "member",
-     "name": "cmd_vel"
-    },
-    {
-     "mode": "member",
-     "name": "head_temp"
-    },
-    {
-     "mode": "member",
-     "name": "tilt_x"
-    },
-    {
-     "mode": "member",
-     "name": "tilt_meas_x"
-    },
-    {
-     "mode": "member",
-     "name": "ambient_temp"
-    },
-    {
-     "mode": "member",
-     "name": "cam_sigma"
-    },
-    {
-     "mode": "member",
-     "name": "lead"
-    },
-    {
-     "mode": "member",
-     "name": "steps_per_rev"
-    },
-    {
-     "mode": "member",
-     "name": "microsteps"
-    },
-    {
-     "mode": "member",
-     "name": "backlash"
-    },
-    {
-     "mode": "member",
-     "name": "pitch_err_ppm"
-    },
-    {
-     "mode": "member",
-     "name": "thermal_coeff"
-    },
-    {
-     "mode": "member",
-     "name": "axial_compliance"
-    },
-    {
-     "mode": "member",
-     "name": "cut_force"
-    },
-    {
-     "mode": "member",
-     "name": "holding_torque"
-    },
-    {
-     "mode": "member",
-     "name": "tilt_coupling"
-    },
-    {
-     "mode": "member",
-     "name": "travel"
-    }
-   ],
    "scope": {
     "kind": "pair",
     "predicate": {
      "op": "eq",
      "read": {
-      "mode": "pair",
-      "name": "axis_role"
+      "name": "axis_role",
+      "mode": "pair"
      },
      "value": "axis"
     }
    },
-   "time_scope": "always",
+   "reads": [
+    {
+     "name": "axis_role",
+     "mode": "pair"
+    },
+    {
+     "name": "pos_act",
+     "mode": "pair"
+    },
+    {
+     "name": "backlash_err",
+     "mode": "pair"
+    },
+    {
+     "name": "lost_err",
+     "mode": "pair"
+    },
+    {
+     "name": "cal_corr",
+     "mode": "pair"
+    },
+    {
+     "name": "cal_dist",
+     "mode": "pair"
+    },
+    {
+     "name": "dir_state",
+     "mode": "pair"
+    },
+    {
+     "name": "cal_interval",
+     "mode": "pair"
+    },
+    {
+     "name": "cal_temp_delta",
+     "mode": "pair"
+    },
+    {
+     "name": "cal_temp",
+     "mode": "pair"
+    },
+    {
+     "name": "part_role",
+     "mode": "member"
+    },
+    {
+     "name": "pos_target",
+     "mode": "member"
+    },
+    {
+     "name": "cmd_vel",
+     "mode": "member"
+    },
+    {
+     "name": "head_temp",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_x",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_meas_x",
+     "mode": "member"
+    },
+    {
+     "name": "ambient_temp",
+     "mode": "member"
+    },
+    {
+     "name": "cam_sigma",
+     "mode": "member"
+    },
+    {
+     "name": "lead",
+     "mode": "member"
+    },
+    {
+     "name": "steps_per_rev",
+     "mode": "member"
+    },
+    {
+     "name": "microsteps",
+     "mode": "member"
+    },
+    {
+     "name": "backlash",
+     "mode": "member"
+    },
+    {
+     "name": "pitch_err_ppm",
+     "mode": "member"
+    },
+    {
+     "name": "thermal_coeff",
+     "mode": "member"
+    },
+    {
+     "name": "axial_compliance",
+     "mode": "member"
+    },
+    {
+     "name": "cut_force",
+     "mode": "member"
+    },
+    {
+     "name": "holding_torque",
+     "mode": "member"
+    },
+    {
+     "name": "tilt_coupling",
+     "mode": "member"
+    },
+    {
+     "name": "travel",
+     "mode": "member"
+    }
+   ],
    "writes": [
     {
-     "mode": "pair",
-     "name": "pos_act"
+     "name": "pos_act",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "pos_prev"
+     "name": "pos_prev",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "backlash_err"
+     "name": "backlash_err",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "pitch_err"
+     "name": "pitch_err",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "thermal_err"
+     "name": "thermal_err",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "defl_err"
+     "name": "defl_err",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "lost_err"
+     "name": "lost_err",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "tilt_err"
+     "name": "tilt_err",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "err_total"
+     "name": "err_total",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "err_abs"
+     "name": "err_abs",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "cam_obs"
+     "name": "cam_obs",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "cal_corr"
+     "name": "cal_corr",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "cal_new"
+     "name": "cal_new",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "cal_resid"
+     "name": "cal_resid",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "cal_dist"
+     "name": "cal_dist",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "dir_state"
+     "name": "dir_state",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "cal_temp"
+     "name": "cal_temp",
+     "mode": "pair"
     }
-   ]
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
   },
   {
-   "failure_policy": "abort",
    "id": "support_contact",
    "impl": {
     "id": "le.support_contact",
@@ -1051,52 +3975,102 @@
    },
    "reads": [
     {
-     "mode": "member",
-     "name": "base_z"
+     "name": "base_z",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "mass"
+     "name": "mass",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "support_top_z"
+     "name": "support_top_z",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "load_capacity"
+     "name": "load_capacity",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "mu_support"
+     "name": "mu_support",
+     "mode": "member"
     },
     {
-     "mode": "pair",
-     "name": "support_role"
+     "name": "support_role",
+     "mode": "pair"
     },
     {
-     "mode": "member",
-     "name": "foot_length"
+     "name": "foot_length",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "foot_edge_radius"
+     "name": "foot_edge_radius",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "frame_modulus"
+     "name": "frame_modulus",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "frame_poisson"
+     "name": "frame_poisson",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "top_modulus"
+     "name": "top_modulus",
+     "mode": "member"
     },
     {
-     "mode": "member",
-     "name": "top_poisson"
+     "name": "top_poisson",
+     "mode": "member"
+    }
+   ],
+   "writes": [
+    {
+     "name": "seat_gap",
+     "mode": "pair"
+    },
+    {
+     "name": "bearing_margin",
+     "mode": "pair"
+    },
+    {
+     "name": "bearing_violation",
+     "mode": "pair"
+    },
+    {
+     "name": "mu_pair",
+     "mode": "pair"
+    },
+    {
+     "name": "contact_force",
+     "mode": "pair"
+    },
+    {
+     "name": "contact_length",
+     "mode": "pair"
+    },
+    {
+     "name": "curvature_a",
+     "mode": "pair"
+    },
+    {
+     "name": "curvature_b",
+     "mode": "pair"
+    },
+    {
+     "name": "modulus_a",
+     "mode": "pair"
+    },
+    {
+     "name": "poisson_a",
+     "mode": "pair"
+    },
+    {
+     "name": "modulus_b",
+     "mode": "pair"
+    },
+    {
+     "name": "poisson_b",
+     "mode": "pair"
     }
    ],
    "scope": {
@@ -1104,3466 +4078,522 @@
     "predicate": {
      "op": "eq",
      "read": {
-      "mode": "pair",
-      "name": "support_role"
+      "name": "support_role",
+      "mode": "pair"
      },
      "value": "support"
     }
    },
    "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "seat_gap"
-    },
-    {
-     "mode": "pair",
-     "name": "bearing_margin"
-    },
-    {
-     "mode": "pair",
-     "name": "bearing_violation"
-    },
-    {
-     "mode": "pair",
-     "name": "mu_pair"
-    },
-    {
-     "mode": "pair",
-     "name": "contact_force"
-    },
-    {
-     "mode": "pair",
-     "name": "contact_length"
-    },
-    {
-     "mode": "pair",
-     "name": "curvature_a"
-    },
-    {
-     "mode": "pair",
-     "name": "curvature_b"
-    },
-    {
-     "mode": "pair",
-     "name": "modulus_a"
-    },
-    {
-     "mode": "pair",
-     "name": "poisson_a"
-    },
-    {
-     "mode": "pair",
-     "name": "modulus_b"
-    },
-    {
-     "mode": "pair",
-     "name": "poisson_b"
-    }
-   ]
+   "failure_policy": "abort"
   }
  ],
- "members": [
+ "attributes": [
   {
-   "attrs": {
-    "axial_compliance": {
-     "dim": "m/N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 4e-06
-    },
-    "backlash": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 5e-05
-    },
-    "cut_force": {
-     "dim": "N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);X 轴行程体量:沿 X 的行程 200 mm(machine_layout.travel_x)× 型材截面 40 mm × 40 mm(PROFILE)。500 mm 档由 variants/large-500.json 的 geom_size_x@member:axis_x 覆盖为 0.5。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.2
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/x_rail_a.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       -0.02,
-       0.26
-      ],
-      "parent": "frame"
-     }
-    },
-    "geometry.placement.op": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "translate-x"
-    },
-    "geometry.placement.read": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "pos_target@member:axis_x"
-    },
-    "holding_torque": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.363
-    },
-    "lead": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.008
-    },
-    "max_accel": {
-     "dim": "m/s^2",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "max_speed": {
-     "dim": "m/s",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "microsteps": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 16.0
-    },
-    "motion": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "lead_screw"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "axis"
-    },
-    "pitch_err_ppm": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 100.0
-    },
-    "steps_per_rev": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 200.0
-    },
-    "thermal_coeff": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.15e-05
-    },
-    "tilt_coupling": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "travel": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.2
-    }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     -0.02,
-     0.98
+   "name": "axis_role",
+   "owner": {
+    "pair": [
+     "axis_x",
+     "head"
     ],
-    "radius": 0.121860576
+    "id": "head_x"
    },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "axis"
-   ],
-   "id": "axis_x",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "dim": null,
+   "value": "axis",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_interval",
+   "owner": {
+    "pair": [
+     "axis_x",
+     "head"
+    ],
+    "id": "head_x"
    },
-   "vars": {
-    "backlash_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_corr": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_dist": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_new": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_resid": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_temp": {
-     "dim": "K",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 293.15
-    },
-    "cam_obs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cmd_vel": {
-     "dim": "m/s",
-     "value": 0.0
-    },
-    "defl_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "dir_state": {
-     "dim": null,
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_abs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_total": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "lost_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pitch_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_act": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_prev": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_target": {
-     "dim": "m",
-     "value": 0.0
-    },
-    "prog_index": {
-     "dim": null,
-     "value": 0.0
-    },
-    "thermal_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "tilt_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_x",
-      "pair": [
-       "axis_x",
-       "head"
-      ]
-     },
-     "value": 0.0
+   "dim": "m",
+   "value": 0.05,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_temp_delta",
+   "owner": {
+    "pair": [
+     "axis_x",
+     "head"
+    ],
+    "id": "head_x"
+   },
+   "dim": "K",
+   "value": 2.0,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "axis_role",
+   "owner": {
+    "pair": [
+     "axis_y",
+     "head"
+    ],
+    "id": "head_y"
+   },
+   "dim": null,
+   "value": "axis",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_interval",
+   "owner": {
+    "pair": [
+     "axis_y",
+     "head"
+    ],
+    "id": "head_y"
+   },
+   "dim": "m",
+   "value": 0.05,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_temp_delta",
+   "owner": {
+    "pair": [
+     "axis_y",
+     "head"
+    ],
+    "id": "head_y"
+   },
+   "dim": "K",
+   "value": 2.0,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "axis_role",
+   "owner": {
+    "pair": [
+     "axis_z",
+     "head"
+    ],
+    "id": "head_z"
+   },
+   "dim": null,
+   "value": "axis",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_interval",
+   "owner": {
+    "pair": [
+     "axis_z",
+     "head"
+    ],
+    "id": "head_z"
+   },
+   "dim": "m",
+   "value": 0.05,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_temp_delta",
+   "owner": {
+    "pair": [
+     "axis_z",
+     "head"
+    ],
+    "id": "head_z"
+   },
+   "dim": "K",
+   "value": 2.0,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "axis_role",
+   "owner": {
+    "pair": [
+     "axis_a",
+     "head"
+    ],
+    "id": "head_a"
+   },
+   "dim": null,
+   "value": "axis",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_interval",
+   "owner": {
+    "pair": [
+     "axis_a",
+     "head"
+    ],
+    "id": "head_a"
+   },
+   "dim": "m",
+   "value": 0.05,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cal_temp_delta",
+   "owner": {
+    "pair": [
+     "axis_a",
+     "head"
+    ],
+    "id": "head_a"
+   },
+   "dim": "K",
+   "value": 2.0,
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "work_role",
+   "owner": {
+    "pair": [
+     "head",
+     "workpiece"
+    ],
+    "id": "head_work"
+   },
+   "dim": null,
+   "value": "work",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "proj_pair_role",
+   "owner": {
+    "pair": [
+     "head",
+     "projector"
+    ],
+    "id": "head_proj"
+   },
+   "dim": null,
+   "value": "head_projector",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "support_role",
+   "owner": {
+    "pair": [
+     "bench",
+     "frame"
+    ],
+    "id": "frame_bench"
+   },
+   "dim": null,
+   "value": "support",
+   "source": {
+    "id": "laser-engraver.le-v1",
+    "version": "1.0"
+   }
+  }
+ ],
+ "criteria": [
+  {
+   "id": "accuracy_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "err_total",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0001,
+     "dim": "m"
     }
    }
   },
   {
-   "attrs": {
-    "axial_compliance": {
-     "dim": "m/N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 4e-06
-    },
-    "backlash": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 5e-05
-    },
-    "cut_force": {
-     "dim": "N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);Y 轴行程体量:沿 Y 的行程 200 mm(machine_layout.travel_y)× 型材截面 40 mm × 40 mm(PROFILE)。500 mm 档由 variants/large-500.json 的 geom_size_y@member:axis_y 覆盖为 0.5。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.2
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/y_rail_left.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       -0.105,
-       0.09,
-       0.23
-      ],
-      "parent": "frame"
-     }
-    },
-    "geometry.placement.op": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "translate-y"
-    },
-    "geometry.placement.read": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "pos_target@member:axis_y"
-    },
-    "holding_torque": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.363
-    },
-    "lead": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.008
-    },
-    "max_accel": {
-     "dim": "m/s^2",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "max_speed": {
-     "dim": "m/s",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "microsteps": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 16.0
-    },
-    "motion": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "lead_screw"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "axis"
-    },
-    "pitch_err_ppm": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 100.0
-    },
-    "steps_per_rev": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 200.0
-    },
-    "thermal_coeff": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.15e-05
-    },
-    "tilt_coupling": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "travel": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.2
+   "id": "drift_bounded",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "err_abs",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     -0.105,
-     0.09,
-     0.95
-    ],
-    "radius": 0.250898386
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "axis"
-   ],
-   "id": "axis_y",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "window": {
+    "kind": "full"
    },
-   "vars": {
-    "backlash_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_corr": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_dist": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_new": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_resid": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_temp": {
-     "dim": "K",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 293.15
-    },
-    "cam_obs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cmd_vel": {
-     "dim": "m/s",
-     "value": 0.0
-    },
-    "defl_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "dir_state": {
-     "dim": null,
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_abs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_total": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "lost_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pitch_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_act": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_prev": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_target": {
-     "dim": "m",
-     "value": 0.0
-    },
-    "prog_index": {
-     "dim": null,
-     "value": 0.0
-    },
-    "thermal_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "tilt_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_y",
-      "pair": [
-       "axis_y",
-       "head"
-      ]
-     },
-     "value": 0.0
+   "agg": "max",
+   "params": {
+    "threshold": {
+     "value": 0.0001,
+     "dim": "m"
     }
    }
   },
   {
-   "attrs": {
-    "axial_compliance": {
-     "dim": "m/N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 4e-06
-    },
-    "backlash": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 5e-05
-    },
-    "cut_force": {
-     "dim": "N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);Z 轴行程体量:沿 Z 的行程 100 mm(machine_layout.travel_z);截面取 z_mast 的 40 × 120 mm。500 mm 档由 variants/large-500.json 的 geom_size_z@member:axis_z 覆盖为 0.5。3D 模型里 Z 运动体现在头上(z_carriage/laser_head),本成员没有独立装配件。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.12
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.1
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       -0.14,
-       0.0,
-       0.1
-      ],
-      "parent": "frame"
-     }
-    },
-    "geometry.placement.op": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "translate-z"
-    },
-    "geometry.placement.read": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "pos_target@member:axis_z"
-    },
-    "holding_torque": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.363
-    },
-    "lead": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.008
-    },
-    "max_accel": {
-     "dim": "m/s^2",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "max_speed": {
-     "dim": "m/s",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "microsteps": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 16.0
-    },
-    "motion": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "lead_screw"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "axis"
-    },
-    "pitch_err_ppm": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 100.0
-    },
-    "steps_per_rev": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 200.0
-    },
-    "thermal_coeff": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.15e-05
-    },
-    "tilt_coupling": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "travel": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.1
+   "id": "cal_resid_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "cal_resid",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     -0.14,
-     0.0,
-     0.82
-    ],
-    "radius": 0.105059737
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "axis"
-   ],
-   "id": "axis_z",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "window": {
+    "kind": "full"
    },
-   "vars": {
-    "backlash_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_corr": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_dist": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_new": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_resid": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_temp": {
-     "dim": "K",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 293.15
-    },
-    "cam_obs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cmd_vel": {
-     "dim": "m/s",
-     "value": 0.0
-    },
-    "defl_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "dir_state": {
-     "dim": null,
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_abs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_total": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "lost_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pitch_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_act": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_prev": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_target": {
-     "dim": "m",
-     "value": 0.0
-    },
-    "prog_index": {
-     "dim": null,
-     "value": 0.0
-    },
-    "thermal_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "tilt_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_z",
-      "pair": [
-       "axis_z",
-       "head"
-      ]
-     },
-     "value": 0.0
+   "agg": "max",
+   "params": {
+    "threshold": {
+     "value": 5e-05,
+     "dim": "m"
     }
    }
   },
   {
-   "attrs": {
-    "axial_compliance": {
-     "dim": "m/N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 4e-06
-    },
-    "backlash": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 5e-05
-    },
-    "cut_force": {
-     "dim": "N",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "A 轴 = 旋转台:直径 150 mm(r=75 mm)× 高 30 mm,取自 machine_model.rs 的 rotary_table 圆柱;与行程无关(不随变体变),轴上无独立装配件本体,旋转台即其视觉件。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "cylinder"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/rotary_table.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.0,
-       0.02
-      ],
-      "parent": "frame"
-     }
-    },
-    "geometry.placement.op": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "rotate-z"
-    },
-    "geometry.placement.read": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "pos_target@member:axis_a"
-    },
-    "holding_torque": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.363
-    },
-    "lead": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.008
-    },
-    "max_accel": {
-     "dim": "m/s^2",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.0
-    },
-    "max_speed": {
-     "dim": "m/s",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "microsteps": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 16.0
-    },
-    "motion": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "rotary_screw"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "axis"
-    },
-    "pitch_err_ppm": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 100.0
-    },
-    "steps_per_rev": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 200.0
-    },
-    "thermal_coeff": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.15e-05
-    },
-    "tilt_coupling": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "travel": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.3141592653589793
+   "id": "resolution_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "engrave_res",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     0.0,
-     0.74
-    ],
-    "radius": 0.076485293
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "axis"
-   ],
-   "id": "axis_a",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "window": {
+    "kind": "final"
    },
-   "vars": {
-    "backlash_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_corr": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_dist": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_new": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_resid": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cal_temp": {
-     "dim": "K",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 293.15
-    },
-    "cam_obs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "cmd_vel": {
-     "dim": "m/s",
-     "value": 0.0
-    },
-    "defl_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "dir_state": {
-     "dim": null,
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_abs": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "err_total": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "lost_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pitch_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_act": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_prev": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "pos_target": {
-     "dim": "m",
-     "value": 0.0
-    },
-    "prog_index": {
-     "dim": null,
-     "value": 0.0
-    },
-    "thermal_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
-    },
-    "tilt_err": {
-     "dim": "m",
-     "owner": {
-      "id": "head_a",
-      "pair": [
-       "axis_a",
-       "head"
-      ]
-     },
-     "value": 0.0
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0001,
+     "dim": "m"
     }
    }
   },
   {
-   "attrs": {
-    "base_z": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "foot_edge_radius": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.002
-    },
-    "foot_length": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "frame_material": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "aluminum_6063"
-    },
-    "frame_modulus": {
-     "dim": "Pa",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 210000000000.0
-    },
-    "frame_poisson": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "本值对应**基准变体**(small-200:行程 200/200/100 mm);机架外形包络:床身 320 × 320 mm(machine_layout.bed = 行程 200 mm + 两端各 60 mm)× 总高 350 mm(床板 20 mm + 立柱高 330 mm)。500 mm 档覆盖为 620 × 620 × 750 mm。含 bed/column_left/column_right/x_beam/z_mast 五件。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.32
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.32
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.35
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/bed.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.0,
-       0.72
-      ],
-      "parent": "bench"
-     }
-    },
-    "mass": {
-     "dim": "kg",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 45.0
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "frame"
-    },
-    "profile": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "4040-6063"
-    },
-    "thermal_coeff": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.3e-05
+   "id": "kerf_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "kerf",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     0.0,
-     0.72
-    ],
-    "radius": 0.228982575
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "machine"
-   ],
-   "id": "frame",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "window": {
+    "kind": "final"
    },
-   "vars": {
-    "bearing_margin": {
-     "dim": "N",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "bearing_violation": {
-     "dim": "N",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "contact_force": {
-     "dim": "N",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "contact_length": {
-     "dim": "m",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "contact_p_max": {
-     "dim": "Pa",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "contact_tau_max": {
-     "dim": "Pa",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "contact_von_mises": {
-     "dim": "Pa",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "contact_width": {
-     "dim": "m",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "curvature_a": {
-     "dim": null,
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "curvature_b": {
-     "dim": null,
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "modulus_a": {
-     "dim": "Pa",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "modulus_b": {
-     "dim": "Pa",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "mu_pair": {
-     "dim": null,
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.6
-    },
-    "poisson_a": {
-     "dim": null,
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "poisson_b": {
-     "dim": null,
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
-    },
-    "seat_gap": {
-     "dim": "m",
-     "owner": {
-      "id": "frame_bench",
-      "pair": [
-       "bench",
-       "frame"
-      ]
-     },
-     "value": 0.0
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0003,
+     "dim": "m"
     }
    }
   },
   {
-   "attrs": {
-    "bears_members": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": [
-      "frame"
-     ]
+   "id": "err_decomp",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "backlash_err",
+     "mode": "pair"
     },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "★ **支撑件(工作台)**:机器坐在它上面。台面 900 × 700 mm、台高 720 mm;台面顶面 z = 0 ⇒ 机器底面正好落在台面上。这一件**进真源**(不是渲染层加布景)⇒ 图与模型一致。★ 诚实边界:本仓库的内核**没有接触/承压模型** ⇒ 这里的 `bears_members` / `load_capacity`是**声明**(记录意图),不参与动力学。"
+    {
+     "name": "pitch_err",
+     "mode": "pair"
     },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
+    {
+     "name": "thermal_err",
+     "mode": "pair"
     },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.9
+    {
+     "name": "defl_err",
+     "mode": "pair"
     },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.7
+    {
+     "name": "tilt_err",
+     "mode": "pair"
     },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.72
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/bench.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "load_capacity": {
-     "dim": "N",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 1200.0
-    },
-    "material": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "steel_frame_wood_top"
-    },
-    "mu_support": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.6
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "support"
-    },
-    "support_top_z": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "top_modulus": {
-     "dim": "Pa",
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 210000000000.0
-    },
-    "top_poisson": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": 0.3
+    {
+     "name": "lost_err",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     0.0,
-     -0.0
-    ],
-    "radius": 0.672792474
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "machine",
-    "support"
-   ],
-   "id": "bench",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "window": {
+    "kind": "full"
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "ambient_temp": {
-     "dim": "K",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 293.15
-    },
-    "beam_dia": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 5e-05
-    },
-    "cam_fov": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.05
-    },
-    "cam_sigma": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1e-05
-    },
-    "derate_span": {
-     "dim": "K",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 30.0
-    },
-    "derate_start": {
-     "dim": "K",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 335.0
-    },
-    "duty": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.0
-    },
-    "feed_rate": {
-     "dim": "m/s",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.25
-    },
-    "focal_len": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.1064
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "激光头 + Z 滑块:laser_head 90 × 90 × 150 mm(头高 150 mm,machine_layout.HEAD_HEIGHT)+ z_carriage 100 × 40 × 280 mm ⇒ 取 100 × 100 × 300 mm 的合成包络;与行程无关(不随变体变)。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.1
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.1
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/z_carriage.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.14,
-       0.0,
-       0.13
-      ],
-      "parent": "axis_z"
-     }
-    },
-    "geometry.placement.op": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "rotate-x"
-    },
-    "geometry.placement.read": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "tilt_x@member:head"
-    },
-    "laser_power": {
-     "dim": "W",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 20.0
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "head"
-    },
-    "span": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.2
-    },
-    "thermal_res": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.5
-    },
-    "thermal_tau": {
-     "dim": "s",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 30.0
-    },
-    "tilt_coef": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 3e-05
-    },
-    "wavelength": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.064e-06
-    }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     0.0,
-     0.95
-    ],
-    "radius": 0.148621664
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "machine"
-   ],
-   "id": "head",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {
-    "beam_power": {
-     "dim": "W",
-     "value": 0.0
-    },
-    "energy_density": {
-     "dim": "J/m^2",
-     "owner": {
-      "id": "head_work",
-      "pair": [
-       "head",
-       "workpiece"
-      ]
-     },
-     "value": 0.0
-    },
-    "engrave_res": {
-     "dim": "m",
-     "owner": {
-      "id": "head_work",
-      "pair": [
-       "head",
-       "workpiece"
-      ]
-     },
-     "value": 0.0
-    },
-    "head_temp": {
-     "dim": "K",
-     "value": 293.15
-    },
-    "kerf": {
-     "dim": "m",
-     "owner": {
-      "id": "head_work",
-      "pair": [
-       "head",
-       "workpiece"
-      ]
-     },
-     "value": 0.0
-    },
-    "mark_depth": {
-     "dim": "m",
-     "owner": {
-      "id": "head_work",
-      "pair": [
-       "head",
-       "workpiece"
-      ]
-     },
-     "value": 0.0
-    },
-    "tilt_meas_x": {
-     "dim": null,
-     "value": 0.0
-    },
-    "tilt_meas_y": {
-     "dim": null,
-     "value": 0.0
-    },
-    "tilt_x": {
-     "dim": null,
-     "value": 0.0
-    },
-    "tilt_y": {
-     "dim": null,
-     "value": 0.0
+   "agg": "max",
+   "params": {
+    "threshold": {
+     "value": 1.0,
+     "dim": "m"
     }
    }
   },
   {
-   "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "相机本体 40 × 30 × 20 mm(工程估算:目录只给传感器与镜头参数,没给外壳尺寸);镜头焦距 12 mm、工作距离 100 mm 见 lens_focal_len / work_distance;与行程无关。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/camera.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.07,
-       0.0,
-       0.17
-      ],
-      "parent": "frame"
-     }
-    },
-    "lens_focal_len": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.012
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "camera"
-    },
-    "pixel_size_um": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2.2
-    },
-    "resolution_x_px": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1600.0
-    },
-    "resolution_y_px": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1200.0
-    },
-    "work_distance": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.1
+   "id": "support_gap_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "seat_gap",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     0.07,
-     0.0,
-     0.89
-    ],
-    "radius": 0.044447068
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "machine",
-    "sensor"
-   ],
-   "id": "camera",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
+   "window": {
+    "kind": "final"
    },
-   "vars": {}
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0002,
+     "dim": "m"
+    }
+   }
   },
   {
-   "attrs": {
-    "feature_res": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.0002
-    },
-    "frame_drift_ppm": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 23.0
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "校正投影头:50 × 50 × 100 mm,取自 machine_model.rs 的 projector 方块;固定在机架后侧,故其成员位姿 z=0.2 m;与行程无关(不随变体变)。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.05
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.05
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.1
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/projector.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.095,
-       0.03
-      ],
-      "parent": "frame"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "projector"
-    },
-    "pattern_pitch": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.01
-    },
-    "pose_err": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 5e-05
-    },
-    "proj_installed": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.0
-    },
-    "proj_sigma": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 3e-05
-    },
-    "proj_tilt_bias": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 2e-05
-    },
-    "proj_tilt_drift": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 3e-06
+   "id": "support_load_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "bearing_violation",
+     "mode": "pair"
     }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     0.095,
-     0.75
-    ],
-    "radius": 0.059026949
-   },
-   "env_accept": [
-    "inertial"
    ],
-   "groups": [
-    "machine"
-   ],
-   "id": "projector",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.2
-    ]
+   "window": {
+    "kind": "final"
    },
-   "vars": {}
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0,
+     "dim": "N"
+    }
+   }
   },
   {
-   "attrs": {
-    "fiducial_size": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.05
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "标定靶标板:平面 50 mm(fiducial_size)× 50 mm,厚度按 5 mm 估(目录未给板厚);只画靶面,标定几何由 fiducial_size 决定;与行程无关。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.05
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.05
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.005
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/cal_target.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       -0.095,
-       0.12,
-       0.02
-      ],
-      "parent": "frame"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "target"
-    },
-    "target_x": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "target_y": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
-    },
-    "target_z": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.0
+   "id": "contact_pressure_below_tensile_ok",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "contact_p_max",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 690000000.0,
+     "dim": "Pa"
     }
    },
-   "bounds": {
-    "center": [
-     -0.095,
-     0.12,
-     0.74
-    ],
-    "radius": 0.03437181
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "machine"
-   ],
-   "id": "cal_target",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "absorbance": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.35
-    },
-    "cut_energy": {
-     "dim": "J/m^2",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1900000.0
-    },
-    "engrave_energy": {
-     "dim": "J/m^2",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 300000.0
-    },
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "板材:板厚 3 mm(thickness=0.003 m)= 物理量;平面取床身内净空 240 × 160 mm(床身 320 mm 减去两根 40 mm 立柱),避免板材与立柱几何重叠;只影响画出来的大小,不改物理。基准档值;500 mm 档由 variants/visual-large-500.json 的 geom_size_x@member:workpiece / geom_size_y@member:workpiece 覆盖为 540 × 360 mm。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.24
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.16
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.003
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/workpiece.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.0,
-       0.77
-      ],
-      "parent": "bench"
-     }
-    },
-    "kerf_factor": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 1.6
-    },
-    "material": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "birch_plywood"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "workpiece"
-    },
-    "thickness": {
-     "dim": "m",
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": 0.003
-    }
-   },
-   "bounds": {
-    "center": [
-     0.0,
-     0.0,
-     0.77
-    ],
-    "radius": 0.143671495
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "machine"
-   ],
-   "id": "workpiece",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
-   "_note": "★ 出处统一:同一个量只能有**一个出处**(内核装载期 SOURCE_MISMATCH)⇒ 本成员的属性出处按**量名**跟随其它成员已有的出处;零件特有的量(material 等)仍留 parts 出处。",
-   "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "M9:螺母座实体化 — 孔 ∅8(带 H8,引用 x_screw 真源),外径/高按 z_nut_seat 同族工程比;M9 前为孔位属性"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "washer"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.012
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/x_nut_seat.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "mount",
-      "offset": [
-       0.02,
-       0.16,
-       0.16
-      ],
-      "parent": "frame"
-     }
-    },
-    "material": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "PLA-CF(FDM 默认档;目录未给 ⇒ 显式登记;车削 6061 备选)"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "nut_seat"
-    }
-   },
-   "bounds": {
-    "center": [
-     0.02,
-     0.16,
-     0.88
-    ],
-    "radius": 0.020880613
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "nut_seat"
-   ],
-   "id": "x_nut_seat",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
-  },
-  {
-   "_note": "★ 出处统一:同一个量只能有**一个出处**(内核装载期 SOURCE_MISMATCH)⇒ 本成员的属性出处按**量名**跟随其它成员已有的出处;零件特有的量(material 等)仍留 parts 出处。",
-   "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "M9:螺母座实体化 — 孔 ∅8(带 H8,引用 x_screw 真源),外径/高按 z_nut_seat 同族工程比;M9 前为孔位属性"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": "washer"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "simspace.machine_layout",
-      "version": "1.0"
-     },
-     "value": 0.012
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/z_nut_seat.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.le-v1",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "mount",
-      "offset": [
-       0.02,
-       0.16,
-       0.16
-      ],
-      "parent": "axis_z"
-     }
-    },
-    "material": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "PLA-CF(FDM 默认档;目录未给 ⇒ 显式登记;车削 6061 备选)"
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "laser-engraver.parts",
-      "version": "1.0"
-     },
-     "value": "nut_seat"
-    }
-   },
-   "bounds": {
-    "center": [
-     -0.12,
-     0.16,
-     0.98
-    ],
-    "radius": 0.020880613
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "nut_seat"
-   ],
-   "id": "z_nut_seat",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
+   "note": "★ 阈值暂用 **S45C 抗拉强度下限 690 N/mm²**(KHK Gear Materials 表 9.1 · JIS S45C)作**代理上限**;★ **许用接触压力**尚无权威出处 ⇒ 本判据只能说明『接触压力没超过材料抗拉强度量级』，**不等于**『接触安全』(真实许用值通常远低于抗拉强度)⇒ 该限制已登记在 catalog/fidelity.json 的 known_uncovered。"
   }
  ],
  "settings": {
+  "frame": {
+   "name": "laser_machine",
+   "units": {
+    "length": "m"
+   }
+  },
+  "env_assumptions": [
+   {
+    "id": "inertial"
+   }
+  ],
+  "step_requests": [
+   {
+    "from": 0.0,
+    "to": 1.072,
+    "max_step": 0.002,
+    "reason": "轴的闭环与热模型都要细步长"
+   }
+  ],
   "budget": {
    "max_steps": 100000,
    "max_substeps": 10000000
+  },
+  "record_policy": {
+   "mode": "full",
+   "block_size": 16
+  },
+  "read_ledger": {
+   "max_entries": 32
+  },
+  "seed": 20261114,
+  "parallel": {
+   "units": 1
   },
   "contact": {
    "impl": {
@@ -4572,86 +4602,56 @@
    },
    "reads": [
     {
-     "mode": "pair",
-     "name": "contact_force"
+     "name": "contact_force",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "contact_length"
+     "name": "contact_length",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "curvature_a"
+     "name": "curvature_a",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "curvature_b"
+     "name": "curvature_b",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "modulus_a"
+     "name": "modulus_a",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "poisson_a"
+     "name": "poisson_a",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "modulus_b"
+     "name": "modulus_b",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "poisson_b"
+     "name": "poisson_b",
+     "mode": "pair"
     }
    ],
    "writes": [
     {
-     "mode": "pair",
-     "name": "contact_p_max"
+     "name": "contact_p_max",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "contact_width"
+     "name": "contact_width",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "contact_tau_max"
+     "name": "contact_tau_max",
+     "mode": "pair"
     },
     {
-     "mode": "pair",
-     "name": "contact_von_mises"
+     "name": "contact_von_mises",
+     "mode": "pair"
     }
    ]
-  },
-  "env_assumptions": [
-   {
-    "id": "inertial"
-   }
-  ],
-  "frame": {
-   "name": "laser_machine",
-   "units": {
-    "length": "m"
-   }
-  },
-  "parallel": {
-   "units": 1
-  },
-  "read_ledger": {
-   "max_entries": 32
-  },
-  "record_policy": {
-   "block_size": 16,
-   "mode": "full"
-  },
-  "seed": 20261114,
-  "step_requests": [
-   {
-    "from": 0.0,
-    "max_step": 0.002,
-    "reason": "轴的闭环与热模型都要细步长",
-    "to": 1.072
-   }
-  ]
+  }
  }
 }

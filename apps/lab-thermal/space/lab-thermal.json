@@ -1,1792 +1,86 @@
 {
- "attributes": [
-  {
-   "dim": null,
-   "name": "path_role",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "path"
-  },
-  {
-   "dim": null,
-   "name": "duct_role",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "duct"
-  },
-  {
-   "dim": "Pa*s/m^3",
-   "name": "channel_R",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 60.0
-  },
-  {
-   "dim": "m^2",
-   "name": "path_area",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.02
-  },
-  {
-   "dim": "m",
-   "name": "path_length",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.2
-  },
-  {
-   "dim": "s",
-   "name": "air_dt",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.01
-  },
-  {
-   "dim": "W",
-   "name": "core_heat",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 270.0
-  },
-  {
-   "dim": "kg/m^3",
-   "name": "rho",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "J/(kg*K)",
-   "name": "cp",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1005.0
-  },
-  {
-   "dim": null,
-   "name": "cd",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "m^2",
-   "name": "blade_area",
-   "owner": {
-    "id": "duct_01",
-    "pair": [
-     "dev_01",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": null,
-   "name": "path_role",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "path"
-  },
-  {
-   "dim": null,
-   "name": "duct_role",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "duct"
-  },
-  {
-   "dim": "Pa*s/m^3",
-   "name": "channel_R",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 60.0
-  },
-  {
-   "dim": "m^2",
-   "name": "path_area",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.02
-  },
-  {
-   "dim": "m",
-   "name": "path_length",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.2
-  },
-  {
-   "dim": "s",
-   "name": "air_dt",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.01
-  },
-  {
-   "dim": "W",
-   "name": "core_heat",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 180.0
-  },
-  {
-   "dim": "kg/m^3",
-   "name": "rho",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "J/(kg*K)",
-   "name": "cp",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1005.0
-  },
-  {
-   "dim": null,
-   "name": "cd",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "m^2",
-   "name": "blade_area",
-   "owner": {
-    "id": "duct_02",
-    "pair": [
-     "dev_02",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": null,
-   "name": "path_role",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "path"
-  },
-  {
-   "dim": null,
-   "name": "duct_role",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "duct"
-  },
-  {
-   "dim": "Pa*s/m^3",
-   "name": "channel_R",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 60.0
-  },
-  {
-   "dim": "m^2",
-   "name": "path_area",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.02
-  },
-  {
-   "dim": "m",
-   "name": "path_length",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.2
-  },
-  {
-   "dim": "s",
-   "name": "air_dt",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.01
-  },
-  {
-   "dim": "W",
-   "name": "core_heat",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 250.0
-  },
-  {
-   "dim": "kg/m^3",
-   "name": "rho",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "J/(kg*K)",
-   "name": "cp",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1005.0
-  },
-  {
-   "dim": null,
-   "name": "cd",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "m^2",
-   "name": "blade_area",
-   "owner": {
-    "id": "duct_03",
-    "pair": [
-     "dev_03",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": null,
-   "name": "path_role",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "path"
-  },
-  {
-   "dim": null,
-   "name": "duct_role",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "duct"
-  },
-  {
-   "dim": "Pa*s/m^3",
-   "name": "channel_R",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 60.0
-  },
-  {
-   "dim": "m^2",
-   "name": "path_area",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.02
-  },
-  {
-   "dim": "m",
-   "name": "path_length",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.2
-  },
-  {
-   "dim": "s",
-   "name": "air_dt",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.01
-  },
-  {
-   "dim": "W",
-   "name": "core_heat",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 120.0
-  },
-  {
-   "dim": "kg/m^3",
-   "name": "rho",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "J/(kg*K)",
-   "name": "cp",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1005.0
-  },
-  {
-   "dim": null,
-   "name": "cd",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1.2
-  },
-  {
-   "dim": "m^2",
-   "name": "blade_area",
-   "owner": {
-    "id": "duct_04",
-    "pair": [
-     "dev_04",
-     "fan_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.05
-  },
-  {
-   "dim": null,
-   "name": "path_role",
-   "owner": {
-    "id": "exh_01",
-    "pair": [
-     "exhaust_fan_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "path"
-  },
-  {
-   "dim": null,
-   "name": "exh_role",
-   "owner": {
-    "id": "exh_01",
-    "pair": [
-     "exhaust_fan_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "exhaust"
-  },
-  {
-   "dim": "Pa*s/m^3",
-   "name": "channel_R",
-   "owner": {
-    "id": "exh_01",
-    "pair": [
-     "exhaust_fan_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 60.0
-  },
-  {
-   "dim": "m^3/s",
-   "name": "exh_flow_need",
-   "owner": {
-    "id": "exh_01",
-    "pair": [
-     "exhaust_fan_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.21177446102819236
-  },
-  {
-   "dim": null,
-   "name": "nbr_role",
-   "owner": {
-    "id": "nbr_01",
-    "pair": [
-     "dev_01",
-     "dev_02"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "neighbor"
-  },
-  {
-   "dim": null,
-   "name": "coupling",
-   "owner": {
-    "id": "nbr_01",
-    "pair": [
-     "dev_01",
-     "dev_02"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.35
-  },
-  {
-   "dim": null,
-   "name": "nbr_role",
-   "owner": {
-    "id": "nbr_02",
-    "pair": [
-     "dev_02",
-     "dev_03"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "neighbor"
-  },
-  {
-   "dim": null,
-   "name": "coupling",
-   "owner": {
-    "id": "nbr_02",
-    "pair": [
-     "dev_02",
-     "dev_03"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.35
-  },
-  {
-   "dim": null,
-   "name": "nbr_role",
-   "owner": {
-    "id": "nbr_03",
-    "pair": [
-     "dev_03",
-     "dev_04"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "neighbor"
-  },
-  {
-   "dim": null,
-   "name": "coupling",
-   "owner": {
-    "id": "nbr_03",
-    "pair": [
-     "dev_03",
-     "dev_04"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.35
-  },
-  {
-   "dim": null,
-   "name": "sense_role",
-   "owner": {
-    "id": "sense_01",
-    "pair": [
-     "dev_01",
-     "sensor_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "sensor"
-  },
-  {
-   "dim": "K",
-   "name": "reading_a",
-   "owner": {
-    "id": "sense_01",
-    "pair": [
-     "dev_01",
-     "sensor_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 338.15
-  },
-  {
-   "dim": "K",
-   "name": "reading_b",
-   "owner": {
-    "id": "sense_01",
-    "pair": [
-     "dev_01",
-     "sensor_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 338.34999999999997
-  },
-  {
-   "dim": null,
-   "name": "sense_role",
-   "owner": {
-    "id": "sense_02",
-    "pair": [
-     "dev_02",
-     "sensor_02"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "sensor"
-  },
-  {
-   "dim": "K",
-   "name": "reading_a",
-   "owner": {
-    "id": "sense_02",
-    "pair": [
-     "dev_02",
-     "sensor_02"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 348.15
-  },
-  {
-   "dim": "K",
-   "name": "reading_b",
-   "owner": {
-    "id": "sense_02",
-    "pair": [
-     "dev_02",
-     "sensor_02"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 348.0
-  },
-  {
-   "dim": null,
-   "name": "sense_role",
-   "owner": {
-    "id": "sense_03",
-    "pair": [
-     "dev_03",
-     "sensor_03"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "sensor"
-  },
-  {
-   "dim": "K",
-   "name": "reading_a",
-   "owner": {
-    "id": "sense_03",
-    "pair": [
-     "dev_03",
-     "sensor_03"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 328.15
-  },
-  {
-   "dim": "K",
-   "name": "reading_b",
-   "owner": {
-    "id": "sense_03",
-    "pair": [
-     "dev_03",
-     "sensor_03"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 328.2
-  },
-  {
-   "dim": null,
-   "name": "sense_role",
-   "owner": {
-    "id": "sense_04",
-    "pair": [
-     "dev_04",
-     "sensor_04"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "sensor"
-  },
-  {
-   "dim": "K",
-   "name": "reading_a",
-   "owner": {
-    "id": "sense_04",
-    "pair": [
-     "dev_04",
-     "sensor_04"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 343.15
-  },
-  {
-   "dim": "K",
-   "name": "reading_b",
-   "owner": {
-    "id": "sense_04",
-    "pair": [
-     "dev_04",
-     "sensor_04"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 343.25
-  },
-  {
-   "dim": null,
-   "name": "power_role",
-   "owner": {
-    "id": "branch_01",
-    "pair": [
-     "power_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": "power"
-  },
-  {
-   "dim": "W",
-   "name": "branch_capacity",
-   "owner": {
-    "id": "branch_01",
-    "pair": [
-     "power_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 2000.0
-  },
-  {
-   "dim": "W",
-   "name": "branch_load",
-   "owner": {
-    "id": "branch_01",
-    "pair": [
-     "power_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 1277.0
-  },
-  {
-   "dim": null,
-   "name": "diversity",
-   "owner": {
-    "id": "branch_01",
-    "pair": [
-     "power_01",
-     "rack_01"
-    ]
-   },
-   "source": {
-    "id": "lab-thermal.scenario",
-    "version": "1.0"
-   },
-   "value": 0.8
-  }
- ],
- "criteria": [
-  {
-   "agg": "last",
-   "id": "local_temp_rise_ok",
-   "impl": {
-    "id": "conf.criterion",
-    "version": "1.0"
-   },
-   "note": "局地温升上限:设备风道里 1 s 的空气温升 ≤ 限值",
-   "params": {
-    "threshold": {
-     "dim": "K",
-     "value": 1.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "temp_rise"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "cross_heat_ok",
-   "impl": {
-    "id": "conf.criterion",
-    "version": "1.0"
-   },
-   "note": "设备间互热裕度:邻座耦合热流 ≤ 限值",
-   "params": {
-    "threshold": {
-     "dim": "W",
-     "value": 8.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "cross_heat"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "power_headroom_ok",
-   "impl": {
-    "id": "conf.min_criterion",
-    "version": "1.0"
-   },
-   "note": "功率余量:台面回路余量 ≥ 0(含同时系数)",
-   "params": {
-    "threshold": {
-     "dim": "W",
-     "value": 0.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "power_headroom"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "exhaust_margin_ok",
-   "impl": {
-    "id": "conf.min_criterion",
-    "version": "1.0"
-   },
-   "note": "排风能力:排风风量 − 需求风量 ≥ 0",
-   "params": {
-    "threshold": {
-     "dim": "m^3/s",
-     "value": 0.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "exhaust_margin"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "sensor_agreement_ok",
-   "impl": {
-    "id": "conf.criterion",
-    "version": "1.0"
-   },
-   "note": "传感器一致性:探头示值与被测面温度之差 ≤ 容差",
-   "params": {
-    "threshold": {
-     "dim": "K",
-     "value": 0.5
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "sensor_deviation"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  },
-  {
-   "agg": "last",
-   "id": "blade_load_ok",
-   "impl": {
-    "id": "conf.criterion",
-    "version": "1.0"
-   },
-   "note": "风扇叶片受力上限(抽风力)",
-   "params": {
-    "threshold": {
-     "dim": "N",
-     "value": 20.0
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "blade_load"
-    }
-   ],
-   "window": {
-    "kind": "final"
-   }
-  }
- ],
- "functions": [
-  {
-   "failure_policy": "abort",
-   "id": "fan_curve",
-   "impl": {
-    "id": "conf.fan_curve",
-    "version": "1.0"
-   },
-   "reads": [
-    {
-     "mode": "member",
-     "name": "rpm"
-    }
-   ],
-   "scope": {
-    "kind": "member",
-    "predicate": {
-     "group": "fan",
-     "op": "in_group"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "member",
-     "name": "fan_flow"
-    },
-    {
-     "mode": "member",
-     "name": "fan_dp"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "channel",
-   "impl": {
-    "id": "conf.channel",
-    "version": "1.0"
-   },
-   "reads": [
-    {
-     "mode": "member",
-     "name": "fan_dp"
-    },
-    {
-     "mode": "member",
-     "name": "part_role"
-    },
-    {
-     "mode": "pair",
-     "name": "channel_R"
-    },
-    {
-     "mode": "pair",
-     "name": "path_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "path_role"
-     },
-     "value": "path"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "path_dp"
-    },
-    {
-     "mode": "pair",
-     "name": "path_flow"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "air_flow",
-   "impl": {
-    "id": "conf.air_flow",
-    "version": "1.0"
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "path_flow"
-    },
-    {
-     "mode": "pair",
-     "name": "v"
-    },
-    {
-     "mode": "pair",
-     "name": "temp_rise"
-    },
-    {
-     "mode": "pair",
-     "name": "air_dt"
-    },
-    {
-     "mode": "pair",
-     "name": "path_length"
-    },
-    {
-     "mode": "pair",
-     "name": "path_area"
-    },
-    {
-     "mode": "pair",
-     "name": "core_heat"
-    },
-    {
-     "mode": "pair",
-     "name": "rho"
-    },
-    {
-     "mode": "pair",
-     "name": "cp"
-    },
-    {
-     "mode": "pair",
-     "name": "duct_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "duct_role"
-     },
-     "value": "duct"
-    }
-   },
-   "step_req": {
-    "from": 0.0,
-    "max_step": 0.01,
-    "reason": "一维平流按 air_dt(0.01 s)做子步 ⇒ 一次宏步 10 个子步",
-    "to": 1.0
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "v"
-    },
-    {
-     "mode": "pair",
-     "name": "temp_rise"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "fan_force",
-   "impl": {
-    "id": "conf.fan_force",
-    "version": "1.0"
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "v"
-    },
-    {
-     "mode": "pair",
-     "name": "cd"
-    },
-    {
-     "mode": "pair",
-     "name": "rho"
-    },
-    {
-     "mode": "pair",
-     "name": "blade_area"
-    },
-    {
-     "mode": "pair",
-     "name": "duct_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "duct_role"
-     },
-     "value": "duct"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "blade_load"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "cross_heat",
-   "impl": {
-    "id": "conf.cross_heat",
-    "version": "1.0"
-   },
-   "reads": [
-    {
-     "mode": "member",
-     "name": "core_temp"
-    },
-    {
-     "mode": "pair",
-     "name": "coupling"
-    },
-    {
-     "mode": "pair",
-     "name": "cross_heat_total"
-    },
-    {
-     "mode": "pair",
-     "name": "nbr_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "nbr_role"
-     },
-     "value": "neighbor"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "cross_heat"
-    },
-    {
-     "mode": "pair",
-     "name": "cross_heat_total"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "exhaust_margin",
-   "impl": {
-    "id": "conf.formula",
-    "version": "1.0"
-   },
-   "params": {
-    "formula": "dp / R - need",
-    "inputs": {
-     "R": {
-      "dim": "Pa*s/m^3",
-      "mode": "pair",
-      "quantity": "channel_R"
-     },
-     "dp": {
-      "dim": "Pa",
-      "mode": "pair",
-      "quantity": "path_dp"
-     },
-     "need": {
-      "dim": "m^3/s",
-      "mode": "pair",
-      "quantity": "exh_flow_need"
-     }
-    },
-    "output": {
-     "dim": "m^3/s",
-     "mode": "pair",
-     "quantity": "exhaust_margin"
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "path_dp"
-    },
-    {
-     "mode": "pair",
-     "name": "channel_R"
-    },
-    {
-     "mode": "pair",
-     "name": "exh_flow_need"
-    },
-    {
-     "mode": "pair",
-     "name": "exh_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "exh_role"
-     },
-     "value": "exhaust"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "exhaust_margin"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "sensor_deviation",
-   "impl": {
-    "id": "conf.formula",
-    "version": "1.0"
-   },
-   "params": {
-    "formula": "abs(ra - rb)",
-    "inputs": {
-     "ra": {
-      "dim": "K",
-      "mode": "pair",
-      "quantity": "reading_a"
-     },
-     "rb": {
-      "dim": "K",
-      "mode": "pair",
-      "quantity": "reading_b"
-     }
-    },
-    "output": {
-     "dim": "K",
-     "mode": "pair",
-     "quantity": "sensor_deviation"
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "reading_a"
-    },
-    {
-     "mode": "pair",
-     "name": "reading_b"
-    },
-    {
-     "mode": "pair",
-     "name": "sense_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "sense_role"
-     },
-     "value": "sensor"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "sensor_deviation"
-    }
-   ]
-  },
-  {
-   "failure_policy": "abort",
-   "id": "power_headroom",
-   "impl": {
-    "id": "conf.formula",
-    "version": "1.0"
-   },
-   "params": {
-    "formula": "cap * diver - load",
-    "inputs": {
-     "cap": {
-      "dim": "W",
-      "mode": "pair",
-      "quantity": "branch_capacity"
-     },
-     "diver": {
-      "dim": "1",
-      "mode": "pair",
-      "quantity": "diversity"
-     },
-     "load": {
-      "dim": "W",
-      "mode": "pair",
-      "quantity": "branch_load"
-     }
-    },
-    "output": {
-     "dim": "W",
-     "mode": "pair",
-     "quantity": "power_headroom"
-    }
-   },
-   "reads": [
-    {
-     "mode": "pair",
-     "name": "branch_capacity"
-    },
-    {
-     "mode": "pair",
-     "name": "branch_load"
-    },
-    {
-     "mode": "pair",
-     "name": "diversity"
-    },
-    {
-     "mode": "pair",
-     "name": "power_role"
-    }
-   ],
-   "scope": {
-    "kind": "pair",
-    "predicate": {
-     "op": "eq",
-     "read": {
-      "mode": "pair",
-      "name": "power_role"
-     },
-     "value": "power"
-    }
-   },
-   "time_scope": "always",
-   "writes": [
-    {
-     "mode": "pair",
-     "name": "power_headroom"
-    }
-   ]
-  }
- ],
  "members": [
   {
+   "id": "rack_01",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "rack",
+    "support"
+   ],
+   "vars": {},
    "attrs": {
-    "geom_shape": {
+    "part_role": {
      "dim": null,
+     "value": "rack",
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": "box"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     },
     "geom_size_x": {
      "dim": "m",
+     "value": 1.2,
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": 1.2
+     }
     },
     "geom_size_y": {
      "dim": "m",
+     "value": 0.6,
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": 0.6
+     }
     },
     "geom_size_z": {
      "dim": "m",
+     "value": 0.9,
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": 0.9
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/rack.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
+     }
     },
     "max_load_kg": {
      "dim": "kg",
+     "value": 60.0,
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": 60.0
+     }
     },
-    "part_role": {
+    "geometry.mapping": {
      "dim": null,
+     "value": "asset-mesh",
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": "rack"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/rack.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
@@ -1796,121 +90,9 @@
      0.0
     ],
     "radius": 0.807774721
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "rack",
-    "support"
-   ],
-   "id": "rack_01",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "vars": {}
+   }
   },
   {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.2
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.3
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/power.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.12,
-       0.075,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "power"
-    },
-    "ups_rating": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "2kVA"
-    }
-   },
-   "bounds": {
-    "center": [
-     0.12,
-     0.075,
-     0.9
-    ],
-    "radius": 0.192914653
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "power"
-   ],
    "id": "power_01",
    "pose": {
     "position": [
@@ -1919,126 +101,101 @@
      0.0
     ]
    },
-   "vars": {
-    "power_headroom": {
-     "dim": "W",
-     "owner": {
-      "id": "branch_01",
-      "pair": [
-       "power_01",
-       "rack_01"
-      ]
-     },
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.08
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.08
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.08
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/fan.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.45,
-       0.4,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "fan"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 12.0
-    },
-    "rpm": {
-     "dim": "s^-1",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 30.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.45,
-     0.4,
-     0.9
-    ],
-    "radius": 0.06708588
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "fan",
-    "air"
+    "power"
    ],
+   "vars": {
+    "power_headroom": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "power_01",
+       "rack_01"
+      ],
+      "id": "branch_01"
+     }
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "power",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "ups_rating": {
+     "dim": null,
+     "value": "2kVA",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.2,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.3,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/power.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.192914653
+   }
+  },
+  {
    "id": "fan_01",
    "pose": {
     "position": [
@@ -2047,123 +204,107 @@
      0.0
     ]
    },
-   "vars": {
-    "fan_dp": {
-     "dim": "Pa",
-     "value": 0.0
-    },
-    "fan_flow": {
-     "dim": "m^3/s",
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.12
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.12
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.12
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/exhaust_fan.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.6,
-       0.4,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "fan"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 25.0
-    },
-    "rpm": {
-     "dim": "s^-1",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 30.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.6,
-     0.4,
-     0.9
-    ],
-    "radius": 0.101726896
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "fan",
-    "exhaust"
+    "air"
    ],
+   "vars": {
+    "fan_flow": {
+     "dim": "m^3/s",
+     "value": 0.0
+    },
+    "fan_dp": {
+     "dim": "Pa",
+     "value": 0.0
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "fan",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "rpm": {
+     "dim": "s^-1",
+     "value": 30.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 12.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/fan.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.06708588
+   }
+  },
+  {
    "id": "exhaust_fan_01",
    "pose": {
     "position": [
@@ -2172,155 +313,140 @@
      0.0
     ]
    },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "fan",
+    "exhaust"
+   ],
    "vars": {
-    "exhaust_margin": {
+    "fan_flow": {
      "dim": "m^3/s",
-     "owner": {
-      "id": "exh_01",
-      "pair": [
-       "exhaust_fan_01",
-       "rack_01"
-      ]
-     },
      "value": 0.0
     },
     "fan_dp": {
      "dim": "Pa",
      "value": 0.0
     },
-    "fan_flow": {
-     "dim": "m^3/s",
-     "value": 0.0
-    },
     "path_dp": {
      "dim": "Pa",
+     "value": 0.0,
      "owner": {
-      "id": "exh_01",
       "pair": [
        "exhaust_fan_01",
        "rack_01"
-      ]
-     },
-     "value": 0.0
+      ],
+      "id": "exh_01"
+     }
     },
     "path_flow": {
      "dim": "m^3/s",
+     "value": 0.0,
      "owner": {
-      "id": "exh_01",
       "pair": [
        "exhaust_fan_01",
        "rack_01"
-      ]
-     },
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.08
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.08
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.06
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/heater.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.8,
-       0.4,
-       0.9
       ],
-      "parent": "rack_01"
+      "id": "exh_01"
      }
     },
-    "heat_power": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 150.0
-    },
+    "exhaust_margin": {
+     "dim": "m^3/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "exhaust_fan_01",
+       "rack_01"
+      ],
+      "id": "exh_01"
+     }
+    }
+   },
+   "attrs": {
     "part_role": {
      "dim": null,
+     "value": "fan",
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": "heater"
+     }
+    },
+    "rpm": {
+     "dim": "s^-1",
+     "value": 30.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     },
     "power_draw": {
      "dim": "W",
+     "value": 25.0,
      "source": {
       "id": "lab-thermal.scenario",
       "version": "1.0"
-     },
-     "value": 150.0
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.12,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.12,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.12,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/exhaust_fan.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.8,
-     0.4,
-     0.9
+     0.0,
+     0.0,
+     0.0
     ],
-    "radius": 0.061521819
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "source"
-   ],
+    "radius": 0.101726896
+   }
+  },
+  {
    "id": "heater_01",
    "pose": {
     "position": [
@@ -2329,113 +455,97 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "cool_power": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 200.0
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.09
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.09
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.07
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/chiller.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.95,
-       0.4,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "chiller"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 220.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.95,
-     0.4,
-     0.9
-    ],
-    "radius": 0.070104425
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
     "source"
    ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "heater",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "heat_power": {
+     "dim": "W",
+     "value": 150.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 150.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.06,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/heater.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.061521819
+   }
+  },
+  {
    "id": "chiller_01",
    "pose": {
     "position": [
@@ -2444,121 +554,97 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "core_temp": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 338.15
-    },
-    "device_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "power_supply"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.12
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.1
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.06
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/dev_01_box.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.45,
-       0.1,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "core"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 120.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.45,
-     0.1,
-     0.9
-    ],
-    "radius": 0.081299874
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "device"
+    "source"
    ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "chiller",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "cool_power": {
+     "dim": "W",
+     "value": 200.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 220.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.09,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.09,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.07,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/chiller.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.070104425
+   }
+  },
+  {
    "id": "dev_01",
    "pose": {
     "position": [
@@ -2567,194 +653,194 @@
      0.0
     ]
    },
-   "vars": {
-    "blade_load": {
-     "dim": "N",
-     "owner": {
-      "id": "duct_01",
-      "pair": [
-       "dev_01",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "cross_heat": {
-     "dim": "W",
-     "owner": {
-      "id": "nbr_01",
-      "pair": [
-       "dev_01",
-       "dev_02"
-      ]
-     },
-     "value": 0.0
-    },
-    "cross_heat_total": {
-     "dim": "W",
-     "owner": {
-      "id": "nbr_01",
-      "pair": [
-       "dev_01",
-       "dev_02"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_dp": {
-     "dim": "Pa",
-     "owner": {
-      "id": "duct_01",
-      "pair": [
-       "dev_01",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_flow": {
-     "dim": "m^3/s",
-     "owner": {
-      "id": "duct_01",
-      "pair": [
-       "dev_01",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "sensor_deviation": {
-     "dim": "K",
-     "owner": {
-      "id": "sense_01",
-      "pair": [
-       "dev_01",
-       "sensor_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "temp_rise": {
-     "dim": "K",
-     "owner": {
-      "id": "duct_01",
-      "pair": [
-       "dev_01",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "v": {
-     "dim": "m/s",
-     "owner": {
-      "id": "duct_01",
-      "pair": [
-       "dev_01",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/sensor_01_probe.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.2,
-       0.0
-      ],
-      "parent": "dev_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "sensor"
-    },
-    "sensor_bias": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.2
-    }
-   },
-   "bounds": {
-    "center": [
-     0.45,
-     0.3,
-     0.9
-    ],
-    "radius": 0.018213012
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "sensor"
+    "device"
    ],
+   "vars": {
+    "path_dp": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "fan_01"
+      ],
+      "id": "duct_01"
+     }
+    },
+    "path_flow": {
+     "dim": "m^3/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "fan_01"
+      ],
+      "id": "duct_01"
+     }
+    },
+    "v": {
+     "dim": "m/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "fan_01"
+      ],
+      "id": "duct_01"
+     }
+    },
+    "temp_rise": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "fan_01"
+      ],
+      "id": "duct_01"
+     }
+    },
+    "blade_load": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "fan_01"
+      ],
+      "id": "duct_01"
+     }
+    },
+    "cross_heat": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "dev_02"
+      ],
+      "id": "nbr_01"
+     }
+    },
+    "cross_heat_total": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "dev_02"
+      ],
+      "id": "nbr_01"
+     }
+    },
+    "sensor_deviation": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_01",
+       "sensor_01"
+      ],
+      "id": "sense_01"
+     }
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "core",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "core_temp": {
+     "dim": "K",
+     "value": 338.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 120.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "device_role": {
+     "dim": null,
+     "value": "power_supply",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.12,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.1,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.06,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_01_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.081299874
+   }
+  },
+  {
    "id": "sensor_01",
    "pose": {
     "position": [
@@ -2763,121 +849,89 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "core_temp": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 348.15
-    },
-    "device_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "heater_board"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.15
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.08
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/dev_02_box.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.7,
-       0.1,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "core"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 180.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.7,
-     0.1,
-     0.9
-    ],
-    "radius": 0.11098733
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "device"
+    "sensor"
    ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "sensor",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "sensor_bias": {
+     "dim": "K",
+     "value": 0.2,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_01_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.018213012
+   }
+  },
+  {
    "id": "dev_02",
    "pose": {
     "position": [
@@ -2886,194 +940,194 @@
      0.0
     ]
    },
-   "vars": {
-    "blade_load": {
-     "dim": "N",
-     "owner": {
-      "id": "duct_02",
-      "pair": [
-       "dev_02",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "cross_heat": {
-     "dim": "W",
-     "owner": {
-      "id": "nbr_02",
-      "pair": [
-       "dev_02",
-       "dev_03"
-      ]
-     },
-     "value": 0.0
-    },
-    "cross_heat_total": {
-     "dim": "W",
-     "owner": {
-      "id": "nbr_02",
-      "pair": [
-       "dev_02",
-       "dev_03"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_dp": {
-     "dim": "Pa",
-     "owner": {
-      "id": "duct_02",
-      "pair": [
-       "dev_02",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_flow": {
-     "dim": "m^3/s",
-     "owner": {
-      "id": "duct_02",
-      "pair": [
-       "dev_02",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "sensor_deviation": {
-     "dim": "K",
-     "owner": {
-      "id": "sense_02",
-      "pair": [
-       "dev_02",
-       "sensor_02"
-      ]
-     },
-     "value": 0.0
-    },
-    "temp_rise": {
-     "dim": "K",
-     "owner": {
-      "id": "duct_02",
-      "pair": [
-       "dev_02",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "v": {
-     "dim": "m/s",
-     "owner": {
-      "id": "duct_02",
-      "pair": [
-       "dev_02",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/sensor_02_probe.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.2,
-       0.0
-      ],
-      "parent": "dev_02"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "sensor"
-    },
-    "sensor_bias": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": -0.15
-    }
-   },
-   "bounds": {
-    "center": [
-     0.7,
-     0.3,
-     0.9
-    ],
-    "radius": 0.018213012
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "sensor"
+    "device"
    ],
+   "vars": {
+    "path_dp": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "fan_01"
+      ],
+      "id": "duct_02"
+     }
+    },
+    "path_flow": {
+     "dim": "m^3/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "fan_01"
+      ],
+      "id": "duct_02"
+     }
+    },
+    "v": {
+     "dim": "m/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "fan_01"
+      ],
+      "id": "duct_02"
+     }
+    },
+    "temp_rise": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "fan_01"
+      ],
+      "id": "duct_02"
+     }
+    },
+    "blade_load": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "fan_01"
+      ],
+      "id": "duct_02"
+     }
+    },
+    "cross_heat": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "dev_03"
+      ],
+      "id": "nbr_02"
+     }
+    },
+    "cross_heat_total": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "dev_03"
+      ],
+      "id": "nbr_02"
+     }
+    },
+    "sensor_deviation": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_02",
+       "sensor_02"
+      ],
+      "id": "sense_02"
+     }
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "core",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "core_temp": {
+     "dim": "K",
+     "value": 348.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 180.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "device_role": {
+     "dim": null,
+     "value": "heater_board",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_02_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.11098733
+   }
+  },
+  {
    "id": "sensor_02",
    "pose": {
     "position": [
@@ -3082,121 +1136,89 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "core_temp": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 328.15
-    },
-    "device_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "daq"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.16
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.12
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.09
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/dev_03_box.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.97,
-       0.1,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "core"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 250.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.97,
-     0.1,
-     0.9
-    ],
-    "radius": 0.107244544
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "device"
+    "sensor"
    ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "sensor",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "sensor_bias": {
+     "dim": "K",
+     "value": -0.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_02_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.018213012
+   }
+  },
+  {
    "id": "dev_03",
    "pose": {
     "position": [
@@ -3205,194 +1227,194 @@
      0.0
     ]
    },
-   "vars": {
-    "blade_load": {
-     "dim": "N",
-     "owner": {
-      "id": "duct_03",
-      "pair": [
-       "dev_03",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "cross_heat": {
-     "dim": "W",
-     "owner": {
-      "id": "nbr_03",
-      "pair": [
-       "dev_03",
-       "dev_04"
-      ]
-     },
-     "value": 0.0
-    },
-    "cross_heat_total": {
-     "dim": "W",
-     "owner": {
-      "id": "nbr_03",
-      "pair": [
-       "dev_03",
-       "dev_04"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_dp": {
-     "dim": "Pa",
-     "owner": {
-      "id": "duct_03",
-      "pair": [
-       "dev_03",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_flow": {
-     "dim": "m^3/s",
-     "owner": {
-      "id": "duct_03",
-      "pair": [
-       "dev_03",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "sensor_deviation": {
-     "dim": "K",
-     "owner": {
-      "id": "sense_03",
-      "pair": [
-       "dev_03",
-       "sensor_03"
-      ]
-     },
-     "value": 0.0
-    },
-    "temp_rise": {
-     "dim": "K",
-     "owner": {
-      "id": "duct_03",
-      "pair": [
-       "dev_03",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "v": {
-     "dim": "m/s",
-     "owner": {
-      "id": "duct_03",
-      "pair": [
-       "dev_03",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/sensor_03_probe.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.2,
-       0.0
-      ],
-      "parent": "dev_03"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "sensor"
-    },
-    "sensor_bias": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.05
-    }
-   },
-   "bounds": {
-    "center": [
-     0.97,
-     0.3,
-     0.9
-    ],
-    "radius": 0.018213012
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "sensor"
+    "device"
    ],
+   "vars": {
+    "path_dp": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "fan_01"
+      ],
+      "id": "duct_03"
+     }
+    },
+    "path_flow": {
+     "dim": "m^3/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "fan_01"
+      ],
+      "id": "duct_03"
+     }
+    },
+    "v": {
+     "dim": "m/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "fan_01"
+      ],
+      "id": "duct_03"
+     }
+    },
+    "temp_rise": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "fan_01"
+      ],
+      "id": "duct_03"
+     }
+    },
+    "blade_load": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "fan_01"
+      ],
+      "id": "duct_03"
+     }
+    },
+    "cross_heat": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "dev_04"
+      ],
+      "id": "nbr_03"
+     }
+    },
+    "cross_heat_total": {
+     "dim": "W",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "dev_04"
+      ],
+      "id": "nbr_03"
+     }
+    },
+    "sensor_deviation": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_03",
+       "sensor_03"
+      ],
+      "id": "sense_03"
+     }
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "core",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "core_temp": {
+     "dim": "K",
+     "value": 328.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 250.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "device_role": {
+     "dim": null,
+     "value": "daq",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.16,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.12,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.09,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_03_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.107244544
+   }
+  },
+  {
    "id": "sensor_03",
    "pose": {
     "position": [
@@ -3401,121 +1423,89 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "core_temp": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 343.15
-    },
-    "device_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "pump"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.14
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.14
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.16
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/dev_04_box.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.2,
-       0.4,
-       0.9
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "core"
-    },
-    "power_draw": {
-     "dim": "W",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 320.0
-    }
-   },
-   "bounds": {
-    "center": [
-     0.2,
-     0.4,
-     0.9
-    ],
-    "radius": 0.124722429
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "device"
+    "sensor"
    ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "sensor",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "sensor_bias": {
+     "dim": "K",
+     "value": 0.05,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_03_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.018213012
+   }
+  },
+  {
    "id": "dev_04",
    "pose": {
     "position": [
@@ -3524,172 +1514,172 @@
      0.0
     ]
    },
-   "vars": {
-    "blade_load": {
-     "dim": "N",
-     "owner": {
-      "id": "duct_04",
-      "pair": [
-       "dev_04",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_dp": {
-     "dim": "Pa",
-     "owner": {
-      "id": "duct_04",
-      "pair": [
-       "dev_04",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "path_flow": {
-     "dim": "m^3/s",
-     "owner": {
-      "id": "duct_04",
-      "pair": [
-       "dev_04",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "sensor_deviation": {
-     "dim": "K",
-     "owner": {
-      "id": "sense_04",
-      "pair": [
-       "dev_04",
-       "sensor_04"
-      ]
-     },
-     "value": 0.0
-    },
-    "temp_rise": {
-     "dim": "K",
-     "owner": {
-      "id": "duct_04",
-      "pair": [
-       "dev_04",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    },
-    "v": {
-     "dim": "m/s",
-     "owner": {
-      "id": "duct_04",
-      "pair": [
-       "dev_04",
-       "fan_01"
-      ]
-     },
-     "value": 0.0
-    }
-   }
-  },
-  {
-   "attrs": {
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/sensor_04_probe.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.0,
-       0.15,
-       0.0
-      ],
-      "parent": "dev_04"
-     }
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "sensor"
-    },
-    "sensor_bias": {
-     "dim": "K",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.1
-    }
-   },
-   "bounds": {
-    "center": [
-     0.2,
-     0.55,
-     0.9
-    ],
-    "radius": 0.018213012
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "sensor"
+    "device"
    ],
+   "vars": {
+    "path_dp": {
+     "dim": "Pa",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_04",
+       "fan_01"
+      ],
+      "id": "duct_04"
+     }
+    },
+    "path_flow": {
+     "dim": "m^3/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_04",
+       "fan_01"
+      ],
+      "id": "duct_04"
+     }
+    },
+    "v": {
+     "dim": "m/s",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_04",
+       "fan_01"
+      ],
+      "id": "duct_04"
+     }
+    },
+    "temp_rise": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_04",
+       "fan_01"
+      ],
+      "id": "duct_04"
+     }
+    },
+    "blade_load": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_04",
+       "fan_01"
+      ],
+      "id": "duct_04"
+     }
+    },
+    "sensor_deviation": {
+     "dim": "K",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "dev_04",
+       "sensor_04"
+      ],
+      "id": "sense_04"
+     }
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "core",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "core_temp": {
+     "dim": "K",
+     "value": 343.15,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "power_draw": {
+     "dim": "W",
+     "value": 320.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "device_role": {
+     "dim": null,
+     "value": "pump",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.14,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.14,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.16,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/dev_04_box.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.124722429
+   }
+  },
+  {
    "id": "sensor_04",
    "pose": {
     "position": [
@@ -3698,146 +1688,89 @@
      0.0
     ]
    },
-   "vars": {}
-  },
-  {
-   "attrs": {
-    "geom_note": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "相机本体 40×30×20 mm(工程估算);焦距 12 mm、工作距离 1.5 m(观察实验台全景);与行程无关。"
-    },
-    "geom_shape": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "box"
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.04
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.03
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.02
-    },
-    "geometry.asset_mesh": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "assets/meshes/camera.mesh.json"
-    },
-    "geometry.mapping": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "asset-mesh"
-    },
-    "geometry.placement": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.attach-tree-v1",
-      "version": "1.0"
-     },
-     "value": {
-      "frame": "base",
-      "offset": [
-       0.35,
-       0.85,
-       1.55
-      ],
-      "parent": "rack_01"
-     }
-    },
-    "lens_focal_len": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 0.012
-    },
-    "part_role": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": "camera"
-    },
-    "pixel_size_um": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 2.2
-    },
-    "resolution_x_px": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 1600.0
-    },
-    "resolution_y_px": {
-     "dim": null,
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 1200.0
-    },
-    "work_distance": {
-     "dim": "m",
-     "source": {
-      "id": "lab-thermal.scenario",
-      "version": "1.0"
-     },
-     "value": 1.5
-    }
-   },
-   "bounds": {
-    "center": [
-     0.35,
-     0.85,
-     1.55
-    ],
-    "radius": 0.024633219
-   },
    "env_accept": [
     "inertial"
    ],
    "groups": [
-    "camera",
     "sensor"
    ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "sensor",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "sensor_bias": {
+     "dim": "K",
+     "value": 0.1,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/sensor_04_probe.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.018213012
+   }
+  },
+  {
    "id": "camera",
    "pose": {
     "position": [
@@ -3846,47 +1779,1890 @@
      0.0
     ]
    },
-   "vars": {}
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "camera",
+    "sensor"
+   ],
+   "vars": {},
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "camera",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "resolution_x_px": {
+     "dim": null,
+     "value": 1600.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "resolution_y_px": {
+     "dim": null,
+     "value": 1200.0,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "pixel_size_um": {
+     "dim": null,
+     "value": 2.2,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "lens_focal_len": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "work_distance": {
+     "dim": "m",
+     "value": 1.5,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "相机本体 40×30×20 mm(工程估算);焦距 12 mm、工作距离 1.5 m(观察实验台全景);与行程无关。",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera.mesh.json",
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.024633219
+   }
+  }
+ ],
+ "functions": [
+  {
+   "id": "fan_curve",
+   "impl": {
+    "id": "conf.fan_curve",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "member",
+    "predicate": {
+     "op": "in_group",
+     "group": "fan"
+    }
+   },
+   "reads": [
+    {
+     "name": "rpm",
+     "mode": "member"
+    }
+   ],
+   "writes": [
+    {
+     "name": "fan_flow",
+     "mode": "member"
+    },
+    {
+     "name": "fan_dp",
+     "mode": "member"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
+  },
+  {
+   "id": "channel",
+   "impl": {
+    "id": "conf.channel",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "path_role",
+      "mode": "pair"
+     },
+     "value": "path"
+    }
+   },
+   "reads": [
+    {
+     "name": "fan_dp",
+     "mode": "member"
+    },
+    {
+     "name": "part_role",
+     "mode": "member"
+    },
+    {
+     "name": "channel_R",
+     "mode": "pair"
+    },
+    {
+     "name": "path_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "path_dp",
+     "mode": "pair"
+    },
+    {
+     "name": "path_flow",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
+  },
+  {
+   "id": "air_flow",
+   "impl": {
+    "id": "conf.air_flow",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "duct_role",
+      "mode": "pair"
+     },
+     "value": "duct"
+    }
+   },
+   "reads": [
+    {
+     "name": "path_flow",
+     "mode": "pair"
+    },
+    {
+     "name": "v",
+     "mode": "pair"
+    },
+    {
+     "name": "temp_rise",
+     "mode": "pair"
+    },
+    {
+     "name": "air_dt",
+     "mode": "pair"
+    },
+    {
+     "name": "path_length",
+     "mode": "pair"
+    },
+    {
+     "name": "path_area",
+     "mode": "pair"
+    },
+    {
+     "name": "core_heat",
+     "mode": "pair"
+    },
+    {
+     "name": "rho",
+     "mode": "pair"
+    },
+    {
+     "name": "cp",
+     "mode": "pair"
+    },
+    {
+     "name": "duct_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "v",
+     "mode": "pair"
+    },
+    {
+     "name": "temp_rise",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort",
+   "step_req": {
+    "from": 0.0,
+    "to": 1.0,
+    "max_step": 0.01,
+    "reason": "一维平流按 air_dt(0.01 s)做子步 ⇒ 一次宏步 10 个子步"
+   }
+  },
+  {
+   "id": "fan_force",
+   "impl": {
+    "id": "conf.fan_force",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "duct_role",
+      "mode": "pair"
+     },
+     "value": "duct"
+    }
+   },
+   "reads": [
+    {
+     "name": "v",
+     "mode": "pair"
+    },
+    {
+     "name": "cd",
+     "mode": "pair"
+    },
+    {
+     "name": "rho",
+     "mode": "pair"
+    },
+    {
+     "name": "blade_area",
+     "mode": "pair"
+    },
+    {
+     "name": "duct_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "blade_load",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
+  },
+  {
+   "id": "cross_heat",
+   "impl": {
+    "id": "conf.cross_heat",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "nbr_role",
+      "mode": "pair"
+     },
+     "value": "neighbor"
+    }
+   },
+   "reads": [
+    {
+     "name": "core_temp",
+     "mode": "member"
+    },
+    {
+     "name": "coupling",
+     "mode": "pair"
+    },
+    {
+     "name": "cross_heat_total",
+     "mode": "pair"
+    },
+    {
+     "name": "nbr_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "cross_heat",
+     "mode": "pair"
+    },
+    {
+     "name": "cross_heat_total",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort"
+  },
+  {
+   "id": "exhaust_margin",
+   "impl": {
+    "id": "conf.formula",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "exh_role",
+      "mode": "pair"
+     },
+     "value": "exhaust"
+    }
+   },
+   "reads": [
+    {
+     "name": "path_dp",
+     "mode": "pair"
+    },
+    {
+     "name": "channel_R",
+     "mode": "pair"
+    },
+    {
+     "name": "exh_flow_need",
+     "mode": "pair"
+    },
+    {
+     "name": "exh_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "exhaust_margin",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort",
+   "params": {
+    "formula": "dp / R - need",
+    "inputs": {
+     "dp": {
+      "quantity": "path_dp",
+      "mode": "pair",
+      "dim": "Pa"
+     },
+     "R": {
+      "quantity": "channel_R",
+      "mode": "pair",
+      "dim": "Pa*s/m^3"
+     },
+     "need": {
+      "quantity": "exh_flow_need",
+      "mode": "pair",
+      "dim": "m^3/s"
+     }
+    },
+    "output": {
+     "quantity": "exhaust_margin",
+     "mode": "pair",
+     "dim": "m^3/s"
+    }
+   }
+  },
+  {
+   "id": "sensor_deviation",
+   "impl": {
+    "id": "conf.formula",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "sense_role",
+      "mode": "pair"
+     },
+     "value": "sensor"
+    }
+   },
+   "reads": [
+    {
+     "name": "reading_a",
+     "mode": "pair"
+    },
+    {
+     "name": "reading_b",
+     "mode": "pair"
+    },
+    {
+     "name": "sense_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "sensor_deviation",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort",
+   "params": {
+    "formula": "abs(ra - rb)",
+    "inputs": {
+     "ra": {
+      "quantity": "reading_a",
+      "mode": "pair",
+      "dim": "K"
+     },
+     "rb": {
+      "quantity": "reading_b",
+      "mode": "pair",
+      "dim": "K"
+     }
+    },
+    "output": {
+     "quantity": "sensor_deviation",
+     "mode": "pair",
+     "dim": "K"
+    }
+   }
+  },
+  {
+   "id": "power_headroom",
+   "impl": {
+    "id": "conf.formula",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "power_role",
+      "mode": "pair"
+     },
+     "value": "power"
+    }
+   },
+   "reads": [
+    {
+     "name": "branch_capacity",
+     "mode": "pair"
+    },
+    {
+     "name": "branch_load",
+     "mode": "pair"
+    },
+    {
+     "name": "diversity",
+     "mode": "pair"
+    },
+    {
+     "name": "power_role",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "power_headroom",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "failure_policy": "abort",
+   "params": {
+    "formula": "cap * diver - load",
+    "inputs": {
+     "cap": {
+      "quantity": "branch_capacity",
+      "mode": "pair",
+      "dim": "W"
+     },
+     "diver": {
+      "quantity": "diversity",
+      "mode": "pair",
+      "dim": "1"
+     },
+     "load": {
+      "quantity": "branch_load",
+      "mode": "pair",
+      "dim": "W"
+     }
+    },
+    "output": {
+     "quantity": "power_headroom",
+     "mode": "pair",
+     "dim": "W"
+    }
+   }
+  }
+ ],
+ "attributes": [
+  {
+   "name": "path_role",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": null,
+   "value": "path",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "duct_role",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": null,
+   "value": "duct",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "channel_R",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "Pa*s/m^3",
+   "value": 60.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_area",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "m^2",
+   "value": 0.02,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_length",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "m",
+   "value": 0.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "air_dt",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "s",
+   "value": 0.01,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "core_heat",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "W",
+   "value": 270.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "rho",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "kg/m^3",
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cp",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "J/(kg*K)",
+   "value": 1005.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cd",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": null,
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "blade_area",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "fan_01"
+    ],
+    "id": "duct_01"
+   },
+   "dim": "m^2",
+   "value": 0.05,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_role",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": null,
+   "value": "path",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "duct_role",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": null,
+   "value": "duct",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "channel_R",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "Pa*s/m^3",
+   "value": 60.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_area",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "m^2",
+   "value": 0.02,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_length",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "m",
+   "value": 0.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "air_dt",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "s",
+   "value": 0.01,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "core_heat",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "W",
+   "value": 180.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "rho",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "kg/m^3",
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cp",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "J/(kg*K)",
+   "value": 1005.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cd",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": null,
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "blade_area",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "fan_01"
+    ],
+    "id": "duct_02"
+   },
+   "dim": "m^2",
+   "value": 0.05,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_role",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": null,
+   "value": "path",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "duct_role",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": null,
+   "value": "duct",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "channel_R",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "Pa*s/m^3",
+   "value": 60.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_area",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "m^2",
+   "value": 0.02,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_length",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "m",
+   "value": 0.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "air_dt",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "s",
+   "value": 0.01,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "core_heat",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "W",
+   "value": 250.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "rho",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "kg/m^3",
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cp",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "J/(kg*K)",
+   "value": 1005.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cd",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": null,
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "blade_area",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "fan_01"
+    ],
+    "id": "duct_03"
+   },
+   "dim": "m^2",
+   "value": 0.05,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_role",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": null,
+   "value": "path",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "duct_role",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": null,
+   "value": "duct",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "channel_R",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "Pa*s/m^3",
+   "value": 60.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_area",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "m^2",
+   "value": 0.02,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_length",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "m",
+   "value": 0.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "air_dt",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "s",
+   "value": 0.01,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "core_heat",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "W",
+   "value": 120.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "rho",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "kg/m^3",
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cp",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "J/(kg*K)",
+   "value": 1005.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cd",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": null,
+   "value": 1.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "blade_area",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "fan_01"
+    ],
+    "id": "duct_04"
+   },
+   "dim": "m^2",
+   "value": 0.05,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "path_role",
+   "owner": {
+    "pair": [
+     "exhaust_fan_01",
+     "rack_01"
+    ],
+    "id": "exh_01"
+   },
+   "dim": null,
+   "value": "path",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "exh_role",
+   "owner": {
+    "pair": [
+     "exhaust_fan_01",
+     "rack_01"
+    ],
+    "id": "exh_01"
+   },
+   "dim": null,
+   "value": "exhaust",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "channel_R",
+   "owner": {
+    "pair": [
+     "exhaust_fan_01",
+     "rack_01"
+    ],
+    "id": "exh_01"
+   },
+   "dim": "Pa*s/m^3",
+   "value": 60.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "exh_flow_need",
+   "owner": {
+    "pair": [
+     "exhaust_fan_01",
+     "rack_01"
+    ],
+    "id": "exh_01"
+   },
+   "dim": "m^3/s",
+   "value": 0.21177446102819236,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "nbr_role",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "dev_02"
+    ],
+    "id": "nbr_01"
+   },
+   "dim": null,
+   "value": "neighbor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "coupling",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "dev_02"
+    ],
+    "id": "nbr_01"
+   },
+   "dim": null,
+   "value": 0.35,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "nbr_role",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "dev_03"
+    ],
+    "id": "nbr_02"
+   },
+   "dim": null,
+   "value": "neighbor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "coupling",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "dev_03"
+    ],
+    "id": "nbr_02"
+   },
+   "dim": null,
+   "value": 0.35,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "nbr_role",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "dev_04"
+    ],
+    "id": "nbr_03"
+   },
+   "dim": null,
+   "value": "neighbor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "coupling",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "dev_04"
+    ],
+    "id": "nbr_03"
+   },
+   "dim": null,
+   "value": 0.35,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "sense_role",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "sensor_01"
+    ],
+    "id": "sense_01"
+   },
+   "dim": null,
+   "value": "sensor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_a",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "sensor_01"
+    ],
+    "id": "sense_01"
+   },
+   "dim": "K",
+   "value": 338.15,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_b",
+   "owner": {
+    "pair": [
+     "dev_01",
+     "sensor_01"
+    ],
+    "id": "sense_01"
+   },
+   "dim": "K",
+   "value": 338.34999999999997,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "sense_role",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "sensor_02"
+    ],
+    "id": "sense_02"
+   },
+   "dim": null,
+   "value": "sensor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_a",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "sensor_02"
+    ],
+    "id": "sense_02"
+   },
+   "dim": "K",
+   "value": 348.15,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_b",
+   "owner": {
+    "pair": [
+     "dev_02",
+     "sensor_02"
+    ],
+    "id": "sense_02"
+   },
+   "dim": "K",
+   "value": 348.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "sense_role",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "sensor_03"
+    ],
+    "id": "sense_03"
+   },
+   "dim": null,
+   "value": "sensor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_a",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "sensor_03"
+    ],
+    "id": "sense_03"
+   },
+   "dim": "K",
+   "value": 328.15,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_b",
+   "owner": {
+    "pair": [
+     "dev_03",
+     "sensor_03"
+    ],
+    "id": "sense_03"
+   },
+   "dim": "K",
+   "value": 328.2,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "sense_role",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "sensor_04"
+    ],
+    "id": "sense_04"
+   },
+   "dim": null,
+   "value": "sensor",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_a",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "sensor_04"
+    ],
+    "id": "sense_04"
+   },
+   "dim": "K",
+   "value": 343.15,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "reading_b",
+   "owner": {
+    "pair": [
+     "dev_04",
+     "sensor_04"
+    ],
+    "id": "sense_04"
+   },
+   "dim": "K",
+   "value": 343.25,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "power_role",
+   "owner": {
+    "pair": [
+     "power_01",
+     "rack_01"
+    ],
+    "id": "branch_01"
+   },
+   "dim": null,
+   "value": "power",
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "branch_capacity",
+   "owner": {
+    "pair": [
+     "power_01",
+     "rack_01"
+    ],
+    "id": "branch_01"
+   },
+   "dim": "W",
+   "value": 2000.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "branch_load",
+   "owner": {
+    "pair": [
+     "power_01",
+     "rack_01"
+    ],
+    "id": "branch_01"
+   },
+   "dim": "W",
+   "value": 1277.0,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "diversity",
+   "owner": {
+    "pair": [
+     "power_01",
+     "rack_01"
+    ],
+    "id": "branch_01"
+   },
+   "dim": null,
+   "value": 0.8,
+   "source": {
+    "id": "lab-thermal.scenario",
+    "version": "1.0"
+   }
+  }
+ ],
+ "criteria": [
+  {
+   "id": "local_temp_rise_ok",
+   "impl": {
+    "id": "conf.criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "temp_rise",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 1.0,
+     "dim": "K"
+    }
+   },
+   "note": "局地温升上限:设备风道里 1 s 的空气温升 ≤ 限值"
+  },
+  {
+   "id": "cross_heat_ok",
+   "impl": {
+    "id": "conf.criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "cross_heat",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 8.0,
+     "dim": "W"
+    }
+   },
+   "note": "设备间互热裕度:邻座耦合热流 ≤ 限值"
+  },
+  {
+   "id": "power_headroom_ok",
+   "impl": {
+    "id": "conf.min_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "power_headroom",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0,
+     "dim": "W"
+    }
+   },
+   "note": "功率余量:台面回路余量 ≥ 0(含同时系数)"
+  },
+  {
+   "id": "exhaust_margin_ok",
+   "impl": {
+    "id": "conf.min_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "exhaust_margin",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.0,
+     "dim": "m^3/s"
+    }
+   },
+   "note": "排风能力:排风风量 − 需求风量 ≥ 0"
+  },
+  {
+   "id": "sensor_agreement_ok",
+   "impl": {
+    "id": "conf.criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "sensor_deviation",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 0.5,
+     "dim": "K"
+    }
+   },
+   "note": "传感器一致性:探头示值与被测面温度之差 ≤ 容差"
+  },
+  {
+   "id": "blade_load_ok",
+   "impl": {
+    "id": "conf.criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "blade_load",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   },
+   "agg": "last",
+   "params": {
+    "threshold": {
+     "value": 20.0,
+     "dim": "N"
+    }
+   },
+   "note": "风扇叶片受力上限(抽风力)"
   }
  ],
  "settings": {
-  "budget": {
-   "max_steps": 10,
-   "max_substeps": 100
-  },
-  "env_assumptions": [
-   {
-    "description": "牛顿惯性系",
-    "id": "inertial"
-   }
-  ],
   "frame": {
    "name": "lab_thermal_bench",
    "units": {
     "length": "m",
-    "power": "W",
+    "time": "s",
     "temperature": "K",
-    "time": "s"
+    "power": "W"
    }
   },
-  "parallel": {
-   "units": 1
+  "env_assumptions": [
+   {
+    "id": "inertial",
+    "description": "牛顿惯性系"
+   }
+  ],
+  "step_requests": [
+   {
+    "from": 0.0,
+    "to": 1.0,
+    "max_step": 0.1,
+    "reason": "台面工况的时间轴:1 s(10 个宏步 × 0.1 s)"
+   }
+  ],
+  "budget": {
+   "max_steps": 10,
+   "max_substeps": 100
+  },
+  "record_policy": {
+   "mode": "full",
+   "block_size": 16
   },
   "read_ledger": {
    "max_entries": 32
   },
-  "record_policy": {
-   "block_size": 16,
-   "mode": "full"
-  },
   "seed": 20261124,
-  "step_requests": [
-   {
-    "from": 0.0,
-    "max_step": 0.1,
-    "reason": "台面工况的时间轴:1 s(10 个宏步 × 0.1 s)",
-    "to": 1.0
-   }
-  ]
+  "parallel": {
+   "units": 1
+  }
  }
 }

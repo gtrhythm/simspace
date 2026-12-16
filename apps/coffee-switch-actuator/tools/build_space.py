@@ -1191,6 +1191,11 @@ def main() -> int:
     # ★ 空间文件按 **sort_keys** 落盘 —— 与落库的 `space/cs-actuator.json` **逐字节一致**
     #   ⇒ 重建空间 = 文件不变（可逐字节对账）。
     #   ★ 尾换行:与另外两个空间(`telehand` / `lab-thermal`)同口径(都带尾换行)。
+    # ★ 几何派生的**包围球**(局部系)注入 —— 由**网格真源**算 ⇒ 每次 build 都重算 ⇒ 不漂移;
+    #   手写进 JSON 的 bounds 会被下一次 build 抹掉 ⇒ 而 `run.sh check` 要求逐字节一致 ⇒ 必须由生成链路产出。
+    sys.path.insert(0, os.path.join(APP, "..", "..", "tools", "package"))
+    import mesh_props_export as _mpe
+    _mpe.inject_bounds(APP, space)
     space_text = json.dumps(space, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
 
     targets = {space_path: space_text}

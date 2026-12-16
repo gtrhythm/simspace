@@ -745,6 +745,11 @@ def main() -> int:
     os.makedirs(VAR_DIR, exist_ok=True)
 
     space_path = os.path.join(SPACE_DIR, "lab-thermal.json")
+    # ★ 几何派生的**包围球**(局部系)注入 —— 由**网格真源**算 ⇒ 每次 build 都重算 ⇒ 不漂移;
+    #   手写进 JSON 的 bounds 会被下一次 build 抹掉 ⇒ 而 `run.sh check` 要求逐字节一致 ⇒ 必须由生成链路产出。
+    sys.path.insert(0, os.path.join(APP, "..", "..", "tools", "package"))
+    import mesh_props_export as _mpe
+    _mpe.inject_bounds(APP, space)
     space_text = json.dumps(space, ensure_ascii=False, indent=1) + "\n"
 
     targets = {space_path: space_text}

@@ -29,6 +29,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
@@ -366,6 +367,30 @@ def export_app(app_dir):
     return out
 
 
+def inject_bounds(app_dir, space):
+    """把**局部系包围球**注入**内存中的**空间定义(成员段)⇒ 供**空间定义生成器**调用。
+
+    ★ **为什么必须有这个入口**:三个 app 的空间定义是**生成物**
+      (`tools/build_space.py`:参数真源 → `space/*.json`)⇒ 手写进 JSON 的 bounds
+      **会被下一次 build 抹掉** ⇒ 而 `run.sh check`(重新生成到临时目录再逐字节比对)
+      会因此变红 ⇒ ⇒ bounds 必须由**生成链路**产出。
+    ★ 注入的量是**派生**的(来自网格真源)⇒ 门禁 `check_mesh_props.py` 负责核对它与重算一致(防漂移)。
+    """
+    members = space.get("members") or []
+    chain_pos, broken = placement_chain_positions(members)
+    part_meshes = visual_map_parts(app_dir)
+    n = 0
+    for m in members:
+        bl = member_bounds_local(app_dir, m, chain_pos, part_meshes)
+        if bl:
+            m["bounds"] = {"center": [round(float(v), 9) for v in bl[0]],
+                           "radius": round(float(bl[1]), 9)}
+            n += 1
+        else:
+            m.pop("bounds", None)
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True, help="app 目录(相对仓库根或绝对)")
@@ -406,8 +431,21 @@ def main():
                     changed = True
                     n += 1
             if changed:
+                # ★ **保持目标文件原有的落盘口径**(缩进 / 是否排序 / 尾换行)
+                #   ⇒ 手写空间(laser)与生成器空间(telehand/lab/coffee)各自的口径都不被破坏
+                #   ⇒ `run.sh check`(重新生成再逐字节比对)不会因排版而红。
+                raw = open(sp_path, encoding="utf-8").read()
+                indent = 1
+                m = re.search(r"\n(\s+)\"", raw)
+                if m and len(m.group(1)) > 0:
+                    indent = len(m.group(1))
+                probe = json.loads(raw) if raw.strip() else {}
+                sort_keys = False
+                if isinstance(probe, dict):
+                    keys = list(probe.keys())
+                    sort_keys = bool(keys) and keys == sorted(keys)
                 with open(sp_path, "w", encoding="utf-8") as fh:
-                    json.dump(doc, fh, ensure_ascii=False, indent=1, sort_keys=True)
+                    json.dump(doc, fh, ensure_ascii=False, indent=indent, sort_keys=sort_keys)
                     fh.write("\n")
         print("已写回包围球 %d 个成员(空间定义 members[].bounds)" % n)
     if not (args.write or args.write_bounds):
