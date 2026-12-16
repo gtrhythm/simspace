@@ -675,3 +675,13 @@
 | 4 | ★ **`laser_export` 认 `bounds`**:重新生成的 13 个 request 每个只 +1~2 行(= `bounds` 字段)⇒ 导出链路不需要为几何派生字段改造 ⇒ ★ 但 `definition_check` 判据④(陈旧产物检测)会因**空间定义变了**而红 ⇒ ⇒ 必须按导出链路重新生成 request(四台都做了) | 实测 `git diff --stat` 对 13 个 request 各 +1~2 行 |
 | 5 | ★ **工具链教训两条(我这轮自己踩的)**:① 用 `edit` 改文件时把一行**代码并进了注释行**(去掉行尾换行)⇒ `py_compile` **查不出来**(语法合法)⇒ 门禁直接 `NameError` 退出 ⇒ ⇒ **`py_compile` 只能查语法,必须真跑一遍看输出** ② **写回必须保留目标文件原有落盘口径**(缩进 / 是否排序 / 尾换行)⇒ 我第一次写回带 `sort_keys=True` ⇒ 把空间定义**全文重排**(35977 行增删)⇒ 改为探测原口径后 ⇒ laser 空间差异只剩 `bounds` 字段 | `tools/package/mesh_props_export.py` 的 `--write-bounds` 口径探测 · `tools/validate/check_mesh_props.py` 的③b 段 |
 | 6 | ★ **收尾流水线的一个坑**:等待条件写成 `pgrep -f "…LE_ENGRAVER_ENVELOPE…"` ⇒ **匹配到脚本自身** ⇒ 死等 ⇒ ⇒ 等待条件必须排除自身(或改用「产物计数达标」判据) | `/tmp/finish_chain.sh`(已作废,改用产物计数判据) |
+
+### §3ao · 2026-12-16:本轮暴露的既有隐患**已修好**(不只是登记)
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **lab-thermal 的挂接树已恢复**:生成器 `build_space.py` **曾把 `placement` 整段丢掉** ⇒ 15 个成员成了 15 个独立根 ⇒ `step_assembly` 拒绝(「挂接树必须单根」)⇒ **m5-check 的装配步骤整体失败** ⇒ `assembly-tree.step` 一直是旧产物 ⇒ 外部解析器拿旧产物对账 ⇒ 报「装配树缺失」(实为**产物陈旧**)。**修法**:① 从空间定义的**历史版本**(`603e40d`)取回 14 条 placement ⇒ 写进**参数真源** `catalog/params.json` 的新段 `mounting` ② 生成器改读该段 ⇒ ③ 验证:重新生成后与历史**逐字段一致 14/14** ⇒ m5-check 的装配步骤**三台全 PASS**、M5 门禁 7/7 | `apps/lab-thermal/catalog/params.json` 的 `mounting` 段 · `apps/lab-thermal/tools/build_space.py` 的 `_member_placement_map()` · `space/lab-thermal.json` |
+| 2 | ★ **口径澄清(差点改错)**:visual-map 的 `parts[].offset` 是**绝对位置**(相对机架),而 `placement.offset` 是**相对父件**的偏移 ⇒ 两者只在"父就是机架"时相等 ⇒ 实测 `sensor_0x` 在投影侧**挂在 `dev_0x` 上** ⇒ ★ 若照 visual-map 造 placement ⇒ **4 件传感器的位置会漂** ⇒ ⇒ 真源必须是**参数真源**(挂接关系是显式声明,不是从坐标反推) | 交叉验证:空间里 14 条 placement vs 投影侧 `csg-tree.json` 的 `placement.offset_m` ⇒ 逐字段比对(用 visual-map 时 10/14 一致、**4 件不一致**) |
+| 3 | ★ **总闸的依赖顺序即契约**:「装配层级(G8–G10)」是 `artifacts/<app>/assembly-tree.step` 的**生产者**,而「精确档」回归段里的**外部验证**是**消费者** ⇒ 生产者排在消费者前面 ⇒ 否则外部验证读到**上一轮**的旧产物 ⇒ 必然报「产物陈旧」(假红)⇒ ⇒ 已把 m5-check 移到精确档**之前** | `tools/check_all.sh`(第 55-58 行的顺序 + 注释)· 提交 `4ac5f8d` |
+| 4 | ★ **外部解析器门禁两处「指错对象」已修**:① 颜色承载断言读的是**裸** STEP(`assembly.step`,无 XCAF 装配 ⇒ 必然「全灰」⇒ 假红)⇒ 改读带装配的 `assembly-tree.step` ② 「顶层直接子节点数 == 成员数」**只对扁平装配成立**(m5-check 默认是嵌套)⇒ 改用**递归叶实体数**对照「**有几何的成员数**」 | `tools/validate/validate_external.py`(`count_leaves()` + `have_tree` 守卫 + 陈旧判别) |
+| 5 | ★ **我自己三处更正**(诚实纪律,逐条留痕):① 台账 §3am 第 5 条「laser 差 16 倍」是**跨成员误比**(手填在 `frame`、机器值在 `bench`)② 台账 §3an 第 2 条「telehand 48 个成员无 placement」是**旧产物**的统计(当前空间是单根,83/84 有 placement)③ 写 `params.json` 时用了 `m['member_id']`(历史版本用 `m['id']`)⇒ 写入静默失败 | 提交 `7b3b9ed` / `265c05c` / 本轮修正确认 |
