@@ -2083,7 +2083,7 @@
  "provenance": {
   "space": {
    "path": "apps/coffee-switch-actuator/space/cs-actuator.json",
-   "sha256": "sha256:620a0c54f4f3c7eae38d570a581a844b892bfa0f04408e68bc179008c378fd8d"
+   "sha256": "sha256:76efe03d46e8986f14c6f01695041c5cdae3a2f063ce80eaaf4aa4315c3f3c3f"
   },
   "visual_map": {
    "path": "apps/coffee-switch-actuator/catalog/visual-map.json",
@@ -2091,20 +2091,20 @@
   },
   "envelope": {
    "requested_path": "apps/coffee-switch-actuator/run/out/cs-baseline.envelope.json",
-   "requested_exists": true,
-   "path": "apps/coffee-switch-actuator/run/out/cs-baseline.envelope.json",
-   "sha256": "sha256:0d24dc3984f3a6307d1cd81b6c5e3ba000a4551826049335c3c4452a45d5c91c",
-   "regenerated_from_request": false
+   "requested_exists": false,
+   "path": "/simspace-root/projects/simspace/apps/coffee-switch-actuator/run/out/dynamic-cad/_work/snapshot.envelope.json",
+   "sha256": "sha256:b3c8897945897fd20bc5de330f95cf2c2edf13e881ccb4a2e528537b5e5c4ec5",
+   "regenerated_from_request": true
   },
   "envelope_used_for_poses": {
-   "path": "apps/coffee-switch-actuator/run/out/cs-baseline.envelope.json",
-   "sha256": "sha256:0d24dc3984f3a6307d1cd81b6c5e3ba000a4551826049335c3c4452a45d5c91c"
+   "path": "/simspace-root/projects/simspace/apps/coffee-switch-actuator/run/out/dynamic-cad/_work/snapshot.envelope.json",
+   "sha256": "sha256:b3c8897945897fd20bc5de330f95cf2c2edf13e881ccb4a2e528537b5e5c4ec5"
   },
   "request": {
    "path": "apps/coffee-switch-actuator/run/out/cs-baseline.request.json",
-   "sha256": "sha256:dbd0c9528dd6c2a15c11c7dc0e35d04c67928150f3d58e10186d7e1403984b55"
+   "sha256": "sha256:8ddfce2ab70288c096c73eeaed45faee07b6a2b8f7d2c345c00d40d154241068"
   },
-  "renderer_definition_hash": "fnv1a64:904eae12e230ccc8",
+  "renderer_definition_hash": "fnv1a64:e7fa9223412df55e",
   "renderer_seed": 0,
   "tools": [
    "kernel-rs/target/release/mesh-export",

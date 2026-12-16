@@ -963,21 +963,28 @@
  "provenance": {
   "space": {
    "path": "apps/telehand/space/telehand.json",
-   "sha256": "sha256:c20df296f13ef65685f4479fb889bf7c4b825dd11e96c0b2476b7acb06842d2a"
+   "sha256": "sha256:237edfb29e0e21b84ec6d431b0c83b24cc2c40c7d0ffe798873fb549ebb821bf"
   },
   "visual_map": {
    "path": "apps/telehand/catalog/visual-map.json",
    "sha256": "sha256:42172343a97467d04b2473f3179c1baa63b6b6b6ade098fc516a4c878b8f8395"
   },
   "envelope": {
-   "path": "apps/telehand/run/out/A-baseline.assist_gain_ok.envelope.json",
-   "sha256": "sha256:15efa10a148ee1c9c83a3c9fc87c3a6e33be0f4a4dd74f2ff8f84de02da8b801"
+   "requested_path": "apps/telehand/run/out/A-baseline.assist_gain_ok.envelope.json",
+   "requested_exists": true,
+   "path": "/simspace-root/projects/simspace/apps/telehand/run/out/dynamic-cad/_work/snapshot.envelope.json",
+   "sha256": "sha256:4ac0c206012285f632f22e9a260747d66164f086a3da2de02738e4f9b517762c",
+   "regenerated_from_request": false
   },
   "envelope_used_for_poses": {
    "path": "/simspace-root/projects/simspace/apps/telehand/run/out/dynamic-cad/_work/snapshot.envelope.json",
-   "sha256": "sha256:8bbf9a4b441018a18324af0b2ad8188ddc248b35f859fe61a65d907a4cbd2eb6"
+   "sha256": "sha256:4ac0c206012285f632f22e9a260747d66164f086a3da2de02738e4f9b517762c"
   },
-  "renderer_definition_hash": "fnv1a64:d23185210f1d1b00",
+  "request": {
+   "path": "apps/telehand/run/out/A-baseline.assist_gain_ok.request.json",
+   "sha256": "sha256:bbf4864bf5626627b72797880c2379fa54ddbba9532a242db41cdacc7293ea2b"
+  },
+  "renderer_definition_hash": "fnv1a64:b415165d7c14577f",
   "renderer_seed": 0,
   "tools": [
    "kernel-rs/target/release/mesh-export",
