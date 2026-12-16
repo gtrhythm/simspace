@@ -632,6 +632,21 @@
 | 14 | ★ **下一步的前置决策(已查清,待拍板)**:要让 `bounds` 进空间,必须先定**世界位置的唯一真源** —— 内核的成员位置**只有 `pose.position`**(`loader.rs` 不处理 offset/parent/world)⇒ 而真实布局只在**投影侧**(visual-map 的 `parts[].offset` + placement 链 + 运行快照)⇒ ⇒ 三条候选:① 布局写回空间定义(空间变成"带布局的实例")② 装载期扩展读投影侧产物注入 ③ 内核支持 offset/parent 链。**未决 ⇒ 不擅自选** | `kernel-rs/src/loader.rs`(无 offset/parent 处理)· `catalog/visual-map.json` 的 `parts[].offset` · `motion/tree_*.json` 的 `placement.world_center_mm`(投影侧产物) |
 | 15 | ★ **总闸复验**:`check_all.sh` run52 = **PASS=51 FAIL=0 全链全绿**(新增第 51 项「几何→物理参数导出门禁(网格真值)」✓)⇒ 本轮新增能力**没有破坏任何既有门禁**;selfcheck **407/407**;`check_selected_variant` / `order_readiness` 全绿;fidelity_guard(G1–G9)全绿 | `/tmp/gate_run52.log` 末行「结果:PASS=51 FAIL=0 / 全链全绿」· `docs/design/selfcheck.py` 输出 |
 
+### §3al · 2026-12-16:**把几何包围球写进空间定义**(ADR-0063)—— 候选筛选不再退化
 
-
-
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **查实①**:全仓 `bounds` 声明数 = 0 ⇒ 接触候选筛选只能走内核唯一安全默认「没有包围信息 ⇒ 永远进候选」⇒ **BVH 形同虚设**(没有包围球可建树) | `kernel-rs/src/contact.rs:105-111`(有/无界分流)· `:121-125`(BVH 仅对有界成员建)· `:155-163`(无界 ⇒ 永远进候选) |
+| 2 | ★ **查实②**:内核**运行期不改成员位置**(运动靠状态量表达)⇒ 候选筛选需要的是**设备内部的相对位置**,不是世界坐标;且候选集是**装载期算一次、跨步复用**(`contact.rs:362` 明写「候选只取决于空间」) | `kernel-rs/src/contact.rs:362` · `kernel-rs/src/runtime.rs`(无成员位姿更新) |
+| 3 | ★ **查实③(关键简化)**:设备的**绝对位置属工况/环境**(放在哪台机器上)⇒ 属投影侧运行位姿 ⇒ **不属于设备定义** ⇒ ⇒ **不需要「世界基准」这个新概念** ⇒ 用**局部系**(根在原点)即可 ⇒ 球的相对关系与整体平移无关 | `catalog/visual-map.json` 的 `parts[].offset`(投影侧)· `motion/tree_*.json` 的 `placement.world_center_mm`(运行快照) |
+| 4 | ★ **查实④**:装载顺序 = **LOAD 扩展先跑、成员解析后跑**(`loader.rs:330` → `:338`)⇒ 装载期扩展**拿不到已解析的成员** ⇒ 走「工具层算好 → 写回空间定义」更干净 ⇒ **且不需要扩展 ABI 改动** | `kernel-rs/src/loader.rs:330`/`:338`/`:463-580` |
+| 5 | ★ **决策**:局部系包围球 = **placement 链累加位姿**(`attrs.geometry.placement.value` 的 parent/offset,米)+ **网格外接球**(球心=自身 bbox 中心 ⇒ **保守** ⇒ 真几何必被包住 ⇒ 不漏检) | `tools/package/mesh_props_export.py` `placement_chain_positions()` / `member_bounds_local()` |
+| 6 | ★ **关键修正(我的 bug)**:一个成员的几何常由**多个件覆盖**(laser `head` = `z_carriage` + **`laser_head`**;`frame` = 5 件)⇒ 只用成员自己的 `geometry.asset_mesh`(那只是**代用/主件**)算球 ⇒ **球偏小 ⇒ 误剔 `(head, projector)`**(差 13.8 mm)⇒ 必须合并 **visual-map 的件映射** | `catalog/visual-map.json` 的 `parts[].member_id` → `assets/meshes/<part_id>.mesh.json`;修正后 `axis_z` 半径和 0.2292→0.2537 |
+| 7 | ★ **写回**:四台空间定义 `members[].bounds`(laser 23/27 · telehand 83/84 · lab 15/15 · coffee 16/16;无几何的成员正确地不写)⇒ 内核**装载期直接可用**(`parse_bounds` 早已实装)⇒ **不改内核、不改扩展 ABI、不动 `pose`** | `kernel-rs/src/loader.rs:1018-1071`(`parse_bounds`) |
+| 8 | ★ **门禁新增**:空间里的 `bounds` 必须与**重算值**一致(逐成员,容差 1e-9)⇒ 漂移 = **物理错**(内核拿它做候选筛选)⇒ 红。**负向自证**:把 `rack_01` 的 bounds 平移 0.5 m ⇒ 报「漂移」红;还原 ⇒ 绿 | `tools/validate/check_mesh_props.py` ③b 段 + 实测 |
+| 9 | ★ **候选收窄实测**(laser / belt,`contact_probe`):几何候选 **78 → 36(−54%)** · `bounded` 0 → **13** · `bvh_nodes` 0 → **7** ⇒ BVH 真正开始工作 | `kernel-rs/target/release/contact_probe --json`(有/无 bounds 对照) |
+| 10 | ★ **判据对照:零差异** —— 四台基线工况逐条比对(结论 + 见证值):coffee `cs-baseline` 1 条 · lab `A-baseline.blade_load_ok` 4 条 · laser `belt` 4 条 · telehand `A-baseline.assist_gain_ok` 5 条 ⇒ **差异 0 条** ⇒ 加 bounds 在结论层面无副作用 | 重跑新信封 vs 现存(加 bounds 之前跑的)信封,逐记录比对 |
+| 11 | ★ **暴露的真问题(登记待办,不由本轮掩盖)**:声明了但**几何上不接触**的对会被剔除 —— `(head, projector)` 中心距 **221.4 mm** > 半径和 **207.6 mm**(差 13.8 mm)⇒ 说明**布局与网格不自洽**(投影器没贴到投影头上)⇒ 属**布局/网格对齐**问题 | `apps/laser-engraver/space/le-engraver.json` 的 `proj_pair_role` 对 + 导出件 `bounds_local` |
+| 12 | ★ **门禁自身的教训(我这轮犯的)**:用 `edit` 改文件时把一行**代码并进了注释行**(去掉行尾换行)⇒ `py_compile` **查不出来**(语法合法)⇒ 门禁直接 `NameError` 退出 ⇒ ⇒ 纪律:**`py_compile` 只能查语法,必须真跑一遍看输出** | `tools/validate/check_mesh_props.py`(③b 段插入时)· 运行时 `NameError: name 'gaps' is not defined` |
+| 13 | ★ **顺带查实**:内核**严格拒绝未知顶层字段**(`BAD_SECTION`:只许 members/functions/attributes/criteria/settings)⇒ 注入式对照实验**必须用合法字段**,不能塞标记字段 | 实测:临时 request 里塞 `__space__` ⇒ 内核直接报错拒绝 |
+| 14 | ★ **决策记录**:ADR-0063(写回空间定义)/ ADR-0062(先固化真值)⇒ 两者构成「让物理吃到精确几何」的前两段;**第三段(惯量/接触几何接管)**仍待人工裁决(手填值 vs 网格真值只登记不接管) | `docs/adr/0062-*.md` · `docs/adr/0063-*.md` |

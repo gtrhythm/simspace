@@ -146,6 +146,40 @@ def check_app(app_dir, report):
                         print("  [FAIL] %s/%s/%s: 网格 sha256 与盘上字节不一致 ⇒ 几何改了但导出没更新"
                               % (app, sp_name, mid))
                         bad += 1
+    # ---- ③b 空间定义里的 bounds 必须与重算一致(内核**装载期**直接用它 ⇒ 漂移=物理错) ----
+    n_bound = 0
+    for sp_name, sp_truth in sorted((truth.get("spaces") or {}).items()):
+        sp_path = os.path.join(ROOT, sp_truth["path"])
+        if not os.path.exists(sp_path):
+            continue
+        doc = json.load(open(sp_path, encoding="utf-8"))
+        for m in doc.get("members", []):
+            e_truth = (sp_truth.get("members") or {}).get(m["id"]) or {}
+            bl = e_truth.get("bounds_local")
+            got = m.get("bounds")
+            if not bl and not got:
+                continue
+            if bl and not got:
+                print("  [FAIL] %s/%s/%s: 空间定义里**缺 bounds** ⇒ 候选筛选退化回「全进候选」"
+                      % (app, sp_name, m["id"]))
+                bad += 1
+                continue
+            if got and not bl:
+                print("  [FAIL] %s/%s/%s: 空间定义里有 bounds 但**重算不出来** ⇒ 几何真源与空间脱节"
+                      % (app, sp_name, m["id"]))
+                bad += 1
+                continue
+            want_c, want_r = bl["center"], float(bl["radius"])
+            gc = got.get("center") or []
+            gr = got.get("radius")
+            if len(gc) != 3 or not _num_close(gr, want_r) or any(
+                    not _num_close(x, y) for x, y in zip(gc, want_c)):
+                print("  [FAIL] %s/%s/%s: 空间里的 bounds 与重算不一致(重算 center=%s r=%.9g)⇒ "
+                      "**漂移**(内核会拿它做候选筛选)" % (
+                          app, sp_name, m["id"], [round(v, 6) for v in want_c], want_r))
+                bad += 1
+            else:
+                n_bound += 1
     # ---- ④ 几何质量缺口必须**显式登记**(缺陷不许藏) ----
     gaps = geometry_gaps(truth)
     fid_path = os.path.join(app_dir, "catalog", "fidelity.json")

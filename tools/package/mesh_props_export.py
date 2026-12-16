@@ -137,6 +137,137 @@ def member_geometry(app_dir, member):
     ]}
 
 
+def placement_chain_positions(members):
+    """{member_id: 局部系名义位姿(m)} —— 沿 `attrs.geometry.placement` 的 parent 链累加 offset。
+
+    ★ **口径(重要,别混)**:
+      - 这里算的是**设备内部的相对位置**(根在原点)⇒ **候选筛选只需要它**
+        (两个球的相对关系与整体平移无关)⇒ **不需要「设备放在哪台机器上」的世界基准**。
+      - 设备在**世界**里的位置属**工况/环境**(投影侧的运行位姿),不属于设备定义。
+      - offset 单位 = 米(与空间 `units.length = m` 一致);`frame = "base"` ⇒ 只有平移、无旋转。
+      - **链断/父缺失 ⇒ 不猜**:该成员不产出位姿(门禁登记)。
+    """
+    by_id = {m["id"]: m for m in members}
+    parent_of = {}
+    offset_of = {}
+    for m in members:
+        pl = (m.get("attrs") or {}).get("geometry.placement")
+        val = pl.get("value") if isinstance(pl, dict) else None
+        if not isinstance(val, dict):
+            continue
+        parent = val.get("parent")
+        off = val.get("offset")
+        if not isinstance(parent, str) or not isinstance(off, (list, tuple)) or len(off) != 3:
+            continue
+        parent_of[m["id"]] = parent
+        offset_of[m["id"]] = [float(off[0]), float(off[1]), float(off[2])]
+    pos = {}
+    broken = {}
+
+    def resolve(mid, seen):
+        if mid in pos:
+            return pos[mid]
+        if mid in seen:
+            broken[mid] = "placement 链有环"
+            return None
+        if mid in parent_of:
+            base = resolve(parent_of[mid], seen | {mid})
+            if base is None:
+                broken[mid] = "父成员 %s 的位姿不可解" % parent_of[mid]
+                return None
+            o = offset_of[mid]
+            pos[mid] = [base[i] + o[i] for i in range(3)]
+            return pos[mid]
+        # 根:自身 pose.position(现在是原点;设备局部系即以此为基准)
+        pr = by_id.get(mid) or {}
+        p = ((pr.get("pose") or {}).get("position") or [0.0, 0.0, 0.0])
+        pos[mid] = [float(p[0]), float(p[1]), float(p[2])]
+        return pos[mid]
+
+    for m in members:
+        resolve(m["id"], frozenset())
+    return pos, broken
+
+
+def visual_map_parts(app_dir):
+    """{member_id: [件 id]} —— 来自 `catalog/visual-map.json` 的 `parts[]`。
+
+    ★ **为什么必须用它**:一个成员的几何**可能由多个件覆盖**(例:laser 的 `head` = `z_carriage` + **`laser_head`**;
+      `frame` = bed/column_left/column_right/x_beam/z_mast)⇒ 成员自己的 `geometry.asset_mesh`
+      只是**代用/主件** ⇒ 只用它算球 ⇒ **球偏小 ⇒ 会把真正该接触的对误剔除**(实测误剔 (head, projector))。
+    """
+    out = {}
+    vm_path = os.path.join(app_dir, "catalog", "visual-map.json")
+    if not os.path.exists(vm_path):
+        return out
+    try:
+        vm = json.load(open(vm_path, encoding="utf-8"))
+    except Exception:
+        return out
+    for p in (vm.get("parts") or []):
+        mid = p.get("member_id")
+        pid = p.get("part_id")
+        if mid and pid:
+            out.setdefault(mid, []).append(pid)
+    return out
+
+
+def member_bounds_local(app_dir, member, chain_pos, part_meshes=None):
+    """成员的**局部系包围球**(合并该成员的所有件)⇒ (center, radius) 或 None。
+
+    ★ 为什么要合并:一个成员可能是**多件覆盖**(见 visual_map_parts)⇒ 包围球必须包住**全部**件
+      ⇒ 否则球偏小 ⇒ 候选筛选会误剔除真正相邻的对(实测误剔 (head, projector))。
+    """
+    mid = member["id"]
+    attrs = member.get("attrs") or {}
+    own = []
+    v = attrs.get("geometry.asset_mesh")
+    if isinstance(v, dict) and isinstance(v.get("value"), str):
+        own.append(v["value"].split("(")[0].strip())
+    # ★ visual-map 的件(多件覆盖的真实来源)
+    for pid in (part_meshes or {}).get(mid, []):
+        rel = os.path.join("assets", "meshes", pid + ".mesh.json")
+        if rel not in own:
+            own.append(rel)
+    mesh_dir = os.path.join(app_dir, "assets", "meshes")
+    if os.path.isdir(mesh_dir):
+        for name in sorted(os.listdir(mesh_dir)):
+            if name.startswith(mid + "_leaf") and name.endswith(".mesh.json"):
+                rel = os.path.join("assets", "meshes", name)
+                if rel not in own:
+                    own.append(rel)
+    pts = []
+    for rel in own:
+        path = os.path.join(app_dir, rel)
+        if not os.path.exists(path):
+            continue
+        try:
+            p, _tris, _doc = read_mesh(path)
+        except Exception:
+            continue
+        pts.extend(p)
+    if not pts:
+        # 自造件:用声明尺寸算盒子(中心在局部原点)
+        size = []
+        for axis in ("x", "y", "z"):
+            v = attrs.get("geom_size_%s" % axis)
+            if not isinstance(v, dict) or v.get("value") is None:
+                return None
+            size.append(float(v["value"]))
+        c, r, _ = sphere_from_points([
+            tuple(s * h for s, h in zip(sgn, [size[0] / 2, size[1] / 2, size[2] / 2]))
+            for sgn in ((1, 1, 1), (1, -1, -1), (-1, 1, -1), (-1, -1, 1))])
+        base = chain_pos.get(mid)
+        if base is None:
+            return None
+        return [base[i] + c[i] for i in range(3)], r
+    c, r, _ = sphere_from_points(pts)
+    base = chain_pos.get(mid)
+    if base is None:
+        return None
+    return [base[i] + c[i] for i in range(3)], r
+
+
 def export_app(app_dir):
     app_dir = os.path.abspath(app_dir)
     spaces = []
@@ -159,6 +290,8 @@ def export_app(app_dir):
         with open(sp, "r", encoding="utf-8") as fh:
             doc = json.load(fh)
         members = {}
+        chain_pos, broken = placement_chain_positions(doc.get("members", []))
+        part_meshes = visual_map_parts(app_dir)
         for m in doc.get("members", []):
             kind, payload = member_geometry(app_dir, m)
             if kind in ("none", "missing-mesh"):
@@ -173,6 +306,14 @@ def export_app(app_dir):
                 "bbox_size": size,
                 "source": payload.get("path", "envelope(box)"),
             }
+            # ★ 局部系包围球(设备内部相对位置;根在原点)⇒ **候选筛选只需要它**
+            #   (球的相对关系与整体平移无关 ⇒ 不需要「设备放在哪台机器上」的世界基准)
+            bl = member_bounds_local(app_dir, m, chain_pos, part_meshes)
+            if bl is not None:
+                entry["bounds_local"] = {"center": bl[0], "radius": bl[1],
+                                         "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"}
+            else:
+                entry["bounds_local"] = None
             if payload.get("sha256"):
                 entry["sha256"] = payload["sha256"]
             if kind == "asset-mesh":
@@ -220,6 +361,7 @@ def export_app(app_dir):
         out["spaces"][os.path.basename(sp)] = {
             "path": os.path.relpath(sp, ROOT),
             "members": members,
+            "placement_broken": broken,
         }
     return out
 
@@ -228,6 +370,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True, help="app 目录(相对仓库根或绝对)")
     ap.add_argument("--write", action="store_true", help="写回 <app>/catalog/mesh-props.json")
+    ap.add_argument("--write-bounds", action="store_true",
+                    help="把**局部系包围球**写进空间定义的 members[].bounds(内核装载期直接可用)")
     args = ap.parse_args()
     app_dir = args.app if os.path.isabs(args.app) else os.path.join(ROOT, args.app)
     out = export_app(app_dir)
@@ -241,7 +385,32 @@ def main():
             json.dump(out, fh, ensure_ascii=False, indent=1, sort_keys=True)
             fh.write("\n")
         print("已写出 %s" % os.path.relpath(dst, ROOT))
-    else:
+    if args.write_bounds:
+        n = 0
+        for sp_name, sp in sorted((out.get("spaces") or {}).items()):
+            sp_path = os.path.join(ROOT, sp["path"])
+            if not os.path.exists(sp_path):
+                continue
+            with open(sp_path, "r", encoding="utf-8") as fh:
+                doc = json.load(fh)
+            changed = False
+            for m in doc.get("members", []):
+                e = (sp.get("members") or {}).get(m.get("id")) or {}
+                bl = e.get("bounds_local")
+                if not bl:
+                    continue
+                want = {"center": [round(v, 9) for v in bl["center"]],
+                        "radius": round(float(bl["radius"]), 9)}
+                if m.get("bounds") != want:
+                    m["bounds"] = want
+                    changed = True
+                    n += 1
+            if changed:
+                with open(sp_path, "w", encoding="utf-8") as fh:
+                    json.dump(doc, fh, ensure_ascii=False, indent=1, sort_keys=True)
+                    fh.write("\n")
+        print("已写回包围球 %d 个成员(空间定义 members[].bounds)" % n)
+    if not (args.write or args.write_bounds):
         json.dump(out, sys.stdout, ensure_ascii=False, indent=1, sort_keys=True)
         print()
     return 0
