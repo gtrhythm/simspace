@@ -30,6 +30,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_guide_1)"
+     },
      "mesh_points": 488,
      "radius": 0.031107788849922748,
      "sha256": "2a7ed3e7e391297f33333e850280fbb6fbbaf9007438cf8f317b9347b1bffc97",
@@ -68,6 +72,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_guide_2)"
+     },
      "mesh_points": 488,
      "radius": 0.031107788849922748,
      "sha256": "6e98ab29b0f6778ca5f58b9c67622244e4e6289a87633163348ceaa4506d2241",
@@ -106,6 +114,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_guide_3)"
+     },
      "mesh_points": 488,
      "radius": 0.031107788849922748,
      "sha256": "f9935c058382a6c3a26298c8a20f34485ef6815189e026da0247ad29a1b15609",
@@ -144,6 +156,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_guide_4)"
+     },
      "mesh_points": 488,
      "radius": 0.031107788849922748,
      "sha256": "7f6690dcedca32b4a041faaf5d81f0f1955ccbb29af6b20abe3c63d0257bc61e",
@@ -182,6 +198,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_guide_5)"
+     },
      "mesh_points": 488,
      "radius": 0.031107788849922748,
      "sha256": "6fb0eefad5fa2e9a0477c01581129cbc74b365a0e8ea994cd628961b15a6aaea",
@@ -220,6 +240,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_joint_1)"
+     },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
      "sha256": "576158e8f6a45bcffa9a602b15d8067e846dbd452e5ee09471fde5bf2b8a92cf",
@@ -258,6 +282,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_joint_2)"
+     },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
      "sha256": "a139d3672cba3baf37e5a07be3e6d74ce51933851e60aac939dc1c9f7ce435ad",
@@ -296,6 +324,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_joint_3)"
+     },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
      "sha256": "1aefc775a86efa49e7b2d9ec6b6eda60e3bcc4b8a31c41df0b8567910b97e3e5",
@@ -334,6 +366,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_joint_4)"
+     },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
      "sha256": "7368d3ddbefc361709a85609dd61b3ba9f4e5efa5aea4afa0dd22924a71c8854",
@@ -372,6 +408,37 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "centroid_m": [
+       -0.002568298165747296,
+       0.00011228815259401244,
+       -1.9417654712497372e-05
+      ],
+      "density_kg_m3": 2700.0,
+      "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
+      "inertia_kg_m2": [
+       [
+        6.13170656370511e-05,
+        6.833131950176137e-07,
+        -3.38647653616947e-07
+       ],
+       [
+        6.833131950176137e-07,
+        0.0012199743105978168,
+        1.1095043409869524e-07
+       ],
+       [
+        -3.38647653616947e-07,
+        1.1095043409869524e-07,
+        0.0012200356700873066
+       ]
+      ],
+      "mass_kg": 0.23818165021753876,
+      "method": "四面体分解 + 蒙特卡洛采样(每面 400 点;相对误差约 5.0%)",
+      "samples": 512,
+      "volume_m3": 8.821542600649583e-05,
+      "判定": "可算"
+     },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
      "sha256": "0f6614c5c42f6a201d2ed6e95967a08c6cb9ae8ebdc4ee99d08cb9c664103682",
@@ -410,6 +477,37 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "centroid_m": [
+       -0.002568298165747296,
+       0.00011228815259401244,
+       -1.9417654712497372e-05
+      ],
+      "density_kg_m3": 2700.0,
+      "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
+      "inertia_kg_m2": [
+       [
+        6.13170656370511e-05,
+        6.833131950176137e-07,
+        -3.38647653616947e-07
+       ],
+       [
+        6.833131950176137e-07,
+        0.0012199743105978168,
+        1.1095043409869524e-07
+       ],
+       [
+        -3.38647653616947e-07,
+        1.1095043409869524e-07,
+        0.0012200356700873066
+       ]
+      ],
+      "mass_kg": 0.23818165021753876,
+      "method": "四面体分解 + 蒙特卡洛采样(每面 400 点;相对误差约 5.0%)",
+      "samples": 512,
+      "volume_m3": 8.821542600649583e-05,
+      "判定": "可算"
+     },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
      "sha256": "ffc45bca65ec03aecaac70b4286c6d34192b10b68e394628e2edaf6bd9b33a92",
@@ -448,6 +546,37 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "centroid_m": [
+       -0.002568298165747296,
+       0.00011228815259401244,
+       -1.9417654712497372e-05
+      ],
+      "density_kg_m3": 2700.0,
+      "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
+      "inertia_kg_m2": [
+       [
+        6.13170656370511e-05,
+        6.833131950176137e-07,
+        -3.38647653616947e-07
+       ],
+       [
+        6.833131950176137e-07,
+        0.0012199743105978168,
+        1.1095043409869524e-07
+       ],
+       [
+        -3.38647653616947e-07,
+        1.1095043409869524e-07,
+        0.0012200356700873066
+       ]
+      ],
+      "mass_kg": 0.23818165021753876,
+      "method": "四面体分解 + 蒙特卡洛采样(每面 400 点;相对误差约 5.0%)",
+      "samples": 512,
+      "volume_m3": 8.821542600649583e-05,
+      "判定": "可算"
+     },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
      "sha256": "2f59b7afc7752876662ea99794e6adcb6d17bbee07b331e5091800c8bfaa25d0",
@@ -486,6 +615,37 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "centroid_m": [
+       -0.002568298165747296,
+       0.00011228815259401244,
+       -1.9417654712497372e-05
+      ],
+      "density_kg_m3": 2700.0,
+      "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
+      "inertia_kg_m2": [
+       [
+        6.13170656370511e-05,
+        6.833131950176137e-07,
+        -3.38647653616947e-07
+       ],
+       [
+        6.833131950176137e-07,
+        0.0012199743105978168,
+        1.1095043409869524e-07
+       ],
+       [
+        -3.38647653616947e-07,
+        1.1095043409869524e-07,
+        0.0012200356700873066
+       ]
+      ],
+      "mass_kg": 0.23818165021753876,
+      "method": "四面体分解 + 蒙特卡洛采样(每面 400 点;相对误差约 5.0%)",
+      "samples": 512,
+      "volume_m3": 8.821542600649583e-05,
+      "判定": "可算"
+     },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
      "sha256": "1e35924d550b855c7fb6c5d9c3b8083be4c2ccd6e8157d454fc0150f290dc7b0",
@@ -524,6 +684,37 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "centroid_m": [
+       -0.002568298165747296,
+       0.00011228815259401244,
+       -1.9417654712497372e-05
+      ],
+      "density_kg_m3": 2700.0,
+      "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
+      "inertia_kg_m2": [
+       [
+        6.13170656370511e-05,
+        6.833131950176137e-07,
+        -3.38647653616947e-07
+       ],
+       [
+        6.833131950176137e-07,
+        0.0012199743105978168,
+        1.1095043409869524e-07
+       ],
+       [
+        -3.38647653616947e-07,
+        1.1095043409869524e-07,
+        0.0012200356700873066
+       ]
+      ],
+      "mass_kg": 0.23818165021753876,
+      "method": "四面体分解 + 蒙特卡洛采样(每面 400 点;相对误差约 5.0%)",
+      "samples": 512,
+      "volume_m3": 8.821542600649583e-05,
+      "判定": "可算"
+     },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
      "sha256": "8cd24e2731a98ccf7c909933d5cdd838834fd8f83ddc58a9e3bb43054f703091",
@@ -562,6 +753,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_tensioner_1)"
+     },
      "mesh_points": 488,
      "radius": 0.02144258760344418,
      "sha256": "ccb0bdfcfdaee797f56fe562ced4b04c8b3e0aa02ba6933f17ad002ef4cd6206",
@@ -600,6 +795,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_tensioner_2)"
+     },
      "mesh_points": 488,
      "radius": 0.02144258760344418,
      "sha256": "ee4aaf02651b6a460d1ebde9ea96095a983917916d254c14b869696c2a406ec9",
@@ -638,6 +837,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_tensioner_3)"
+     },
      "mesh_points": 488,
      "radius": 0.02144258760344418,
      "sha256": "36713d1e0c2ec48c83161812358f698690276c28ec46054ffb57934d6e0b1541",
@@ -676,6 +879,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_tensioner_4)"
+     },
      "mesh_points": 488,
      "radius": 0.02144258760344418,
      "sha256": "b1033ef2230999c8a7c0b4f9339e346338c79d397f1dd9d6f234db11bc99fa39",
@@ -714,6 +921,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:arm_tensioner_5)"
+     },
      "mesh_points": 488,
      "radius": 0.02144258760344418,
      "sha256": "696d37c17217aab69fda69b5776b41c8704890208e40795400e088bc0924735c",
@@ -752,6 +963,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:assist_motor_body)"
+     },
      "mesh_points": 488,
      "radius": 0.05215120329861393,
      "sha256": "c24fa2efea5ec574f04a085ab5aff2ed11234500cc73cc16679afcf636174b0e",
@@ -790,6 +1005,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅30.0 × 40.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:assist_spring_coil)"
+     },
      "mesh_points": 130,
      "radius": 0.025000000239456158,
      "sha256": "033f35f2cedb95e0665dd50dee4abd9f0d945dacd6782f2bb7a21b27b1e9df46",
@@ -831,6 +1050,10 @@
       0.003
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.038512984823303426,
      "source": "envelope(box)",
@@ -862,6 +1085,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:tendon_sheath_index,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
+     },
      "mesh_points": 130,
      "radius": 0.17501785623638885,
      "sha256": "e240ed087104428851a823446ec3c16fc8d905e091774d6c7df67593d09b51fc",
@@ -900,6 +1127,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:tendon_sheath_middle,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
+     },
      "mesh_points": 130,
      "radius": 0.17501785623638885,
      "sha256": "3695c4dc38b1e79504909e7018f966ecb4ff88044b0fcdd6bdc4739111868c00",
@@ -938,6 +1169,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:tendon_sheath_pinky,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
+     },
      "mesh_points": 130,
      "radius": 0.17501785623638885,
      "sha256": "94c98b2d0e0fd68a01c5725a5879b84cd1d4975d330651baef14bcc768172640",
@@ -976,6 +1211,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:tendon_sheath_ring,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
+     },
      "mesh_points": 130,
      "radius": 0.17501785623638885,
      "sha256": "5e8786529336dc68b19faa9adb206d6bb8e2075c3ecdf0d35e18b5f5dd18c687",
@@ -1014,6 +1253,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:tendon_sheath_thumb,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
+     },
      "mesh_points": 130,
      "radius": 0.17501785623638885,
      "sha256": "337d4111cad568daa456199eb41a97ff935b296b2bc25324404028ef6555f56a",
@@ -1052,6 +1295,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:camera_body)"
+     },
      "mesh_points": 488,
      "radius": 0.02460671783260338,
      "sha256": "04d7e926406156379ef924495cabbf1d450525edbeec3db80547134be8cf8fa4",
@@ -1090,6 +1337,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:camera_palm_body)"
+     },
      "mesh_points": 488,
      "radius": 0.02408926513266339,
      "sha256": "9aee27f029d574e653481c2e1787333d05ec91851d04dada0a6bcdcb1f1dde2f",
@@ -1128,6 +1379,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:camera_wrist_body)"
+     },
      "mesh_points": 488,
      "radius": 0.02934808827047135,
      "sha256": "e9318ec7d1d71b5b7e314c0cd3f10b5735f075e8f0c7d05e66717b5f7abb1509",
@@ -1166,6 +1421,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:clutch_housing)"
+     },
      "mesh_points": 488,
      "radius": 0.035221531243422366,
      "sha256": "bc94b0772c24d6070c01c2a1a0053955c72b2c26b5ce650ce4b148e54222ec2f",
@@ -1204,6 +1463,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:encoder_index)"
+     },
      "mesh_points": 488,
      "radius": 0.012902674384548576,
      "sha256": "8d2d2d95e6acf04842868e4932a2213facac41e05c4639734e3cc240e3304ed0",
@@ -1242,6 +1505,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:encoder_middle)"
+     },
      "mesh_points": 488,
      "radius": 0.012902674384548576,
      "sha256": "39b6d1741a090bb08a1fddcd6e664554a7c2dd2564c6cb232418656896c9871f",
@@ -1280,6 +1547,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:encoder_pinky)"
+     },
      "mesh_points": 488,
      "radius": 0.012902674384548576,
      "sha256": "8e0b92a33aa1a2424896ecefb9fdd36989059e5d0fa66b715a2fc01ffde1dc5d",
@@ -1318,6 +1589,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:encoder_ring)"
+     },
      "mesh_points": 488,
      "radius": 0.012902674384548576,
      "sha256": "83b5ee2d7556fdccdd1d93006766a96aca43a78ae3bff0718fc5ef0db8952633",
@@ -1356,6 +1631,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:encoder_thumb)"
+     },
      "mesh_points": 488,
      "radius": 0.012902674384548576,
      "sha256": "dc9991d09d8179845143af3b775cb7d10dcf887291d341f5a017506fc1c5333a",
@@ -1394,6 +1673,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_pulley_index)"
+     },
      "mesh_points": 130,
      "radius": 0.01414213594968999,
      "sha256": "0b2c7979c26186a7d00f6ca57bb5081231a428e34443a90332c181a68a7dc30b",
@@ -1432,6 +1715,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_pulley_middle)"
+     },
      "mesh_points": 130,
      "radius": 0.01414213594968999,
      "sha256": "ea65667b9eb30ca9d836f26b3434400bef0755427f67f22738228ad24515ee1e",
@@ -1470,6 +1757,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_pulley_pinky)"
+     },
      "mesh_points": 130,
      "radius": 0.01414213594968999,
      "sha256": "d601af741280b7735655b0089057b85f5680125879161ca17ffc92e09338036f",
@@ -1508,6 +1799,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_pulley_ring)"
+     },
      "mesh_points": 130,
      "radius": 0.01414213594968999,
      "sha256": "db121b3961852c0b44b12c8bac0dfad61df5b1300f1bc3d2f730e7ae0a176994",
@@ -1546,6 +1841,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_pulley_thumb)"
+     },
      "mesh_points": 130,
      "radius": 0.01414213594968999,
      "sha256": "eb5a9d678f287296614494f8fd16b036731fae1228cb7228faed9e1a40843882",
@@ -1584,6 +1883,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_shell_index)"
+     },
      "mesh_points": 488,
      "radius": 0.046319027218772214,
      "sha256": "db0cd68eea02efe323976d44ad62c3d760357740208acdc7edb37468c66e1f01",
@@ -1622,6 +1925,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_shell_middle)"
+     },
      "mesh_points": 488,
      "radius": 0.046319027218772214,
      "sha256": "10d57198cdc4603c15e6000eb93c7034c1d284dbab56b3287190a795c14e7386",
@@ -1660,6 +1967,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_shell_pinky)"
+     },
      "mesh_points": 488,
      "radius": 0.046319027218772214,
      "sha256": "f6fc1a616b2de54b80a92409960d018e13daaebd602c4406b300c55ea2beee48",
@@ -1698,6 +2009,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_shell_ring)"
+     },
      "mesh_points": 488,
      "radius": 0.046319027218772214,
      "sha256": "e60299e77e1a1554489f7acf0c913fb92b8673839a49dd63310d52ce621515b1",
@@ -1736,6 +2051,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:glove_shell_thumb)"
+     },
      "mesh_points": 488,
      "radius": 0.046319027218772214,
      "sha256": "9e7e2d1cfa1dfb2f3bd2913dd7a591ee45218019a00c9521bf73fc5cba300b69",
@@ -1774,6 +2093,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:shaft_drum_index)"
+     },
      "mesh_points": 130,
      "radius": 0.018788294609192076,
      "sha256": "38afda3f0778e60700b3b8d8b16b8bb8033890eec15f09c4988a838e2ee75690",
@@ -1812,6 +2135,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:shaft_drum_middle)"
+     },
      "mesh_points": 130,
      "radius": 0.018788294609192076,
      "sha256": "11b8a5a4eb12fdb2c9b2f136e56b5e4c62241409d88a59fc4f5d42bd74e1d2dd",
@@ -1850,6 +2177,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:shaft_drum_pinky)"
+     },
      "mesh_points": 130,
      "radius": 0.018788294609192076,
      "sha256": "c3cf17e450f5f0f39c0e2c32d33d51e6328401492e233a3bcaa1b18cd0003d0b",
@@ -1888,6 +2219,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:shaft_drum_ring)"
+     },
      "mesh_points": 130,
      "radius": 0.018788294609192076,
      "sha256": "ac067caa669af66ab198258aaeaaa60c2318960b02396e012c9d09743440686b",
@@ -1926,6 +2261,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:shaft_drum_thumb)"
+     },
      "mesh_points": 130,
      "radius": 0.018788294609192076,
      "sha256": "a30a2513e8d8a613ba3dac5eadf5042873e875e0d235e17082d5849c7e5a17a8",
@@ -1964,6 +2303,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:object_block)"
+     },
      "mesh_points": 488,
      "radius": 0.06671985457643945,
      "sha256": "e96dc9f250d9f20c1254988e1e8482a0fb451a5291a9b6b50634d3b33d587edc",
@@ -2002,6 +2345,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:pad_index)"
+     },
      "mesh_points": 488,
      "radius": 0.010134309535880183,
      "sha256": "02cb70e198f29761905b831b61bf9a919ac1f96db10368469953274af674c6a9",
@@ -2040,6 +2387,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:pad_middle)"
+     },
      "mesh_points": 488,
      "radius": 0.010134309535880183,
      "sha256": "a8e98b66c8bf017b6613f3d263009ed4f2802e956ed397fa281b5cfbd198d88d",
@@ -2078,6 +2429,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:pad_pinky)"
+     },
      "mesh_points": 488,
      "radius": 0.010134309535880183,
      "sha256": "3ffa39879b658e852b8f4b8488e99789634dd80ee839d49b818dfe845801570a",
@@ -2116,6 +2471,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:pad_ring)"
+     },
      "mesh_points": 488,
      "radius": 0.010134309535880183,
      "sha256": "81072b994130c67e3df9999dbcd2326b94c92c2c51adbae5a9552e4fbbec8d95",
@@ -2154,6 +2513,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:pad_thumb)"
+     },
      "mesh_points": 488,
      "radius": 0.010134309535880183,
      "sha256": "4237f970f67e6b9085f25b7984ed8c94f0e81475eede45d16f4b484edd0b32b5",
@@ -2195,6 +2558,10 @@
       0.003
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.06141864537744218,
      "source": "envelope(box)",
@@ -2229,6 +2596,10 @@
       0.003
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.08046272428895258,
      "source": "envelope(box)",
@@ -2263,6 +2634,10 @@
       0.01
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.08417244204607587,
      "source": "envelope(box)",
@@ -2297,6 +2672,10 @@
       0.003
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.04906373406091306,
      "source": "envelope(box)",
@@ -2331,6 +2710,10 @@
       0.003
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.06330284353802758,
      "source": "envelope(box)",
@@ -2365,6 +2748,10 @@
       0.01
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.07688465386538461,
      "source": "envelope(box)",
@@ -2396,6 +2783,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_finger_index)"
+     },
      "mesh_points": 488,
      "radius": 0.03830464035196468,
      "sha256": "ee0154faec2fc30b42deb8091dd7facfb7bca66ba1d5dbc32347a64d3e3c33e2",
@@ -2434,6 +2825,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_finger_middle)"
+     },
      "mesh_points": 488,
      "radius": 0.043205902374559894,
      "sha256": "d6f83c90c4c56a94600d01f2f50abeee2c5b1dff13168a3418c74740e72fa01a",
@@ -2472,6 +2867,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_finger_pinky)"
+     },
      "mesh_points": 488,
      "radius": 0.03347516665370556,
      "sha256": "af52e705cb337424a832b995d1d0ace03884663d3b573efc4680c1f2f365309f",
@@ -2510,6 +2909,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_finger_ring)"
+     },
      "mesh_points": 488,
      "radius": 0.04074923312161838,
      "sha256": "11f18424138e0ec1165cd974f1e19b49c80f6ad6b290039f8455068905f37aba",
@@ -2548,6 +2951,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_finger_thumb)"
+     },
      "mesh_points": 488,
      "radius": 0.031080660184323,
      "sha256": "3e9a9fbfdabe1c52ae8598427d13acdbc9f9f4f2418c87db0e17262f57226b53",
@@ -2586,6 +2993,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_link_index)"
+     },
      "mesh_points": 488,
      "radius": 0.03055624864878647,
      "sha256": "f2f9a15a42766bc09ca5e0e9e243b5d5214e69fd2b6b33497dbd53b76cc4def6",
@@ -2624,6 +3035,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_link_middle)"
+     },
      "mesh_points": 488,
      "radius": 0.03055624864878647,
      "sha256": "c3685933673fe98336000b424031113ea7ae754ef2e8a8431f214bb33d2fb957",
@@ -2662,6 +3077,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_link_pinky)"
+     },
      "mesh_points": 488,
      "radius": 0.03055624864878647,
      "sha256": "8721202c3cee34e36d95728131799927610b6e8d42c1e027e27a7c07a8ac57b0",
@@ -2700,6 +3119,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_link_ring)"
+     },
      "mesh_points": 488,
      "radius": 0.03055624864878647,
      "sha256": "a8ead7a4c7b3a6cd903fcd6a3cacbfa8b389d54dd1c2ed90e4828e01f157487f",
@@ -2738,6 +3161,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_link_thumb)"
+     },
      "mesh_points": 488,
      "radius": 0.03055624864878647,
      "sha256": "05ea00cccebd317716d6fa89dd112067624f1cb5708f0b029fdf05fdfb724ed1",
@@ -2776,6 +3203,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_motor_index)"
+     },
      "mesh_points": 488,
      "radius": 0.022038727131877673,
      "sha256": "1c4908611b158eb47ed39dea3ff638fb35cd4bb5ab73a7f4f77cf5c87f64fefe",
@@ -2814,6 +3245,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_motor_middle)"
+     },
      "mesh_points": 488,
      "radius": 0.022038727131877673,
      "sha256": "18330140031737c87fe0fb504c1e2e20bc03fedda67406a1ceedf8685acb661c",
@@ -2852,6 +3287,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_motor_pinky)"
+     },
      "mesh_points": 488,
      "radius": 0.022038727131877673,
      "sha256": "27e2a0c41b7ffd4f1183405e6e34a5907de96ec09706d9afc1b7789b8423b2b6",
@@ -2890,6 +3329,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_motor_ring)"
+     },
      "mesh_points": 488,
      "radius": 0.022038727131877673,
      "sha256": "4412a455b9c1f0fd4ac23eb2691216d96d7e834468bb090f7c9e5588a545bce5",
@@ -2928,6 +3371,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_motor_thumb)"
+     },
      "mesh_points": 488,
      "radius": 0.022038727131877673,
      "sha256": "763794585d529db9cbb40bbbb6cd27a20e3edcbefa970298c0caa612386998c2",
@@ -2966,6 +3413,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_spool_index)"
+     },
      "mesh_points": 130,
      "radius": 0.0072111026262896855,
      "sha256": "200fd3623bffb449b69cc8b97c60c80f8c2e9fdc070ca85e1e36dea25db21942",
@@ -3004,6 +3455,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_spool_middle)"
+     },
      "mesh_points": 130,
      "radius": 0.0072111026262896855,
      "sha256": "3fe1106cdfaf758045e4b134d103d79e0290c43febb8efd5f10e497adda9b29f",
@@ -3042,6 +3497,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_spool_pinky)"
+     },
      "mesh_points": 130,
      "radius": 0.0072111026262896855,
      "sha256": "3bf847e5100269be08702d67684abf31e08d98551d285f6440a708fd9b2a187c",
@@ -3080,6 +3539,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_spool_ring)"
+     },
      "mesh_points": 130,
      "radius": 0.0072111026262896855,
      "sha256": "2c19c78b0ac3b9b7d74050d3ceb6595c43bfb63e916a553699e42ab23d744dd4",
@@ -3118,6 +3581,10 @@
      },
      "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:remote_spool_thumb)"
+     },
      "mesh_points": 130,
      "radius": 0.0072111026262896855,
      "sha256": "352349cc88b538f1b1c43187dc21d05ef6c608187fd40e44df041859ff508c47",

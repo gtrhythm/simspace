@@ -293,6 +293,7 @@ def export_app(app_dir):
         members = {}
         chain_pos, broken = placement_chain_positions(doc.get("members", []))
         part_meshes = visual_map_parts(app_dir)
+        dens_table = density_table(app_dir)
         for m in doc.get("members", []):
             kind, payload = member_geometry(app_dir, m)
             if kind in ("none", "missing-mesh"):
@@ -358,6 +359,8 @@ def export_app(app_dir):
                     entry["volume_source"] = "自造件包围盒体积(envelope(box);声明尺寸)"
                     entry["watertight"] = True
                     entry["boundary_edges"] = 0
+            # ★ 质量属性(机器算)—— 供**人工裁决**是否接管手填值(现在只登记,不接管)
+            entry["mass_props"] = _member_mass_props(app_dir, m, payload, dens_table, part_meshes)
             members[m["id"]] = entry
         out["spaces"][os.path.basename(sp)] = {
             "path": os.path.relpath(sp, ROOT),
@@ -389,6 +392,207 @@ def inject_bounds(app_dir, space):
         else:
             m.pop("bounds", None)
     return n
+
+
+def density_table(app_dir):
+    """{键(小写) → 密度 kg/m³} —— **递归扫** `catalog/*.json`。
+
+    ★ 覆盖三种实际形态(实测):
+      ① `materials` 是 **dict**(键即材料名):`{"PA-CF": {"density_kg_m3":1100}}`
+      ② 零件条目里**自带**密度:`{"id":"x","density_kg_per_m3":…}`
+      ③ 密度藏在 **`specs`/嵌套**里 ⇒ 需**向上关联**该对象的 `id`/`name`/`material`
+    ★ **不猜**:匹配不上就是匹配不上 ⇒ 门禁登记「不可判定」⇒ 不兜底、不用默认值。
+    """
+    out = {}
+
+    def dens_of(node):
+        if not isinstance(node, dict):
+            return None
+        for key in ("density_kg_per_m3", "density_kg_m3", "density"):
+            if isinstance(node.get(key), (int, float)):
+                return float(node[key])
+        return None
+
+    def walk(node, ctx):
+        if isinstance(node, dict):
+            local = list(ctx)
+            for k in ("id", "name", "material", "material_key", "part_id",
+                      "grade", "material_grade", "category"):
+                v = node.get(k)
+                if isinstance(v, str) and v.strip():
+                    local.append(v.strip())
+            d = dens_of(node)
+            if d is not None:
+                for kk in local:
+                    out.setdefault(kk.lower(), d)
+            for k, v in node.items():
+                if isinstance(v, dict):
+                    dv = dens_of(v)
+                    if dv is not None:
+                        # ★ 形态①:dict 的**键**就是名字(materials 段)
+                        if k.strip():
+                            out.setdefault(k.strip().lower(), dv)
+                        for kk in local:
+                            out.setdefault(kk.lower(), dv)
+                walk(v, local)
+        elif isinstance(node, list):
+            for v in node:
+                walk(v, ctx)
+
+    cat = os.path.join(app_dir, "catalog")
+    if not os.path.isdir(cat):
+        return out
+    for name in sorted(os.listdir(cat)):
+        if not name.endswith(".json"):
+            continue
+        try:
+            doc = json.load(open(os.path.join(cat, name), encoding="utf-8"))
+        except Exception:
+            continue
+        walk(doc, [])
+    return out
+
+
+def mass_properties(pts, tris, density, per_face=400, seed=20261216):
+    """质量/质心/惯量张量(平行轴定理后)——**四面体分解 + 蒙特卡洛采样**。
+
+    ★ **口径(诚实)**:把每个三角面与原点构成四面体(散度定理的同一分解)⇒ 体积精确;
+      质心与惯量用**蒙特卡洛**在四面体内均匀采样(每面 per_face 点)⇒ 相对误差约 `1/√per_face`
+      ⇒ **这是量级估计,不是精密值** ⇒ 门禁里标「采样法」并登记误差量级。
+      ★ **只对水密网格有意义** ⇒ 非水密的体积/质心/惯量**不可信** ⇒ 由调用方登记。
+    ★ 单位:网格 `unit = m` ⇒ 密度 kg/m³ ⇒ 质量 kg · 惯量 kg·m²。
+    """
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    P = np.asarray(pts, dtype=float)
+    if P.size == 0 or not tris:
+        return None
+    T = np.asarray(tris, dtype=int)
+    a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+    det = np.einsum("ij,ij->i", a, np.cross(b, c))          # 6V(带号)
+    vol_t = det / 6.0
+    keep = np.abs(vol_t) > 1e-15
+    if not np.any(keep):
+        return None
+    a, b, c, vol_t = a[keep], b[keep], c[keep], vol_t[keep]
+    area = 0.5 * np.linalg.norm(np.cross(b - a, c - a), axis=1)
+    total_abs = float(np.abs(vol_t).sum())
+    if total_abs <= 0:
+        return None
+    # 每个面按面积分配采样点数(至少 1)
+    quota = np.maximum(1, np.round(per_face * area / max(float(area.sum()), 1e-30)).astype(int))
+    M = int(quota.sum())
+    idx = np.repeat(np.arange(len(vol_t)), quota)
+    r = rng.random((M, 3))
+    s = r.sum(axis=1)
+    over = s > 1.0
+    r[over] = 1.0 - r[over]
+    pts_s = r[:, 0:1] * a[idx] + r[:, 1:2] * b[idx] + r[:, 2:3] * c[idx]
+    w = np.abs(vol_t)[idx] / total_abs                      # 权重(体积占比)
+    mass = abs(total_abs) * density
+    cen = (pts_s * w[:, None]).sum(axis=0) / max(w.sum(), 1e-30)
+    d = pts_s - cen
+    # 关于质心的二阶矩(完整 3×3 协方差)⇒ 惯量张量 I_ij = M(δ_ij·tr(C) − C_ij)
+    wsum = max(float(w.sum()), 1e-30)
+    cov = np.zeros((3, 3), dtype=float)
+    for i in range(3):
+        for j in range(3):
+            cov[i, j] = float((d[:, i] * d[:, j] * w).sum() / wsum)
+    E_r2 = float(cov[0, 0] + cov[1, 1] + cov[2, 2])
+    I = np.empty((3, 3), dtype=float)
+    for i in range(3):
+        for j in range(3):
+            I[i, j] = mass * ((E_r2 if i == j else 0.0) - cov[i, j])
+    return {
+        "mass_kg": mass,
+        "centroid_m": [float(x) for x in cen],
+        "inertia_kg_m2": [[float(v) for v in row] for row in I],
+        "volume_m3": abs(total_abs),
+        "method": "四面体分解 + 蒙特卡洛采样(每面 %d 点;相对误差约 %.1f%%)" % (
+            per_face, 100.0 / math.sqrt(max(per_face, 1))),
+        "samples": M,
+        "density_kg_m3": density,
+    }
+
+
+def _lookup_density(candidates, dens_table):
+    """在密度表里找密度 ⇒ (密度, 出处) 或 (None, 原因)。
+
+    ★ **口径**:精确命中优先;**包含匹配只在唯一命中时采用** ⇒ 匹配歧义 = **不可判定**
+      (不猜、不兜底、不取默认值)。
+    """
+    for c in candidates:
+        if not c:
+            continue
+        key = str(c).strip().lower()
+        if key in dens_table:
+            return dens_table[key], "catalog:%s" % key
+    hits = {}
+    for c in candidates:
+        if not c:
+            continue
+        key = str(c).strip().lower()
+        for name, d in dens_table.items():
+            if name and (name in key or key in name):
+                hits[name] = d
+    if len(hits) == 1:
+        name = list(hits)[0]
+        return hits[name], "catalog(包含匹配·唯一命中):%s" % name
+    if len(hits) > 1:
+        # ★ 多个候选但**密度相同** ⇒ 不歧义(同一材料的不同写法)⇒ 可用
+        vals = set(round(v, 6) for v in hits.values())
+        if len(vals) == 1:
+            return list(hits.values())[0], "catalog(包含匹配·%d 个同密度候选:%s)" % (
+                len(hits), ",".join(sorted(hits)[:3]))
+        return None, "密度候选不唯一(%d 个不同密度:%s)⇒ 不可判定" % (
+            len(hits), ",".join("%s=%g" % (k, v) for k, v in sorted(hits.items())[:3]))
+    return None, "catalog 里查不到密度(候选:%s)" % (",".join(str(c) for c in candidates if c) or "无")
+
+
+def _member_mass_props(app_dir, member, payload, dens_table, part_meshes):
+    """该成员的**机器算**质量属性 ⇒ 供人工裁决是否接管手填值。"""
+    mid = member["id"]
+    attrs = member.get("attrs") or {}
+    # 密度候选:该成员在 visual-map 里的件 id + 成员自报的材料
+    cands = list((part_meshes or {}).get(mid, []))
+    for mkey in ("material", "frame_material", "part_material"):
+        v = attrs.get(mkey)
+        if isinstance(v, dict) and isinstance(v.get("value"), str):
+            cands.append(v["value"])
+    dens, src = _lookup_density(cands, dens_table)
+    if dens is None:
+        return {"判定": "不可判定", "原因": src}
+    if payload.get("kind") == "envelope(box)":
+        size = payload.get("size") or []
+        vol = float(size[0]) * float(size[1]) * float(size[2]) if len(size) == 3 else None
+        if vol is None:
+            return {"判定": "不可判定", "原因": "自造件缺声明尺寸"}
+        mass = vol * dens
+        hx, hy, hz = [float(v) / 2.0 for v in size]
+        return {
+            "判定": "可算", "mass_kg": mass, "centroid_m": [0.0, 0.0, 0.0],
+            "inertia_kg_m2": [
+                [mass * (hy * hy + hz * hz) / 3.0, 0.0, 0.0],
+                [0.0, mass * (hx * hx + hz * hz) / 3.0, 0.0],
+                [0.0, 0.0, mass * (hx * hx + hy * hy) / 3.0],
+            ],
+            "volume_m3": vol, "density_kg_m3": dens, "density_source": src,
+            "method": "自造件包围盒解析式(长方体)",
+        }
+    # 网格件:非水密 ⇒ 体积/惯量不可信 ⇒ 登记
+    tris = payload.get("tris") or []
+    if not tris:
+        return {"判定": "不可判定", "原因": "网格没有三角面"}
+    be = boundary_edges(tris)
+    if be != 0:
+        return {"判定": "不可信", "原因": "网格非水密(非流形边 %d)⇒ 体积/惯量不可信" % be,
+                "density_kg_m3": dens, "density_source": src}
+    mp = mass_properties(payload["points"], tris, dens)
+    if mp is None:
+        return {"判定": "不可判定", "原因": "网格退化(体积为零)"}
+    mp["判定"] = "可算"
+    mp["density_source"] = src
+    return mp
 
 
 def main():

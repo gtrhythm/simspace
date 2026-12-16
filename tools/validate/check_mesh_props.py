@@ -242,39 +242,8 @@ def check_app(app_dir, report):
 
 
 def _density_lookup(app_dir):
-    """{可匹配的键(小写) → 密度 kg/m³};找不到就空 ⇒ **不猜**"""
-    out = {}
-    cat = os.path.join(app_dir, "catalog")
-    if not os.path.isdir(cat):
-        return out
-    for name in sorted(os.listdir(cat)):
-        if not name.endswith(".json"):
-            continue
-        try:
-            doc = json.load(open(os.path.join(cat, name), encoding="utf-8"))
-        except Exception:
-            continue
-        items = []
-        if isinstance(doc, dict):
-            for key in ("parts", "items"):
-                if isinstance(doc.get(key), list):
-                    items = doc[key]
-                    break
-        for it in items:
-            if not isinstance(it, dict):
-                continue
-            dens = None
-            for key in ("density_kg_per_m3", "density_kg_m3", "density"):
-                if isinstance(it.get(key), (int, float)):
-                    dens = float(it[key])
-                    break
-            if dens is None:
-                continue
-            for key in ("id", "name", "member_id", "part_id"):
-                v = it.get(key)
-                if isinstance(v, str) and v:
-                    out[v.strip().lower()] = dens
-    return out
+    """{键(小写) → 密度 kg/m³} —— **复用导出器的扫描器**(单一真源 ⇒ 不两处漂移)。"""
+    return mpe.density_table(app_dir)
 
 
 def mass_comparison(app_dir, truth):
@@ -297,33 +266,15 @@ def mass_comparison(app_dir, truth):
                     hand = float(v["value"])
                     break
             e = sp_truth["members"].get(mid) or {}
-            vol = e.get("volume_m3")
+            mp = e.get("mass_props") or {}
+            calc = mp.get("mass_kg")
             if hand is None:
                 rows.append({"成员": mid, "判定": "不可判定", "原因": "空间里没有手填质量"})
                 continue
-            if vol is None:
-                rows.append({"成员": mid, "判定": "不可判定", "原因": "网格没有解析体积(只有bbox)"})
-                continue
-            mat = None
-            for mkey in ("material", "frame_material", "part_material", "mat"):
-                cand = attrs.get(mkey)
-                if isinstance(cand, dict) and isinstance(cand.get("value"), str):
-                    mat = cand
-                    break
-            mat_v = mat.get("value") if isinstance(mat, dict) else None
-            d = None
-            if isinstance(mat_v, str):
-                d = dens.get(mat_v.strip().lower())
-                if d is None:
-                    for key, val in dens.items():
-                        if key and key in mat_v.strip().lower():
-                            d = val
-                            break
-            if d is None:
+            if calc is None:
                 rows.append({"成员": mid, "判定": "不可判定",
-                             "原因": "材料 %r 在 catalog 里查不到密度" % mat_v})
+                             "原因": "机器算不出质量(%s)" % (mp.get("原因") or "密度不可判定")})
                 continue
-            calc = vol * d
             rel = abs(calc - hand) / hand * 100.0 if hand else 0.0
             # ★ 非水密网格 ⇒ 散度定理给的体积**不是真实体积**(壳体/开口件)⇒ 该行标"不可信"
             geo = "非水密(体积不可信)" if e.get("watertight") is False else "水密"
@@ -331,7 +282,11 @@ def mass_comparison(app_dir, truth):
                 "一致" if rel <= 10.0 else "差异")
             rows.append({"成员": mid, "判定": verdict, "几何": geo,
                          "手填": "%.6g kg" % hand, "真值": "%.6g kg" % calc,
-                         "相对差%": round(rel, 2), "密度 kg/m³": d, "体积 m³": vol})
+                         "相对差%": round(rel, 2),
+                         "密度 kg/m³": mp.get("density_kg_m3"),
+                         "密度出处": mp.get("density_source"),
+                         "体积 m³": mp.get("volume_m3"),
+                         "方法": (mp.get("method") or "")[:48]})
     return rows
 
 

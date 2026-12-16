@@ -30,6 +30,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:ble_board)"
+     },
      "mesh_points": 488,
      "radius": 0.019641514530516758,
      "sha256": "94b6e7d46dc7c6cf9755eb25435d79b6542c8267dfb1b78a565ef7303a98fbcc",
@@ -68,6 +72,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:ridge_base,ridge_pad_front,ridge_pad_rear,column,cantilever_arm,motor_plate,elec_box)"
+     },
      "mesh_points": 488,
      "radius": 0.10221907015842249,
      "sha256": "06308dd42730265a2c77472808e90910a48139c0a8ac1eac6819f988b264fd74",
@@ -106,6 +114,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:camera_body)"
+     },
      "mesh_points": 488,
      "radius": 0.024633218796448142,
      "sha256": "0878af37a7ef9b423e6a8af9bf7256e8f7b380c2f5ccb9853dfef83df013d950",
@@ -144,6 +156,10 @@
      },
      "geometry_note": "rail · 矩形导轨/带条:截面 12.0×8.0 mm · 长 235 mm(轴 y)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:guide_rail,rail_carriage,cross_bar,finger,drive_motor,drive_pulley,belt_loop)"
+     },
      "mesh_points": 26,
      "radius": 0.11772106863259439,
      "sha256": "925cdb6218916732ac3098848892b5169e0cc83a2c2f4e6cf73a410ffc58c88e",
@@ -185,6 +201,10 @@
       0.03
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.019,
      "source": "envelope(box)",
@@ -219,6 +239,10 @@
       0.035
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.021029740844813093,
      "source": "envelope(box)",
@@ -253,6 +277,10 @@
       0.04
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.02315167380558045,
      "source": "envelope(box)",
@@ -287,6 +315,10 @@
       0.01
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.015811388300841896,
      "source": "envelope(box)",
@@ -321,6 +353,10 @@
       0.014
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.016792855623746664,
      "source": "envelope(box)",
@@ -355,6 +391,10 @@
       0.0015
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.01084262422110072,
      "source": "envelope(box)",
@@ -389,6 +429,10 @@
       0.01
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.012688577540449521,
      "source": "envelope(box)",
@@ -423,6 +467,10 @@
       0.01
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.012688577540449521,
      "source": "envelope(box)",
@@ -457,6 +505,10 @@
       0.01
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.012688577540449521,
      "source": "envelope(box)",
@@ -488,6 +540,10 @@
      },
      "geometry_note": "shell · 薄壁机壳:板厚 3 mm 铝板 · 前窗 100×100 mm(非实心块)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:machine_body,switch_housing,switch_rocker)"
+     },
      "mesh_points": 4344,
      "radius": 0.2590755698615126,
      "sha256": "8ae822823fb4da52f946e93a4e2afddb2b1f28a2855a8dc77607a0a2201c26ab",
@@ -529,6 +585,10 @@
       0.014
      ],
      "kind": "envelope(box)",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "网格没有三角面"
+     },
      "mesh_points": 4,
      "radius": 0.031964000723470144,
      "source": "envelope(box)",
@@ -560,6 +620,10 @@
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
      "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:power_adapter)"
+     },
      "mesh_points": 488,
      "radius": 0.03617741959114395,
      "sha256": "936bbc8b3ced5ff0d60fc6b1d0552271d935ef5afde17c0238dbb82072ee04ab",

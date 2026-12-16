@@ -1,0 +1,3592 @@
+{
+ "definition": {
+  "attributes": [
+   {
+    "dim": null,
+    "name": "actuation_role",
+    "owner": {
+     "id": "drive_machine",
+     "pair": [
+      "drive",
+      "machine"
+     ]
+    },
+    "source": {
+     "id": "coffee-switch-actuator.cs-v1",
+     "version": "2.0"
+    },
+    "value": "actuation"
+   },
+   {
+    "dim": null,
+    "name": "mounting_role",
+    "owner": {
+     "id": "bracket_machine",
+     "pair": [
+      "bracket",
+      "machine"
+     ]
+    },
+    "source": {
+     "id": "coffee-switch-actuator.cs-v1",
+     "version": "2.0"
+    },
+    "value": "mounting"
+   },
+   {
+    "dim": null,
+    "name": "supply_role",
+    "owner": {
+     "id": "ble_power",
+     "pair": [
+      "ble",
+      "power"
+     ]
+    },
+    "source": {
+     "id": "coffee-switch-actuator.cs-v1",
+     "version": "2.0"
+    },
+    "value": "supply"
+   }
+  ],
+  "criteria": [
+   {
+    "agg": "last",
+    "id": "flip_ok",
+    "impl": {
+     "id": "conf.min_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 0.5
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "flip_margin"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "stroke_ok",
+    "impl": {
+     "id": "conf.min_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "stroke_slack"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "max",
+    "id": "cap_safe",
+    "impl": {
+     "id": "conf.criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "N",
+      "value": 12.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "f_cap"
+     }
+    ],
+    "window": {
+     "kind": "full"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "force_margin_ok",
+    "impl": {
+     "id": "conf.min_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 0.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "force_margin_worst"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "action_time_ok",
+    "impl": {
+     "id": "conf.criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "s",
+      "value": 1.5
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "action_time"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "reset_clean",
+    "impl": {
+     "id": "conf.criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "N",
+      "value": 0.05
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "residual_force"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "max",
+    "id": "paint_ok",
+    "impl": {
+     "id": "conf.criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "Pa",
+      "value": 200000.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "pad_press"
+     }
+    ],
+    "window": {
+     "kind": "full"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "grip_ok",
+    "impl": {
+     "id": "conf.min_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 1.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "grip_margin"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "max",
+    "id": "no_stall",
+    "impl": {
+     "id": "conf.criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 0.5
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "stall_flag"
+     }
+    ],
+    "window": {
+     "kind": "full"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "i_limit_ok",
+    "impl": {
+     "id": "conf.min_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 1.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "i_limit_ratio"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   }
+  ],
+  "functions": [
+   {
+    "failure_policy": "abort",
+    "id": "actuate",
+    "impl": {
+     "id": "cs.actuate",
+     "version": "2.0"
+    },
+    "params": {
+     "ramp_s": 0.05,
+     "stall_hold_ms": 60.0,
+     "stall_omega_frac": 0.15,
+     "timeout_s": 1.5
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "actuation_role"
+     },
+     {
+      "mode": "member",
+      "name": "mech"
+     },
+     {
+      "mode": "member",
+      "name": "eta_gear"
+     },
+     {
+      "mode": "member",
+      "name": "eta_mech"
+     },
+     {
+      "mode": "member",
+      "name": "rpm_free"
+     },
+     {
+      "mode": "member",
+      "name": "tau_stall_out"
+     },
+     {
+      "mode": "member",
+      "name": "pulley_r"
+     },
+     {
+      "mode": "member",
+      "name": "pitch_r"
+     },
+     {
+      "mode": "member",
+      "name": "lead"
+     },
+     {
+      "mode": "member",
+      "name": "crank_r"
+     },
+     {
+      "mode": "member",
+      "name": "tongue_r"
+     },
+     {
+      "mode": "member",
+      "name": "stroke"
+     },
+     {
+      "mode": "member",
+      "name": "spring_k"
+     },
+     {
+      "mode": "member",
+      "name": "preload"
+     },
+     {
+      "mode": "member",
+      "name": "spring_travel_max"
+     },
+     {
+      "mode": "member",
+      "name": "park_lift"
+     },
+     {
+      "mode": "member",
+      "name": "clearance"
+     },
+     {
+      "mode": "member",
+      "name": "v_nom"
+     },
+     {
+      "mode": "member",
+      "name": "r_arm"
+     },
+     {
+      "mode": "member",
+      "name": "i_stall"
+     },
+     {
+      "mode": "member",
+      "name": "i_free"
+     },
+     {
+      "mode": "member",
+      "name": "i_limit"
+     },
+     {
+      "mode": "member",
+      "name": "inertia"
+     },
+     {
+      "mode": "member",
+      "name": "motor_kind"
+     },
+     {
+      "mode": "member",
+      "name": "cmd_target"
+     },
+     {
+      "mode": "member",
+      "name": "span"
+     },
+     {
+      "mode": "member",
+      "name": "span_max"
+     },
+     {
+      "mode": "member",
+      "name": "detent_force"
+     },
+     {
+      "mode": "member",
+      "name": "detent_force_max"
+     },
+     {
+      "mode": "member",
+      "name": "peak_width"
+     },
+     {
+      "mode": "member",
+      "name": "slope_force"
+     },
+     {
+      "mode": "member",
+      "name": "overrun"
+     },
+     {
+      "mode": "member",
+      "name": "force_break"
+     },
+     {
+      "mode": "member",
+      "name": "misfit_dx"
+     },
+     {
+      "mode": "member",
+      "name": "switch_jammed"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "eq",
+      "read": {
+       "mode": "pair",
+       "name": "actuation_role"
+      },
+      "value": "actuation"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "carriage_pos"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_force"
+     },
+     {
+      "mode": "pair",
+      "name": "switch_state"
+     },
+     {
+      "mode": "pair",
+      "name": "flip_margin"
+     },
+     {
+      "mode": "pair",
+      "name": "peak_force"
+     },
+     {
+      "mode": "pair",
+      "name": "residual_force"
+     },
+     {
+      "mode": "pair",
+      "name": "stall_flag"
+     },
+     {
+      "mode": "pair",
+      "name": "action_time"
+     },
+     {
+      "mode": "pair",
+      "name": "damage_risk"
+     },
+     {
+      "mode": "pair",
+      "name": "phase"
+     },
+     {
+      "mode": "pair",
+      "name": "motor_i"
+     },
+     {
+      "mode": "pair",
+      "name": "motor_omega"
+     },
+     {
+      "mode": "pair",
+      "name": "stroke_needed"
+     },
+     {
+      "mode": "pair",
+      "name": "stroke_available"
+     },
+     {
+      "mode": "pair",
+      "name": "stroke_slack"
+     },
+     {
+      "mode": "pair",
+      "name": "f_cap"
+     },
+     {
+      "mode": "pair",
+      "name": "force_margin"
+     },
+     {
+      "mode": "pair",
+      "name": "force_margin_worst"
+     },
+     {
+      "mode": "pair",
+      "name": "i_limit_set"
+     },
+     {
+      "mode": "pair",
+      "name": "i_limit_ratio"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "mount",
+    "impl": {
+     "id": "cs.mount",
+     "version": "2.0"
+    },
+    "params": {},
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "mounting_role"
+     },
+     {
+      "mode": "member",
+      "name": "geom_stop"
+     },
+     {
+      "mode": "member",
+      "name": "grip_need_residual"
+     },
+     {
+      "mode": "member",
+      "name": "pad_count"
+     },
+     {
+      "mode": "member",
+      "name": "pad_k"
+     },
+     {
+      "mode": "member",
+      "name": "pad_area"
+     },
+     {
+      "mode": "member",
+      "name": "clamp_force"
+     },
+     {
+      "mode": "member",
+      "name": "paint_press_limit"
+     },
+     {
+      "mode": "member",
+      "name": "mu"
+     },
+     {
+      "mode": "member",
+      "name": "grip_need"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "eq",
+      "read": {
+       "mode": "pair",
+       "name": "mounting_role"
+      },
+      "value": "mounting"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "pad_deflect"
+     },
+     {
+      "mode": "pair",
+      "name": "pad_force"
+     },
+     {
+      "mode": "pair",
+      "name": "pad_press"
+     },
+     {
+      "mode": "pair",
+      "name": "grip_margin"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "supply",
+    "impl": {
+     "id": "cs.supply",
+     "version": "2.0"
+    },
+    "params": {},
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "supply_role"
+     },
+     {
+      "mode": "member",
+      "name": "conn_interval_ms"
+     },
+     {
+      "mode": "member",
+      "name": "app_latency_ms"
+     },
+     {
+      "mode": "member",
+      "name": "i_active"
+     },
+     {
+      "mode": "member",
+      "name": "i_sleep"
+     },
+     {
+      "mode": "member",
+      "name": "v_in"
+     },
+     {
+      "mode": "member",
+      "name": "capacity_ah"
+     },
+     {
+      "mode": "member",
+      "name": "converter_eff"
+     },
+     {
+      "mode": "member",
+      "name": "i_run"
+     },
+     {
+      "mode": "member",
+      "name": "t_action"
+     },
+     {
+      "mode": "member",
+      "name": "actions_per_day"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "eq",
+      "read": {
+       "mode": "pair",
+       "name": "supply_role"
+      },
+      "value": "supply"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "latency"
+     },
+     {
+      "mode": "pair",
+      "name": "avg_current"
+     },
+     {
+      "mode": "pair",
+      "name": "battery_days"
+     },
+     {
+      "mode": "pair",
+      "name": "energy_action"
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "attrs": {
+     "adj_travel": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "clearance": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0005
+     },
+     "cmd_target": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1.0
+     },
+     "crank_r": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.008
+     },
+     "eta_gear": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.8
+     },
+     "eta_mech": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.7
+     },
+     "force_tier": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1.0
+     },
+     "gear_ratio": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 30.0
+     },
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "滑架/导轨/电机总成外包围盒:导轨 MGN12H 有效长 235 + 越前缘 20(D15/D16);滑架 40 mm 长、Z51..76.5(D12/§3.3);横杆下表面高出波形面 45(D11);压指本体 30/35/40 三档(§5.3.2);电机 Pololu 37D Ø37×68(§4.2)。逐件拆解见 catalog/visual-map.json(parts 段,来源 catalog/parts-*)。"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.03
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.313
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.05
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "assets/meshes/guide_rail.mesh.json"
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "asset-mesh"
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        -0.005,
+        -0.0035,
+        0.02
+       ],
+       "parent": "bracket"
+      }
+     },
+     "i_free": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.12
+     },
+     "i_limit": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.6
+     },
+     "i_stall": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1.2
+     },
+     "inertia": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0002
+     },
+     "lead": {
+      "dim": "m/rev",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.008
+     },
+     "mech": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "belt"
+     },
+     "motor_kind": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "dc"
+     },
+     "park_lift": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.001
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "drive"
+     },
+     "pitch_r": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.008
+     },
+     "preload": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1.5
+     },
+     "pulley_r": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0051
+     },
+     "r_arm": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 7.5
+     },
+     "rpm_free": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 200.0
+     },
+     "self_lock": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0
+     },
+     "spring_k": {
+      "dim": "N/m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 4000.0
+     },
+     "spring_travel_max": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.002
+     },
+     "stroke": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.03
+     },
+     "tau_stall_out": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.55
+     },
+     "tongue_r": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.01
+     },
+     "v_nom": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 9.0
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.0135,
+      0.215
+     ],
+     "radius": 0.120141583
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "drive",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "action_time": {
+      "dim": "s",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "carriage_pos": {
+      "dim": "m",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "contact_force": {
+      "dim": "N",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "damage_risk": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "f_cap": {
+      "dim": "N",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "flip_margin": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "force_margin": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "force_margin_worst": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "i_limit_ratio": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "i_limit_set": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "motor_i": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "motor_omega": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "peak_force": {
+      "dim": "N",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "phase": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "residual_force": {
+      "dim": "N",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "stall_flag": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "stroke_available": {
+      "dim": "m",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "stroke_needed": {
+      "dim": "m",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "stroke_slack": {
+      "dim": "m",
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "switch_state": {
+      "dim": null,
+      "owner": {
+       "id": "drive_machine",
+       "pair": [
+        "drive",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "bar_height": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.045
+     },
+     "detent_force": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 3.5
+     },
+     "detent_force_max": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 8.0
+     },
+     "force_break": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 20.0
+     },
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "咖啡机机身 + 顶面波动开关:开关孔离前缘 25/离左缘 30(D3/D4),孔 21×13(D5),波形面高出顶面 6(D6)、峰距 8~10(D8)、峰谷差 2(D9);纵深 300(D1),宽度 300 为占位待实测(D2)。"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.3
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.3
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.3
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "assets/meshes/machine_body.mesh.json"
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "asset-mesh"
+     },
+     "keepout_front": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.1
+     },
+     "machine_depth": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.3
+     },
+     "misfit_dx": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0015
+     },
+     "misfit_dz": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.002
+     },
+     "misfit_tilt": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.05
+     },
+     "offset_front": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.025
+     },
+     "offset_left": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.03
+     },
+     "overrun": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.001
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "machine"
+     },
+     "peak_width": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.002
+     },
+     "slope_force": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.5
+     },
+     "span": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.018
+     },
+     "span_max": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "surface_paint": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1.0
+     },
+     "switch_jammed": {
+      "dim": null,
+      "kind": "input",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.25907557
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "machine"
+    ],
+    "id": "machine",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "adj_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.006
+     },
+     "adj_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.008
+     },
+     "clamp_force": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 12.0
+     },
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "夹持脊(铝 6061 3 mm,X0..45 / Y100..300,§5.3.2)+ 立柱/悬臂(铝方管 20×20×2,Z0..67.5 / 悬臂 Y-20..215 到 Z87.5,§3.3)+ 电机板(Z40..90,§4.2)+ 电路仓(X5..45,Y250..295,Z5..45);落点全在后侧,前 100 mm 留空(D17)。★ 包围盒 = 全部装配件的并集(P4b 对齐修正:y 含悬臂前伸、z 含电机板顶)。"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.07
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.32
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.09
+     },
+     "geom_stop": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1.0
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "assets/meshes/ridge_base.mesh.json"
+     },
+     "geometry.csg": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "a": {
+        "prim": "box",
+        "size": [
+         {
+          "$attr": "geom_size_x"
+         },
+         {
+          "$attr": "geom_size_y"
+         },
+         {
+          "$attr": "geom_size_z"
+         }
+        ]
+       },
+       "b": {
+        "a": {
+         "center": [
+          0.01,
+          0.03,
+          0.0
+         ],
+         "diameter": 0.008,
+         "height": {
+          "$attr": "geom_size_z"
+         },
+         "prim": "cylinder"
+        },
+        "b": {
+         "center": [
+          0.05,
+          0.17,
+          0.0
+         ],
+         "diameter": 0.008,
+         "height": {
+          "$attr": "geom_size_z"
+         },
+         "prim": "cylinder"
+        },
+        "op": "union"
+       },
+       "op": "subtract"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "csg"
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "flush+z:0",
+       "offset": [
+        -0.115,
+        -0.01,
+        0.195
+       ],
+       "parent": "machine"
+      }
+     },
+     "grip_need": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 11.4
+     },
+     "grip_need_residual": {
+      "dim": "N",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 2.5
+     },
+     "mu": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.8
+     },
+     "pad_area": {
+      "dim": "m^2",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00015
+     },
+     "pad_count": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 2.0
+     },
+     "pad_k": {
+      "dim": "N/m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 60.0
+     },
+     "paint_press_limit": {
+      "dim": "Pa",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 200000.0
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "bracket"
+     },
+     "self_weight": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.49
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.115,
+      -0.01,
+      0.195
+     ],
+     "radius": 0.117924764
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "support"
+    ],
+    "id": "bracket",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "grip_margin": {
+      "dim": null,
+      "owner": {
+       "id": "bracket_machine",
+       "pair": [
+        "bracket",
+        "machine"
+       ]
+      },
+      "value": 1.0
+     },
+     "pad_deflect": {
+      "dim": "m",
+      "owner": {
+       "id": "bracket_machine",
+       "pair": [
+        "bracket",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "pad_force": {
+      "dim": "N",
+      "owner": {
+       "id": "bracket_machine",
+       "pair": [
+        "bracket",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     },
+     "pad_press": {
+      "dim": "Pa",
+      "owner": {
+       "id": "bracket_machine",
+       "pair": [
+        "bracket",
+        "machine"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "相机本体 40×30×20 mm(工程估算,目录只给传感器与镜头参数);★ P4b 归位:装在悬臂前端顶面(arm 顶 87.5,前端 Y-20),俯拍开关工作区。"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.04
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.03
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "assets/meshes/camera_body.mesh.json"
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "asset-mesh"
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        -0.005,
+        -0.175,
+        0.0525
+       ],
+       "parent": "bracket"
+      }
+     },
+     "lens_focal_len": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "camera"
+     },
+     "pixel_size_um": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 2.2
+     },
+     "resolution_x_px": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1600.0
+     },
+     "resolution_y_px": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 1200.0
+     },
+     "work_distance": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.11
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.185,
+      0.2475
+     ],
+     "radius": 0.024633219
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "sensing"
+    ],
+    "id": "camera",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "app_latency_ms": {
+      "dim": null,
+      "kind": "input",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 120.0
+     },
+     "conn_interval_ms": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 30.0
+     },
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "ESP32-C3-MINI 载板外形占位 18×36×3 mm(载板本体,含模组 + 背面驱动/采样电路;装在 bracket 的电路仓内,见 parts-electronics.json esp32-c3-mini-1)。"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.018
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.036
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.003
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "assets/meshes/ble_board.mesh.json"
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "asset-mesh"
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "flush+z:45",
+       "offset": [
+        -0.125,
+        0.1225,
+        0.1965
+       ],
+       "parent": "machine"
+      }
+     },
+     "i_active": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.015
+     },
+     "i_sleep": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 2e-05
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "ble"
+     },
+     "protocol": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "ble"
+     },
+     "v_logical": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 3.3
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.125,
+      0.1225,
+      0.1965
+     ],
+     "radius": 0.019641515
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "comms"
+    ],
+    "id": "ble",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "latency": {
+      "dim": "s",
+      "owner": {
+       "id": "ble_power",
+       "pair": [
+        "ble",
+        "power"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "actions_per_day": {
+      "dim": null,
+      "kind": "input",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 12.0
+     },
+     "capacity_ah": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 2.0
+     },
+     "converter_eff": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.85
+     },
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "9 V/2 A 适配器外壳典型占位 55×45×30 mm(外接件,不在机身上;Buck 3.3 V 在电路仓,见 parts-electronics.json power 组)。"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.055
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.045
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.03
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "assets/meshes/power_adapter.mesh.json"
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "asset-mesh"
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "flush+z:0",
+       "offset": [
+        0.0,
+        0.1,
+        0.165
+       ],
+       "parent": "machine"
+      }
+     },
+     "i_run": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.45
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "power"
+     },
+     "t_action": {
+      "dim": "s",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.6
+     },
+     "v_in": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 9.0
+     },
+     "v_logic": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 3.3
+     },
+     "v_motor": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 9.0
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.1,
+      0.165
+     ],
+     "radius": 0.03617742
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "power"
+    ],
+    "id": "power",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "avg_current": {
+      "dim": null,
+      "owner": {
+       "id": "ble_power",
+       "pair": [
+        "ble",
+        "power"
+       ]
+      },
+      "value": 0.0
+     },
+     "battery_days": {
+      "dim": null,
+      "owner": {
+       "id": "ble_power",
+       "pair": [
+        "ble",
+        "power"
+       ]
+      },
+      "value": 0.0
+     },
+     "energy_action": {
+      "dim": "J",
+      "owner": {
+       "id": "ble_power",
+       "pair": [
+        "ble",
+        "power"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "压指本体 L=30 mm(FDM PA-CF;12×12 截面 + 4 条纵向加强筋,布局稿 §7.2 要求 I_x=1748 mm⁴):STL media/stl/finger-30.stl 包围盒 20×12×30 mm(cad-report.json 体积 1982.5 mm³ ⇒ ρ=1100 kg/m³ ⇒ 2.18 g);★ 装在压指座下方、随滑架运动(基准位=谷底 Y=25;指垫底 z=10.5 = 拨杆顶 10 + clearance 0.5);★ 三档(30/35/40)是**互斥换档件**:同座同位、长度不同 ⇒ 适配不同开关高度;仿真侧为包络盒(柱塞/弹簧腔未建模);· 出处:catalog/parts-made.json#made-finger-30(几何文件 media/stl/finger-30.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.03
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1115,
+        -0.0395
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00218075
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00218075
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "press_finger"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-finger-30 · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/finger-30.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.125,
+      0.1755
+     ],
+     "radius": 0.016927535
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "finger_30",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "压指本体 L=35 mm(FDM PA-CF):STL media/stl/finger-35.stl 包围盒 20×12×35 mm(cad-report.json 体积 2732.5 mm³ ⇒ ρ=1100 kg/m³ ⇒ 3.01 g);★ 与 finger_30 同座同位(基准位谷底 Y=25,指垫底 z=10.5),仅本体长度不同 ⇒ 换档件(总长 45 = 座 10 + 本体 35);★ 仿真侧为包络盒;· 出处:catalog/parts-made.json#made-finger-35(几何文件 media/stl/finger-35.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.035
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1115,
+        -0.037
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00300575
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00300575
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "press_finger"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-finger-35 · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/finger-35.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.125,
+      0.178
+     ],
+     "radius": 0.01908899
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "finger_35",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "压指本体 L=40 mm(FDM PA-CF):STL media/stl/finger-40.stl 包围盒 20×12×40 mm(cad-report.json 体积 3482.5 mm³ ⇒ ρ=1100 kg/m³ ⇒ 3.83 g);★ 与 finger_30 同座同位(基准位谷底 Y=25,指垫底 z=10.5),仅本体长度不同 ⇒ 换档件(总长 50 = 座 10 + 本体 40);★ 仿真侧为包络盒;· 出处:catalog/parts-made.json#made-finger-40(几何文件 media/stl/finger-40.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.04
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1115,
+        -0.0345
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00383075
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00383075
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "press_finger"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-finger-40 · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/finger-40.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.125,
+      0.1805
+     ],
+     "radius": 0.021376653
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "finger_40",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "压指座(带 M8×1 预压螺纹座 + 2×M4 压紧孔/6×14 腰形孔对中 ±3 mm):STL media/stl/finger-seat.stl 包围盒 24×18×10 mm(cad-report.json 体积 2644.48 mm³ ⇒ ρ=1100 kg/m³ ⇒ 2.91 g);★ 装在滑架下表面、横杆之下(机器系 z∈[40.5,50.5],X=30 居中,Y=25);★ 仿真侧为包络盒(螺纹座/腰形孔未建模);· 出处:catalog/parts-made.json#made-finger-seat(几何文件 media/stl/finger-seat.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.024
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.018
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.01
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1115,
+        -0.0195
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00290893
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00290893
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "finger_seat"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-finger-seat · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/finger-seat.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.125,
+      0.1955
+     ],
+     "radius": 0.013714645
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "finger_seat",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "侧向弹性座(2 mm 机械限位滑柱;套在压指 Ø8 轴上,2 mm 让位腔 + 硬限位台阶 ⇒ 横向力封顶 1.5+4×2=9.5 N,布局稿 D23):STL media/stl/lateral-seat.stl 包围盒 16×26×14 mm(cad-report.json 体积 3987.24 mm³ ⇒ ρ=1100 kg/m³ ⇒ 4.39 g);★ 装在压指座下方(机器系 z∈[26.5,40.5],X=30,Y=25)⇒ 挂接在 finger_seat 之下;★ 仿真侧为包络盒;· 出处:catalog/parts-made.json#made-lateral-seat(几何文件 media/stl/lateral-seat.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.016
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.026
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.014
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        0.0,
+        -0.012
+       ],
+       "parent": "finger_seat"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00438596
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00438596
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "lateral_seat"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-lateral-seat · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/lateral-seat.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.125,
+      0.1835
+     ],
+     "radius": 0.014561461
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "lateral_seat",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "抬起凸轮(复位零受力:抬起 1.5 mm ⇒ 离波形面 ≥0.5 mm ⇒ 残余力 0 N,布局稿 §8.3 方案②):STL media/stl/lift-cam.stl 包围盒 12×18×1.5 mm(cad-report.json 体积 217.66 mm³ ⇒ ρ=1100 kg/m³ ⇒ 0.24 g);★ 固定在悬臂下、停放位 Y=15(布局稿 §8.3 修正:原 Y≈-10 ⇒ 改正为 Y=15);★ 仿真侧为包络盒(斜坡 3 mm/抬起 1.5 mm 的轮廓未建模);· 出处:catalog/parts-made.json#made-lift-cam(几何文件 media/stl/lift-cam.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.018
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.0015
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        -0.005,
+        -0.125,
+        -0.03375
+       ],
+       "parent": "bracket"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00023943
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00023943
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "lift_cam"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-lift-cam · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/lift-cam.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.135,
+      0.16125
+     ],
+     "radius": 0.010543013
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "lift_cam",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "机械限位块 档1(可调 ±5 mm;20×12×10,槽 16×6,M3 压紧):STL media/stl/limit-block-1.stl 包围盒 20×12×10 mm(cad-report.json 体积 1769.48 mm³ ⇒ ρ=1100 kg/m³ ⇒ 1.95 g);★ 夹在导轨 MGN12H(轴线 X=30/Z=63.5)上,设定滑架 Y 向行程止点;1/2/3 个定位缺口区分档位 ⇒ 换档件;仿真侧为包络盒;· 出处:catalog/parts-made.json#made-limit-block-1(几何文件 media/stl/limit-block-1.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.01
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1265,
+        -0.0015
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00194643
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00194643
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "travel_limit_block"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-limit-block-1 · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/limit-block-1.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.14,
+      0.2135
+     ],
+     "radius": 0.01061125
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "limit_block_1",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "机械限位块 档2(可调 ±5 mm):STL media/stl/limit-block-2.stl 包围盒 20×12×10 mm(cad-report.json 体积 1769.03 mm³ ⇒ ρ=1100 kg/m³ ⇒ 1.95 g);★ 与档1 同件不同缺口数(2 个)⇒ 换档件;夹在导轨上,相对档1 沿 Y 退 5 mm;仿真侧为包络盒;· 出处:catalog/parts-made.json#made-limit-block-2(几何文件 media/stl/limit-block-2.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.01
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1315,
+        -0.0015
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00194593
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00194593
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "travel_limit_block"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-limit-block-2 · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/limit-block-2.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.145,
+      0.2135
+     ],
+     "radius": 0.01061125
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "limit_block_2",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "机械限位块 档3(可调 ±5 mm):STL media/stl/limit-block-3.stl 包围盒 20×12×10 mm(cad-report.json 体积 1768.58 mm³ ⇒ ρ=1100 kg/m³ ⇒ 1.95 g);★ 与档1 同件不同缺口数(3 个)⇒ 换档件;夹在导轨上,相对档1 沿 Y 退 10 mm;仿真侧为包络盒;· 出处:catalog/parts-made.json#made-limit-block-3(几何文件 media/stl/limit-block-3.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.02
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.012
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.01
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        0.0,
+        -0.1365,
+        -0.0015
+       ],
+       "parent": "drive"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00194544
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00194544
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "travel_limit_block"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-limit-block-3 · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/limit-block-3.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      -0.15,
+      0.2135
+     ],
+     "radius": 0.01061125
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "limit_block_3",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   },
+   {
+    "attrs": {
+     "geom_note": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "电机座(抱箍夹 37D 减速箱;内径 Ø37+0.3/-0.1,2×M4 长孔):STL media/stl/motor-mount.stl 包围盒 44×44.213×14 mm(cad-report.json 体积 5731.42 mm³ ⇒ ρ=1100 kg/m³ ⇒ 6.30 g);★ 装在电机板背面、抱住减速箱筒身(电机轴线机器系 X=30/Y=259/Z=63.5,Pololu 37D Ø37×68);★ 抱箍轴线在装配里沿机器 Y 轴,而本空间的位置声明无旋转自由度 ⇒ 仿真侧按轴对齐放置(朝向未建模,登记为诚实边界);仿真侧为包络盒;· 出处:catalog/parts-made.json#made-motor-mount(几何文件 media/stl/motor-mount.stl)"
+     },
+     "geom_shape": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "box"
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.044
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.044213
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.014
+     },
+     "geometry.placement": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": {
+       "frame": "mount",
+       "offset": [
+        -0.005,
+        0.119,
+        0.0185
+       ],
+       "parent": "bracket"
+      }
+     },
+     "mass": {
+      "dim": "kg",
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": 0.00630456
+     },
+     "mass_kg": {
+      "dim": "kg",
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": 0.00630456
+     },
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "PA-CF"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "coffee-switch-actuator.cs-v1",
+       "version": "2.0"
+      },
+      "value": "motor_mount"
+     },
+     "part_source": {
+      "dim": null,
+      "source": {
+       "id": "catalog/parts-made.json",
+       "version": "coffee-switch-actuator.parts-made 1.0 (2026-11-24)"
+      },
+      "value": "件 made-motor-mount · 真源 apps/coffee-switch-actuator/catalog/parts-made.json · 几何文件 media/stl/motor-mount.stl · 几何/质量推导见 geom_note"
+     }
+    },
+    "bounds": {
+     "center": [
+      -0.12,
+      0.109,
+      0.2135
+     ],
+     "radius": 0.029955625
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "drive"
+    ],
+    "id": "motor_mount",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   }
+  ],
+  "settings": {
+   "budget": {
+    "max_steps": 200000,
+    "max_substeps": 10000000
+   },
+   "env_assumptions": [
+    {
+     "id": "inertial"
+    }
+   ],
+   "frame": {
+    "name": "coffee_switch_actuator",
+    "units": {
+     "length": "m"
+    }
+   },
+   "parallel": {
+    "units": 1
+   },
+   "read_ledger": {
+    "max_entries": 32
+   },
+   "record_policy": {
+    "block_size": 16,
+    "mode": "full"
+   },
+   "seed": 20261122,
+   "step_requests": [
+    {
+     "from": 0.0,
+     "max_step": 0.0005,
+     "reason": "力学闭环要细步长(电机时间常数 ~ ms 级)",
+     "to": 2.0
+    }
+   ]
+  }
+ },
+ "judge": {
+  "criterion": "flip_ok",
+  "targets": [
+   "drive_machine"
+  ]
+ },
+ "params": {},
+ "probes": [
+  "snapshots"
+ ],
+ "space_id": "coffee-switch-actuator",
+ "steps": 60
+}
