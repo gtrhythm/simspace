@@ -65,6 +65,11 @@ def check_step(app_dir, label):
     idx = _load(tree)
     members = idx.get("members", [])
     mc = idx.get("assembly_member_count", len(members))
+    # ★ 有**实体**的成员数(无几何的成员(如场景容器)不产生件 ⇒ 不能算进对照)
+    geo_members = [m for m in members
+                   if int(m.get("solid_count") or 0) > 0
+                   or any((s.get("name") for s in (m.get("solids") or [])))]
+    mc_geo = len(geo_members) or mc
     sc = idx.get("assembly_solid_count", solids)
     # OCCT 的 SOLID 计数只含 MANIFOLD_SOLID_BREP;FACETED_BREP/SBSM 可能读成 shell
     from OCP.TopAbs import TopAbs_SHELL
@@ -74,7 +79,35 @@ def check_step(app_dir, label):
         sh_cnt += 1
         e2.Next()
     # ---- XCAF 装配树断言(task-26)----
+    def count_leaves(xst):
+        """**递归**数装配树里的叶实体数(嵌套装配下,顶层子节点 ≠ 成员数)"""
+        from OCP.collections import Sequence_TDF_Label as _Seq
+        total = 0
+
+        def walk(lab):
+            comps = _Seq()
+            xst.GetComponents_s(lab, comps)
+            if comps.Length() == 0:
+                return 1
+            n = 0
+            for i in range(1, comps.Length() + 1):
+                n += walk(comps.Value(i))
+            return n
+
+        roots = _Seq()
+        xst.GetFreeShapes(roots)
+        for i in range(1, roots.Length() + 1):
+            total += walk(roots.Value(i))
+        return total
+
     # FreeCAD 同款通道:STEPCAFControl_Reader 读装配树 + 逐件颜色
+    # ★ 2026-12-16 修正(**检查指错了对象**):`assembly.step` 是 mesh-export 的**裸**世界烘焙 STEP
+    #   ⇒ 它**没有 XCAF 装配结构**(颜色只写在实体上)⇒ 在它上面查「逐件颜色」必然全灰 ⇒ **假红**;
+    #   带装配与颜色承载的是 `step_assembly.py` 写的 **`assembly-tree.step`**。
+    #   ⇒ 装配树断言改读它;**它不存在时不做装配断言**(产物还没生成 ⇒ 不是缺陷)。
+    tree_step = os.path.join(app_dir, "assembly-tree.step")
+    have_tree = os.path.exists(tree_step)
+    xcaf_step = tree_step if have_tree else step
     try:
         from OCP.TDocStd import TDocStd_Document
         from OCP.TCollection import TCollection_ExtendedString
@@ -85,7 +118,7 @@ def check_step(app_dir, label):
         doc = TDocStd_Document(TCollection_ExtendedString("XmlXCAF"))
         xr = STEPCAFControl_Reader()
         xr.SetNameMode(True); xr.SetColorMode(True)
-        xr.ReadFile(step)
+        xr.ReadFile(xcaf_step)
         xr.Transfer(doc)
         xst = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
         xct = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
@@ -102,13 +135,27 @@ def check_step(app_dir, label):
                 if xct.GetColor(shape, XCAFDoc_ColorType.XCAFDoc_ColorSurf, c):
                     colored += 1
             print(f"  [{label}] XCAF: 装配子节点={n_comp} · 带色={colored}")
-            if n_comp < mc:
-                errs.append(f"{label}: XCAF 装配子节点 {n_comp} < 成员数 {mc}(装配树缺失)")
-            if n_comp > 0 and colored == 0:
+            # ★ 顶层直接子节点数只对**扁平**装配等于成员数;嵌套装配(m5-check 的默认口径)
+            #   顶层只有根的直接孩子 ⇒ **判据必须用递归叶实体数**。
+            n_leaf = count_leaves(xst) if have_tree else 0
+            print(f"  [{label}] XCAF: 顶层子节点={n_comp} · **递归叶实体={n_leaf}** · 有几何成员={mc_geo}")
+            if have_tree and n_leaf < mc_geo:
+                # ★ **先分清「产物陈旧」与「装配真的缺失」** —— 二者修法完全不同:
+                #   陈旧 = 上一次生成装配失败/没跑 ⇒ 重跑 m5-check 即可;
+                #   缺失 = 装配逻辑坏了 ⇒ 要修生成器。
+                stale = (os.path.getmtime(tree_step) < os.path.getmtime(tree)) if os.path.exists(tree) else False
+                if stale:
+                    errs.append(f"{label}: XCAF 递归叶实体 {n_leaf} < 有几何的成员数 {mc_geo}"
+                                f" —— **产物陈旧**(assembly-tree.step 比 csg-tree.json 旧 ⇒ 重跑 m5-check)")
+                else:
+                    errs.append(f"{label}: XCAF 递归叶实体 {n_leaf} < 有几何的成员数 {mc_geo}(装配树缺失)")
+            if have_tree and n_comp > 0 and colored == 0:
                 errs.append(f"{label}: XCAF 逐件颜色全灰(颜色承载缺失)")
-            elif n_comp > 0 and colored < n_comp:
+            elif have_tree and n_comp > 0 and colored < n_comp:
                 print(f"    [info] {label}: 部分带色 {colored}/{n_comp}(未匹配色 = 场景件/装饰件)")
-        else:
+            elif not have_tree:
+                print(f"    [info] {label}: 无 assembly-tree.step ⇒ 装配树断言跳过(裸 STEP 本就无装配结构)")
+        elif have_tree:
             errs.append(f"{label}: XCAF 自由形状 {xl.Length()} != 1(顶层应为单一装配)")
     except ImportError:
         pass  # OCP 不可用(与 STEP·OCCT 同口径跳过)
