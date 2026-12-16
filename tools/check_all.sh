@@ -51,6 +51,10 @@ run "几何可复现性(头部无日期+哈希对账)" python3 tools/validate/ch
 # ★ **定义一致性**(④ 陈旧产物 / ⑦ 导出链路自证)：以前这项**没人跑** ⇒ 它的红没人看见
 #   (本轮修掉一个真 bug：它把**信封**也当请求扫 ⇒ 必然 FAIL)
 run "定义一致性 definition_check" kernel-rs/target/release/definition_check --space apps/laser-engraver/space/le-engraver.json
+# ★ **依赖顺序(2026-12-16 修正)**:装配层级(G8–G10)是 **`artifacts/<app>/assembly-tree.step` 的生产者**,
+#   而「精确档」的回归段里的**外部验证**要读那个产物来核「装配子节点数/逐件颜色」
+#   ⇒ 生产者排在消费者前面 ⇒ 否则外部验证读到的是**上一轮**的旧产物 ⇒ 必然报「产物陈旧」(假红)。
+run "装配层级+装配包 G8–G10"    bash tools/validate/m5-check.sh
 run "精确档(解析 B-rep)+回归"  bash tools/validate/exact-check.sh
 echo "--- 投影与登记 ---"
 run "装配投影 p3-check"        bash tools/mesh-export/p3-check.sh
@@ -63,7 +67,6 @@ run "公差带 T1–T8"            bash tools/check_tolerance_bands.sh
 run "公差累积 stack-up(机器级)" python3 tools/validate/tolerance_stackup.py --json artifacts/benchmark/stackup.json
 run "工艺卡"                   bash tools/process-cards/check_process_cards.sh
 echo "--- 装配与实物闭环 ---"
-run "装配层级+装配包 G8–G10"    bash tools/validate/m5-check.sh
 run "实物闭环 C1–C4"           python3 tools/validate/check_physical_closure.py
 run "所选变体判据 C5(+负向测试)" bash -c 'python3 tools/validate/check_selected_variant.py; r1=$?; python3 tools/validate/check_selected_variant.py --selftest; r2=$?; [ $r1 -eq 0 ] && [ $r2 -eq 0 ]'
 run "粒度覆盖守卫 G1–G9"        python3 tools/validate/fidelity_guard.py
