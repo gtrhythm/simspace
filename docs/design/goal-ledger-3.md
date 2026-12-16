@@ -664,3 +664,14 @@
 | 7 | ★ **单一真源**:门禁的密度表与质量对照**直接复用导出器**(`mpe.density_table` / 导出件里的 `mass_props`)⇒ 不两处各算一遍(避免口径漂移) | `tools/validate/check_mesh_props.py` `_density_lookup()` / `mass_comparison()` |
 | 8 | ★ **仍不可判定的三类(诚实登记)**:coffee 10 个「**网格没有三角面**」(自造/无面网格)· lab 15 个「无密度真源」· laser 1 个「材料名 `aluminum_6063` 对不上目录里的 `alu-profile-2020`」⇒ ⇒ **接管前必须先补这些缺口**,否则「接管」只是接管一部分 | 门禁登记项(逐条带原因) |
 | 9 | ★ **接管原则不变**:机器算的值**只登记不接管** ⇒ 差异**不判红** ⇒ **采信哪个是人的决定**(手填是「设计意图」,真值是「几何+密度」⇒ 两者含义不同,可能都对)⇒ 接管前需**逐件裁决**并把裁决写进登记 | ADR-0062/0063 的「手填 vs 真值只登记不接管」原则 |
+
+### §3an · 2026-12-16:**收尾时查实的三个既有隐患**(都不是这轮新增的,是这轮把它们逼出来了)
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **外部解析器门禁「指错了对象」两处**:① 颜色承载断言读 `assembly.step` —— 那是 mesh-export 的**裸**世界烘焙 STEP(颜色只写在实体上、**没有 XCAF 装配结构**)⇒ 查「逐件颜色」**必然全灰** ⇒ **假红** ⇒ 带装配与颜色承载的是 `step_assembly.py` 写的 `assembly-tree.step` ② 「顶层直接子节点数 == 成员数」**只对扁平装配成立**;而 m5-check 的默认口径是**嵌套**(顶层只有根的直接孩子)⇒ 改用**递归叶实体数**对照「**有几何的成员数**」 | `tools/validate/validate_external.py`(改读 `assembly-tree.step` + `count_leaves()` 递归叶计数)· 实测:telehand 顶层 35/递归叶 35 vs 有几何成员 83 ⇒ 判据与产物错配 |
+| 2 | ★ **多根挂接树 ⇒ 装配步骤整体失败(既有数据缺陷)**:**lab-thermal 的 15 个成员全部没有 `placement`**(各自都是独立根)⇒ `step_assembly` 拒绝(「挂接树必须单根」)⇒ **m5-check 的装配步骤失败** ⇒ `assembly-tree.step` 一直是旧产物 ⇒ 外部解析器拿旧产物对账才报红 ⇒ ⇒ 门禁判词已改准确(**「产物陈旧」≠「装配缺失」**:前者重跑 m5-check,后者修生成器)· **可执行的修法**:lab 的成员显然都挂在机架 `rack_01` 下 ⇒ 用 `catalog/visual-map.json` 的 `parts[].offset`(件相对成员原点的设计偏移)作为 `placement.offset`、`parent = rack_01` ⇒ 需重跑投影 + M8c 门禁对照 | ★ **更正(我自己写错的一条)**:telehand 那边不是多根 —— **当前空间里 83/84 个成员都有 placement**(只有场景容器 `scenario_cond` 无)⇒ 是**单根**;「只有 35 个有 placement」是**旧 csg-tree 产物**的统计,不是当前空间 ⇒ ⇒ 真正的多根只在 **lab-thermal** | 实测:`space/telehand.json` 83 个有 placement · `space/lab-thermal.json` **15 个全无** · `artifacts/*/csg-tree.json`(旧产物)的统计不可当现状 |
+| 3 | ★ **laser 的判据信封默认不落盘**:`LE_ENGRAVER_ENVELOPE=1` 才落完整信封(「一次 60 s 的运行就是几百 MB」)⇒ 依赖它的门禁(帧交接面 / L3 接触 / 动态 CAD D1–D5)在缺信封时必然红 ⇒ ⇒ 这是**产物可得性**问题,不是门禁错 | `apps/laser-engraver/run/run.sh` 的 `run_one()`(默认只打印摘要) |
+| 4 | ★ **`laser_export` 认 `bounds`**:重新生成的 13 个 request 每个只 +1~2 行(= `bounds` 字段)⇒ 导出链路不需要为几何派生字段改造 ⇒ ★ 但 `definition_check` 判据④(陈旧产物检测)会因**空间定义变了**而红 ⇒ ⇒ 必须按导出链路重新生成 request(四台都做了) | 实测 `git diff --stat` 对 13 个 request 各 +1~2 行 |
+| 5 | ★ **工具链教训两条(我这轮自己踩的)**:① 用 `edit` 改文件时把一行**代码并进了注释行**(去掉行尾换行)⇒ `py_compile` **查不出来**(语法合法)⇒ 门禁直接 `NameError` 退出 ⇒ ⇒ **`py_compile` 只能查语法,必须真跑一遍看输出** ② **写回必须保留目标文件原有落盘口径**(缩进 / 是否排序 / 尾换行)⇒ 我第一次写回带 `sort_keys=True` ⇒ 把空间定义**全文重排**(35977 行增删)⇒ 改为探测原口径后 ⇒ laser 空间差异只剩 `bounds` 字段 | `tools/package/mesh_props_export.py` 的 `--write-bounds` 口径探测 · `tools/validate/check_mesh_props.py` 的③b 段 |
+| 6 | ★ **收尾流水线的一个坑**:等待条件写成 `pgrep -f "…LE_ENGRAVER_ENVELOPE…"` ⇒ **匹配到脚本自身** ⇒ 死等 ⇒ ⇒ 等待条件必须排除自身(或改用「产物计数达标」判据) | `/tmp/finish_chain.sh`(已作废,改用产物计数判据) |
