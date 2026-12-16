@@ -181,6 +181,10 @@ run "装配 STEP 三档门禁(独立实现)" python3 tools/validate/check_step_a
 #   ⇒ 与 CAD 的 Location/声明 offset/资产网格半高三方对照 ⇒ 位置错 = 红
 #   ⇒ 降级档(没有渲染清单)只证自洽 ⇒ 退出码 2 ⇒ 不许被它哄绿
 run "跨通道对账门禁 M8d" python3 tools/validate/check_cross_channel.py
+# ★ **几何→物理参数导出门禁**(2026-12-16 · ADR-0062):网格真值(外接球/体积/水密)必须
+#   **可追溯**(sha256 对盘上字节)· **保守**(外接球必包住顶点 ⇒ 将来做包围信息不会漏检)·
+#   **缺陷不藏**(非水密 / 体积离散误差>1% 的件必须显式登记)⇒ 这是「让物理吃到精确几何」的**第一步**
+run "几何→物理参数导出门禁(网格真值)" python3 tools/validate/check_mesh_props.py
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
 if [[ $QUICK -eq 0 ]]; then
   run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py

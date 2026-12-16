@@ -1,0 +1,2396 @@
+{
+ "app": "telehand",
+ "generator": "tools/package/mesh_props_export.py",
+ "note": "从**网格真源**导出的几何量。radius = **外接球半径**(球心=自身包围盒中心)⇒ 保守 ⇒ 真几何必被包住(候选筛选不会因此漏检)。★ 这是**几何真值**,不等于物理该用的值;差异见 'hand_declared' 段,待人工裁决。",
+ "schema": "simspace-mesh-props/1.0",
+ "spaces": {
+  "telehand.json": {
+   "members": {
+    "arm_guide_1": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.036,
+      0.044
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.031107788849922748,
+     "sha256": "2a7ed3e7e391297f33333e850280fbb6fbbaf9007438cf8f317b9347b1bffc97",
+     "source": "assets/meshes/arm_guide_1.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 5.580947021688649e-05,
+     "volume_m3_analytic": 5.5862e-05,
+     "volume_rel_diff": 0.0009403491302407587,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_guide_2": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.036,
+      0.044
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.031107788849922748,
+     "sha256": "6e98ab29b0f6778ca5f58b9c67622244e4e6289a87633163348ceaa4506d2241",
+     "source": "assets/meshes/arm_guide_2.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 5.580947021688649e-05,
+     "volume_m3_analytic": 5.5862e-05,
+     "volume_rel_diff": 0.0009403491302407587,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_guide_3": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.036,
+      0.044
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.031107788849922748,
+     "sha256": "f9935c058382a6c3a26298c8a20f34485ef6815189e026da0247ad29a1b15609",
+     "source": "assets/meshes/arm_guide_3.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 5.580947021688649e-05,
+     "volume_m3_analytic": 5.5862e-05,
+     "volume_rel_diff": 0.0009403491302407587,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_guide_4": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.036,
+      0.044
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.031107788849922748,
+     "sha256": "7f6690dcedca32b4a041faaf5d81f0f1955ccbb29af6b20abe3c63d0257bc61e",
+     "source": "assets/meshes/arm_guide_4.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 5.580947021688649e-05,
+     "volume_m3_analytic": 5.5862e-05,
+     "volume_rel_diff": 0.0009403491302407587,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_guide_5": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.036,
+      0.044
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.031107788849922748,
+     "sha256": "6fb0eefad5fa2e9a0477c01581129cbc74b365a0e8ea994cd628961b15a6aaea",
+     "source": "assets/meshes/arm_guide_5.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 5.580947021688649e-05,
+     "volume_m3_analytic": 5.5862e-05,
+     "volume_rel_diff": 0.0009403491302407587,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_joint_1": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.043,
+      0.034,
+      0.034
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.027408940408592885,
+     "sha256": "576158e8f6a45bcffa9a602b15d8067e846dbd452e5ee09471fde5bf2b8a92cf",
+     "source": "assets/meshes/arm_joint_1.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.897788785692326e-05,
+     "volume_m3_analytic": 3.9041e-05,
+     "volume_rel_diff": 0.0016165606177285933,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_joint_2": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.043,
+      0.034,
+      0.034
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.027408940408592885,
+     "sha256": "a139d3672cba3baf37e5a07be3e6d74ce51933851e60aac939dc1c9f7ce435ad",
+     "source": "assets/meshes/arm_joint_2.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.897788785692326e-05,
+     "volume_m3_analytic": 3.9041e-05,
+     "volume_rel_diff": 0.0016165606177285933,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_joint_3": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.043,
+      0.034,
+      0.034
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.027408940408592885,
+     "sha256": "1aefc775a86efa49e7b2d9ec6b6eda60e3bcc4b8a31c41df0b8567910b97e3e5",
+     "source": "assets/meshes/arm_joint_3.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.897788785692326e-05,
+     "volume_m3_analytic": 3.9041e-05,
+     "volume_rel_diff": 0.0016165606177285933,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_joint_4": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.043,
+      0.034,
+      0.034
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.027408940408592885,
+     "sha256": "7368d3ddbefc361709a85609dd61b3ba9f4e5efa5aea4afa0dd22924a71c8854",
+     "source": "assets/meshes/arm_joint_4.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.897788785692326e-05,
+     "volume_m3_analytic": 3.9041e-05,
+     "volume_rel_diff": 0.0016165606177285933,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_seg_1": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.18,
+      0.025,
+      0.025
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.09086390927268345,
+     "sha256": "0f6614c5c42f6a201d2ed6e95967a08c6cb9ae8ebdc4ee99d08cb9c664103682",
+     "source": "assets/meshes/arm_tube_1.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.82154260064958e-05,
+     "volume_m3_analytic": 8.8357e-05,
+     "volume_rel_diff": 0.0016022951605894297,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_seg_2": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.18,
+      0.025,
+      0.025
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.09086390927268345,
+     "sha256": "ffc45bca65ec03aecaac70b4286c6d34192b10b68e394628e2edaf6bd9b33a92",
+     "source": "assets/meshes/arm_tube_2.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.82154260064958e-05,
+     "volume_m3_analytic": 8.8357e-05,
+     "volume_rel_diff": 0.0016022951605894297,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_seg_3": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.18,
+      0.025,
+      0.025
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.09086390927268345,
+     "sha256": "2f59b7afc7752876662ea99794e6adcb6d17bbee07b331e5091800c8bfaa25d0",
+     "source": "assets/meshes/arm_tube_3.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.82154260064958e-05,
+     "volume_m3_analytic": 8.8357e-05,
+     "volume_rel_diff": 0.0016022951605894297,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_seg_4": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.18,
+      0.025,
+      0.025
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.09086390927268345,
+     "sha256": "1e35924d550b855c7fb6c5d9c3b8083be4c2ccd6e8157d454fc0150f290dc7b0",
+     "source": "assets/meshes/arm_tube_4.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.82154260064958e-05,
+     "volume_m3_analytic": 8.8357e-05,
+     "volume_rel_diff": 0.0016022951605894297,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_seg_5": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.18,
+      0.025,
+      0.025
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.09086390927268345,
+     "sha256": "8cd24e2731a98ccf7c909933d5cdd838834fd8f83ddc58a9e3bb43054f703091",
+     "source": "assets/meshes/arm_tube_5.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.82154260064958e-05,
+     "volume_m3_analytic": 8.8357e-05,
+     "volume_rel_diff": 0.0016022951605894297,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_tensioner_1": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.022,
+      0.022
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02144258760344418,
+     "sha256": "ccb0bdfcfdaee797f56fe562ced4b04c8b3e0aa02ba6933f17ad002ef4cd6206",
+     "source": "assets/meshes/arm_tensioner_1.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.660555628969447e-05,
+     "volume_m3_analytic": 1.664e-05,
+     "volume_rel_diff": 0.0020699345135535537,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_tensioner_2": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.022,
+      0.022
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02144258760344418,
+     "sha256": "ee4aaf02651b6a460d1ebde9ea96095a983917916d254c14b869696c2a406ec9",
+     "source": "assets/meshes/arm_tensioner_2.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.660555628969447e-05,
+     "volume_m3_analytic": 1.664e-05,
+     "volume_rel_diff": 0.0020699345135535537,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_tensioner_3": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.022,
+      0.022
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02144258760344418,
+     "sha256": "36713d1e0c2ec48c83161812358f698690276c28ec46054ffb57934d6e0b1541",
+     "source": "assets/meshes/arm_tensioner_3.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.660555628969447e-05,
+     "volume_m3_analytic": 1.664e-05,
+     "volume_rel_diff": 0.0020699345135535537,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_tensioner_4": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.022,
+      0.022
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02144258760344418,
+     "sha256": "b1033ef2230999c8a7c0b4f9339e346338c79d397f1dd9d6f234db11bc99fa39",
+     "source": "assets/meshes/arm_tensioner_4.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.660555628969447e-05,
+     "volume_m3_analytic": 1.664e-05,
+     "volume_rel_diff": 0.0020699345135535537,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "arm_tensioner_5": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.022,
+      0.022
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02144258760344418,
+     "sha256": "696d37c17217aab69fda69b5776b41c8704890208e40795400e088bc0924735c",
+     "source": "assets/meshes/arm_tensioner_5.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.660555628969447e-05,
+     "volume_m3_analytic": 1.664e-05,
+     "volume_rel_diff": 0.0020699345135535537,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "assist_motor": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.092,
+      0.046,
+      0.034
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.05215120329861393,
+     "sha256": "c24fa2efea5ec574f04a085ab5aff2ed11234500cc73cc16679afcf636174b0e",
+     "source": "assets/meshes/assist_motor_body.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 0.00014205733632585344,
+     "volume_m3_analytic": 0.000142137,
+     "volume_rel_diff": 0.0005604710536071596,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "assist_spring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.03,
+      0.03,
+      0.04
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅30.0 × 40.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.025000000239456158,
+     "sha256": "033f35f2cedb95e0665dd50dee4abd9f0d945dacd6782f2bb7a21b27b1e9df46",
+     "source": "assets/meshes/assist_spring_coil.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 2.8228936146702432e-05,
+     "volume_m3_analytic": 2.8274e-05,
+     "volume_rel_diff": 0.0015938266003242714,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "bracket_wrist": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.07,
+      0.032,
+      0.003
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.07,
+      0.032,
+      0.003
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.038512984823303426,
+     "source": "envelope(box)",
+     "volume_m3": 6.720000000000001e-06,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "cable_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.005,
+      0.005,
+      0.35
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.17501785623638885,
+     "sha256": "e240ed087104428851a823446ec3c16fc8d905e091774d6c7df67593d09b51fc",
+     "source": "assets/meshes/tendon_sheath_index.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.86120018850279e-06,
+     "volume_m3_analytic": 6.872e-06,
+     "volume_rel_diff": 0.0015715674472074241,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "cable_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.005,
+      0.005,
+      0.35
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.17501785623638885,
+     "sha256": "3695c4dc38b1e79504909e7018f966ecb4ff88044b0fcdd6bdc4739111868c00",
+     "source": "assets/meshes/tendon_sheath_middle.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.86120018850279e-06,
+     "volume_m3_analytic": 6.872e-06,
+     "volume_rel_diff": 0.0015715674472074241,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "cable_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.005,
+      0.005,
+      0.35
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.17501785623638885,
+     "sha256": "94c98b2d0e0fd68a01c5725a5879b84cd1d4975d330651baef14bcc768172640",
+     "source": "assets/meshes/tendon_sheath_pinky.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.86120018850279e-06,
+     "volume_m3_analytic": 6.872e-06,
+     "volume_rel_diff": 0.0015715674472074241,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "cable_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.005,
+      0.005,
+      0.35
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.17501785623638885,
+     "sha256": "5e8786529336dc68b19faa9adb206d6bb8e2075c3ecdf0d35e18b5f5dd18c687",
+     "source": "assets/meshes/tendon_sheath_ring.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.86120018850279e-06,
+     "volume_m3_analytic": 6.872e-06,
+     "volume_rel_diff": 0.0015715674472074241,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "cable_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.005,
+      0.005,
+      0.35
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.17501785623638885,
+     "sha256": "337d4111cad568daa456199eb41a97ff935b296b2bc25324404028ef6555f56a",
+     "source": "assets/meshes/tendon_sheath_thumb.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.86120018850279e-06,
+     "volume_m3_analytic": 6.872e-06,
+     "volume_rel_diff": 0.0015715674472074241,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "camera": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.045,
+      0.02,
+      0.02
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02460671783260338,
+     "sha256": "04d7e926406156379ef924495cabbf1d450525edbeec3db80547134be8cf8fa4",
+     "source": "assets/meshes/camera_body.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.7126544335137954e-05,
+     "volume_m3_analytic": 1.7164e-05,
+     "volume_rel_diff": 0.002182222376022301,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "camera_palm": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.036,
+      0.036,
+      0.011
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02408926513266339,
+     "sha256": "9aee27f029d574e653481c2e1787333d05ec91851d04dada0a6bcdcb1f1dde2f",
+     "source": "assets/meshes/camera_palm_body.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.3404549116960589e-05,
+     "volume_m3_analytic": 1.3441e-05,
+     "volume_rel_diff": 0.0027119174941902997,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "camera_wrist": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.046,
+      0.031,
+      0.031
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.02934808827047135,
+     "sha256": "e9318ec7d1d71b5b7e314c0cd3f10b5735f075e8f0c7d05e66717b5f7abb1509",
+     "source": "assets/meshes/camera_wrist_body.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 4.307948934417792e-05,
+     "volume_m3_analytic": 4.3128e-05,
+     "volume_rel_diff": 0.0011248065252753422,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "clutch": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.04,
+      0.04
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.035221531243422366,
+     "sha256": "bc94b0772c24d6070c01c2a1a0053955c72b2c26b5ce650ce4b148e54222ec2f",
+     "source": "assets/meshes/clutch_housing.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 7.863143674412847e-05,
+     "volume_m3_analytic": 7.869e-05,
+     "volume_rel_diff": 0.000744227422436501,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "encoder_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.022,
+      0.018,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.012902674384548576,
+     "sha256": "8d2d2d95e6acf04842868e4932a2213facac41e05c4639734e3cc240e3304ed0",
+     "source": "assets/meshes/encoder_index.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.4716280170341335e-06,
+     "volume_m3_analytic": 3.492e-06,
+     "volume_rel_diff": 0.0058339011929744115,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "encoder_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.022,
+      0.018,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.012902674384548576,
+     "sha256": "39b6d1741a090bb08a1fddcd6e664554a7c2dd2564c6cb232418656896c9871f",
+     "source": "assets/meshes/encoder_middle.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.4716280170341335e-06,
+     "volume_m3_analytic": 3.492e-06,
+     "volume_rel_diff": 0.0058339011929744115,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "encoder_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.022,
+      0.018,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.012902674384548576,
+     "sha256": "8e0b92a33aa1a2424896ecefb9fdd36989059e5d0fa66b715a2fc01ffde1dc5d",
+     "source": "assets/meshes/encoder_pinky.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.4716280170341335e-06,
+     "volume_m3_analytic": 3.492e-06,
+     "volume_rel_diff": 0.0058339011929744115,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "encoder_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.022,
+      0.018,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.012902674384548576,
+     "sha256": "83b5ee2d7556fdccdd1d93006766a96aca43a78ae3bff0718fc5ef0db8952633",
+     "source": "assets/meshes/encoder_ring.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.4716280170341335e-06,
+     "volume_m3_analytic": 3.492e-06,
+     "volume_rel_diff": 0.0058339011929744115,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "encoder_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.022,
+      0.018,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.012902674384548576,
+     "sha256": "dc9991d09d8179845143af3b775cb7d10dcf887291d341f5a017506fc1c5333a",
+     "source": "assets/meshes/encoder_thumb.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 3.4716280170341335e-06,
+     "volume_m3_analytic": 3.492e-06,
+     "volume_rel_diff": 0.0058339011929744115,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "glove_link_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.01414213594968999,
+     "sha256": "0b2c7979c26186a7d00f6ca57bb5081231a428e34443a90332c181a68a7dc30b",
+     "source": "assets/meshes/glove_pulley_index.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.273096917301448e-06,
+     "volume_m3_analytic": 6.283e-06,
+     "volume_rel_diff": 0.0015761710486315373,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "glove_link_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.01414213594968999,
+     "sha256": "ea65667b9eb30ca9d836f26b3434400bef0755427f67f22738228ad24515ee1e",
+     "source": "assets/meshes/glove_pulley_middle.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.273096917301448e-06,
+     "volume_m3_analytic": 6.283e-06,
+     "volume_rel_diff": 0.0015761710486315373,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "glove_link_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.01414213594968999,
+     "sha256": "d601af741280b7735655b0089057b85f5680125879161ca17ffc92e09338036f",
+     "source": "assets/meshes/glove_pulley_pinky.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.273096917301448e-06,
+     "volume_m3_analytic": 6.283e-06,
+     "volume_rel_diff": 0.0015761710486315373,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "glove_link_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.01414213594968999,
+     "sha256": "db121b3961852c0b44b12c8bac0dfad61df5b1300f1bc3d2f730e7ae0a176994",
+     "source": "assets/meshes/glove_pulley_ring.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.273096917301448e-06,
+     "volume_m3_analytic": 6.283e-06,
+     "volume_rel_diff": 0.0015761710486315373,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "glove_link_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.02,
+      0.02,
+      0.02
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.01414213594968999,
+     "sha256": "eb5a9d678f287296614494f8fd16b036731fae1228cb7228faed9e1a40843882",
+     "source": "assets/meshes/glove_pulley_thumb.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.273096917301448e-06,
+     "volume_m3_analytic": 6.283e-06,
+     "volume_rel_diff": 0.0015761710486315373,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "hand_finger_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.032,
+      0.032,
+      0.085
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.046319027218772214,
+     "sha256": "db0cd68eea02efe323976d44ad62c3d760357740208acdc7edb37468c66e1f01",
+     "source": "assets/meshes/glove_shell_index.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.546239131681346e-05,
+     "volume_m3_analytic": 8.5531e-05,
+     "volume_rel_diff": 0.0008021499010481532,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "hand_finger_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.032,
+      0.032,
+      0.085
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.046319027218772214,
+     "sha256": "10d57198cdc4603c15e6000eb93c7034c1d284dbab56b3287190a795c14e7386",
+     "source": "assets/meshes/glove_shell_middle.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.546239131681346e-05,
+     "volume_m3_analytic": 8.5531e-05,
+     "volume_rel_diff": 0.0008021499010481532,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "hand_finger_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.032,
+      0.032,
+      0.085
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.046319027218772214,
+     "sha256": "f6fc1a616b2de54b80a92409960d018e13daaebd602c4406b300c55ea2beee48",
+     "source": "assets/meshes/glove_shell_pinky.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.546239131681346e-05,
+     "volume_m3_analytic": 8.5531e-05,
+     "volume_rel_diff": 0.0008021499010481532,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "hand_finger_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.032,
+      0.032,
+      0.085
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.046319027218772214,
+     "sha256": "e60299e77e1a1554489f7acf0c913fb92b8673839a49dd63310d52ce621515b1",
+     "source": "assets/meshes/glove_shell_ring.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.546239131681346e-05,
+     "volume_m3_analytic": 8.5531e-05,
+     "volume_rel_diff": 0.0008021499010481532,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "hand_finger_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.032,
+      0.032,
+      0.085
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.046319027218772214,
+     "sha256": "9e7e2d1cfa1dfb2f3bd2913dd7a591ee45218019a00c9521bf73fc5cba300b69",
+     "source": "assets/meshes/glove_shell_thumb.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 8.546239131681346e-05,
+     "volume_m3_analytic": 8.5531e-05,
+     "volume_rel_diff": 0.0008021499010481532,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "master_shaft_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.034,
+      0.034,
+      0.016
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.018788294609192076,
+     "sha256": "38afda3f0778e60700b3b8d8b16b8bb8033890eec15f09c4988a838e2ee75690",
+     "source": "assets/meshes/shaft_drum_index.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.4503400132808634e-05,
+     "volume_m3_analytic": 1.4527e-05,
+     "volume_rel_diff": 0.0016245520197814842,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "master_shaft_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.034,
+      0.034,
+      0.016
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.018788294609192076,
+     "sha256": "11b8a5a4eb12fdb2c9b2f136e56b5e4c62241409d88a59fc4f5d42bd74e1d2dd",
+     "source": "assets/meshes/shaft_drum_middle.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.4503400132808634e-05,
+     "volume_m3_analytic": 1.4527e-05,
+     "volume_rel_diff": 0.0016245520197814842,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "master_shaft_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.034,
+      0.034,
+      0.016
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.018788294609192076,
+     "sha256": "c3cf17e450f5f0f39c0e2c32d33d51e6328401492e233a3bcaa1b18cd0003d0b",
+     "source": "assets/meshes/shaft_drum_pinky.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.4503400132808634e-05,
+     "volume_m3_analytic": 1.4527e-05,
+     "volume_rel_diff": 0.0016245520197814842,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "master_shaft_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.034,
+      0.034,
+      0.016
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.018788294609192076,
+     "sha256": "ac067caa669af66ab198258aaeaaa60c2318960b02396e012c9d09743440686b",
+     "source": "assets/meshes/shaft_drum_ring.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.4503400132808634e-05,
+     "volume_m3_analytic": 1.4527e-05,
+     "volume_rel_diff": 0.0016245520197814842,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "master_shaft_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.034,
+      0.034,
+      0.016
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅34.0 × 16.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.018788294609192076,
+     "sha256": "a30a2513e8d8a613ba3dac5eadf5042873e875e0d235e17082d5849c7e5a17a8",
+     "source": "assets/meshes/shaft_drum_thumb.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.4503400132808634e-05,
+     "volume_m3_analytic": 1.4527e-05,
+     "volume_rel_diff": 0.0016245520197814842,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "object": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.08,
+      0.08,
+      0.08
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.06671985457643945,
+     "sha256": "e96dc9f250d9f20c1254988e1e8482a0fb451a5291a9b6b50634d3b33d587edc",
+     "source": "assets/meshes/object_block.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 0.0005094211737438844,
+     "volume_m3_analytic": 0.000509534,
+     "volume_rel_diff": 0.0002214302796585323,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "pad_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.016,
+      0.016,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.010134309535880183,
+     "sha256": "02cb70e198f29761905b831b61bf9a919ac1f96db10368469953274af674c6a9",
+     "source": "assets/meshes/pad_index.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.2921188273069087e-06,
+     "volume_m3_analytic": 1.302e-06,
+     "volume_rel_diff": 0.007589226338779777,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "pad_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.016,
+      0.016,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.010134309535880183,
+     "sha256": "a8e98b66c8bf017b6613f3d263009ed4f2802e956ed397fa281b5cfbd198d88d",
+     "source": "assets/meshes/pad_middle.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.2921188273069087e-06,
+     "volume_m3_analytic": 1.302e-06,
+     "volume_rel_diff": 0.007589226338779777,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "pad_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.016,
+      0.016,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.010134309535880183,
+     "sha256": "3ffa39879b658e852b8f4b8488e99789634dd80ee839d49b818dfe845801570a",
+     "source": "assets/meshes/pad_pinky.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.2921188273069087e-06,
+     "volume_m3_analytic": 1.302e-06,
+     "volume_rel_diff": 0.007589226338779777,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "pad_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.016,
+      0.016,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.010134309535880183,
+     "sha256": "81072b994130c67e3df9999dbcd2326b94c92c2c51adbae5a9552e4fbbec8d95",
+     "source": "assets/meshes/pad_ring.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.2921188273069087e-06,
+     "volume_m3_analytic": 1.302e-06,
+     "volume_rel_diff": 0.007589226338779777,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "pad_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.016,
+      0.016,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.010134309535880183,
+     "sha256": "4237f970f67e6b9085f25b7984ed8c94f0e81475eede45d16f4b484edd0b32b5",
+     "source": "assets/meshes/pad_thumb.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.2921188273069087e-06,
+     "volume_m3_analytic": 1.302e-06,
+     "volume_rel_diff": 0.007589226338779777,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "plate_assist": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.034,
+      0.118,
+      0.003
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.034,
+      0.118,
+      0.003
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.06141864537744218,
+     "source": "envelope(box)",
+     "volume_m3": 1.2036e-05,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "plate_master_back": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.132,
+      0.092,
+      0.003
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.132,
+      0.092,
+      0.003
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.08046272428895258,
+     "source": "envelope(box)",
+     "volume_m3": 3.6432e-05,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "plate_master_palm": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.132,
+      0.104,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.132,
+      0.104,
+      0.01
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.08417244204607587,
+     "source": "envelope(box)",
+     "volume_m3": 0.00013728000000000001,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "plate_motor": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.092,
+      0.034,
+      0.003
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.092,
+      0.034,
+      0.003
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.04906373406091306,
+     "source": "envelope(box)",
+     "volume_m3": 9.384e-06,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "plate_remote_back": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.108,
+      0.066,
+      0.003
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.108,
+      0.066,
+      0.003
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.06330284353802758,
+     "source": "envelope(box)",
+     "volume_m3": 2.1384000000000004e-05,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "plate_remote_palm": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.109,
+      0.108,
+      0.01
+     ],
+     "boundary_edges": 0,
+     "declared_size": [
+      0.109,
+      0.108,
+      0.01
+     ],
+     "kind": "envelope(box)",
+     "mesh_points": 4,
+     "radius": 0.07688465386538461,
+     "source": "envelope(box)",
+     "volume_m3": 0.00011771999999999999,
+     "volume_source": "自造件包围盒体积(envelope(box);声明尺寸)",
+     "watertight": true
+    },
+    "remote_finger_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.018,
+      0.018,
+      0.075
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03830464035196468,
+     "sha256": "ee0154faec2fc30b42deb8091dd7facfb7bca66ba1d5dbc32347a64d3e3c33e2",
+     "source": "assets/meshes/remote_finger_index.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 2.3140482171443636e-05,
+     "volume_m3_analytic": 2.319e-05,
+     "volume_rel_diff": 0.0021353095539613375,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_finger_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.018,
+      0.018,
+      0.085
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.043205902374559894,
+     "sha256": "d6f83c90c4c56a94600d01f2f50abeee2c5b1dff13168a3418c74740e72fa01a",
+     "source": "assets/meshes/remote_finger_middle.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 2.6270458262330363e-05,
+     "volume_m3_analytic": 2.6325e-05,
+     "volume_rel_diff": 0.0020718608801381373,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_finger_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.018,
+      0.018,
+      0.065
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03347516665370556,
+     "sha256": "af52e705cb337424a832b995d1d0ace03884663d3b573efc4680c1f2f365309f",
+     "source": "assets/meshes/remote_finger_pinky.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 2.0010506080556805e-05,
+     "volume_m3_analytic": 2.0055e-05,
+     "volume_rel_diff": 0.002218594836359781,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_finger_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.018,
+      0.018,
+      0.08
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.04074923312161838,
+     "sha256": "11f18424138e0ec1165cd974f1e19b49c80f6ad6b290039f8455068905f37aba",
+     "source": "assets/meshes/remote_finger_ring.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 2.470547021688699e-05,
+     "volume_m3_analytic": 2.4758e-05,
+     "volume_rel_diff": 0.002121729667703684,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_finger_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.018,
+      0.018,
+      0.06
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.031080660184323,
+     "sha256": "3e9a9fbfdabe1c52ae8598427d13acdbc9f9f4f2418c87db0e17262f57226b53",
+     "source": "assets/meshes/remote_finger_thumb.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.8445518035113464e-05,
+     "volume_m3_analytic": 1.8488e-05,
+     "volume_rel_diff": 0.0022978128995313858,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_link_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.039,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03055624864878647,
+     "sha256": "f2f9a15a42766bc09ca5e0e9e243b5d5214e69fd2b6b33497dbd53b76cc4def6",
+     "source": "assets/meshes/remote_link_index.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.1040288651271885e-05,
+     "volume_m3_analytic": 1.1069e-05,
+     "volume_rel_diff": 0.0025938520849322377,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_link_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.039,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03055624864878647,
+     "sha256": "c3685933673fe98336000b424031113ea7ae754ef2e8a8431f214bb33d2fb957",
+     "source": "assets/meshes/remote_link_middle.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.1040288651271885e-05,
+     "volume_m3_analytic": 1.1069e-05,
+     "volume_rel_diff": 0.0025938520849322377,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_link_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.039,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03055624864878647,
+     "sha256": "8721202c3cee34e36d95728131799927610b6e8d42c1e027e27a7c07a8ac57b0",
+     "source": "assets/meshes/remote_link_pinky.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.1040288651271885e-05,
+     "volume_m3_analytic": 1.1069e-05,
+     "volume_rel_diff": 0.0025938520849322377,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_link_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.039,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03055624864878647,
+     "sha256": "a8ead7a4c7b3a6cd903fcd6a3cacbfa8b389d54dd1c2ed90e4828e01f157487f",
+     "source": "assets/meshes/remote_link_ring.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.1040288651271885e-05,
+     "volume_m3_analytic": 1.1069e-05,
+     "volume_rel_diff": 0.0025938520849322377,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_link_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.039,
+      0.006
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.03055624864878647,
+     "sha256": "05ea00cccebd317716d6fa89dd112067624f1cb5708f0b029fdf05fdfb724ed1",
+     "source": "assets/meshes/remote_link_thumb.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.1040288651271885e-05,
+     "volume_m3_analytic": 1.1069e-05,
+     "volume_rel_diff": 0.0025938520849322377,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_motor_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.0204,
+      0.0204,
+      0.0389
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.022038727131877673,
+     "sha256": "1c4908611b158eb47ed39dea3ff638fb35cd4bb5ab73a7f4f77cf5c87f64fefe",
+     "source": "assets/meshes/remote_motor_index.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.537348100696794e-05,
+     "volume_m3_analytic": 1.5408e-05,
+     "volume_rel_diff": 0.0022403292466289834,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_motor_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.0204,
+      0.0204,
+      0.0389
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.022038727131877673,
+     "sha256": "18330140031737c87fe0fb504c1e2e20bc03fedda67406a1ceedf8685acb661c",
+     "source": "assets/meshes/remote_motor_middle.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.537348100696794e-05,
+     "volume_m3_analytic": 1.5408e-05,
+     "volume_rel_diff": 0.0022403292466289834,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_motor_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.0204,
+      0.0204,
+      0.0389
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.022038727131877673,
+     "sha256": "27e2a0c41b7ffd4f1183405e6e34a5907de96ec09706d9afc1b7789b8423b2b6",
+     "source": "assets/meshes/remote_motor_pinky.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.537348100696794e-05,
+     "volume_m3_analytic": 1.5408e-05,
+     "volume_rel_diff": 0.0022403292466289834,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_motor_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.0204,
+      0.0204,
+      0.0389
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.022038727131877673,
+     "sha256": "4412a455b9c1f0fd4ac23eb2691216d96d7e834468bb090f7c9e5588a545bce5",
+     "source": "assets/meshes/remote_motor_ring.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.537348100696794e-05,
+     "volume_m3_analytic": 1.5408e-05,
+     "volume_rel_diff": 0.0022403292466289834,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_motor_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.0204,
+      0.0204,
+      0.0389
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
+     "kind": "asset-mesh",
+     "mesh_points": 488,
+     "radius": 0.022038727131877673,
+     "sha256": "763794585d529db9cbb40bbbb6cd27a20e3edcbefa970298c0caa612386998c2",
+     "source": "assets/meshes/remote_motor_thumb.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 1.537348100696794e-05,
+     "volume_m3_analytic": 1.5408e-05,
+     "volume_rel_diff": 0.0022403292466289834,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_spool_index": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.008,
+      0.008,
+      0.012
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.0072111026262896855,
+     "sha256": "200fd3623bffb449b69cc8b97c60c80f8c2e9fdc070ca85e1e36dea25db21942",
+     "source": "assets/meshes/remote_spool_index.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.022172841326399e-07,
+     "volume_m3_analytic": 6.03e-07,
+     "volume_rel_diff": 0.001298036264278745,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_spool_middle": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.008,
+      0.008,
+      0.012
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.0072111026262896855,
+     "sha256": "3fe1106cdfaf758045e4b134d103d79e0290c43febb8efd5f10e497adda9b29f",
+     "source": "assets/meshes/remote_spool_middle.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.022172841326399e-07,
+     "volume_m3_analytic": 6.03e-07,
+     "volume_rel_diff": 0.001298036264278745,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_spool_pinky": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.008,
+      0.008,
+      0.012
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.0072111026262896855,
+     "sha256": "3bf847e5100269be08702d67684abf31e08d98551d285f6440a708fd9b2a187c",
+     "source": "assets/meshes/remote_spool_pinky.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.022172841326399e-07,
+     "volume_m3_analytic": 6.03e-07,
+     "volume_rel_diff": 0.001298036264278745,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_spool_ring": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.008,
+      0.008,
+      0.012
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.0072111026262896855,
+     "sha256": "2c19c78b0ac3b9b7d74050d3ceb6595c43bfb63e916a553699e42ab23d744dd4",
+     "source": "assets/meshes/remote_spool_ring.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.022172841326399e-07,
+     "volume_m3_analytic": 6.03e-07,
+     "volume_rel_diff": 0.001298036264278745,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "remote_spool_thumb": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.008,
+      0.008,
+      0.012
+     ],
+     "boundary_edges": 0,
+     "boundary_edges_declared": 0,
+     "geometry_note": "cylinder · 圆柱(轴 z):∅8.0 × 12.0 mm · 64 段",
+     "kind": "asset-mesh",
+     "mesh_points": 130,
+     "radius": 0.0072111026262896855,
+     "sha256": "352349cc88b538f1b1c43187dc21d05ef6c608187fd40e44df041859ff508c47",
+     "source": "assets/meshes/remote_spool_thumb.mesh.json",
+     "triangle_count": 256,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 6.022172841326399e-07,
+     "volume_m3_analytic": 6.03e-07,
+     "volume_rel_diff": 0.001298036264278745,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true,
+     "watertight_agree": true
+    },
+    "scenario_cond": {
+     "detail": {},
+     "kind": "none"
+    }
+   },
+   "path": "apps/telehand/space/telehand.json"
+  }
+ }
+}

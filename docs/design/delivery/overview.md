@@ -40,15 +40,15 @@
 | 热学实验台 | `E-sensor-drift` | 6 条 | 变体特有:sensor_agreement_ok |
 | 热学实验台 | `F-overload` | 6 条 | 变体特有:exhaust_margin_ok,local_temp_rise_ok,power_headroom_ok |
 | 激光雕刻机 | `belt` | 4 条 | 变体特有:drift_bounded |
-| 激光雕刻机 | `cal-tight` | 4 条 | **全过** |
-| 激光雕刻机 | `large-500` | 4 条 | **全过** |
+| 激光雕刻机 | `cal-tight` | 7 条 | 变体特有:drift_bounded |
+| 激光雕刻机 | `large-500` | 7 条 | 变体特有:drift_bounded |
 | 激光雕刻机 | `no-projector` | 4 条 | 变体特有:drift_bounded |
 | 激光雕刻机 | `open-loop` | 4 条 | 变体特有:drift_bounded |
 | 激光雕刻机 | `optics-355` | 1 条 | 变体特有:resolution_ok |
-| 激光雕刻机 | `optics-fiber` | 4 条 | **全过** |
-| 激光雕刻机 | `power-10` | 4 条 | **全过** |
-| 激光雕刻机 | `power-15` | 4 条 | **全过** |
-| 激光雕刻机 | `power-2` | 4 条 | **全过** |
+| 激光雕刻机 | `optics-fiber` | 7 条 | 变体特有:drift_bounded |
+| 激光雕刻机 | `power-10` | 7 条 | 变体特有:drift_bounded |
+| 激光雕刻机 | `power-15` | 7 条 | 变体特有:drift_bounded |
+| 激光雕刻机 | `power-2` | 7 条 | 变体特有:drift_bounded |
 | 激光雕刻机 | `power-5` | 1 条 | 变体特有:resolution_ok |
 | 激光雕刻机 | `screw` (基线) | 4 条 | **全过** |
 | 激光雕刻机 | `small-200` | 4 条 | 变体特有:drift_bounded |

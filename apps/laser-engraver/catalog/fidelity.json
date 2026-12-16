@@ -304,6 +304,13 @@
    "projection": "envelope_mm"
   }
  },
+ "mesh_geometry_gaps": {
+  "checked_by": "tools/validate/check_mesh_props.py(门禁核对集合一致)",
+  "members": [
+   "le-engraver.json/frame"
+  ],
+  "note": "★ 这些件的网格**非水密或体积离散误差>1%** ⇒ 它们的**体积/惯量不可直接当物理真值**(散度定理对开口壳体算不出真实体积)。原因逐条: le-engraver.json/frame=非水密网格(边界边 18)"
+ },
  "model_level": "L1",
  "model_level_reason": "空间里的齿轮/丝杠是**圆柱**(geometry.shape=cylinder)⇒ 齿形与啮合现象**不可见**;真齿廓只存在于 artifacts/gear-design-A(L2 产物),不参与运行期仿真",
  "note": "★ **粒度声明**：本模型在哪些**现象**上可判、哪些只是**假定**；跨级不变量的守恒清单。格式与语义见 docs/design/fidelity-levels-and-cross-level-invariants.md。 ★ **v2.0**:新增 relations(关系级基座)/ functions(函数级基座)/ coverage_tables(覆盖表进真源)。全局层表由本文件的 levels 顺序声明(工具不再硬编码)⇒ 可按需增级。",

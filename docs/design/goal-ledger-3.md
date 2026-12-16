@@ -609,5 +609,28 @@
 | **挂接树** | 零件的装配关系树 | `motion/tree_*.json`:谁装在谁身上、每个在世界坐标的哪儿 |
 | **备份快照** | 早期开发时的整仓拷贝 | `artifacts/backup/`:147 份 × 149 个历史项目 ⇒ 已收缩到只留**每项目最新一份的源码与设计** |
 
+### §3ak · 2026-12-16:**「让物理吃到精确几何」的第一步**(ADR-0062)
+
+> 用户提出:「接触与惯量现在走解析式(箱体/圆柱/Hertz)—— 那正是我想做到的;现在用的这个,给我详细说清楚」。
+> ⇒ 本节记:**查实了什么**、**做了什么**、**没做到什么**、**下一步卡在哪**。
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **查实的事实链①**:四个主 app 的成员 `pose.position` **几乎全是 (0,0,0)** ⇒ **内核眼里的零件全堆在原点**(laser 13 个里 12 个;telehand 84/84、lab 15/15、coffee 16/16 全是) | 实测 `apps/*/space/*.json` 的 `members[].pose.position` |
+| 2 | ★ **事实链②**:全仓 **`bounds` 声明数 = 0** ⇒ 接触候选筛选只能走内核唯一的安全默认「没有包围信息 ⇒ 永远进候选」⇒ **BVH 形同虚设**(没有包围球可建树) | `kernel-rs/src/contact.rs:105-111`(有/无包围信息分流)· `:121-125`(BVH 仅对有界成员建)· `:155-163`(无界 ⇒ 永远进候选) |
+| 3 | ★ **事实链③**:接触几何是**手填属性** —— `le.support_contact` 从 `foot_length`/`foot_edge_radius` 算 `curvature_a/b`(=1/圆角半径)、`curvature_b=0`(平面台面)、`contact_force=mass·g`,再交给 `le.hertz_contact` 走 Hertz 闭式 ⇒ **网格真实外形零参与** | `kernel-rs/src/le_v1.rs:872+`(读集:foot_length/foot_edge_radius/frame_modulus/frame_poisson/top_modulus/top_poisson)· `kernel-rs/src/hertz.rs`(约化模量/相对半径/接触半宽/最大压力/深度应力) |
+| 4 | ★ **事实链④**:网格**不是死的** —— 由**特征树**生成(`tools/gen_mesh_parts.py`;`x_screw` = `threaded_rod`+长度/直径/螺距)⇒ 尺寸改了能重生成 ⇒ 「物理吃精确几何」原理上通 | `apps/laser-engraver/assets/meshes/x_screw.mesh.json` 的 `provenance.generation.tree` / `resolved_params` |
+| 5 | ★ **架构结论**:扩展契约**已有装载期调用点** `SIMSPACE_CALL_LOAD` ⇒ 扩展在装载期返回 `{members, attributes, vars}` 并入空间定义 ⇒ **「几何→空间属性」不需要新增系统概念、不改扩展 ABI**;此前只有 conformance fixture(`conf.load_time`)用过,无真实先例 | `kernel-rs/include/simspace_ext.h:77` · `kernel-rs/src/loader.rs:495-564` |
+| 6 | ★ **产出①(导出器)**:新增 `tools/package/mesh_props_export.py` ⇒ 每 app 产出 `catalog/mesh-props.json`(入库):**外接球半径**(球心=自身 bbox 中心 ⇒ **保守**)· bbox · 体积 · 水密性 · 边界边 · 网格 sha256 · 来源路径 | 新增两文件;四台已生成(laser 12 网格/11 自造件 · telehand 76/7 · lab 15/0 · coffee 6/10) |
+| 7 | ★ **产出②(体积两条独立路径互相对照)**:网格三角面(散度定理)vs 特征树解析体积 ⇒ 实测差 **0.01%–4%** ⇒ 这是**网格的离散化误差**(低模近似),不是 bug ⇒ 差 >1% ⇒ 该件**体积/惯量不得直接当物理真值** | 导出件 `volume_m3` / `volume_m3_analytic` / `volume_rel_diff` / `volume_agree` |
+| 8 | ★ **产出③(门禁)**:新增 `tools/validate/check_mesh_props.py` —— 判红四件:导出件缺失 · 与重算值漂移 · **外接球包不住顶点**(将来做包围信息会漏检)· 网格 sha256 与盘上字节不一致。**几何质量缺口必须显式登记**(非水密 / 离散误差>1% ⇒ 写进 `catalog/fidelity.json` 的 `mesh_geometry_gaps` ⇒ 未登记或数字过期 ⇒ 红) | 门禁本体;已接入 `tools/check_all.sh`(总闸第 N 项) |
+| 9 | ★ **产出④(负向自证)**:半径改小 ⇒ 红 · 网格 sha256 改错 ⇒ 红 · 还原 ⇒ 绿 ⇒ **3/3 通过**(证明它真的在测这件事) | `check_mesh_props.py --selftest` |
+| 10 | ★ **顺带查实两条独立实现互相对上**:我算的**非流形边数**与网格生成器声明的 `boundary_edges` **逐件一致**(lab 384=384 · rack 272=272 · coffee 36=36 · laser 18=18)⇒ 网格的水密性声明可信 | 导出件 `boundary_edges` vs `boundary_edges_declared`(水密对照条数 109) |
+| 11 | ★ **几何质量缺口(已登记 5 件)**:lab `fan_01`/`exhaust_fan_01`(非水密 384 边,体积差 39.7%/40.5%)· `rack_01`(体积差 **94.9%** ⇒ 开放壳体 `SHELL_BASED_SURFACE_MODEL`)· coffee `machine`(非水密 36 边,4.0%)· laser `frame`(非水密 18 边)⇒ **这些件的体积/惯量不可直接当真值** | 四台 `catalog/fidelity.json` 的 `mesh_geometry_gaps`(含逐条原因) |
+| 12 | ★ **手填值 vs 网格真值:只登记、不接管** —— 门禁输出「手填 mass vs 网格体积×密度」对照;密度/材料名对不上的 ⇒ 登记「**不可判定**」⇒ **不猜、不兜底**;**差异不判红** ⇒ 采信哪个是**人的决定**(物理值一旦接管,判据结论会变 ⇒ 须经人裁决并重跑) | 门禁输出的「一致/差异/体积不可信/不可判定」四类 |
+| 13 | ★ **没做到的(诚实边界)**:本轮**物理仍然不吃几何** —— 只是把真值算出来并钉住;`bounds` 仍为 0 处 ⇒ 候选筛选仍是「全进候选」;D-5(冲击/互补接触)**不适配现有分层** ⇒ 「真几何-几何接触」是**能力缺口**,不在本轮与下一步范围 | ADR-0062「后果」段 |
+| 14 | ★ **下一步的前置决策(已查清,待拍板)**:要让 `bounds` 进空间,必须先定**世界位置的唯一真源** —— 内核的成员位置**只有 `pose.position`**(`loader.rs` 不处理 offset/parent/world)⇒ 而真实布局只在**投影侧**(visual-map 的 `parts[].offset` + placement 链 + 运行快照)⇒ ⇒ 三条候选:① 布局写回空间定义(空间变成"带布局的实例")② 装载期扩展读投影侧产物注入 ③ 内核支持 offset/parent 链。**未决 ⇒ 不擅自选** | `kernel-rs/src/loader.rs`(无 offset/parent 处理)· `catalog/visual-map.json` 的 `parts[].offset` · `motion/tree_*.json` 的 `placement.world_center_mm`(投影侧产物) |
+
+
 
 
