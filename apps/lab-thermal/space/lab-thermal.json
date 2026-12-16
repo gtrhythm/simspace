@@ -184,13 +184,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.12,
+       0.075,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.12,
+     0.075,
+     0.9
     ],
     "radius": 0.192914653
    }
@@ -293,13 +309,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.45,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.45,
+     0.4,
+     0.9
     ],
     "radius": 0.06708588
    }
@@ -435,13 +467,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.6,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.6,
+     0.4,
+     0.9
     ],
     "radius": 0.101726896
    }
@@ -534,13 +582,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.8,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.8,
+     0.4,
+     0.9
     ],
     "radius": 0.061521819
    }
@@ -633,13 +697,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.95,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.95,
+     0.4,
+     0.9
     ],
     "radius": 0.070104425
    }
@@ -829,13 +909,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.45,
+       0.1,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.45,
+     0.1,
+     0.9
     ],
     "radius": 0.081299874
    }
@@ -920,13 +1016,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_01",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.2,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.45,
+     0.3,
+     0.9
     ],
     "radius": 0.018213012
    }
@@ -1116,13 +1228,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.7,
+       0.1,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.7,
+     0.1,
+     0.9
     ],
     "radius": 0.11098733
    }
@@ -1207,13 +1335,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_02",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.2,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.7,
+     0.3,
+     0.9
     ],
     "radius": 0.018213012
    }
@@ -1403,13 +1547,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.97,
+       0.1,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.97,
+     0.1,
+     0.9
     ],
     "radius": 0.107244544
    }
@@ -1494,13 +1654,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_03",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.2,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.97,
+     0.3,
+     0.9
     ],
     "radius": 0.018213012
    }
@@ -1668,13 +1844,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.2,
+       0.4,
+       0.9
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.2,
+     0.4,
+     0.9
     ],
     "radius": 0.124722429
    }
@@ -1759,13 +1951,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "dev_04",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.15,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.2,
+     0.55,
+     0.9
     ],
     "radius": 0.018213012
    }
@@ -1891,13 +2099,29 @@
       "id": "lab-thermal.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "rack_01",
+      "frame": "base",
+      "offset": [
+       0.35,
+       0.85,
+       1.55
+      ]
+     },
+     "source": {
+      "id": "lab-thermal.scenario",
+      "version": "1.0"
+     }
     }
    },
    "bounds": {
     "center": [
-     0.0,
-     0.0,
-     0.0
+     0.35,
+     0.85,
+     1.55
     ],
     "radius": 0.024633219
    }

@@ -79,6 +79,34 @@ def _member_asset_map():
 _ASSET_MESH = _member_asset_map()
 
 
+def _member_placement_map():
+    """member_id → {parent, frame, offset} —— **挂接树真源 = `catalog/params.json` 的 `mounting` 段**。
+
+    ★ **为什么放参数真源而不是 visual-map**:visual-map 的 `parts[].offset` 是**绝对位置**
+      (相对机架),而 `placement.offset` 是**相对父件**的偏移 ⇒ 两者只在"父就是机架"时相等
+      ⇒ 实测 `sensor_0x` 在投影侧是**挂在 `dev_0x` 上**的 ⇒ 用 visual-map 会算错(4 件位置会漂)。
+    ★ **为什么必须有它**:lab 的空间定义**原先一个成员都没有 `placement`**
+      ⇒ 挂接树成了 15 个独立根 ⇒ `step_assembly` 拒绝(「挂接树必须单根」)
+      ⇒ **m5-check 的装配步骤整体失败** ⇒ `assembly-tree.step` 一直是旧产物
+      ⇒ 外部解析器门禁拿旧产物对账 ⇒ 报「装配树缺失」(实为**产物陈旧**)。
+    ★ 这份数据 2026-12-16 从**空间定义的历史版本**恢复(生成器曾把 placement 整段丢掉)。
+    """
+    try:
+        params = json.load(open(PARAMS_PATH, encoding="utf-8"))
+    except Exception:
+        return {}
+    mounting = (params.get("mounting") or {}).get("members") or {}
+    out = {}
+    for mid, v in mounting.items():
+        if isinstance(v, dict) and v.get("parent") and isinstance(v.get("offset"), (list, tuple)):
+            out[mid] = {"parent": v["parent"], "frame": v.get("frame", "base"),
+                        "offset": [float(x) for x in v["offset"]]}
+    return out
+
+
+_PLACEMENT = _member_placement_map()
+
+
 
 def conf(name: str, version: str = "1.0") -> dict:
     return {"id": name, "version": version}
@@ -118,6 +146,11 @@ def build_members(p: dict) -> list:
             if _rel:
                 out["geometry.asset_mesh"] = {"dim": None, "value": _rel, "source": SRC}
                 out["geometry.mapping"] = {"dim": None, "value": "asset-mesh", "source": SRC}
+        # ★ **挂接树**(与 telehand/laser 同构):成员相对**根(机架)**的位置
+        #   ⇒ 没有它 ⇒ 挂接树多根 ⇒ 装配步骤整体失败(见 _member_placement_map 的说明)
+        _pl = _PLACEMENT.get(mid)
+        if _pl:
+            out["geometry.placement"] = {"dim": None, "value": _pl, "source": SRC}
         vars_out = {}
         for name, (dim, value) in (variables or {}).items():
             vars_out[name] = {"dim": dim, "value": value}

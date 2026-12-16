@@ -1,189 +1,284 @@
 {
- "meta": {
-  "scenario_id": "lab.thermal-env.bench",
-  "space_id": "lab-thermal",
-  "title": "实验室热学/公用台(热预算 · 邻座互热 · 功率余量 · 排风能力 · 测温一致性)",
-  "date": "2026-11-24",
-  "depth": "0–2(整体 / 子系统 / 组件)",
-  "source_spec": "docs/design/lab-digital-twin.md §10.2",
-  "units": {
-   "length": "m",
-   "time": "s",
-   "temperature": "K",
-   "power": "W",
-   "flow": "m^3/s",
-   "pressure": "Pa"
+ "air": {
+  "duct": {
+   "air_dt": 0.01,
+   "blade_area": 0.05,
+   "cd": 1.2,
+   "channel_R": 60.0,
+   "cp": 1005.0,
+   "path_area": 0.02,
+   "path_length": 0.2,
+   "rho": 1.2
   },
-  "note": "★ 本文件是本场景的**唯一真源**:空间定义(space/lab-thermal.json)与外部算式(tools/budget.py)都从这里读;变体只写**覆盖**。"
+  "exhaust": {
+   "channel_R": 60.0,
+   "id": "exhaust_fan_01",
+   "power_draw": 25.0,
+   "rpm": 30.0
+  },
+  "fan": {
+   "id": "fan_01",
+   "k_curve": 0.01,
+   "k_fan": 0.02,
+   "power_draw": 12.0,
+   "rpm": 30.0
+  }
  },
  "bench": {
   "ambient_temp": 298.15,
   "rack": {
    "id": "rack_01",
+   "max_load_kg": 60.0,
    "size_x": 1.2,
    "size_y": 0.6,
-   "size_z": 0.9,
-   "max_load_kg": 60.0
+   "size_z": 0.9
   }
  },
  "devices": [
   {
+   "core_temp": 338.15,
    "id": "dev_01",
    "name": "可编程直流电源",
-   "role": "power_supply",
-   "power_draw": 120.0,
-   "core_temp": 338.15,
-   "sensor_bias": 0.2,
    "pos_x": 0.15,
+   "power_draw": 120.0,
+   "role": "power_supply",
+   "sensor_bias": 0.2,
    "size_x": 0.12,
    "size_y": 0.1,
    "size_z": 0.06
   },
   {
+   "core_temp": 348.15,
    "id": "dev_02",
    "name": "温控加热板(带载物台)",
-   "role": "heater_board",
-   "power_draw": 180.0,
-   "core_temp": 348.15,
-   "sensor_bias": -0.15,
    "pos_x": 0.3,
+   "power_draw": 180.0,
+   "role": "heater_board",
+   "sensor_bias": -0.15,
    "size_x": 0.15,
    "size_y": 0.15,
    "size_z": 0.08
   },
   {
+   "core_temp": 328.15,
    "id": "dev_03",
    "name": "数据采集主机",
-   "role": "daq",
-   "power_draw": 250.0,
-   "core_temp": 328.15,
-   "sensor_bias": 0.05,
    "pos_x": 0.45,
+   "power_draw": 250.0,
+   "role": "daq",
+   "sensor_bias": 0.05,
    "size_x": 0.16,
    "size_y": 0.12,
    "size_z": 0.09
   },
   {
+   "core_temp": 343.15,
    "id": "dev_04",
    "name": "小型真空泵",
-   "role": "pump",
-   "power_draw": 320.0,
-   "core_temp": 343.15,
-   "sensor_bias": 0.1,
    "pos_x": 0.6,
+   "power_draw": 320.0,
+   "role": "pump",
+   "sensor_bias": 0.1,
    "size_x": 0.14,
    "size_y": 0.14,
    "size_z": 0.16
   }
  ],
- "sources": {
-  "heater": {
-   "id": "heater_01",
-   "name": "恒温加热块(校准源)",
-   "power_draw": 150.0,
-   "heat_power": 150.0,
-   "serves": "dev_01"
-  },
-  "chiller": {
-   "id": "chiller_01",
-   "name": "半导体冷源",
-   "power_draw": 220.0,
-   "cool_power": 200.0,
-   "serves": "dev_04"
+ "exhaust": {
+  "dt_allow": 5.0
+ },
+ "meta": {
+  "date": "2026-11-24",
+  "depth": "0–2(整体 / 子系统 / 组件)",
+  "note": "★ 本文件是本场景的**唯一真源**:空间定义(space/lab-thermal.json)与外部算式(tools/budget.py)都从这里读;变体只写**覆盖**。",
+  "scenario_id": "lab.thermal-env.bench",
+  "source_spec": "docs/design/lab-digital-twin.md §10.2",
+  "space_id": "lab-thermal",
+  "title": "实验室热学/公用台(热预算 · 邻座互热 · 功率余量 · 排风能力 · 测温一致性)",
+  "units": {
+   "flow": "m^3/s",
+   "length": "m",
+   "power": "W",
+   "pressure": "Pa",
+   "temperature": "K",
+   "time": "s"
   }
  },
- "air": {
-  "fan": {
-   "id": "fan_01",
-   "rpm": 30.0,
-   "power_draw": 12.0,
-   "k_curve": 0.01,
-   "k_fan": 0.02
-  },
-  "exhaust": {
-   "id": "exhaust_fan_01",
-   "rpm": 30.0,
-   "power_draw": 25.0,
-   "channel_R": 60.0
-  },
-  "duct": {
-   "channel_R": 60.0,
-   "path_area": 0.02,
-   "path_length": 0.2,
-   "air_dt": 0.01,
-   "rho": 1.2,
-   "cp": 1005.0,
-   "cd": 1.2,
-   "blade_area": 0.05
+ "mounting": {
+  "_note": "★ **挂接树**(谁装在谁上面 + 相对父的偏移,米)。2026-12-16 从空间定义的历史版本恢复(生成器 build_space.py 曾把 placement 整段丢掉 ⇒ 挂接树变成 15 个独立根 ⇒ 装配步骤整体失败)。真源 = 空间定义里的 attrs.geometry.placement ⇒ 投影(mesh-export)与装配(step_assembly)都读它。",
+  "members": {
+   "camera": {
+    "frame": "base",
+    "offset": [
+     0.35,
+     0.85,
+     1.55
+    ],
+    "parent": "rack_01"
+   },
+   "chiller_01": {
+    "frame": "base",
+    "offset": [
+     0.95,
+     0.4,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "dev_01": {
+    "frame": "base",
+    "offset": [
+     0.45,
+     0.1,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "dev_02": {
+    "frame": "base",
+    "offset": [
+     0.7,
+     0.1,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "dev_03": {
+    "frame": "base",
+    "offset": [
+     0.97,
+     0.1,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "dev_04": {
+    "frame": "base",
+    "offset": [
+     0.2,
+     0.4,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "exhaust_fan_01": {
+    "frame": "base",
+    "offset": [
+     0.6,
+     0.4,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "fan_01": {
+    "frame": "base",
+    "offset": [
+     0.45,
+     0.4,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "heater_01": {
+    "frame": "base",
+    "offset": [
+     0.8,
+     0.4,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "power_01": {
+    "frame": "base",
+    "offset": [
+     0.12,
+     0.075,
+     0.9
+    ],
+    "parent": "rack_01"
+   },
+   "sensor_01": {
+    "frame": "base",
+    "offset": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "parent": "dev_01"
+   },
+   "sensor_02": {
+    "frame": "base",
+    "offset": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "parent": "dev_02"
+   },
+   "sensor_03": {
+    "frame": "base",
+    "offset": [
+     0.0,
+     0.2,
+     0.0
+    ],
+    "parent": "dev_03"
+   },
+   "sensor_04": {
+    "frame": "base",
+    "offset": [
+     0.0,
+     0.15,
+     0.0
+    ],
+    "parent": "dev_04"
+   }
   }
  },
  "neighbors": {
   "coupling": 0.35,
   "pitch": 0.15
  },
- "sensors": {
-  "tolerance": 0.5
- },
  "power": {
   "capacity": 2000.0,
   "diversity": 0.8
  },
- "exhaust": {
-  "dt_allow": 5.0
- },
- "run": {
-  "steps": 10,
-  "macro_dt": 0.1,
-  "substeps_per_step": 10,
-  "substep_dt": 0.01,
-  "total_time_s": 1.0
- },
- "targets": {
-  "local_temp_rise_max_K": 1.0,
-  "cross_heat_max_W": 8.0,
-  "power_headroom_min_W": 0.0,
-  "exhaust_margin_min_m3s": 0.0,
-  "sensor_deviation_max_K": 0.5,
-  "blade_load_max_N": 20.0
- },
  "provenance": {
-  "note": "证据级:A = 有据可查(标准/手册/库规格抄录) · B = 合理估计(工程常识/同类设备) · C = 占位(量级对,但值没依据) · 待 = 待实测/待询价。★ 本场景**没有真实房间的实测数据** ⇒ 除 A 级外全部待实测。",
-  "bench.ambient_temp": {
-   "level": "B",
-   "source": "室内 25 °C 的常见工作点(设计惯例)· 待实测(房间温湿度记录仪)",
-   "todo": "接一路温湿度记录仪,取 1 h 均值"
+  "air.duct.air_dt": {
+   "level": "A",
+   "source": "★ **库口径抄录**:conformance/fixtures.md §7.3(air_dt = 0.01 s 的平流子步)"
   },
-  "bench.rack.size_*": {
-   "level": "B",
-   "source": "1200×600×900 mm 的标准实验台规格 · 待实测",
-   "todo": "量台面尺寸与走线空间"
+  "air.duct.blade_area": {
+   "level": "A",
+   "source": "★ **库口径抄录**:conformance/fixtures.md §7.4(受风面积 0.05 m²)"
   },
-  "devices.*.power_draw": {
-   "level": "B",
-   "source": "按同类设备的铭牌功率估(电源 120 W / 加热板 180 W / 采集主机 250 W / 真空泵 320 W)· 待实测",
-   "todo": "钳形表或插座计量器实测各设备工作功率"
+  "air.duct.cd": {
+   "level": "A",
+   "source": "★ **库口径抄录**:conformance/fixtures.md §7.4(叶片阻力系数 1.2)"
   },
-  "devices.*.core_temp": {
-   "level": "B",
-   "source": "按器件额定工作温度估(65/75/55/70 °C)· 待实测",
-   "todo": "贴装热电偶,记录满载稳态温度"
+  "air.duct.channel_R": {
+   "level": "A",
+   "source": "★ **库口径抄录**:conformance/fixtures.md §7.6(60 Pa·s/m³ ⇒ 1800 rpm 是风扇曲线与风道阻力的联立平衡点)"
   },
-  "devices.*.sensor_bias": {
-   "level": "C",
-   "source": "探头偏置的量级占位(±0.05…0.2 K)· 待实测",
-   "todo": "探头与参考温度计并置比对,取偏置与重复性"
+  "air.duct.cp": {
+   "level": "A",
+   "source": "★ **库口径抄录**:conformance/fixtures.md §7.3(1005 J/(kg·K))"
   },
-  "sources.heater.heat_power": {
+  "air.duct.path_area": {
    "level": "B",
-   "source": "加热块的额定发热功率 ≈ 其电功率 · 待实测"
+   "source": "0.02 m²(约 150×130 mm 的风道截面)· 待实测"
   },
-  "sources.chiller.cool_power": {
+  "air.duct.path_length": {
    "level": "B",
-   "source": "半导体冷源的制冷量(COP≈1.1 的量级)· 待实测"
+   "source": "0.2 m(风扇到被测面的距离)· 待实测"
   },
-  "air.fan.rpm": {
+  "air.duct.rho": {
+   "level": "A",
+   "source": "★ **库口径抄录**:conformance/fixtures.md §7.3(1.2 kg/m³,常压 25 °C)"
+  },
+  "air.exhaust.channel_R": {
    "level": "B",
-   "source": "1800 rpm(30 1/s)的小风机 · 待实测(铭牌)"
+   "source": "排风管路阻力按循环风道的同一量级取 · 待实测(风量罩实测)"
   },
   "air.fan.k_curve": {
    "level": "A",
@@ -195,41 +290,38 @@
    "source": "★ **库常量抄录**:conformance/fixtures.md §7.1(`conf.fan_curve` 的 k_fan = 0.02 Pa·s² per (1/s)²)",
    "todo": "同上"
   },
-  "air.duct.channel_R": {
-   "level": "A",
-   "source": "★ **库口径抄录**:conformance/fixtures.md §7.6(60 Pa·s/m³ ⇒ 1800 rpm 是风扇曲线与风道阻力的联立平衡点)"
-  },
-  "air.exhaust.channel_R": {
+  "air.fan.rpm": {
    "level": "B",
-   "source": "排风管路阻力按循环风道的同一量级取 · 待实测(风量罩实测)"
+   "source": "1800 rpm(30 1/s)的小风机 · 待实测(铭牌)"
   },
-  "air.duct.path_area": {
+  "bench.ambient_temp": {
    "level": "B",
-   "source": "0.02 m²(约 150×130 mm 的风道截面)· 待实测"
+   "source": "室内 25 °C 的常见工作点(设计惯例)· 待实测(房间温湿度记录仪)",
+   "todo": "接一路温湿度记录仪,取 1 h 均值"
   },
-  "air.duct.path_length": {
+  "bench.rack.size_*": {
    "level": "B",
-   "source": "0.2 m(风扇到被测面的距离)· 待实测"
+   "source": "1200×600×900 mm 的标准实验台规格 · 待实测",
+   "todo": "量台面尺寸与走线空间"
   },
-  "air.duct.air_dt": {
-   "level": "A",
-   "source": "★ **库口径抄录**:conformance/fixtures.md §7.3(air_dt = 0.01 s 的平流子步)"
+  "devices.*.core_temp": {
+   "level": "B",
+   "source": "按器件额定工作温度估(65/75/55/70 °C)· 待实测",
+   "todo": "贴装热电偶,记录满载稳态温度"
   },
-  "air.duct.rho": {
-   "level": "A",
-   "source": "★ **库口径抄录**:conformance/fixtures.md §7.3(1.2 kg/m³,常压 25 °C)"
+  "devices.*.power_draw": {
+   "level": "B",
+   "source": "按同类设备的铭牌功率估(电源 120 W / 加热板 180 W / 采集主机 250 W / 真空泵 320 W)· 待实测",
+   "todo": "钳形表或插座计量器实测各设备工作功率"
   },
-  "air.duct.cp": {
-   "level": "A",
-   "source": "★ **库口径抄录**:conformance/fixtures.md §7.3(1005 J/(kg·K))"
+  "devices.*.sensor_bias": {
+   "level": "C",
+   "source": "探头偏置的量级占位(±0.05…0.2 K)· 待实测",
+   "todo": "探头与参考温度计并置比对,取偏置与重复性"
   },
-  "air.duct.cd": {
-   "level": "A",
-   "source": "★ **库口径抄录**:conformance/fixtures.md §7.4(叶片阻力系数 1.2)"
-  },
-  "air.duct.blade_area": {
-   "level": "A",
-   "source": "★ **库口径抄录**:conformance/fixtures.md §7.4(受风面积 0.05 m²)"
+  "exhaust.dt_allow": {
+   "level": "C",
+   "source": "排风允许温升 5 K(占位)· 待实测(排风口进出风温度)"
   },
   "neighbors.coupling": {
    "level": "C",
@@ -240,10 +332,7 @@
    "level": "B",
    "source": "设备节距 150 mm · 待实测(台面排布)"
   },
-  "sensors.tolerance": {
-   "level": "B",
-   "source": "两支探头读数之差的允许值 0.5 K(与常见热电偶精度同级)· 待实测"
-  },
+  "note": "证据级:A = 有据可查(标准/手册/库规格抄录) · B = 合理估计(工程常识/同类设备) · C = 占位(量级对,但值没依据) · 待 = 待实测/待询价。★ 本场景**没有真实房间的实测数据** ⇒ 除 A 级外全部待实测。",
   "power.capacity": {
    "level": "C",
    "source": "台面回路 2000 W(约 10 A/220 V 的实验室回路)· **占位** · 待实测(配电箱回路标牌)",
@@ -253,14 +342,56 @@
    "level": "C",
    "source": "同时系数 0.8(占位)· 待实测(实测 24 h 功率曲线取同时率)"
   },
-  "exhaust.dt_allow": {
-   "level": "C",
-   "source": "排风允许温升 5 K(占位)· 待实测(排风口进出风温度)"
+  "sensors.tolerance": {
+   "level": "B",
+   "source": "两支探头读数之差的允许值 0.5 K(与常见热电偶精度同级)· 待实测"
+  },
+  "sources.chiller.cool_power": {
+   "level": "B",
+   "source": "半导体冷源的制冷量(COP≈1.1 的量级)· 待实测"
+  },
+  "sources.heater.heat_power": {
+   "level": "B",
+   "source": "加热块的额定发热功率 ≈ 其电功率 · 待实测"
   },
   "targets.*": {
    "level": "C",
    "source": "★ 判据阈值全部是**设计目标占位**:1.0 K 局地温升 / 8 W 互热 / 0 W 功率余量 / 0 m³/s 排风裕度 / 0.5 K 探头一致性 / 20 N 叶片受力 · 待与实验室 SOP 对齐",
    "todo": "每条阈值都要有出处(谁定的、依据什么)"
   }
+ },
+ "run": {
+  "macro_dt": 0.1,
+  "steps": 10,
+  "substep_dt": 0.01,
+  "substeps_per_step": 10,
+  "total_time_s": 1.0
+ },
+ "sensors": {
+  "tolerance": 0.5
+ },
+ "sources": {
+  "chiller": {
+   "cool_power": 200.0,
+   "id": "chiller_01",
+   "name": "半导体冷源",
+   "power_draw": 220.0,
+   "serves": "dev_04"
+  },
+  "heater": {
+   "heat_power": 150.0,
+   "id": "heater_01",
+   "name": "恒温加热块(校准源)",
+   "power_draw": 150.0,
+   "serves": "dev_01"
+  }
+ },
+ "targets": {
+  "blade_load_max_N": 20.0,
+  "cross_heat_max_W": 8.0,
+  "exhaust_margin_min_m3s": 0.0,
+  "local_temp_rise_max_K": 1.0,
+  "power_headroom_min_W": 0.0,
+  "sensor_deviation_max_K": 0.5
  }
 }
