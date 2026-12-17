@@ -2300,6 +2300,17 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             reads: Some(&["wear_normal_force", "slip_velocity", "hardness", "wear_coefficient", "adhesion_coefficient", "density", "wear_contact_area", "removed_volume", "transferred_mass"]),
             writes: Some(&["removed_volume", "transferred_mass", "debris_volume", "wear_depth"]),
             spec: "docs/design/model-library/segmented-abstraction.md §4 A 族" },
+        // ---- 塑性本构(ADR-0064 §4 B 族:3 现象 · 3 个案例)---------------------
+        //
+        // ★ `mat.constitutive@1.0`:1D 刚塑性 + 线性各向同性硬化(T2 逐帧积分)
+        //   ⇒ 框架的弹性**只有线性**(mech.spring)⇒ 一切「被压出痕」的物理都表达不了。
+        //   ★ **无逐字权威出处**(教科书模型)⇒ `authority = null`。
+        LibraryEntry { id: "mat.constitutive", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "塑性本构(1D 刚塑性+线性各向同性硬化,T2 逐帧积分):σ_trial=E(ε−εp);|σ|>σy ⇒ Δεp=(|σ_trial|−σy)/H·dt ⇒ 残余塑性应变+累积塑性应变;状态量自读自写(路径依赖)",
+            scope: "pair",
+            reads: Some(&["total_strain", "elastic_modulus", "yield_stress", "hardening_modulus", "plastic_strain", "accumulated_plastic_strain"]),
+            writes: Some(&["plastic_strain", "accumulated_plastic_strain", "elastic_strain", "stress"]),
+            spec: "docs/design/model-library/mat-constitutive.md" },
         // ---- 行为库 `cs-v1`(咖啡机开关执行器;2026-12-12)----------------------
         //
         // 契约:`apps/coffee-switch-actuator/MODEL.md` §3(行为语义)· §4(判据)· §8(口径差异登记)。
@@ -2400,6 +2411,7 @@ pub fn make_registry() -> Registry {
         ("le.hertz_contact", "1.0", ext::SIMSPACE_CALL_CONTACT, crate::le_v1::simspace_fx_le_hertz_contact),
         ("gas.lumped_flow", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::gas_lumped::simspace_fx_gas_lumped_flow),
         ("mat.removal", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::mat_removal::simspace_fx_mat_removal),
+        ("mat.constitutive", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::mat_constitutive::simspace_fx_mat_constitutive),
         ("heat.from_power", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::heat_from_power::simspace_fx_heat_from_power),
         ("gear.contact_pressure_ok", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::models::gear_mesh::simspace_fx_gear_contact_pressure_ok),
         ("gear.mesh_ok", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::models::gear_mesh::simspace_fx_gear_mesh_ok),

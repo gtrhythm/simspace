@@ -39,6 +39,9 @@
    ]
   },
   {
+   "covered_phenomena": [
+    "plastic_scratch"
+   ],
    "criteria": [
     "应力 ≤ 屈服(不压溃)",
     "卸载后残余变形 ≤ 允许",
@@ -46,11 +49,7 @@
    ],
    "grain": "L2",
    "id": "mat.constitutive",
-   "phenomena": [
-    "hysteresis",
-    "plastic_scratch",
-    "tearing"
-   ],
+   "phenomena": [],
    "priority": "P0",
    "reads": [
     "normal_force",
@@ -60,10 +59,10 @@
     "plastic_modulus"
    ],
    "spec": "docs/design/model-library/segmented-abstraction.md §4 B 族",
-   "status": "已登记规格",
+   "status": "已实现",
    "tier": "T2",
    "type": "model",
-   "why": "框架只有线弹性 ⇒ 一切『被压出痕』的物理都表达不了",
+   "why": "★ **已实现**(2026-12-17):`kernel-rs/src/models/mat_constitutive.rs` · 1D 刚塑性+线性各向同性硬化(T2)⇒ 实例 pencil-scratch 的残余塑性应变/应力与独立手算**逐位一致**(1e-4 / 1e7 Pa)⇒ 覆盖 1 条现象;**剩余**:多轴塑性(本条目只 1D 标量)· 黏弹(另立 `mat.viscoelastic`)",
    "writes": [
     "plastic_strain",
     "contact_force",
@@ -608,6 +607,35 @@
    "writes": [
     "applied_force",
     "control_error"
+   ]
+  },
+  {
+   "criteria": [
+    "滞回环面积在预算内",
+    "残余变形 ≤ 允许"
+   ],
+   "grain": "L2",
+   "id": "mat.viscoelastic",
+   "phenomena": [
+    "hysteresis"
+   ],
+   "priority": "P2",
+   "reads": [
+    "total_strain",
+    "elastic_modulus",
+    "viscous_coef",
+    "relaxation_time",
+    "visco_strain"
+   ],
+   "spec": "docs/design/model-library/mat-constitutive.md §7",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "★ 海绵的滞回需要**内部变量 + 指数积分**(标准线性固体)⇒ 与塑性分开立条(一个条目一个物理)",
+   "writes": [
+    "visco_strain",
+    "stress",
+    "hysteresis_energy"
    ]
   }
  ],

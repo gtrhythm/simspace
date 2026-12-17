@@ -3,62 +3,62 @@
   "members": [
     {
       "axis_unit_world": [
-        0.0,
-        -0.076696,
-        0.997054
+        0.568075,
+        -0.063119,
+        0.820553
       ],
       "explode_mm": 24.0,
       "member": "axis_x",
       "parent": "frame",
       "world_center_exploded_mm": [
-        160.0,
-        138.159284,
-        283.929308
+        353.633799,
+        138.485133,
+        279.693265
       ],
       "world_center_mm": [
-        160.0,
+        340.0,
         140.0,
         260.0
       ]
     },
     {
       "axis_unit_world": [
-        -0.391244,
-        0.335352,
-        0.857011
+        -0.278323,
+        0.742194,
+        0.609659
       ],
       "explode_mm": 24.0,
       "member": "axis_y",
       "parent": "frame",
       "world_center_exploded_mm": [
-        45.610145,
-        258.048448,
-        250.568255
+        48.320254,
+        457.812656,
+        244.631824
       ],
       "world_center_mm": [
         55.0,
-        250.0,
+        440.0,
         230.0
       ]
     },
     {
       "axis_unit_world": [
-        -0.813733,
+        -0.808236,
         0.0,
-        0.581238
+        0.588858
       ],
       "explode_mm": 24.0,
       "member": "axis_z",
       "parent": "frame",
       "world_center_exploded_mm": [
-        0.470397,
+        0.602324,
         160.0,
-        113.949717
+        116.132592
       ],
       "world_center_mm": [
         20.0,
         160.0,
-        100.0
+        102.0
       ]
     },
     {
@@ -113,12 +113,12 @@
       "world_center_exploded_mm": [
         186.380566,
         160.0,
-        254.49624
+        256.49624
       ],
       "world_center_mm": [
         160.0,
         160.0,
-        230.0
+        232.0
       ]
     },
     {
@@ -233,12 +233,12 @@
       "world_center_exploded_mm": [
         43.169623,
         345.356986,
-        285.356986
+        287.356986
       ],
       "world_center_mm": [
         40.0,
         320.0,
-        260.0
+        262.0
       ]
     }
   ],
@@ -255,11 +255,11 @@
       },
       {
         "path": "../../artifacts/laser-engraver/csg-tree.json",
-        "sha256": "6b725a51d0c02030015ab4e37af5c1a5829fc3a0d95ff4dfd979dbed3cbbac22"
+        "sha256": "74f19dd8f777bc987eb0341b1f59f5a750b22f03382ecbc051b678a40d5f810e"
       },
       {
         "path": "../../artifacts/laser-engraver/assembly.step",
-        "sha256": "8aaf48cb3d33388b27967ac0adbb29f41a90768b75b86b5741d76967c8bad977"
+        "sha256": "d5e5c8da468885c851443be353a9c82676dd1771eeaf4e4dc48288f7d013ba39"
       }
     ],
     "packer": {

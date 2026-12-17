@@ -735,3 +735,15 @@
 | 3 | ★ 由此**新增两个缺口并落规格**:`mech.ballistic`(自由抛体)· `human.control`(人手控制压力/手感)⇒ ⇒ 缺口登记 21 → **23 条** | `models/physics-gaps.json` · 文档 §4.5 |
 | 4 | ★ **门禁规则**:partial 必须有 note(缺哪一环)且 `covered_by` 非空;partial 的 `gap` 仍指向缺的那一环(⇒ 缺口对账不丢信息)⇒ 门禁红过两次都是真问题(第一次「partial 丢了缺哪一环」· 第二次「partial 没计入缺口集合」) | `check_physics_coverage.py` |
 | 5 | ★ **覆盖度现状(2026-12-17)**:50 条现象 = **19 完全覆盖 + 4 部分覆盖 + 23 需新条目 + 4 需新机制** ⇒ 完全覆盖率 38% | `check_physics_coverage.py` 输出 |
+
+### §3at · 2026-12-17:**B 族第一条落地**(`mat.constitutive@1.0`)与「流过头」的物理边界
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **新条目 `mat.constitutive@1.0` 落地**:1D 刚塑性 + 线性各向同性硬化(σ_trial=E(ε−εp);|σ|>σy ⇒ Δεp=(|σ_trial|−σy)/H·dt)⇒ 状态量 `plastic_strain`/`accumulated_plastic_strain` **自读自写**(路径依赖)⇒ T2 逐帧积分 | 实现 `kernel-rs/src/models/mat_constitutive.rs` · 登记三处 + 目录 |
+| 2 | ★ **与独立手算逐位一致**:残余塑性应变 **1.000e-04**(平衡点 εp = ε − σy/E)· 应力 **1.000e+07 Pa**(= σy)⇒ 实例 `pencil-scratch` 两条判据全成立 | 实例 `pencil-scratch` |
+| 3 | ★ **实现时补的物理边界「流过头」**:恒定夹持下塑性流动是**无界的**(蠕变)⇒ 不钳制则 εp 超过总应变 ε ⇒ 应力反号 ⇒ 数值荒谬 ⇒ ⇒ **钳制 εp ≤ ε**(材料压到零应变就不能再流)⇒ ★ 这条边界**不在规格里**⇒ 是实现时想到的 ⇒ 已补进文档 | `mat_constitutive.rs` · `mat-constitutive.md` §6 |
+| 4 | ★ **物理自洽的解释**:恒定夹持下塑性流动一直进行到「**应力降到屈服值**」为止(硬化与蠕变平衡)⇒ ⇒ 这条不是数值凑的,是本构自己的平衡点 | 手算平衡点与实测一致 |
+| 5 | ★ **黏弹另立条目**:海绵的**滞回**只靠塑性表达不了(需内部变量 + 指数积分)⇒ 新登记 `mat.viscoelastic` ⇒ ⇒ **一个条目一个物理** | `models/physics-gaps.json` · `mat-constitutive.md` §7 |
+| 6 | ★ **覆盖度**:20 完全 + 5 部分 + 21 新条目 + 4 新机制(50 条现象)⇒ 完全覆盖 **40%** | `check_physics_coverage.py` |
+| 7 | ★ **纪律(本轮新学)**:**总闸运行期间不得改动仓库内容** ⇒ 我在 run60 运行中改了 docs ⇒ p3-check 内的 selfcheck 段撞上不一致 ⇒ **假红** ⇒ ⇒ 总闸与改动必须串行 | 实测(run60 的 p3-check 假红) |

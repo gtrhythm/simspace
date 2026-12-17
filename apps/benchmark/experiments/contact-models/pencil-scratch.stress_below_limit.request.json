@@ -1,0 +1,378 @@
+{
+ "contacts": [],
+ "definition": {
+  "attributes": [
+   {
+    "dim": null,
+    "name": "total_strain",
+    "owner": {
+     "id": "tip_paper",
+     "pair": [
+      "pencil_tip",
+      "paper_sheet"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0011
+   },
+   {
+    "dim": "Pa",
+    "name": "elastic_modulus",
+    "owner": {
+     "id": "tip_paper",
+     "pair": [
+      "pencil_tip",
+      "paper_sheet"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 10000000000.0
+   },
+   {
+    "dim": "Pa",
+    "name": "yield_stress",
+    "owner": {
+     "id": "tip_paper",
+     "pair": [
+      "pencil_tip",
+      "paper_sheet"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 10000000.0
+   },
+   {
+    "dim": "Pa",
+    "name": "hardening_modulus",
+    "owner": {
+     "id": "tip_paper",
+     "pair": [
+      "pencil_tip",
+      "paper_sheet"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 10000000000.0
+   }
+  ],
+  "criteria": [
+   {
+    "agg": "last",
+    "id": "stress_below_limit",
+    "impl": {
+     "id": "le.abs_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "Pa",
+      "value": 30000000.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "stress"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "residual_strain_within_limit",
+    "impl": {
+     "id": "le.abs_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 0.01
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "plastic_strain"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   }
+  ],
+  "functions": [
+   {
+    "failure_policy": "abort",
+    "id": "constitutive",
+    "impl": {
+     "id": "mat.constitutive",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "total_strain"
+     },
+     {
+      "mode": "pair",
+      "name": "elastic_modulus"
+     },
+     {
+      "mode": "pair",
+      "name": "yield_stress"
+     },
+     {
+      "mode": "pair",
+      "name": "hardening_modulus"
+     },
+     {
+      "mode": "pair",
+      "name": "plastic_strain"
+     },
+     {
+      "mode": "pair",
+      "name": "accumulated_plastic_strain"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "plastic_strain"
+     },
+     {
+      "mode": "pair",
+      "name": "accumulated_plastic_strain"
+     },
+     {
+      "mode": "pair",
+      "name": "elastic_strain"
+     },
+     {
+      "mode": "pair",
+      "name": "stress"
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "attrs": {
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "graphite_lead"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "bolt"
+     },
+     "stiffness": {
+      "dim": "N/m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 100000.0
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.001
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "writing",
+     "tip"
+    ],
+    "id": "pencil_tip",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "accumulated_plastic_strain": {
+      "dim": null,
+      "owner": {
+       "id": "tip_paper",
+       "pair": [
+        "pencil_tip",
+        "paper_sheet"
+       ]
+      },
+      "value": 0.0
+     },
+     "elastic_strain": {
+      "dim": null,
+      "owner": {
+       "id": "tip_paper",
+       "pair": [
+        "pencil_tip",
+        "paper_sheet"
+       ]
+      },
+      "value": 0.0
+     },
+     "plastic_strain": {
+      "dim": null,
+      "owner": {
+       "id": "tip_paper",
+       "pair": [
+        "pencil_tip",
+        "paper_sheet"
+       ]
+      },
+      "value": 0.0
+     },
+     "stress": {
+      "dim": "Pa",
+      "owner": {
+       "id": "tip_paper",
+       "pair": [
+        "pencil_tip",
+        "paper_sheet"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "paper"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "plate"
+     },
+     "stiffness": {
+      "dim": "N/m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 10000.0
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.05
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "writing",
+     "paper"
+    ],
+    "id": "paper_sheet",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {}
+   }
+  ],
+  "settings": {
+   "budget": {
+    "max_steps": 6000,
+    "max_substeps": 100000
+   },
+   "env_assumptions": [
+    {
+     "id": "inertial"
+    }
+   ],
+   "frame": {
+    "name": "pencil_scratch_demo",
+    "units": {
+     "length": "m",
+     "time": "s"
+    }
+   },
+   "parallel": {
+    "units": 1
+   },
+   "read_ledger": {
+    "max_entries": 32
+   },
+   "record_policy": {
+    "block_size": 16,
+    "mode": "full"
+   },
+   "seed": 20261217,
+   "step_requests": [
+    {
+     "from": 0.0,
+     "max_step": 0.01,
+     "reason": "塑性是时间积分 ⇒ 需要 60 s 的恒定夹持工况",
+     "to": 60.0
+    }
+   ]
+  }
+ },
+ "judge": {
+  "criterion": "stress_below_limit",
+  "targets": "all_pairs"
+ },
+ "params": {},
+ "probes": [
+  "ledger"
+ ],
+ "space_id": "pencil_scratch_demo",
+ "steps": 6000
+}

@@ -450,6 +450,86 @@ wear_space = {
     },
 }
 
+
+# ---------------------------------------------------------------- ④ 铅笔划痕(mat.constitutive 的实例)
+# ★ 口径:总应变是**常量**(恒定夹持)⇒ 塑性流动是**蠕变式**的 ⇒ 压痕随时间加深 ⇒
+#   「流过头」由本构里的钳制兜住(εp ≤ ε)⇒ 材料压到零应变就不能再流。
+PT, PS = "pencil_tip", "paper_sheet"
+PPOWN = pair_owner(PT, PS, "tip_paper")
+E_LEAD = 1.0e10      # 铅/石墨的弹性模量量级 Pa
+SY_LEAD = 1.0e7      # 铅的屈服强度量级 Pa
+H_LEAD = 1.0e10      # 硬化模量(取 E 的量级 ⇒ 硬化很快)
+STRAIN = 1.1e-3      # 总应变 0.11%(压入 0.1 mm / 笔尖 ~1 mm)
+
+tip_vars = {}
+for n, d, v in [("plastic_strain", None, 0.0), ("accumulated_plastic_strain", None, 0.0),
+                 ("elastic_strain", None, 0.0), ("stress", "Pa", 0.0)]:
+    tip_vars[n] = var(n, d, v, PPOWN)
+pencil = {
+    "id": PT,
+    "pose": {"position": [0.0, 0.0, 0.0]},
+    "env_accept": ["inertial"],
+    "groups": ["writing", "tip"],
+    "bounds": {"center": [0.0, 0.0, 0.0], "radius": 0.001},
+    "vars": tip_vars,
+    "attrs": {
+        "part_role": {"dim": None, "value": "bolt", "source": src()},
+        "material": {"dim": None, "value": "graphite_lead", "source": src()},
+        "stiffness": {"dim": "N/m", "value": 1.0e5, "source": src()},
+    },
+}
+paper = {
+    "id": PS,
+    "pose": {"position": [0.0, 0.0, 0.0]},
+    "env_accept": ["inertial"],
+    "groups": ["writing", "paper"],
+    "bounds": {"center": [0.0, 0.0, 0.0], "radius": 0.05},
+    "vars": {},
+    "attrs": {
+        "part_role": {"dim": None, "value": "plate", "source": src()},
+        "material": {"dim": None, "value": "paper", "source": src()},
+        "stiffness": {"dim": "N/m", "value": 1.0e4, "source": src()},
+    },
+}
+constitutive_space = {
+    "attributes": [
+        attr("total_strain", None, STRAIN, PPOWN),
+        attr("elastic_modulus", "Pa", E_LEAD, PPOWN),
+        attr("yield_stress", "Pa", SY_LEAD, PPOWN),
+        attr("hardening_modulus", "Pa", H_LEAD, PPOWN),
+    ],
+    "criteria": [
+        {"id": "stress_below_limit", "impl": {"id": "le.abs_criterion", "version": "1.0"},
+         "reads": qlist([("stress", "pair")]), "window": {"kind": "final"}, "agg": "last",
+         "params": {"threshold": {"value": 3.0e7, "dim": "Pa"}}},
+        {"id": "residual_strain_within_limit", "impl": {"id": "le.abs_criterion", "version": "1.0"},
+         "reads": qlist([("plastic_strain", "pair")]), "window": {"kind": "final"}, "agg": "last",
+         "params": {"threshold": {"value": 1.0e-2, "dim": None}}},
+    ],
+    "functions": [
+        {"id": "constitutive", "impl": {"id": "mat.constitutive", "version": "1.0"},
+         "scope": {"kind": "pair", "predicate": {"op": "always"}},
+         "reads": qlist([("total_strain", "pair"), ("elastic_modulus", "pair"),
+                         ("yield_stress", "pair"), ("hardening_modulus", "pair"),
+                         ("plastic_strain", "pair"), ("accumulated_plastic_strain", "pair")]),
+         "writes": qlist([("plastic_strain", "pair"), ("accumulated_plastic_strain", "pair"),
+                          ("elastic_strain", "pair"), ("stress", "pair")]),
+         "time_scope": "always", "failure_policy": "abort"},
+    ],
+    "members": [pencil, paper],
+    "settings": {
+        "budget": {"max_steps": 6000, "max_substeps": 100000},
+        "env_assumptions": [{"id": "inertial"}],
+        "frame": {"name": "pencil_scratch_demo", "units": {"length": "m", "time": "s"}},
+        "parallel": {"units": 1},
+        "read_ledger": {"max_entries": 32},
+        "record_policy": {"mode": "full", "block_size": 16},
+        "seed": 20261217,
+        "step_requests": [{"from": 0.0, "to": 60.0, "max_step": 0.01,
+                           "reason": "塑性是时间积分 ⇒ 需要 60 s 的恒定夹持工况"}],
+    },
+}
+
 def main():
     for name, space, judge in [
         ("bolt-nut.space.json", bolt_space, {"criterion": "thread_seat_within_tolerance",
@@ -458,6 +538,8 @@ def main():
                                              "targets": "all_pairs"}),
         ("wear-pair.space.json", wear_space, {"criterion": "wear_depth_below_limit",
                                               "targets": "all_pairs"}),
+        ("pencil-scratch.space.json", constitutive_space, {"criterion": "stress_below_limit",
+                                                          "targets": "all_pairs"}),
     ]:
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             json.dump(space, fh, ensure_ascii=False, indent=1, sort_keys=True)

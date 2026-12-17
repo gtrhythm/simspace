@@ -2480,6 +2480,42 @@
     "debris_volume",
     "wear_depth"
    ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "elastic",
+   "id": "mat.constitutive",
+   "kind": "function",
+   "reads": [
+    "total_strain",
+    "elastic_modulus",
+    "yield_stress",
+    "hardening_modulus",
+    "plastic_strain",
+    "accumulated_plastic_strain"
+   ],
+   "scope": "pair",
+   "spec": "docs/design/model-library/mat-constitutive.md",
+   "summary": "塑性本构(1D 刚塑性+线性各向同性硬化,T2 逐帧积分):σ_trial=E(ε−εp);|σ|>σy ⇒ Δεp=(|σ_trial|−σy)/H·dt ⇒ 残余塑性应变+累积塑性应变;状态量自读自写(路径依赖)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "plasticity",
+    "constitutive",
+    "hardening",
+    "residual"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "Pa",
+   "version": "1.0",
+   "writes": [
+    "plastic_strain",
+    "accumulated_plastic_strain",
+    "elastic_strain",
+    "stress"
+   ]
   }
  ],
  "gaps": [

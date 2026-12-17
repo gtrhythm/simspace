@@ -84,8 +84,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.constitutive",
+     "covered_by": [
+      "mat.constitutive"
+     ],
+     "gap": "model:mat.viscoelastic",
      "grain": "L2",
      "id": "hysteresis",
      "inputs": [
@@ -94,10 +96,11 @@
      ],
      "layer": null,
      "name": "滞回(加载/卸载路径依赖)",
-     "note": "★ 路径依赖 ⇒ 需要**状态**(塑性应变)⇒ 线弹性弹簧表达不了",
+     "note": "★ **部分覆盖**:`mat.constitutive` 给了**塑性**这一半(残余变形)⇒ 但海绵的**滞回**(加载-卸载路径依赖)需要**黏弹**(内部变量+指数积分)⇒ 缺的那一环 = `mat.viscoelastic`",
      "outputs": [
       "contact_force"
      ],
+     "partial": true,
      "state": [
       "plastic_strain"
      ],
@@ -749,8 +752,10 @@
      "tier": "T1"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.constitutive",
+     "covered_by": [
+      "mat.constitutive"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "plastic_scratch",
      "inputs": [
@@ -760,7 +765,7 @@
      ],
      "layer": null,
      "name": "塑性划痕(铅芯压出沟槽)",
-     "note": "★ 框架**只有线弹性** ⇒ 塑性完全缺",
+     "note": "★ 已由 `mat.constitutive@1.0` 覆盖(1D 刚塑性+线性硬化)⇒ 实例 pencil-scratch 的残余塑性应变与应力与**独立手算逐位一致**(1e-4 / 1e7 Pa)⇒ 仍缺:**多轴**塑性(本条目只 1D 标量)",
      "outputs": [
       "groove_depth"
      ],
