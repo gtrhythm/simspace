@@ -317,12 +317,147 @@ sponge_space = {
 }
 
 
+
+# ---------------------------------------------------------------- ③ 磨损副(mat.removal 的实例)
+# 场景:钢滑块在铝缸体里往复滑动 ⇒ Archard 磨损 + 粘附转移(材料从缸体转移到滑块)
+SL_A, SL_B = "slider_a", "slider_b"
+SPOWN = pair_owner(SL_A, SL_B, "slider_pair")
+# 工况:200 N 法向力 · 0.5 m/s 滑移 · 60 s 往复 ⇒ 软材料磨损率取 k=1e-4(磨粒介入工况)
+WEAR_K = 1.0e-4
+HARDNESS = 3.0e8      # 退火铝 6061-T6 硬度量级 Pa
+ADHESION = 0.3       # 30% 被粘走(转移到对面)
+DENSITY = 7850.0      # 钢(被转移走的材料按钢的密度算质量)
+WEAR_AREA = 1.0e-4    # 接触面积 100 cm²
+SLIP_V = 0.5          # 滑移速度 m/s
+WEAR_FORCE = 200.0    # 工作接触压力 N(工况给定)
+
+slider_vars = {"seat_shift": var("seat_shift", "m", 0.0)}
+for n, d, v in [("gap", "m", 0.0), ("preload_force", "N", 0.0), ("contact_state", None, 0),
+                 ("contact_area", "m^2", 0.0), ("normal_force", "N", 0.0),
+                 ("friction_coeff", None, 0.0), ("slip", "m", 0.0),
+                 ("removed_volume", "m^3", 0.0), ("transferred_mass", "kg", 0.0),
+                 ("debris_volume", "m^3", 0.0), ("wear_depth", "m", 0.0)]:
+    slider_vars[n] = var(n, d, v, SPOWN)
+
+slider_a = {
+    "id": SL_A,
+    "pose": {"position": [0.0, 0.0, 0.0]},
+    "env_accept": ["inertial"],
+    "groups": ["wear", "slider"],
+    "bounds": {"center": [0.0, 0.0, 0.0], "radius": 0.03},
+    "vars": slider_vars,
+    "attrs": {
+        "stiffness": {"dim": "N/m", "value": 1.0e8, "source": src()},
+        "part_role": {"dim": None, "value": "bolt", "source": src()},
+        "material": {"dim": None, "value": "steel_1050", "source": src()},
+    },
+}
+slider_b = {
+    "id": SL_B,
+    "pose": {"position": [0.0, 0.0, 0.0]},
+    "env_accept": ["inertial"],
+    "groups": ["wear", "bore"],
+    "bounds": {"center": [0.0, 0.0, 0.0], "radius": 0.04},
+    # ★ 两个成员都声明 `seat_shift`(与参考实现一致:asm.seat_shift 是 member 作用域,
+    #   而 asm.preload 读 member 级的 seat_shift ⇒ 缺的成员会报「量不属于…」)
+    "vars": {"seat_shift": var("seat_shift", "m", 0.0)},
+    "attrs": {
+        "stiffness": {"dim": "N/m", "value": 5.0e7, "source": src()},
+        # ★ 角色名用库约定的「被夹持件」角色(asm.* 写死 plate)⇒ 见 README「库级限制①」
+        "part_role": {"dim": None, "value": "plate", "source": src()},
+        "material": {"dim": None, "value": "aluminum_6061_t6", "source": src()},
+    },
+}
+wear_attrs = [
+    attr("nominal_gap", "m", 0.0, SPOWN),
+    attr("tolerance", "m", 1.0e-5, SPOWN),
+    attr("contact_limit", "m", 1.0e-4, SPOWN),
+    attr("target_friction", None, 0.15, SPOWN),
+    attr("material", None, "steel_1050_on_aluminum", SPOWN),
+    # ---- mat.removal 的输入 ----
+    attr("hardness", "Pa", HARDNESS, SPOWN),
+    attr("wear_coefficient", None, WEAR_K, SPOWN),
+    attr("adhesion_coefficient", None, ADHESION, SPOWN),
+    attr("density", "kg/m^3", DENSITY, SPOWN),
+    attr("wear_contact_area", "m^2", WEAR_AREA, SPOWN),
+    # ★ 用**独立命名**的接触压力输入,不接装配链的 `normal_force` —— 后者是「就位力」口径
+    #   (面贴合的初始接触力,与「工作接触压力」**不是一回事** ⇒ 混用会把量级算错两个数量级)
+    attr("wear_normal_force", "N", WEAR_FORCE, SPOWN),
+    attr("slip_velocity", "m/s", SLIP_V, SPOWN),
+]
+wear_functions = [
+    {"id": "seat_shift", "impl": {"id": "asm.seat_shift", "version": "1.0"},
+     "scope": {"kind": "member", "predicate": {"op": "always"}},
+     "reads": qlist([("stiffness", "member")]),
+     "writes": qlist([("seat_shift", "member")]),
+     "time_scope": "always", "failure_policy": "abort"},
+    {"id": "preload", "impl": {"id": "asm.preload", "version": "1.0"},
+     "scope": {"kind": "pair", "predicate": {"op": "always"}},
+     "reads": qlist([("nominal_gap", "pair"), ("stiffness", "member"),
+                     ("seat_shift", "member"), ("part_role", "member")]),
+     "writes": qlist([("gap", "pair"), ("preload_force", "pair")]),
+     "time_scope": "always",
+     "step_req": {"from": 0.0, "to": 1.0, "max_step": 0.01, "reason": "预紧需要更细的子步"},
+     "failure_policy": "abort"},
+    {"id": "contact_eval", "impl": {"id": "asm.contact_eval", "version": "1.0"},
+     "scope": {"kind": "pair", "predicate": {"op": "always"}},
+     "reads": qlist([("gap", "pair"), ("preload_force", "pair"), ("contact_limit", "pair")]),
+     "writes": qlist([("contact_state", "pair"), ("contact_area", "pair"), ("normal_force", "pair")]),
+     "time_scope": "always", "failure_policy": "abort"},
+    {"id": "friction", "impl": {"id": "asm.friction", "version": "1.0"},
+     "scope": {"kind": "pair", "predicate": {"op": "always"}},
+     "reads": qlist([("contact_state", "pair"), ("target_friction", "pair"), ("slip", "pair")]),
+     "writes": qlist([("friction_coeff", "pair"), ("slip", "pair")]),
+     "time_scope": "always", "failure_policy": "abort"},
+    {"id": "removal", "impl": {"id": "mat.removal", "version": "1.0"},
+     "scope": {"kind": "pair", "predicate": {"op": "always"}},
+     "reads": qlist([("wear_normal_force", "pair"), ("slip_velocity", "pair"), ("hardness", "pair"),
+                     ("wear_coefficient", "pair"), ("adhesion_coefficient", "pair"),
+                     ("density", "pair"), ("wear_contact_area", "pair"), ("removed_volume", "pair"),
+                     ("transferred_mass", "pair")]),
+     "writes": qlist([("removed_volume", "pair"), ("transferred_mass", "pair"),
+                      ("debris_volume", "pair"), ("wear_depth", "pair")]),
+     "time_scope": "always", "failure_policy": "abort"},
+]
+wear_criteria = [
+    {"id": "wear_depth_below_limit", "impl": {"id": "le.abs_criterion", "version": "1.0"},
+     "reads": qlist([("wear_depth", "pair")]), "window": {"kind": "final"}, "agg": "last",
+     "params": {"threshold": {"value": 5.0e-5, "dim": "m"}}},
+    {"id": "removed_volume_in_budget", "impl": {"id": "mech.range_criterion", "version": "1.0"},
+     "reads": qlist([("removed_volume", "pair")]), "window": {"kind": "final"}, "agg": "last",
+     "params": {"min": {"value": 0.0, "dim": "m^3"}, "max": {"value": 5.0e-9, "dim": "m^3"}}},
+    {"id": "transferred_mass_in_budget", "impl": {"id": "mech.range_criterion", "version": "1.0"},
+     "reads": qlist([("transferred_mass", "pair")]), "window": {"kind": "final"}, "agg": "last",
+     "params": {"min": {"value": 0.0, "dim": "kg"}, "max": {"value": 5.0e-5, "dim": "kg"}}},
+]
+wear_space = {
+    "attributes": wear_attrs,
+    "criteria": wear_criteria,
+    "functions": wear_functions,
+    "members": [slider_a, slider_b],
+    "settings": {
+        "budget": {"max_steps": 6000, "max_substeps": 100000},
+        "contact": {"impl": {"id": "asm.contact", "version": "1.0"},
+                    "reads": qlist([("gap", "pair"), ("contact_limit", "pair")])},
+        "env_assumptions": [{"id": "inertial"}],
+        "frame": {"name": "wear_pair_demo", "units": {"length": "m", "time": "s"}},
+        "parallel": {"units": 1},
+        "read_ledger": {"max_entries": 32},
+        "record_policy": {"mode": "full", "block_size": 16},
+        "seed": 20261217,
+        "step_requests": [{"from": 0.0, "to": 60.0, "max_step": 0.01,
+                           "reason": "磨损是时间积分 ⇒ 需要 60 s 的往复工况"}],
+    },
+}
+
 def main():
     for name, space, judge in [
         ("bolt-nut.space.json", bolt_space, {"criterion": "thread_seat_within_tolerance",
                                              "targets": "all_pairs"}),
         ("sponge.space.json", sponge_space, {"criterion": "pad_contact_force_in_range",
                                              "targets": "all_pairs"}),
+        ("wear-pair.space.json", wear_space, {"criterion": "wear_depth_below_limit",
+                                              "targets": "all_pairs"}),
     ]:
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
             json.dump(space, fh, ensure_ascii=False, indent=1, sort_keys=True)
@@ -331,10 +466,19 @@ def main():
         # ★ **每条判据一个 request**:内核的 judge 一次只判一条判据 ⇒ 要让每条判据都留下
         #   独立信封,就得逐条判(与 laser 的做法一致)。
         for c in space["criteria"]:
+            # ★ 步数由 `step_requests` 推导(时间跨度 ÷ max_step)⇒ **磨损是时间积分**,
+            #   步数不够 ⇒ 累计量不够(实测踩过:写死 10 步 ⇒ 60 s 工况只积了 10 步的量)
+            total_s = 0.0
+            for sr in space["settings"].get("step_requests") or []:
+                span = float(sr.get("to", 0.0)) - float(sr.get("from", 0.0))
+                total_s = max(total_s, span)
+            max_step = min([float(sr.get("max_step", 0.01))
+                             for sr in (space["settings"].get("step_requests") or [{"max_step": 0.01}])])
+            n_steps = max(1, int(round(total_s / max_step))) if total_s > 0 else 10
             req = {
                 "space_id": space["settings"]["frame"]["name"],
                 "definition": space,
-                "steps": 10,
+                "steps": n_steps,
                 "params": {},
                 "contacts": [],
                 "judge": {"criterion": c["id"], "targets": "all_pairs"},

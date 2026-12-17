@@ -2046,7 +2046,7 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "asm.contact_eval", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "成员对级:接触判定(间隙 ≤ 接触容差 ⇒ 接触/接触面积/法向力)",
             scope: "pair", reads: Some(&["gap", "preload_force", "contact_limit"]),
-            writes: Some(&["contact_state", "contact_area", "normal_force"]), spec: "§1.3" },
+            writes: Some(&["contact_state", "wear_contact_area", "normal_force"]), spec: "§1.3" },
         LibraryEntry { id: "asm.friction", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "成员对级:摩擦系数(接触时取目标摩擦)+ 滑移累积",
             scope: "pair", reads: Some(&["contact_state", "target_friction", "slip"]),
@@ -2289,6 +2289,17 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             summary: "0-D 集总气路(T2 逐帧积分):可压缩薄板孔口流量 + 质量守恒(见 docs/design/model-library/fluids.md)",
             scope: "pair", reads: Some(&["p_supply", "v_tank", "v_line", "temp", "a_in", "a_out", "cd_in", "cd_out", "gamma", "r_spec", "p_ref", "t_ref", "q_demand"]),
             writes: Some(&["v_gas", "m_line", "p_tank", "m_gas", "p_line", "p_tank_lag", "p_line_lag"]), spec: "docs/design/model-library/fluids.md" },
+        // ---- 材料去除族(ADR-0064 §4 A 族:8 现象 · 5 个案例)-------------------
+        //
+        // ★ `mat.removal@1.0`:Archard 磨损律 + 粘附转移 + 碎屑(T2 逐帧积分)
+        //   ⇒ 激光切屑/橡皮磨削/铅笔石墨转移/胎面磨损/海绵磨损 共用一个条目。
+        //   ★ **无逐字权威出处**(经典工程模型)⇒ `authority = null`。
+        LibraryEntry { id: "mat.removal", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "材料去除+转移+碎屑(Archard 磨损律,T2 逐帧积分):ΔV=k·F·v·dt/H ⇒ 转移(粘附)/碎屑/磨损深度;状态量 removed_volume 自读自写(累计);不改几何(几何演化属机制缺口)",
+            scope: "pair",
+            reads: Some(&["wear_normal_force", "slip_velocity", "hardness", "wear_coefficient", "adhesion_coefficient", "density", "wear_contact_area", "removed_volume", "transferred_mass"]),
+            writes: Some(&["removed_volume", "transferred_mass", "debris_volume", "wear_depth"]),
+            spec: "docs/design/model-library/segmented-abstraction.md §4 A 族" },
         // ---- 行为库 `cs-v1`(咖啡机开关执行器;2026-12-12)----------------------
         //
         // 契约:`apps/coffee-switch-actuator/MODEL.md` §3(行为语义)· §4(判据)· §8(口径差异登记)。
@@ -2388,6 +2399,7 @@ pub fn make_registry() -> Registry {
         // ★ **L3 接触扩展**(settings.contact 的挂载点)
         ("le.hertz_contact", "1.0", ext::SIMSPACE_CALL_CONTACT, crate::le_v1::simspace_fx_le_hertz_contact),
         ("gas.lumped_flow", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::gas_lumped::simspace_fx_gas_lumped_flow),
+        ("mat.removal", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::mat_removal::simspace_fx_mat_removal),
         ("heat.from_power", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::heat_from_power::simspace_fx_heat_from_power),
         ("gear.contact_pressure_ok", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::models::gear_mesh::simspace_fx_gear_contact_pressure_ok),
         ("gear.mesh_ok", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::models::gear_mesh::simspace_fx_gear_mesh_ok),

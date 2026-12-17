@@ -24,3 +24,7 @@ pub mod declared_law;
 pub mod heat_from_power;
 
 pub mod gas_lumped;
+
+/// **材料去除 + 转移 + 碎屑**(`mat.removal@1.0`)—— ADR-0064 八案例反推出的
+/// 「A 材料去除+转移」族(8 现象 · 5 个案例)· Archard 磨损律(T2 逐帧积分)。
+pub mod mat_removal;

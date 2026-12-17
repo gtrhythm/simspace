@@ -23,6 +23,7 @@ import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 CASES = os.path.join(ROOT, "models", "physics-cases.json")
+COVERAGE = os.path.join(ROOT, "models", "physics-coverage.json")
 GAPS = os.path.join(ROOT, "models", "physics-gaps.json")
 CATALOG = os.path.join(ROOT, "models", "catalog.json")
 SPEC_DOCS = [
@@ -52,7 +53,8 @@ def main():
     cases = load(CASES, "现象清单")
     gaps = load(GAPS, "缺口登记")
     catalog = load(CATALOG, "模型库目录")
-    if not (cases and gaps and catalog):
+    cover = load(COVERAGE, "覆盖台账")
+    if not (cases and gaps and catalog and cover):
         return 1
 
     items = catalog.get("models") or []
@@ -74,7 +76,29 @@ def main():
             with open(p, encoding="utf-8") as fh:
                 doc_text += fh.read()
 
-    print("== 物理覆盖度对账(八案例 ⇄ 模型库 ⇄ 缺口登记)==")
+    print("== 物理覆盖度对账(八案例需求侧 ⇄ 覆盖台账 ⇄ 模型库 ⇄ 缺口登记)==")
+    # ⓪ **需求侧与覆盖台账必须一致** ⇒ 否则「重生成需求侧」会静默抹掉已实现的覆盖状态
+    #   (2026-12-17 实测踩过:改完 physics-cases.json 又跑生成脚本 ⇒ 覆盖数被抹回 14)
+    cov_map = cover.get("phenomena") or {}
+    case_map = {}
+    for case in cases.get("cases", []):
+        for ph in case.get("phenomena", []):
+            case_map[ph.get("id")] = ph
+    for pid, entry in sorted(cov_map.items()):
+        ph = case_map.get(pid)
+        if ph is None:
+            print("  [FAIL] 覆盖台账里有现象 %r,但现象清单里**没有** ⇒ 两边不一致" % pid)
+            bad += 1
+            continue
+        if ph.get("gap") != entry.get("gap"):
+            print("  [FAIL] 现象 %r 的覆盖状态:清单=%r 台账=%r ⇒ 两边不一致"
+                  " (重生成需求侧不会改台账 ⇒ 现状以**台账**为准)"
+                  % (pid, ph.get("gap"), entry.get("gap")))
+            bad += 1
+        if list(ph.get("covered_by") or []) != list(entry.get("covered_by") or []):
+            print("  [FAIL] 现象 %r 的 covered_by:清单=%s 台账=%s ⇒ 两边不一致"
+                  % (pid, ph.get("covered_by"), entry.get("covered_by")))
+            bad += 1
     bad = 0
     used_gaps = set()
     n_phen = 0

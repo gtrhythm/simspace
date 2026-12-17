@@ -1,0 +1,253 @@
+{
+ "note": "★ **覆盖台账**(现状侧)—— 每条现象当前是「已覆盖 / 需新条目 / 需新机制」。★ 与 `models/physics-cases.json`(需求侧)分开 ⇒ 需求侧可随时重生成,不抹掉这里的进度。",
+ "phenomena": {
+  "abrasive_removal": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "abrasive_wear": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "ball_deformation": {
+   "covered_by": [],
+   "gap": "model:flex.body"
+  },
+  "ballistic": {
+   "covered_by": [
+    "le.gcode_motion"
+   ],
+   "gap": "covered"
+  },
+  "beam_material": {
+   "covered_by": [
+    "le.laser_cut",
+    "law.material_energy"
+   ],
+   "gap": "covered"
+  },
+  "bounce_sound": {
+   "covered_by": [],
+   "gap": "mechanism:acoustics"
+  },
+  "buoyancy": {
+   "covered_by": [],
+   "gap": "model:hyd.buoyancy"
+  },
+  "capillary_absorption": {
+   "covered_by": [],
+   "gap": "model:mat.sorption"
+  },
+  "contact_patch": {
+   "covered_by": [],
+   "gap": "model:contact.area_elastic"
+  },
+  "cut_quality": {
+   "covered_by": [
+    "le.laser_cut"
+   ],
+   "gap": "covered"
+  },
+  "damping": {
+   "covered_by": [],
+   "gap": "model:flex.body"
+  },
+  "debris": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "evaporation": {
+   "covered_by": [],
+   "gap": "model:mass.sorption"
+  },
+  "extraction": {
+   "covered_by": [
+    "conf.air_flow",
+    "conf.channel",
+    "conf.fan_curve"
+   ],
+   "gap": "covered"
+  },
+  "force_feedback": {
+   "covered_by": [
+    "mech.finger_pad"
+   ],
+   "gap": "covered"
+  },
+  "fragmentation": {
+   "covered_by": [],
+   "gap": "model:multiphase.surface"
+  },
+  "friction": {
+   "covered_by": [
+    "asm.friction"
+   ],
+   "gap": "covered"
+  },
+  "heat_buildup": {
+   "covered_by": [
+    "heat.from_power"
+   ],
+   "gap": "covered"
+  },
+  "hull_bending": {
+   "covered_by": [
+    "mech.spring"
+   ],
+   "gap": "model:struct.bending"
+  },
+  "hydrodynamic_drag": {
+   "covered_by": [],
+   "gap": "model:hyd.drag"
+  },
+  "hysteresis": {
+   "covered_by": [],
+   "gap": "model:mat.constitutive"
+  },
+  "impact": {
+   "covered_by": [],
+   "gap": "mechanism:impact-solver"
+  },
+  "lateral_force": {
+   "covered_by": [],
+   "gap": "model:tire.mechanics"
+  },
+  "material_removal": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "material_transfer": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "motion_accuracy": {
+   "covered_by": [
+    "le.axis_closed_loop"
+   ],
+   "gap": "covered"
+  },
+  "plastic_scratch": {
+   "covered_by": [],
+   "gap": "model:mat.constitutive"
+  },
+  "pressure_control": {
+   "covered_by": [
+    "mech.finger_pad"
+   ],
+   "gap": "covered"
+  },
+  "propulsion": {
+   "covered_by": [
+    "mech.motor"
+   ],
+   "gap": "model:hyd.propulsion"
+  },
+  "pure_rolling_vs_slip": {
+   "covered_by": [
+    "asm.friction"
+   ],
+   "gap": "covered"
+  },
+  "roll_pitch": {
+   "covered_by": [],
+   "gap": "model:hyd.hydrodynamics"
+  },
+  "rolling_after": {
+   "covered_by": [
+    "asm.friction",
+    "mech.revolute"
+   ],
+   "gap": "covered"
+  },
+  "rolling_resistance": {
+   "covered_by": [],
+   "gap": "model:tire.rolling"
+  },
+  "saturation": {
+   "covered_by": [],
+   "gap": "model:mat.sorption"
+  },
+  "self_aligning": {
+   "covered_by": [],
+   "gap": "model:tire.mechanics"
+  },
+  "softening": {
+   "covered_by": [],
+   "gap": "model:mat.sorption"
+  },
+  "sound": {
+   "covered_by": [],
+   "gap": "mechanism:acoustics"
+  },
+  "spreading": {
+   "covered_by": [],
+   "gap": "model:multiphase.surface"
+  },
+  "steady_speed": {
+   "covered_by": [],
+   "gap": "model:hyd.drag"
+  },
+  "surface_tension": {
+   "covered_by": [],
+   "gap": "model:multiphase.surface"
+  },
+  "swelling": {
+   "covered_by": [],
+   "gap": "mechanism:geometry-evolution"
+  },
+  "tearing": {
+   "covered_by": [],
+   "gap": "model:mat.constitutive"
+  },
+  "thermal_zone": {
+   "covered_by": [
+    "le.laser_heat"
+   ],
+   "gap": "covered"
+  },
+  "transfer": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "tread_wear": {
+   "covered_by": [
+    "mat.removal"
+   ],
+   "gap": "covered",
+   "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
+  },
+  "vertical_stiffness": {
+   "covered_by": [
+    "mech.spring"
+   ],
+   "gap": "covered"
+  },
+  "wave_motion": {
+   "covered_by": [],
+   "gap": "model:hyd.waves"
+  },
+  "wetting": {
+   "covered_by": [],
+   "gap": "model:multiphase.surface"
+  }
+ },
+ "schema": "simspace-physics-coverage/1.0"
+}

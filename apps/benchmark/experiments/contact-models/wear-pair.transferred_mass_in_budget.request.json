@@ -1,0 +1,809 @@
+{
+ "contacts": [],
+ "definition": {
+  "attributes": [
+   {
+    "dim": "m",
+    "name": "nominal_gap",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0
+   },
+   {
+    "dim": "m",
+    "name": "tolerance",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 1e-05
+   },
+   {
+    "dim": "m",
+    "name": "contact_limit",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0001
+   },
+   {
+    "dim": null,
+    "name": "target_friction",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.15
+   },
+   {
+    "dim": null,
+    "name": "material",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": "steel_1050_on_aluminum"
+   },
+   {
+    "dim": "Pa",
+    "name": "hardness",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 300000000.0
+   },
+   {
+    "dim": null,
+    "name": "wear_coefficient",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0001
+   },
+   {
+    "dim": null,
+    "name": "adhesion_coefficient",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.3
+   },
+   {
+    "dim": "kg/m^3",
+    "name": "density",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 7850.0
+   },
+   {
+    "dim": "m^2",
+    "name": "wear_contact_area",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0001
+   },
+   {
+    "dim": "N",
+    "name": "wear_normal_force",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 200.0
+   },
+   {
+    "dim": "m/s",
+    "name": "slip_velocity",
+    "owner": {
+     "id": "slider_pair",
+     "pair": [
+      "slider_a",
+      "slider_b"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.5
+   }
+  ],
+  "criteria": [
+   {
+    "agg": "last",
+    "id": "wear_depth_below_limit",
+    "impl": {
+     "id": "le.abs_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "m",
+      "value": 5e-05
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "wear_depth"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "removed_volume_in_budget",
+    "impl": {
+     "id": "mech.range_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "max": {
+      "dim": "m^3",
+      "value": 5e-09
+     },
+     "min": {
+      "dim": "m^3",
+      "value": 0.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "removed_volume"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "transferred_mass_in_budget",
+    "impl": {
+     "id": "mech.range_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "max": {
+      "dim": "kg",
+      "value": 5e-05
+     },
+     "min": {
+      "dim": "kg",
+      "value": 0.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "transferred_mass"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   }
+  ],
+  "functions": [
+   {
+    "failure_policy": "abort",
+    "id": "seat_shift",
+    "impl": {
+     "id": "asm.seat_shift",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "member",
+      "name": "stiffness"
+     }
+    ],
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "member",
+      "name": "seat_shift"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "preload",
+    "impl": {
+     "id": "asm.preload",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "nominal_gap"
+     },
+     {
+      "mode": "member",
+      "name": "stiffness"
+     },
+     {
+      "mode": "member",
+      "name": "seat_shift"
+     },
+     {
+      "mode": "member",
+      "name": "part_role"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "step_req": {
+     "from": 0.0,
+     "max_step": 0.01,
+     "reason": "预紧需要更细的子步",
+     "to": 1.0
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     },
+     {
+      "mode": "pair",
+      "name": "preload_force"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "contact_eval",
+    "impl": {
+     "id": "asm.contact_eval",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     },
+     {
+      "mode": "pair",
+      "name": "preload_force"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_limit"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "contact_state"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_area"
+     },
+     {
+      "mode": "pair",
+      "name": "normal_force"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "friction",
+    "impl": {
+     "id": "asm.friction",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "contact_state"
+     },
+     {
+      "mode": "pair",
+      "name": "target_friction"
+     },
+     {
+      "mode": "pair",
+      "name": "slip"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "friction_coeff"
+     },
+     {
+      "mode": "pair",
+      "name": "slip"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "removal",
+    "impl": {
+     "id": "mat.removal",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "wear_normal_force"
+     },
+     {
+      "mode": "pair",
+      "name": "slip_velocity"
+     },
+     {
+      "mode": "pair",
+      "name": "hardness"
+     },
+     {
+      "mode": "pair",
+      "name": "wear_coefficient"
+     },
+     {
+      "mode": "pair",
+      "name": "adhesion_coefficient"
+     },
+     {
+      "mode": "pair",
+      "name": "density"
+     },
+     {
+      "mode": "pair",
+      "name": "wear_contact_area"
+     },
+     {
+      "mode": "pair",
+      "name": "removed_volume"
+     },
+     {
+      "mode": "pair",
+      "name": "transferred_mass"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "removed_volume"
+     },
+     {
+      "mode": "pair",
+      "name": "transferred_mass"
+     },
+     {
+      "mode": "pair",
+      "name": "debris_volume"
+     },
+     {
+      "mode": "pair",
+      "name": "wear_depth"
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "attrs": {
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "steel_1050"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "bolt"
+     },
+     "stiffness": {
+      "dim": "N/m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 100000000.0
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.03
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "wear",
+     "slider"
+    ],
+    "id": "slider_a",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "contact_area": {
+      "dim": "m^2",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "contact_state": {
+      "dim": null,
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0
+     },
+     "debris_volume": {
+      "dim": "m^3",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "friction_coeff": {
+      "dim": null,
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "normal_force": {
+      "dim": "N",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "preload_force": {
+      "dim": "N",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "removed_volume": {
+      "dim": "m^3",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "slip": {
+      "dim": "m",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "transferred_mass": {
+      "dim": "kg",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     },
+     "wear_depth": {
+      "dim": "m",
+      "owner": {
+       "id": "slider_pair",
+       "pair": [
+        "slider_a",
+        "slider_b"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "aluminum_6061_t6"
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "plate"
+     },
+     "stiffness": {
+      "dim": "N/m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 50000000.0
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.04
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "wear",
+     "bore"
+    ],
+    "id": "slider_b",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     }
+    }
+   }
+  ],
+  "settings": {
+   "budget": {
+    "max_steps": 6000,
+    "max_substeps": 100000
+   },
+   "contact": {
+    "impl": {
+     "id": "asm.contact",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_limit"
+     }
+    ]
+   },
+   "env_assumptions": [
+    {
+     "id": "inertial"
+    }
+   ],
+   "frame": {
+    "name": "wear_pair_demo",
+    "units": {
+     "length": "m",
+     "time": "s"
+    }
+   },
+   "parallel": {
+    "units": 1
+   },
+   "read_ledger": {
+    "max_entries": 32
+   },
+   "record_policy": {
+    "block_size": 16,
+    "mode": "full"
+   },
+   "seed": 20261217,
+   "step_requests": [
+    {
+     "from": 0.0,
+     "max_step": 0.01,
+     "reason": "磨损是时间积分 ⇒ 需要 60 s 的往复工况",
+     "to": 60.0
+    }
+   ]
+  }
+ },
+ "judge": {
+  "criterion": "transferred_mass_in_budget",
+  "targets": "all_pairs"
+ },
+ "params": {},
+ "probes": [
+  "ledger"
+ ],
+ "space_id": "wear_pair_demo",
+ "steps": 6000
+}

@@ -27,6 +27,14 @@ OUT = os.path.join(ROOT, "models", "physics-cases.json")
 
 def P(pid, name, state, inputs, outputs, grain, tier, covered_by, gap, note,
        layer=None):
+    """一条现象。
+
+    ★ **注意**:参数 `covered_by` / `gap` 只是**生成时的初值** ⇒
+      **真源在 `models/physics-coverage.json`**(覆盖台账)⇒
+      本脚本只产出**稳定的需求侧**(现象/状态/输入/输出/粒度/档),
+      **不产出「现状」** ⇒ 否则每次重生成都会把已实现的覆盖状态抹掉
+      (2026-12-17 实测踩过:改完 JSON 又跑生成脚本 ⇒ 覆盖数被抹回 14)。
+    """
     return {"id": pid, "name": name, "state": state, "inputs": inputs,
             "outputs": outputs, "grain": grain, "tier": tier,
             "covered_by": covered_by, "gap": gap, "note": note, "layer": layer}
@@ -284,8 +292,10 @@ CASES = [
 def main():
     data = {
         "schema": "simspace-physics-cases/1.0",
-        "note": ("★ 八案例物理现象清单(机器读底账)⇒ 覆盖度机检 tools/validate/check_physics_coverage.py "
-                 "逐条对账「已覆盖 / 需新条目 / 需新机制」⇒ 缺口不许悄悄变大。"
+        "note": ("★ 八案例物理现象清单(机器读底账 · **需求侧**)⇒ 覆盖度机检 "
+                 "tools/validate/check_physics_coverage.py 逐条对账「已覆盖 / 需新条目 / 需新机制」"
+                 "⇒ 缺口不许悄悄变大。★ **现状侧在 models/physics-coverage.json**(覆盖台账)⇒ "
+                 "两者分开 ⇒ 重生成需求侧不会抹掉已实现的覆盖状态。"
                  "★ grain = 几何粒度(L0–L3);tier = 计算档(T1–T3);layer = 分段抽象层(状态/本构/过程/判据)。"),
         "grain_legend": {"L0": "机构级(什么都不建)", "L1": "尺寸级(齿轮=圆柱)",
                           "L2": "几何级(真齿廓/真外形)", "L3": "接触级(接触力学结果)"},
@@ -293,6 +303,19 @@ def main():
                          "T3": "需外部求解器(框架只登记 + 显式拒绝)"},
         "cases": CASES,
     }
+    # 覆盖状态从**覆盖台账**并入(台账是现状侧的真源;没有台账就留初值)
+    cov_path = os.path.join(ROOT, "models", "physics-coverage.json")
+    cov = {}
+    if os.path.exists(cov_path):
+        with open(cov_path, encoding="utf-8") as fh:
+            raw = json.load(fh)
+        cov = raw.get("phenomena") or {}
+    for case in CASES:
+        for ph in case["phenomena"]:
+            entry = cov.get(ph["id"])
+            if entry:
+                ph["gap"] = entry.get("gap", ph["gap"])
+                ph["covered_by"] = entry.get("covered_by", ph["covered_by"])
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1, sort_keys=True)

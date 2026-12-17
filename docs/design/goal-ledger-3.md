@@ -711,3 +711,17 @@
 | 9 | ★ **负向自证 3/3**:① 假覆盖(covered_by 指向不存在的条目)⇒ 红 ② 漏登记(缺口没在登记里)⇒ 红 ③ 还原 ⇒ 绿 | 实测 |
 | 10 | ★ **两个实例的自我审查**:★4(动态须有状态量)与 ★5(改几何要显式)是共同短板 ⇒ 两者**都指向**「几何/材料静态演化」⇒ ⇒ 与八案例的 **G 族独立互证**(一个从实例来、一个从案例来)⇒ 可信度更高 | `segmented-abstraction.md` §5 |
 | 11 | ★ **诚实边界**:50 条现象的拆解是**工程判断**(非穷举);`covered` 的判定以「库里有条目且读/写集能接上」为准,**不保证该条目在此语境下物理正确**(框架不核验物理正确性,仍由外部承担) | ADR-0064「后果」段 |
+
+### §3ar · 2026-12-17:**A 族第一条落地**(`mat.removal@1.0`)与「需求侧/现状侧分离」
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **新条目 `mat.removal@1.0` 落地**:Archard ΔV=k·F·v·dt/H ⇒ 去除 + 粘附转移 + 碎屑 + 磨损深度;状态量 `removed_volume`/`transferred_mass` **自读自写**(累积)⇒ T2 逐帧积分;dt 由 `view.step()` 给 ⇒ **不改扩展 ABI** | 实现 `kernel-rs/src/models/mat_removal.rs` · 登记 `fixtures.rs`(清单+注册表) · `models/catalog.json` |
+| 2 | ★ **覆盖度 14 → 22(28% → 44%)**:这一条吃掉 **7 条现象、横跨 5 个案例** ⇒ ⇒ **「族」的预测被实证**(ADR-0064 §4 A 族是最广的一族) | `models/physics-coverage.json` · `check_physics_coverage.py` |
+| 3 | ★ **三个量与独立手算逐位一致**:removed_volume 2.000e-09 m³(=k·F·v·T/H)· wear_depth 2.000e-05 m(=V/A)· transferred_mass 4.710e-06 kg(=0.3×7850×V) | 实例 `wear-pair` · 判据 3/3 成立 |
+| 4 | ★ **三个坑(都已修并留痕)**:① **输入必须独立命名**(`wear_normal_force`)—— 接装配链的 `normal_force` 是「**就位力**」口径 ⇒ 混用让磨损量差 **6 个数量级**(0.1 N vs 200 N)② `transferred_mass` 必须**累积**(第一版只写本步值 ⇒ 与累计去除体积对不上 ⇒ 手算差 6000 倍)③ **步数必须按工况推导**(写死 `steps=10` ⇒ 60 s 工况只积了 1/600 的量 ⇒ 实测值正好是 1/600) | `mat-removal.md` §3 |
+| 5 | ★ **我自己的一个失误(全局替换误伤)**:为避开量名耦合,我用**全文件字符串替换**把 `"contact_area"` 改成 `"wear_contact_area"` ⇒ ⇒ **连 `asm.contact_eval` 的实现也改了** ⇒ 报 `UNDECLARED_WRITE` ⇒ 精确还原那一处 ⇒ ⇒ **教训:改接口名要定位到函数块,不能全文件替换** | `kernel-rs/src/fixtures.rs`(contact_eval 写槽名) |
+| 6 | ★ **机制事实(查实)**:内核的**函数执行顺序 = 空间定义里 `functions` 数组的书写顺序**(loader 是 `functions.push(...)` **不排序**;`runtime.rs:117` 那个按 id 排序的 `function_order` 只用于**准备作用域**的遍历,不代表调用顺序)⇒ ⇒ **书写顺序是隐式契约**(想控制执行顺序就得按依赖顺序写)⇒ 我曾据 `runtime.rs:117` 一度错判「按字母序 ⇒ preload 抢跑」⇒ **实测 execution_order 纠正了我** | `runtime.rs:496/622/920` + `loader.rs:374` + 实测 execution_order |
+| 7 | ★ **「需求侧」与「现状侧」必须分离**:原先覆盖状态与现象清单在同一份**生成物**里 ⇒ ⇒ 改完 JSON 又跑生成脚本 ⇒ **覆盖数被静默抹回 14** ⇒ ⇒ 拆成 `physics-cases.json`(需求侧 · 可重生成) + `physics-coverage.json`(现状侧 · 手工演进)⇒ 门禁**双向对账** ⇒ 「重生成抹掉进度」会被抓 | `tools/package/make_physics_cases.py` · `tools/validate/check_physics_coverage.py`(⓪ 对账) |
+| 8 | ★ **门禁增强**:新增「需求侧 ⇄ 覆盖台账」逐条对账 + 负向自证(台账里塞一个不存在 phenomena ⇒ 红 ⇒ 还原 ⇒ 绿) | `check_physics_coverage.py` |
+| 9 | ★ **诚实边界**:`mat.removal` **无逐字权威出处**(Archard 经典模型)⇒ 计入「无独立权威出处」那一栏;`k` 强依赖工况(实例取 1e-4 = 磨粒介入工况)⇒ 不可外推;切削/烧蚀虽同族但机理不同 ⇒ 本条目**不替代** `le.laser_cut` | `mat-removal.md` §6 · `models/catalog.json`(authority=null) |

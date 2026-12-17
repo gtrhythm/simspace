@@ -104,8 +104,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "abrasive_wear",
      "inputs": [
@@ -368,8 +370,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "material_removal",
      "inputs": [
@@ -578,8 +582,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "tread_wear",
      "inputs": [
@@ -627,8 +633,10 @@
      "tier": "T1"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "abrasive_removal",
      "inputs": [
@@ -648,8 +656,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "material_transfer",
      "inputs": [
@@ -669,8 +679,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "debris",
      "inputs": [
@@ -756,8 +768,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "material_removal",
      "inputs": [
@@ -776,8 +790,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
-     "gap": "model:mat.removal",
+     "covered_by": [
+      "mat.removal"
+     ],
+     "gap": "covered",
      "grain": "L2",
      "id": "transfer",
      "inputs": [
@@ -1069,7 +1085,7 @@
   "L2": "几何级(真齿廓/真外形)",
   "L3": "接触级(接触力学结果)"
  },
- "note": "★ 八案例物理现象清单(机器读底账)⇒ 覆盖度机检 tools/validate/check_physics_coverage.py 逐条对账「已覆盖 / 需新条目 / 需新机制」⇒ 缺口不许悄悄变大。★ grain = 几何粒度(L0–L3);tier = 计算档(T1–T3);layer = 分段抽象层(状态/本构/过程/判据)。",
+ "note": "★ 八案例物理现象清单(机器读底账 · **需求侧**)⇒ 覆盖度机检 tools/validate/check_physics_coverage.py 逐条对账「已覆盖 / 需新条目 / 需新机制」⇒ 缺口不许悄悄变大。★ **现状侧在 models/physics-coverage.json**(覆盖台账)⇒ 两者分开 ⇒ 重生成需求侧不会抹掉已实现的覆盖状态。★ grain = 几何粒度(L0–L3);tier = 计算档(T1–T3);layer = 分段抽象层(状态/本构/过程/判据)。",
  "schema": "simspace-physics-cases/1.0",
  "tier_legend": {
   "T1": "闭式(一步算完)",

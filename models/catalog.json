@@ -136,7 +136,7 @@
    "version": "1.0",
    "writes": [
     "contact_state",
-    "contact_area",
+    "wear_contact_area",
     "normal_force"
    ]
   },
@@ -2441,6 +2441,45 @@
    "unit": "1",
    "version": "1.0",
    "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "friction",
+   "id": "mat.removal",
+   "kind": "function",
+   "reads": [
+    "wear_normal_force",
+    "slip_velocity",
+    "hardness",
+    "wear_coefficient",
+    "adhesion_coefficient",
+    "density",
+    "wear_contact_area",
+    "removed_volume",
+    "transferred_mass"
+   ],
+   "scope": "pair",
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
+   "summary": "材料去除+转移+碎屑(Archard 磨损律,T2 逐帧积分):ΔV=k·F·v·dt/H ⇒ 转移(粘附)/碎屑/磨损深度;状态量 removed_volume 自读自写(累计);不改几何(几何演化属机制缺口)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "wear",
+    "material-removal",
+    "transfer",
+    "friction"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "m^3",
+   "version": "1.0",
+   "writes": [
+    "removed_volume",
+    "transferred_mass",
+    "debris_volume",
+    "wear_depth"
+   ]
   }
  ],
  "gaps": [

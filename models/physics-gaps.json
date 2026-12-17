@@ -1,6 +1,15 @@
 {
  "gaps": [
   {
+   "covered_phenomena": [
+    "abrasive_wear",
+    "material_removal",
+    "abrasive_removal",
+    "material_transfer",
+    "debris",
+    "transfer",
+    "tread_wear"
+   ],
    "criteria": [
     "累计磨损深度 ≤ 允许值",
     "转移后摩擦仍在设计范围",
@@ -8,14 +17,7 @@
    ],
    "grain": "L2",
    "id": "mat.removal",
-   "phenomena": [
-    "abrasive_wear",
-    "material_removal",
-    "abrasive_removal",
-    "material_transfer",
-    "debris",
-    "transfer"
-   ],
+   "phenomena": [],
    "priority": "P0",
    "reads": [
     "normal_force",
@@ -25,10 +27,10 @@
     "adhesion_coef"
    ],
    "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
-   "status": "已登记规格",
+   "status": "已实现",
    "tier": "T2",
    "type": "model",
-   "why": "8 个现象横跨 5 个案例 ⇒ 覆盖面最广;且能直接接在 asm.friction 的滑移功上",
+   "why": "★ **已实现**(2026-12-17):`kernel-rs/src/models/mat_removal.rs` · Archard ΔV=k·F·v·dt/H + 粘附转移 + 碎屑 + 磨损深度;实例 wear-pair 的三个量与独立手算**逐位一致**(2e-9 m³ / 4.71e-6 kg / 2e-5 m)⇒ 覆盖 7 条现象(8 案例里最广的一族);**剩余缺口**:磨损改几何(机制 `geometry-evolution`)",
    "writes": [
     "removed_volume",
     "transferred_mass",
