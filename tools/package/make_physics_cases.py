@@ -316,6 +316,11 @@ def main():
             if entry:
                 ph["gap"] = entry.get("gap", ph["gap"])
                 ph["covered_by"] = entry.get("covered_by", ph["covered_by"])
+                # ★ `partial` 标记与 note 也要带过来(部分覆盖 ⇒ 必须能看出「缺哪一环」)
+                if entry.get("partial"):
+                    ph["partial"] = True
+                if entry.get("note"):
+                    ph["note"] = entry["note"]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1, sort_keys=True)

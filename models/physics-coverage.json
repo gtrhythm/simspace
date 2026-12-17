@@ -1,5 +1,5 @@
 {
- "note": "★ **覆盖台账**(现状侧)—— 每条现象当前是「已覆盖 / 需新条目 / 需新机制」。★ 与 `models/physics-cases.json`(需求侧)分开 ⇒ 需求侧可随时重生成,不抹掉这里的进度。",
+ "note": "★ **覆盖台账**(现状侧)—— 每条现象当前是「已覆盖 / 需新条目 / 需新机制」。★ 与 `models/physics-cases.json`(需求侧)分开 ⇒ 需求侧可随时重生成,不抹掉这里的进度。 ★ **四态**:`covered` 完全覆盖 · `partial` **部分覆盖(必须写明缺哪一环)** · `model:<id>` 需新条目 · `mechanism:<id>` 需新机制 ⇒ ★ 「partial」是 2026-12-17 复核时新增的一态(原二值判定把「部分覆盖」当「已覆盖」⇒ 过度判定 ⇒ 已逐条更正)",
  "phenomena": {
   "abrasive_removal": {
    "covered_by": [
@@ -23,7 +23,9 @@
    "covered_by": [
     "le.gcode_motion"
    ],
-   "gap": "covered"
+   "gap": "model:mech.ballistic",
+   "note": "★ **部分覆盖**:`le.gcode_motion` 给的是「按路点走梯形速度剖面」,**不是抛体运动**(无重力项/自由落体)⇒ 缺的那一环 = 自由抛体条目",
+   "partial": true
   },
   "beam_material": {
    "covered_by": [
@@ -81,7 +83,9 @@
    "covered_by": [
     "mech.finger_pad"
    ],
-   "gap": "covered"
+   "gap": "model:human.control",
+   "note": "★ **部分覆盖**:接触力可给,但「手感量化」(力-位移感/力反馈带宽)未建模 ⇒ 缺的那一环 = 人手控制条目",
+   "partial": true
   },
   "fragmentation": {
    "covered_by": [],
@@ -103,7 +107,9 @@
    "covered_by": [
     "mech.spring"
    ],
-   "gap": "model:struct.bending"
+   "gap": "model:struct.bending",
+   "note": "★ **部分覆盖**:`mech.spring` 给**单点**挠度(F=kΔ);分布梁的弯矩沿船长分布、挠度曲线不同 ⇒ 缺的那一环 = 分布梁条目",
+   "partial": true
   },
   "hydrodynamic_drag": {
    "covered_by": [],
@@ -149,7 +155,9 @@
    "covered_by": [
     "mech.finger_pad"
    ],
-   "gap": "covered"
+   "gap": "model:human.control",
+   "note": "★ **部分覆盖**:`mech.finger_pad` 给接触力;「**人手控制压力**」(闭环手感/施力)是人的行为,库里没有 ⇒ 缺的那一环 = 人手控制条目",
+   "partial": true
   },
   "propulsion": {
    "covered_by": [

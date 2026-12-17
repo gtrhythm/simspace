@@ -552,6 +552,63 @@
     "self_lock_margin",
     "engaged_turns"
    ]
+  },
+  {
+   "criteria": [
+    "射程/飞行时间在区间",
+    "落点误差 ≤ 允许"
+   ],
+   "grain": "L1",
+   "id": "mech.ballistic",
+   "phenomena": [
+    "ballistic"
+   ],
+   "priority": "P2",
+   "reads": [
+    "launch_velocity",
+    "gravity",
+    "mass",
+    "drag_coeff"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "★ 复核时暴露:le.gcode_motion 是「路点梯形速度剖面」,**不是抛体** ⇒ 原判「已覆盖」是过度判定 ⇒ 自由抛体需新条目",
+   "writes": [
+    "position",
+    "velocity",
+    "altitude",
+    "flight_time"
+   ]
+  },
+  {
+   "criteria": [
+    "压感在区间",
+    "力反馈跟踪误差 ≤ 允许"
+   ],
+   "grain": "L1",
+   "id": "human.control",
+   "phenomena": [
+    "pressure_control",
+    "force_feedback"
+   ],
+   "priority": "P2",
+   "reads": [
+    "target_pressure",
+    "measured_force",
+    "control_gain",
+    "control_bandwidth"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "★ 复核时暴露:接触力(mech.finger_pad)有了,但「人手控制压力/手感」是**人的行为** ⇒ 库里没有 ⇒ 降级为部分覆盖",
+   "writes": [
+    "applied_force",
+    "control_error"
+   ]
   }
  ],
  "note": "★ 八案例反推出的物理覆盖缺口登记(机器读)⇒ 门禁 tools/validate/check_physics_coverage.py 双向对账 models/physics-cases.json ⇒ **缺口不许悄悄变大,也不许悄悄消失**。",

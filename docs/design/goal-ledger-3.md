@@ -725,3 +725,13 @@
 | 7 | ★ **「需求侧」与「现状侧」必须分离**:原先覆盖状态与现象清单在同一份**生成物**里 ⇒ ⇒ 改完 JSON 又跑生成脚本 ⇒ **覆盖数被静默抹回 14** ⇒ ⇒ 拆成 `physics-cases.json`(需求侧 · 可重生成) + `physics-coverage.json`(现状侧 · 手工演进)⇒ 门禁**双向对账** ⇒ 「重生成抹掉进度」会被抓 | `tools/package/make_physics_cases.py` · `tools/validate/check_physics_coverage.py`(⓪ 对账) |
 | 8 | ★ **门禁增强**:新增「需求侧 ⇄ 覆盖台账」逐条对账 + 负向自证(台账里塞一个不存在 phenomena ⇒ 红 ⇒ 还原 ⇒ 绿) | `check_physics_coverage.py` |
 | 9 | ★ **诚实边界**:`mat.removal` **无逐字权威出处**(Archard 经典模型)⇒ 计入「无独立权威出处」那一栏;`k` 强依赖工况(实例取 1e-4 = 磨粒介入工况)⇒ 不可外推;切削/烧蚀虽同族但机理不同 ⇒ 本条目**不替代** `le.laser_cut` | `mat-removal.md` §6 · `models/catalog.json`(authority=null) |
+
+### §3as · 2026-12-17:覆盖度的**四态**与四条**过度判定**的自查更正
+
+| # | 结论 | 出处(文件·位置·门禁项·实测) |
+|---|---|---|
+| 1 | ★ **覆盖度是四态**(covered / **partial** / model:<id> / mechanism:<id>)⇒ 二值判定会把「部分覆盖」偷偷算成「已覆盖」⇒ ★ 这是本轮自查抓到的**方法论级**缺陷 | `segmented-abstraction.md` §3.1b |
+| 2 | ★ **自查抓到 4 条过度判定**(逐条降级为 partial 并写明缺哪一环):`ballistic`(`le.gcode_motion` 是**梯形速度剖面**不是抛体)· `hull_bending`(`mech.spring` 给**单点**挠度不是分布梁)· `pressure_control`/`force_feedback`(有接触力,**没有人的控制行为**)⇒ ⇒ **我自己的登记表也需要被审** | 覆盖台账 `models/physics-coverage.json` |
+| 3 | ★ 由此**新增两个缺口并落规格**:`mech.ballistic`(自由抛体)· `human.control`(人手控制压力/手感)⇒ ⇒ 缺口登记 21 → **23 条** | `models/physics-gaps.json` · 文档 §4.5 |
+| 4 | ★ **门禁规则**:partial 必须有 note(缺哪一环)且 `covered_by` 非空;partial 的 `gap` 仍指向缺的那一环(⇒ 缺口对账不丢信息)⇒ 门禁红过两次都是真问题(第一次「partial 丢了缺哪一环」· 第二次「partial 没计入缺口集合」) | `check_physics_coverage.py` |
+| 5 | ★ **覆盖度现状(2026-12-17)**:50 条现象 = **19 完全覆盖 + 4 部分覆盖 + 23 需新条目 + 4 需新机制** ⇒ 完全覆盖率 38% | `check_physics_coverage.py` 输出 |

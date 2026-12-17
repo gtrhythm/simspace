@@ -102,15 +102,33 @@ def main():
     bad = 0
     used_gaps = set()
     n_phen = 0
-    stats = {"covered": 0, "model": 0, "mechanism": 0}
+    stats = {"covered": 0, "partial": 0, "model": 0, "mechanism": 0}
     for case in cases.get("cases", []):
         for p in case.get("phenomena", []):
             n_phen += 1
             pid = p.get("id")
             gap = p.get("gap")
             # ① 三态合法
+            partial = bool(p.get("partial"))
             if gap == "covered":
+                if partial:
+                    print("  [FAIL] %s/%s: 标了 partial 却又写 covered ⇒ 自相矛盾" % (case.get("id"), pid))
+                    bad += 1
                 stats["covered"] += 1
+            elif partial:
+                stats["partial"] += 1
+                # ★ partial 必须写明「缺的那一环」(note)且要有 covered_by(已覆盖的部分)
+                if not (p.get("note") or "").strip():
+                    print("  [FAIL] %s/%s: 部分覆盖但**没写明缺哪一环** ⇒ 不可判"
+                          % (case.get("id"), pid))
+                    bad += 1
+                if not (p.get("covered_by") or []):
+                    print("  [FAIL] %s/%s: 部分覆盖但 covered_by 为空 ⇒ 那就不是部分覆盖"
+                          % (case.get("id"), pid))
+                    bad += 1
+                # ★ partial 的 gap 仍指向「缺的那一环」⇒ 也要计入缺口集合
+                if isinstance(gap, str) and ":" in gap:
+                    used_gaps.add(gap.split(":", 1)[1])
             elif isinstance(gap, str) and gap.startswith("model:"):
                 stats["model"] += 1
                 used_gaps.add(gap.split(":", 1)[1])
@@ -168,8 +186,8 @@ def main():
             print("  [FAIL] 缺口 %r 没有 spec 出处" % gid)
             bad += 1
 
-    print("  现象 %d 条 · 已覆盖 %d · 需新条目 %d · 需新机制 %d"
-          % (n_phen, stats["covered"], stats["model"], stats["mechanism"]))
+    print("  现象 %d 条 · 已覆盖 %d · 部分覆盖 %d · 需新条目 %d · 需新机制 %d"
+          % (n_phen, stats["covered"], stats["partial"], stats["model"], stats["mechanism"]))
     print("  登记缺口 %d 条 · 现象用到的 %d 条" % (len(reg), len(used_gaps)))
     print("\n结果:%s" % ("全绿(覆盖度对账一致;缺口既不增也不减,且都有规格)"
                           if bad == 0 else "%d 项红" % bad))

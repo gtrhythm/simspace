@@ -117,7 +117,7 @@
      ],
      "layer": null,
      "name": "磨损(表面材料去除)",
-     "note": "Archard V̇=k·F·v/H ⇒ 与激光切削/橡皮/轮胎同族",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "wear_volume"
      ],
@@ -242,10 +242,11 @@
      ],
      "layer": null,
      "name": "船体梁弯曲",
-     "note": "弹簧只能给**单点**挠度 ⇒ 分布梁需 T2",
+     "note": "★ **部分覆盖**:`mech.spring` 给**单点**挠度(F=kΔ);分布梁的弯矩沿船长分布、挠度曲线不同 ⇒ 缺的那一环 = 分布梁条目",
      "outputs": [
       "bending_moment"
      ],
+     "partial": true,
      "state": [],
      "tier": "T2"
     },
@@ -382,7 +383,7 @@
      ],
      "layer": null,
      "name": "材料去除(烧蚀/切屑)",
-     "note": "★ 与橡皮/铅笔/轮胎同族 ⇒ 通用缺口",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "cut_depth"
      ],
@@ -594,7 +595,7 @@
      ],
      "layer": null,
      "name": "胎面磨损",
-     "note": "与材料去除同族",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "wear_volume"
      ],
@@ -646,7 +647,7 @@
      ],
      "layer": null,
      "name": "磨削去除(铅迹被磨掉)",
-     "note": "★ 材料去除族",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "removed_volume"
      ],
@@ -668,7 +669,7 @@
      ],
      "layer": null,
      "name": "材料转移(铅粉粘到橡皮上)",
-     "note": "★ **转移**是去除的另一半 ⇒ 同一族条目",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "transferred_mass",
       "friction_coeff"
@@ -690,7 +691,7 @@
      ],
      "layer": null,
      "name": "碎屑/粉尘(副产物)",
-     "note": "副产物 ⇒ 同族条目可带出",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "debris_mass"
      ],
@@ -701,7 +702,7 @@
      "covered_by": [
       "mech.finger_pad"
      ],
-     "gap": "covered",
+     "gap": "model:human.control",
      "grain": "L1",
      "id": "pressure_control",
      "inputs": [
@@ -710,10 +711,11 @@
      ],
      "layer": null,
      "name": "压感与手感(人控力)",
-     "note": "接触力有;★ 人手控制力(闭环)未建模",
+     "note": "★ **部分覆盖**:`mech.finger_pad` 给接触力;「**人手控制压力**」(闭环手感/施力)是人的行为,库里没有 ⇒ 缺的那一环 = 人手控制条目",
      "outputs": [
       "pad_force"
      ],
+     "partial": true,
      "state": [],
      "tier": "T2"
     }
@@ -780,7 +782,7 @@
      ],
      "layer": null,
      "name": "材料去除(铅被磨下)",
-     "note": "去除族",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "removed_volume"
      ],
@@ -802,7 +804,7 @@
      ],
      "layer": null,
      "name": "石墨转移到纸面",
-     "note": "转移族",
+     "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`",
      "outputs": [
       "transferred_mass"
      ],
@@ -834,7 +836,7 @@
      "covered_by": [
       "mech.finger_pad"
      ],
-     "gap": "covered",
+     "gap": "model:human.control",
      "grain": "L1",
      "id": "force_feedback",
      "inputs": [
@@ -842,10 +844,11 @@
      ],
      "layer": null,
      "name": "书写力反馈(手感)",
-     "note": "接触力可给;人感量化缺",
+     "note": "★ **部分覆盖**:接触力可给,但「手感量化」(力-位移感/力反馈带宽)未建模 ⇒ 缺的那一环 = 人手控制条目",
      "outputs": [
       "felt_force"
      ],
+     "partial": true,
      "state": [],
      "tier": "T2"
     }
@@ -860,7 +863,7 @@
      "covered_by": [
       "le.gcode_motion"
      ],
-     "gap": "covered",
+     "gap": "model:mech.ballistic",
      "grain": "L1",
      "id": "ballistic",
      "inputs": [
@@ -869,11 +872,12 @@
      ],
      "layer": null,
      "name": "抛体运动",
-     "note": "★ 运动学可给(框架的运动学是声明式的)",
+     "note": "★ **部分覆盖**:`le.gcode_motion` 给的是「按路点走梯形速度剖面」,**不是抛体运动**(无重力项/自由落体)⇒ 缺的那一环 = 自由抛体条目",
      "outputs": [
       "position",
       "velocity"
      ],
+     "partial": true,
      "state": [],
      "tier": "T1"
     },
