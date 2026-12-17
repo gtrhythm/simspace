@@ -1,0 +1,959 @@
+{
+ "contacts": [],
+ "definition": {
+  "attributes": [
+   {
+    "dim": "m",
+    "name": "nominal_gap",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0
+   },
+   {
+    "dim": "m",
+    "name": "tolerance",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 1e-05
+   },
+   {
+    "dim": "m",
+    "name": "contact_limit",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 2e-05
+   },
+   {
+    "dim": null,
+    "name": "target_friction",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.15
+   },
+   {
+    "dim": null,
+    "name": "material",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": "steel_S45C"
+   },
+   {
+    "dim": "N",
+    "name": "contact_force",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 11000.0
+   },
+   {
+    "dim": "m",
+    "name": "contact_length",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.02
+   },
+   {
+    "dim": "m",
+    "name": "curvature_a",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0001715
+   },
+   {
+    "dim": "m",
+    "name": "curvature_b",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.0001715
+   },
+   {
+    "dim": "Pa",
+    "name": "modulus_a",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 206000000000.0
+   },
+   {
+    "dim": "Pa",
+    "name": "modulus_b",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 206000000000.0
+   },
+   {
+    "dim": null,
+    "name": "poisson_a",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.3
+   },
+   {
+    "dim": null,
+    "name": "poisson_b",
+    "owner": {
+     "id": "bolt_nut",
+     "pair": [
+      "bolt_m8",
+      "nut_m8"
+     ]
+    },
+    "source": {
+     "id": "contact-models.example",
+     "version": "1.0"
+    },
+    "value": 0.3
+   }
+  ],
+  "criteria": [
+   {
+    "agg": "max",
+    "id": "thread_seat_within_tolerance",
+    "impl": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "m",
+      "value": 1e-05
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "max",
+    "id": "friction_within_design",
+    "impl": {
+     "id": "le.abs_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": null,
+      "value": 0.2
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "friction_coeff"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "contact_stiffness_above_min",
+    "impl": {
+     "id": "conf.min_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "N/m",
+      "value": 1000000000.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "contact_stiffness"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "preload_force_in_range",
+    "impl": {
+     "id": "mech.range_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "max": {
+      "dim": "N",
+      "value": 14000.0
+     },
+     "min": {
+      "dim": "N",
+      "value": 8000.0
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "contact_force"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   },
+   {
+    "agg": "last",
+    "id": "thread_elastic_deflection_ok",
+    "impl": {
+     "id": "le.abs_criterion",
+     "version": "1.0"
+    },
+    "params": {
+     "threshold": {
+      "dim": "m",
+      "value": 1e-05
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "thread_deflection"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    }
+   }
+  ],
+  "functions": [
+   {
+    "failure_policy": "abort",
+    "id": "seat_shift",
+    "impl": {
+     "id": "asm.seat_shift",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "member",
+      "name": "stiffness"
+     }
+    ],
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "member",
+      "name": "seat_shift"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "preload",
+    "impl": {
+     "id": "asm.preload",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "nominal_gap"
+     },
+     {
+      "mode": "member",
+      "name": "stiffness"
+     },
+     {
+      "mode": "member",
+      "name": "seat_shift"
+     },
+     {
+      "mode": "member",
+      "name": "part_role"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "step_req": {
+     "from": 0.0,
+     "max_step": 0.01,
+     "reason": "预紧需要更细的子步",
+     "to": 1.0
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     },
+     {
+      "mode": "pair",
+      "name": "preload_force"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "contact_eval",
+    "impl": {
+     "id": "asm.contact_eval",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     },
+     {
+      "mode": "pair",
+      "name": "preload_force"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_limit"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "contact_state"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_area"
+     },
+     {
+      "mode": "pair",
+      "name": "normal_force"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "friction",
+    "impl": {
+     "id": "asm.friction",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "contact_state"
+     },
+     {
+      "mode": "pair",
+      "name": "target_friction"
+     },
+     {
+      "mode": "pair",
+      "name": "slip"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "friction_coeff"
+     },
+     {
+      "mode": "pair",
+      "name": "slip"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "thread_deflection",
+    "impl": {
+     "id": "conf.formula",
+     "version": "1.0"
+    },
+    "params": {
+     "formula": "F / k",
+     "inputs": {
+      "F": {
+       "dim": "N",
+       "mode": "pair",
+       "quantity": "contact_force"
+      },
+      "k": {
+       "dim": "N/m",
+       "mode": "pair",
+       "quantity": "contact_stiffness"
+      }
+     },
+     "output": {
+      "dim": "m",
+      "mode": "pair",
+      "quantity": "thread_deflection"
+     }
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "contact_force"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_stiffness"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "thread_deflection"
+     }
+    ]
+   },
+   {
+    "failure_policy": "abort",
+    "id": "contact_stiffness",
+    "impl": {
+     "id": "contact.stiffness",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "contact_force"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_length"
+     },
+     {
+      "mode": "pair",
+      "name": "curvature_a"
+     },
+     {
+      "mode": "pair",
+      "name": "curvature_b"
+     },
+     {
+      "mode": "pair",
+      "name": "modulus_a"
+     },
+     {
+      "mode": "pair",
+      "name": "poisson_a"
+     },
+     {
+      "mode": "pair",
+      "name": "modulus_b"
+     },
+     {
+      "mode": "pair",
+      "name": "poisson_b"
+     }
+    ],
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "time_scope": "always",
+    "writes": [
+     {
+      "mode": "pair",
+      "name": "contact_stiffness"
+     }
+    ]
+   }
+  ],
+  "members": [
+   {
+    "attrs": {
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "steel_S45C"
+     },
+     "modulus": {
+      "dim": "Pa",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 206000000000.0
+     },
+     "nominal_diameter": {
+      "dim": "m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.008
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "bolt"
+     },
+     "poisson": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.3
+     },
+     "stiffness": {
+      "dim": "N/m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 500000000.0
+     },
+     "thread_length": {
+      "dim": "m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.02
+     },
+     "thread_pitch": {
+      "dim": "m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.00125
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.0204
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "fastener",
+     "bolt"
+    ],
+    "id": "bolt_m8",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "contact_area": {
+      "dim": "m^2",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "contact_state": {
+      "dim": null,
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0
+     },
+     "contact_stiffness": {
+      "dim": "N/m",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "friction_coeff": {
+      "dim": null,
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "normal_force": {
+      "dim": "N",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "preload_force": {
+      "dim": "N",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "slip": {
+      "dim": "m",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     },
+     "thread_deflection": {
+      "dim": "m",
+      "owner": {
+       "id": "bolt_nut",
+       "pair": [
+        "bolt_m8",
+        "nut_m8"
+       ]
+      },
+      "value": 0.0
+     }
+    }
+   },
+   {
+    "attrs": {
+     "material": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "steel_S45C"
+     },
+     "modulus": {
+      "dim": "Pa",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 206000000000.0
+     },
+     "nominal_diameter": {
+      "dim": "m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.008
+     },
+     "part_role": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": "plate"
+     },
+     "poisson": {
+      "dim": null,
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.3
+     },
+     "stiffness": {
+      "dim": "N/m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 300000000.0
+     },
+     "thread_length": {
+      "dim": "m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.02
+     },
+     "thread_pitch": {
+      "dim": "m",
+      "source": {
+       "id": "contact-models.example",
+       "version": "1.0"
+      },
+      "value": 0.00125
+     }
+    },
+    "bounds": {
+     "center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "radius": 0.0077
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "fastener",
+     "nut"
+    ],
+    "id": "nut_m8",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     }
+    }
+   }
+  ],
+  "settings": {
+   "budget": {
+    "max_steps": 10,
+    "max_substeps": 100
+   },
+   "contact": {
+    "impl": {
+     "id": "asm.contact",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "mode": "pair",
+      "name": "gap"
+     },
+     {
+      "mode": "pair",
+      "name": "contact_limit"
+     }
+    ]
+   },
+   "env_assumptions": [
+    {
+     "id": "inertial"
+    }
+   ],
+   "frame": {
+    "name": "bolt_nut_demo",
+    "units": {
+     "length": "m"
+    }
+   },
+   "parallel": {
+    "units": 1
+   },
+   "read_ledger": {
+    "max_entries": 32
+   },
+   "record_policy": {
+    "block_size": 16,
+    "mode": "full"
+   },
+   "seed": 20261217,
+   "step_requests": [
+    {
+     "from": 0.0,
+     "max_step": 0.01,
+     "reason": "预紧/接触需要细步长",
+     "to": 1.0
+    }
+   ]
+  }
+ },
+ "judge": {
+  "criterion": "preload_force_in_range",
+  "targets": "all_pairs"
+ },
+ "params": {},
+ "probes": [
+  "ledger"
+ ],
+ "space_id": "bolt_nut_demo",
+ "steps": 10
+}

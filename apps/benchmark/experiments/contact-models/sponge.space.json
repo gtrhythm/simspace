@@ -1,0 +1,347 @@
+{
+ "attributes": [
+  {
+   "dim": "m",
+   "name": "spring_len",
+   "owner": {
+    "id": "sponge_object",
+    "pair": [
+     "human_sponge",
+     "press_object"
+    ]
+   },
+   "source": {
+    "id": "contact-models.example",
+    "version": "1.0"
+   },
+   "value": 0.018
+  },
+  {
+   "dim": "m",
+   "name": "free_len",
+   "owner": {
+    "id": "sponge_object",
+    "pair": [
+     "human_sponge",
+     "press_object"
+    ]
+   },
+   "source": {
+    "id": "contact-models.example",
+    "version": "1.0"
+   },
+   "value": 0.02
+  },
+  {
+   "dim": "N/m",
+   "name": "spring_k",
+   "owner": {
+    "id": "sponge_object",
+    "pair": [
+     "human_sponge",
+     "press_object"
+    ]
+   },
+   "source": {
+    "id": "contact-models.example",
+    "version": "1.0"
+   },
+   "value": 40000.0
+  },
+  {
+   "dim": "N/m",
+   "name": "pad_stiffness",
+   "owner": {
+    "id": "sponge_object",
+    "pair": [
+     "human_sponge",
+     "press_object"
+    ]
+   },
+   "source": {
+    "id": "contact-models.example",
+    "version": "1.0"
+   },
+   "value": 40000.0
+  },
+  {
+   "dim": "N/m",
+   "name": "object_stiffness",
+   "owner": {
+    "id": "sponge_object",
+    "pair": [
+     "human_sponge",
+     "press_object"
+    ]
+   },
+   "source": {
+    "id": "contact-models.example",
+    "version": "1.0"
+   },
+   "value": 10000000.0
+  },
+  {
+   "dim": null,
+   "name": "pad_friction_coef",
+   "owner": {
+    "id": "sponge_object",
+    "pair": [
+     "human_sponge",
+     "press_object"
+    ]
+   },
+   "source": {
+    "id": "contact-models.example",
+    "version": "1.0"
+   },
+   "value": 0.8
+  }
+ ],
+ "criteria": [
+  {
+   "agg": "last",
+   "id": "sponge_force_below_limit",
+   "impl": {
+    "id": "le.abs_criterion",
+    "version": "1.0"
+   },
+   "params": {
+    "threshold": {
+     "dim": "N",
+     "value": 100.0
+    }
+   },
+   "reads": [
+    {
+     "mode": "pair",
+     "name": "spring_force"
+    }
+   ],
+   "window": {
+    "kind": "final"
+   }
+  }
+ ],
+ "functions": [
+  {
+   "failure_policy": "abort",
+   "id": "sponge_elastic",
+   "impl": {
+    "id": "mech.spring",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "mode": "pair",
+     "name": "spring_len"
+    },
+    {
+     "mode": "pair",
+     "name": "free_len"
+    },
+    {
+     "mode": "pair",
+     "name": "spring_k"
+    }
+   ],
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "always"
+    }
+   },
+   "time_scope": "always",
+   "writes": [
+    {
+     "mode": "pair",
+     "name": "spring_force"
+    }
+   ]
+  }
+ ],
+ "members": [
+  {
+   "attrs": {
+    "equivalent_modulus": {
+     "dim": "Pa",
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 60000.0
+    },
+    "material": {
+     "dim": null,
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": "latex_foam_shore_A30"
+    },
+    "nominal_thickness": {
+     "dim": "m",
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 0.02
+    },
+    "pad_friction_coef": {
+     "dim": null,
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 0.8
+    },
+    "pad_stiffness": {
+     "dim": "N/m",
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 40000.0
+    },
+    "part_role": {
+     "dim": null,
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": "sponge_pad"
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.12
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "soft",
+    "pad"
+   ],
+   "id": "human_sponge",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "vars": {
+    "spring_force": {
+     "dim": "N",
+     "owner": {
+      "id": "sponge_object",
+      "pair": [
+       "human_sponge",
+       "press_object"
+      ]
+     },
+     "value": 0.0
+    }
+   }
+  },
+  {
+   "attrs": {
+    "mass": {
+     "dim": "kg",
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 2.0
+    },
+    "nominal_diameter": {
+     "dim": "m",
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 0.05
+    },
+    "object_stiffness": {
+     "dim": "N/m",
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": 10000000.0
+    },
+    "part_role": {
+     "dim": null,
+     "source": {
+      "id": "contact-models.example",
+      "version": "1.0"
+     },
+     "value": "press_object"
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.025
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "rigid"
+   ],
+   "id": "press_object",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "vars": {}
+  }
+ ],
+ "settings": {
+  "budget": {
+   "max_steps": 100,
+   "max_substeps": 10000
+  },
+  "env_assumptions": [
+   {
+    "id": "inertial"
+   }
+  ],
+  "frame": {
+   "name": "human_sponge_demo",
+   "units": {
+    "length": "m"
+   }
+  },
+  "parallel": {
+   "units": 1
+  },
+  "read_ledger": {
+   "max_entries": 32
+  },
+  "record_policy": {
+   "block_size": 16,
+   "mode": "full"
+  },
+  "seed": 20261217,
+  "step_requests": [
+   {
+    "from": 0.0,
+    "max_step": 0.01,
+    "reason": "粘滑接触需要细步长",
+    "to": 1.0
+   }
+  ]
+ }
+}
