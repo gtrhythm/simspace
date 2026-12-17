@@ -136,7 +136,7 @@
    "version": "1.0",
    "writes": [
     "contact_state",
-    "wear_contact_area",
+    "contact_area",
     "normal_force"
    ]
   },
@@ -2460,7 +2460,7 @@
     "transferred_mass"
    ],
    "scope": "pair",
-   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
+   "spec": "docs/design/model-library/mat-removal.md",
    "summary": "材料去除+转移+碎屑(Archard 磨损律,T2 逐帧积分):ΔV=k·F·v·dt/H ⇒ 转移(粘附)/碎屑/磨损深度;状态量 removed_volume 自读自写(累计);不改几何(几何演化属机制缺口)",
    "supported": true,
    "supported_reason": null,

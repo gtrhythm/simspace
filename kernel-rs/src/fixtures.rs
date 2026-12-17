@@ -2046,7 +2046,7 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "asm.contact_eval", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "成员对级:接触判定(间隙 ≤ 接触容差 ⇒ 接触/接触面积/法向力)",
             scope: "pair", reads: Some(&["gap", "preload_force", "contact_limit"]),
-            writes: Some(&["contact_state", "wear_contact_area", "normal_force"]), spec: "§1.3" },
+            writes: Some(&["contact_state", "contact_area", "normal_force"]), spec: "§1.3" },
         LibraryEntry { id: "asm.friction", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "成员对级:摩擦系数(接触时取目标摩擦)+ 滑移累积",
             scope: "pair", reads: Some(&["contact_state", "target_friction", "slip"]),
@@ -2299,7 +2299,7 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             scope: "pair",
             reads: Some(&["wear_normal_force", "slip_velocity", "hardness", "wear_coefficient", "adhesion_coefficient", "density", "wear_contact_area", "removed_volume", "transferred_mass"]),
             writes: Some(&["removed_volume", "transferred_mass", "debris_volume", "wear_depth"]),
-            spec: "docs/design/model-library/segmented-abstraction.md §4 A 族" },
+            spec: "docs/design/model-library/mat-removal.md" },
         // ---- 塑性本构(ADR-0064 §4 B 族:3 现象 · 3 个案例)---------------------
         //
         // ★ `mat.constitutive@1.0`:1D 刚塑性 + 线性各向同性硬化(T2 逐帧积分)
