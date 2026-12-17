@@ -191,6 +191,9 @@ run "跨通道对账门禁 M8d" python3 tools/validate/check_cross_channel.py
 #   **可追溯**(sha256 对盘上字节)· **保守**(外接球必包住顶点 ⇒ 将来做包围信息不会漏检)·
 #   **缺陷不藏**(非水密 / 体积离散误差>1% 的件必须显式登记)⇒ 这是「让物理吃到精确几何」的**第一步**
 run "几何→物理参数导出门禁(网格真值)" python3 tools/validate/check_mesh_props.py
+# ★ **物理覆盖度对账**(2026-12-17 · ADR-0064):八案例现象清单 ⇄ 模型库 ⇄ 缺口登记
+#   ⇒ 「物理做得出来」与「知道自己缺什么」同时被机检盯着:缺口既不许悄悄变大,也不许悄悄消失
+run "物理覆盖度对账(八案例)" python3 tools/validate/check_physics_coverage.py
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
 if [[ $QUICK -eq 0 ]]; then
   run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py

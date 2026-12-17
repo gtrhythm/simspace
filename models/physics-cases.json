@@ -1,0 +1,1079 @@
+{
+ "cases": [
+  {
+   "id": "sponge_absorption",
+   "name": "海绵吸水(人形海绵垫)",
+   "phenomena": [
+    {
+     "covered_by": [],
+     "gap": "model:mat.sorption",
+     "grain": "L2",
+     "id": "capillary_absorption",
+     "inputs": [
+      "permeability",
+      "saturation_capacity",
+      "humidity"
+     ],
+     "layer": null,
+     "name": "毛细吸水(多孔渗流)",
+     "note": "Darcy 渗流 + 毛细 ⇒ 吃含湿量状态;框架无多孔/相变条目",
+     "outputs": [
+      "absorbed_mass"
+     ],
+     "state": [
+      "moisture_content"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.sorption",
+     "grain": "L2",
+     "id": "saturation",
+     "inputs": [
+      "saturation_capacity"
+     ],
+     "layer": null,
+     "name": "饱和(吸水量上限)",
+     "note": "含湿量到上限 ⇒ 状态量饱和 ⇒ 与第 1 条同条目",
+     "outputs": [
+      "moisture_content"
+     ],
+     "state": [
+      "moisture_content"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.sorption",
+     "grain": "L2",
+     "id": "softening",
+     "inputs": [
+      "equivalent_modulus",
+      "moisture_content"
+     ],
+     "layer": null,
+     "name": "软化(含水⇒模量降)",
+     "note": "★ 材��是**状态相关**的 ⇒ 需要本构随状态变",
+     "outputs": [
+      "effective_modulus"
+     ],
+     "state": [
+      "moisture_content"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "mechanism:geometry-evolution",
+     "grain": "L2",
+     "id": "swelling",
+     "inputs": [
+      "swelling_coef"
+     ],
+     "layer": null,
+     "name": "湿胀(几何随含水量变)",
+     "note": "★ 几何随状态变 ⇒ 框架的几何目前**静态** ⇒ 机制缺口",
+     "outputs": [
+      "member_geometry"
+     ],
+     "state": [
+      "moisture_content"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.constitutive",
+     "grain": "L2",
+     "id": "hysteresis",
+     "inputs": [
+      "elastic_modulus",
+      "plastic_modulus"
+     ],
+     "layer": null,
+     "name": "滞回(加载/卸载路径依赖)",
+     "note": "★ 路径依赖 ⇒ 需要**状态**(塑性应变)⇒ 线弹性弹簧表达不了",
+     "outputs": [
+      "contact_force"
+     ],
+     "state": [
+      "plastic_strain"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "abrasive_wear",
+     "inputs": [
+      "normal_force",
+      "slip_velocity",
+      "hardness"
+     ],
+     "layer": null,
+     "name": "磨损(表面材料去除)",
+     "note": "Archard V̇=k·F·v/H ⇒ 与激光切削/橡皮/轮胎同族",
+     "outputs": [
+      "wear_volume"
+     ],
+     "state": [
+      "wear_depth"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.constitutive",
+     "grain": "L2",
+     "id": "tearing",
+     "inputs": [
+      "tensile_strength"
+     ],
+     "layer": null,
+     "name": "撕裂(强度极限)",
+     "note": "应力 vs 强度 ⇒ 可用判据表达;但需本构给出应力",
+     "outputs": [
+      "tear_flag"
+     ],
+     "state": [],
+     "tier": "T1"
+    }
+   ],
+   "why": "用户点名 ⇒ 考察「多孔材料 + 时变材料」的抽象"
+  },
+  {
+   "id": "ship_transit",
+   "name": "轮船行驶",
+   "phenomena": [
+    {
+     "covered_by": [],
+     "gap": "model:hyd.buoyancy",
+     "grain": "L1",
+     "id": "buoyancy",
+     "inputs": [
+      "displaced_volume",
+      "fluid_density"
+     ],
+     "layer": null,
+     "name": "浮力(阿基米德)",
+     "note": "★ 流体对刚体的**体力** ⇒ 框架无此类条目(只有气路 0-D)",
+     "outputs": [
+      "buoyant_force"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:hyd.drag",
+     "grain": "L1",
+     "id": "hydrodynamic_drag",
+     "inputs": [
+      "fluid_density",
+      "drag_coeff",
+      "wetted_area",
+      "speed"
+     ],
+     "layer": null,
+     "name": "水动力阻力",
+     "note": "F=½ρCdAv² ⇒ 与气路阻力**不是同一口径**(Cd/密度/面积都不同)",
+     "outputs": [
+      "drag_force"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [
+      "mech.motor"
+     ],
+     "gap": "model:hyd.propulsion",
+     "grain": "L1",
+     "id": "propulsion",
+     "inputs": [
+      "screw_pitch",
+      "propeller_efficiency",
+      "shaft_torque"
+     ],
+     "layer": null,
+     "name": "推进(推力/功率)",
+     "note": "★ 电机有(mech.motor)⇒ 但**推力**是流体-螺旋桨交互 ⇒ 缺",
+     "outputs": [
+      "thrust"
+     ],
+     "state": [
+      "shaft_omega"
+     ],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:hyd.drag",
+     "grain": "L1",
+     "id": "steady_speed",
+     "inputs": [
+      "thrust",
+      "drag_force"
+     ],
+     "layer": null,
+     "name": "稳态航速(阻力=推力)",
+     "note": "是上面两条的组合 ⇒ 不需要新条目 ⇒ 但要能量闭合",
+     "outputs": [
+      "speed"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [
+      "mech.spring"
+     ],
+     "gap": "model:struct.bending",
+     "grain": "L2",
+     "id": "hull_bending",
+     "inputs": [
+      "hull_stiffness",
+      "wave_load"
+     ],
+     "layer": null,
+     "name": "船体梁弯曲",
+     "note": "弹簧只能给**单点**挠度 ⇒ 分布梁需 T2",
+     "outputs": [
+      "bending_moment"
+     ],
+     "state": [],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:hyd.hydrodynamics",
+     "grain": "L2",
+     "id": "roll_pitch",
+     "inputs": [
+      "added_mass",
+      "damping",
+      "wave_height"
+     ],
+     "layer": null,
+     "name": "横摇/纵摇(附加质量+阻尼)",
+     "note": "★ 附加质量/阻尼 ⇒ 自由面耦合 ⇒ T3 更诚实",
+     "outputs": [
+      "roll_moment"
+     ],
+     "state": [
+      "roll_angle",
+      "roll_rate"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:hyd.waves",
+     "grain": "L2",
+     "id": "wave_motion",
+     "inputs": [
+      "wave_height",
+      "wave_period",
+      "water_depth"
+     ],
+     "layer": null,
+     "name": "波浪/自由面",
+     "note": "★ 自由面 ⇒ 需外部求解器 ⇒ 框架只应**显式拒绝**",
+     "outputs": [
+      "wave_force"
+     ],
+     "state": [],
+     "tier": "T3"
+    }
+   ],
+   "why": "考察「流体-刚体耦合」这一整类抽象"
+  },
+  {
+   "id": "laser_wood_cutting",
+   "name": "激光雕刻机切木板",
+   "phenomena": [
+    {
+     "covered_by": [
+      "le.laser_cut",
+      "law.material_energy"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "beam_material",
+     "inputs": [
+      "beam_power",
+      "feed_rate",
+      "absorbance",
+      "thickness"
+     ],
+     "layer": null,
+     "name": "光-材相互作用(刻深/线宽)",
+     "note": "★ 已覆盖:能量→刻深/线宽/分辨率 ⇒ 四台里最成熟的一条",
+     "outputs": [
+      "engrave_res",
+      "kerf",
+      "mark_depth"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [
+      "le.axis_closed_loop"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "motion_accuracy",
+     "inputs": [
+      "backlash_err",
+      "lost_err",
+      "cal_corr"
+     ],
+     "layer": null,
+     "name": "定位精度(进给跟随)",
+     "note": "★ 已覆盖:六误差分量合成 ⇒ 闭式+逐帧",
+     "outputs": [
+      "err_abs"
+     ],
+     "state": [
+      "pos_act"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [
+      "le.laser_heat"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "thermal_zone",
+     "inputs": [
+      "laser_power",
+      "duty",
+      "thermal_res"
+     ],
+     "layer": null,
+     "name": "热影响区(温升/降额)",
+     "note": "温升与降额已覆盖;但「热影响区尺寸」未建模",
+     "outputs": [
+      "head_temp",
+      "beam_power"
+     ],
+     "state": [
+      "head_temp"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "material_removal",
+     "inputs": [
+      "energy_density",
+      "material_removal_rate"
+     ],
+     "layer": null,
+     "name": "材料去除(烧蚀/切屑)",
+     "note": "★ 与橡皮/铅笔/轮胎同族 ⇒ 通用缺口",
+     "outputs": [
+      "cut_depth"
+     ],
+     "state": [
+      "cut_depth"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [
+      "conf.air_flow",
+      "conf.channel",
+      "conf.fan_curve"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "extraction",
+     "inputs": [
+      "path_flow",
+      "core_heat"
+     ],
+     "layer": null,
+     "name": "排烟/气流带走碎屑",
+     "note": "★ 已覆盖:一维平流 + 温升",
+     "outputs": [
+      "temp_rise"
+     ],
+     "state": [
+      "v"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [
+      "le.laser_cut"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "cut_quality",
+     "inputs": [
+      "energy_density",
+      "material_threshold"
+     ],
+     "layer": null,
+     "name": "切割质量(切不断/焦边)",
+     "note": "能量密度 vs 材料阈值 ⇒ 判据已有",
+     "outputs": [
+      "cut_ok"
+     ],
+     "state": [],
+     "tier": "T1"
+    }
+   ],
+   "why": "框架里已有最完整的一台 ⇒ 考察「已建成」的抽象是否经得起复核"
+  },
+  {
+   "id": "tire_rolling",
+   "name": "轮胎滚动",
+   "phenomena": [
+    {
+     "covered_by": [
+      "mech.spring"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "vertical_stiffness",
+     "inputs": [
+      "tire_stiffness",
+      "load"
+     ],
+     "layer": null,
+     "name": "垂向刚度(载荷-挠度)",
+     "note": "★ 近似覆盖:弹簧给等效刚度 ⇒ 但轮胎是**分布**柔性",
+     "outputs": [
+      "deflection"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:contact.area_elastic",
+     "grain": "L2",
+     "id": "contact_patch",
+     "inputs": [
+      "load",
+      "tire_stiffness",
+      "inflation_pressure"
+     ],
+     "layer": null,
+     "name": "接地斑(面接触应力分布)",
+     "note": "★ 框架的 Hertz 是**线接触**;轮胎是**面接触** ⇒ 需 Mindlin/弹簧-阻尼面",
+     "outputs": [
+      "contact_pressure"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:tire.rolling",
+     "grain": "L2",
+     "id": "rolling_resistance",
+     "inputs": [
+      "rolling_resistance_coef",
+      "load"
+     ],
+     "layer": null,
+     "name": "滚动阻力(形变损耗)",
+     "note": "★ 滚动阻力不是摩擦,是**形变损耗** ⇒ 需柔性体",
+     "outputs": [
+      "rolling_moment"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [
+      "asm.friction"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "pure_rolling_vs_slip",
+     "inputs": [
+      "contact_state",
+      "target_friction"
+     ],
+     "layer": null,
+     "name": "纯滚动 vs 滑移",
+     "note": "★ 滑移累积已覆盖",
+     "outputs": [
+      "friction_coeff",
+      "slip"
+     ],
+     "state": [
+      "slip"
+     ],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:tire.mechanics",
+     "grain": "L2",
+     "id": "self_aligning",
+     "inputs": [
+      "slip_angle",
+      "cornering_stiffness"
+     ],
+     "layer": null,
+     "name": "回正力矩(自定心)",
+     "note": "★ 轮胎侧偏力学(Pacejka 类)⇒ 缺",
+     "outputs": [
+      "aligning_moment"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:tire.mechanics",
+     "grain": "L2",
+     "id": "lateral_force",
+     "inputs": [
+      "slip_angle",
+      "cornering_stiffness"
+     ],
+     "layer": null,
+     "name": "侧偏力(滑移角)",
+     "note": "与回正力矩同一条目",
+     "outputs": [
+      "lateral_force"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [
+      "heat.from_power"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "heat_buildup",
+     "inputs": [
+      "friction_coeff",
+      "normal_force",
+      "cmd_vel"
+     ],
+     "layer": null,
+     "name": "滚动温升",
+     "note": "★ 摩擦生热已覆盖",
+     "outputs": [
+      "temp_rise"
+     ],
+     "state": [
+      "temp"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "tread_wear",
+     "inputs": [
+      "normal_force",
+      "slip_velocity"
+     ],
+     "layer": null,
+     "name": "胎面磨损",
+     "note": "与材料去除同族",
+     "outputs": [
+      "wear_volume"
+     ],
+     "state": [
+      "wear_depth"
+     ],
+     "tier": "T2"
+    }
+   ],
+   "why": "考察「柔性体 + 滚动接触」⇒ 框架成员都是刚体的边界"
+  },
+  {
+   "id": "eraser_rubbing",
+   "name": "橡皮擦擦掉笔迹",
+   "phenomena": [
+    {
+     "covered_by": [
+      "asm.friction"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "friction",
+     "inputs": [
+      "contact_state",
+      "target_friction"
+     ],
+     "layer": null,
+     "name": "摩擦(橡皮-纸)",
+     "note": "★ 已覆盖",
+     "outputs": [
+      "friction_coeff"
+     ],
+     "state": [
+      "slip"
+     ],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "abrasive_removal",
+     "inputs": [
+      "normal_force",
+      "slip_velocity",
+      "abrasivity"
+     ],
+     "layer": null,
+     "name": "磨削去除(铅迹被磨掉)",
+     "note": "★ 材料去除族",
+     "outputs": [
+      "removed_volume"
+     ],
+     "state": [
+      "removed_volume"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "material_transfer",
+     "inputs": [
+      "removed_volume",
+      "adhesion_coef"
+     ],
+     "layer": null,
+     "name": "材料转移(铅粉粘到橡皮上)",
+     "note": "★ **转移**是去除的另一半 ⇒ 同一族条目",
+     "outputs": [
+      "transferred_mass",
+      "friction_coeff"
+     ],
+     "state": [
+      "transferred_mass"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "debris",
+     "inputs": [
+      "removed_volume"
+     ],
+     "layer": null,
+     "name": "碎屑/粉尘(副产物)",
+     "note": "副产物 ⇒ 同族条目可带出",
+     "outputs": [
+      "debris_mass"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [
+      "mech.finger_pad"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "pressure_control",
+     "inputs": [
+      "normal_force",
+      "pad_stiffness"
+     ],
+     "layer": null,
+     "name": "压感与手感(人控力)",
+     "note": "接触力有;★ 人手控制力(闭环)未建模",
+     "outputs": [
+      "pad_force"
+     ],
+     "state": [],
+     "tier": "T2"
+    }
+   ],
+   "why": "考察「去除 + 转移」⇒ 摩擦磨损的另一半"
+  },
+  {
+   "id": "pencil_writing",
+   "name": "铅笔写字留痕并发声",
+   "phenomena": [
+    {
+     "covered_by": [
+      "asm.friction"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "friction",
+     "inputs": [
+      "contact_state",
+      "target_friction"
+     ],
+     "layer": null,
+     "name": "摩擦(铅芯-纸)",
+     "note": "★ 已覆盖",
+     "outputs": [
+      "friction_coeff"
+     ],
+     "state": [
+      "slip"
+     ],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.constitutive",
+     "grain": "L2",
+     "id": "plastic_scratch",
+     "inputs": [
+      "normal_force",
+      "yield_stress",
+      "hardening_modulus"
+     ],
+     "layer": null,
+     "name": "塑性划痕(铅芯压出沟槽)",
+     "note": "★ 框架**只有线弹性** ⇒ 塑性完全缺",
+     "outputs": [
+      "groove_depth"
+     ],
+     "state": [
+      "plastic_strain"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "material_removal",
+     "inputs": [
+      "normal_force",
+      "slip_velocity"
+     ],
+     "layer": null,
+     "name": "材料去除(铅被磨下)",
+     "note": "去除族",
+     "outputs": [
+      "removed_volume"
+     ],
+     "state": [
+      "removed_volume"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mat.removal",
+     "grain": "L2",
+     "id": "transfer",
+     "inputs": [
+      "removed_volume",
+      "adhesion_coef"
+     ],
+     "layer": null,
+     "name": "石墨转移到纸面",
+     "note": "转移族",
+     "outputs": [
+      "transferred_mass"
+     ],
+     "state": [
+      "transferred_mass"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "mechanism:acoustics",
+     "grain": "L2",
+     "id": "sound",
+     "inputs": [
+      "friction_coeff",
+      "slip_velocity",
+      "acoustic_stiffness"
+     ],
+     "layer": null,
+     "name": "书写声(摩擦激励的振动)",
+     "note": "★ 声学 ⇒ 需模态 ⇒ 框架有 modal 挂载点(T3)⇒ **应显式拒绝并登记**",
+     "outputs": [
+      "sound_level"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [
+      "mech.finger_pad"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "force_feedback",
+     "inputs": [
+      "normal_force"
+     ],
+     "layer": null,
+     "name": "书写力反馈(手感)",
+     "note": "接触力可给;人感量化缺",
+     "outputs": [
+      "felt_force"
+     ],
+     "state": [],
+     "tier": "T2"
+    }
+   ],
+   "why": "考察「塑性」+「材料转移」+「声学」三族同时出现"
+  },
+  {
+   "id": "basketball_bounce",
+   "name": "篮球弹起",
+   "phenomena": [
+    {
+     "covered_by": [
+      "le.gcode_motion"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "ballistic",
+     "inputs": [
+      "launch_velocity",
+      "gravity"
+     ],
+     "layer": null,
+     "name": "抛体运动",
+     "note": "★ 运动学可给(框架的运动学是声明式的)",
+     "outputs": [
+      "position",
+      "velocity"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "mechanism:impact-solver",
+     "grain": "L2",
+     "id": "impact",
+     "inputs": [
+      "impact_velocity",
+      "restitution"
+     ],
+     "layer": null,
+     "name": "碰撞与恢复系数",
+     "note": "★ D-5:冲击/互补接触**明确不支持** ⇒ 框架须**显式判不了**(三态)",
+     "outputs": [
+      "rebound_velocity"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:flex.body",
+     "grain": "L2",
+     "id": "ball_deformation",
+     "inputs": [
+      "ball_stiffness",
+      "inflation_pressure"
+     ],
+     "layer": null,
+     "name": "球体扁陷(柔性体)",
+     "note": "★ 成员本身要有形变 ⇒ 框架成员是刚体(接触层除外)⇒ **最大抽象缺口**",
+     "outputs": [
+      "contact_force"
+     ],
+     "state": [
+      "compression"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:flex.body",
+     "grain": "L2",
+     "id": "damping",
+     "inputs": [
+      "damping_coef"
+     ],
+     "layer": null,
+     "name": "能量损失(黏滞+声+热)",
+     "note": "与柔性体同一条目",
+     "outputs": [
+      "energy_loss"
+     ],
+     "state": [
+      "compression"
+     ],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "mechanism:acoustics",
+     "grain": "L2",
+     "id": "bounce_sound",
+     "inputs": [
+      "impact_velocity"
+     ],
+     "layer": null,
+     "name": "落地声",
+     "note": "声学族",
+     "outputs": [
+      "sound_level"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [
+      "asm.friction",
+      "mech.revolute"
+     ],
+     "gap": "covered",
+     "grain": "L1",
+     "id": "rolling_after",
+     "inputs": [
+      "contact_state",
+      "target_friction"
+     ],
+     "layer": null,
+     "name": "落地后滚动",
+     "note": "★ 已覆盖",
+     "outputs": [
+      "friction_coeff"
+     ],
+     "state": [
+      "slip"
+     ],
+     "tier": "T1"
+    }
+   ],
+   "why": "考察「冲击/互补接触」⇒ D-5 边界;考察柔性体"
+  },
+  {
+   "id": "droplet_impact",
+   "name": "水滴破碎",
+   "phenomena": [
+    {
+     "covered_by": [],
+     "gap": "model:multiphase.surface",
+     "grain": "L2",
+     "id": "surface_tension",
+     "inputs": [
+      "surface_tension",
+      "density"
+     ],
+     "layer": null,
+     "name": "表面张力成球",
+     "note": "★ 两相流界面张力 ⇒ T3 ⇒ 框架只应显式拒绝",
+     "outputs": [
+      "droplet_shape"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:multiphase.surface",
+     "grain": "L2",
+     "id": "wetting",
+     "inputs": [
+      "surface_energy_a",
+      "surface_energy_b"
+     ],
+     "layer": null,
+     "name": "润湿(接触角)",
+     "note": "与上同族",
+     "outputs": [
+      "contact_angle"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:multiphase.surface",
+     "grain": "L2",
+     "id": "spreading",
+     "inputs": [
+      "viscosity",
+      "density",
+      "speed",
+      "length"
+     ],
+     "layer": null,
+     "name": "铺展(毛细数 Ca)",
+     "note": "与上同族",
+     "outputs": [
+      "spread_radius"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:multiphase.surface",
+     "grain": "L3",
+     "id": "fragmentation",
+     "inputs": [
+      "inertial_force",
+      "surface_tension_force"
+     ],
+     "layer": null,
+     "name": "破碎/飞溅(Weber 数)",
+     "note": "★ 破碎 ⇒ 需要自由面追踪 ⇒ 明确超出框架",
+     "outputs": [
+      "fragment_count"
+     ],
+     "state": [],
+     "tier": "T3"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:mass.sorption",
+     "grain": "L1",
+     "id": "evaporation",
+     "inputs": [
+      "latent_heat",
+      "humidity_gradient"
+     ],
+     "layer": null,
+     "name": "蒸发/冷凝",
+     "note": "★ 与吸水同族(质量↔相变)⇒ 同一条目",
+     "outputs": [
+      "mass_loss"
+     ],
+     "state": [
+      "temp"
+     ],
+     "tier": "T2"
+    }
+   ],
+   "why": "最难的一个 ⇒ 检验框架能不能**诚实地说自己不行**"
+  }
+ ],
+ "grain_legend": {
+  "L0": "机构级(什么都不建)",
+  "L1": "尺寸级(齿轮=圆柱)",
+  "L2": "几何级(真齿廓/真外形)",
+  "L3": "接触级(接触力学结果)"
+ },
+ "note": "★ 八案例物理现象清单(机器读底账)⇒ 覆盖度机检 tools/validate/check_physics_coverage.py 逐条对账「已覆盖 / 需新条目 / 需新机制」⇒ 缺口不许悄悄变大。★ grain = 几何粒度(L0–L3);tier = 计算档(T1–T3);layer = 分段抽象层(状态/本构/过程/判据)。",
+ "schema": "simspace-physics-cases/1.0",
+ "tier_legend": {
+  "T1": "闭式(一步算完)",
+  "T2": "逐帧积分(状态随步推进)",
+  "T3": "需外部求解器(框架只登记 + 显式拒绝)"
+ }
+}

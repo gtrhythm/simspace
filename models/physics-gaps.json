@@ -1,0 +1,562 @@
+{
+ "gaps": [
+  {
+   "criteria": [
+    "累计磨损深度 ≤ 允许值",
+    "转移后摩擦仍在设计范围",
+    "去除量在预算内"
+   ],
+   "grain": "L2",
+   "id": "mat.removal",
+   "phenomena": [
+    "abrasive_wear",
+    "material_removal",
+    "abrasive_removal",
+    "material_transfer",
+    "debris",
+    "transfer"
+   ],
+   "priority": "P0",
+   "reads": [
+    "normal_force",
+    "slip_velocity",
+    "hardness",
+    "wear_coefficient",
+    "adhesion_coef"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "8 个现象横跨 5 个案例 ⇒ 覆盖面最广;且能直接接在 asm.friction 的滑移功上",
+   "writes": [
+    "removed_volume",
+    "transferred_mass",
+    "wear_depth",
+    "debris_mass"
+   ]
+  },
+  {
+   "criteria": [
+    "应力 ≤ 屈服(不压溃)",
+    "卸载后残余变形 ≤ 允许",
+    "循环后刚度退化 ≤ 允许"
+   ],
+   "grain": "L2",
+   "id": "mat.constitutive",
+   "phenomena": [
+    "hysteresis",
+    "plastic_scratch",
+    "tearing"
+   ],
+   "priority": "P0",
+   "reads": [
+    "normal_force",
+    "yield_stress",
+    "hardening_modulus",
+    "elastic_modulus",
+    "plastic_modulus"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 B 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "框架只有线弹性 ⇒ 一切『被压出痕』的物理都表达不了",
+   "writes": [
+    "plastic_strain",
+    "contact_force",
+    "groove_depth"
+   ]
+  },
+  {
+   "criteria": [
+    "形变量 ≤ 允许",
+    "恢复系数在区间",
+    "能量损失在预算内"
+   ],
+   "grain": "L2",
+   "id": "flex.body",
+   "phenomena": [
+    "ball_deformation",
+    "damping"
+   ],
+   "priority": "P1",
+   "reads": [
+    "ball_stiffness",
+    "inflation_pressure",
+    "damping_coef",
+    "compression"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 C 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "成员本身要能变形 ⇒ 框架成员目前是刚体(接触层除外)⇒ 轮胎/篮球都建不出来",
+   "writes": [
+    "contact_force",
+    "energy_loss",
+    "compression"
+   ]
+  },
+  {
+   "criteria": [
+    "声明的派生几何与重算一致(门禁核)"
+   ],
+   "depends_on": [
+    "flex.body"
+   ],
+   "grain": "L2",
+   "id": "flexible-member",
+   "phenomena": [],
+   "priority": "P1",
+   "reads": [],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 C 族 + §4 G 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "mechanism",
+   "why": "★ 成员要有『随状态演化的形变』这一档 ⇒ 与 geometry-evolution 同族",
+   "why_note": "★ 它是 `flex.body` 条目的**前提机制**(成员要能随状态变形)⇒ 本身不直接标注现象",
+   "writes": []
+  },
+  {
+   "criteria": [
+    "声明的派生几何与重算一致(门禁核)"
+   ],
+   "grain": "L2",
+   "id": "geometry-evolution",
+   "phenomena": [
+    "swelling"
+   ],
+   "priority": "P1",
+   "reads": [],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 G 族 + §5",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "mechanism",
+   "why": "★ A/B/C 三族都依赖它 ⇒ 它是『族』的底座 ⇒ 先后做它,后面三族才做得动",
+   "writes": []
+  },
+  {
+   "criteria": [
+    "声明的派生材料与重算一致(门禁核)"
+   ],
+   "depends_on": [
+    "mat.sorption"
+   ],
+   "grain": "L2",
+   "id": "material-evolution",
+   "phenomena": [],
+   "priority": "P1",
+   "reads": [],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 G 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "mechanism",
+   "why": "吸水⇒软化 ⇒ 材料属性随状态变 ⇒ 与 geometry-evolution 配对",
+   "why_note": "★ 它是 `mat.sorption` 的**前提机制**(材料属性随含湿量变)⇒ 本身不直接标注现象",
+   "writes": []
+  },
+  {
+   "criteria": [
+    "含水量在区间(不软到失效)",
+    "透气率达标",
+    "干燥后残余变形 ≤ 允许"
+   ],
+   "grain": "L2",
+   "id": "mat.sorption",
+   "phenomena": [
+    "capillary_absorption",
+    "saturation",
+    "softening"
+   ],
+   "priority": "P2",
+   "reads": [
+    "permeability",
+    "saturation_capacity",
+    "humidity",
+    "equivalent_modulus"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族 + irregular-body-modeling.md §4.3",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "海绵吸水的本体;与 mass.sorption 同族(质量↔相变)⇒ 合并成一个条目更省",
+   "writes": [
+    "moisture_content",
+    "absorbed_mass",
+    "effective_modulus"
+   ]
+  },
+  {
+   "criteria": [
+    "质量流失在预算内"
+   ],
+   "grain": "L1",
+   "id": "mass.sorption",
+   "phenomena": [
+    "evaporation"
+   ],
+   "priority": "P2",
+   "reads": [
+    "latent_heat",
+    "humidity_gradient",
+    "temp"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "水滴蒸发 ⇒ 与吸水同族 ⇒ 应并入 mat.sorption ⇒ 登记时先按现象归属,实施时合并",
+   "writes": [
+    "mass_loss",
+    "moisture_content"
+   ]
+  },
+  {
+   "criteria": [
+    "接地压强 ≤ 许用",
+    "接地面积在设计范围"
+   ],
+   "grain": "L2",
+   "id": "contact.area_elastic",
+   "phenomena": [
+    "contact_patch"
+   ],
+   "priority": "P1",
+   "reads": [
+    "load",
+    "tire_stiffness",
+    "inflation_pressure",
+    "modulus_a",
+    "poisson_a"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 D 族",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "现有 Hertz 是**线接触**;轮胎是**面接触** ⇒ 接地斑与压强分布算不出",
+   "writes": [
+    "contact_pressure",
+    "contact_area"
+   ]
+  },
+  {
+   "criteria": [
+    "侧偏力在区间",
+    "回正力矩 ≥ 最小"
+   ],
+   "grain": "L2",
+   "id": "tire.mechanics",
+   "phenomena": [
+    "self_aligning",
+    "lateral_force"
+   ],
+   "priority": "P2",
+   "reads": [
+    "slip_angle",
+    "cornering_stiffness",
+    "load"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "轮胎侧偏力学(Pacejka 类)⇒ 与滚动阻力同族",
+   "writes": [
+    "lateral_force",
+    "aligning_moment"
+   ]
+  },
+  {
+   "criteria": [
+    "滚动阻力矩 ≤ 允许"
+   ],
+   "grain": "L2",
+   "id": "tire.rolling",
+   "phenomena": [
+    "rolling_resistance"
+   ],
+   "priority": "P2",
+   "reads": [
+    "rolling_resistance_coef",
+    "load",
+    "tire_stiffness"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 A 族",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "滚动阻力不是摩擦,是**形变损耗**⇒ 需柔性体 ⇒ 依赖 flex.body",
+   "writes": [
+    "rolling_moment"
+   ]
+  },
+  {
+   "criteria": [
+    "浮力 ≥ 载重(含安全系数)"
+   ],
+   "grain": "L1",
+   "id": "hyd.buoyancy",
+   "phenomena": [
+    "buoyancy"
+   ],
+   "priority": "P2",
+   "reads": [
+    "displaced_volume",
+    "fluid_density"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "流体对刚体的**体力**⇒ 框架只有气路 0-D ⇒ 缺这一整类",
+   "writes": [
+    "buoyant_force"
+   ]
+  },
+  {
+   "criteria": [
+    "推力 ≥ 阻力(可达航速)",
+    "阻力矩在预算内"
+   ],
+   "grain": "L1",
+   "id": "hyd.drag",
+   "phenomena": [
+    "hydrodynamic_drag",
+    "steady_speed"
+   ],
+   "priority": "P2",
+   "reads": [
+    "fluid_density",
+    "drag_coeff",
+    "wetted_area",
+    "speed"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "F=½ρCdAv² ⇒ 与气路阻力**不是同一口径**(Cd/密度/面积都不同)",
+   "writes": [
+    "drag_force"
+   ]
+  },
+  {
+   "criteria": [
+    "推力 ≥ 阻力"
+   ],
+   "grain": "L1",
+   "id": "hyd.propulsion",
+   "phenomena": [
+    "propulsion"
+   ],
+   "priority": "P2",
+   "reads": [
+    "screw_pitch",
+    "propeller_efficiency",
+    "shaft_torque"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "电机有(mech.motor)⇒ 但**推力**是流体-螺旋桨交互 ⇒ 缺",
+   "writes": [
+    "thrust"
+   ]
+  },
+  {
+   "criteria": [
+    "横摇角在限值内"
+   ],
+   "grain": "L2",
+   "id": "hyd.hydrodynamics",
+   "phenomena": [
+    "roll_pitch"
+   ],
+   "priority": "P2",
+   "reads": [
+    "added_mass",
+    "damping",
+    "wave_height"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族 + models/catalog.json 的 T3 挂载点",
+   "status": "已显式拒绝",
+   "tier": "T3",
+   "type": "model",
+   "why": "自由面耦合 ⇒ T3 ⇒ 框架**显式拒绝**并给外部求解器契约",
+   "writes": [
+    "roll_moment"
+   ]
+  },
+  {
+   "criteria": [
+    "浪高在限值内"
+   ],
+   "grain": "L2",
+   "id": "hyd.waves",
+   "phenomena": [
+    "wave_motion"
+   ],
+   "priority": "P2",
+   "reads": [
+    "wave_height",
+    "wave_period",
+    "water_depth"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族 + models/catalog.json 的 T3 挂载点",
+   "status": "已显式拒绝",
+   "tier": "T3",
+   "type": "model",
+   "why": "自由面 ⇒ 需外部求解器 ⇒ 框架只应**显式拒绝**",
+   "writes": [
+    "wave_force"
+   ]
+  },
+  {
+   "criteria": [
+    "弯曲应力 ≤ 许用",
+    "挠度 ≤ 允许"
+   ],
+   "grain": "L2",
+   "id": "struct.bending",
+   "phenomena": [
+    "hull_bending"
+   ],
+   "priority": "P2",
+   "reads": [
+    "hull_stiffness",
+    "wave_load",
+    "hull_length"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "弹簧只能给**单点**挠度 ⇒ 分布梁需 T2",
+   "writes": [
+    "bending_moment",
+    "deflection"
+   ]
+  },
+  {
+   "criteria": [
+    "铺展率在区间",
+    "液滴半径 ≤ 允许"
+   ],
+   "grain": "L3",
+   "id": "multiphase.surface",
+   "phenomena": [
+    "surface_tension",
+    "wetting",
+    "spreading",
+    "fragmentation"
+   ],
+   "priority": "P2",
+   "reads": [
+    "surface_tension",
+    "density",
+    "viscosity",
+    "speed",
+    "surface_energy_a",
+    "surface_energy_b"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 E 族 + models/catalog.json 的 T3 挂载点",
+   "status": "已显式拒绝",
+   "tier": "T3",
+   "type": "model",
+   "why": "两相流界面张力/破碎 ⇒ 明确超出框架 ⇒ 但框架必须**诚实地说不行**",
+   "writes": [
+    "droplet_shape",
+    "contact_angle",
+    "spread_radius",
+    "fragment_count"
+   ]
+  },
+  {
+   "criteria": [
+    "声级 ≤ 限值"
+   ],
+   "grain": "L2",
+   "id": "acoustics",
+   "phenomena": [
+    "sound",
+    "bounce_sound"
+   ],
+   "priority": "P2",
+   "reads": [
+    "friction_coeff",
+    "slip_velocity",
+    "acoustic_stiffness"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 F 族 + models/catalog.json 的 modal 挂载点",
+   "status": "已显式拒绝",
+   "tier": "T3",
+   "type": "mechanism",
+   "why": "声学 ⇒ 需模态 ⇒ 已有 modal 挂载点 ⇒ 关键是**显式判不了**(三态),不假装能算",
+   "writes": [
+    "sound_level"
+   ]
+  },
+  {
+   "criteria": [
+    "反弹速度在区间",
+    "无穿透"
+   ],
+   "grain": "L2",
+   "id": "impact-solver",
+   "phenomena": [
+    "impact"
+   ],
+   "priority": "P1",
+   "reads": [
+    "impact_velocity",
+    "restitution"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4 F 族 + docs/design/model-library/t3-mounts.md",
+   "status": "已显式拒绝",
+   "tier": "T3",
+   "type": "mechanism",
+   "why": "D-5:冲击/互补接触**明确不支持** ⇒ 框架须**显式判不了** ⇒ 已有 impact.impact_response 挂载点",
+   "writes": [
+    "rebound_velocity"
+   ]
+  },
+  {
+   "criteria": [
+    "预紧力在区间",
+    "self_lock_margin ≥ 0(不滑丝)",
+    "engaged_turns ≥ 6(旋合足够)"
+   ],
+   "grain": "L2",
+   "id": "asm.thread_pair",
+   "phenomena": [],
+   "priority": "P1",
+   "reads": [
+    "thread_pitch",
+    "thread_length",
+    "preload_torque",
+    "torque_coef",
+    "target_friction"
+   ],
+   "spec": "docs/design/model-library/irregular-body-modeling.md §4.1",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "★ 由实例(螺丝螺母)反推 ⇒ 不属八案例但同族;asm.* 角色名写死 ⇒ 螺纹需专用条目",
+   "writes": [
+    "axial_preload",
+    "thread_moment",
+    "self_lock_margin",
+    "engaged_turns"
+   ]
+  }
+ ],
+ "note": "★ 八案例反推出的物理覆盖缺口登记(机器读)⇒ 门禁 tools/validate/check_physics_coverage.py 双向对账 models/physics-cases.json ⇒ **缺口不许悄悄变大,也不许悄悄消失**。",
+ "rules": {
+  "priority": "P0 先做(覆盖面广或被别的族依赖)· P1 次之 · P2 多数应走 T3 显式拒绝 + 挂载点",
+  "status": "待建 = 还没写实现 · 已登记规格 = 规格已在文档里 · 已显式拒绝 = 判为 T3 并给出挂载点(框架不假装能算)",
+  "type": "model = 需新模型条目(有 id/读集/写集/判据/粒度)· mechanism = 需新机制(框架能力扩展,不是模型)"
+ },
+ "schema": "simspace-physics-gaps/1.0"
+}
