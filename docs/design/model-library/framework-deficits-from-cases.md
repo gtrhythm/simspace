@@ -1,7 +1,7 @@
 # 八案例反推出的**框架设计层面**不足（2026-12-18）
 
 - 状态：现行（2026-12-18 立）
-- 关联：[`segmented-abstraction.md`](./segmented-abstraction.md)（分段抽象准则）· [ADR-0064](../../../adr/0064-physics-coverage-and-segmented-abstraction.md)· [`mat-removal.md`](./mat-removal.md) · [`mat-constitutive.md`](./mat-constitutive.md)
+- 关联：[`segmented-abstraction.md`](./segmented-abstraction.md)（分段抽象准则）· [ADR-0064](../../adr/0064-physics-coverage-and-segmented-abstraction.md)· [`mat-removal.md`](./mat-removal.md) · [`mat-constitutive.md`](./mat-constitutive.md)
 - 底账：`models/physics-cases.json`（需求侧）· `models/physics-coverage.json`（现状侧）· 门禁 `tools/validate/check_physics_coverage.py`
 
 > ★ **这份文档回答的不是「缺哪些模型」，而是「框架的哪一层设计不足」**——
