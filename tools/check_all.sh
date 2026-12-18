@@ -194,6 +194,9 @@ run "几何→物理参数导出门禁(网格真值)" python3 tools/validate/che
 # ★ **物理覆盖度对账**(2026-12-17 · ADR-0064):八案例现象清单 ⇄ 模型库 ⇄ 缺口登记
 #   ⇒ 「物理做得出来」与「知道自己缺什么」同时被机检盯着:缺口既不许悄悄变大,也不许悄悄消失
 run "物理覆盖度对账(八案例)" python3 tools/validate/check_physics_coverage.py
+# ★ **发射档产物 ⇄ 文档 对账**(2026-12-18):文档里每个数 == 产物实测
+#   ⇒ 产物漂了 ⇒ 文档自动红 ⇒ 防「文档过时」(旧文档就漂过三处:精确档颜色/兜底件数/两档差异只给结论)
+run "发射档产物⇄文档对账" python3 tools/validate/check_emission_profiles.py
 run "全局一致性 selfcheck"      python3 docs/design/selfcheck.py
 if [[ $QUICK -eq 0 ]]; then
   run "外部解析器(OCCT·trimesh·ezdxf)" python3 tools/validate/validate_external.py

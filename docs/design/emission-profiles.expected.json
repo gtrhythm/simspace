@@ -1,0 +1,111 @@
+{
+ "apps": {
+  "coffee-switch-actuator": {
+   "exact_profile": {
+    "analytic": 5,
+    "colored_members": 3,
+    "colour_rgb": 3,
+    "faces": 108,
+    "faceted": 0,
+    "nauo": 14,
+    "product_names": 3,
+    "rel_err_max": 0.018102266249673215,
+    "rel_err_median": 2.1399570097980877e-05,
+    "solids": 5
+   },
+   "flat_profile": {
+    "colour_rgb": 9,
+    "faces": 11830,
+    "nauo": 18,
+    "product_names": 19,
+    "solids": 26
+   }
+  },
+  "lab-thermal": {
+   "exact_profile": {
+    "analytic": 12,
+    "colored_members": 8,
+    "colour_rgb": 5,
+    "faces": 312,
+    "faceted": 3,
+    "nauo": 36,
+    "product_names": 8,
+    "rel_err_max": 2.9623738847392858e-05,
+    "rel_err_median": 8.022771456322994e-07,
+    "solids": 12
+   },
+   "flat_profile": {
+    "colour_rgb": 9,
+    "faces": 15592,
+    "nauo": 15,
+    "product_names": 16,
+    "solids": 14
+   },
+   "tree_profile": {
+    "colour_rgb": 8,
+    "faces": 15592,
+    "nauo": 647,
+    "product_names": 15,
+    "solids": 14
+   }
+  },
+  "laser-engraver": {
+   "exact_profile": {
+    "analytic": 12,
+    "colored_members": 3,
+    "colour_rgb": 3,
+    "faces": 267,
+    "faceted": 0,
+    "nauo": 35,
+    "product_names": 3,
+    "rel_err_max": 0.017593843079940327,
+    "rel_err_median": 3.5334656754311015e-06,
+    "solids": 14
+   },
+   "flat_profile": {
+    "colour_rgb": 11,
+    "faces": 18622,
+    "nauo": 13,
+    "product_names": 14,
+    "solids": 21
+   },
+   "tree_profile": {
+    "colour_rgb": 10,
+    "faces": 18622,
+    "nauo": 48,
+    "product_names": 13,
+    "solids": 21
+   }
+  },
+  "telehand": {
+   "exact_profile": {
+    "analytic": 75,
+    "colored_members": 27,
+    "colour_rgb": 4,
+    "faces": 1260,
+    "faceted": 0,
+    "nauo": 195,
+    "product_names": 27,
+    "rel_err_max": 0.00030810860570527074,
+    "rel_err_median": 1.771032401941255e-05,
+    "solids": 75
+   },
+   "flat_profile": {
+    "colour_rgb": 9,
+    "faces": 51494,
+    "nauo": 84,
+    "product_names": 85,
+    "solids": 84
+   },
+   "tree_profile": {
+    "colour_rgb": 9,
+    "faces": 51494,
+    "nauo": 250,
+    "product_names": 84,
+    "solids": 84
+   }
+  }
+ },
+ "note": "★ **期望值**(人工审定)⇒ 门禁重跑实测并逐项对账 ⇒ 产物漂了 ⇒ 文档与本文件都红 ⇒ 防止『文档里的数』过时。★ 不查文件大小(随压缩/格式微动);查几何计数与精度边界的实测值。",
+ "schema": "simspace-emission-profiles-expected/1.0"
+}
