@@ -1,0 +1,162 @@
+{
+ "format": "simspace-shots/1.0",
+ "note": "机位表:每个机位给出**相机外参**与**灯光声明**。它们是**观测声明**(归交接面),不是渲染器的私货(SP-43 / SP-56)。换机位 ⇒ 换一张图;判定结论一个字不变。★ 2026-12-19 补:咖啡机开关执行器此前没有渲染资产 ⇒ 按 laser 的机位表派生(相对机位 ⇒ 尺度按本机 0.30 m 取)。",
+ "shots": {
+  "hero": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     1.65,
+     -1.5,
+     0.78
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.09
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "产品主图:四分之三视角 + 侧上方主光(有阴影、有立体感)+ 冷补光"
+  },
+  "iso": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     1.5,
+     -1.55,
+     1.03
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.08
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.62,
+      -0.55,
+      0.56
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.45,
+      -0.35,
+      0.48
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "等轴测:看结构关系"
+  },
+  "front": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     0.05,
+     -1.85,
+     0.43
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.05
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.35,
+      -0.72,
+      0.6
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.62,
+      0.45
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "正视图:看正面比例"
+  },
+  "detail_switch": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     0.52,
+     -0.62,
+     0.31
+    ],
+    "target_offset": [
+     0.015,
+     0.0,
+     0.05
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.85,
+      -0.3,
+      0.44
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.55,
+      -0.2,
+      0.55
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "拨动器特写:看开关舌片与连杆"
+  }
+ }
+}

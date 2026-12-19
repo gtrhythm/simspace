@@ -35,7 +35,9 @@ import time
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 BIN = os.path.join(ROOT, "kernel-rs", "target", "release")
-APPS = ["laser-engraver"]          # ★ 只有它有渲染资产(机位表 + 材质 + 纹理 + 环境)
+# ★ 渲染所需的**最小资产** = 空间定义 + 视觉映射表 + 机位表
+#   (材质 DSL / 纹理 / 环境 **可选** ⇒ 渲染器有默认值 ⇒ 缺它们也能出图)
+#   ⇒ 2026-12-19:coffee-switch-actuator 补了机位表 ⇒ 也能出图(默认材质)
 
 
 SPACE_FILE = {"laser-engraver": "le-engraver.json",
@@ -92,14 +94,20 @@ def render_one(paths, shots_json, shot_name, work):
         cands = sorted(os.listdir(os.path.join(work, "pose")))
         pose = os.path.join(work, "pose", cands[-1])
     out = os.path.join(work, "out")
-    r2 = subprocess.run([os.path.join(BIN, "cprime_raster"),
-                         "--pose", pose, "--out", out, "--map", paths["map"],
-                         "--material-dsl", paths["materials"],
-                         "--geometry-assets", paths["meshes"],
-                         "--texture-dir", paths["tex"],
-                         "--env-asset", paths["env"],
-                         "--preset", "quality", "--resolution", paths["resolution"]],
-                        capture_output=True, text=True)
+    cmd = [os.path.join(BIN, "cprime_raster"),
+           "--pose", pose, "--out", out,
+           # ★ **必须显式传 --space**:渲染器的默认值是 laser 的空间
+           #   (`obs.rs:7629` ⇒ apps/laser-engraver/space/le-engraver.json)
+           #   ⇒ 不传就会在 laser 的成员里找别台的部件 ⇒ 「空间定义里没有成员 X」
+           "--space", paths["space"],
+           "--map", paths["map"],
+           "--geometry-assets", paths["meshes"]]
+    for k in ("materials", "tex", "env"):
+        if paths.get(k):
+            cmd += [{"materials": "--material-dsl", "tex": "--texture-dir",
+                     "env": "--env-asset"}[k], paths[k]]
+    cmd += ["--preset", "quality", "--resolution", paths["resolution"]]
+    r2 = subprocess.run(cmd, capture_output=True, text=True)
     if r2.returncode != 0:
         raise RuntimeError("cprime_raster 失败:%s" % (r2.stderr or r2.stdout)[-200:])
     raw = os.path.join(out, "raw", "frame_00000.rgb")
@@ -186,16 +194,20 @@ def main():
                     help="环绕半径倍率(机位表的 eye_offset 相对主体 ⇒ 1.0 常切边 ⇒ 调大让整机入画)")
     args = ap.parse_args()
 
-    if args.app not in APPS:
-        print("  [FAIL] %s 没有渲染资产(机位表/材质/纹理/环境)⇒ 出不了图" % args.app)
-        return 1
     paths = app_paths(args.app)
     paths["resolution"] = args.resolution
-    for k in ("space", "map", "shots", "materials", "meshes", "tex", "env"):
+    for k in ("space", "map", "shots", "meshes"):
         p = paths[k]
         if not os.path.exists(p):
-            print("  [FAIL] 缺 %s ⇒ %s" % (p, k))
+            print("  [FAIL] 缺 %s ⇒ %s(渲染的最小资产:空间+视觉映射表+机位表+网格资产)" % (p, k))
             return 1
+    # 材质 / 纹理 / 环境 **可选**(渲染器有默认值)⇒ 有就传,没有就不传
+    opt = []
+    for k, flag in (("materials", "--material-dsl"), ("tex", "--texture-dir"), ("env", "--env-asset")):
+        if paths[k] and os.path.exists(paths[k]):
+            opt.append((flag, paths[k]))
+        else:
+            paths[k] = None
     out_dir = args.out or os.path.join(ROOT, "artifacts", "render", "orbit", args.app)
     os.makedirs(out_dir, exist_ok=True)
     frames_dir = os.path.join(out_dir, "frames")
