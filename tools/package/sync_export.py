@@ -19,6 +19,11 @@ import shutil
 import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+# ★ **软链接目标用「真仓」**(2026-12-19):农场 `/opt/simspace` 是**符号链接农场**,
+#   宿主机(如 vscode 挂 `/data/wyc/for_docker/`)上**看不到** `/opt` ⇒ 绝对路径链接在那里必悬空。
+#   ⇒ ⇒ 链接**相对**且指向真仓 ⇒ 只要「整棵 simspace-root 树在同一根下可见」就成立
+#   (容器内 /simspace-root/… ⇒ 宿主上 /data/wyc/for_docker/simspace-root/… ⇒ 同构 ⇒ 相对路径照旧解析)。
+TRUE_ROOT = os.environ.get("SIMSPACE_TRUE_ROOT", "/simspace-root/projects/simspace")
 DEFAULT_EXPORT = "/simspace-root/export/simspace-deliverables-20261127"
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 NAME = {"telehand": "遥操作手", "coffee-switch-actuator": "咖啡机开关执行器",
@@ -69,7 +74,9 @@ def build_link_plan():
     """⇒ [(绝对源路径, 相对目标路径)] —— 只收**存在的**目标。"""
     plan = []
 
-    def add(src_abs, dst_rel):
+    def add(src_rel_true, dst_rel):
+        """src_rel_true = 相对**真仓**的路径 ⇒ 解析成绝对路径(真仓根可 env 覆盖)。"""
+        src_abs = os.path.join(TRUE_ROOT, src_rel_true)
         if os.path.exists(src_abs):
             plan.append((src_abs, dst_rel))
 
@@ -77,15 +84,17 @@ def build_link_plan():
     for app in VIEW_APPS:
         art = os.path.join(ROOT, "artifacts", app)
         for f in ("assembly.step", "assembly-tree.step", "assembly-exact.step"):
-            add(os.path.join(art, f), os.path.join("view", "cad", app, f))
+            add(os.path.join("artifacts", app, f), os.path.join("view", "cad", app, f))
         em = os.path.join(art, "exact-mesh")
         if os.path.isdir(em):
             for f in sorted(os.listdir(em)):
-                add(os.path.join(em, f), os.path.join("view", "cad", app, "exact-mesh", f))
+                add(os.path.join("artifacts", app, "exact-mesh", f),
+                    os.path.join("view", "cad", app, "exact-mesh", f))
         md = os.path.join(art, "mesh")
         if os.path.isdir(md):
             for f in sorted(os.listdir(md)):
-                add(os.path.join(md, f), os.path.join("view", "meshes", app, f))
+                add(os.path.join("artifacts", app, "mesh", f),
+                    os.path.join("view", "meshes", app, f))
     # ② 渲染图
     for app in VIEW_APPS:
         for sub in ("render", "asset-render"):
@@ -93,57 +102,65 @@ def build_link_plan():
             if os.path.isdir(d):
                 for f in sorted(os.listdir(d)):
                     if f.endswith(".png"):
-                        add(os.path.join(d, f), os.path.join("view", "renders", app, sub, f))
-        add(os.path.join(ROOT, "artifacts", app, "assembly.png"),
+                        add(os.path.join("artifacts", app, sub, f),
+                            os.path.join("view", "renders", app, sub, f))
+        add(os.path.join("artifacts", app, "assembly.png"),
             os.path.join("view", "renders", app, "assembly.png"))
-        add(os.path.join(ROOT, "artifacts", app, "assembly.preview.png"),
+        add(os.path.join("artifacts", app, "assembly.preview.png"),
             os.path.join("view", "renders", app, "assembly.preview.png"))
     for extra in ("artifacts/show/hero_cinematic.png",):
-        add(os.path.join(ROOT, extra), os.path.join("view", "renders", "show", os.path.basename(extra)))
+        add(extra, os.path.join("view", "renders", "show", os.path.basename(extra)))
     g2 = os.path.join(ROOT, "artifacts", "g2")
     if os.path.isdir(g2):
         for f in sorted(os.listdir(g2)):
             if f.endswith(".png"):
-                add(os.path.join(g2, f), os.path.join("view", "renders", "g2", f))
+                add(os.path.join("artifacts", "g2", f), os.path.join("view", "renders", "g2", f))
     # ③ 动态 CAD 动画(四台)
     for app in VIEW_APPS:
-        add(os.path.join(ROOT, "apps", app, "run", "out", "dynamic-cad", "animation.glb"),
+        add(os.path.join("apps", app, "run", "out", "dynamic-cad", "animation.glb"),
             os.path.join("view", "animations", app, "animation.glb"))
     # ④ 本轮的图
     fig = os.path.join(ROOT, "docs", "design", "figures")
     if os.path.isdir(fig):
         for f in sorted(os.listdir(fig)):
-            add(os.path.join(fig, f), os.path.join("view", "figures", f))
+            add(os.path.join("docs", "design", "figures", f), os.path.join("view", "figures", f))
     # ⑤ 可打开的界面
-    add(os.path.join(ROOT, "viewer", "index.html"), os.path.join("view", "views", "simspace-runtime.html"))
+    add(os.path.join("viewer", "index.html"), os.path.join("view", "views", "simspace-runtime.html"))
     for f in ("style.css",):
-        add(os.path.join(ROOT, "viewer", f), os.path.join("view", "views", f))
-    fv = "/simspace-root/projects/framework-view/index.html"
+        add(os.path.join("viewer", f), os.path.join("view", "views", f))
+    fv = os.path.join(os.path.dirname(TRUE_ROOT), "framework-view", "index.html")
     if os.path.exists(fv):
         plan.append((fv, os.path.join("view", "views", "framework-view.html")))
     # ⑥ 关键文档
     for f in ("emission-profiles.md", "goal-ledger-3.md", "overview.md"):
-        add(os.path.join(ROOT, "docs", "design", f), os.path.join("view", "docs", f))
+        add(os.path.join("docs", "design", f), os.path.join("view", "docs", f))
     ml = os.path.join(ROOT, "docs", "design", "model-library")
     if os.path.isdir(ml):
         for f in sorted(os.listdir(ml)):
             if f.endswith(".md"):
-                add(os.path.join(ml, f), os.path.join("view", "docs", "model-library", f))
+                add(os.path.join("docs", "design", "model-library", f),
+                    os.path.join("view", "docs", "model-library", f))
     # ⑦ 三个建模实例(空间定义 + 逐判据请求)
     cm = os.path.join(ROOT, "apps", "benchmark", "experiments", "contact-models")
     if os.path.isdir(cm):
         for f in sorted(os.listdir(cm)):
             if f.endswith(".json") or f.endswith(".md"):
-                add(os.path.join(cm, f), os.path.join("view", "examples", "contact-models", f))
+                add(os.path.join("apps", "benchmark", "experiments", "contact-models", f),
+                    os.path.join("view", "examples", "contact-models", f))
     return plan
 
 
 def make_link(src_abs, dst_abs):
-    """建软链接(已是链接则重建);返回 True=成功。"""
+    """建**相对**软链接(相对链接所在目录)⇒ 整棵树同构即可跨根解析(容器/宿主都行)。
+
+    ★ 为什么用相对而不是绝对:宿主机(如 vscode 挂 `/data/wyc/for_docker/`)上**没有** `/opt`
+      ⇒ 绝对路径链接在那里必悬空 ⇒ ⇒ 相对链接只依赖**目录层级**⇒ 容器内与宿主上都成立。
+    """
     os.makedirs(os.path.dirname(dst_abs), exist_ok=True)
+    rel = os.path.relpath(src_abs, os.path.dirname(dst_abs))
     if os.path.islink(dst_abs):
         try:
-            if os.readlink(dst_abs) == src_abs and os.path.exists(dst_abs):
+            if os.readlink(dst_abs) == rel and os.path.exists(dst_abs):
                 return True
         except OSError:
             pass
@@ -151,7 +168,7 @@ def make_link(src_abs, dst_abs):
     elif os.path.exists(dst_abs):
         return False          # 已有实体文件 ⇒ 不覆盖(不毁掉已拷的内容)
     try:
-        os.symlink(src_abs, dst_abs)
+        os.symlink(rel, dst_abs)
         return True
     except OSError:
         return False
@@ -286,13 +303,34 @@ def main():
         for src_abs, dst_rel in build_link_plan():
             if make_link(src_abs, os.path.join(EXP, dst_rel)):
                 n_link += 1
+    # ★ `--copy` 模式:把 view/ 下的**软链接实体化**(跨机器/异构结构时用)
+    if args.copy and not args.check_only:
+        vdir = os.path.join(EXP, "view")
+        n_flat = 0
+        for dirpath, _dn, fn in os.walk(vdir):
+            for f in sorted(fn):
+                p = os.path.join(dirpath, f)
+                if not os.path.islink(p):
+                    continue
+                tgt = os.path.realpath(p)
+                if not os.path.exists(tgt):
+                    continue
+                os.unlink(p)
+                shutil.copy2(tgt, p)
+                n_flat += 1
+        print("实体化(拷贝模式)：%d 条链接已转为实体文件" % n_flat)
     # 悬空自检:链接在、目标不在 ⇒ 报红(不许"看起来同步了")
     for dirpath, _dn, fn in os.walk(os.path.join(EXP, "view")):
         for f in fn:
             p = os.path.join(dirpath, f)
-            if os.path.islink(p) and not os.path.exists(p):
+            if not os.path.islink(p):
+                continue
+            if not os.path.exists(p):
                 n_dangling += 1
                 print("  ✗ 悬空软链接:%s ⇒ %s" % (os.path.relpath(p, EXP), os.readlink(p)))
+            elif os.path.isabs(os.readlink(p)):
+                n_dangling += 1
+                print("  ✗ 绝对链接(宿主上必悬空):%s ⇒ %s" % (os.path.relpath(p, EXP), os.readlink(p)))
     # 清单 + 根 README
     if not args.check_only:
         rows = []
@@ -384,8 +422,12 @@ def main():
             "| `view/docs/` | 关键文档(发射档现状 · 分段抽象准则 · 框架不足清单 · 台账) | 文本编辑器 |",
             "| `view/examples/contact-models/` | 三个建模实例(螺丝螺母 · 人形海绵 · 磨损副)的空间定义与逐判据请求 | 文本编辑器 / 内核跑 |",
             "",
-            "> ⚠ **软链接指向本机真源**(绝对路径)⇒ **整个目录拷到别的机器会悬空** ⇒",
-            "> ⇒ 要跨机器请用 `python3 tools-src/package/sync_export.py --copy`(实体拷贝,保持旧行为)。",
+            "> ★ **软链接是「相对」的**(例 `../../../../projects/simspace/docs/design/overview.md`)⇒",
+            "> ⇒ 它只依赖**目录层级**⇒ **整棵 `simspace-root` 树在同一根下可见**就成立:",
+            "> 容器内 `/simspace-root/export/…` ⇒ 宿主(如 vscode 挂 `/data/wyc/for_docker/`)上",
+            "> `/data/wyc/for_docker/simspace-root/export/…` ⇒ **同一个相对路径照旧解析** ⇒ 不会悬空。",
+            "> ⇒ 若目录结构**不同构**(或要拷到不相关的机器)⇒ 用 `python3 tools-src/package/sync_export.py --copy`",
+            "> (把 view/ 也**实体化**)⇒ 唯一代价:产物更新后要重跑一次。",
             "> ⇒ 逐条核验:`cat MANIFEST.links.txt`(链接 → 目标 → 目标内容哈希)。",
         ]
         for i, line in enumerate(L):
