@@ -124,6 +124,19 @@ def build_link_plan():
     if os.path.isdir(fig):
         for f in sorted(os.listdir(fig)):
             add(os.path.join("docs", "design", "figures", f), os.path.join("view", "figures", f))
+    # ④' 出图 + 变换视角视频(2026-12-19:用户要「导出一些图片 + 动态变换视角的视频」)
+    #   ⇒ 走仓库已有的完整链路(机位表 ⇒ export_pose ⇒ cprime_raster)⇒ 自研光栅化器出的图
+    for app in VIEW_APPS:
+        od = os.path.join(ROOT, "artifacts", "render", "orbit", app)
+        if not os.path.isdir(od):
+            continue
+        for dirpath, _dn, files in os.walk(od):
+            for f in sorted(files):
+                rel = os.path.relpath(os.path.join(dirpath, f), od)
+                if rel.startswith(".work"):
+                    continue
+                add(os.path.join("artifacts", "render", "orbit", app, rel),
+                    os.path.join("view", "orbit", app, rel))
     # ⑤ 可打开的界面
     add(os.path.join("viewer", "index.html"), os.path.join("view", "views", "simspace-runtime.html"))
     for f in ("style.css",):
@@ -418,6 +431,7 @@ def main():
             "| `view/renders/<app>/` | 渲染图(总装图 + 帧) | 看图器 |",
             "| `view/animations/<app>/animation.glb` | **动态 CAD 动画**(能转视角·能播) | Blender / Windows 3D Viewer |",
             "| `view/figures/` | 本轮成果图(发射档产物对比 · 物理覆盖度) | 看图器 |",
+            "| `view/orbit/<app>/` | ★ **出图 + 变换视角视频**:`shot_*.png`(机位成品图)· `frames/`(环绕逐帧)· `orbit.mp4` / `orbit.gif`(**相机绕主体转**) | 看图器 / 视频播放器 |",
             "| `view/views/` | 可直接打开的界面(仿真运行时 / 框架协调机制交互图) | 浏览器 |",
             "| `view/docs/` | 关键文档(发射档现状 · 分段抽象准则 · 框架不足清单 · 台账) | 文本编辑器 |",
             "| `view/examples/contact-models/` | 三个建模实例(螺丝螺母 · 人形海绵 · 磨损副)的空间定义与逐判据请求 | 文本编辑器 / 内核跑 |",

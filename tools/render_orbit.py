@@ -1,0 +1,256 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""**出图 + 出视频** —— 把动态 CAD 的内容渲成**图片**与**变换视角的视频**。
+
+★ **为什么需要(2026-12-19)**:用户问「动态的 CAD 在 Win 上用什么看」并要
+  「导出一些图片 + 动态变换视角的视频」⇒ ⇒ 交付包里原本只有 `animation.glb`
+  (要在 CAD/3D 查看器里自己看)与 `preview/frame_*.png`(2–5 张静态帧)
+  ⇒ ⇒ **没有任何可直接双击看的图片/视频**⇒ ⇒ 本脚本补上这一层。
+
+★ **走的是仓库已有的完整链路**(不私藏机位 · SP-43/SP-56):
+  机位表 ⇒ `export_pose`(写出相机+灯光交接面)⇒ `cprime_raster`(按交接面渲)
+  ⇒ ⇒ 环绕机位由**机位表**生成(`shots.json` 里的相机是**相对机位**:主体质心 + 偏移)
+  ⇒ ⇒ 换机位只改观测声明 ⇒ **判定结论一个字不变**。
+
+★ **★ 诚实边界(必须随图一起说)**:
+  ① 这些图是**自研光栅化器**(`cprime_raster`)按**空间快照**渲的,
+     **不是**从 `animation.glb` 渲染出来的 ⇒ 几何与位姿**同源**(同一套网格+位姿表),
+     但**渲染路径不同** ⇒ **不要拿这些图判断 CAD/GLB 对不对**。
+  ② 目前只有 **laser-engraver** 有渲染资产(机位表/材质/纹理/环境)⇒ 其余三台出不了图。
+  ③ 视频是**相机绕主体转**,不是设备的运动 ⇒ 设备运动看 `animation.glb`。
+
+用法:
+  python3 tools/render_orbit.py --out artifacts/render/orbit/laser-engraver \
+      --angles 36 --turns 2 --resolution 960x720 --fps 12
+"""
+import argparse
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+BIN = os.path.join(ROOT, "kernel-rs", "target", "release")
+APPS = ["laser-engraver"]          # ★ 只有它有渲染资产(机位表 + 材质 + 纹理 + 环境)
+
+
+SPACE_FILE = {"laser-engraver": "le-engraver.json",
+              "telehand": "telehand.json",
+              "lab-thermal": "lab-thermal.json",
+              "coffee-switch-actuator": "cs-actuator.json"}
+
+
+def app_paths(app):
+    return {
+        "space": os.path.join(ROOT, "apps", app, "space", SPACE_FILE.get(app, app + ".json")),
+        "map": os.path.join(ROOT, "apps", app, "catalog", "visual-map.json"),
+        "shots": os.path.join(ROOT, "apps", app, "catalog", "shots.json"),
+        "materials": os.path.join(ROOT, "apps", app, "materials"),
+        "meshes": os.path.join(ROOT, "apps", app, "assets", "meshes"),
+        "tex": os.path.join(ROOT, "apps", app, "assets", "tex"),
+        "env": os.path.join(ROOT, "apps", app, "assets", "env", "sky_procedural_01.env.json"),
+    }
+
+
+def rotate_offset(offset, up, deg):
+    """把相机偏移绕 up 轴旋转 deg 度(相对机位 ⇒ 主体质心不动 ⇒ 纯环绕)。"""
+    ux, uy, uz = [float(x) for x in up]
+    # 正交化 up,得到两个正交基
+    n = math.sqrt(ux * ux + uy * uy + uz * uz) or 1.0
+    ux, uy, uz = ux / n, uy / n, uz / n
+    # 取一个与 up 不平行的参考向量
+    a = (1.0, 0.0, 0.0) if abs(ux) < 0.9 else (0.0, 1.0, 0.0)
+    # e1 = normalize(a - (a·up)up) ; e2 = up × e1
+    d = a[0] * ux + a[1] * uy + a[2] * uz
+    e1 = (a[0] - d * ux, a[1] - d * uy, a[2] - d * uz)
+    m = math.sqrt(sum(c * c for c in e1)) or 1.0
+    e1 = tuple(c / m for c in e1)
+    e2 = (uy * e1[2] - uz * e1[1], uz * e1[0] - ux * e1[2], ux * e1[1] - uy * e1[0])
+    x, y, z = [float(c) for c in offset]
+    rad = math.radians(deg)
+    c, s = math.cos(rad), math.sin(rad)
+    return [x * c + y * s, -x * s + y * c, z]      # 绕 up(=z) 右手方向
+
+
+def render_one(paths, shots_json, shot_name, work):
+    """跑一次 export_pose + cprime_raster ⇒ 返回 (rgb 字节, 宽, 高)。"""
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(work, exist_ok=True)
+    r1 = subprocess.run([os.path.join(BIN, "export_pose"),
+                         "--space", paths["space"], "--map", paths["map"],
+                         "--shots", shots_json, "--shot", shot_name,
+                         "--steps", "2", "--out", work],
+                        capture_output=True, text=True)
+    if r1.returncode != 0:
+        raise RuntimeError("export_pose 失败:%s" % (r1.stderr or r1.stdout)[-200:])
+    pose = os.path.join(work, "pose", "frame_00001.json")
+    if not os.path.exists(pose):
+        cands = sorted(os.listdir(os.path.join(work, "pose")))
+        pose = os.path.join(work, "pose", cands[-1])
+    out = os.path.join(work, "out")
+    r2 = subprocess.run([os.path.join(BIN, "cprime_raster"),
+                         "--pose", pose, "--out", out, "--map", paths["map"],
+                         "--material-dsl", paths["materials"],
+                         "--geometry-assets", paths["meshes"],
+                         "--texture-dir", paths["tex"],
+                         "--env-asset", paths["env"],
+                         "--preset", "quality", "--resolution", paths["resolution"]],
+                        capture_output=True, text=True)
+    if r2.returncode != 0:
+        raise RuntimeError("cprime_raster 失败:%s" % (r2.stderr or r2.stdout)[-200:])
+    raw = os.path.join(out, "raw", "frame_00000.rgb")
+    man = os.path.join(out, "manifest.json")
+    if not os.path.exists(raw):
+        raise RuntimeError("渲染没产出 raw/frame_00000.rgb")
+    meta = json.load(open(man, encoding="utf-8"))
+    fr = (meta.get("frames") or [{}])[0]
+    w = int(fr.get("width") or 800)
+    h = int(fr.get("height") or 600)
+    return open(raw, "rb").read(), w, h
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--app", default="laser-engraver")
+    ap.add_argument("--out", default="")
+    ap.add_argument("--angles", type=int, default=36, help="一圈的机位数")
+    ap.add_argument("--turns", type=int, default=2, help="转几圈")
+    ap.add_argument("--resolution", default="960x720")
+    ap.add_argument("--fps", type=int, default=12)
+    ap.add_argument("--base-shot", default="hero", help="拿哪个机位当环绕基准")
+    ap.add_argument("--radius", type=float, default=1.55,
+                    help="环绕半径倍率(机位表的 eye_offset 相对主体 ⇒ 1.0 常切边 ⇒ 调大让整机入画)")
+    args = ap.parse_args()
+
+    if args.app not in APPS:
+        print("  [FAIL] %s 没有渲染资产(机位表/材质/纹理/环境)⇒ 出不了图" % args.app)
+        return 1
+    paths = app_paths(args.app)
+    paths["resolution"] = args.resolution
+    for k in ("space", "map", "shots", "materials", "meshes", "tex", "env"):
+        p = paths[k]
+        if not os.path.exists(p):
+            print("  [FAIL] 缺 %s ⇒ %s" % (p, k))
+            return 1
+    out_dir = args.out or os.path.join(ROOT, "artifacts", "render", "orbit", args.app)
+    os.makedirs(out_dir, exist_ok=True)
+    frames_dir = os.path.join(out_dir, "frames")
+    os.makedirs(frames_dir, exist_ok=True)
+
+    shots = json.load(open(paths["shots"], encoding="utf-8"))
+    base = (shots.get("shots") or {}).get(args.base_shot)
+    if base is None:
+        print("  [FAIL] 机位表里没有机位 %r" % args.base_shot)
+        return 1
+
+    from PIL import Image
+    import numpy as np
+
+    # ---- ① 定机位成品图(机位表里已有的几个) ----
+    print("== 出图 ==")
+    stills = []
+    for name, shot in (shots.get("shots") or {}).items():
+        try:
+            rgb, w, h = render_one(paths, paths["shots"], name, os.path.join(out_dir, ".work"))
+        except RuntimeError as exc:
+            print("  ✗ 机位 %s:%s" % (name, exc))
+            continue
+        arr = np.frombuffer(rgb, dtype=np.uint8).reshape(h, w, 3)
+        png = os.path.join(out_dir, "shot_%s.png" % name)
+        Image.fromarray(arr).save(png)
+        stills.append(png)
+        print("  ✓ 机位 %-12s ⇒ %s (%dx%d)" % (name, os.path.relpath(png, ROOT), w, h))
+        # ★ 同机位、**半径拉远**的「整机入画」版本(机位表原偏移常切边)
+        far_shots = {"format": shots.get("format", "simspace-shots/1.0"),
+                     "note": "远景机位(半径 ×%.2f)" % args.radius, "shots": {}}
+        fs = json.loads(json.dumps(base))
+        fs["camera"]["eye_offset"] = [c * args.radius for c in (fs["camera"].get("eye_offset") or eye0)]
+        fs["note"] = "%s(远景 ×%.2f)" % (name, args.radius)
+        far_shots["shots"][name] = fs
+        fj = os.path.join(out_dir, "shots-far.json")
+        with open(fj, "w", encoding="utf-8") as fh:
+            json.dump(far_shots, fh, ensure_ascii=False, indent=1)
+        try:
+            rgb2, w2, h2 = render_one(paths, fj, name, os.path.join(out_dir, ".work"))
+            arr2 = np.frombuffer(rgb2, dtype=np.uint8).reshape(h2, w2, 3)
+            png2 = os.path.join(out_dir, "shot_%s_wide.png" % name)
+            Image.fromarray(arr2).save(png2)
+            stills.append(png2)
+            print("  ✓ 机位 %-12s(远景)⇒ %s" % (name, os.path.relpath(png2, ROOT)))
+        except RuntimeError as exc:
+            print("  ✗ 远景 %s:%s" % (name, exc))
+
+    # ---- ② 环绕机位(相对机位 ⇒ 主体不动 ⇒ 纯转视角) ----
+    total = max(1, args.angles * args.turns)
+    orbit_shots = {"format": shots.get("format", "simspace-shots/1.0"),
+                   "note": "★ 环绕机位(由 %s 派生)· 相对机位 ⇒ 主体质心不动" % args.base_shot,
+                   "shots": {}}
+    up = (base.get("camera") or {}).get("up") or [0, 0, 1]
+    eye0 = (base.get("camera") or {}).get("eye_offset") or [3.3, -3.0, 1.55]
+    for i in range(total):
+        deg = 360.0 * i / total
+        shot = json.loads(json.dumps(base))
+        shot["camera"]["eye_offset"] = [c * args.radius for c in rotate_offset(eye0, up, deg)]
+        shot["note"] = "环绕机位 %d°(派生自 %s)" % (round(deg, 1), args.base_shot)
+        orbit_shots["shots"]["orbit_%03d" % i] = shot
+    orbit_json = os.path.join(out_dir, "shots-orbit.json")
+    with open(orbit_json, "w", encoding="utf-8") as fh:
+        json.dump(orbit_shots, fh, ensure_ascii=False, indent=1)
+    print("  ⇒ 环绕机位 %d 个(%d 圈 × %d)⇒ %s"
+          % (total, args.turns, args.angles, os.path.relpath(orbit_json, ROOT)))
+
+    for i in range(total):
+        try:
+            rgb, w, h = render_one(paths, orbit_json, "orbit_%03d" % i,
+                                   os.path.join(out_dir, ".work"))
+        except RuntimeError as exc:
+            print("  ✗ 环绕 %d:%s" % (i, exc))
+            continue
+        arr = np.frombuffer(rgb, dtype=np.uint8).reshape(h, w, 3)
+        Image.fromarray(arr).save(os.path.join(frames_dir, "frame_%05d.png" % i))
+        if (i + 1) % 6 == 0 or i == total - 1:
+            print("    环绕帧 %d/%d" % (i + 1, total))
+
+    # ---- ③ 合成视频(ffmpeg) ----
+    mp4 = os.path.join(out_dir, "orbit.mp4")
+    gif = os.path.join(out_dir, "orbit.gif")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(args.fps),
+           "-i", os.path.join(frames_dir, "frame_%05d.png"),
+           "-c:v", "libx264", "-pix_fmt", "yuv420p", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2",
+           mp4]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode == 0 and os.path.exists(mp4):
+        print("  ✓ 视频:%s(%.1f MB · %d 帧 @ %d fps ⇒ %.1f s)"
+              % (os.path.relpath(mp4, ROOT), os.path.getsize(mp4) / 1e6, total, args.fps,
+                 total / float(args.fps)))
+    else:
+        print("  ✗ ffmpeg 失败:%s" % (r.stderr or "")[-200:])
+    r2 = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(args.fps),
+                         "-i", os.path.join(frames_dir, "frame_%05d.png"),
+                         "-vf", "fps=12,scale=480:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse",
+                         gif], capture_output=True, text=True)
+    if r2.returncode == 0 and os.path.exists(gif):
+        print("  ✓ 动图:%s(%.1f MB)" % (os.path.relpath(gif, ROOT), os.path.getsize(gif) / 1e6))
+
+    shutil.rmtree(os.path.join(out_dir, ".work"), ignore_errors=True)
+    with open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8") as fh:
+        fh.write("\n".join([
+            "# 环绕出图 · %s" % args.app, "",
+            "- `shot_*.png` —— 机位表里各机位的成品图",
+            "- `frames/frame_*.png` —— 环绕机位逐帧",
+            "- `orbit.mp4` / `orbit.gif` —— **变换视角的视频**(相机绕主体转)",
+            "- `shots-orbit.json` —— 环绕机位表(派生自 `%s`)" % args.base_shot, "",
+            "> ★ **诚实边界**:这些图由**自研光栅化器**(`cprime_raster`)按**空间快照**渲出,",
+            ">   **不是**从 `animation.glb` 渲染出来的 ⇒ 几何与位姿**同源**、**渲染路径不同**",
+            "> ⇒ **不要拿这些图判断 CAD/GLB 对不对**。",
+            "> ★ 目前只有 laser-engraver 有渲染资产(机位表/材质/纹理/环境)⇒ 其余三台出不了图。",
+            "> ★ 视频是**相机绕主体转**,不是设备运动 ⇒ 设备运动看 `animation.glb`。", "",
+        ]))
+    print("  ⇒ 目录:%s" % out_dir)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
