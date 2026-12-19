@@ -51,6 +51,112 @@ def copy_tree(src, dst):
             shutil.copy2(a, b)
 
 
+# ---- 软链接映射区(2026-12-19):把「能看的东西」用**软链接**指向真源 -------------
+#
+# ★ **为什么要软链接而不是拷贝**:产物是真源算出来的(会随总闸重跑变化)
+#   ⇒ 拷一份就会**漂**(交付目录里的东西与真源不一致,而清单又不报错)
+#   ⇒ ⇒ 软链接 ⇒ 交付目录里的东西**永远等于真源**⇒ 而且不占空间(artifacts 有 500 MB+)。
+# ★ **清单口径**:软链接**不进** `MANIFEST.sha256`(那里面是逐文件内容哈希;
+#   软链接的"内容"是链接文本,混进去会让 `sha256sum -c` 失真)
+#   ⇒ ⇒ 单列 **`MANIFEST.links.txt`**(链接 → 目标 + 目标的**内容哈希**)⇒ 仍可核验。
+# ★ **跨机器**:软链接指向本机绝对路径 ⇒ 整个目录拷到别的机器会**悬空**
+#   ⇒ ⇒ 用 `--copy` 模式导出(实体拷贝,保持旧行为)。
+
+VIEW_APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+
+
+def build_link_plan():
+    """⇒ [(绝对源路径, 相对目标路径)] —— 只收**存在的**目标。"""
+    plan = []
+
+    def add(src_abs, dst_rel):
+        if os.path.exists(src_abs):
+            plan.append((src_abs, dst_rel))
+
+    # ① CAD:五档里的三个 STEP + 精确网格目录(逐文件)
+    for app in VIEW_APPS:
+        art = os.path.join(ROOT, "artifacts", app)
+        for f in ("assembly.step", "assembly-tree.step", "assembly-exact.step"):
+            add(os.path.join(art, f), os.path.join("view", "cad", app, f))
+        em = os.path.join(art, "exact-mesh")
+        if os.path.isdir(em):
+            for f in sorted(os.listdir(em)):
+                add(os.path.join(em, f), os.path.join("view", "cad", app, "exact-mesh", f))
+        md = os.path.join(art, "mesh")
+        if os.path.isdir(md):
+            for f in sorted(os.listdir(md)):
+                add(os.path.join(md, f), os.path.join("view", "meshes", app, f))
+    # ② 渲染图
+    for app in VIEW_APPS:
+        for sub in ("render", "asset-render"):
+            d = os.path.join(ROOT, "artifacts", app, sub)
+            if os.path.isdir(d):
+                for f in sorted(os.listdir(d)):
+                    if f.endswith(".png"):
+                        add(os.path.join(d, f), os.path.join("view", "renders", app, sub, f))
+        add(os.path.join(ROOT, "artifacts", app, "assembly.png"),
+            os.path.join("view", "renders", app, "assembly.png"))
+        add(os.path.join(ROOT, "artifacts", app, "assembly.preview.png"),
+            os.path.join("view", "renders", app, "assembly.preview.png"))
+    for extra in ("artifacts/show/hero_cinematic.png",):
+        add(os.path.join(ROOT, extra), os.path.join("view", "renders", "show", os.path.basename(extra)))
+    g2 = os.path.join(ROOT, "artifacts", "g2")
+    if os.path.isdir(g2):
+        for f in sorted(os.listdir(g2)):
+            if f.endswith(".png"):
+                add(os.path.join(g2, f), os.path.join("view", "renders", "g2", f))
+    # ③ 动态 CAD 动画(四台)
+    for app in VIEW_APPS:
+        add(os.path.join(ROOT, "apps", app, "run", "out", "dynamic-cad", "animation.glb"),
+            os.path.join("view", "animations", app, "animation.glb"))
+    # ④ 本轮的图
+    fig = os.path.join(ROOT, "docs", "design", "figures")
+    if os.path.isdir(fig):
+        for f in sorted(os.listdir(fig)):
+            add(os.path.join(fig, f), os.path.join("view", "figures", f))
+    # ⑤ 可打开的界面
+    add(os.path.join(ROOT, "viewer", "index.html"), os.path.join("view", "views", "simspace-runtime.html"))
+    for f in ("style.css",):
+        add(os.path.join(ROOT, "viewer", f), os.path.join("view", "views", f))
+    fv = "/simspace-root/projects/framework-view/index.html"
+    if os.path.exists(fv):
+        plan.append((fv, os.path.join("view", "views", "framework-view.html")))
+    # ⑥ 关键文档
+    for f in ("emission-profiles.md", "goal-ledger-3.md", "overview.md"):
+        add(os.path.join(ROOT, "docs", "design", f), os.path.join("view", "docs", f))
+    ml = os.path.join(ROOT, "docs", "design", "model-library")
+    if os.path.isdir(ml):
+        for f in sorted(os.listdir(ml)):
+            if f.endswith(".md"):
+                add(os.path.join(ml, f), os.path.join("view", "docs", "model-library", f))
+    # ⑦ 三个建模实例(空间定义 + 逐判据请求)
+    cm = os.path.join(ROOT, "apps", "benchmark", "experiments", "contact-models")
+    if os.path.isdir(cm):
+        for f in sorted(os.listdir(cm)):
+            if f.endswith(".json") or f.endswith(".md"):
+                add(os.path.join(cm, f), os.path.join("view", "examples", "contact-models", f))
+    return plan
+
+
+def make_link(src_abs, dst_abs):
+    """建软链接(已是链接则重建);返回 True=成功。"""
+    os.makedirs(os.path.dirname(dst_abs), exist_ok=True)
+    if os.path.islink(dst_abs):
+        try:
+            if os.readlink(dst_abs) == src_abs and os.path.exists(dst_abs):
+                return True
+        except OSError:
+            pass
+        os.unlink(dst_abs)
+    elif os.path.exists(dst_abs):
+        return False          # 已有实体文件 ⇒ 不覆盖(不毁掉已拷的内容)
+    try:
+        os.symlink(src_abs, dst_abs)
+        return True
+    except OSError:
+        return False
+
+
 def build_plan():
     """⇒ [(源, 目标相对路径)]"""
     plan = []
@@ -133,6 +239,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--export", default=DEFAULT_EXPORT)
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--copy", action="store_true",
+                    help="实体拷贝模式(跨机器用);默认建**软链接**指向真源")
     args = ap.parse_args()
     EXP = args.export
     if not args.check_only:
@@ -172,6 +280,19 @@ def main():
         else:
             n_bad += 1
             print("  ✗ %s ⇒ %s" % (src_rel, dst_rel))
+    # ---- 软链接映射区 ----
+    n_link = n_dangling = 0
+    if not args.check_only and not args.copy:
+        for src_abs, dst_rel in build_link_plan():
+            if make_link(src_abs, os.path.join(EXP, dst_rel)):
+                n_link += 1
+    # 悬空自检:链接在、目标不在 ⇒ 报红(不许"看起来同步了")
+    for dirpath, _dn, fn in os.walk(os.path.join(EXP, "view")):
+        for f in fn:
+            p = os.path.join(dirpath, f)
+            if os.path.islink(p) and not os.path.exists(p):
+                n_dangling += 1
+                print("  ✗ 悬空软链接:%s ⇒ %s" % (os.path.relpath(p, EXP), os.readlink(p)))
     # 清单 + 根 README
     if not args.check_only:
         rows = []
@@ -186,6 +307,24 @@ def main():
         with open(os.path.join(EXP, "MANIFEST.sha256"), "w", encoding="utf-8") as fh:
             for rel, h in rows:
                 fh.write("%s  %s\n" % (h, rel))
+        # ★ 软链接**单列**一份清单(链接 → 目标 + 目标的内容哈希)⇒ 不与实体文件清单混
+        lrows = []
+        vdir = os.path.join(EXP, "view")
+        if os.path.isdir(vdir):
+            for dirpath, _dn, fn in os.walk(vdir):
+                for f in sorted(fn):
+                    p = os.path.join(dirpath, f)
+                    if not os.path.islink(p):
+                        continue
+                    tgt = os.readlink(p)
+                    h = sha(p) if os.path.exists(p) else "DANGLING"
+                    lrows.append((os.path.relpath(p, EXP), tgt, h))
+        lrows.sort()
+        with open(os.path.join(EXP, "MANIFEST.links.txt"), "w", encoding="utf-8") as fh:
+            fh.write("# 软链接清单(逐条:链接 → 目标 → 目标内容哈希)\n")
+            fh.write("# ★ 软链接**不在** MANIFEST.sha256 里(那是实体文件的内容哈希)\n")
+            for rel, tgt, h in lrows:
+                fh.write("%s  ->  %s  [%s]\n" % (rel, tgt, h))
         L = ["# 交付目录 · simspace-deliverables", "",
              "四台设备（遥操作手 / 咖啡机开关执行器 / 热学实验台 / 激光雕刻机）的**可下单制造包**与配套源码。",
              "", "## 目录地图", "",
@@ -228,9 +367,41 @@ def main():
              "", "## 还差什么（诚实边界）", "",
              "见 `docs-design/delivery/current-state.md` 与各台 `apps-manufacturing/<app>/manufacturing/gaps.md`。",
              "**未完成的是人的动作**（选型 / 签字 / 采购数据 / 实物实测），不是机器缺口。", ""]
+        # ★ `view/` 软链接区说明(按**行内容**定位插入 ⇒ 不依赖缩进)
+        view_rows = [
+            "| **`view/`** | ★ **软链接映射区(2026-12-19)**:把「**能看的东西**」用软链接指向真源 ⇒ 产物更新自动可见 ⇒ 不占空间 ⇒ 逐条核验见 `MANIFEST.links.txt` |",
+        ]
+        view_section = [
+            "", "## ★ `view/` 怎么看(软链接区,2026-12-19)", "",
+            "| 子目录 | 里面是什么 | 打开方式 |",
+            "|---|---|---|",
+            "| `view/cad/<app>/` | **五档 CAD**:`assembly.step`(带名带色总装图)· `assembly-tree.step`(装配层级)· `assembly-exact.step`(**真圆柱面/圆角面**的解析几何)· `exact-mesh/`(精确网格孪生) | SolidWorks / Fusion 360 / FreeCAD / Rhino |",
+            "| `view/meshes/<app>/` | 面片档逐件 STL | CAD / 网格工具 |",
+            "| `view/renders/<app>/` | 渲染图(总装图 + 帧) | 看图器 |",
+            "| `view/animations/<app>/animation.glb` | **动态 CAD 动画**(能转视角·能播) | Blender / Windows 3D Viewer |",
+            "| `view/figures/` | 本轮成果图(发射档产物对比 · 物理覆盖度) | 看图器 |",
+            "| `view/views/` | 可直接打开的界面(仿真运行时 / 框架协调机制交互图) | 浏览器 |",
+            "| `view/docs/` | 关键文档(发射档现状 · 分段抽象准则 · 框架不足清单 · 台账) | 文本编辑器 |",
+            "| `view/examples/contact-models/` | 三个建模实例(螺丝螺母 · 人形海绵 · 磨损副)的空间定义与逐判据请求 | 文本编辑器 / 内核跑 |",
+            "",
+            "> ⚠ **软链接指向本机真源**(绝对路径)⇒ **整个目录拷到别的机器会悬空** ⇒",
+            "> ⇒ 要跨机器请用 `python3 tools-src/package/sync_export.py --copy`(实体拷贝,保持旧行为)。",
+            "> ⇒ 逐条核验:`cat MANIFEST.links.txt`(链接 → 目标 → 目标内容哈希)。",
+        ]
+        for i, line in enumerate(L):
+            if line.startswith("| `tools-src/`"):
+                L[i:i] = view_rows
+                L[i + len(view_rows):i + len(view_rows)] = []
+                break
+        for i, line in enumerate(L):
+            if line.startswith("## 怎么核验"):
+                L[i:i] = view_section
+                break
         with open(os.path.join(EXP, "README.md"), "w", encoding="utf-8") as fh:
             fh.write("\n".join(L))
     print("导出目录 %s：一致 %d · 不一致 %d" % (EXP, n_ok, n_bad))
+    if not args.check_only:
+        print("软链接映射：%d 条%s" % (n_link, "" if n_dangling == 0 else " · 悬空 %d 条" % n_dangling))
     return 0 if n_bad == 0 else 1
 
 
