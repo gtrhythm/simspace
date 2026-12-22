@@ -1,7 +1,7 @@
 # ADR-0065 · 「件」不是一等概念 —— 渲染与 CAD 差距的根因
 
-- 状态：**现行**
-- 日期：2026-12-22
+- 状态:Accepted
+- 日期: 2026-12-22
 - 关联：[`layer-contract.md`](../design/layer-contract.md) · [`emission-profiles.md`](../design/emission-profiles.md)（五档产物实测）· [`framework-deficits-from-cases.md`](../design/model-library/framework-deficits-from-cases.md)（八案例的框架不足）· [`part_members.json`](../../apps/telehand/catalog/part_members.json)
 - 触发：用户问「**渲染和 CAD 差在哪**」「**两者使用一个模型出来的吗**」「**该用渲染的标准来要求 CAD**」⇒ 实测后追到系统概念层
 
