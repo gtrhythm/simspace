@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""**STEP → simspace-mesh** —— 把 CAD 产物读回网格，好让**同一个渲染器**去审它。
+
+★ **为什么需要(2026-12-22)**:用户问「**渲染和 CAD 差在哪**」「**是不是一个模型出来的**」
+  「**该用渲染的标准来要求 CAD**」⇒ ⇒ 要公平比较,就得**同一个渲染器 + 同一台相机 + 同一套光照**
+  ⇒ ⇒ 只让**几何**不同 ⇒ ⇒ 所以需要把 CAD 的 STEP **三角化回网格**,喂给渲染器。
+
+★ **口径**:
+  · 三角化用 OCCT 的 `BRepMesh_IncrementalMesh`(与 CAD 侧同一套内核 ⇒ 不引入第二套近似)
+  · 每个 solid → 一个 `simspace-mesh/1.0` 文件(`part-local` 坐标 + 逐顶点法线)
+  · **位置单独出**:STEP 里实体的世界位置(Location)不能丢 ⇒ 另出一份
+    `placements.json`(solid 名 → 世界中心/偏移)⇒ 由调用方决定怎么摆
+  · ★ **这是「审 CAD」的工具,不是「造 CAD」的工具**:它回答的是
+    「**用渲染器的眼睛看这份 CAD,视觉精度够不够**」
+
+用法:
+  python3 tools/validate/step_to_mesh.py --step <file.step> --out <目录> [--deflection 0.05]
+"""
+import argparse
+import json
+import os
+import sys
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--step", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--deflection", type=float, default=0.05, help="三角化弦高容差(mm)")
+    args = ap.parse_args()
+
+    from OCP.STEPControl import STEPControl_Reader
+    from OCP.IFSelect import IFSelect_RetDone
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopAbs import TopAbs_SOLID
+    from OCP.TopoDS import TopoDS
+    from OCP.BRepMesh import BRepMesh_IncrementalMesh
+    from OCP.BRep import BRep_Tool
+    from OCP.TopLoc import TopLoc_Location
+    from OCP.BRepGProp import BRepGProp
+    from OCP.GProp import GProp_GProps
+    from OCP.gp import gp_Trsf
+
+    reader = STEPControl_Reader()
+    if reader.ReadFile(args.step) != IFSelect_RetDone:
+        print("  [FAIL] 读不了 STEP:%s" % args.step)
+        return 1
+    reader.TransferRoots()
+    shape = reader.OneShape()
+
+    # 弦高容差 ⇒ 米(OCCT 用长度单位;STEP 是 mm ⇒ 放大 1000)
+    tol = args.deflection
+    _inc = getattr(BRepMesh_IncrementalMesh, "__init__", None)
+    _m = BRepMesh_IncrementalMesh(shape, tol, False, 0.5, True)
+
+    os.makedirs(args.out, exist_ok=True)
+    placements = {}
+    exp = TopExp_Explorer(shape, TopAbs_SOLID)
+    idx = 0
+    from OCP.TopAbs import TopAbs_FACE
+    from OCP.TopExp import TopExp_Explorer as _Exp
+
+    def faces_of(shape_):
+        e = _Exp(shape_, TopAbs_FACE)
+        out = []
+        while e.More():
+            out.append(TopoDS.Face(e.Current()))
+            e.Next()
+        return out
+
+    while exp.More():
+        _mk = getattr(TopoDS, "Solid_s", None) or getattr(TopoDS, "Solid")
+        solid = _mk(exp.Current())
+        verts, norms, tris = [], [], []
+        for face in faces_of(solid):
+            loc = TopLoc_Location()
+            _tri = getattr(BRep_Tool, "Triangulation_s", None) or BRep_Tool.Triangulation
+            tri = _tri(face, loc)
+            if tri is None:
+                continue
+            trsf = loc.Transformation()
+            base = len(verts) // 3
+            for i in range(1, tri.NbNodes() + 1):
+                pr = tri.Node(i).Transformed(trsf)
+                # ★ **单位换算**:STEP 是 **mm**,仓库的 mesh.json 是 **m**
+                #   ⇒ 渲染器**不做**换算(它信任 unit 与 map 的米)⇒ 必须在这里换
+                verts += [pr.X() / 1000.0, pr.Y() / 1000.0, pr.Z() / 1000.0]
+            for i in range(1, tri.NbTriangles() + 1):
+                a, b, c = tri.Triangle(i).Get()
+                tris += [base + a - 1, base + b - 1, base + c - 1]
+        if tris:
+            # 逐三角面法线(faceted ⇒ 视觉审够用)
+            for t in range(0, len(tris), 3):
+                i0, i1, i2 = tris[t], tris[t + 1], tris[t + 2]
+                ax, ay, az = verts[i0 * 3], verts[i0 * 3 + 1], verts[i0 * 3 + 2]
+                bx, by, bz = verts[i1 * 3], verts[i1 * 3 + 1], verts[i1 * 3 + 2]
+                cx_, cy_, cz_ = verts[i2 * 3], verts[i2 * 3 + 1], verts[i2 * 3 + 2]
+                ux, uy, uz = bx - ax, by - ay, bz - az
+                vx, vy, vz = cx_ - ax, cy_ - ay, cz_ - az
+                nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+                m = (nx * nx + ny * ny + nz * nz) ** 0.5 or 1.0
+                nx, ny, nz = nx / m, ny / m, nz / m
+                for k in (i0, i1, i2):
+                    norms += [nx, ny, nz]
+            props = GProp_GProps()
+            _vol = getattr(BRepGProp, "VolumeProperties_s", None) or BRepGProp.VolumeProperties
+            _vol(solid, props)
+            com = props.CentreOfMass()
+            cx, cy, cz = com.X(), com.Y(), com.Z()
+            # ★ **朝向校正**:逐面三角化不保证绕向一致 ⇒ 背面剔除会把整件剔掉 ⇒ **渲出来全白**
+            #   ⇒ 对每个三角面:法线 n 与 (面中心 − 实体质心) 同向则保留,反向则翻绕序
+            flipped = 0
+            for t in range(0, len(tris), 3):
+                i0, i1, i2 = tris[t], tris[t + 1], tris[t + 2]
+                ax, ay, az = verts[i0 * 3], verts[i0 * 3 + 1], verts[i0 * 3 + 2]
+                bx, by, bz = verts[i1 * 3], verts[i1 * 3 + 1], verts[i1 * 3 + 2]
+                qx, qy, qz = verts[i2 * 3], verts[i2 * 3 + 1], verts[i2 * 3 + 2]
+                ux, uy, uz = bx - ax, by - ay, bz - az
+                vx, vy, vz = qx - ax, qy - ay, qz - az
+                nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+                mx, my, mz = (ax + bx + qx) / 3.0 - cx, (ay + by + qy) / 3.0 - cy, (az + bz + qz) / 3.0 - cz
+                if nx * mx + ny * my + nz * mz < 0:
+                    tris[t + 1], tris[t + 2] = tris[t + 2], tris[t + 1]
+                    flipped += 1
+            local = []
+            for i in range(0, len(verts), 3):
+                local += [verts[i] - cx, verts[i + 1] - cy, verts[i + 2] - cz]
+            name = "cad_solid_%03d" % idx
+            mesh = {
+                "format": "simspace-mesh/1.0",
+                "id": "asset://mesh/%s" % name,
+                "unit": "m",
+                "coordinate_space": "part-local",
+                "vertices": local,
+                "normals": norms,
+                "triangles": tris,
+                "provenance": {
+                    "author": "tool",
+                    "created": "2026-12-22",
+                    "generation": {"mode": "step-triangulation",
+                                   "source_step": os.path.basename(args.step),
+                                   "solid_index": idx},
+                },
+            }
+            with open(os.path.join(args.out, "%s.mesh.json" % name), "w", encoding="utf-8") as fh:
+                json.dump(mesh, fh, ensure_ascii=False)
+            placements[name] = {"flipped_triangles": flipped,
+                                "world_center_m": [cx / 1000.0, cy / 1000.0, cz / 1000.0],
+                                "world_center_mm": [cx, cy, cz],
+                                "triangles": len(tris) // 3,
+                                "vertices": len(local) // 3}
+            idx += 1
+        exp.Next()
+    with open(os.path.join(args.out, "placements.json"), "w", encoding="utf-8") as fh:
+        json.dump({"schema": "simspace-step-placements/1.0",
+                   "source_step": os.path.basename(args.step),
+                   "solids": placements}, fh, ensure_ascii=False, indent=1)
+    print("  ✓ 三角化 %d 个 solid ⇒ %s" % (idx, args.out))
+    for k, v in placements.items():
+        print("    %-16s 三角面 %6d 顶点 %6d 质心(mm) %s"
+              % (k, v["triangles"], v["vertices"],
+                 [round(x, 1) for x in v["world_center_mm"]]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
