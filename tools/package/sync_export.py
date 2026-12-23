@@ -83,7 +83,8 @@ def build_link_plan():
     # ① CAD:五档里的三个 STEP + 精确网格目录(逐文件)
     for app in VIEW_APPS:
         art = os.path.join(ROOT, "artifacts", app)
-        for f in ("assembly.step", "assembly-tree.step", "assembly-exact.step"):
+        for f in ("assembly.step", "assembly-tree.step", "assembly-exact.step",
+                  "assembly-exact-v2.step"):
             add(os.path.join("artifacts", app, f), os.path.join("view", "cad", app, f))
         em = os.path.join(art, "exact-mesh")
         if os.path.isdir(em):

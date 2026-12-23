@@ -82,7 +82,10 @@ def build(app: str, out_root: str):
             n_sheets += 1
     # ③ 装配 CAD（总装带名带色 + 解析档）
     add(f"artifacts/{app}/assembly.step", "cad/assembly.step", "总装(逐成员颜色 + 装配树)")
-    add(f"artifacts/{app}/assembly-exact.step", "cad/assembly-exact.step", "解析档装配(真圆柱面等解析曲面)")
+    add(f"artifacts/{app}/assembly-exact-v2.step", "cad/assembly-exact-v2.step",
+        "解析档装配 v2(★ 丙路线 · 与对象层同源 · 逐件解析 B-rep)")
+    add(f"artifacts/{app}/assembly-exact.step", "cad/assembly-exact.step",
+        "解析档装配(⚠ 第二模型 · 成员包络 · 不与 v2 混当同一档)")
     if os.path.exists(os.path.join(art, "assembly-tree.step")):
         add(f"artifacts/{app}/assembly-tree.step", "cad/assembly-tree.step", "层级装配(父动子随)")
     # ④ BOM / 工艺卡 / 缺口
@@ -216,7 +219,8 @@ def build(app: str, out_root: str):
         f"| 可打印件 | `parts/*.stl` | {n_parts} 件（**精确档解析几何** ⇒ 真圆柱等） |",
         f"| 钣金展开 | `sheets/*.dxf` | {n_sheets} 件（下料用） |",
         "| 装配 CAD | `cad/assembly.step` | 总装（逐成员颜色 + 装配树） |",
-        "| 装配 CAD（解析） | `cad/assembly-exact.step` | 解析曲面档（真圆柱面/圆角面） |",
+        "| 装配 CAD（解析 v2） | `cad/assembly-exact-v2.step` | ★ 与对象层同源（逐件解析 B-rep · 位置差 0.00 mm） |",
+        "| 装配 CAD（解析 · 第二模型） | `cad/assembly-exact.step` | ⚠ 成员包络派生（位置差 197 mm · 不与 v2 混当同一档） |",
         "| BOM | `bom.json` / `bom.csv` | 自制件与外购件分开 |",
         f"| 采购清单 | `purchase-order.md` / `.csv` | **按所选变体裁剪**的外购件:数量/型号/单价/交期/来源 + 缺什么(共 {n_purchase} 件) |",
         "| 工艺卡 | `process-cards/*.md` | 逐件工序/参数/关键尺寸/检验方法 |",
