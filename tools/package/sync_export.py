@@ -126,7 +126,7 @@ def build_link_plan():
             add(os.path.join("docs", "design", "figures", f), os.path.join("view", "figures", f))
     # ④' 出图 + 变换视角视频(2026-12-19:用户要「导出一些图片 + 动态变换视角的视频」)
     #   ⇒ 走仓库已有的完整链路(机位表 ⇒ export_pose ⇒ cprime_raster)⇒ 自研光栅化器出的图
-    # ④'' 导出流水线的产物(唯一对象 → 全部格式)· 2026-12-23
+    # ④ 导出流水线的产物(唯一对象 → 全部格式)· 2026-12-23
     for app in VIEW_APPS:
         ex = os.path.join(ROOT, "artifacts", "exports", app)
         if not os.path.isdir(ex):
@@ -138,6 +138,16 @@ def build_link_plan():
                     continue
                 add(os.path.join("artifacts", "exports", app, rel),
                     os.path.join("view", "exports", app, rel))
+    # ④ 交叉核对产物(装配档 vs 渲染通道 · 多模态对比图)
+    for app in VIEW_APPS:
+        ax = os.path.join(ROOT, "artifacts", "audit", "assembly-vs-render", app)
+        if not os.path.isdir(ax):
+            continue
+        for dirpath, _dn, files in os.walk(ax):
+            for f in sorted(files):
+                rel = os.path.relpath(os.path.join(dirpath, f), ax)
+                add(os.path.join("artifacts", "audit", "assembly-vs-render", app, rel),
+                    os.path.join("view", "xcheck", app, rel))
     for tier in ("orbit", "orbit-fast"):
         for app in VIEW_APPS:
             od = os.path.join(ROOT, "artifacts", "render", tier, app)
@@ -444,6 +454,7 @@ def main():
             "| `view/renders/<app>/` | 渲染图(总装图 + 帧) | 看图器 |",
             "| `view/animations/<app>/animation.glb` | **动态 CAD 动画**(能转视角·能播) | Blender / Windows 3D Viewer |",
             "| `view/figures/` | 本轮成果图(发射档产物对比 · 物理覆盖度) | 看图器 |",
+            "| `view/xcheck/<app>/` | ★ **交叉核对产物**:装配档 ⇄ 渲染通道 **同一渲染器·同一机位·同一光照**只换几何 ⇒ `compare_AB.png`(A | B | 差异图)· `xcheck.json`(件集合/位置/三角面/像素四层数字) | 看图器 |",
             "| `view/exports/<app>/` | ★ **「唯一对象 → 全部产物」的导出流水线**:每个零件的 `cad/*.step`+`*.stl` · `render/*.png` · `2d/*.svg`(三视图)· `drawing/*.svg`(带标注)· `manual/*.md`(说明书骨架) | CAD / 看图器 / 文本编辑器 |",
             "| `view/orbit/<app>/` | ★ **出图 + 变换视角视频**(成品档 960×720 · 72 帧 · 6 s):`shot_*.png`(机位成品图 + 远景版)· `frames/`(环绕逐帧)· **`orbit.gif`**(VSCode 里直接看这个)· `orbit.mp4`(给外部播放器) | 看图器 / 视频播放器 |",
             "| `view/orbit-fast/<app>/` | 同一环绕的**快速档**(640×480 · 24 帧 · 3 s)⇒ 生成更快、文件更小 | 同上 |",
