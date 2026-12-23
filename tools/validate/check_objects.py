@@ -9,7 +9,8 @@
 ★ **核六层**(全部**重算**,不信任清单里的数):
   1 **件集合**   : 清单的 object_id ⇄ visual-map 的 part_id(差集 ⇒ 红)
   2 **归属**     : 清单的 member_id ⇄ visual-map 的 member_id
-  3 **位置**     : 清单的 world_position_m ⇄ **空间成员 pose + visual-map offset**(生成器口径)
+  3 **位置**     : 清单的 world_position_m ⇄ **空间成员 pose + visual-map offset**
+                   **(+ anchor=='base' 时的 size_z/2 抬升)** ⇒ 与渲染器同口径(2026-12-24)
   4 **尺寸**     : 清单的 size_m ⇄ **网格包围盒**(重算)
   5 **资产哈希** : 清单的 geometry_sha256 ⇄ 磁盘字节(几何被换 ⇒ 红)
   6 **网格格式** : 规范形状(`simspace-mesh/1.0`·嵌套顶点/逐顶点法线/嵌套索引/m)
@@ -108,6 +109,11 @@ def check_app(app):
         mp = pose.get(mid) or [0.0, 0.0, 0.0]
         off = src.get("offset") or [0.0, 0.0, 0.0]
         want = [mp[i] + off[i] for i in range(3)]
+        # ★★ **anchor 口径(2026-12-24)**:与渲染器 `obs.rs::resolve_parts` 一致 ——
+        #   `anchor == "base"` ⇒ offset 是**底面** ⇒ 中心 = offset + size_z/2
+        #   ⇒ 对象层与本门禁都按此重算 ⇒ **位置真源唯一**
+        if src.get("anchor", "center") == "base":
+            want[2] += (o.get("size_m") or [0.0, 0.0, 0.0])[2] / 2.0
         got = o.get("world_position_m") or [0.0, 0.0, 0.0]
         if any(abs(want[i] - got[i]) > 1e-9 for i in range(3)):
             red.append(("位置", oid, "清单 %s ⇄ 重算 %s" %
