@@ -90,7 +90,9 @@ def main():
                 a, b, c = tri.Triangle(i).Get()
                 tris += [base + a - 1, base + b - 1, base + c - 1]
         if tris:
-            # 逐三角面法线(faceted ⇒ 视觉审够用)
+            # ★ **逐顶点法线**(仓库 `simspace-mesh/1.0` 的规范:normals 长度 = 顶点数)
+            #   ⇒ 面法线累加到三个顶点 ⇒ 归一化 ⇒ 平滑但仍在逐顶点
+            acc = [0.0] * (len(verts))
             for t in range(0, len(tris), 3):
                 i0, i1, i2 = tris[t], tris[t + 1], tris[t + 2]
                 ax, ay, az = verts[i0 * 3], verts[i0 * 3 + 1], verts[i0 * 3 + 2]
@@ -102,7 +104,12 @@ def main():
                 m = (nx * nx + ny * ny + nz * nz) ** 0.5 or 1.0
                 nx, ny, nz = nx / m, ny / m, nz / m
                 for k in (i0, i1, i2):
-                    norms += [nx, ny, nz]
+                    acc[k * 3] += nx; acc[k * 3 + 1] += ny; acc[k * 3 + 2] += nz
+            norms = []
+            for k in range(len(acc) // 3):
+                nx, ny, nz = acc[k * 3], acc[k * 3 + 1], acc[k * 3 + 2]
+                m = (nx * nx + ny * ny + nz * nz) ** 0.5 or 1.0
+                norms += [nx / m, ny / m, nz / m]
             props = GProp_GProps()
             _vol = getattr(BRepGProp, "VolumeProperties_s", None) or BRepGProp.VolumeProperties
             _vol(solid, props)
@@ -125,22 +132,27 @@ def main():
                     flipped += 1
             local = []
             for i in range(0, len(verts), 3):
-                local += [verts[i] - cx, verts[i + 1] - cy, verts[i + 2] - cz]
+                local += [verts[i] - cx / 1000.0, verts[i + 1] - cy / 1000.0, verts[i + 2] - cz / 1000.0]
             name = "cad_solid_%03d" % idx
             mesh = {
                 "format": "simspace-mesh/1.0",
                 "id": "asset://mesh/%s" % name,
                 "unit": "m",
                 "coordinate_space": "part-local",
-                "vertices": local,
-                "normals": norms,
-                "triangles": tris,
+                # ★ **规范形状**(与仓库 152 个资产一致):嵌套顶点 · 逐顶点法线 · 嵌套索引
+                "vertices": [[local[i], local[i + 1], local[i + 2]] for i in range(0, len(local), 3)],
+                "normals": [[norms[i], norms[i + 1], norms[i + 2]] for i in range(0, len(norms), 3)],
+                "triangles": [[tris[i], tris[i + 1], tris[i + 2]] for i in range(0, len(tris), 3)],
                 "provenance": {
                     "author": "tool",
                     "created": "2026-12-22",
                     "generation": {"mode": "step-triangulation",
                                    "source_step": os.path.basename(args.step),
-                                   "solid_index": idx},
+                                   "solid_index": idx,
+                                   "deflection_mm": args.deflection,
+                                   "unit_in": "mm", "unit_out": "m",
+                                   "normal_policy": "per-vertex(面法线累加归一)",
+                                   "winding_policy": "按「面中心→实体质心」校正"},
                 },
             }
             with open(os.path.join(args.out, "%s.mesh.json" % name), "w", encoding="utf-8") as fh:

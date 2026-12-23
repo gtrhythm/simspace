@@ -786,6 +786,9 @@ def main():
             "rel_err": (abs(v_exact - v_decl) / v_decl) if (v_exact and v_decl) else None,
             "how": how,
         })
+        # ⚠ **2026-12-23 已回退一次「注入 visual-map 零件级位置」的尝试**:
+        #   根因是**粒度不同**(精确档画的是**成员包络** · visual-map 写的是**零件**)
+        #   ⇒ 两者混用会让子件被施加两次变换 ⇒ 详见 ADR-0066 §3.3(登记为已知缺口)
         shapes.append((m["member_id"], shape, m.get("color_rgb", [0.6, 0.6, 0.6]), m.get("placement") or {}))
 
     if not shapes:
@@ -804,8 +807,14 @@ def main():
         return t
 
     def compound_of(mid, depth=0):
-        """成员 → 复合体:**自身形状 + 各子件(子件按自身 offset 变换后并入)**。
-        ★ 自身形状不能丢(丢了大件会消失 ⇒ 体积对账立刻能抓到)。"""
+        """成员 → 复合体:**自身形状 + 各子件(各自按**世界位置**变换后并入)**。
+        ★ 自身形状不能丢(丢了大件会消失 ⇒ 体积对账立刻能抓到)。
+        ★★ **2026-12-23 修(根因)**:
+          (a) **自身形状原先恒等在原点** ⇒ 自身 placement 从不应用 ⇒ 根成员(如 machine)
+              的件全落在原点 ⇒ 与渲染通道(读 visual-map)对不上;
+          (b) 子件原先用 `offset_m`(**相对父的局部偏移**)当世界变换 ⇒ 全错;
+          ⇒ ★ 正确口径 = **visual-map 的零件级世界位置**(`parts[].offset`,已是世界坐标)
+          ⇒ ★ 与渲染通道同口径(obs.rs:2166-2175 的 `c = base + offset`)⇒ 两者必须一致。"""
         sh, col, pl = by_id[mid]
         kids = [
             c for c, (_, _, p) in by_id.items()
