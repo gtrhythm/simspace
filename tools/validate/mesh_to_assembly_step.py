@@ -29,6 +29,18 @@ import os
 import sys
 
 
+def srgb_to_linear(c):
+    """sRGB → linear(标准 IEC 61966-2-1 分段函数)。
+
+    ★ 为什么需要(2026-12-23 标定实测):**OCCT 把颜色值当 linear 存**,
+      显示时又按 linear→sRGB 转 ⇒ ⇒ 直接把 sRGB 值写进去 ⇒ CAD 里显示会**偏亮**
+      (实测:对象层 0.5 ⇒ CAD 0.7354;0.1 ⇒ 0.3492;0.9 ⇒ 0.9547)
+      ⇒ ⇒ 写入前先 sRGB→linear ⇒ CAD 显示即原值 ⇒ **两侧口径一致**。
+    """
+    c = float(c)
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
 def mesh_area(vs, ts):
     """网格的**面积**(几何不变量)⇒ 判「几何是否丢失」用它,不用面数。"""
     import math
@@ -109,6 +121,15 @@ def main():
         except Exception:
             return None
 
+    def _member_color(mid):
+        """成员颜色 = 该成员零件里第一条的颜色(与既有 STEP 档「逐成员颜色」口径一致)"""
+        for o in objs:
+            if o.get("member_id") == mid:
+                c = o.get("color")
+                if c and len(c) == 3:
+                    return c
+        return None
+
     def count_faces(shape_):
         """数一个 shape 里的面(用 TopExp 遍历 FACE)"""
         from OCP.TopExp import TopExp_Explorer as _E
@@ -120,10 +141,18 @@ def main():
             e.Next()
         return n
 
-    builder = TopoDS_Compound()
-    from OCP.BRep import BRep_Builder
-    bb = BRep_Builder()
-    bb.MakeCompound(builder)
+    # ★★ **用 XCAF 建装配树 + STEPCAFControl_Writer 写**(2026-12-23 实测):
+    #   `STEPControl_Writer` 写 compound-of-compound 时**把嵌套层级拆平**
+    #   (读回子节点变成扁平的名字数字 · 子件 0 个)⇒ ⇒ 装配树与逐件颜色都挂不上
+    #   ⇒ ⇒ XCAF 的写回**保留层级**(成员 → 零件)⇒ ⇒ CAD 侧打开即装配树
+    from OCP.TDocStd import TDocStd_Document
+    from OCP.TCollection import TCollection_ExtendedString
+    from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ColorType
+    from OCP.STEPCAFControl import STEPCAFControl_Writer
+    from OCP.TopLoc import TopLoc_Location
+    doc = TDocStd_Document(TCollection_ExtendedString("XmlXCAF"))
+    shape_tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    root_label = shape_tool.NewShape()
     lost = []
     tree = {"schema": "simspace-assembly-tree/1.0", "app": args.app,
             "note": "★ 从对象清单生成(只用对象层)· 层级 = 按 member_id 分组",
@@ -131,8 +160,6 @@ def main():
             "members": []}
     n_solid = 0
     for mid in sorted(groups):
-        mcomp = TopoDS_Compound()
-        bb.MakeCompound(mcomp)
         entries = []
         for o in sorted(groups[mid], key=lambda x: x["object_id"]):
             mesh_abs = os.path.join(base, o["geometry"])
@@ -205,19 +232,57 @@ def main():
                     else:
                         shape = cand
                         n_solid += 1
-            bb.Add(mcomp, shape)
             entries.append({"object_id": o["object_id"], "world_position_m": o["world_position_m"],
                             "size_m": o["size_m"], "color": o.get("color"),
-                            "geometry": o["geometry"]})
-        bb.Add(builder, mcomp)
-        tree["members"].append({"member_id": mid, "parts": entries, "part_count": len(entries)})
+                            "geometry": o["geometry"], "_shape": shape})
+        # ★ 每个成员 = 一个 **compound 形状**(简单形状)⇒ 再作为 root 的 component
+        #   (实测:OCP 的 `AddComponent` 要求 component 是**简单形状** ⇒ 装配节点加不进去)
+        from OCP.BRep import BRep_Builder as _BB
+        _bld = _BB()
+        _mcomp = TopoDS_Compound()
+        _bld.MakeCompound(_mcomp)
+        for e in entries:
+            _bld.Add(_mcomp, e["_shape"])
+        member_label = shape_tool.AddShape(_mcomp, False)
+        shape_tool.AddComponent(root_label, member_label, TopLoc_Location())
+        # ★ 颜色挂**成员级**(与既有 STEP 档「逐成员颜色」口径一致)
+        #   ⇒ 零件级颜色在 STEP 侧暂不支持(装配树只能到成员)⇒ ⇒ 已登记
+        _mcol = _member_color(mid)
+        if _mcol:
+            try:
+                from OCP.Quantity import Quantity_Color as _QC, Quantity_TOC_RGB as _RGB
+                # ★ 写入前 sRGB→linear(口径对齐,见 srgb_to_linear 的实测标定)
+                _qc = _QC(srgb_to_linear(_mcol[0]), srgb_to_linear(_mcol[1]),
+                          srgb_to_linear(_mcol[2]), _RGB)
+                _ctool = XCAFDoc_DocumentTool.ColorTool_s(doc.Main())
+                _ctool.SetColor(member_label, _qc, XCAFDoc_ColorType.XCAFDoc_ColorSurf)
+            except Exception:
+                pass
+        tree["members"].append({"member_id": mid,
+                                "parts": [{k: v for k, v in e.items() if k != "_shape"}
+                                          for e in entries],
+                                "part_count": len(entries)})
         print("  成员 %-12s ⇒ %2d 个零件" % (mid, len(entries)))
 
     out = args.out or os.path.join(ROOT, "artifacts", args.app, "assembly-from-objects.step")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    writer = STEPControl_Writer()
     Interface_Static.SetCVal_s("write.step.unit", "MM")
-    writer.Transfer(builder, STEPControl_StepModelType.STEPControl_AsIs)
+    shape_tool.UpdateAssemblies()
+    # ★ 写回**前**自查结构(诊断:层级是在写回丢的,还是建树就没建上)
+    try:
+        from OCP.collections import Sequence_TDF_Label as _Seq
+        _l = _Seq(); shape_tool.GetComponents_s(root_label, _l)
+        _tot = 0
+        for _i in range(1, _l.Length() + 1):
+            _s = _Seq(); shape_tool.GetComponents_s(_l.Value(_i), _s)
+            _tot += _s.Length()
+        print("  [诊断] 写回前:顶层成员 %d · 其下零件合计 %d" % (_l.Length(), _tot))
+    except Exception as _e:
+        print("  [诊断] 跳过:%s" % _e)
+    writer = STEPCAFControl_Writer()
+    writer.SetNameMode(True)
+    writer.SetColorMode(True)
+    writer.Transfer(doc, STEPControl_StepModelType.STEPControl_AsIs)
     if writer.Write(out) != IFSelect_RetDone:
         print("  [FAIL] STEP 写不出去")
         return 1
