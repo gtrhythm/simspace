@@ -27,6 +27,7 @@
 用法: python3 tools/package/build_objects.py [--app <app>] [--check]
 """
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -37,6 +38,14 @@ SPACE_FILE = {"telehand": "telehand.json",
               "coffee-switch-actuator": "cs-actuator.json",
               "lab-thermal": "lab-thermal.json",
               "laser-engraver": "le-engraver.json"}
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return "sha256:" + h.hexdigest()
 
 
 def mesh_bbox(path):
@@ -84,6 +93,7 @@ def build(app):
             "object_id": pid,
             "member_id": mid,
             "geometry": mesh_rel,
+            "geometry_sha256": sha256(mesh_abs),
             "world_position_m": world,
             "size_m": bb["size_m"],
             "local_center_m": bb["center_m"],
@@ -91,6 +101,7 @@ def build(app):
             "role": p.get("role"),
             "provenance": {
                 "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+                "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
                 "size_m": "从规范网格包围盒算(★ 不读手写 size)",
                 "world_position_m": "空间成员 pose.position + visual-map parts[].offset"
                                    "(★ 与渲染器 obs.rs:2166-2175 同口径)",

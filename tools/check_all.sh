@@ -194,6 +194,14 @@ run "几何→物理参数导出门禁(网格真值)" python3 tools/validate/che
 # ★ **物理覆盖度对账**(2026-12-17 · ADR-0064):八案例现象清单 ⇄ 模型库 ⇄ 缺口登记
 #   ⇒ 「物理做得出来」与「知道自己缺什么」同时被机检盯着:缺口既不许悄悄变大,也不许悄悄消失
 run "物理覆盖度对账(八案例)" python3 tools/validate/check_physics_coverage.py
+# ★ **「唯一对象」这一层不许漂**(2026-12-23):对象清单是**生成式**的 ⇒ 上游改了没重生成就会漂
+#   ⇒ 六层重算:件集合 / 归属 / 位置 / 尺寸 / 资产哈希 / 网格格式 ⇒ 漂了红
+run "对象清单对账门禁(六层重算)" python3 tools/validate/check_objects.py
+# ★ **装配档 ⇄ 渲染通道交叉核对**(同一渲染器·同一机位·同一光照·只换几何)
+#   ⇒ 装配档先从**对象清单**生成(不许混成员包络)⇒ 再三角化回网格 ⇒ 与渲染通道逐像素比
+#   ⇒ 阈值 = max(绝对下限, 基线×倍数)⇒ 只对 coffee 有基线(其余三台缺机位表 ⇒ 登记在 ADR-0067 §9)
+run "装配档(从对象清单生成)" python3 tools/validate/mesh_to_assembly_step.py --app coffee-switch-actuator
+run "装配档⇄渲染通道交叉核对(漂移检测)" python3 tools/validate/check_assembly_vs_render.py --app coffee-switch-actuator --gate
 # ★ **发射档产物 ⇄ 文档 对账**(2026-12-18):文档里每个数 == 产物实测
 #   ⇒ 产物漂了 ⇒ 文档自动红 ⇒ 防「文档过时」(旧文档就漂过三处:精确档颜色/兜底件数/两档差异只给结论)
 run "发射档产物⇄文档对账" python3 tools/validate/check_emission_profiles.py

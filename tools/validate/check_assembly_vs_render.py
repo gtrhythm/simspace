@@ -69,6 +69,11 @@ def main():
     ap.add_argument("--resolution", default="800x600")
     ap.add_argument("--shot", default="hero")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--gate", action="store_true",
+                    help="与基线比 ⇒ 漂了判红(阈值 = max(绝对阈值, 基线×倍数))")
+    ap.add_argument("--write-baseline", action="store_true", help="把本次实测写成基线")
+    ap.add_argument("--baseline", default=None)
+    ap.add_argument("--tolerance", type=float, default=1.6, help="相对基线的容差倍数")
     args = ap.parse_args()
 
     base = os.path.join(ROOT, "apps", args.app)
@@ -163,6 +168,55 @@ def main():
         print("  ⇒ 图:A %s / B %s" % (os.path.join(out_dir, "A_render_channel", "frame.png"),
                                        os.path.join(out_dir, "B_assembly_step", "frame.png")))
         print("  ⇒ 报告 %s" % os.path.join(out_dir, "xcheck.json"))
+
+        # ---- 基线 / 漂移检测 ----
+        bl_path = args.baseline or os.path.join(ROOT, "apps", args.app, "catalog",
+                                                "assembly-xcheck-baseline.json")
+        metrics = {
+            "position_median_mm": round(sorted(pos)[len(pos) // 2], 3) if pos else 0.0,
+            "position_max_mm": round(max(pos), 3) if pos else 0.0,
+            "triangle_rel": round(rel, 5) if tri else 0.0,
+            "pixel_ratio_over_24": rep["pixel"]["ratio_over_24"],
+            "pixel_mean_abs_diff": rep["pixel"]["mean_abs_diff"],
+            "solids_matched": len(matched),
+            "solids_in_step": len(pl),
+        }
+        if args.write_baseline:
+            base = {"schema": "simspace-xcheck-baseline/1.0", "app": args.app,
+                    "shot": args.shot, "resolution": args.resolution,
+                    "note": "★ 首次实测的基线(装配档⇄渲染通道)· 漂移检测用",
+                    "metrics": metrics}
+            with open(bl_path, "w", encoding="utf-8") as fh:
+                json.dump(base, fh, ensure_ascii=False, indent=1, sort_keys=True)
+                fh.write("\n")
+            print("  ✓ 基线已写:%s" % os.path.relpath(bl_path, ROOT))
+            return 0
+        if args.gate:
+            if not os.path.exists(bl_path):
+                print("  [FAIL] 缺基线 ⇒ 先跑 --write-baseline")
+                return 1
+            bl = json.load(open(bl_path, encoding="utf-8")).get("metrics") or {}
+            # ★ 阈值 = max(绝对下限, 基线 × 倍数)⇒ 既不假红(基线说了算)也不放过漂移
+            lim = {
+                "position_median_mm": max(2.0, bl.get("position_median_mm", 0) * args.tolerance),
+                "position_max_mm": max(25.0, bl.get("position_max_mm", 0) * args.tolerance),
+                "triangle_rel": max(0.03, bl.get("triangle_rel", 0) * args.tolerance),
+                "pixel_ratio_over_24": max(0.08, bl.get("pixel_ratio_over_24", 0) * args.tolerance),
+                "pixel_mean_abs_diff": max(14.0, bl.get("pixel_mean_abs_diff", 0) * args.tolerance),
+            }
+            bad = []
+            for k, v in metrics.items():
+                if k in lim and v > lim[k]:
+                    bad.append("%s = %.4f > 阈值 %.4f" % (k, v, lim[k]))
+            if metrics["solids_matched"] != metrics["solids_in_step"]:
+                bad.append("匹配 %d / %d ⇒ 件集合不一致"
+                           % (metrics["solids_matched"], metrics["solids_in_step"]))
+            if bad:
+                print("  ✗ 交叉核对漂移(装配档 ⇄ 渲染通道):")
+                for b in bad:
+                    print("      - %s" % b)
+                return 1
+            print("  ✓ 交叉核对在容差内(阈值取 max(绝对下限, 基线×%.1f))" % args.tolerance)
         return 0
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
