@@ -135,6 +135,64 @@ def rasterize(vs, ts, width=800, height=600, eye=None, target=None, up=None,
                 img[yy, xx] = np.clip(base * shade, 0, 1)
     return img
 
+
+def write_dxf(vs, ts, path, title=""):
+    """**DXF**（2D 交换格式）:三视图的可见轮廓(正交投影 · 背面剔除)⇒ 与 SVG 同源。
+
+    ★ 与 `2d/*.svg` **同一套 `project_edges`** ⇒ ⇒ 两者必然一致 ⇒ 可互相对账。
+    """
+    import ezdxf
+    doc = ezdxf.new("R2010", setup=False)
+    doc.header["$INSUNITS"] = 4          # 4 = 毫米
+    msp = doc.modelspace()
+    views = [("front", "z", True), ("top", "y", False), ("side", "x", False)]
+    for name, axis, flip in views:
+        segs = project_edges(vs, ts, axis, flip)
+        a, b = {"x": (1, 2), "y": (0, 2), "z": (0, 1)}[axis]
+        xs = [v[a] for v in vs]
+        ys = [v[b] for v in vs]
+        minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
+        span = max(maxx - minx, maxy - miny) or 1.0
+        sc = 1.0 / span
+        # 三视图横向排开(与 SVG 的版式一致)
+        off_x = {"front": 0.0, "top": 1.2, "side": 2.4}[name]
+        off_y = {"front": 0.0, "top": -1.2, "side": 0.0}[name]
+        for x1, y1, x2, y2 in sorted(segs):
+            msp.add_line((x1 * sc + off_x, y1 * sc + off_y),
+                         (x2 * sc + off_x, y2 * sc + off_y))
+        msp.add_text(name.upper(), height=0.05,
+                     dxfattribs={"insert": (off_x, off_y - 0.08)})
+    msp.add_text(title, height=0.06, dxfattribs={"insert": (0.0, 0.12)})
+    doc.saveas(path)
+    return len(segs)
+
+
+def write_obj(vs, ts, path, mtl_path, color=None, name="part"):
+    """**OBJ + MTL**(3D 交换格式):顶点 / 法线 / 面 ⇒ ★ **带材质颜色**。
+
+    ★ 这是「**零件级颜色**」在交换格式里的落点(STEP 的装配树只能到成员级)。
+    """
+    import os
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("# simspace OBJ —— 由 apps/<app>/catalog/objects.json 的规范几何基准导出\n")
+        fh.write("mtllib %s\n" % os.path.basename(mtl_path))
+        fh.write("o %s\n" % name)
+        for v in vs:
+            fh.write("v %.6f %.6f %.6f\n" % (v[0], v[1], v[2]))
+        for t in ts:
+            fh.write("f %d %d %d\n" % (t[0] + 1, t[1] + 1, t[2] + 1))
+        fh.write("usemtl %s\n" % name)
+    r = g = b = 0.8
+    if color and len(color) == 3:
+        r, g, b = [float(c) for c in color]
+    with open(mtl_path, "w", encoding="utf-8") as fh:
+        fh.write("# simspace MTL —— 颜色唯一真源 = 对象层 objects.json\n")
+        fh.write("newmtl %s\n" % name)
+        fh.write("Kd %.6f %.6f %.6f\n" % (r, g, b))
+        fh.write("Ka 0.000000 0.000000 0.000000\n")
+        fh.write("Ks 0.000000 0.000000 0.000000\n")
+        fh.write("d 1.0\nillum 2\n")
+
 def load_mesh(path):
     with open(path, encoding="utf-8") as fh:
         d = json.load(fh)
@@ -277,6 +335,19 @@ def export_object(app, obj, outdir, do_render=True):
         png = render_object(app, obj, mesh_abs, outdir)
         if png:
             res["files"].append(("render.png", os.path.relpath(png, outdir), os.path.getsize(png)))
+
+    # ③' **交换格式**:DXF(2D · 与 SVG 同源)· OBJ+MTL(3D · ★ 零件级颜色)
+    dxf_path = os.path.join(outdir, "cad", "%s.dxf" % oid)
+    n_seg = write_dxf(vs, ts, dxf_path, title)
+    res["files"].append(("cad.dxf", os.path.relpath(dxf_path, outdir),
+                          os.path.getsize(dxf_path)))
+    obj_path = os.path.join(outdir, "cad", "%s.obj" % oid)
+    mtl_path = os.path.join(outdir, "cad", "%s.mtl" % oid)
+    write_obj(vs, ts, obj_path, mtl_path, obj.get("color"), oid)
+    res["files"].append(("cad.obj", os.path.relpath(obj_path, outdir),
+                          os.path.getsize(obj_path)))
+    res["files"].append(("cad.mtl", os.path.relpath(mtl_path, outdir),
+                          os.path.getsize(mtl_path)))
 
     # ④ 说明书
     md = os.path.join(outdir, "manual", "%s.md" % oid)
