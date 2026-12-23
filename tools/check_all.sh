@@ -206,6 +206,13 @@ run "装配档⇄渲染通道交叉核对(漂移检测)" python3 tools/validate/
 # ★ **颜色对账**(2026-12-23):STEP 里出现的颜色集合 ⇄ 对象层声明的**成员色**集合
 #   ⇒ 颜色唯一真源 = objects.json(对象层)· 写入前做 sRGB→linear(口径对齐)
 run "装配档颜色对账门禁" python3 tools/validate/check_assembly_colors.py
+# ★ **交换格式回读对账**(2026-12-23):导出格式多 ⇒ 风险是「写出去像样、读回来不一样」
+#   ⇒ ⇒ 逐格式**回读** ⇒ 与 objects.json + 规范几何基准对账(DXF/OBJ/MTL/STL/3MF)
+run "3MF 导出(整机级·零件级颜色)" python3 tools/package/export_3mf.py --app coffee-switch-actuator
+run "交换格式回读对账(DXF/OBJ/MTL/STL/3MF)" bash -c '
+  python3 tools/package/export_pipeline.py --app coffee-switch-actuator --object machine_body --no-render >/dev/null
+  python3 tools/validate/check_exchange_formats.py --app coffee-switch-actuator --object machine_body
+'
 # ★ **发射档产物 ⇄ 文档 对账**(2026-12-18):文档里每个数 == 产物实测
 #   ⇒ 产物漂了 ⇒ 文档自动红 ⇒ 防「文档过时」(旧文档就漂过三处:精确档颜色/兜底件数/两档差异只给结论)
 run "发射档产物⇄文档对账" python3 tools/validate/check_emission_profiles.py

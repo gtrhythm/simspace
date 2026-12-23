@@ -85,7 +85,7 @@
 | 资产层 | `simspace-mesh/1.0`（几何）/ `simspace-tex/1.0`（贴图）/ `simspace-env/1.0` + `.hdr`（环境）/ `material-dsl/1.0`（材质）/ `simspace-processes/1.0`（工艺） |
 | **行业标准入口** | `tools/import_gltf.py`（**glTF 2.0** ⇒ 几何）、`cprime_shade::env::read_radiance_hdr`（**Radiance `.hdr`**） |
 | 资产清单 | `apps/laser-engraver/assets/manifest.json`（41 条：哈希 / 许可 / 引用键 / 两栏开关） |
-| 机位表 | `apps/laser-engraver/catalog/shots.json`（`simspace-shots/1.0`）⇒ 机位与灯光**写进交接面** |
+| 机位表 | **四台都有**：`apps/{telehand,coffee-switch-actuator,lab-thermal,laser-engraver}/catalog/shots.json`（`simspace-shots/1.0`）⇒ 机位与灯光**写进交接面**（★ 2026-12-23 补 telehand / lab-thermal 两台 ⇒ 此前只有 laser 一台 ⇒ 是「机位」事实的又一个不唯一 ⇒ 已更正）|
 
 **守它的机检**：`tools/check_backends.sh`（**两个后端出图 / 同一契约 / 掩码 IoU / A17 / 可删 / 装饰件不进判定 / 确定性声明对账**）。
 
