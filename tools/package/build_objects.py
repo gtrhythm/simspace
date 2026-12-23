@@ -115,7 +115,9 @@ def main():
     print("== 对象生成器(零件 → 一等对象描述)==")
     for app in apps:
         data = build(app)
-        out = os.path.join(ROOT, "artifacts", app, "objects.json")
+        # ★ **对象清单是新的真源层文件** ⇒ ⇒ 必须进版本控制 ⇒ ⇒ 放**真源目录**
+        #   `apps/<app>/catalog/`(与 visual-map.json 并列)⇒ ⇒ 不放 artifacts/(被 gitignore)
+        out = os.path.join(ROOT, "apps", app, "catalog", "objects.json")
         if not args.check:
             os.makedirs(os.path.dirname(out), exist_ok=True)
             with open(out, "w", encoding="utf-8") as fh:

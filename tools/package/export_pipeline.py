@@ -433,7 +433,7 @@ def main():
     ap.add_argument("--no-render", action="store_true")
     args = ap.parse_args()
 
-    objs_path = os.path.join(ROOT, "artifacts", args.app, "objects.json")
+    objs_path = os.path.join(ROOT, "apps", args.app, "catalog", "objects.json")
     if not os.path.exists(objs_path):
         print("  [FAIL] 缺对象清单 ⇒ 先跑 tools/package/build_objects.py")
         return 1

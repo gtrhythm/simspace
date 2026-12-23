@@ -1,0 +1,882 @@
+{
+ "app": "laser-engraver",
+ "note": "★ 由 tools/package/build_objects.py **生成** ⇒ 手写只保留颜色与语义;形状的唯一真源 = 规范几何基准;位置与渲染器同口径",
+ "objects": [
+  {
+   "color": [
+    0.42,
+    0.45,
+    0.48
+   ],
+   "geometry": "assets/meshes/bed.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "frame",
+   "mesh_stats": {
+    "triangles": 4860,
+    "vertices": 2416
+   },
+   "object_id": "bed",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.32,
+    0.32,
+    0.02
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.0
+   ]
+  },
+  {
+   "color": [
+    0.4353,
+    0.5608,
+    0.6588
+   ],
+   "geometry": "assets/meshes/column_left.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "frame",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "column_left",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.04,
+    0.32,
+    0.33
+   ],
+   "world_position_m": [
+    0.02,
+    0.16,
+    0.02
+   ]
+  },
+  {
+   "color": [
+    0.4353,
+    0.5608,
+    0.6588
+   ],
+   "geometry": "assets/meshes/column_right.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "frame",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "column_right",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.04,
+    0.32,
+    0.33
+   ],
+   "world_position_m": [
+    0.3,
+    0.16,
+    0.02
+   ]
+  },
+  {
+   "color": [
+    0.1216,
+    0.4667,
+    0.7059
+   ],
+   "geometry": "assets/meshes/y_rail_left.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_y",
+   "mesh_stats": {
+    "triangles": 48,
+    "vertices": 26
+   },
+   "object_id": "y_rail_left",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.03,
+    0.5,
+    0.03
+   ],
+   "world_position_m": [
+    0.055,
+    0.25,
+    0.23
+   ]
+  },
+  {
+   "color": [
+    0.1216,
+    0.4667,
+    0.7059
+   ],
+   "geometry": "assets/meshes/y_rail_right.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_y",
+   "mesh_stats": {
+    "triangles": 48,
+    "vertices": 26
+   },
+   "object_id": "y_rail_right",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.03,
+    0.5,
+    0.03
+   ],
+   "world_position_m": [
+    0.265,
+    0.25,
+    0.23
+   ]
+  },
+  {
+   "color": [
+    0.1725,
+    0.6275,
+    0.1725
+   ],
+   "geometry": "assets/meshes/y_screw.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_y",
+   "mesh_stats": {
+    "triangles": 32032,
+    "vertices": 16018
+   },
+   "object_id": "y_screw",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.008,
+    0.5,
+    0.008
+   ],
+   "world_position_m": [
+    0.265,
+    0.25,
+    0.265
+   ]
+  },
+  {
+   "color": [
+    0.1216,
+    0.4667,
+    0.7059
+   ],
+   "geometry": "assets/meshes/x_beam.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "frame",
+   "mesh_stats": {
+    "triangles": 46,
+    "vertices": 120
+   },
+   "object_id": "x_beam",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.239999994,
+    0.04,
+    0.03
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.23
+   ]
+  },
+  {
+   "color": [
+    0.1216,
+    0.4667,
+    0.7059
+   ],
+   "geometry": "assets/meshes/x_rail_a.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_x",
+   "mesh_stats": {
+    "triangles": 48,
+    "vertices": 26
+   },
+   "object_id": "x_rail_a",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.24,
+    0.03,
+    0.03
+   ],
+   "world_position_m": [
+    0.16,
+    0.14,
+    0.26
+   ]
+  },
+  {
+   "color": [
+    0.1216,
+    0.4667,
+    0.7059
+   ],
+   "geometry": "assets/meshes/x_rail_b.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_x",
+   "mesh_stats": {
+    "triangles": 48,
+    "vertices": 26
+   },
+   "object_id": "x_rail_b",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.24,
+    0.03,
+    0.03
+   ],
+   "world_position_m": [
+    0.16,
+    0.18,
+    0.26
+   ]
+  },
+  {
+   "color": [
+    0.1725,
+    0.6275,
+    0.1725
+   ],
+   "geometry": "assets/meshes/x_screw.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_x",
+   "mesh_stats": {
+    "triangles": 15392,
+    "vertices": 7698
+   },
+   "object_id": "x_screw",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.24,
+    0.008,
+    0.008
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.19
+   ]
+  },
+  {
+   "color": [
+    0.5412,
+    0.5412,
+    0.5412
+   ],
+   "geometry": "assets/meshes/z_mast.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "frame",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "z_mast",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "structure",
+   "size_m": [
+    0.04,
+    0.12,
+    0.21
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.3
+   ]
+  },
+  {
+   "color": [
+    0.5412,
+    0.5412,
+    0.5412
+   ],
+   "geometry": "assets/meshes/z_carriage.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "head",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "z_carriage",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.1,
+    0.04,
+    0.28
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.23
+   ]
+  },
+  {
+   "color": [
+    0.8392,
+    0.1529,
+    0.1569
+   ],
+   "geometry": "assets/meshes/laser_head.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "head",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "laser_head",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.09,
+    0.09,
+    0.15
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.15
+   ]
+  },
+  {
+   "color": [
+    1.0,
+    0.498,
+    0.0549
+   ],
+   "geometry": "assets/meshes/camera.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "camera",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "camera",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "sensing",
+   "size_m": [
+    0.04,
+    0.06,
+    0.06
+   ],
+   "world_position_m": [
+    0.23,
+    0.16,
+    0.17
+   ]
+  },
+  {
+   "color": [
+    0.5804,
+    0.4039,
+    0.7412
+   ],
+   "geometry": "assets/meshes/projector.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "projector",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "projector",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "sensing",
+   "size_m": [
+    0.05,
+    0.05,
+    0.1
+   ],
+   "world_position_m": [
+    0.16,
+    0.255,
+    0.23
+   ]
+  },
+  {
+   "color": [
+    1.0,
+    0.498,
+    0.0549
+   ],
+   "geometry": "assets/meshes/rotary_table.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "axis_a",
+   "mesh_stats": {
+    "triangles": 256,
+    "vertices": 130
+   },
+   "object_id": "rotary_table",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.02
+   ]
+  },
+  {
+   "color": [
+    0.2,
+    0.6,
+    0.55
+   ],
+   "geometry": "assets/meshes/cal_target.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "cal_target",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "cal_target",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "target",
+   "size_m": [
+    0.05,
+    0.05,
+    0.005
+   ],
+   "world_position_m": [
+    0.065,
+    0.28,
+    0.02
+   ]
+  },
+  {
+   "color": [
+    0.78,
+    0.65,
+    0.42
+   ],
+   "geometry": "assets/meshes/workpiece.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "workpiece",
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "workpiece",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "target",
+   "size_m": [
+    0.24,
+    0.16,
+    0.003
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    0.05
+   ]
+  },
+  {
+   "color": [
+    0.42,
+    0.41,
+    0.4
+   ],
+   "geometry": "assets/meshes/studio_floor.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": null,
+   "mesh_stats": {
+    "triangles": 972,
+    "vertices": 488
+   },
+   "object_id": "studio_floor",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "decorative",
+   "size_m": [
+    3.0,
+    3.0,
+    0.02
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    -0.01
+   ]
+  },
+  {
+   "color": [
+    0.3,
+    0.28,
+    0.26
+   ],
+   "geometry": "assets/meshes/bench.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    -2.7755575615628914e-17
+   ],
+   "member_id": "bench",
+   "mesh_stats": {
+    "triangles": 7776,
+    "vertices": 3904
+   },
+   "object_id": "bench",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "support",
+   "size_m": [
+    0.9,
+    0.7,
+    0.72
+   ],
+   "world_position_m": [
+    0.16,
+    0.16,
+    -0.72
+   ]
+  },
+  {
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "geometry": "assets/meshes/z_screw.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    1.3877787807814457e-17
+   ],
+   "member_id": "axis_z",
+   "mesh_stats": {
+    "triangles": 13472,
+    "vertices": 6738
+   },
+   "object_id": "z_screw",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.008,
+    0.008,
+    0.21000000000000002
+   ],
+   "world_position_m": [
+    0.02,
+    0.16,
+    0.1
+   ]
+  },
+  {
+   "color": [
+    0.45,
+    0.45,
+    0.5
+   ],
+   "geometry": "assets/meshes/z_nut_seat.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "z_nut_seat",
+   "mesh_stats": {
+    "triangles": 384,
+    "vertices": 192
+   },
+   "object_id": "z_nut_seat",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.04,
+    0.04,
+    0.012
+   ],
+   "world_position_m": [
+    0.02,
+    0.16,
+    0.16
+   ]
+  },
+  {
+   "color": [
+    0.5,
+    0.5,
+    0.55
+   ],
+   "geometry": "assets/meshes/x_nut_seat.mesh.json",
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "member_id": "x_nut_seat",
+   "mesh_stats": {
+    "triangles": 384,
+    "vertices": 192
+   },
+   "object_id": "x_nut_seat",
+   "provenance": {
+    "color": "visual-map parts[].color",
+    "generated_by": "tools/package/build_objects.py",
+    "geometry": "assets/meshes/<part_id>.mesh.json(规范几何基准 · 唯一形状真源)",
+    "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
+    "size_m": "从规范网格包围盒算(★ 不读手写 size)",
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+   },
+   "role": "motion",
+   "size_m": [
+    0.04,
+    0.04,
+    0.012
+   ],
+   "world_position_m": [
+    0.02,
+    0.16,
+    0.16
+   ]
+  }
+ ],
+ "schema": "simspace-objects/1.0",
+ "skipped": []
+}
