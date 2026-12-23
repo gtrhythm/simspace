@@ -158,6 +158,31 @@ def main():
     else:
         print("  STL :缺(跳过)")
 
+    # ---- 3MF(整机级 · ★ 零件级颜色)----
+    mf = os.path.join(ROOT, "artifacts", "exports", args.app, "%s-assembly.3mf" % args.app)
+    if os.path.exists(mf):
+        import re
+        import zipfile
+        z = zipfile.ZipFile(mf)
+        xml = z.read("3D/3dmodel.model").decode("utf-8")
+        n_obj = len(re.findall(r"<object ", xml))
+        n_tri = len(re.findall(r"<triangle ", xml))
+        cols = set(re.findall(r'<displaycolor color="(#[0-9A-Fa-f]{8})"/>', xml))
+        want_cols = set("#%02X%02X%02XFF" % (int(round(o["color"][0] * 255)), int(round(o["color"][1] * 255)),
+                                              int(round(o["color"][2] * 255)))
+                        for o in objs if o.get("color"))
+        want_tri = sum(o["mesh_stats"]["triangles"] for o in objs)
+        ok_mf = (n_obj == len(objs) and n_tri == want_tri and cols == want_cols)
+        print("  3MF :object %d(基准 %d ⇒ %s) · 三角面 %d(基准 %d ⇒ %s) · 颜色 %d 种(基准 %d ⇒ %s) ⇒ %s"
+              % (n_obj, len(objs), "✓" if n_obj == len(objs) else "✗",
+                 n_tri, want_tri, "✓" if n_tri == want_tri else "✗",
+                 len(cols), len(want_cols), "✓" if cols == want_cols else "✗",
+                 "一致" if ok_mf else "**不一致**"))
+        if not ok_mf:
+            red.append("3MF 与对象层不一致")
+    else:
+        print("  3MF :缺(跳过)⇒ 先跑 tools/package/export_3mf.py")
+
     print("  ⇒ %s" % ("全绿" if not red else "**有红项 %d**:%s" % (len(red), red)))
     return 0 if not red else 1
 
