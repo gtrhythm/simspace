@@ -27,28 +27,34 @@ ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 APPS = ["coffee-switch-actuator", "telehand"]
 
 # ★★ **已知缺口清单**(显式登记,机器可读 ⇒ 门禁仍能抓**新的**漂移)
-#   出处:2026-12-23 实测 —— coffee 的 `ble` 成员颜色 (0.1,0.35,0.2) 在 STEP 里
-#   没有对应的 COLOUR_RGB(其余 8 个成员色全部对上)。
-#   ⚠ **未定位根因**:颜色挂在 member compound 的 label 上,写回时对 `ble` 这一支
-#   没有产出颜色实体;其余成员同构且正常 ⇒ ⇒ 判为**待查**(不是「已修」)。
+#   ⚠ 2026-12-23:原先登记过 coffee 的 `ble` 成员色 (0.1,0.35,0.2)「缺失」
+#   ⇒ ⇒ **该登记已被证伪**:回读原文发现该 COLOUR_RGB 实体**存在**,只是**跨行**
+#   ⇒ ⇒ 而本门禁当时**逐行读取** ⇒ 匹配不到 ⇒ **是审计工具自身的解析 bug,不是 CAD 缺陷**
+#   ⇒ ⇒ 现已改为读全文 + finditer ⇒ ⇒ 该缺口**撤销**
+#   ⇒ ⇒ ★ 教训:显式登记的价值不在于「永远对」,而在于**让缺口可见、可查、可证伪**
 KNOWN_GAPS = {
-    "coffee-switch-actuator": {(0.1, 0.35, 0.2)},   # ble 成员
+    # (空)—— 目前没有已知的颜色缺口
 }
-RGB_RE = re.compile(r"COLOUR_RGB\('',\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*,\s*([0-9.eE+-]+)\s*\)")
+# ★ 分量之间要允许换行(实测有实体写成 `...0.350000000377,\n  0.199999998682)`)
+RGB_RE = re.compile(r"COLOUR_RGB\('',\s*([0-9.eE+-]+),\s*([0-9.eE+-]+),\s*([0-9.eE+-]+)\)", re.S)
 
 
 def step_colors(path):
-    """STEP 文件里出现的颜色集合(量化到 1e-6)。"""
+    """STEP 文件里出现的颜色集合(量化到 1e-6)。
+
+    ★ 修(2026-12-23):**必须读全文再匹配**,不能逐行 ——
+      实测 ble 的颜色实体是**跨行**的:
+        `#1336904 = COLOUR_RGB('',9.999999991362E-02,0.350000000377,\n  0.199999998682);`
+      ⇒ 逐行读 ⇒ 匹配不到 ⇒ **门禁误报「缺色」** ⇒ ⇒ 而 CAD 侧其实完全正确(9 色全在)
+      ⇒ ⇒ 这是一例**审计工具自身的解析 bug**(⇒ 「先审检查本身」)。
+    """
     out = set()
-    n_item = 0
     with open(path, encoding="utf-8", errors="ignore") as fh:
-        for line in fh:
-            if "STYLED_ITEM" in line:
-                n_item += 1
-            m = RGB_RE.search(line)
-            if m:
-                out.add((round(float(m.group(1)), 6), round(float(m.group(2)), 6),
-                         round(float(m.group(3)), 6)))
+        txt = fh.read()
+    n_item = txt.count("STYLED_ITEM")
+    for m in RGB_RE.finditer(txt):
+        out.add((round(float(m.group(1)), 6), round(float(m.group(2)), 6),
+                 round(float(m.group(3)), 6)))
     return out, n_item
 
 

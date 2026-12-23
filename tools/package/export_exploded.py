@@ -113,6 +113,24 @@ def main():
     os.makedirs(frames_dir, exist_ok=True)
 
     # ---- 层级 = 按 member_id 分组的序号(装配轴: +y 为主,x/z 少量)----
+    # ★ 相机内参(算距离要用):分辨率 / 像元 / 焦距 —— 从**空间定义**读(唯一真源)
+    space_abs = os.path.join(ROOT, "apps", args.app, "space",
+                             {"telehand": "telehand.json",
+                              "coffee-switch-actuator": "cs-actuator.json",
+                              "lab-thermal": "lab-thermal.json",
+                              "laser-engraver": "le-engraver.json"}[args.app])
+    res_x_px, pixel_size_m, focal_m = 1600.0, 2.2e-6, 0.012
+    try:
+        _sp = json.load(open(space_abs, encoding="utf-8"))
+        for _m in _sp.get("members", []):
+            _a = _m.get("attrs") or {}
+            if "camera" in (_m.get("id") or ""):
+                res_x_px = float((_a.get("resolution_x_px") or {}).get("value") or res_x_px)
+                pixel_size_m = float((_a.get("pixel_size_um") or {}).get("value") or 2.2) * 1e-6
+                focal_m = float((_a.get("lens_focal_len") or {}).get("value") or focal_m)
+                break
+    except Exception:
+        pass
     groups = {}
     for o in objs:
         groups.setdefault(o.get("member_id") or "(无归属)", []).append(o)
@@ -161,26 +179,41 @@ def main():
         #   framing_parts 的质心平均,排除 decorative)⇒ eye_offset/target_offset 都相对它
         pts = [p["offset"] for p in frame["parts"]] or [base_center]
         sc = [sum(p[i] for p in pts) / len(pts) for i in range(3)]
-        # ★ 相机**目标**用**原始整机质心**(不是散开后的)⇒ 视野以整机为中心
-        #   ⇒ 散开的零件列从整机向上延伸 ⇒ 取景不偏
-        sc = list(base_center)
-        r = max(math.dist(p, base_center) for p in pts)
+        # ★ 取景(2026-12-23 二次修正):**目标 = 整机质心 + 半个散开量**
+        #   ⇒ 散开的零件列从整机向上延伸 ⇒ 视野中心要抬到「整机 + 列」的中点
+        #   ⇒ 否则列会顶出画面(上一轮:末帧几乎全空 / 只剩柱子)
+        top = max(pts, key=lambda p: p[2]) if pts else base_center
+        half_rise = max(0.0, (top[2] - base_center[2]) / 2.0)
+        sc = [base_center[0], base_center[1], base_center[2] + half_rise]
+        r = max(math.dist(p, sc) for p in pts)
         r = max(r, diag / 2)
         an = math.sqrt(sum(a * a for a in axis))   # 散开轴(单位化用)
         # ★ 相机距离按**整机尺度**给(不是按零件半径):机器的相机是**微距**(focal 12 mm)
         #   ⇒ 视野只有几毫米 ⇒ 距离太近就只看到局部
         #   ⇒ 参照原 hero 机位标定:coffee 的 hero 距离 ≈ 2.37 m ≈ 4.7 × 包围盒对角线
-        dist = max(diag * 4.6, r * 4.6)
+        dist = max(diag * 4.6, r * 5.2)
         cn = math.sqrt(sum(a * a for a in cam_dir))
         eye_abs = [sc[i] + dist * cam_dir[i] / cn for i in range(3)]
         eye_off = [eye_abs[i] - sc[i] for i in range(3)]
         tgt_off = [0.0, 0.0, 0.0]
+        # ★★ **改用绝对机位**(2026-12-23):机位表的 camera 段支持 `eye`/`target`/`up`
+        #   (export_pose.rs 的 else 分支:relative_to ≠ "subject" ⇒ 绝对值)
+        #   ⇒ ⇒ 完全绕开「subject_center 基准」与「距离靠猜」的坑 ⇒ 构图可控
+        #   ⇒ 距离按**相机内参**算:视野宽 = 传感器宽 / 焦距 ⇒ 要装下场景半径 r
+        pts_all = [p["offset"] for p in frame["parts"]] or [base_center]
+        ctr = [sum(p[i] for p in pts_all) / len(pts_all) for i in range(3)]
+        rad = max(math.dist(p, ctr) for p in pts_all) or diag / 2
+        sensor_w = res_x_px * pixel_size_m
+        tan_half = (sensor_w / focal_m) / 2.0        # 单位距离处的半视野正切
+        dist = max(rad * 1.35 / max(tan_half, 1e-6), diag * 2.0)
+        cn2 = math.sqrt(sum(a * a for a in cam_dir))
+        eye_abs2 = [ctr[i] + dist * cam_dir[i] / cn2 for i in range(3)]
         shot = {"format": "simspace-shots/1.0",
-                "note": "★ 爆炸序列帧 %d 的机位(相机随散开半径拉远 · 距离 %.2f m)" % (k, r),
+                "note": "★ 爆炸序列帧 %d 的机位(绝对机位 · 距离 %.2f m · 场景半径 %.2f m)"
+                        % (k, dist, rad),
                 "shots": {"seq": {
-                    "camera": {"relative_to": "subject",
-                               "eye_offset": eye_off,
-                               "target_offset": tgt_off,
+                    "camera": {"eye": [round(v, 4) for v in eye_abs2],
+                               "target": [round(v, 4) for v in ctr],
                                "up": [0, 0, 1]},
                     "light": {"key": {"direction": [0.78, -0.42, 0.46], "intensity": 2.2},
                               "fill": {"direction": [-0.3, -0.6, 0.42], "weight": 0.8}},
@@ -191,7 +224,7 @@ def main():
             json.dump(shot, fh, ensure_ascii=False, indent=1)
         maps.append((mp_path, sp_path))
 
-    paths = {"space": os.path.join(base, "space", SPACE_FILE[args.app]),
+    paths = {"space": space_abs,
              "shots": shots_path, "shot": args.shot,
              "meshes": os.path.join(base, "assets", "meshes")}
 
