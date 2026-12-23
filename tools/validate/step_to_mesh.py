@@ -56,6 +56,8 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     placements = {}
+    # ★ 只遍历 **SOLID**:装配 STEP 里「一个件 = 一个 solid」⇒ 读回按 solid 取件
+    #   (遍历 FACE 会把每个三角面当成一件 ⇒ 件数爆炸 ⇒ 匹配失真 —— 2026-12-23 实踩)
     exp = TopExp_Explorer(shape, TopAbs_SOLID)
     idx = 0
     from OCP.TopAbs import TopAbs_FACE

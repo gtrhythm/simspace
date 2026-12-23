@@ -1,0 +1,162 @@
+{
+ "format": "simspace-shots/1.0",
+ "note": "机位表:每个机位给出**相机外参**与**灯光声明**。它们是**观测声明**(归交接面),不是渲染器的私货(SP-43 / SP-56)。★ 2026-12-23 补:按**实测标定的 4.6 × 包围盒对角线**定距(机器相机是微距⇒ 距离太近只拍到局部)。",
+ "shots": {
+  "hero": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     8.521,
+     -7.735,
+     4.064
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.1
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "hero 机位"
+  },
+  "iso": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     7.211,
+     -7.473,
+     7.997
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.1
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "iso 机位"
+  },
+  "front": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     0.262,
+     -8.915,
+     2.098
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.1
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "front 机位"
+  },
+  "detail_rack": {
+   "camera": {
+    "relative_to": "subject",
+    "eye_offset": [
+     2.622,
+     -3.015,
+     1.442
+    ],
+    "target_offset": [
+     0.0,
+     0.0,
+     -0.1
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    },
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    }
+   },
+   "note": "detail_rack 机位"
+  }
+ }
+}

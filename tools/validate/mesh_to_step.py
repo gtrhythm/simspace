@@ -23,6 +23,27 @@ import os
 import sys
 
 
+def dedup_vertices(vs, ts):
+    """★ **顶点去重** ⇒ 相邻三角面**共享顶点/边** ⇒ OCCT sewing 才缝得上。
+
+    ★ 根因(2026-12-23 实测):规范网格的三角形是「共享顶点索引」,但造面时若每个三角面
+      **各自新建顶点** ⇒ ⇒ 面与面**不共享边** ⇒ ⇒ `BRepBuilderAPI_Sewing` 无从缝起
+      ⇒ ⇒ **静默丢面**(laser 的 bench:7776 面 → 缝后 972 面)⇒ ⇒
+      ⇒ ⇒ 正解 = **造面前按坐标去重**,让相邻面引用同一顶点。
+    ⇒ 返回 (去重后的顶点表, 重映射后的三角面索引)
+    """
+    key_of = {}
+    uniq = []
+    remap = []
+    for v in vs:
+        k = (round(float(v[0]), 9), round(float(v[1]), 9), round(float(v[2]), 9))
+        if k not in key_of:
+            key_of[k] = len(uniq)
+            uniq.append(v)
+        remap.append(key_of[k])
+    return uniq, [[remap[i] for i in t] for t in ts]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mesh", required=True)
@@ -55,12 +76,14 @@ def main():
 
     MM = 1000.0
     px, py, pz = args.place
+    # ★ 顶点去重 ⇒ 相邻面共享边 ⇒ sewing 才缝得上(否则静默丢面)
+    uvs, uts = dedup_vertices(vs, ts)
     sewing = BRepBuilderAPI_Sewing(1e-6, True, True, True, False)
     n_face = 0
-    for t in ts:
+    for t in uts:
         poly = BRepBuilderAPI_MakePolygon()
         for idx in t:
-            v = vs[idx]
+            v = uvs[idx]
             poly.Add(gp_Pnt(v[0] * MM + px * MM, v[1] * MM + py * MM, v[2] * MM + pz * MM))
         poly.Close()
         face = BRepBuilderAPI_MakeFace(poly.Wire(), True).Face()
