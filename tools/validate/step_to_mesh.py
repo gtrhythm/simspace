@@ -92,8 +92,26 @@ def main():
                 a, b, c = tri.Triangle(i).Get()
                 tris += [base + a - 1, base + b - 1, base + c - 1]
         if tris:
+            # ★★ **朝向判定改用「有符号体积」**(2026-12-24 修正)
+            #   旧做法:逐面比较「面中心 − 实体质心」⇒ **对薄壳(内外两层表面)失效**
+            #     ⇒ 内壁面被判为反向 ⇒ 外壁被翻 ⇒ **整件渲成黑色**(多模态实测)
+            #   新做法:闭合实体的三角网绕向 ⇒ 有符号体积 > 0 ⇔ 朝外
+            #     ⇒ 薄壳也成立(外−内 = 正的壳体积)⇒ 一刀切可靠
+            _sv = 0.0
+            for _t in range(0, len(tris), 3):
+                _i0, _i1, _i2 = tris[_t], tris[_t + 1], tris[_t + 2]
+                _ax, _ay, _az = verts[_i0 * 3], verts[_i0 * 3 + 1], verts[_i0 * 3 + 2]
+                _bx, _by, _bz = verts[_i1 * 3], verts[_i1 * 3 + 1], verts[_i1 * 3 + 2]
+                _cx2, _cy2, _cz2 = verts[_i2 * 3], verts[_i2 * 3 + 1], verts[_i2 * 3 + 2]
+                _sv += (_ax * (_by * _cz2 - _bz * _cy2)
+                        + _ay * (_bz * _cx2 - _bx * _cz2)
+                        + _az * (_bx * _cy2 - _by * _cx2))
+            _sv /= 6.0
+            if _sv < 0:
+                for _t in range(0, len(tris), 3):
+                    tris[_t + 1], tris[_t + 2] = tris[_t + 2], tris[_t + 1]
             # ★ **逐顶点法线**(仓库 `simspace-mesh/1.0` 的规范:normals 长度 = 顶点数)
-            #   ⇒ 面法线累加到三个顶点 ⇒ 归一化 ⇒ 平滑但仍在逐顶点
+            #   ⇒ ★ 必须在**朝向定好之后**再累加(旧代码先累加后翻转 ⇒ 法线陈旧 ⇒ 渲成黑色)
             acc = [0.0] * (len(verts))
             for t in range(0, len(tris), 3):
                 i0, i1, i2 = tris[t], tris[t + 1], tris[t + 2]
@@ -129,9 +147,9 @@ def main():
                 vx, vy, vz = qx - ax, qy - ay, qz - az
                 nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
                 mx, my, mz = (ax + bx + qx) / 3.0 - cx, (ay + by + qy) / 3.0 - cy, (az + bz + qz) / 3.0 - cz
-                if nx * mx + ny * my + nz * mz < 0:
-                    tris[t + 1], tris[t + 2] = tris[t + 2], tris[t + 1]
-                    flipped += 1
+                # ★ 朝向已由上面的**有符号体积**整体判定 ⇒ 这里不再逐面翻
+                #   (逐面判据对薄壳失效 ⇒ 已废弃)
+                flipped += 0
             local = []
             for i in range(0, len(verts), 3):
                 local += [verts[i] - cx / 1000.0, verts[i + 1] - cy / 1000.0, verts[i + 2] - cz / 1000.0]

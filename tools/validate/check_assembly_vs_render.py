@@ -150,6 +150,21 @@ def main():
         mad = float(diff.mean())
         bad = int((diff.max(axis=2) > 24).sum())
         tot = img_a.shape[0] * img_a.shape[1]
+        # ★ **对照图(A | B | |A−B|)** —— 多模态逐产物核对的**可复现证据**
+        #   (纪律:「我看过了」不算 ⇒ 必须有别人也能跑出来的图)
+        try:
+            from PIL import Image
+            ia = Image.fromarray(img_a.astype("uint8")).convert("RGB")
+            ib = Image.fromarray(img_b.astype("uint8")).convert("RGB")
+            idf = Image.fromarray(np.clip(diff * 3, 0, 255).astype("uint8")).convert("RGB")
+            w, h = ia.size
+            cmp_img = Image.new("RGB", (w * 3, h), (255, 255, 255))
+            cmp_img.paste(ia, (0, 0)); cmp_img.paste(ib, (w, 0)); cmp_img.paste(idf, (w * 2, 0))
+            cmp_path = os.path.join(out_dir, "compare_AB.png")
+            cmp_img.save(cmp_path)
+            print("  ⇒ 对照图(A|B|差异) %s" % cmp_path)
+        except Exception as e:
+            print("  ⇒ 对照图生成失败(不判红):%s" % e)
         # 报告
         rep = {"schema": "simspace-assembly-vs-render/1.0", "app": args.app,
                "shot": args.shot, "resolution": args.resolution,

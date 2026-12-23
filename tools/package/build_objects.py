@@ -89,6 +89,15 @@ def build(app):
         mp = pose.get(mid) or [0.0, 0.0, 0.0]
         off = p.get("offset") or [0.0, 0.0, 0.0]
         world = [mp[i] + off[i] for i in range(3)]
+        # ★★ **anchor 口径(2026-12-24 修正)**:渲染器 `obs.rs::resolve_parts` 的最后一步是
+        #   「按 anchor 定中心」—— `anchor == "base"` 表示 offset 是**底面**位置,
+        #   渲染器会把 z 抬 `size[2]/2` 变成**中心**。
+        #   ⇒ 对象层原先只做 `mp + off` ⇒ **base 件的位置比渲染器低 size[2]/2**
+        #     (coffee 10/30 · telehand 18/83 · lab 15/15 · laser 19/23 件受影响)
+        #   ⇒ ⇒ 照抄渲染器口径(逐位一致)⇒ 位置唯一真源收敛到对象层。
+        anchor = p.get("anchor", "center")
+        if anchor == "base":
+            world[2] += bb["size_m"][2] / 2.0
         objs.append({
             "object_id": pid,
             "member_id": mid,
@@ -104,7 +113,8 @@ def build(app):
                 "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
                 "size_m": "从规范网格包围盒算(★ 不读手写 size)",
                 "world_position_m": "空间成员 pose.position + visual-map parts[].offset"
-                                   "(★ 与渲染器 obs.rs:2166-2175 同口径)",
+                                     " + (anchor=='base' 时 size_m[2]/2 的 z 抬升)"
+                                     " ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径",
                 "color": "visual-map parts[].color",
                 "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
                 "generated_by": "tools/package/build_objects.py",

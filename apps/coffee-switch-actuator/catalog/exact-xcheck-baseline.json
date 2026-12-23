@@ -1,0 +1,16 @@
+{
+ "app": "coffee-switch-actuator",
+ "metrics": {
+  "pixel_mean_abs_diff": 82.222,
+  "pixel_ratio_over_24": 0.73679,
+  "position_max_mm": 197.005,
+  "position_median_mm": 11.247,
+  "solids_in_step": 5,
+  "solids_matched": 5,
+  "triangle_rel": 3.72375
+ },
+ "note": "★ 首次实测的基线(装配档⇄渲染通道)· 漂移检测用  ⇒ ★★ **这是【精确档 / 第二模型】的基线** ⇒ 数值大是**已知差距** ⇒ 门禁只核『不恶化』⇒ 差距本身见 ADR-0068",
+ "resolution": "800x600",
+ "schema": "simspace-xcheck-baseline/1.0",
+ "shot": "hero"
+}

@@ -28,7 +28,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "structure",
    "size_m": [
@@ -39,7 +39,7 @@
    "world_position_m": [
     0.0,
     0.0,
-    0.0
+    0.45
    ]
   },
   {
@@ -68,7 +68,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "structure",
    "size_m": [
@@ -79,7 +79,7 @@
    "world_position_m": [
     0.12,
     0.075,
-    0.9
+    1.05
    ]
   },
   {
@@ -108,7 +108,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "target",
    "size_m": [
@@ -119,7 +119,7 @@
    "world_position_m": [
     0.45,
     0.1,
-    0.9
+    0.93
    ]
   },
   {
@@ -148,7 +148,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "target",
    "size_m": [
@@ -159,7 +159,7 @@
    "world_position_m": [
     0.7,
     0.1,
-    0.9
+    0.9400000000000001
    ]
   },
   {
@@ -188,7 +188,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "target",
    "size_m": [
@@ -199,7 +199,7 @@
    "world_position_m": [
     0.97,
     0.1,
-    0.9
+    0.9450000000000001
    ]
   },
   {
@@ -228,7 +228,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "target",
    "size_m": [
@@ -239,7 +239,7 @@
    "world_position_m": [
     0.2,
     0.4,
-    0.9
+    0.98
    ]
   },
   {
@@ -268,7 +268,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "sensing",
    "size_m": [
@@ -279,7 +279,7 @@
    "world_position_m": [
     0.45,
     0.3,
-    0.9
+    0.915
    ]
   },
   {
@@ -308,7 +308,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "sensing",
    "size_m": [
@@ -319,7 +319,7 @@
    "world_position_m": [
     0.7,
     0.3,
-    0.9
+    0.915
    ]
   },
   {
@@ -348,7 +348,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "sensing",
    "size_m": [
@@ -359,7 +359,7 @@
    "world_position_m": [
     0.97,
     0.3,
-    0.9
+    0.915
    ]
   },
   {
@@ -388,7 +388,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "sensing",
    "size_m": [
@@ -399,7 +399,7 @@
    "world_position_m": [
     0.2,
     0.55,
-    0.9
+    0.915
    ]
   },
   {
@@ -428,7 +428,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "motion",
    "size_m": [
@@ -439,7 +439,7 @@
    "world_position_m": [
     0.45,
     0.4,
-    0.9
+    0.9400000000000001
    ]
   },
   {
@@ -468,7 +468,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "motion",
    "size_m": [
@@ -479,7 +479,7 @@
    "world_position_m": [
     0.6,
     0.4,
-    0.9
+    0.96
    ]
   },
   {
@@ -508,7 +508,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "motion",
    "size_m": [
@@ -519,7 +519,7 @@
    "world_position_m": [
     0.8,
     0.4,
-    0.9
+    0.93
    ]
   },
   {
@@ -548,7 +548,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "motion",
    "size_m": [
@@ -559,7 +559,7 @@
    "world_position_m": [
     0.95,
     0.4,
-    0.9
+    0.935
    ]
   },
   {
@@ -588,7 +588,7 @@
     "geometry_sha256": "该资产文件的字节哈希(资产换了 ⇒ 门禁红 ⇒ 不许悄悄换几何)",
     "member_id": "visual-map parts[].member_id(★ 当前唯一手写来源 · 已登记)",
     "size_m": "从规范网格包围盒算(★ 不读手写 size)",
-    "world_position_m": "空间成员 pose.position + visual-map parts[].offset(★ 与渲染器 obs.rs:2166-2175 同口径)"
+    "world_position_m": "空间成员 pose.position + visual-map parts[].offset + (anchor=='base' 时 size_m[2]/2 的 z 抬升) ⇒ ★ 与渲染器 obs.rs::resolve_parts 同口径"
    },
    "role": "sensing",
    "size_m": [
@@ -599,7 +599,7 @@
    "world_position_m": [
     0.35,
     0.85,
-    1.55
+    1.56
    ]
   }
  ],
