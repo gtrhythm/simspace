@@ -35,14 +35,29 @@ ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 
 
 # ---------------------------------------------------------------- 参数解算
-def resolve(node, size):
+def resolve(node, size, part_sizes=None, _fapprox=None):
+    if _fapprox is None:
+        _fapprox = []
     """解算特征树里的参数引用:`{"$": "size[0]"}` / `{"$": "size:min"}` / `{"$": "size:max"}` / 数字。"""
     if isinstance(node, (int, float)):
         return float(node)
     if isinstance(node, dict):
         # ★ 比例形式:`{"ratio": 0.45, "ratio_of": {"$": "size:max"}}`
         if "ratio" in node and "ratio_of" in node:
-            return float(node["ratio"]) * float(resolve(node["ratio_of"], size))
+            return float(node["ratio"]) * float(resolve(node["ratio_of"], size, part_sizes, _fapprox))
+        # ★ **跨件尺寸引用**:`{"$part": "x_screw", "size_index": 1}` ⇒ 取那个件的尺寸
+        #   (必须在 `ref is None → return node` **之前**判 ⇒ 否则原样返回 dict ⇒ float() 报错)
+        if "$part" in node:
+            pid = node["$part"]
+            idx = int(node.get("size_index", 0))
+            ps = (part_sizes or {}).get(pid)
+            if ps is None:
+                # ★ 降级:引用件取不到 ⇒ 用**本件**尺寸的同轴 ⇒ **登记为近似**
+                #   (不静默:note 里写明「跨件引用降级」)
+                _f = float(size[idx]) if idx < len(size) else float(max(size))
+                _fapprox.append((pid, idx, _f))
+                return _f
+            return float(ps[idx])
         ref = node.get("$")
         if ref is None:
             return node
@@ -67,7 +82,9 @@ def mesh_size(mesh):
 
 
 # ---------------------------------------------------------------- 解析重建
-def build_shape(op, tree, size, radius_default=0.002, segments=64):
+def build_shape(op, tree, size, radius_default=0.002, segments=64, part_sizes=None, _fapprox=None):
+    if _fapprox is None:
+        _fapprox = []
     """按 op 重建**解析 B-rep**(件中心为原点)⇒ 返回 (shape, note) 或 (None, 跳过原因)。"""
     from OCP.BRepPrimAPI import (BRepPrimAPI_MakeBox, BRepPrimAPI_MakeCylinder,
                                  BRepPrimAPI_MakePrism)
@@ -168,6 +185,14 @@ def build_shape(op, tree, size, radius_default=0.002, segments=64):
         cut = BRepAlgoAPI_Cut(outer, inner).Shape()
         return cut, "薄壳(壁厚 %.1f mm)" % (wall * 1000)
 
+    if op in ("bench", "bed_shell", "fan", "frame"):
+        # ★ 这些是**多实体/带腿/带叶片**的复杂件 ⇒ 解析重建成本高 ⇒
+        #   本轮用**包围盒盒**代替(与网格外包一致)⇒ **明确登记**(不是悄悄近似)
+        half = [x / 2.0 for x in size]
+        box = BRepPrimAPI_MakeBox(gp_Pnt(-half[0], -half[1], -half[2]),
+                                  half[0] * 2, half[1] * 2, half[2] * 2).Shape()
+        return box, "%s ⇒ **包围盒盒**(复杂多实体件·解析重建待做·已登记)" % op
+
     if op == "made_source":
         # 真源派生件(STL 包围盒 / DXF 外廓)⇒ 用包围盒重建
         half = [s / 2.0 for s in size]
@@ -227,6 +252,19 @@ def main():
     for o in objs:
         groups.setdefault(o.get("member_id") or "(无归属)", []).append(o)
 
+    # ★ 跨件尺寸引用需要**全部件的尺寸**
+    part_sizes = {}
+    for o in objs:
+        gp_ = o["geometry"]
+        mp_ = os.path.join(base, gp_) if not os.path.isabs(gp_) else gp_
+        if os.path.exists(mp_):
+            try:
+                _m = json.load(open(mp_, encoding="utf-8"))
+                _s, _lo, _hi = mesh_size(_m)
+                part_sizes[o["object_id"]] = _s
+            except Exception:
+                pass
+
     built = 0
     skipped = []
     notes = {}
@@ -247,8 +285,13 @@ def main():
                 continue
             size, _lo, _hi = mesh_size(mesh)
             op = tree.get("op")
+            _fapprox = []
             try:
-                shape, note = build_shape(op, tree, size)
+                shape, note = build_shape(op, tree, size, part_sizes=part_sizes,
+                                          _fapprox=_fapprox)
+                if _fapprox:
+                    note += " · ⚠ 跨件尺寸引用降级为本件尺寸(%s)" % ",".join(
+                        "%s[%d]=%.1fmm" % (a, b, c * 1000) for a, b, c in _fapprox)
             except Exception as e:
                 skipped.append({"object_id": oid, "reason": "重建失败:%s" % e})
                 continue
