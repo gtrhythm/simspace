@@ -73,7 +73,11 @@ def main():
                     help="与基线比 ⇒ 漂了判红(阈值 = max(绝对阈值, 基线×倍数))")
     ap.add_argument("--write-baseline", action="store_true", help="把本次实测写成基线")
     ap.add_argument("--baseline", default=None)
+    ap.add_argument("--step", default=None,
+                    help="★ 要核对的装配 STEP(默认 = 对象层装配档 assembly-from-objects.step);"
+                         "传 assembly-exact.step ⇒ 就是**精确档(第二模型)**的同机位核对")
     ap.add_argument("--tolerance", type=float, default=1.6, help="相对基线的容差倍数")
+    ap.add_argument("--note", default=None, help="★ 基线备注(写进基线文件 · 避免日后误读)")
     args = ap.parse_args()
 
     base = os.path.join(ROOT, "apps", args.app)
@@ -81,7 +85,12 @@ def main():
     map_path = os.path.join(base, "catalog", "visual-map.json")
     shots = os.path.join(base, "catalog", "shots.json")
     objs_path = os.path.join(base, "catalog", "objects.json")
-    asm_step = os.path.join(ROOT, "artifacts", args.app, "assembly-from-objects.step")
+    asm_step = args.step or os.path.join(ROOT, "artifacts", args.app, "assembly-from-objects.step")
+    _note = args.note or ("★ 首次实测的基线(装配档⇄渲染通道)· 漂移检测用"
+                          + ("  ⇒ ★★ **这是【精确档 / 第二模型】的基线** ⇒ 数值大是**已知差距**"
+                             " ⇒ 门禁只核『不恶化』⇒ 差距本身见 ADR-0068"
+                             if "exact" in os.path.basename(asm_step) else ""))
+    asm_step = asm_step if os.path.isabs(asm_step) else os.path.join(ROOT, asm_step)
     for p in (space, map_path, shots, objs_path):
         if not os.path.exists(p):
             print("  [FAIL] 缺 %s" % p)
@@ -184,7 +193,7 @@ def main():
         if args.write_baseline:
             base = {"schema": "simspace-xcheck-baseline/1.0", "app": args.app,
                     "shot": args.shot, "resolution": args.resolution,
-                    "note": "★ 首次实测的基线(装配档⇄渲染通道)· 漂移检测用",
+                    "note": _note,
                     "metrics": metrics}
             with open(bl_path, "w", encoding="utf-8") as fh:
                 json.dump(base, fh, ensure_ascii=False, indent=1, sort_keys=True)

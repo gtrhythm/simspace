@@ -206,6 +206,9 @@ run "装配档⇄渲染通道交叉核对(漂移检测)" python3 tools/validate/
 # ★ **颜色对账**(2026-12-23):STEP 里出现的颜色集合 ⇄ 对象层声明的**成员色**集合
 #   ⇒ 颜色唯一真源 = objects.json(对象层)· 写入前做 sRGB→linear(口径对齐)
 run "装配档颜色对账门禁" python3 tools/validate/check_assembly_colors.py
+# ★ **精确档(第二模型)防恶化**(2026-12-23):差距是**已知差距**(见 ADR-0068)
+#   ⇒ 门禁只核「不恶化」(基线×1.6)⇒ ⇒ 它现在是红的 ⇒ ⇒ **不宣称精确档已合格**
+run "精确档⇄渲染通道(防恶化·第二模型)" python3 tools/validate/check_assembly_vs_render.py --app coffee-switch-actuator --step artifacts/coffee-switch-actuator/assembly-exact.step --baseline apps/coffee-switch-actuator/catalog/exact-xcheck-baseline.json --gate
 # ★ **交换格式回读对账**(2026-12-23):导出格式多 ⇒ 风险是「写出去像样、读回来不一样」
 #   ⇒ ⇒ 逐格式**回读** ⇒ 与 objects.json + 规范几何基准对账(DXF/OBJ/MTL/STL/3MF)
 run "3MF 导出(整机级·零件级颜色)" python3 tools/package/export_3mf.py --app coffee-switch-actuator
