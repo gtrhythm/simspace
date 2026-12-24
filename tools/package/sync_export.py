@@ -139,6 +139,16 @@ def build_link_plan():
                     continue
                 add(os.path.join("artifacts", "exports", app, rel),
                     os.path.join("view", "exports", app, rel))
+    # ④-00 ★ **信息量账**:每台的四层信息量账 + 阈值 + 已登记缺口 ⇒ 随交付一起给
+    _ib_src = os.path.join(ROOT, "artifacts", "audit", "information-budget", "budget.json")
+    if os.path.exists(_ib_src):
+        add(os.path.join("artifacts", "audit", "information-budget", "budget.json"),
+            os.path.join("view", "xcheck", "information-budget.json"))
+    for _app in VIEW_APPS:
+        _ib = os.path.join(ROOT, "apps", _app, "catalog", "information-budget.json")
+        if os.path.exists(_ib):
+            add(os.path.join("apps", _app, "catalog", "information-budget.json"),
+                os.path.join("view", "xcheck", _app, "information-budget.json"))
     # ④-0 ★ **renders/ 说明**:这里放的是 **2D 总装图(SVG→PNG)预览** ⇒ **信息量最低**
     #   ⇒ 2026-12-24 用户反馈「我咋看这里的图还是一个大方块」⇒ ⇒ 这里写清楚,并指向 3D 主视图
     try:
