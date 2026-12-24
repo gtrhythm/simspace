@@ -106,7 +106,7 @@
 
 ---
 
-## 4 · 门禁(62 项)
+## 4 · 门禁(62 项 · **r74 PASS=62 FAIL=0 全链全绿**)
 
 | 门禁 | 判什么 |
 |---|---|
@@ -115,7 +115,7 @@
 | `check_assembly_vs_render.py --gate` | 装配档 ⇄ 渲染通道:覆盖/位置/像素(防恶化) |
 | `check_assembly_colors.py` | STEP 颜色集合 ⇄ 对象层成员色集合 |
 | `check_exchange_formats.py` | DXF/OBJ/MTL/STL/3MF 回读 ⇄ 规范几何基准 |
-| `check_information_budget.py` | ★ **信息量契约**:DOF / 有损边 / 视觉层指标 |
+| `check_information_budget.py` | ★ **信息量契约**:DOF / 有损边 / 视觉层指标 / **网格可由树复算**(抽样 24 件 · 尺寸逐位相符) |
 | `selfcheck.py` | 文档/台账/ADR 一致(415 项) |
 
 ⇒ ⇒ ★ **「先审检查本身再改代码」的三个实例**:
