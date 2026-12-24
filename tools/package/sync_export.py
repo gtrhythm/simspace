@@ -140,6 +140,36 @@ def build_link_plan():
                 add(os.path.join("artifacts", "exports", app, rel),
                     os.path.join("view", "exports", app, rel))
     # ④ 交叉核对产物(装配档 vs 渲染通道 · 多模态对比图)
+    #    ★ 先写一份**自解释 README** ⇒ 打开这个目录就知道每张图是什么
+    _xc_readme = os.path.join(ROOT, "artifacts", "audit", "assembly-vs-render", "README.md")
+    _xc_md = """# 交叉核对产物(多模态逐产物核对)
+
+**这是什么**:同一个对象导出的两套几何,用**同一渲染器 · 同一机位 · 同一光照**渲染后逐像素比对。
+A 侧 = 渲染通道(规范几何基准 `assets/meshes/*.mesh.json` 原样渲染);
+B 侧 = **从 CAD(STEP)读回并三角化**后再渲染 ⇒ ⇒ 「CAD 里的形状」与「渲染出来的形状」是否一致。
+
+**怎么看**:`compare_AB.png` 从左到右三联:
+| 格 | 内容 |
+|---|---|
+| A | 渲染通道(基准) |
+| B | 从 CAD 读回后渲染 |
+| \|A−B\| | 逐像素差(越黑越一致) |
+
+**怎么读结论**:
+· 零件轮廓**完全重合** ⇒ 位置/粒度/覆盖正确(这才是要判红的事)
+· 大平面有差异 ⇒ 是**表面离散化差异**(网格基准的体素痕迹 vs 解析面),**不是几何错位**
+· B 侧出现**纯黑/空洞** ⇒ 该件在 CAD 里缺了,或语义不同(如薄壳 vs 实心)⇒ ⇒ 看 `xcheck.json` 的 `matched`/`skipped`
+
+**子目录**:
+· `exact_v2/` = **精确档 v2**(丙路线 · 逐件从特征树重建解析 B-rep · 与对象层同源 · 位置差 0.00 mm)
+· `exact_profile/` = 旧**精确档**(第二模型 · 成员包络 · 位置差 197 mm ⇒ 保留作对照)
+· 顶层 = **对象层装配档**(从对象清单生成)
+"""
+    try:
+        with open(_xc_readme, "w", encoding="utf-8") as _fh:
+            _fh.write(_xc_md)
+    except Exception:
+        pass
     for app in VIEW_APPS:
         ax = os.path.join(ROOT, "artifacts", "audit", "assembly-vs-render", app)
         if not os.path.isdir(ax):
@@ -149,6 +179,10 @@ def build_link_plan():
                 rel = os.path.relpath(os.path.join(dirpath, f), ax)
                 add(os.path.join("artifacts", "audit", "assembly-vs-render", app, rel),
                     os.path.join("view", "xcheck", app, rel))
+    # README 也映射进去(放在 view/xcheck/ 顶层)
+    if os.path.exists(_xc_readme):
+        add(os.path.join("artifacts", "audit", "assembly-vs-render", "README.md"),
+            os.path.join("view", "xcheck", "README.md"))
     for tier in ("orbit", "orbit-fast"):
         for app in VIEW_APPS:
             od = os.path.join(ROOT, "artifacts", "render", tier, app)
