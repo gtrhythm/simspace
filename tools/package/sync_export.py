@@ -277,7 +277,8 @@ B 侧 = **从 CAD(STEP)读回并三角化**后再渲染 ⇒ ⇒ 「CAD 里的形
     if os.path.exists(fv):
         plan.append((fv, os.path.join("view", "views", "framework-view.html")))
     # ⑥ 关键文档
-    for f in ("emission-profiles.md", "goal-ledger-3.md", "overview.md"):
+    for f in ("emission-profiles.md", "goal-ledger-3.md", "overview.md",
+              "total-report-2026-12-24.md"):
         add(os.path.join("docs", "design", f), os.path.join("view", "docs", f))
     ml = os.path.join(ROOT, "docs", "design", "model-library")
     if os.path.isdir(ml):
