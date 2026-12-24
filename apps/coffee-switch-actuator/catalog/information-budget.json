@@ -1,0 +1,52 @@
+{
+ "app": "coffee-switch-actuator",
+ "description": {
+  "dof": 72,
+  "expansion": 2740.5,
+  "mesh_bytes": 1983023,
+  "mesh_numbers": 197316,
+  "tree_bytes": 2625
+ },
+ "exact": {
+  "built": 30,
+  "loss_counts": {
+   "shell_vs_solid_envelope_semantics": 1,
+   "source_derived_bbox_standin": 10
+  },
+  "objects_with_loss": 11,
+  "skipped": 0
+ },
+ "known_deficiencies": {},
+ "note": "★ 信息量基线(2026-12-24):描述层 DOF / 网格层数字数 / 视觉层指标。门禁:①DOF 不许变 ②视觉层指标不许低于阈值 ③**已登记的缺口允许,但不许恶化**。",
+ "schema": "simspace-information-budget-baseline/1.0",
+ "thresholds": {
+  "_note": "★ 视觉层阈值:主视图可辨识零件色簇 ≥20 · 画面占用率 ≥8% · 单一颜色遮蔽率 ≤65% ⇒ ⇒ **「画面有没有传达机械结构」变成可判红的门禁**",
+  "max_dominant_share": 0.65,
+  "min_clusters": 20,
+  "min_coverage": 0.08
+ },
+ "visual": {
+  "shot_front": {
+   "all_colors": 687,
+   "clusters": 30,
+   "coverage": 0.5172,
+   "dominant_share": 0.2644,
+   "fg_pixels": 357492,
+   "size": [
+    960,
+    720
+   ]
+  },
+  "shot_iso": {
+   "all_colors": 606,
+   "clusters": 43,
+   "coverage": 0.6264,
+   "dominant_share": 0.2242,
+   "fg_pixels": 432989,
+   "size": [
+    960,
+    720
+   ]
+  }
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "app": "telehand",
+ "description": {
+  "dof": 198,
+  "expansion": 1682.5,
+  "mesh_bytes": 3285800,
+  "mesh_numbers": 333132,
+  "tree_bytes": 6459
+ },
+ "exact": {
+  "built": 83,
+  "loss_counts": {
+   "source_derived_bbox_standin": 7
+  },
+  "objects_with_loss": 7,
+  "skipped": 0
+ },
+ "known_deficiencies": {
+  "shot_front": {
+   "coverage": 0.0095,
+   "why": "★ 同 shot_iso:同一取景缺口(正面机位更远)"
+  },
+  "shot_iso": {
+   "coverage": 0.0062,
+   "why": "★ **取景缺口**:telehand 的机位是按「4.6 × 包围盒对角线」标定的,而机械臂伸直时零件摊开 1255 mm ⇒ ⇒ 主体在画面里只占 0.62% ⇒ ⇒ 机器「看不见」。**修法**:要么按主体实际投影范围自动取景(新能力⇒须走 ADR),要么给 telehand 单独标定机位。⇒ **已登记:允许,但不许更差**。"
+  }
+ },
+ "note": "★ 信息量基线(2026-12-24):描述层 DOF / 网格层数字数 / 视觉层指标。门禁:①DOF 不许变 ②视觉层指标不许低于阈值 ③**已登记的缺口允许,但不许恶化**。",
+ "schema": "simspace-information-budget-baseline/1.0",
+ "thresholds": {
+  "_note": "★ 视觉层阈值:主视图可辨识零件色簇 ≥20 · 画面占用率 ≥8% · 单一颜色遮蔽率 ≤65% ⇒ ⇒ **「画面有没有传达机械结构」变成可判红的门禁**",
+  "max_dominant_share": 0.65,
+  "min_clusters": 20,
+  "min_coverage": 0.08
+ },
+ "visual": {
+  "shot_front": {
+   "all_colors": 469,
+   "clusters": 77,
+   "coverage": 0.0095,
+   "dominant_share": 0.0722,
+   "fg_pixels": 6549,
+   "size": [
+    960,
+    720
+   ]
+  },
+  "shot_iso": {
+   "all_colors": 391,
+   "clusters": 51,
+   "coverage": 0.0062,
+   "dominant_share": 0.0674,
+   "fg_pixels": 4305,
+   "size": [
+    960,
+    720
+   ]
+  }
+ }
+}

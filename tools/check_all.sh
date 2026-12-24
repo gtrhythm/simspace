@@ -209,6 +209,10 @@ run "装配档颜色对账门禁" python3 tools/validate/check_assembly_colors.p
 # ★ **精确档(第二模型)防恶化**(2026-12-23):差距是**已知差距**(见 ADR-0068)
 #   ⇒ 门禁只核「不恶化」(基线×1.6)⇒ ⇒ 它现在是红的 ⇒ ⇒ **不宣称精确档已合格**
 run "精确档⇄渲染通道(防恶化·第二模型)" python3 tools/validate/check_assembly_vs_render.py --app coffee-switch-actuator --step artifacts/coffee-switch-actuator/assembly-exact.step --baseline apps/coffee-switch-actuator/catalog/exact-xcheck-baseline.json --gate
+# ★ **信息量门禁**(2026-12-24,ADR-0070):「每一层承载多少信息 / 画面有没有传达机械结构」
+#   ⇒ 描述层 DOF 不许变 · 解析层损失清单不许与登记表不符 · 视觉层主视图指标不许低于阈值
+#   ⇒ (已登记的缺口允许,但**不许恶化**)
+run "信息量契约门禁(DOF/有损边/视觉信息量)" python3 tools/validate/check_information_budget.py
 # ★ **交换格式回读对账**(2026-12-23):导出格式多 ⇒ 风险是「写出去像样、读回来不一样」
 #   ⇒ ⇒ 逐格式**回读** ⇒ 与 objects.json + 规范几何基准对账(DXF/OBJ/MTL/STL/3MF)
 run "3MF 导出(整机级·零件级颜色)" python3 tools/package/export_3mf.py --app coffee-switch-actuator
