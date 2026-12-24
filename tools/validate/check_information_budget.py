@@ -342,6 +342,16 @@ def main():
                 "exact": {k: v for k, v in (m["exact"] or {}).items() if k != "mismatches"},
             }
             p2 = os.path.join(ROOT, "apps", app, "catalog", "information-budget.json")
+            # ★ **保留既有的阈值与已登记缺口** ⇒ 否则重写基线会把门禁**静默失效**
+            _prev = {}
+            if os.path.exists(p2):
+                try:
+                    _prev = json.load(open(p2, encoding="utf-8"))
+                except Exception:
+                    _prev = {}
+            for _k in ("thresholds", "known_deficiencies"):
+                if _prev.get(_k):
+                    bl[_k] = _prev[_k]
             with open(p2, "w", encoding="utf-8") as fh:
                 json.dump(bl, fh, ensure_ascii=False, indent=1, sort_keys=True)
                 fh.write("\n")
