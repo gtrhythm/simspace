@@ -145,6 +145,67 @@ def visual_metrics(path):
             "all_colors": int(len(vals))}
 
 
+# ---------------------------------------------------------------- 网格复算(抽样)
+def mesh_recompute(app, registry, sample=6):
+    """★ **网格必须能由树复算**(抽样,不看缓存)——描述层是因,网格层是果 ⇒ ⇒ 果必须对得上因。
+
+    · **尺寸**:把树里的尺寸引用解算出来 ⇒ 必须**逐位**等于网格包围盒尺寸(实测相对差 0.00000 ⇒ 容差 1e-9)
+    · **体积**:网格的三角化体积 vs 树声明的解析体积 ⇒ ⇒ **体素化必然有差** ⇒ ⇒ 容差 3%
+      ⇒ ⇒ ★ 但**已登记为「包围盒替代」的件**(`made_source` 等)本来就对不上 ⇒ ⇒ **排除**
+    """
+    import numpy as np
+    base = os.path.join(ROOT, "apps", app, "assets", "meshes")
+    names = sorted(n for n in os.listdir(base) if n.endswith(".json")) if os.path.isdir(base) else []
+    if not names:
+        return {"missing": True}
+    step = max(1, len(names) // max(sample, 1))
+    picked = names[::step][:sample]
+    checked = 0
+    size_bad = []
+    vol_out = []
+    skipped_bbox = 0
+    for n in picked:
+        m = json.load(open(os.path.join(base, n), encoding="utf-8"))
+        g = (m.get("provenance") or {}).get("generation") or {}
+        tree = g.get("tree")
+        rp = g.get("resolved_params") or {}
+        if not tree:
+            continue
+        ts = rp.get("size")
+        if not ts:
+            continue
+        V = np.asarray(m["vertices"], dtype=float)
+        T = np.asarray(m["triangles"], dtype=int)
+        if len(T) == 0:
+            continue
+        ms = [float(V[:, i].max() - V[:, i].min()) for i in range(3)]
+        dmax = max(abs(ts[i] - ms[i]) / max(abs(ts[i]), 1e-12) for i in range(3))
+        if dmax > 1e-9:
+            size_bad.append({"asset": n, "rel": dmax,
+                             "tree_size": [round(x, 9) for x in ts],
+                             "mesh_size": [round(x, 9) for x in ms]})
+        op = tree.get("op")
+        reg_losses = (registry.get("op_losses") or {}).get(op, {}).get("losses") or []
+        if any(t.endswith("bbox_standin") for t in reg_losses):
+            skipped_bbox += 1
+            continue
+        a = V[T[:, 0]]; b = V[T[:, 1]]; c = V[T[:, 2]]
+        vm = abs(float(np.einsum("ij,ij->i", a, np.cross(b, c)).sum()) / 6.0)
+        va = rp.get("volume_m3")
+        if not va:
+            continue
+        rel = abs(vm - float(va)) / max(abs(float(va)), 1e-15)
+        vol_out.append({"asset": n, "op": op, "rel": round(rel, 5)})
+        checked += 1
+    worst = max((v["rel"] for v in vol_out), default=None)
+    return {"sampled": len(picked), "size_checked": len(picked),
+            "size_mismatches": size_bad,
+            "volume_checked": checked, "volume_worst_rel": worst,
+            "volume_over_3pct": [v for v in vol_out if v["rel"] > 0.03],
+            "skipped_bbox_standin": skipped_bbox,
+            "note": "★ 尺寸 tol 1e-9(实测全部 0)· 体积 tol 3%(体素化固有)· 包围盒替代件按登记排除"}
+
+
 # ---------------------------------------------------------------- 解析层
 def exact_layer(app, registry):
     rep_path = os.path.join(ROOT, "artifacts", app, "assembly-exact-v2.report.json")
@@ -181,7 +242,8 @@ def measure(app, registry):
         rel = tpl.format(app=app)
         v[rel] = visual_metrics(os.path.join(ROOT, "artifacts", rel))
     return {"app": app, "description": d, "visual": v,
-            "exact": exact_layer(app, registry)}
+            "exact": exact_layer(app, registry),
+            "mesh_recompute": mesh_recompute(app, registry)}
 
 
 def main():
@@ -229,8 +291,15 @@ def main():
         d = m["description"]
         if "dof" in th and d["dof"] != th["dof"]:
             reds.append((app, "描述层 DOF %d ≠ 基线 %d(不许悄悄增删参数)" % (d["dof"], th["dof"]), []))
-        for rel, lim in (("shot_iso_clusters", "min_clusters"), ("shot_iso_coverage", "min_coverage")):
-            pass
+        mr = m.get("mesh_recompute") or {}
+        if not mr.get("missing"):
+            if mr.get("size_mismatches"):
+                reds.append((app, "网格与树的尺寸对不上(网格不是树求值产物)",
+                             mr["size_mismatches"][:3]))
+            over = mr.get("volume_over_3pct") or []
+            if over:
+                reds.append((app, "网格体积与树声明的解析体积差 >3%%",
+                             [{"asset": o["asset"], "op": o["op"], "rel": o["rel"]} for o in over[:3]]))
         for shot_key, want in (("render/orbit/{app}/shot_iso.png", "shot_iso"),
                                ("render/orbit/{app}/shot_front.png", "shot_front")):
             rel = shot_key.format(app=app)
