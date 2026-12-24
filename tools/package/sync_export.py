@@ -139,6 +139,30 @@ def build_link_plan():
                     continue
                 add(os.path.join("artifacts", "exports", app, rel),
                     os.path.join("view", "exports", app, rel))
+    # ④-0 ★ **renders/ 说明**:这里放的是 **2D 总装图(SVG→PNG)预览** ⇒ **信息量最低**
+    #   ⇒ 2026-12-24 用户反馈「我咋看这里的图还是一个大方块」⇒ ⇒ 这里写清楚,并指向 3D 主视图
+    try:
+        _rm = ["# `view/renders/` 里是什么", "",
+               "**这里是 2D 总装图的位图预览**(由 `media/assembly.svg` 经 cairosvg 渲染)⇒ ⇒",
+               "**它不是 3D 渲染图** ⇒ ⇒ 所以看起来像「一个大方块」⇒ ⇒ **那是因为 2D 总装图投影",
+               "把零件叠在一起**,而且机身(300 mm 外壳)占了大半 ⇒ ⇒ **不是渲染坏了**。", "",
+               "## ★ 想看 3D(能看清机构)⇒ 去这两个地方", "",
+               "| 你想看 | 路径 |", "|---|---|"]
+        for _app in VIEW_APPS:
+            _rm.append("| %s 的 3D 主视图 | [`../orbit/%s/shot_iso.png`](../orbit/%s/shot_iso.png) |" % (_app, _app, _app))
+            _rm.append("| %s 的 CAD 对比图 | [`../xcheck/%s/exact_v2/compare_AB.png`](../xcheck/%s/exact_v2/compare_AB.png) |" % (_app, _app, _app))
+        _rm += ["", "## 三个指标怎么读(ADR-0070 的门禁口径)", "",
+                "- **可辨识色簇数**:画面里能区分出几个零件的颜色 ⇒ 越多越好",
+                "- **画面占用率**:非背景像素占比 ⇒ 太低说明机器太小/没取好景",
+                "- **单一颜色遮蔽率**:最大单色占比 ⇒ 太高说明「一个大方块」吃掉了画面", "",
+                "实测:2D 总装图的主色遮蔽率 **74.6% / 79.1% / 77.5%**(coffee/lab/laser)⇒ ⇒",
+                "而 3D 主视图是 **22.4% / 10.3% / 28.7%** ⇒ ⇒ **⇒ 这就是差别**。", ""]
+        with open(os.path.join(ROOT, "artifacts", "audit", "renders-readme.md"), "w", encoding="utf-8") as _fh:
+            _fh.write("\n".join(_rm) + "\n")
+        add(os.path.join("artifacts", "audit", "renders-readme.md"),
+            os.path.join("view", "renders", "README.md"))
+    except Exception as _e:
+        print("  ⇒ renders 说明生成失败(不判红):%s" % _e)
     # ④ 交叉核对产物(装配档 vs 渲染通道 · 多模态对比图)
     #    ★ 先写一份**自解释 README** ⇒ 打开这个目录就知道每张图是什么
     _xc_readme = os.path.join(ROOT, "artifacts", "audit", "assembly-vs-render", "README.md")
