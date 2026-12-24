@@ -26,6 +26,7 @@ world_center_mm/accumulated_rot_deg/joint_axis)⇒
 """
 import json
 import sys
+import os as _os
 
 from OCP.TDocStd import TDocStd_Document
 from OCP.TCollection import TCollection_ExtendedString, TCollection_AsciiString
@@ -111,11 +112,34 @@ def run(step_in, tree_path, step_out, explode_map=None, uncovered_path=None, qui
         children.setdefault(p["parent"], []).append(mid)
 
     # ---- ① 读平铺 STEP(世界烘焙;名字 → 世界形状)----
+    # ★★ **完整性前置校验(2026-12-24)**:STEP 文件若**正被另一进程重写** ⇒
+    #   读到的是**半截** ⇒ ⇒ OCCT 只报「Unexpected end of file」⇒ ⇒ 看起来像文件坏了,
+    #   其实只是**竞态**。⇒ ⇒ 先查尾标记 `END-ISO-10303-21;` ⇒ 不完整就**等一下再读**,
+    #   仍不完整则给出**明确诊断**(是竞态,不是文件损坏)⇒ ⇒ 别再误判。
+    import time as _time
+    _tail_ok = False
+    for _try in range(6):
+        try:
+            with open(step_in, "rb") as _fh:
+                _fh.seek(max(0, _os.path.getsize(step_in) - 64))
+                _tail = _fh.read().decode("utf-8", "ignore")
+            _tail_ok = "END-ISO-10303-21;" in _tail
+        except OSError:
+            _tail_ok = False
+        if _tail_ok:
+            break
+        print(f"WARN:{step_in} 尾标记缺失(第 {_try + 1}/6 次)⇒ 文件可能正被重写 ⇒ 等 2 s 重试")
+        _time.sleep(2)
+    if not _tail_ok:
+        print(f"ERROR:读 {step_in} 失败 —— 文件**不完整**(尾标记 END-ISO-10303-21; 缺失)")
+        print(f"      ⇒ 这是**竞态**(别的进程正在重写该 STEP),不是文件损坏")
+        print(f"      ⇒ 查:谁在写它(通常是 mesh-export / assembly_pack)⇒ 等它写完再跑")
+        sys.exit(2)
     doc = TDocStd_Document(TCollection_ExtendedString("XmlXCAF"))
     r = STEPCAFControl_Reader()
     r.SetNameMode(True)
     if int(r.ReadFile(step_in)) != 1:
-        print(f"ERROR:读 {step_in} 失败"); sys.exit(2)
+        print(f"ERROR:读 {step_in} 失败(尾标记齐全 ⇒ 是内容问题,不是竞态)"); sys.exit(2)
     r.Transfer(doc)
     st_in = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
     frees = Sequence_TDF_Label()
