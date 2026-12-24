@@ -1,0 +1,81 @@
+{
+  "schema": "simspace-information-loss-registry/1.0",
+  "note": "★ 「描述 → 表示」每条边**丢了什么**的登记表(2026-12-24)。门禁 tools/validate/check_information_budget.py 核对:解析重建实际报的损失标签必须与这里逐条一致 ⇒ **不许静默丢信息**。",
+  "edges": {
+    "description_to_mesh": {
+      "lossless": true,
+      "rationale": "网格文件里**同时保存了特征树** ⇒ 描述 ⇒ 网格 ⇒ 描述 可往返 ⇒ 无损",
+      "cost": "网格把描述**高冗余展开**(膨胀 62×~40601×)⇒ 信息在网格里被稀释 ⇒ 但树在 ⇒ 不丢"
+    },
+    "description_to_exact_brep": {
+      "lossless": false,
+      "rationale": "解析 B-rep 只能表达有解析基元的特征 ⇒ 螺纹沟槽/多实体/薄壳语义等会丢",
+      "cost": "膨胀降到 10~30×(≈ 参数数)⇒ 信息密度高 ⇒ 但对无解析基元的特征**有损**"
+    },
+    "mesh_to_description": {
+      "lossless": false,
+      "rationale": "从网格**反推**特征树需要拟合 ⇒ 一般不可逆(所以树必须随网格一起存)",
+      "cost": "不可逆 ⇒ 必须靠 provenance.generation.tree 补"
+    }
+  },
+  "op_losses": {
+    "rounded_box": {
+      "losses": [],
+      "analytic": "MakeBox + MakeFillet(12 棱)",
+      "why": "圆角盒 ⇒ 真圆角面 ⇒ 无损"
+    },
+    "cylinder": {
+      "losses": [],
+      "analytic": "MakeCylinder",
+      "why": "圆柱 ⇒ 真圆柱面 ⇒ 无损"
+    },
+    "washer": {
+      "losses": [],
+      "analytic": "MakeCylinder(od/2) − MakeCylinder(id/2)",
+      "why": "带孔件 ⇒ 真布尔孔 ⇒ 无损"
+    },
+    "extrude_rail": {
+      "losses": [],
+      "analytic": "MakeBox(矩形截面)",
+      "why": "矩形截面 ⇒ 真长方体 ⇒ 无损"
+    },
+    "threaded_rod": {
+      "losses": ["thread_groove_not_analytic"],
+      "analytic": "MakeCylinder(核心半径 d/2/1.18)",
+      "why": "★ 描述层有**螺距 pitch**(真螺纹)· 网格层是**螺旋扫掠**(真螺纹)· 解析层只有**核心圆柱** ⇒ ⇒ 螺纹沟槽在解析层不存在 ⇒ ⇒ **信息确实丢了** ⇒ ⇒ 网格层的 40601× 膨胀正是螺纹带来的"
+    },
+    "fan": {
+      "losses": ["complex_feature_bbox_standin"],
+      "analytic": "MakeBox(包围盒)",
+      "why": "★ 风扇(多叶片)⇒ 解析层用**包围盒**代替 ⇒ 叶片形状丢失 ⇒ **已登记**"
+    },
+    "frame": {
+      "losses": ["complex_feature_bbox_standin"],
+      "analytic": "MakeBox(包围盒)",
+      "why": "★ 机架(腿/梁多实体)⇒ 包围盒代替 ⇒ 结构丢失 ⇒ **已登记**"
+    },
+    "bench": {
+      "losses": ["complex_feature_bbox_standin"],
+      "analytic": "MakeBox(包围盒)",
+      "why": "★ 台面(桌板+腿)⇒ 包围盒代替 ⇒ 结构丢失 ⇒ **已登记**"
+    },
+    "bed_shell": {
+      "losses": ["complex_feature_bbox_standin"],
+      "analytic": "MakeBox(包围盒)",
+      "why": "★ 床身薄壳 ⇒ 包围盒代替 ⇒ 空腔丢失 ⇒ **已登记**"
+    },
+    "made_source": {
+      "losses": ["source_derived_bbox_standin"],
+      "analytic": "MakeBox(包围盒)",
+      "why": "★ 真源派生件(STL 包围盒 / DXF 外廓)⇒ 解析层用包围盒 ⇒ 真源形状丢失 ⇒ **已登记**"
+    },
+    "shell": {
+      "losses": ["shell_vs_solid_envelope_semantics"],
+      "analytic": "MakeBox(外) − MakeBox(内, 壁厚 wall)",
+      "why": "★ 描述层说**薄壳**· 网格基准是**实心外包** ⇒ 两者**语义不一致** ⇒ ⇒ 这不是解析层丢信息,而是**规范几何基准本身丢了空腔语义** ⇒ ⇒ 修它要动基准(ADR 级)⇒ **已登记**"
+    }
+  },
+  "cross_part_ref_degraded": {
+    "why": "特征树的跨件尺寸引用(`{\"$part\": …}`)取不到目标件 ⇒ 降级为本件尺寸 ⇒ **已登记**(件级注记)"
+  }
+}

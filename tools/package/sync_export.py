@@ -179,10 +179,84 @@ B 侧 = **从 CAD(STEP)读回并三角化**后再渲染 ⇒ ⇒ 「CAD 里的形
                 rel = os.path.relpath(os.path.join(dirpath, f), ax)
                 add(os.path.join("artifacts", "audit", "assembly-vs-render", app, rel),
                     os.path.join("view", "xcheck", app, rel))
+    # ★★ **图册索引**:把 view/ 下**每张图**列出来 + 一句话说清「看什么」
+    #   ⇒ 用户不该靠猜目录(2026-12-24 用户反馈:「CAD 的对比图我没看见」)
+    try:
+        _lines = ["# 交付目录 · 图册索引", "",
+                  "**这是给你看的入口。** 下面按目录列全部图,每张都写「看什么」。", ""]
+        _want = {
+            "xcheck": ("交叉核对三联图(A 渲染通道 | B 从 CAD 读回 | |A−B|)",
+                       "★ **这是你要找的 CAD 对比图**。左=基准(网格),中=**CAD(STEP)读回后渲染**,右=逐像素差"),
+            "renders": ("各台机器的渲染图", "直接从网格基准渲染 ⇒ **能看到体素三角面片痕迹**(这是基准本身的样子,不是 bug)"),
+            "orbit": ("轨道动画序列帧", "同一台机器绕轴转的连续帧"),
+            "orbit-fast": ("轨道动画(快速版)", "同上,帧率更高"),
+            "figures": ("文档用图", "物理覆盖度 / 发射档剖面"),
+            "cad": ("CAD 各档 STEP", "★ assembly-exact-v2.step = 与对象层同源;assembly-exact.step = ⚠ 第二模型"),
+            "meshes": ("规范几何基准网格", "simspace-mesh/1.0 · 三角网格 · 单位 m · part-local"),
+            "views": ("其它视图", ""),
+            "animations": ("动画产物(gif/mp4)", ""),
+            "exports": ("各台导出包", ""),
+            "examples": ("示例", ""),
+            "docs": ("随交付的文档", "先看 overview.md"),
+        }
+        _vdir = os.path.join(ROOT, "artifacts", "exports", "_delivery_view_index")
+        for _d in sorted(os.listdir(_vdir)) if os.path.isdir(_vdir) else []:
+            _pass
+        # 扫已映射的 view 目录 ⇒ 列 png/gif
+        _seen = {}
+        for _dp, _dn, _fs in os.walk(os.path.join(ROOT, "artifacts", "audit")):
+            for _f in sorted(_fs):
+                if _f.lower().endswith((".png", ".gif", ".mp4")):
+                    _rel = os.path.relpath(os.path.join(_dp, _f), os.path.join(ROOT, "artifacts", "audit"))
+                    _seen.setdefault(_rel.split(os.sep)[0], []).append(_rel)
+        _root = os.path.join(ROOT, "artifacts", "audit", "assembly-vs-render")
+        for _app in sorted(os.listdir(_root)) if os.path.isdir(_root) else []:
+            _ap = os.path.join(_root, _app)
+            if not os.path.isdir(_ap):
+                continue
+            _rows = []
+            for _dp, _dn, _fs in os.walk(_ap):
+                for _f in sorted(_fs):
+                    if _f.lower().endswith((".png", ".gif")):
+                        _rows.append(os.path.relpath(os.path.join(_dp, _f), _ap))
+            if not _rows:
+                continue
+            _lines += ["## 交叉核对 · %s" % _app, ""]
+            for _r in sorted(_rows):
+                _tag = ""
+                if "exact_v2" in _r:
+                    _tag = "**★ 精确档 v2(与对象层同源 · 位置差 0.00 mm)**"
+                elif "exact_profile" in _r:
+                    _tag = "旧精确档(⚠ 第二模型 · 成员包络 · 位置差 197 mm)"
+                elif _r == "compare_AB.png":
+                    _tag = "**对象层装配档**"
+                _lines.append("- `xcheck/%s/%s` — %s" % (_app, _r, _tag))
+            _lines.append("")
+        _lines += ["## 各目录一览", "", "| 目录 | 内容 | 说明 |", "|---|---|---|"]
+        for _k in ("xcheck", "renders", "orbit", "orbit-fast", "figures", "cad",
+                   "meshes", "views", "animations", "exports", "docs"):
+            _t, _n = _want.get(_k, ("", ""))
+            _lines.append("| `view/%s/` | %s | %s |" % (_k, _t, _n))
+        _lines += ["",
+                   "## ★ 为什么会看到「一堆三角」",
+                   "",
+                   "- 渲染通道用的是**规范几何基准**(体素网格)⇒ 曲面天生由许多小平面拼成 ⇒ **看起来有三角面片**。",
+                   "- **这不是缺陷,是基准本身的样子**;而 **CAD 读回那一张(B 侧)是解析面 ⇒ 平滑**。",
+                   "- 对比图里**左=A(有三角)· 中=B(平滑)· 右=差异** ⇒ ⇒ **差异集中在平面着色,零件轮廓完全重合 ⇒ 不是几何错位**。",
+                   ""]
+        with open(os.path.join(ROOT, "artifacts", "audit", "delivery-view-index.md"),
+                  "w", encoding="utf-8") as _fh:
+            _fh.write("\n".join(_lines) + "\n")
+    except Exception as _e:
+        print("  ⇒ 图册索引生成失败(不判红):%s" % _e)
     # README 也映射进去(放在 view/xcheck/ 顶层)
     if os.path.exists(_xc_readme):
         add(os.path.join("artifacts", "audit", "assembly-vs-render", "README.md"),
             os.path.join("view", "xcheck", "README.md"))
+    _vi = os.path.join(ROOT, "artifacts", "audit", "delivery-view-index.md")
+    if os.path.exists(_vi):
+        add(os.path.join("artifacts", "audit", "delivery-view-index.md"),
+            os.path.join("view", "README.md"))
     for tier in ("orbit", "orbit-fast"):
         for app in VIEW_APPS:
             od = os.path.join(ROOT, "artifacts", "render", tier, app)

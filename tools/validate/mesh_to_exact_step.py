@@ -82,6 +82,23 @@ def mesh_size(mesh):
 
 
 # ---------------------------------------------------------------- 解析重建
+# ★ **有损边的结构化标签**(2026-12-24):「描述 → 解析表示」这条边上**丢了什么**
+#   ⇒ 与 tools/validate/information-loss.registry.json 一一对应 ⇒ 门禁核对 ⇒ **不许静默**
+OP_LOSS = {
+    "rounded_box": [],          # 圆角盒 ⇒ 真圆角面 ⇒ 无损
+    "cylinder": [],             # 圆柱 ⇒ 真圆柱面 ⇒ 无损
+    "washer": [],               # 带孔件 ⇒ 真布尔孔 ⇒ 无损
+    "extrude_rail": [],         # 矩形截面 ⇒ 真长方体 ⇒ 无损
+    "threaded_rod": ["thread_groove_not_analytic"],
+    "fan": ["complex_feature_bbox_standin"],
+    "frame": ["complex_feature_bbox_standin"],
+    "bench": ["complex_feature_bbox_standin"],
+    "bed_shell": ["complex_feature_bbox_standin"],
+    "made_source": ["source_derived_bbox_standin"],
+    "shell": ["shell_vs_solid_envelope_semantics"],
+}
+
+
 def build_shape(op, tree, size, radius_default=0.002, segments=64, part_sizes=None, _fapprox=None):
     if _fapprox is None:
         _fapprox = []
@@ -267,6 +284,7 @@ def main():
 
     built = 0
     skipped = []
+    losses = {}
     notes = {}
     member_order = sorted(groups)
     for mid in member_order:
@@ -323,6 +341,10 @@ def main():
             entries.append((oid, lab, note))
             built += 1
             notes[oid] = note
+            _loss = list(OP_LOSS.get(op, ["unregistered_op_loss"]))
+            if _fapprox:
+                _loss.append("cross_part_ref_degraded")
+            losses[oid] = {"op": op, "losses": _loss}
         if not entries:
             continue
         member_label = shape_tool.NewShape()
@@ -345,6 +367,8 @@ def main():
     rep = {"schema": "simspace-exact-v2/1.0", "app": args.app,
            "built": built, "skipped": len(skipped), "skipped_detail": skipped,
            "members": len(member_order), "file": os.path.relpath(out, ROOT),
+           "losses": losses,
+           "loss_registry": "tools/validate/information-loss.registry.json",
            "note": "★ 丙路线:逐件从**特征树**重建解析 B-rep · 位置取对象层 world_position_m"}
     with open(os.path.join(ROOT, "artifacts", args.app, "assembly-exact-v2.report.json"),
               "w", encoding="utf-8") as fh:
