@@ -911,10 +911,32 @@ def build_members(p: dict) -> list:
         },
     )
 
+    # ★ **人手参照体成员**(2026-12-25 · task-56 / ADR-0072):17 件参照体的归属成员。
+    #   · `own_part=false` ⇒ 不画本体件(避免与产品件几何重叠)
+    #   · `role=reference` ⇒ **参照体不是产品件** ⇒ 导出/下单包/BOM 默认按 role 过滤掉这 17 件
+    #   · 几何由 tools/package/build_telehand_hand.py 按 catalog/params.json#/hand 生成
+    #     (规范几何基准 assets/meshes/wearer_*.mesh.json)⇒ 本成员只声明**归属与角色**,不声明尺寸
+    member(
+        "wearer_hand",
+        ["reference"],
+        {
+            "role": ("reference", None),
+            "note": ("人手参照体(腕+掌+5指×3节;解剖参数出处 params#/hand;资产由 "
+                     "tools/package/build_telehand_hand.py 生成)", None),
+        },
+    )
+
     # ★ 成员几何属性(visual-binding-spec §2.1:几何是带量纲的**属性**,住在成员上;
     #   视觉映射表 catalog/visual-map.json 的 parts[].size 留 null ⇒ 继承这里 ⇒
     #   几何单一真源在本生成器)。全部渲染向,没有物理函数读 geom_* ⇒ 判定不变。
     flen = remote["finger_len"]
+    # ★ 2026-12-25 穿戴态常量:指宽(lead 校核值 · 与 tools/package/build_telehand_hand.py 同源)
+    #   · 指套壁厚 1.6mm(layout-and-fixture.md §C1)
+    #   · 指令索套管长 1016mm(主端绳鼓 Y=+48 → 远端卷筒 Y=-968)
+    FINGER_W = {"thumb": 0.024, "index": 0.018, "middle": 0.019,
+                 "ring": 0.018, "pinky": 0.016}
+    WALL = 0.0016
+    CABLE_LEN = 1.016
     spool_d = remote["spool_diameter"]
     seg = arm["segment_length"]
     tube = arm["tube"]["outer_diameter"]
@@ -922,22 +944,27 @@ def build_members(p: dict) -> list:
     for f in FINGERS:
         x_len = hand["phalange_len"]
         shell_len = x_len["proximal"] + x_len["middle"] + x_len["distal"]
-        geom[f"hand_finger_{f}"] = (0.032, 0.032, shell_len, "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似")
-        geom[f"glove_link_{f}"] = (0.020, 0.020, 0.020, "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm")
+        # ★ 2026-12-25 穿戴态:指套**长轴改 Y**(手指朝向)· 横截面按「指宽 + 2×壁厚 1.6」
+        #   (否则 32mm 方壳与 22mm 指距互相穿模 ⇒ 实测渲染里 5 个指套糊成一块)
+        _sw = FINGER_W[f] + 2 * WALL
+        geom[f"hand_finger_{f}"] = (_sw, shell_len, _sw,
+            f"指套外廓盒:长轴=Y(手指朝向)· 长=三指节链长 {shell_len*1000:.0f}mm"
+            f" · 横截面=指宽 {FINGER_W[f]*1000:.0f} + 2×壁厚 {WALL*1000:.1f} = {_sw*1000:.1f}mm")
+        geom[f"glove_link_{f}"] = (0.020, 0.020, 0.008, "导向滑轮 ∅20×8(686ZZ 宽度量级)· 轴心=绳平面 Z=16 · 装在指套基部内")
         geom[f"master_shaft_{f}"] = (0.034, 0.034, 0.016, "绳鼓:shaft_drum_radius_by_finger 最大 16.67mm ⇒ ∅33,厚 16mm(media/stl shaft-drum-* 实测长 15.6)")
         geom[f"encoder_{f}"] = (0.022, 0.018, 0.010, "AS5600 磁编码器模块 18×22mm 量级(parts-motors encoder-as5600)")
-        geom[f"cable_{f}"] = (0.005, 0.005, 0.35, "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理")
+        geom[f"cable_{f}"] = (0.005, CABLE_LEN, 0.005, "指令索套管 ∅5 · 长轴=Y · 长=主端绳鼓 Y=+48 → 臂上导向轮 ×5 → 远端卷筒 Y=-968 ⇒ 1016mm(与 catalog/worn-layout.json 同源)")
         geom[f"remote_motor_{f}"] = (0.0204, 0.0204, 0.0389, "N20 减速电机输出 ∅20.4×38.9(parts-motors gearmotor-n20-12v-30)")
         geom[f"remote_spool_{f}"] = (spool_d, spool_d, 0.012, "远端卷筒 ∅8(parts-motors spool-remote-8;remote.spool_diameter)")
         geom[f"remote_link_{f}"] = (0.050, 0.039, 0.006, "杠杆连杆板:media/stl remote-link-prox-* 实测最大 49.7×38.63×6 ⇒ 包络盒")
-        geom[f"remote_finger_{f}"] = (0.018, 0.018, flen[f], f"远端指身:remote.finger_len/{f}")
+        geom[f"remote_finger_{f}"] = (0.018, flen[f], 0.018, f"远端指身:remote.finger_len/{f} · 长轴=Y(与远端掌板的指尖向一致)")
         geom[f"pad_{f}"] = (0.016, 0.016, 0.006, "指垫(parts-made finger-pad-soft/hard)")
     for i in range(1, 6):
-        geom[f"arm_seg_{i}"] = (seg - 0.02, tube, tube, "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)")
+        geom[f"arm_seg_{i}"] = (tube, seg - 0.02, tube, "铝管 ∅25 × 180mm(节长 200 留 20mm 万向节让位)· 长轴=Y(臂沿 -Y 延伸)")
         geom[f"arm_guide_{i}"] = (0.036, 0.036, 0.044, "导向轮座:media/stl guide-pulley-bracket 实测 15×33×42.5 ⇒ 包络盒 36×36×44")
         geom[f"arm_tensioner_{i}"] = (0.036, 0.022, 0.022, "张紧座(arm.tensioner k=50 preload=2N)")
         if i < 5:
-            geom[f"arm_joint_{i}"] = (0.043, 0.034, 0.034, "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)")
+            geom[f"arm_joint_{i}"] = (0.034, 0.043, 0.034, "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 34×43×34 · 长轴=Y(与臂同向)")
     geom["clutch"] = (0.050, 0.040, 0.040, "单向棘轮离合座(parts-made clutch-housing;鼓 ∅8)")
     geom["assist_spring"] = (0.030, 0.030, 0.040, "助力弹簧:stroke 40mm(assist.spring_stroke)")
     geom["assist_motor"] = (0.092, 0.046, 0.034, "助力电机+减速箱:media/stl motor-box 实测 92×46×34 ⇒ 包络盒(parts-motors gearmotor-12v-100-assist)")

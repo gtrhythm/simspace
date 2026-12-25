@@ -150,6 +150,9 @@ run "交付形态 R4–R6(信封只留判据与出处)" bash -c '
 # ★ **件→成员归属的覆盖缺口**(P-E1)：没做完的归属必须**有名字、有数字** ⇒ 不许悄悄变大
 run "归属覆盖缺口 P-E1" python3 tools/validate/check_part_ownership.py --json artifacts/benchmark/part-ownership.json
 run "真源一致性 P7(双真源对账)"    python3 tools/validate/check_source_agreement.py --json artifacts/benchmark/source-agreement.json
+# ★ **下单包哈希必须跟着「精确档」重算**(2026-12-25 实测踩到):精确档这一步会**重生成网格资产**
+#   ⇒ ⇒ 下单包里记的上游资产哈希**变陈旧**⇒ ⇒ 「包不是上游那份」红(顺序错,不是真缺陷)
+run "派生刷新:下单包(哈希跟着精确档重算)" bash -c 'for a in telehand coffee-switch-actuator lab-thermal laser-engraver; do python3 tools/package/build_order_package.py --app "$a" >/dev/null 2>&1; done'
 run "下单包 O1–O7"             python3 tools/package/check_order_package.py
 # ★ **建模假定台账**(L-12)：交付报告里的「成立」必须是「**在这些前提下成立**」
 #   ⇒ ⇒ 四台设备都要有台账 + 方向未知的必须落到实测/验收 ⇒ ⇒ 不许给"无条件的成立"
@@ -186,10 +189,27 @@ run "装配 STEP 三档门禁(独立实现)" python3 tools/validate/check_step_a
 #   第二实现 = **渲染器自己的输出**(交付包里的 render/manifest.json,件中心偏移已折 anchor)
 #   ⇒ 与 CAD 的 Location/声明 offset/资产网格半高三方对照 ⇒ 位置错 = 红
 #   ⇒ 降级档(没有渲染清单)只证自洽 ⇒ 退出码 2 ⇒ 不许被它哄绿
+# ★ **姿势 STEP 必须是当轮的**(2026-12-25 实测踩到):M8d 读 `apps/<app>/run/out/dynamic-cad/motion/pose_*.step`
+#   ⇒ ⇒ 布局真源(visual-map offset)一改,这个姿势 STEP 就是**上一轮的**⇒ ⇒ 位置对账必红(顺序错)
+#   ⇒ ⇒ 先重生成 telehand 的动态 CAD(其余三台本轮真源未动 ⇒ 不必重生成)
+run "派生刷新:telehand 动态 CAD(姿势 STEP 跟当轮布局)" bash -c '
+  WHY=$(python3 -c "
+import json
+p=\"apps/telehand/run/out/dynamic-cad/manifest.json\"
+print((json.load(open(p,encoding=\"utf-8\")).get(\"motion\") or {}).get(\"why\",\"\"))
+")
+  python3 tools/package/build_dynamic_cad.py --space apps/telehand/space/telehand.json \
+    --map apps/telehand/catalog/visual-map.json \
+    --envelope apps/telehand/run/out/pose-snapshots.envelope.json \
+    --out apps/telehand/run/out/dynamic-cad --motion-expected none --motion-why "$WHY" >/dev/null 2>&1
+'
 run "跨通道对账门禁 M8d" python3 tools/validate/check_cross_channel.py
 # ★ **几何→物理参数导出门禁**(2026-12-16 · ADR-0062):网格真值(外接球/体积/水密)必须
 #   **可追溯**(sha256 对盘上字节)· **保守**(外接球必包住顶点 ⇒ 将来做包围信息不会漏检)·
 #   **缺陷不藏**(非水密 / 体积离散误差>1% 的件必须显式登记)⇒ 这是「让物理吃到精确几何」的**第一步**
+# ★ **网格真值台账必须跟着「精确档」重算**(2026-12-25 实测踩到):精确档会重生成网格资产
+#   ⇒ ⇒ `catalog/mesh-props.json` 记的 bbox/半径变陈旧 ⇒ ⇒ 「导出件漂移」红(顺序错)
+run "派生刷新:网格真值台账(mesh-props · 跟着精确档重算)" bash -c 'for a in telehand coffee-switch-actuator lab-thermal laser-engraver; do python3 tools/package/mesh_props_export.py --app "apps/$a" --write >/dev/null 2>&1; done'
 run "几何→物理参数导出门禁(网格真值)" python3 tools/validate/check_mesh_props.py
 # ★ **物理覆盖度对账**(2026-12-17 · ADR-0064):八案例现象清单 ⇄ 模型库 ⇄ 缺口登记
 #   ⇒ 「物理做得出来」与「知道自己缺什么」同时被机检盯着:缺口既不许悄悄变大,也不许悄悄消失

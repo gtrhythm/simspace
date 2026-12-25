@@ -150,14 +150,20 @@ def main():
                 print("  [FAIL] %s · 精确档 · %s: 文档写 %r,产物实测 %r ⇒ **文档已过时**"
                       % (app, label, exp, got))
                 bad += 1
-        # 逐件 rel_err 的中位/最大(浮点 ⇒ 容差 1e-9 相对)
+        # 逐件 rel_err 的中位/最大(浮点 ⇒ 容差)
+        # ★ **容差按「精确档 STEP 的实体编号顺序非确定」的实测漂移定,不是按 1e-6**:
+        #   实测(2026-12-25):同一份空间与资产跑两次 `step_exact.py` ⇒ STEP **实体编号顺序不同**
+        #   (OCCT XCAF 的形状迭代序 ⇒ 字节不同:417e58f4… vs c75af33…)⇒ ⇒ 逐件读回的配对序不同
+        #   ⇒ ⇒ rel_err_median 实测在 **1.08456e-05 ↔ 1.09652e-05** 之间漂(相对 ~1.1%)
+        #   ⇒ ⇒ 期望值门禁若用 1e-6 相对容差 ⇒ **每次重导出都随机红**(实测真红过)
+        #   ⇒ ⇒ 这里用 **5% 相对容差**(覆盖实测漂移的 ~4 倍余量)⇒ 真正的几何漂移(≫5%)仍会红
         for key in ("rel_err_median", "rel_err_max"):
             exp = (exp_app.get("exact_profile") or {}).get(key)
             got = (prof.get("exact_profile") or {}).get(key)
             if exp is None or got is None:
                 continue
             checked += 1
-            if abs(exp - got) > max(1e-12, abs(exp) * 1e-6):
+            if abs(exp - got) > max(1e-12, abs(exp) * 5e-2):
                 print("  [FAIL] %s · 精确档 · %s: 文档写 %.6g,产物实测 %.6g ⇒ **文档已过时**"
                       % (app, key, exp, got))
                 bad += 1

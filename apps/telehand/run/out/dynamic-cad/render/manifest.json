@@ -62,14 +62,14 @@
     "lens_focal_len_m": 0.003,
     "extrinsic": {
       "eye": [
-        2.1887647329387048,
-        3.533524087656595,
-        1.212949919989234
+        0.24826943283672925,
+        -3.0373737299317756,
+        0.8171241536103319
       ],
       "target": [
-        0.07403846153846157,
-        0.28179487179487195,
-        0.04928205128205124
+        0.014252631578947374,
+        -0.3881000000000002,
+        0.01924736842105263
       ],
       "up": [
         0.0,
@@ -80,7 +80,7 @@
   },
   "provenance": {
     "space_id": "telehand",
-    "definition_hash": "fnv1a64:b415165d7c14577f",
+    "definition_hash": "fnv1a64:408fd2b6fed7936e",
     "variant": "",
     "overrides": [],
     "parallelism_cost": "逐帧全局计算 ⇒ 并行度 = 1",
@@ -169,26 +169,73 @@
       "tendon_sheath_middle",
       "tendon_sheath_pinky",
       "tendon_sheath_ring",
-      "tendon_sheath_thumb"
+      "tendon_sheath_thumb",
+      "wearer_index_distal",
+      "wearer_index_middle",
+      "wearer_index_proximal",
+      "wearer_middle_distal",
+      "wearer_middle_middle",
+      "wearer_middle_proximal",
+      "wearer_palm",
+      "wearer_pinky_distal",
+      "wearer_pinky_middle",
+      "wearer_pinky_proximal",
+      "wearer_ring_distal",
+      "wearer_ring_middle",
+      "wearer_ring_proximal",
+      "wearer_thumb_distal",
+      "wearer_thumb_middle",
+      "wearer_thumb_proximal",
+      "wearer_wrist"
     ],
-    "state_source": "内核快照(snapshots 探针)· 跑 2 步 · 每步一帧 · 帧的 step/time 取自该步快照",
-    "pixel_scale_m": 0.0029697675880580076,
+    "state_source": "内核快照(snapshots 探针)· 跑 3 步 · 每步一帧 · 帧的 step/time 取自该步快照",
+    "pixel_scale_m": 0.0020362413362427297,
     "resolution_override": "无(用 camera 成员的 resolution_x_px/resolution_y_px = 1280x720)",
     "parts_not_drawn": [
-      "encoder_index",
-      "encoder_middle",
-      "encoder_pinky",
-      "encoder_ring",
-      "encoder_thumb",
-      "made-motor-plate",
-      "made-remote-backplate",
-      "made-wrist-bracket"
+      "arm_guide_4",
+      "arm_joint_1",
+      "arm_joint_4",
+      "arm_tensioner_4",
+      "arm_tensioner_5",
+      "glove_pulley_index",
+      "glove_pulley_middle",
+      "glove_pulley_ring",
+      "made-assist-plate",
+      "pad_index",
+      "pad_middle",
+      "pad_pinky",
+      "pad_ring",
+      "pad_thumb",
+      "remote_link_index",
+      "remote_link_middle",
+      "remote_link_ring",
+      "remote_spool_index",
+      "remote_spool_middle",
+      "remote_spool_pinky",
+      "remote_spool_ring",
+      "remote_spool_thumb",
+      "tendon_sheath_index",
+      "wearer_index_distal",
+      "wearer_index_middle",
+      "wearer_index_proximal",
+      "wearer_middle_distal",
+      "wearer_middle_middle",
+      "wearer_middle_proximal",
+      "wearer_pinky_distal",
+      "wearer_pinky_middle",
+      "wearer_pinky_proximal",
+      "wearer_ring_distal",
+      "wearer_ring_middle",
+      "wearer_ring_proximal",
+      "wearer_thumb_distal",
+      "wearer_thumb_middle",
+      "wearer_thumb_proximal"
     ],
     "declarations_consumed": [
-      "空间定义:84 个成员",
-      "几何属性:84 个成员的 geom_shape / geom_size_x / geom_size_y / geom_size_z",
+      "空间定义:85 个成员",
+      "几何属性:85 个成员的 geom_shape / geom_size_x / geom_size_y / geom_size_z",
       "相机内参(成员 camera):resolution_x_px=1280 / resolution_y_px=720 / pixel_size_um=2.2 / lens_focal_len=0.003",
-      "视觉映射表:83 条装配件条目;角色 decorative/motion/sensing/structure/target",
+      "视觉映射表:100 条装配件条目;角色 decorative/motion/reference/sensing/structure/target",
       "装配件级覆盖:0 项",
       "属性覆盖:0 项已应用(逐项见 overrides)",
       "未画(own_part=false 而跳过):7 件",
@@ -223,15 +270,16 @@
         0.044
       ],
       "offset": [
-        0.1,
-        0.15,
-        0.125
+        0.0,
+        -0.19,
+        0.016
       ],
       "mask_id": 1,
-      "visible_pixels": 241,
+      "visible_pixels": 53,
       "visible_pixels_by_frame": [
-        241,
-        241
+        53,
+        53,
+        53
       ],
       "dynamics": []
     },
@@ -250,15 +298,16 @@
         0.044
       ],
       "offset": [
-        0.30000000000000004,
-        0.15,
-        0.125
+        0.0,
+        -0.39,
+        0.016
       ],
       "mask_id": 2,
-      "visible_pixels": 247,
+      "visible_pixels": 87,
       "visible_pixels_by_frame": [
-        247,
-        247
+        87,
+        87,
+        87
       ],
       "dynamics": []
     },
@@ -277,15 +326,16 @@
         0.044
       ],
       "offset": [
-        0.5,
-        0.15,
-        0.125
+        0.0,
+        -0.59,
+        0.016
       ],
       "mask_id": 3,
-      "visible_pixels": 260,
+      "visible_pixels": 20,
       "visible_pixels_by_frame": [
-        260,
-        260
+        20,
+        20,
+        20
       ],
       "dynamics": []
     },
@@ -304,15 +354,16 @@
         0.044
       ],
       "offset": [
-        0.7000000000000001,
-        0.15,
-        0.125
+        0.0,
+        -0.79,
+        0.016
       ],
       "mask_id": 4,
-      "visible_pixels": 272,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        272,
-        272
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -331,15 +382,16 @@
         0.044
       ],
       "offset": [
-        0.9,
-        0.15,
-        0.125
+        0.0,
+        -0.99,
+        0.016
       ],
       "mask_id": 5,
-      "visible_pixels": 285,
+      "visible_pixels": 619,
       "visible_pixels_by_frame": [
-        285,
-        285
+        619,
+        619,
+        619
       ],
       "dynamics": []
     },
@@ -353,20 +405,21 @@
         0.2
       ],
       "size": [
-        0.043,
         0.034,
+        0.043,
         0.034
       ],
       "offset": [
-        0.2,
-        0.15,
-        0.1
+        0.0,
+        -0.2,
+        0.04
       ],
       "mask_id": 6,
-      "visible_pixels": 196,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        196,
-        196
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -380,20 +433,21 @@
         0.2
       ],
       "size": [
-        0.043,
         0.034,
+        0.043,
         0.034
       ],
       "offset": [
-        0.4,
-        0.15,
-        0.1
+        0.0,
+        -0.4,
+        0.04
       ],
       "mask_id": 7,
-      "visible_pixels": 211,
+      "visible_pixels": 21,
       "visible_pixels_by_frame": [
-        211,
-        211
+        21,
+        21,
+        21
       ],
       "dynamics": []
     },
@@ -407,20 +461,21 @@
         0.2
       ],
       "size": [
-        0.043,
         0.034,
+        0.043,
         0.034
       ],
       "offset": [
-        0.6000000000000001,
-        0.15,
-        0.1
+        0.0,
+        -0.6,
+        0.04
       ],
       "mask_id": 8,
-      "visible_pixels": 225,
+      "visible_pixels": 219,
       "visible_pixels_by_frame": [
-        225,
-        225
+        219,
+        219,
+        219
       ],
       "dynamics": []
     },
@@ -434,20 +489,21 @@
         0.2
       ],
       "size": [
-        0.043,
         0.034,
+        0.043,
         0.034
       ],
       "offset": [
-        0.8,
-        0.15,
-        0.1
+        0.0,
+        -0.8,
+        0.04
       ],
       "mask_id": 9,
-      "visible_pixels": 248,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        248,
-        248
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -466,15 +522,16 @@
         0.022
       ],
       "offset": [
-        0.1,
-        0.185,
-        0.1
+        0.0,
+        -0.19,
+        0.016
       ],
       "mask_id": 10,
-      "visible_pixels": 124,
+      "visible_pixels": 2,
       "visible_pixels_by_frame": [
-        124,
-        124
+        2,
+        2,
+        2
       ],
       "dynamics": []
     },
@@ -493,15 +550,16 @@
         0.022
       ],
       "offset": [
-        0.30000000000000004,
-        0.185,
-        0.1
+        0.0,
+        -0.39,
+        0.016
       ],
       "mask_id": 11,
-      "visible_pixels": 127,
+      "visible_pixels": 11,
       "visible_pixels_by_frame": [
-        127,
-        127
+        11,
+        11,
+        11
       ],
       "dynamics": []
     },
@@ -520,15 +578,16 @@
         0.022
       ],
       "offset": [
-        0.5,
-        0.185,
-        0.1
+        0.0,
+        -0.59,
+        0.016
       ],
       "mask_id": 12,
-      "visible_pixels": 137,
+      "visible_pixels": 1,
       "visible_pixels_by_frame": [
-        137,
-        137
+        1,
+        1,
+        1
       ],
       "dynamics": []
     },
@@ -547,15 +606,16 @@
         0.022
       ],
       "offset": [
-        0.7000000000000001,
-        0.185,
-        0.1
+        0.0,
+        -0.79,
+        0.016
       ],
       "mask_id": 13,
-      "visible_pixels": 143,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        143,
-        143
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -574,15 +634,16 @@
         0.022
       ],
       "offset": [
-        0.9,
-        0.185,
-        0.1
+        0.0,
+        -0.99,
+        0.016
       ],
       "mask_id": 14,
-      "visible_pixels": 154,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        154,
-        154
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -596,20 +657,21 @@
         0.48
       ],
       "size": [
-        0.18000000000000002,
         0.025,
+        0.18000000000000002,
         0.025
       ],
       "offset": [
-        0.1,
-        0.15,
-        0.1
+        0.0,
+        -0.1,
+        0.04
       ],
       "mask_id": 15,
-      "visible_pixels": 353,
+      "visible_pixels": 28,
       "visible_pixels_by_frame": [
-        353,
-        353
+        28,
+        28,
+        28
       ],
       "dynamics": []
     },
@@ -623,20 +685,21 @@
         0.48
       ],
       "size": [
-        0.18000000000000002,
         0.025,
+        0.18000000000000002,
         0.025
       ],
       "offset": [
-        0.30000000000000004,
-        0.15,
-        0.1
+        0.0,
+        -0.3,
+        0.04
       ],
       "mask_id": 16,
-      "visible_pixels": 349,
+      "visible_pixels": 3,
       "visible_pixels_by_frame": [
-        349,
-        349
+        3,
+        3,
+        3
       ],
       "dynamics": []
     },
@@ -650,20 +713,21 @@
         0.48
       ],
       "size": [
-        0.18000000000000002,
         0.025,
+        0.18000000000000002,
         0.025
       ],
       "offset": [
-        0.5,
-        0.15,
-        0.1
+        0.0,
+        -0.5,
+        0.04
       ],
       "mask_id": 17,
-      "visible_pixels": 373,
+      "visible_pixels": 239,
       "visible_pixels_by_frame": [
-        373,
-        373
+        239,
+        239,
+        239
       ],
       "dynamics": []
     },
@@ -677,20 +741,21 @@
         0.48
       ],
       "size": [
-        0.18000000000000002,
         0.025,
+        0.18000000000000002,
         0.025
       ],
       "offset": [
-        0.7000000000000001,
-        0.15,
-        0.1
+        0.0,
+        -0.7,
+        0.04
       ],
       "mask_id": 18,
-      "visible_pixels": 417,
+      "visible_pixels": 180,
       "visible_pixels_by_frame": [
-        417,
-        417
+        180,
+        180,
+        180
       ],
       "dynamics": []
     },
@@ -704,20 +769,21 @@
         0.48
       ],
       "size": [
-        0.18000000000000002,
         0.025,
+        0.18000000000000002,
         0.025
       ],
       "offset": [
-        0.9,
-        0.15,
-        0.1
+        0.0,
+        -0.9,
+        0.04
       ],
       "mask_id": 19,
-      "visible_pixels": 548,
+      "visible_pixels": 642,
       "visible_pixels_by_frame": [
-        548,
-        548
+        642,
+        642,
+        642
       ],
       "dynamics": []
     },
@@ -736,15 +802,16 @@
         0.034
       ],
       "offset": [
-        0.02,
-        0.32,
-        0.05
+        0.0,
+        -0.3,
+        0.071
       ],
       "mask_id": 20,
-      "visible_pixels": 510,
+      "visible_pixels": 857,
       "visible_pixels_by_frame": [
-        510,
-        510
+        857,
+        857,
+        857
       ],
       "dynamics": []
     },
@@ -763,15 +830,16 @@
         0.04
       ],
       "offset": [
-        -0.04,
-        0.32,
-        0.05
+        0.0,
+        -0.15,
+        0.0725
       ],
       "mask_id": 21,
-      "visible_pixels": 114,
+      "visible_pixels": 276,
       "visible_pixels_by_frame": [
-        114,
-        114
+        276,
+        276,
+        276
       ],
       "dynamics": []
     },
@@ -790,15 +858,16 @@
         0.02
       ],
       "offset": [
-        0.32,
-        0.66,
-        0.1
+        0.06,
+        -0.906,
+        0.0155
       ],
       "mask_id": 22,
-      "visible_pixels": 176,
+      "visible_pixels": 73,
       "visible_pixels_by_frame": [
-        176,
-        176
+        73,
+        73,
+        73
       ],
       "dynamics": []
     },
@@ -817,15 +886,16 @@
         0.011
       ],
       "offset": [
-        0.1,
-        0.7,
-        0.0115
+        -0.016,
+        -0.906,
+        0.0155
       ],
       "mask_id": 23,
-      "visible_pixels": 129,
+      "visible_pixels": 2,
       "visible_pixels_by_frame": [
-        129,
-        129
+        2,
+        2,
+        2
       ],
       "dynamics": []
     },
@@ -844,15 +914,16 @@
         0.031
       ],
       "offset": [
-        0.25,
-        0.66,
-        0.1
+        0.0,
+        -0.04,
+        0.068
       ],
       "mask_id": 24,
-      "visible_pixels": 291,
+      "visible_pixels": 219,
       "visible_pixels_by_frame": [
-        291,
-        291
+        219,
+        219,
+        219
       ],
       "dynamics": []
     },
@@ -871,15 +942,16 @@
         0.04
       ],
       "offset": [
-        -0.1,
-        0.32,
-        0.05
+        0.0,
+        -0.45,
+        0.0725
       ],
       "mask_id": 25,
-      "visible_pixels": 322,
+      "visible_pixels": 666,
       "visible_pixels_by_frame": [
-        322,
-        322
+        666,
+        666,
+        666
       ],
       "dynamics": []
     },
@@ -898,15 +970,16 @@
         0.01
       ],
       "offset": [
-        -0.16999999999999998,
-        -0.105,
-        0.005
+        0.0,
+        0.016300000000000002,
+        0.015
       ],
       "mask_id": 26,
-      "visible_pixels": 0,
+      "visible_pixels": 3,
       "visible_pixels_by_frame": [
-        0,
-        0
+        3,
+        3,
+        3
       ],
       "dynamics": []
     },
@@ -925,15 +998,16 @@
         0.01
       ],
       "offset": [
-        -0.09999999999999998,
-        -0.105,
-        0.005
+        0.022,
+        0.016300000000000002,
+        0.015
       ],
       "mask_id": 27,
-      "visible_pixels": 0,
+      "visible_pixels": 49,
       "visible_pixels_by_frame": [
-        0,
-        0
+        49,
+        49,
+        49
       ],
       "dynamics": []
     },
@@ -952,15 +1026,16 @@
         0.01
       ],
       "offset": [
-        0.040000000000000036,
-        -0.105,
-        0.005
+        0.066,
+        0.016300000000000002,
+        0.015
       ],
       "mask_id": 28,
-      "visible_pixels": 0,
+      "visible_pixels": 51,
       "visible_pixels_by_frame": [
-        0,
-        0
+        51,
+        51,
+        51
       ],
       "dynamics": []
     },
@@ -979,15 +1054,16 @@
         0.01
       ],
       "offset": [
-        -0.02999999999999997,
-        -0.105,
-        0.005
+        0.044,
+        0.016300000000000002,
+        0.015
       ],
       "mask_id": 29,
-      "visible_pixels": 0,
+      "visible_pixels": 41,
       "visible_pixels_by_frame": [
-        0,
-        0
+        41,
+        41,
+        41
       ],
       "dynamics": []
     },
@@ -1006,15 +1082,16 @@
         0.01
       ],
       "offset": [
-        -0.24,
-        -0.105,
-        0.005
+        -0.036,
+        -0.0157,
+        0.015
       ],
       "mask_id": 30,
-      "visible_pixels": 0,
+      "visible_pixels": 16,
       "visible_pixels_by_frame": [
-        0,
-        0
+        16,
+        16,
+        16
       ],
       "dynamics": []
     },
@@ -1030,18 +1107,19 @@
       "size": [
         0.02,
         0.02,
-        0.02
+        0.008
       ],
       "offset": [
-        -0.12499999999999999,
         0.0,
-        0.01
+        0.088,
+        0.016
       ],
       "mask_id": 31,
-      "visible_pixels": 8,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        8,
-        8
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1057,18 +1135,19 @@
       "size": [
         0.02,
         0.02,
-        0.02
+        0.008
       ],
       "offset": [
-        -0.05499999999999998,
-        0.0,
-        0.01
+        0.022,
+        0.088,
+        0.016
       ],
       "mask_id": 32,
-      "visible_pixels": 8,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        8,
-        8
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1084,18 +1163,19 @@
       "size": [
         0.02,
         0.02,
-        0.02
+        0.008
       ],
       "offset": [
-        0.08500000000000003,
-        0.0,
-        0.01
+        0.066,
+        0.088,
+        0.016
       ],
       "mask_id": 33,
-      "visible_pixels": 67,
+      "visible_pixels": 16,
       "visible_pixels_by_frame": [
-        67,
-        67
+        16,
+        16,
+        16
       ],
       "dynamics": []
     },
@@ -1111,18 +1191,19 @@
       "size": [
         0.02,
         0.02,
-        0.02
+        0.008
       ],
       "offset": [
-        0.015000000000000027,
-        0.0,
-        0.01
+        0.044,
+        0.088,
+        0.016
       ],
       "mask_id": 34,
-      "visible_pixels": 8,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        8,
-        8
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1138,18 +1219,19 @@
       "size": [
         0.02,
         0.02,
-        0.02
+        0.008
       ],
       "offset": [
-        -0.195,
-        0.0,
-        0.01
+        -0.036,
+        0.072,
+        0.016
       ],
       "mask_id": 35,
-      "visible_pixels": 16,
+      "visible_pixels": 4,
       "visible_pixels_by_frame": [
-        16,
-        16
+        4,
+        4,
+        4
       ],
       "dynamics": []
     },
@@ -1163,20 +1245,21 @@
         0.48
       ],
       "size": [
-        0.032,
-        0.032,
-        0.085
+        0.0212,
+        0.085,
+        0.0212
       ],
       "offset": [
-        -0.16999999999999998,
         0.0,
-        0.0425
+        0.1205,
+        0.01
       ],
       "mask_id": 36,
-      "visible_pixels": 381,
+      "visible_pixels": 2,
       "visible_pixels_by_frame": [
-        381,
-        381
+        2,
+        2,
+        2
       ],
       "dynamics": []
     },
@@ -1190,20 +1273,21 @@
         0.48
       ],
       "size": [
-        0.032,
-        0.032,
-        0.085
+        0.0222,
+        0.085,
+        0.0222
       ],
       "offset": [
-        -0.09999999999999998,
-        0.0,
-        0.0425
+        0.022,
+        0.1205,
+        0.01
       ],
       "mask_id": 37,
-      "visible_pixels": 326,
+      "visible_pixels": 77,
       "visible_pixels_by_frame": [
-        326,
-        326
+        77,
+        77,
+        77
       ],
       "dynamics": []
     },
@@ -1217,20 +1301,21 @@
         0.48
       ],
       "size": [
-        0.032,
-        0.032,
-        0.085
+        0.019200000000000002,
+        0.085,
+        0.019200000000000002
       ],
       "offset": [
-        0.040000000000000036,
-        0.0,
-        0.0425
+        0.066,
+        0.1205,
+        0.01
       ],
       "mask_id": 38,
-      "visible_pixels": 162,
+      "visible_pixels": 58,
       "visible_pixels_by_frame": [
-        162,
-        162
+        58,
+        58,
+        58
       ],
       "dynamics": []
     },
@@ -1244,20 +1329,21 @@
         0.48
       ],
       "size": [
-        0.032,
-        0.032,
-        0.085
+        0.0212,
+        0.085,
+        0.0212
       ],
       "offset": [
-        -0.02999999999999997,
-        0.0,
-        0.0425
+        0.044,
+        0.1205,
+        0.01
       ],
       "mask_id": 39,
-      "visible_pixels": 133,
+      "visible_pixels": 86,
       "visible_pixels_by_frame": [
-        133,
-        133
+        86,
+        86,
+        86
       ],
       "dynamics": []
     },
@@ -1271,20 +1357,21 @@
         0.48
       ],
       "size": [
-        0.032,
-        0.032,
-        0.085
+        0.027200000000000002,
+        0.085,
+        0.027200000000000002
       ],
       "offset": [
-        -0.24,
-        0.0,
-        0.0425
+        -0.036,
+        0.1045,
+        0.01
       ],
       "mask_id": 40,
-      "visible_pixels": 378,
+      "visible_pixels": 49,
       "visible_pixels_by_frame": [
-        378,
-        378
+        49,
+        49,
+        49
       ],
       "dynamics": []
     },
@@ -1304,14 +1391,15 @@
       ],
       "offset": [
         0.0,
-        0.0,
-        0.0015
+        -0.309,
+        0.054
       ],
       "mask_id": 41,
-      "visible_pixels": 13,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        13,
-        13
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1330,15 +1418,16 @@
         0.003
       ],
       "offset": [
-        0.0,
-        0.0,
-        0.0015
+        -0.0010000000000000018,
+        -0.005,
+        0.0115
       ],
       "mask_id": 42,
-      "visible_pixels": 8,
+      "visible_pixels": 132,
       "visible_pixels_by_frame": [
-        8,
-        8
+        132,
+        132,
+        132
       ],
       "dynamics": []
     },
@@ -1357,15 +1446,16 @@
         0.01
       ],
       "offset": [
-        0.0,
-        0.0,
+        0.013,
+        0.027,
         0.005
       ],
       "mask_id": 43,
-      "visible_pixels": 78,
+      "visible_pixels": 70,
       "visible_pixels_by_frame": [
-        78,
-        78
+        70,
+        70,
+        70
       ],
       "dynamics": []
     },
@@ -1385,14 +1475,15 @@
       ],
       "offset": [
         0.0,
-        0.0,
-        0.0015
+        -0.317,
+        0.054
       ],
       "mask_id": 44,
-      "visible_pixels": 0,
+      "visible_pixels": 54,
       "visible_pixels_by_frame": [
-        0,
-        0
+        54,
+        54,
+        54
       ],
       "dynamics": []
     },
@@ -1411,15 +1502,16 @@
         0.003
       ],
       "offset": [
-        0.0,
-        0.0,
-        0.0015
+        0.000000000000000003552713678800501,
+        -0.962,
+        0.0115
       ],
       "mask_id": 45,
-      "visible_pixels": 0,
+      "visible_pixels": 103,
       "visible_pixels_by_frame": [
-        0,
-        0
+        103,
+        103,
+        103
       ],
       "dynamics": []
     },
@@ -1438,15 +1530,16 @@
         0.01
       ],
       "offset": [
-        0.0,
-        0.0,
+        0.02,
+        -0.939,
         0.005
       ],
       "mask_id": 46,
-      "visible_pixels": 193,
+      "visible_pixels": 12,
       "visible_pixels_by_frame": [
-        193,
-        193
+        12,
+        12,
+        12
       ],
       "dynamics": []
     },
@@ -1465,15 +1558,16 @@
         0.003
       ],
       "offset": [
-        0.0,
-        0.0,
-        0.0015
+        0.007999999999999998,
+        -0.03,
+        -0.0015
       ],
       "mask_id": 47,
-      "visible_pixels": 0,
+      "visible_pixels": 16,
       "visible_pixels_by_frame": [
-        0,
-        0
+        16,
+        16,
+        16
       ],
       "dynamics": []
     },
@@ -1492,15 +1586,16 @@
         0.08
       ],
       "offset": [
-        0.0,
-        0.8,
+        0.022,
+        -0.815,
         0.04
       ],
       "mask_id": 48,
-      "visible_pixels": 1460,
+      "visible_pixels": 2003,
       "visible_pixels_by_frame": [
-        1460,
-        1460
+        2003,
+        2003,
+        2003
       ],
       "dynamics": []
     },
@@ -1519,15 +1614,16 @@
         0.006
       ],
       "offset": [
-        -0.16999999999999998,
-        0.7,
-        0.078
+        0.0,
+        -0.873,
+        0.007
       ],
       "mask_id": 49,
-      "visible_pixels": 27,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        27,
-        27
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1546,15 +1642,16 @@
         0.006
       ],
       "offset": [
-        -0.09999999999999998,
-        0.7,
-        0.08800000000000001
+        0.022,
+        -0.863,
+        0.007
       ],
       "mask_id": 50,
-      "visible_pixels": 26,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        26,
-        26
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1573,15 +1670,16 @@
         0.006
       ],
       "offset": [
-        0.040000000000000036,
-        0.7,
-        0.068
+        0.066,
+        -0.883,
+        0.007
       ],
       "mask_id": 51,
-      "visible_pixels": 28,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        28,
-        28
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1600,15 +1698,16 @@
         0.006
       ],
       "offset": [
-        -0.02999999999999997,
-        0.7,
-        0.083
+        0.044,
+        -0.868,
+        0.007
       ],
       "mask_id": 52,
-      "visible_pixels": 27,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        27,
-        27
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1627,15 +1726,16 @@
         0.006
       ],
       "offset": [
-        -0.24,
-        0.7,
-        0.063
+        -0.022,
+        -0.898,
+        0.007
       ],
       "mask_id": 53,
-      "visible_pixels": 25,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        25,
-        25
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1650,19 +1750,20 @@
       ],
       "size": [
         0.018,
-        0.018,
-        0.075
+        0.075,
+        0.018
       ],
       "offset": [
-        -0.16999999999999998,
-        0.7,
-        0.0375
+        0.0,
+        -0.9025,
+        0.019
       ],
       "mask_id": 54,
-      "visible_pixels": 224,
+      "visible_pixels": 2,
       "visible_pixels_by_frame": [
-        224,
-        224
+        2,
+        2,
+        2
       ],
       "dynamics": []
     },
@@ -1677,19 +1778,20 @@
       ],
       "size": [
         0.018,
-        0.018,
-        0.085
+        0.085,
+        0.018
       ],
       "offset": [
-        -0.09999999999999998,
-        0.7,
-        0.0425
+        0.022,
+        -0.8975,
+        0.019
       ],
       "mask_id": 55,
-      "visible_pixels": 106,
+      "visible_pixels": 260,
       "visible_pixels_by_frame": [
-        106,
-        106
+        260,
+        260,
+        260
       ],
       "dynamics": []
     },
@@ -1704,19 +1806,20 @@
       ],
       "size": [
         0.018,
-        0.018,
-        0.065
+        0.065,
+        0.018
       ],
       "offset": [
-        0.040000000000000036,
-        0.7,
-        0.0325
+        0.066,
+        -0.9075,
+        0.019
       ],
       "mask_id": 56,
-      "visible_pixels": 214,
+      "visible_pixels": 190,
       "visible_pixels_by_frame": [
-        214,
-        214
+        190,
+        190,
+        190
       ],
       "dynamics": []
     },
@@ -1731,19 +1834,20 @@
       ],
       "size": [
         0.018,
-        0.018,
-        0.08
+        0.08,
+        0.018
       ],
       "offset": [
-        -0.02999999999999997,
-        0.7,
-        0.04
+        0.044,
+        -0.9,
+        0.019
       ],
       "mask_id": 57,
-      "visible_pixels": 72,
+      "visible_pixels": 236,
       "visible_pixels_by_frame": [
-        72,
-        72
+        236,
+        236,
+        236
       ],
       "dynamics": []
     },
@@ -1758,19 +1862,20 @@
       ],
       "size": [
         0.018,
-        0.018,
-        0.06
+        0.06,
+        0.018
       ],
       "offset": [
-        -0.24,
-        0.7,
-        0.03
+        -0.022,
+        -0.92,
+        0.019
       ],
       "mask_id": 58,
-      "visible_pixels": 182,
+      "visible_pixels": 88,
       "visible_pixels_by_frame": [
-        182,
-        182
+        88,
+        88,
+        88
       ],
       "dynamics": []
     },
@@ -1789,15 +1894,16 @@
         0.006
       ],
       "offset": [
-        -0.16999999999999998,
-        0.635,
-        0.03
+        0.0,
+        -0.954,
+        0.016
       ],
       "mask_id": 59,
-      "visible_pixels": 64,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        64,
-        64
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1816,15 +1922,16 @@
         0.006
       ],
       "offset": [
-        -0.09999999999999998,
-        0.635,
-        0.03
+        0.022,
+        -0.954,
+        0.016
       ],
       "mask_id": 60,
-      "visible_pixels": 29,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        29,
-        29
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1843,15 +1950,16 @@
         0.006
       ],
       "offset": [
-        0.040000000000000036,
-        0.635,
-        0.03
+        0.066,
+        -0.954,
+        0.016
       ],
       "mask_id": 61,
-      "visible_pixels": 121,
+      "visible_pixels": 131,
       "visible_pixels_by_frame": [
-        121,
-        121
+        131,
+        131,
+        131
       ],
       "dynamics": []
     },
@@ -1870,15 +1978,16 @@
         0.006
       ],
       "offset": [
-        -0.02999999999999997,
-        0.635,
-        0.03
+        0.044,
+        -0.954,
+        0.016
       ],
       "mask_id": 62,
-      "visible_pixels": 63,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        63,
-        63
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -1897,15 +2006,16 @@
         0.006
       ],
       "offset": [
-        -0.24,
-        0.635,
-        0.03
+        -0.022,
+        -0.959,
+        0.016
       ],
       "mask_id": 63,
-      "visible_pixels": 60,
+      "visible_pixels": 71,
       "visible_pixels_by_frame": [
-        60,
-        60
+        71,
+        71,
+        71
       ],
       "dynamics": []
     },
@@ -1924,15 +2034,16 @@
         0.0389
       ],
       "offset": [
-        -0.16999999999999998,
-        0.6,
-        0.03
+        0.0,
+        -0.9935,
+        0.0195
       ],
       "mask_id": 64,
-      "visible_pixels": 34,
+      "visible_pixels": 46,
       "visible_pixels_by_frame": [
-        34,
-        34
+        46,
+        46,
+        46
       ],
       "dynamics": []
     },
@@ -1951,15 +2062,16 @@
         0.0389
       ],
       "offset": [
-        -0.09999999999999998,
-        0.6,
-        0.03
+        0.022,
+        -0.9935,
+        0.0195
       ],
       "mask_id": 65,
-      "visible_pixels": 41,
+      "visible_pixels": 286,
       "visible_pixels_by_frame": [
-        41,
-        41
+        286,
+        286,
+        286
       ],
       "dynamics": []
     },
@@ -1978,15 +2090,16 @@
         0.0389
       ],
       "offset": [
-        0.040000000000000036,
-        0.6,
-        0.03
+        0.066,
+        -0.9935,
+        0.0195
       ],
       "mask_id": 66,
-      "visible_pixels": 106,
+      "visible_pixels": 354,
       "visible_pixels_by_frame": [
-        106,
-        106
+        354,
+        354,
+        354
       ],
       "dynamics": []
     },
@@ -2005,15 +2118,16 @@
         0.0389
       ],
       "offset": [
-        -0.02999999999999997,
-        0.6,
-        0.03
+        0.044,
+        -0.9935,
+        0.0195
       ],
       "mask_id": 67,
-      "visible_pixels": 72,
+      "visible_pixels": 367,
       "visible_pixels_by_frame": [
-        72,
-        72
+        367,
+        367,
+        367
       ],
       "dynamics": []
     },
@@ -2032,15 +2146,16 @@
         0.0389
       ],
       "offset": [
-        -0.24,
-        0.6,
-        0.03
+        -0.022,
+        -0.9935,
+        0.0195
       ],
       "mask_id": 68,
-      "visible_pixels": 55,
+      "visible_pixels": 251,
       "visible_pixels_by_frame": [
-        55,
-        55
+        251,
+        251,
+        251
       ],
       "dynamics": []
     },
@@ -2059,15 +2174,16 @@
         0.012
       ],
       "offset": [
-        -0.16999999999999998,
-        0.565,
-        0.03
+        0.0,
+        -0.968,
+        0.016
       ],
       "mask_id": 69,
-      "visible_pixels": 18,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        18,
-        18
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -2086,15 +2202,16 @@
         0.012
       ],
       "offset": [
-        -0.09999999999999998,
-        0.565,
-        0.03
+        0.022,
+        -0.968,
+        0.016
       ],
       "mask_id": 70,
-      "visible_pixels": 18,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        18,
-        18
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -2113,15 +2230,16 @@
         0.012
       ],
       "offset": [
-        0.040000000000000036,
-        0.565,
-        0.03
+        0.066,
+        -0.968,
+        0.016
       ],
       "mask_id": 71,
-      "visible_pixels": 19,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        19,
-        19
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -2140,15 +2258,16 @@
         0.012
       ],
       "offset": [
-        -0.02999999999999997,
-        0.565,
-        0.03
+        0.044,
+        -0.968,
+        0.016
       ],
       "mask_id": 72,
-      "visible_pixels": 19,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        19,
-        19
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -2167,15 +2286,16 @@
         0.012
       ],
       "offset": [
-        -0.24,
-        0.565,
-        0.03
+        -0.022,
+        -0.968,
+        0.016
       ],
       "mask_id": 73,
-      "visible_pixels": 18,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        18,
-        18
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -2194,15 +2314,16 @@
         0.016
       ],
       "offset": [
-        -0.16999999999999998,
-        -0.06,
-        0.02
+        0.0,
+        0.048,
+        0.016
       ],
       "mask_id": 74,
-      "visible_pixels": 8,
+      "visible_pixels": 1,
       "visible_pixels_by_frame": [
-        8,
-        8
+        1,
+        1,
+        1
       ],
       "dynamics": []
     },
@@ -2221,15 +2342,16 @@
         0.016
       ],
       "offset": [
-        -0.09999999999999998,
-        -0.06,
-        0.02
+        0.022,
+        0.048,
+        0.016
       ],
       "mask_id": 75,
-      "visible_pixels": 5,
+      "visible_pixels": 58,
       "visible_pixels_by_frame": [
-        5,
-        5
+        58,
+        58,
+        58
       ],
       "dynamics": []
     },
@@ -2248,15 +2370,16 @@
         0.016
       ],
       "offset": [
-        0.040000000000000036,
-        -0.06,
-        0.02
+        0.066,
+        0.048,
+        0.016
       ],
       "mask_id": 76,
-      "visible_pixels": 9,
+      "visible_pixels": 100,
       "visible_pixels_by_frame": [
-        9,
-        9
+        100,
+        100,
+        100
       ],
       "dynamics": []
     },
@@ -2275,15 +2398,16 @@
         0.016
       ],
       "offset": [
-        -0.02999999999999997,
-        -0.06,
-        0.02
+        0.044,
+        0.048,
+        0.016
       ],
       "mask_id": 77,
-      "visible_pixels": 2,
+      "visible_pixels": 44,
       "visible_pixels_by_frame": [
-        2,
-        2
+        44,
+        44,
+        44
       ],
       "dynamics": []
     },
@@ -2302,15 +2426,16 @@
         0.016
       ],
       "offset": [
-        -0.24,
-        -0.06,
-        0.02
+        -0.036,
+        0.016,
+        0.016
       ],
       "mask_id": 78,
-      "visible_pixels": 16,
+      "visible_pixels": 60,
       "visible_pixels_by_frame": [
-        16,
-        16
+        60,
+        60,
+        60
       ],
       "dynamics": []
     },
@@ -2325,19 +2450,20 @@
       ],
       "size": [
         0.005,
-        0.005,
-        0.35
+        1.016,
+        0.005
       ],
       "offset": [
-        -0.16999999999999998,
-        0.055,
-        0.175
+        0.0,
+        -0.46,
+        0.016
       ],
       "mask_id": 79,
-      "visible_pixels": 215,
+      "visible_pixels": 0,
       "visible_pixels_by_frame": [
-        215,
-        215
+        0,
+        0,
+        0
       ],
       "dynamics": []
     },
@@ -2352,19 +2478,20 @@
       ],
       "size": [
         0.005,
-        0.005,
-        0.35
+        1.016,
+        0.005
       ],
       "offset": [
-        -0.09999999999999998,
-        0.055,
-        0.175
+        0.022,
+        -0.46,
+        0.016
       ],
       "mask_id": 80,
-      "visible_pixels": 290,
+      "visible_pixels": 130,
       "visible_pixels_by_frame": [
-        290,
-        290
+        130,
+        130,
+        130
       ],
       "dynamics": []
     },
@@ -2379,19 +2506,20 @@
       ],
       "size": [
         0.005,
-        0.005,
-        0.35
+        1.016,
+        0.005
       ],
       "offset": [
-        0.040000000000000036,
-        0.055,
-        0.175
+        0.066,
+        -0.46,
+        0.016
       ],
       "mask_id": 81,
-      "visible_pixels": 210,
+      "visible_pixels": 375,
       "visible_pixels_by_frame": [
-        210,
-        210
+        375,
+        375,
+        375
       ],
       "dynamics": []
     },
@@ -2406,19 +2534,20 @@
       ],
       "size": [
         0.005,
-        0.005,
-        0.35
+        1.016,
+        0.005
       ],
       "offset": [
-        -0.02999999999999997,
-        0.055,
-        0.175
+        0.044,
+        -0.46,
+        0.016
       ],
       "mask_id": 82,
-      "visible_pixels": 198,
+      "visible_pixels": 221,
       "visible_pixels_by_frame": [
-        198,
-        198
+        221,
+        221,
+        221
       ],
       "dynamics": []
     },
@@ -2433,19 +2562,496 @@
       ],
       "size": [
         0.005,
-        0.005,
-        0.35
+        1.016,
+        0.005
       ],
       "offset": [
-        -0.24,
-        0.055,
-        0.175
+        -0.036,
+        -0.46,
+        0.016
       ],
       "mask_id": 83,
-      "visible_pixels": 235,
+      "visible_pixels": 253,
       "visible_pixels_by_frame": [
-        235,
-        235
+        253,
+        253,
+        253
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_index_distal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.018,
+        0.02,
+        0.012
+      ],
+      "offset": [
+        0.0,
+        0.153,
+        0.01
+      ],
+      "mask_id": 84,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_index_middle",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.018,
+        0.025,
+        0.012
+      ],
+      "offset": [
+        0.0,
+        0.1305,
+        0.01
+      ],
+      "mask_id": 85,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_index_proximal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.018,
+        0.04,
+        0.012
+      ],
+      "offset": [
+        0.0,
+        0.098,
+        0.01
+      ],
+      "mask_id": 86,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_middle_distal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.019,
+        0.02,
+        0.012
+      ],
+      "offset": [
+        0.022,
+        0.153,
+        0.01
+      ],
+      "mask_id": 87,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_middle_middle",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.019,
+        0.025,
+        0.012
+      ],
+      "offset": [
+        0.022,
+        0.1305,
+        0.01
+      ],
+      "mask_id": 88,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_middle_proximal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.019,
+        0.04,
+        0.012
+      ],
+      "offset": [
+        0.022,
+        0.098,
+        0.01
+      ],
+      "mask_id": 89,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_palm",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.11,
+        0.09,
+        0.008
+      ],
+      "offset": [
+        0.013,
+        0.03,
+        -0.004
+      ],
+      "mask_id": 90,
+      "visible_pixels": 17,
+      "visible_pixels_by_frame": [
+        17,
+        17,
+        17
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_pinky_distal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.016,
+        0.02,
+        0.012
+      ],
+      "offset": [
+        0.066,
+        0.153,
+        0.01
+      ],
+      "mask_id": 91,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_pinky_middle",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.016,
+        0.025,
+        0.012
+      ],
+      "offset": [
+        0.066,
+        0.1305,
+        0.01
+      ],
+      "mask_id": 92,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_pinky_proximal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.016,
+        0.04,
+        0.012
+      ],
+      "offset": [
+        0.066,
+        0.098,
+        0.01
+      ],
+      "mask_id": 93,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_ring_distal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.018,
+        0.02,
+        0.012
+      ],
+      "offset": [
+        0.044,
+        0.153,
+        0.01
+      ],
+      "mask_id": 94,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_ring_middle",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.018,
+        0.025,
+        0.012
+      ],
+      "offset": [
+        0.044,
+        0.1305,
+        0.01
+      ],
+      "mask_id": 95,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_ring_proximal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.018,
+        0.04,
+        0.012
+      ],
+      "offset": [
+        0.044,
+        0.098,
+        0.01
+      ],
+      "mask_id": 96,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_thumb_distal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.024,
+        0.02,
+        0.012
+      ],
+      "offset": [
+        -0.036,
+        0.137,
+        0.01
+      ],
+      "mask_id": 97,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_thumb_middle",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.024,
+        0.025,
+        0.012
+      ],
+      "offset": [
+        -0.036,
+        0.1145,
+        0.01
+      ],
+      "mask_id": 98,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_thumb_proximal",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.024,
+        0.04,
+        0.012
+      ],
+      "offset": [
+        -0.036,
+        0.082,
+        0.01
+      ],
+      "mask_id": 99,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0,
+        0,
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wearer_wrist",
+      "member_id": "wearer_hand",
+      "role": "reference",
+      "color": [
+        0.86,
+        0.72,
+        0.62
+      ],
+      "size": [
+        0.05,
+        0.03,
+        0.003
+      ],
+      "offset": [
+        0.013,
+        -0.03,
+        -0.0045
+      ],
+      "mask_id": 100,
+      "visible_pixels": 3,
+      "visible_pixels_by_frame": [
+        3,
+        3,
+        3
       ],
       "dynamics": []
     }
@@ -2477,6 +3083,20 @@
       "pixel_format": "rgb8",
       "rgb_file": "raw/frame_00001.rgb",
       "mask_file": "raw/frame_00001.mask",
+      "mask_format": "u16_part_index"
+    },
+    {
+      "frame_id": 2,
+      "step": 3,
+      "timestamp": 0.003,
+      "camera_id": "camera",
+      "width": 1280,
+      "height": 720,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00002.rgb",
+      "mask_file": "raw/frame_00002.mask",
       "mask_format": "u16_part_index"
     }
   ]

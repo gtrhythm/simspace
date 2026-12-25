@@ -223,8 +223,8 @@
       0.0
      ],
      "bbox_size": [
-      0.043,
       0.034,
+      0.043,
       0.034
      ],
      "boundary_edges": 0,
@@ -238,7 +238,7 @@
       "radius": 0.027408940408592885,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
@@ -246,7 +246,7 @@
      },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
-     "sha256": "576158e8f6a45bcffa9a602b15d8067e846dbd452e5ee09471fde5bf2b8a92cf",
+     "sha256": "a26e312ffbdf8e54962f041e773cd5a63dc53e9d2736c4229cccc887964ea32f",
      "source": "assets/meshes/arm_joint_1.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -265,8 +265,8 @@
       0.0
      ],
      "bbox_size": [
-      0.043,
       0.034,
+      0.043,
       0.034
      ],
      "boundary_edges": 0,
@@ -280,7 +280,7 @@
       "radius": 0.027408940408592885,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
@@ -288,7 +288,7 @@
      },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
-     "sha256": "a139d3672cba3baf37e5a07be3e6d74ce51933851e60aac939dc1c9f7ce435ad",
+     "sha256": "b130adb97ad5da12a47315544d43dbc844646a52208cc22916c684d1a5aef91d",
      "source": "assets/meshes/arm_joint_2.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -307,8 +307,8 @@
       0.0
      ],
      "bbox_size": [
-      0.043,
       0.034,
+      0.043,
       0.034
      ],
      "boundary_edges": 0,
@@ -322,7 +322,7 @@
       "radius": 0.027408940408592885,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
@@ -330,7 +330,7 @@
      },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
-     "sha256": "1aefc775a86efa49e7b2d9ec6b6eda60e3bcc4b8a31c41df0b8567910b97e3e5",
+     "sha256": "5cd45c9f1263b476395c95d8a481a24bf845e4b5aaeb1fee5ca19a756bd34d70",
      "source": "assets/meshes/arm_joint_3.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -349,8 +349,8 @@
       0.0
      ],
      "bbox_size": [
-      0.043,
       0.034,
+      0.043,
       0.034
      ],
      "boundary_edges": 0,
@@ -364,7 +364,7 @@
       "radius": 0.027408940408592885,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅34.0 × 43.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅34.0 × 43.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
@@ -372,7 +372,7 @@
      },
      "mesh_points": 130,
      "radius": 0.027408940408592885,
-     "sha256": "7368d3ddbefc361709a85609dd61b3ba9f4e5efa5aea4afa0dd22924a71c8854",
+     "sha256": "6e9e81be0fbfa9a24f0b9e00393bd48772dd56ed77043a621df8d925caa0cc2b",
      "source": "assets/meshes/arm_joint_4.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -391,8 +391,8 @@
       0.0
      ],
      "bbox_size": [
-      0.18,
       0.025,
+      0.18,
       0.025
      ],
      "boundary_edges": 0,
@@ -406,31 +406,31 @@
       "radius": 0.09086390927268345,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "centroid_m": [
+       -1.941765471249728e-05,
        -0.002568298165747296,
-       0.00011228815259401244,
-       -1.9417654712497372e-05
+       0.00011228815259401244
       ],
       "density_kg_m3": 2700.0,
       "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
       "inertia_kg_m2": [
        [
+        0.0012200356700873066,
+        -3.386476536169477e-07,
+        1.1095043409869593e-07
+       ],
+       [
+        -3.386476536169477e-07,
         6.13170656370511e-05,
-        6.833131950176137e-07,
-        -3.38647653616947e-07
+        6.833131950176122e-07
        ],
        [
-        6.833131950176137e-07,
-        0.0012199743105978168,
-        1.1095043409869524e-07
-       ],
-       [
-        -3.38647653616947e-07,
-        1.1095043409869524e-07,
-        0.0012200356700873066
+        1.1095043409869593e-07,
+        6.833131950176122e-07,
+        0.0012199743105978168
        ]
       ],
       "mass_kg": 0.23818165021753876,
@@ -441,7 +441,7 @@
      },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
-     "sha256": "0f6614c5c42f6a201d2ed6e95967a08c6cb9ae8ebdc4ee99d08cb9c664103682",
+     "sha256": "7ac9af9b9616253a1276f51ab6d0256aeba8c9092e12b0ded51e97087bd70744",
      "source": "assets/meshes/arm_tube_1.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -460,8 +460,8 @@
       0.0
      ],
      "bbox_size": [
-      0.18,
       0.025,
+      0.18,
       0.025
      ],
      "boundary_edges": 0,
@@ -475,31 +475,31 @@
       "radius": 0.09086390927268345,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "centroid_m": [
+       -1.941765471249728e-05,
        -0.002568298165747296,
-       0.00011228815259401244,
-       -1.9417654712497372e-05
+       0.00011228815259401244
       ],
       "density_kg_m3": 2700.0,
       "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
       "inertia_kg_m2": [
        [
+        0.0012200356700873066,
+        -3.386476536169477e-07,
+        1.1095043409869593e-07
+       ],
+       [
+        -3.386476536169477e-07,
         6.13170656370511e-05,
-        6.833131950176137e-07,
-        -3.38647653616947e-07
+        6.833131950176122e-07
        ],
        [
-        6.833131950176137e-07,
-        0.0012199743105978168,
-        1.1095043409869524e-07
-       ],
-       [
-        -3.38647653616947e-07,
-        1.1095043409869524e-07,
-        0.0012200356700873066
+        1.1095043409869593e-07,
+        6.833131950176122e-07,
+        0.0012199743105978168
        ]
       ],
       "mass_kg": 0.23818165021753876,
@@ -510,7 +510,7 @@
      },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
-     "sha256": "ffc45bca65ec03aecaac70b4286c6d34192b10b68e394628e2edaf6bd9b33a92",
+     "sha256": "4e22526c8e8b3512926e132ea29817b8f003a4e14f4c39e490a733958157296f",
      "source": "assets/meshes/arm_tube_2.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -529,8 +529,8 @@
       0.0
      ],
      "bbox_size": [
-      0.18,
       0.025,
+      0.18,
       0.025
      ],
      "boundary_edges": 0,
@@ -544,31 +544,31 @@
       "radius": 0.09086390927268345,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "centroid_m": [
+       -1.941765471249728e-05,
        -0.002568298165747296,
-       0.00011228815259401244,
-       -1.9417654712497372e-05
+       0.00011228815259401244
       ],
       "density_kg_m3": 2700.0,
       "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
       "inertia_kg_m2": [
        [
+        0.0012200356700873066,
+        -3.386476536169477e-07,
+        1.1095043409869593e-07
+       ],
+       [
+        -3.386476536169477e-07,
         6.13170656370511e-05,
-        6.833131950176137e-07,
-        -3.38647653616947e-07
+        6.833131950176122e-07
        ],
        [
-        6.833131950176137e-07,
-        0.0012199743105978168,
-        1.1095043409869524e-07
-       ],
-       [
-        -3.38647653616947e-07,
-        1.1095043409869524e-07,
-        0.0012200356700873066
+        1.1095043409869593e-07,
+        6.833131950176122e-07,
+        0.0012199743105978168
        ]
       ],
       "mass_kg": 0.23818165021753876,
@@ -579,7 +579,7 @@
      },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
-     "sha256": "2f59b7afc7752876662ea99794e6adcb6d17bbee07b331e5091800c8bfaa25d0",
+     "sha256": "85a3d5ffda6f035d1160dd0eedc9e739ac9a3ece8763153d0e887f9c295371ca",
      "source": "assets/meshes/arm_tube_3.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -598,8 +598,8 @@
       0.0
      ],
      "bbox_size": [
-      0.18,
       0.025,
+      0.18,
       0.025
      ],
      "boundary_edges": 0,
@@ -613,31 +613,31 @@
       "radius": 0.09086390927268345,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "centroid_m": [
+       -1.941765471249728e-05,
        -0.002568298165747296,
-       0.00011228815259401244,
-       -1.9417654712497372e-05
+       0.00011228815259401244
       ],
       "density_kg_m3": 2700.0,
       "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
       "inertia_kg_m2": [
        [
+        0.0012200356700873066,
+        -3.386476536169477e-07,
+        1.1095043409869593e-07
+       ],
+       [
+        -3.386476536169477e-07,
         6.13170656370511e-05,
-        6.833131950176137e-07,
-        -3.38647653616947e-07
+        6.833131950176122e-07
        ],
        [
-        6.833131950176137e-07,
-        0.0012199743105978168,
-        1.1095043409869524e-07
-       ],
-       [
-        -3.38647653616947e-07,
-        1.1095043409869524e-07,
-        0.0012200356700873066
+        1.1095043409869593e-07,
+        6.833131950176122e-07,
+        0.0012199743105978168
        ]
       ],
       "mass_kg": 0.23818165021753876,
@@ -648,7 +648,7 @@
      },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
-     "sha256": "1e35924d550b855c7fb6c5d9c3b8083be4c2ccd6e8157d454fc0150f290dc7b0",
+     "sha256": "03cf1ea51d9bf32a844229d3313cda5ad3fab31868239ee6444fdfc350c75de5",
      "source": "assets/meshes/arm_tube_4.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -667,8 +667,8 @@
       0.0
      ],
      "bbox_size": [
-      0.18,
       0.025,
+      0.18,
       0.025
      ],
      "boundary_edges": 0,
@@ -682,31 +682,31 @@
       "radius": 0.09086390927268345,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 x):∅25.0 × 180.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅25.0 × 180.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "centroid_m": [
+       -1.941765471249728e-05,
        -0.002568298165747296,
-       0.00011228815259401244,
-       -1.9417654712497372e-05
+       0.00011228815259401244
       ],
       "density_kg_m3": 2700.0,
       "density_source": "catalog(包含匹配·3 个同密度候选:6061-t6 铝合金(板材),铝 6061-t6,铝板 6061-t6 3 mm(1000×500))",
       "inertia_kg_m2": [
        [
+        0.0012200356700873066,
+        -3.386476536169477e-07,
+        1.1095043409869593e-07
+       ],
+       [
+        -3.386476536169477e-07,
         6.13170656370511e-05,
-        6.833131950176137e-07,
-        -3.38647653616947e-07
+        6.833131950176122e-07
        ],
        [
-        6.833131950176137e-07,
-        0.0012199743105978168,
-        1.1095043409869524e-07
-       ],
-       [
-        -3.38647653616947e-07,
-        1.1095043409869524e-07,
-        0.0012200356700873066
+        1.1095043409869593e-07,
+        6.833131950176122e-07,
+        0.0012199743105978168
        ]
       ],
       "mass_kg": 0.23818165021753876,
@@ -717,7 +717,7 @@
      },
      "mesh_points": 130,
      "radius": 0.09086390927268345,
-     "sha256": "8cd24e2731a98ccf7c909933d5cdd838834fd8f83ddc58a9e3bb43054f703091",
+     "sha256": "8635d126bf0a522aa89208b5176322aeee330b4baec96d36b5e0ab5a9e40e35e",
      "source": "assets/meshes/arm_tube_5.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
@@ -1069,8 +1069,8 @@
      ],
      "bbox_size": [
       0.005,
-      0.005,
-      0.35
+      1.016,
+      0.005
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1080,25 +1080,25 @@
        0.055,
        0.175
       ],
-      "radius": 0.17501785623638885,
+      "radius": 0.508006151539114,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅5.0 × 1016.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:tendon_sheath_index,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
      },
      "mesh_points": 130,
-     "radius": 0.17501785623638885,
-     "sha256": "e240ed087104428851a823446ec3c16fc8d905e091774d6c7df67593d09b51fc",
+     "radius": 0.508006151539114,
+     "sha256": "81f3ed25a0bcbebf8fd04856f7f1aaf7ebfbfa9d3014d2c6537ec1a8d09b877d",
      "source": "assets/meshes/tendon_sheath_index.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.86120018850279e-06,
-     "volume_m3_analytic": 6.872e-06,
-     "volume_rel_diff": 0.0015715674472074241,
+     "volume_m3": 1.9917083975768135e-05,
+     "volume_m3_analytic": 1.9949e-05,
+     "volume_rel_diff": 0.0015998809079085152,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1111,8 +1111,8 @@
      ],
      "bbox_size": [
       0.005,
-      0.005,
-      0.35
+      1.016,
+      0.005
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1122,25 +1122,25 @@
        0.055,
        0.175
       ],
-      "radius": 0.17501785623638885,
+      "radius": 0.508006151539114,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅5.0 × 1016.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:tendon_sheath_middle,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
      },
      "mesh_points": 130,
-     "radius": 0.17501785623638885,
-     "sha256": "3695c4dc38b1e79504909e7018f966ecb4ff88044b0fcdd6bdc4739111868c00",
+     "radius": 0.508006151539114,
+     "sha256": "a6348116e7f129e5fab5a78e22feac0378a5ab78ba95f8a24d2f4b8af0d4b64a",
      "source": "assets/meshes/tendon_sheath_middle.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.86120018850279e-06,
-     "volume_m3_analytic": 6.872e-06,
-     "volume_rel_diff": 0.0015715674472074241,
+     "volume_m3": 1.9917083975768135e-05,
+     "volume_m3_analytic": 1.9949e-05,
+     "volume_rel_diff": 0.0015998809079085152,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1153,8 +1153,8 @@
      ],
      "bbox_size": [
       0.005,
-      0.005,
-      0.35
+      1.016,
+      0.005
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1164,25 +1164,25 @@
        0.055,
        0.175
       ],
-      "radius": 0.17501785623638885,
+      "radius": 0.508006151539114,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅5.0 × 1016.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:tendon_sheath_pinky,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
      },
      "mesh_points": 130,
-     "radius": 0.17501785623638885,
-     "sha256": "94c98b2d0e0fd68a01c5725a5879b84cd1d4975d330651baef14bcc768172640",
+     "radius": 0.508006151539114,
+     "sha256": "65caedf90d70f79ad9f710cd735c066e9e1b322b0bb1963e72779857730c7d85",
      "source": "assets/meshes/tendon_sheath_pinky.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.86120018850279e-06,
-     "volume_m3_analytic": 6.872e-06,
-     "volume_rel_diff": 0.0015715674472074241,
+     "volume_m3": 1.9917083975768135e-05,
+     "volume_m3_analytic": 1.9949e-05,
+     "volume_rel_diff": 0.0015998809079085152,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1195,8 +1195,8 @@
      ],
      "bbox_size": [
       0.005,
-      0.005,
-      0.35
+      1.016,
+      0.005
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1206,25 +1206,25 @@
        0.055,
        0.175
       ],
-      "radius": 0.17501785623638885,
+      "radius": 0.508006151539114,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅5.0 × 1016.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:tendon_sheath_ring,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
      },
      "mesh_points": 130,
-     "radius": 0.17501785623638885,
-     "sha256": "5e8786529336dc68b19faa9adb206d6bb8e2075c3ecdf0d35e18b5f5dd18c687",
+     "radius": 0.508006151539114,
+     "sha256": "bbb093f9ee3baf6ea2f70e6baf84fe1de1805caf776756f4f65884a4f1576bd1",
      "source": "assets/meshes/tendon_sheath_ring.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.86120018850279e-06,
-     "volume_m3_analytic": 6.872e-06,
-     "volume_rel_diff": 0.0015715674472074241,
+     "volume_m3": 1.9917083975768135e-05,
+     "volume_m3_analytic": 1.9949e-05,
+     "volume_rel_diff": 0.0015998809079085152,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1237,8 +1237,8 @@
      ],
      "bbox_size": [
       0.005,
-      0.005,
-      0.35
+      1.016,
+      0.005
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1248,25 +1248,25 @@
        0.055,
        0.175
       ],
-      "radius": 0.17501785623638885,
+      "radius": 0.508006151539114,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅5.0 × 350.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 y):∅5.0 × 1016.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:tendon_sheath_thumb,304 7×7 钢丝绳(内丝 PTFE 干膜润滑))"
      },
      "mesh_points": 130,
-     "radius": 0.17501785623638885,
-     "sha256": "337d4111cad568daa456199eb41a97ff935b296b2bc25324404028ef6555f56a",
+     "radius": 0.508006151539114,
+     "sha256": "76d570cfb4c2197179a22a573c601787835a474202106d333e07a97b64d0fd44",
      "source": "assets/meshes/tendon_sheath_thumb.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.86120018850279e-06,
-     "volume_m3_analytic": 6.872e-06,
-     "volume_rel_diff": 0.0015715674472074241,
+     "volume_m3": 1.9917083975768135e-05,
+     "volume_m3_analytic": 1.9949e-05,
+     "volume_rel_diff": 0.0015998809079085152,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1658,7 +1658,7 @@
      "bbox_size": [
       0.02,
       0.02,
-      0.02
+      0.008
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1668,25 +1668,25 @@
        0.0,
        0.010000000000000002
       ],
-      "radius": 0.01414213594968999,
+      "radius": 0.010770330042274193,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 8.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:glove_pulley_index)"
      },
      "mesh_points": 130,
-     "radius": 0.01414213594968999,
-     "sha256": "0b2c7979c26186a7d00f6ca57bb5081231a428e34443a90332c181a68a7dc30b",
+     "radius": 0.010770330042274193,
+     "sha256": "441b67d01807f5fc2f99295dc4fa7eaa849e3019a43211e86b3cef9b77113d47",
      "source": "assets/meshes/glove_pulley_index.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.273096917301448e-06,
-     "volume_m3_analytic": 6.283e-06,
-     "volume_rel_diff": 0.0015761710486315373,
+     "volume_m3": 2.509238766920574e-06,
+     "volume_m3_analytic": 2.513e-06,
+     "volume_rel_diff": 0.0014967103380127402,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1700,7 +1700,7 @@
      "bbox_size": [
       0.02,
       0.02,
-      0.02
+      0.008
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1710,25 +1710,25 @@
        0.0,
        0.010000000000000002
       ],
-      "radius": 0.01414213594968999,
+      "radius": 0.010770330042274193,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 8.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:glove_pulley_middle)"
      },
      "mesh_points": 130,
-     "radius": 0.01414213594968999,
-     "sha256": "ea65667b9eb30ca9d836f26b3434400bef0755427f67f22738228ad24515ee1e",
+     "radius": 0.010770330042274193,
+     "sha256": "54d0345e034218d32f2112841e9e1413c6dba5ad9ddb9dc25584684bae1767b8",
      "source": "assets/meshes/glove_pulley_middle.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.273096917301448e-06,
-     "volume_m3_analytic": 6.283e-06,
-     "volume_rel_diff": 0.0015761710486315373,
+     "volume_m3": 2.509238766920574e-06,
+     "volume_m3_analytic": 2.513e-06,
+     "volume_rel_diff": 0.0014967103380127402,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1742,7 +1742,7 @@
      "bbox_size": [
       0.02,
       0.02,
-      0.02
+      0.008
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1752,25 +1752,25 @@
        0.0,
        0.010000000000000002
       ],
-      "radius": 0.01414213594968999,
+      "radius": 0.010770330042274193,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 8.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:glove_pulley_pinky)"
      },
      "mesh_points": 130,
-     "radius": 0.01414213594968999,
-     "sha256": "d601af741280b7735655b0089057b85f5680125879161ca17ffc92e09338036f",
+     "radius": 0.010770330042274193,
+     "sha256": "624553cfb4c90d3b74d4bdb73113fa57cc10cc429501ad3b0eadeb8669e243d5",
      "source": "assets/meshes/glove_pulley_pinky.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.273096917301448e-06,
-     "volume_m3_analytic": 6.283e-06,
-     "volume_rel_diff": 0.0015761710486315373,
+     "volume_m3": 2.509238766920574e-06,
+     "volume_m3_analytic": 2.513e-06,
+     "volume_rel_diff": 0.0014967103380127402,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1784,7 +1784,7 @@
      "bbox_size": [
       0.02,
       0.02,
-      0.02
+      0.008
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1794,25 +1794,25 @@
        0.0,
        0.010000000000000002
       ],
-      "radius": 0.01414213594968999,
+      "radius": 0.010770330042274193,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 8.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:glove_pulley_ring)"
      },
      "mesh_points": 130,
-     "radius": 0.01414213594968999,
-     "sha256": "db121b3961852c0b44b12c8bac0dfad61df5b1300f1bc3d2f730e7ae0a176994",
+     "radius": 0.010770330042274193,
+     "sha256": "2471c66974317d93cb0ed2224bab2693a9deb75ceca0bba7d2776fa25b81e679",
      "source": "assets/meshes/glove_pulley_ring.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.273096917301448e-06,
-     "volume_m3_analytic": 6.283e-06,
-     "volume_rel_diff": 0.0015761710486315373,
+     "volume_m3": 2.509238766920574e-06,
+     "volume_m3_analytic": 2.513e-06,
+     "volume_rel_diff": 0.0014967103380127402,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1826,7 +1826,7 @@
      "bbox_size": [
       0.02,
       0.02,
-      0.02
+      0.008
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1836,25 +1836,25 @@
        0.0,
        0.010000000000000002
       ],
-      "radius": 0.01414213594968999,
+      "radius": 0.010770330042274193,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
-     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 20.0 mm · 64 段",
+     "geometry_note": "cylinder · 圆柱(轴 z):∅20.0 × 8.0 mm · 64 段",
      "kind": "asset-mesh",
      "mass_props": {
       "判定": "不可判定",
       "原因": "catalog 里查不到密度(候选:glove_pulley_thumb)"
      },
      "mesh_points": 130,
-     "radius": 0.01414213594968999,
-     "sha256": "eb5a9d678f287296614494f8fd16b036731fae1228cb7228faed9e1a40843882",
+     "radius": 0.010770330042274193,
+     "sha256": "5c1bee302de6c7869493c29f8b8830aa3b1f38c7945b2a92a61471acca0fadc4",
      "source": "assets/meshes/glove_pulley_thumb.mesh.json",
      "triangle_count": 256,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 6.273096917301448e-06,
-     "volume_m3_analytic": 6.283e-06,
-     "volume_rel_diff": 0.0015761710486315373,
+     "volume_m3": 2.509238766920574e-06,
+     "volume_m3_analytic": 2.513e-06,
+     "volume_rel_diff": 0.0014967103380127402,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1866,9 +1866,9 @@
       0.0
      ],
      "bbox_size": [
-      0.032,
-      0.032,
-      0.085
+      0.0212,
+      0.085,
+      0.0212
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1878,7 +1878,7 @@
        0.0,
        0.0425
       ],
-      "radius": 0.046319027218772214,
+      "radius": 0.0437147345696318,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
@@ -1888,15 +1888,15 @@
       "原因": "catalog 里查不到密度(候选:glove_shell_index)"
      },
      "mesh_points": 488,
-     "radius": 0.046319027218772214,
-     "sha256": "db0cd68eea02efe323976d44ad62c3d760357740208acdc7edb37468c66e1f01",
+     "radius": 0.0437147345696318,
+     "sha256": "a558a465287ed2296cd7b21c029012d884a2a5e2f7d64368b37cc75ac42d4b87",
      "source": "assets/meshes/glove_shell_index.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 8.546239131681346e-05,
-     "volume_m3_analytic": 8.5531e-05,
-     "volume_rel_diff": 0.0008021499010481532,
+     "volume_m3": 3.6862442960498014e-05,
+     "volume_m3_analytic": 3.692e-05,
+     "volume_rel_diff": 0.0015589664003787798,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1908,9 +1908,9 @@
       0.0
      ],
      "bbox_size": [
-      0.032,
-      0.032,
-      0.085
+      0.0222,
+      0.085,
+      0.0222
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1920,7 +1920,7 @@
        0.0,
        0.0425
       ],
-      "radius": 0.046319027218772214,
+      "radius": 0.043906589465516004,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
@@ -1930,15 +1930,15 @@
       "原因": "catalog 里查不到密度(候选:glove_shell_middle)"
      },
      "mesh_points": 488,
-     "radius": 0.046319027218772214,
-     "sha256": "10d57198cdc4603c15e6000eb93c7034c1d284dbab56b3287190a795c14e7386",
+     "radius": 0.043906589465516004,
+     "sha256": "4232a8f3a7d07ce4f0da40db6a56369b899a4560ad4fc80235c41b893817f3e4",
      "source": "assets/meshes/glove_shell_middle.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 8.546239131681346e-05,
-     "volume_m3_analytic": 8.5531e-05,
-     "volume_rel_diff": 0.0008021499010481532,
+     "volume_m3": 4.052943817867528e-05,
+     "volume_m3_analytic": 4.0588e-05,
+     "volume_rel_diff": 0.001442835846179111,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1950,9 +1950,9 @@
       0.0
      ],
      "bbox_size": [
-      0.032,
-      0.032,
-      0.085
+      0.0192,
+      0.085,
+      0.0192
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -1962,7 +1962,7 @@
        0.0,
        0.0425
       ],
-      "radius": 0.046319027218772214,
+      "radius": 0.04336669228797604,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
@@ -1972,15 +1972,15 @@
       "原因": "catalog 里查不到密度(候选:glove_shell_pinky)"
      },
      "mesh_points": 488,
-     "radius": 0.046319027218772214,
-     "sha256": "f6fc1a616b2de54b80a92409960d018e13daaebd602c4406b300c55ea2beee48",
+     "radius": 0.04336669228797604,
+     "sha256": "a5ca0a0551e64cf45ca8c752635b18b83b3abdd48ec92465984fab1336cde202",
      "source": "assets/meshes/glove_shell_pinky.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 8.546239131681346e-05,
-     "volume_m3_analytic": 8.5531e-05,
-     "volume_rel_diff": 0.0008021499010481532,
+     "volume_m3": 3.0038452524143255e-05,
+     "volume_m3_analytic": 3.0094e-05,
+     "volume_rel_diff": 0.0018457990249466712,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -1992,9 +1992,9 @@
       0.0
      ],
      "bbox_size": [
-      0.032,
-      0.032,
-      0.085
+      0.0212,
+      0.085,
+      0.0212
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2004,7 +2004,7 @@
        0.0,
        0.0425
       ],
-      "radius": 0.046319027218772214,
+      "radius": 0.0437147345696318,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
@@ -2014,15 +2014,15 @@
       "原因": "catalog 里查不到密度(候选:glove_shell_ring)"
      },
      "mesh_points": 488,
-     "radius": 0.046319027218772214,
-     "sha256": "e60299e77e1a1554489f7acf0c913fb92b8673839a49dd63310d52ce621515b1",
+     "radius": 0.0437147345696318,
+     "sha256": "60ac5aa08d722928b33c224f0f08ed3a7549a39b88940936c5d4a0bd76fa0419",
      "source": "assets/meshes/glove_shell_ring.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 8.546239131681346e-05,
-     "volume_m3_analytic": 8.5531e-05,
-     "volume_rel_diff": 0.0008021499010481532,
+     "volume_m3": 3.6862442960498014e-05,
+     "volume_m3_analytic": 3.692e-05,
+     "volume_rel_diff": 0.0015589664003787798,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -2034,9 +2034,9 @@
       0.0
      ],
      "bbox_size": [
-      0.032,
-      0.032,
-      0.085
+      0.0272,
+      0.085,
+      0.0272
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2046,7 +2046,7 @@
        0.0,
        0.0425
       ],
-      "radius": 0.046319027218772214,
+      "radius": 0.045020456444747,
       "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
      },
      "geometry_note": "rounded-box · 圆角盒(默认树):倒角 3.5 mm(体积含圆角扣除,与精确档同构)",
@@ -2056,15 +2056,15 @@
       "原因": "catalog 里查不到密度(候选:glove_shell_thumb)"
      },
      "mesh_points": 488,
-     "radius": 0.046319027218772214,
-     "sha256": "9e7e2d1cfa1dfb2f3bd2913dd7a591ee45218019a00c9521bf73fc5cba300b69",
+     "radius": 0.045020456444747,
+     "sha256": "3d43e9bc8cab8c7339eac634f0feeba94f5748aa89b308fd16f524c7d15d3911",
      "source": "assets/meshes/glove_shell_thumb.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 8.546239131681346e-05,
-     "volume_m3_analytic": 8.5531e-05,
-     "volume_rel_diff": 0.0008021499010481532,
+     "volume_m3": 6.14144142695623e-05,
+     "volume_m3_analytic": 6.1478e-05,
+     "volume_rel_diff": 0.0010342843039411278,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -2767,8 +2767,8 @@
      ],
      "bbox_size": [
       0.018,
-      0.018,
-      0.075
+      0.075,
+      0.018
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2789,14 +2789,14 @@
      },
      "mesh_points": 488,
      "radius": 0.03830464035196468,
-     "sha256": "ee0154faec2fc30b42deb8091dd7facfb7bca66ba1d5dbc32347a64d3e3c33e2",
+     "sha256": "b4efe24d6a52d48af0241f5c230ffd9c0ad93f0cac8481b664c4be3ec8821c63",
      "source": "assets/meshes/remote_finger_index.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 2.3140482171443636e-05,
+     "volume_m3": 2.3140482171443613e-05,
      "volume_m3_analytic": 2.319e-05,
-     "volume_rel_diff": 0.0021353095539613375,
+     "volume_rel_diff": 0.0021353095539623605,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -2809,8 +2809,8 @@
      ],
      "bbox_size": [
       0.018,
-      0.018,
-      0.085
+      0.085,
+      0.018
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2831,14 +2831,14 @@
      },
      "mesh_points": 488,
      "radius": 0.043205902374559894,
-     "sha256": "d6f83c90c4c56a94600d01f2f50abeee2c5b1dff13168a3418c74740e72fa01a",
+     "sha256": "507c06d1aa1e41b65872fed30cdb426b4bc2626b1bf3b99806f7914111ad77e0",
      "source": "assets/meshes/remote_finger_middle.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 2.6270458262330363e-05,
+     "volume_m3": 2.6270458262330522e-05,
      "volume_m3_analytic": 2.6325e-05,
-     "volume_rel_diff": 0.0020718608801381373,
+     "volume_rel_diff": 0.0020718608801320883,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -2851,8 +2851,8 @@
      ],
      "bbox_size": [
       0.018,
-      0.018,
-      0.065
+      0.065,
+      0.018
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2873,14 +2873,14 @@
      },
      "mesh_points": 488,
      "radius": 0.03347516665370556,
-     "sha256": "af52e705cb337424a832b995d1d0ace03884663d3b573efc4680c1f2f365309f",
+     "sha256": "326ef586c0aa6e70ff3e900b75175828c3e6ff75a341d6ec19427d02a9d5d25b",
      "source": "assets/meshes/remote_finger_pinky.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 2.0010506080556805e-05,
+     "volume_m3": 2.001050608055682e-05,
      "volume_m3_analytic": 2.0055e-05,
-     "volume_rel_diff": 0.002218594836359781,
+     "volume_rel_diff": 0.002218594836359105,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -2893,8 +2893,8 @@
      ],
      "bbox_size": [
       0.018,
-      0.018,
-      0.08
+      0.08,
+      0.018
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2915,14 +2915,14 @@
      },
      "mesh_points": 488,
      "radius": 0.04074923312161838,
-     "sha256": "11f18424138e0ec1165cd974f1e19b49c80f6ad6b290039f8455068905f37aba",
+     "sha256": "c807733baf05163ecd298c681cf718a7684850d13a17f0466d55898f8014bcdf",
      "source": "assets/meshes/remote_finger_ring.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 2.470547021688699e-05,
+     "volume_m3": 2.470547021688712e-05,
      "volume_m3_analytic": 2.4758e-05,
-     "volume_rel_diff": 0.002121729667703684,
+     "volume_rel_diff": 0.002121729667698484,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -2935,8 +2935,8 @@
      ],
      "bbox_size": [
       0.018,
-      0.018,
-      0.06
+      0.06,
+      0.018
      ],
      "boundary_edges": 0,
      "boundary_edges_declared": 0,
@@ -2957,14 +2957,14 @@
      },
      "mesh_points": 488,
      "radius": 0.031080660184323,
-     "sha256": "3e9a9fbfdabe1c52ae8598427d13acdbc9f9f4f2418c87db0e17262f57226b53",
+     "sha256": "65d49a0a7b3cdaf05fb6b4f3ead66aefe4f20beea4b8210344d632894c433c80",
      "source": "assets/meshes/remote_finger_thumb.mesh.json",
      "triangle_count": 972,
      "volume_agree": false,
      "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
-     "volume_m3": 1.8445518035113464e-05,
+     "volume_m3": 1.844551803511348e-05,
      "volume_m3_analytic": 1.8488e-05,
-     "volume_rel_diff": 0.0022978128995313858,
+     "volume_rel_diff": 0.0022978128995304694,
      "volume_source": "网格三角面(散度定理;多面体精确值)",
      "watertight": true,
      "watertight_agree": true
@@ -3602,6 +3602,45 @@
     "scenario_cond": {
      "detail": {},
      "kind": "none"
+    },
+    "wearer_hand": {
+     "bbox_center": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "bbox_size": [
+      0.05,
+      0.03,
+      0.003
+     ],
+     "boundary_edges": 0,
+     "bounds_local": {
+      "center": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "radius": 0.06950406567333312,
+      "口径": "placement 链累加 + 网格 bbox 中心(设备局部系;根在原点)"
+     },
+     "kind": "asset-mesh",
+     "mass_props": {
+      "判定": "不可判定",
+      "原因": "catalog 里查不到密度(候选:wearer_wrist,wearer_palm,wearer_thumb_proximal,wearer_thumb_middle,wearer_thumb_distal,wearer_index_proximal,wearer_index_middle,wearer_index_distal,wearer_middle_proximal,wearer_middle_middle,wearer_middle_distal,wearer_ring_proximal,wearer_ring_middle,wearer_ring_distal,wearer_pinky_proximal,wearer_pinky_middle,wearer_pinky_distal)"
+     },
+     "mesh_points": 488,
+     "radius": 0.028626257162477388,
+     "sha256": "17106c093bfa384e4ae7f3109739d18d2c24dc2dea8bfc9286910404db34a463",
+     "source": "assets/meshes/wearer_wrist.mesh.json",
+     "triangle_count": 972,
+     "volume_agree": false,
+     "volume_analytic_source": "provenance.generation.resolved_params(特征树解析值)",
+     "volume_m3": 4.35279083454537e-06,
+     "volume_m3_analytic": 4.359197679050648e-06,
+     "volume_rel_diff": 0.001469730206562412,
+     "volume_source": "网格三角面(散度定理;多面体精确值)",
+     "watertight": true
     }
    },
    "path": "apps/telehand/space/telehand.json",

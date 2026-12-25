@@ -18,7 +18,7 @@
 `motion/pose_*.step` 是**派生件**（体积大 ⇒ 不进 git）⇒ 用同一条命令可确定性重建：
 
 ```
-python3 tools/package/build_dynamic_cad.py --space apps/telehand/space/telehand.json --map apps/telehand/catalog/visual-map.json --envelope apps/telehand/run/out/A-baseline.assist_gain_ok.envelope.json --request apps/telehand/run/out/A-baseline.assist_gain_ok.request.json --out ../../simspace-root/projects/simspace/apps/telehand/run/out/dynamic-cad --poses 6 --frames 2 --motion-expected none --motion-why "本 app 的**基线工况**(A-baseline.assist_gain_ok)在内核 20 步内 **418 个声明量逐帧全不变** ⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何与状态都是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 lab(状态动)/laser(几何动)不同"
+python3 tools/package/build_dynamic_cad.py --space apps/telehand/space/telehand.json --map apps/telehand/catalog/visual-map.json --envelope apps/telehand/run/out/pose-snapshots.envelope.json --request  --out apps/telehand/run/out/dynamic-cad --poses 6 --frames 3 --motion-expected none --motion-why "本 app 的**基线工况**(A-baseline.assist_gain_ok)在内核 20 步内 **418 个声明量逐帧全不变** ⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何与状态都是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 lab(状态动)/laser(几何动)不同"
 ```
 
 ## 诚实边界

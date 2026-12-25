@@ -158,7 +158,7 @@
     },
     "geom_size_x": {
      "dim": "m",
-     "value": 0.0272,
+     "value": 0.027200000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -174,7 +174,7 @@
     },
     "geom_size_z": {
      "dim": "m",
-     "value": 0.0272,
+     "value": 0.027200000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -182,7 +182,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "value": "指套外廓盒:长轴=Y(手指朝向)· 长=三指节链长 85mm · 横截面=指宽 24 + 2×壁厚 1.6 = 27.2mm",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -227,7 +227,7 @@
      0.0,
      0.0425
     ],
-    "radius": 0.046319027
+    "radius": 0.045020456
    }
   },
   {
@@ -495,7 +495,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "value": "导向滑轮 ∅20×8(686ZZ 宽度量级)· 轴心=绳平面 Z=16 · 装在指套基部内",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -660,7 +660,7 @@
      0.0,
      0.01
     ],
-    "radius": 0.014142136
+    "radius": 0.01077033
    }
   },
   {
@@ -1581,7 +1581,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "value": "指令索套管 ∅5 · 长轴=Y · 长=主端绳鼓 Y=+48 → 臂上导向轮 ×5 → 远端卷筒 Y=-968 ⇒ 1016mm(与 catalog/worn-layout.json 同源)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1746,7 +1746,7 @@
      0.055,
      0.175
     ],
-    "radius": 0.175017856
+    "radius": 0.508006152
    }
   },
   {
@@ -2826,7 +2826,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "远端指身:remote.finger_len/thumb",
+     "value": "远端指身:remote.finger_len/thumb · 长轴=Y(与远端掌板的指尖向一致)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3506,7 +3506,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "value": "指套外廓盒:长轴=Y(手指朝向)· 长=三指节链长 85mm · 横截面=指宽 18 + 2×壁厚 1.6 = 21.2mm",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3551,7 +3551,7 @@
      0.0,
      0.0425
     ],
-    "radius": 0.046319027
+    "radius": 0.043714735
    }
   },
   {
@@ -3819,7 +3819,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "value": "导向滑轮 ∅20×8(686ZZ 宽度量级)· 轴心=绳平面 Z=16 · 装在指套基部内",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -3984,7 +3984,7 @@
      0.0,
      0.01
     ],
-    "radius": 0.014142136
+    "radius": 0.01077033
    }
   },
   {
@@ -4841,7 +4841,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "value": "指令索套管 ∅5 · 长轴=Y · 长=主端绳鼓 Y=+48 → 臂上导向轮 ×5 → 远端卷筒 Y=-968 ⇒ 1016mm(与 catalog/worn-layout.json 同源)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -5006,7 +5006,7 @@
      0.055,
      0.175
     ],
-    "radius": 0.175017856
+    "radius": 0.508006152
    }
   },
   {
@@ -6086,7 +6086,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "远端指身:remote.finger_len/index",
+     "value": "远端指身:remote.finger_len/index · 长轴=Y(与远端掌板的指尖向一致)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6766,7 +6766,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "value": "指套外廓盒:长轴=Y(手指朝向)· 长=三指节链长 85mm · 横截面=指宽 19 + 2×壁厚 1.6 = 22.2mm",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -6811,7 +6811,7 @@
      0.0,
      0.0425
     ],
-    "radius": 0.046319027
+    "radius": 0.043906589
    }
   },
   {
@@ -7079,7 +7079,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "value": "导向滑轮 ∅20×8(686ZZ 宽度量级)· 轴心=绳平面 Z=16 · 装在指套基部内",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7244,7 +7244,7 @@
      0.0,
      0.01
     ],
-    "radius": 0.014142136
+    "radius": 0.01077033
    }
   },
   {
@@ -8101,7 +8101,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "value": "指令索套管 ∅5 · 长轴=Y · 长=主端绳鼓 Y=+48 → 臂上导向轮 ×5 → 远端卷筒 Y=-968 ⇒ 1016mm(与 catalog/worn-layout.json 同源)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -8266,7 +8266,7 @@
      0.055,
      0.175
     ],
-    "radius": 0.175017856
+    "radius": 0.508006152
    }
   },
   {
@@ -9346,7 +9346,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "远端指身:remote.finger_len/middle",
+     "value": "远端指身:remote.finger_len/middle · 长轴=Y(与远端掌板的指尖向一致)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10026,7 +10026,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "value": "指套外廓盒:长轴=Y(手指朝向)· 长=三指节链长 85mm · 横截面=指宽 18 + 2×壁厚 1.6 = 21.2mm",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10071,7 +10071,7 @@
      0.0,
      0.0425
     ],
-    "radius": 0.046319027
+    "radius": 0.043714735
    }
   },
   {
@@ -10339,7 +10339,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "value": "导向滑轮 ∅20×8(686ZZ 宽度量级)· 轴心=绳平面 Z=16 · 装在指套基部内",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10504,7 +10504,7 @@
      0.0,
      0.01
     ],
-    "radius": 0.014142136
+    "radius": 0.01077033
    }
   },
   {
@@ -11361,7 +11361,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "value": "指令索套管 ∅5 · 长轴=Y · 长=主端绳鼓 Y=+48 → 臂上导向轮 ×5 → 远端卷筒 Y=-968 ⇒ 1016mm(与 catalog/worn-layout.json 同源)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -11526,7 +11526,7 @@
      0.055,
      0.175
     ],
-    "radius": 0.175017856
+    "radius": 0.508006152
    }
   },
   {
@@ -12606,7 +12606,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "远端指身:remote.finger_len/ring",
+     "value": "远端指身:remote.finger_len/ring · 长轴=Y(与远端掌板的指尖向一致)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13262,7 +13262,7 @@
     },
     "geom_size_x": {
      "dim": "m",
-     "value": 0.0192,
+     "value": 0.019200000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13278,7 +13278,7 @@
     },
     "geom_size_z": {
      "dim": "m",
-     "value": 0.0192,
+     "value": 0.019200000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13286,7 +13286,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指套外廓盒:三指节链长 phalange_len(40+25+20=85mm),截面壳体近似",
+     "value": "指套外廓盒:长轴=Y(手指朝向)· 长=三指节链长 85mm · 横截面=指宽 16 + 2×壁厚 1.6 = 19.2mm",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13331,7 +13331,7 @@
      0.0,
      0.0425
     ],
-    "radius": 0.046319027
+    "radius": 0.043366692
    }
   },
   {
@@ -13599,7 +13599,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "指令鼓座:command_drum_radius 7mm ⇒ ∅14 盒近似 20mm",
+     "value": "导向滑轮 ∅20×8(686ZZ 宽度量级)· 轴心=绳平面 Z=16 · 装在指套基部内",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13764,7 +13764,7 @@
      0.0,
      0.01
     ],
-    "radius": 0.014142136
+    "radius": 0.01077033
    }
   },
   {
@@ -14510,7 +14510,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "索路示意段:内索 ∅3(arm.cable),套管 ∅5 只画不进物理",
+     "value": "指令索套管 ∅5 · 长轴=Y · 长=主端绳鼓 Y=+48 → 臂上导向轮 ×5 → 远端卷筒 Y=-968 ⇒ 1016mm(与 catalog/worn-layout.json 同源)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14675,7 +14675,7 @@
      0.055,
      0.175
     ],
-    "radius": 0.175017856
+    "radius": 0.508006152
    }
   },
   {
@@ -15755,7 +15755,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "远端指身:remote.finger_len/pinky",
+     "value": "远端指身:remote.finger_len/pinky · 长轴=Y(与远端掌板的指尖向一致)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16514,7 +16514,7 @@
     },
     "geom_size_y": {
      "dim": "m",
-     "value": 0.18,
+     "value": 0.18000000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16530,7 +16530,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "value": "铝管 ∅25 × 180mm(节长 200 留 20mm 万向节让位)· 长轴=Y(臂沿 -Y 延伸)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16773,7 +16773,7 @@
     },
     "geom_size_y": {
      "dim": "m",
-     "value": 0.18,
+     "value": 0.18000000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -16789,7 +16789,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "value": "铝管 ∅25 × 180mm(节长 200 留 20mm 万向节让位)· 长轴=Y(臂沿 -Y 延伸)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17080,7 +17080,7 @@
     },
     "geom_size_y": {
      "dim": "m",
-     "value": 0.18,
+     "value": 0.18000000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17096,7 +17096,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "value": "铝管 ∅25 × 180mm(节长 200 留 20mm 万向节让位)· 长轴=Y(臂沿 -Y 延伸)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17387,7 +17387,7 @@
     },
     "geom_size_y": {
      "dim": "m",
-     "value": 0.18,
+     "value": 0.18000000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17403,7 +17403,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "value": "铝管 ∅25 × 180mm(节长 200 留 20mm 万向节让位)· 长轴=Y(臂沿 -Y 延伸)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17694,7 +17694,7 @@
     },
     "geom_size_y": {
      "dim": "m",
-     "value": 0.18,
+     "value": 0.18000000000000002,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -17710,7 +17710,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "铝管 ∅25 × 节长 200mm,端部留 20mm 万向节让位(arm.tube/segment_length)",
+     "value": "铝管 ∅25 × 180mm(节长 200 留 20mm 万向节让位)· 长轴=Y(臂沿 -Y 延伸)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -18131,7 +18131,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 34×43×34 · 长轴=Y(与臂同向)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -18504,7 +18504,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 34×43×34 · 长轴=Y(与臂同向)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -18877,7 +18877,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 34×43×34 · 长轴=Y(与臂同向)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -19250,7 +19250,7 @@
     },
     "geom_note": {
      "dim": null,
-     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 43×34×34(arm.joint max_bend 35°)",
+     "value": "万向节:media/stl joint-yoke 实测 43×10×18 ⇒ 包络盒 34×43×34 · 长轴=Y(与臂同向)",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -23586,6 +23586,65 @@
    }
   },
   {
+   "id": "wearer_hand",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "reference"
+   ],
+   "vars": {},
+   "attrs": {
+    "role": {
+     "dim": null,
+     "value": "reference",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "note": {
+     "dim": null,
+     "value": "人手参照体(腕+掌+5指×3节;解剖参数出处 params#/hand;资产由 tools/package/build_telehand_hand.py 生成)",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/wearer_wrist.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    }
+   },
+   "bounds": {
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "radius": 0.069504066
+   }
+  },
+  {
    "id": "plate_assist",
    "pose": {
     "position": [
@@ -24444,34 +24503,6 @@
      0.0
     ],
     "radius": 0.036979847
-   }
-  },
-  {
-   "id": "wearer_hand",
-   "pose": {
-    "position": [
-     0.0,
-     0.0,
-     0.0
-    ]
-   },
-   "attrs": {
-    "role": {
-     "dim": null,
-     "value": "reference",
-     "source": {
-      "id": "task-56",
-      "version": "1.0"
-     }
-    },
-    "note": {
-     "dim": null,
-     "value": "人手参照体(腕+掌+5指×3节;解剖参数出处 params#/hand)",
-     "source": {
-      "id": "task-56",
-      "version": "1.0"
-     }
-    }
    }
   }
  ],

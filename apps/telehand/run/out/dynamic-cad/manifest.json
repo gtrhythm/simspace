@@ -9,7 +9,8 @@
   "poses": 2,
   "preview_frames": [
    "frame_00000.png",
-   "frame_00001.png"
+   "frame_00001.png",
+   "frame_00002.png"
   ]
  },
  "motion": {
@@ -963,28 +964,25 @@
  "provenance": {
   "space": {
    "path": "apps/telehand/space/telehand.json",
-   "sha256": "sha256:237edfb29e0e21b84ec6d431b0c83b24cc2c40c7d0ffe798873fb549ebb821bf"
+   "sha256": "sha256:5462a6db867da0ccb290d27bb070348993ea1e19f7dad7961dd6a7a827bc1902"
   },
   "visual_map": {
    "path": "apps/telehand/catalog/visual-map.json",
-   "sha256": "sha256:42172343a97467d04b2473f3179c1baa63b6b6b6ade098fc516a4c878b8f8395"
+   "sha256": "sha256:27eed981ef34828610bbdb658585954497c2bc92df3099bc580caac4656aa661"
   },
   "envelope": {
-   "requested_path": "apps/telehand/run/out/A-baseline.assist_gain_ok.envelope.json",
+   "requested_path": "apps/telehand/run/out/pose-snapshots.envelope.json",
    "requested_exists": true,
-   "path": "/simspace-root/projects/simspace/apps/telehand/run/out/dynamic-cad/_work/snapshot.envelope.json",
-   "sha256": "sha256:4ac0c206012285f632f22e9a260747d66164f086a3da2de02738e4f9b517762c",
+   "path": "apps/telehand/run/out/pose-snapshots.envelope.json",
+   "sha256": "sha256:63925cc063ff00451bb4e3c0841f2d717d5f378dbe029a2462796e842f449d35",
    "regenerated_from_request": false
   },
   "envelope_used_for_poses": {
-   "path": "/simspace-root/projects/simspace/apps/telehand/run/out/dynamic-cad/_work/snapshot.envelope.json",
-   "sha256": "sha256:4ac0c206012285f632f22e9a260747d66164f086a3da2de02738e4f9b517762c"
+   "path": "apps/telehand/run/out/pose-snapshots.envelope.json",
+   "sha256": "sha256:63925cc063ff00451bb4e3c0841f2d717d5f378dbe029a2462796e842f449d35"
   },
-  "request": {
-   "path": "apps/telehand/run/out/A-baseline.assist_gain_ok.request.json",
-   "sha256": "sha256:bbf4864bf5626627b72797880c2379fa54ddbba9532a242db41cdacc7293ea2b"
-  },
-  "renderer_definition_hash": "fnv1a64:b415165d7c14577f",
+  "request": null,
+  "renderer_definition_hash": "fnv1a64:408fd2b6fed7936e",
   "renderer_seed": 0,
   "tools": [
    "kernel-rs/target/release/mesh-export",
