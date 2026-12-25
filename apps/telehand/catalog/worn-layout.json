@@ -1,0 +1,192 @@
+{
+ "arm": {
+  "dorsal_offset_mm": 12.5,
+  "segment_len_mm": 200,
+  "segments": 5,
+  "source": "【参数】arm.segments/segment_length;【文档】§3.1",
+  "tube_z_mm": 40,
+  "tube_z_source": "【设计】臂干沿前臂背侧、掌心朝下;管轴高出手背接触面 40 mm(出处:臂需避开手掌与掌板 ⇒ 待实测)"
+ },
+ "finger": {
+  "mcp_axis_z_mm": 10,
+  "order": [
+   "thumb",
+   "index",
+   "middle",
+   "ring",
+   "pinky"
+  ],
+  "palm_plate_z_mm": {
+   "bottom": 0,
+   "top": 8
+  },
+  "root_x_mm": {
+   "index": 0,
+   "middle": 22,
+   "pinky": 66,
+   "ring": 44,
+   "thumb": -36
+  },
+  "root_y_mm": {
+   "index": 78,
+   "middle": 78,
+   "pinky": 78,
+   "ring": 78,
+   "thumb": 62
+  },
+  "rope_plane_z_mm": 16,
+  "shaft_dy_mm": {
+   "index": -30,
+   "middle": -30,
+   "pinky": -30,
+   "ring": -30,
+   "thumb": -46
+  },
+  "source": "【文档】§2.1/§2.2/§2.3",
+  "width_mm": {
+   "index": 18,
+   "middle": 19,
+   "pinky": 16,
+   "ring": 18,
+   "thumb": 24
+  }
+ },
+ "frames": {
+  "CS-A": {
+   "source": "【文档】§1.1",
+   "used_for": "传动臂(5×200mm)",
+   "x": "沿管轴(近端→远端)",
+   "y": "-",
+   "z": "竖直向上"
+  },
+  "CS-M": {
+   "origin": "腕(掌板近端中线,贴手背平面 Z=0)",
+   "source": "【文档】§1.1/§1.2",
+   "used_for": "穿戴端(主手:手套/输出轴/编码器/掌板)",
+   "x": "横向(拇→小指)",
+   "y": "指向指尖(远端)",
+   "z": "背向手背(背侧)"
+  },
+  "CS-R": {
+   "source": "【文档】§1.1/§6.1",
+   "used_for": "远端手(电机盒/指节/指垫)",
+   "x": "横向(拇→小指)",
+   "y": "指向指尖",
+   "z": "背侧"
+  }
+ },
+ "note": "★ TeleHand 穿戴态布局声明(2026-12-25)。把 docs/layout-and-fixture.md 的三坐标系施工稿落成**机器可执行的解剖锚点**。每个数字带口径:【参数】=catalog/params.json;【推导】=由参数按算式导出;【设计】=本文件的设计取值(出处已注,待实测);【文档】=apps/telehand/docs/layout-and-fixture.md 章节。",
+ "remote": {
+  "finger_len_mm": {
+   "index": 75,
+   "middle": 85,
+   "pinky": 65,
+   "ring": 80,
+   "thumb": 60
+  },
+  "origin_note": "【设计】远端手(另一只手的等效表示)置于主手尺侧、与之同向同高 ⇒ 仅作**同框展示位**,非物理约束 ⇒ 已登记",
+  "origin_world_mm": [
+   0,
+   -980,
+   0
+  ],
+  "origin_world_note": "★ 远端手落在**臂末端**(臂 5×200=1000mm ⇒ 臂口 Y=-990)⇒ 掌板背缘贴臂口 ⇒ 索路:主端绳鼓(Y=48)→臂上导向轮×5→远端掌板背面 5 个 ∅8 卷筒(文档 §3.2)。(旧值 [-190,0,0] 把远端手摆在主手旁边 ⇒ 1 m 臂失去意义,已纠正)",
+  "palm_z_mm": {
+   "bottom": 0,
+   "top": 10
+  },
+  "root_x_mm": {
+   "index": 0,
+   "middle": 22,
+   "pinky": 66,
+   "ring": 44,
+   "thumb": -22
+  },
+  "root_y_mm": {
+   "index": 40,
+   "middle": 40,
+   "pinky": 40,
+   "ring": 40,
+   "thumb": 30
+  },
+  "source": "【文档】§6.1/§6.2;【参数】remote.finger_len"
+ },
+ "schema": "simspace-worn-layout/1.0",
+ "shots": {
+  "frames": {
+   "detail_grip": {
+    "margin": 0.88,
+    "note": "★ 穿戴端(主手)手指机构特写:指套+导向滑轮+绳鼓+编码器+腱鞘头 ⇒「手指怎么动」看得清的机位",
+    "parts": [
+     "glove_shell_*",
+     "glove_pulley_*",
+     "shaft_drum_*",
+     "encoder_*",
+     "tendon_sheath_*",
+     "wearer_index_*",
+     "wearer_middle_*",
+     "wearer_ring_*",
+     "wearer_pinky_*"
+    ]
+   },
+   "front": {
+    "margin": 0.88,
+    "note": "★ 穿戴端**背侧俯视**(产品设计意义上的正视图):掌板+背板+5 指套+滑轮+绳鼓+腕托 全部平铺可见",
+    "parts": [
+     "wearer_*",
+     "glove_shell_*",
+     "glove_pulley_*",
+     "shaft_drum_*",
+     "encoder_*",
+     "made-master-palm-plate",
+     "made-master-backplate",
+     "made-wrist-bracket",
+     "camera_wrist_body"
+    ]
+   },
+   "hero": {
+    "margin": 0.88,
+    "note": "★ **主角机位**(环绕基准):穿戴端总成,拇指侧斜上方 ⇒「产品戴在手上」的第一眼",
+    "parts": [
+     "wearer_*",
+     "glove_shell_*",
+     "glove_pulley_*",
+     "shaft_drum_*",
+     "encoder_*",
+     "made-master-palm-plate",
+     "made-master-backplate",
+     "made-wrist-bracket",
+     "camera_wrist_body"
+    ]
+   },
+   "iso": {
+    "margin": 0.88,
+    "note": "★ 穿戴端总成,小指侧斜上方(与 hero 互为对侧 ⇒ 换机位=换一次观测)",
+    "parts": [
+     "wearer_*",
+     "glove_shell_*",
+     "glove_pulley_*",
+     "shaft_drum_*",
+     "encoder_*",
+     "made-master-palm-plate",
+     "made-master-backplate",
+     "made-wrist-bracket",
+     "camera_wrist_body"
+    ]
+   },
+   "system": {
+    "margin": 0.92,
+    "note": "★ **整机系统视图**:传动臂 + 穿戴端 + 远端手 ⇒ 设备全貌(长臂 ⇒ 主体在画面里必然小 ⇒ 这是事实,不是缺陷)",
+    "parts": [
+     "*"
+    ]
+   }
+  },
+  "note": "★ 机位标定声明(2026-12-25 穿戴态 v2):每个机位声明「要框住哪些件」⇒ tools/package/calibrate_shots.py 据此算瞄点(框选件世界包围盒中心)与距离(fit-to-frame:由相机内参与包围盒八角点解出 ⇒ 主体恰好装下画面)⇒ ⇒ **画面占用率最大 ⇒ 信息量最大**。机位**方向**的真源在 catalog/shots.json 的 camera.direction(观测声明);本文件只声明**框选范围**。⇒ 起因:渲染器 subject_center 取各件中心平均值(export_pose.rs:370)⇒ 穿戴态下瞄点会偏 ⇒ 机器又小又偏。",
+  "resolution_px": [
+   960,
+   720
+  ]
+ },
+ "source_doc": "apps/telehand/docs/layout-and-fixture.md"
+}

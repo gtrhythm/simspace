@@ -502,6 +502,9 @@ def main():
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-render", action="store_true")
+    ap.add_argument("--include-reference", action="store_true",
+                    help="★ 连 role=reference 的**参照体**(人手 wearer_*)一起导 ⇒ "
+                         "默认**不导**(参照体不是产品件 ⇒ 不进下单包/BOM)")
     args = ap.parse_args()
 
     objs_path = os.path.join(ROOT, "apps", args.app, "catalog", "objects.json")
@@ -510,6 +513,11 @@ def main():
         return 1
     data = json.load(open(objs_path, encoding="utf-8"))
     objs = data.get("objects") or []
+    if not args.include_reference:
+        n0 = len(objs)
+        objs = [o for o in objs if o.get("role") != "reference"]
+        if n0 != len(objs):
+            print("  · 排除 %d 件 role=reference 的参照体(不是产品件)" % (n0 - len(objs)))
     if args.object:
         sel = [o for o in objs if o["object_id"] == args.object]
         if not sel:

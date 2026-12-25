@@ -240,10 +240,14 @@ def main():
         stills.append(png)
         print("  ✓ 机位 %-12s ⇒ %s (%dx%d)" % (name, os.path.relpath(png, ROOT), w, h))
         # ★ 同机位、**半径拉远**的「整机入画」版本(机位表原偏移常切边)
+        #   ★ 2026-12-25 修正两处:① 远景版用**该机位自己**(此前所有 _wide 都是 hero 的副本)
+        #     ② 拉远是**绕瞄点(target)**放大,不是绕主体质心 ⇒ 瞄点不会跑偏
         far_shots = {"format": shots.get("format", "simspace-shots/1.0"),
                      "note": "远景机位(半径 ×%.2f)" % args.radius, "shots": {}}
-        fs = json.loads(json.dumps(base))
-        fs["camera"]["eye_offset"] = [c * args.radius for c in (fs["camera"].get("eye_offset") or eye0)]
+        fs = json.loads(json.dumps(shot))
+        tgt = fs["camera"].get("target_offset") or [0.0, 0.0, 0.0]
+        e0 = fs["camera"].get("eye_offset") or eye0
+        fs["camera"]["eye_offset"] = [tgt[i] + (e0[i] - tgt[i]) * args.radius for i in range(3)]
         fs["note"] = "%s(远景 ×%.2f)" % (name, args.radius)
         far_shots["shots"][name] = fs
         fj = os.path.join(out_dir, "shots-far.json")
@@ -266,10 +270,15 @@ def main():
                    "shots": {}}
     up = (base.get("camera") or {}).get("up") or [0, 0, 1]
     eye0 = (base.get("camera") or {}).get("eye_offset") or [3.3, -3.0, 1.55]
+    # ★ 2026-12-25 修正:环绕**绕瞄点(target)**转,而不是绕「主体质心」
+    #   ⇒ 主体在画面里**不会转着圈跑出画面**(穿戴态下主体质心离手 300+ mm ⇒ 旧算法会把机位甩飞)
+    tgt0 = (base.get("camera") or {}).get("target_offset") or [0.0, 0.0, 0.0]
+    rel0 = [eye0[i] - tgt0[i] for i in range(3)]
     for i in range(total):
         deg = 360.0 * i / total
         shot = json.loads(json.dumps(base))
-        shot["camera"]["eye_offset"] = [c * args.radius for c in rotate_offset(eye0, up, deg)]
+        rot = rotate_offset(rel0, up, deg)
+        shot["camera"]["eye_offset"] = [tgt0[k] + rot[k] * args.radius for k in range(3)]
         shot["note"] = "环绕机位 %d°(派生自 %s)" % (round(deg, 1), args.base_shot)
         orbit_shots["shots"]["orbit_%03d" % i] = shot
     orbit_json = os.path.join(out_dir, "shots-orbit.json")

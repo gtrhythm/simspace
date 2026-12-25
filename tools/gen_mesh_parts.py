@@ -676,6 +676,9 @@ def fan_geometry(size):
 
 CYL_Z = {"op": "cylinder", "axis": "z", "diameter": {"$": "size[0]"}, "length": {"$": "size[2]"}}
 CYL_X = {"op": "cylinder", "axis": "x", "diameter": {"$": "size:min"}, "length": {"$": "size[0]"}}
+# ★ 2026-12-25 穿戴态:传动臂沿 **+Y**(穿戴端在 Y≈0、臂向 −Y 延伸)⇒ 臂管/万向节/腱鞘套管的
+#   长轴必须沿 Y ⇒ 声明轴改 y、长度取 size[1]、直径取 size:min。
+CYL_Y = {"op": "cylinder", "axis": "y", "diameter": {"$": "size:min"}, "length": {"$": "size[1]"}}
 
 
 def _R(i):
@@ -760,13 +763,13 @@ DECLS = {
         "remote_spool_middle": CYL_Z, "remote_spool_ring": CYL_Z,
         "remote_spool_pinky": CYL_Z,
         "assist_spring_coil": CYL_Z,
-        "tendon_sheath_thumb": CYL_Z, "tendon_sheath_index": CYL_Z,
-        "tendon_sheath_middle": CYL_Z, "tendon_sheath_ring": CYL_Z,
-        "tendon_sheath_pinky": CYL_Z,
-        "arm_tube_1": CYL_X, "arm_tube_2": CYL_X, "arm_tube_3": CYL_X,
-        "arm_tube_4": CYL_X, "arm_tube_5": CYL_X,
-        "arm_joint_1": CYL_X, "arm_joint_2": CYL_X, "arm_joint_3": CYL_X,
-        "arm_joint_4": CYL_X,
+        "tendon_sheath_thumb": CYL_Y, "tendon_sheath_index": CYL_Y,
+        "tendon_sheath_middle": CYL_Y, "tendon_sheath_ring": CYL_Y,
+        "tendon_sheath_pinky": CYL_Y,
+        "arm_tube_1": CYL_Y, "arm_tube_2": CYL_Y, "arm_tube_3": CYL_Y,
+        "arm_tube_4": CYL_Y, "arm_tube_5": CYL_Y,
+        "arm_joint_1": CYL_Y, "arm_joint_2": CYL_Y, "arm_joint_3": CYL_Y,
+        "arm_joint_4": CYL_Y,
         # ★ 2026-12-09 补进空间的 7 件自制件(真源 = catalog/parts-made.json 的 file):
         #   DXF 板件 ⇒ 外廓闭合环 + catalog 板厚(真几何);STL 掌板 ⇒ 顶点包围盒(包络盒代表)。
         "made-assist-plate": {"op": "made_source", "app": "telehand",
@@ -1428,6 +1431,9 @@ def main() -> int:
     parser.add_argument("--segments", type=int, default=4, help="每个面的网格分段")
     parser.add_argument("--cylinder-segments", type=int, default=64, help="圆柱分段")
     parser.add_argument("--created", default="2026-11-21", help="出处里的创建日期")
+    parser.add_argument("--only", default="",
+                        help="★ 只重生成这些 part_id(逗号分隔)⇒ 避免碰其它资产的字节"
+                             "(例如人手参照体由 tools/package/build_telehand_hand.py 自己生成)")
     args = parser.parse_args()
 
     app_root = args.app
@@ -1452,6 +1458,8 @@ def main() -> int:
     count = 0
     for part in visual.get("parts", []):
         part_id = part["part_id"]
+        if args.only and part_id not in args.only.split(","):
+            continue
         # ★ **由 glTF 导入的件不由程序化生成**(否则会被覆盖)。
         #   来源文件在 `assets/src/<part_id>.glb` ⇒ 导入命令见 tools/import_gltf.py。
         source_glb = os.path.join(app_root, "assets", "src", f"{part_id}.glb")

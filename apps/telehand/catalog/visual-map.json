@@ -466,6 +466,11 @@
    "member_id": "camera",
    "note": "观测口径成员(SP-43):renderkit read_camera 按 id=camera 读渲染向内参;本体由 own 件覆盖(catalog/params.json#/remote/camera/wrist 的 OpenMV H7 族,像元/焦距为工程估算)",
    "own_part": true
+  },
+  {
+   "member_id": "wearer_hand",
+   "note": "人手参照体(穿戴对象;17 件解剖锚点 · task-56)",
+   "own_part": false
   }
  ],
  "note": "telehand 成员↔装配件映射(F_render;task-7 P2-tele)。装配件几何是**视觉层对象**:装配件尺寸一律 null ⇒ 继承成员 geom_size_x/y/z(几何真源在 apps/telehand/tools/build_space.py,数值逐条溯源 catalog/params.json 与 parts-*.json);parts[].note 逐条写数值来历;偏移(offset)是视觉层布局声明,不反作用于物理(visual-binding-spec §2.3)。空间成员位姿全为原点 ⇒ 布局把主端(穿戴,y≈0)/臂(y=0.15)/助力(y=0.32)/远端(y≈0.6–0.8)分区摆开,分区本身不是装配事实。",
@@ -481,9 +486,9 @@
    "member_id": "hand_finger_thumb",
    "note": "指套外廓盒:三指节链长 catalog/params.json#/hand/phalange_len(40+25+20=85mm),截面为壳体近似;映射来源 catalog/parts-made.json M 族指套件",
    "offset": [
-    -0.24,
-    0,
-    0
+    -0.036,
+    0.1045,
+    -0.003599999999999999
    ],
    "part_id": "glove_shell_thumb",
    "role": "structure",
@@ -492,7 +497,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.1 指套长=三节链长;指轴高=MCP轴 Z10"
   },
   {
    "anchor": "center",
@@ -505,9 +511,9 @@
    "member_id": "glove_link_thumb",
    "note": "指令鼓座:catalog/params.json#/hand/shaft/command_drum_radius(7mm ⇒ ∅14 盒近似 20mm)",
    "offset": [
-    -0.195,
-    0,
-    0.01
+    -0.036,
+    0.072,
+    0.016
    ],
    "part_id": "glove_pulley_thumb",
    "role": "motion",
@@ -516,7 +522,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指套基部内的导向滑轮(∅20×8)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -529,9 +536,9 @@
    "member_id": "master_shaft_thumb",
    "note": "绳鼓:catalog/params.json#/hand/shaft/shaft_drum_radius_by_finger(最大 16.67mm ⇒ ∅33 盒近似 34mm),厚 12mm",
    "offset": [
-    -0.24,
-    -0.06,
-    0.02
+    -0.036,
+    0.016,
+    0.016
    ],
    "part_id": "shaft_drum_thumb",
    "role": "motion",
@@ -548,7 +555,8 @@
     "nominal_mm": 34.0,
     "source": "ISO 286-2 ∅34 H7(孔);配合声明 catalog/fits.json#master_shaft_drum_on_shaft",
     "upper_mm": 0.025
-   }
+   },
+   "worn_note": "【文档】§2.2 输出轴 X=指根X · Y=指根Y-46 · Z=16"
   },
   {
    "anchor": "center",
@@ -561,9 +569,9 @@
    "member_id": "encoder_thumb",
    "note": "AS5600 磁编码器模块:catalog/parts-motors.json#/items[id=encoder-as5600](模块 18×22mm 量级,盒近似)",
    "offset": [
-    -0.24,
-    -0.105,
-    0.005
+    -0.036,
+    -0.0157,
+    0.015
    ],
    "part_id": "encoder_thumb",
    "role": "sensing",
@@ -572,7 +580,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 轴塔半宽 22.7 ⇒ 编码器贴塔背面"
   },
   {
    "anchor": "center",
@@ -585,9 +594,9 @@
    "member_id": "cable_thumb",
    "note": "Bowden 套管(只画):内索 ∅3 是物理件(catalog/params.json#/arm/cable/outer_diameter),套管本身不进物理 ⇒ role=decorative;竖直示意索路",
    "offset": [
-    -0.24,
-    0.055,
-    0.175
+    -0.036,
+    -0.46,
+    0.016
    ],
    "part_id": "tendon_sheath_thumb",
    "role": "decorative",
@@ -596,7 +605,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.2 索路:主端绳鼓(Y=48)→臂导向轮×5→远端卷筒(Y=-968)⇒ 长 1016"
   },
   {
    "anchor": "base",
@@ -609,9 +619,9 @@
    "member_id": "hand_finger_index",
    "note": "指套外廓盒:三指节链长 catalog/params.json#/hand/phalange_len(40+25+20=85mm),截面为壳体近似;映射来源 catalog/parts-made.json M 族指套件",
    "offset": [
-    -0.16999999999999998,
-    0,
-    0
+    0.0,
+    0.1205,
+    -0.0005999999999999998
    ],
    "part_id": "glove_shell_index",
    "role": "structure",
@@ -620,7 +630,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.1 指套长=三节链长;指轴高=MCP轴 Z10"
   },
   {
    "anchor": "center",
@@ -633,9 +644,9 @@
    "member_id": "glove_link_index",
    "note": "指令鼓座:catalog/params.json#/hand/shaft/command_drum_radius(7mm ⇒ ∅14 盒近似 20mm)",
    "offset": [
-    -0.12499999999999999,
-    0,
-    0.01
+    0.0,
+    0.088,
+    0.016
    ],
    "part_id": "glove_pulley_index",
    "role": "motion",
@@ -644,7 +655,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指套基部内的导向滑轮(∅20×8)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -657,9 +669,9 @@
    "member_id": "master_shaft_index",
    "note": "绳鼓:catalog/params.json#/hand/shaft/shaft_drum_radius_by_finger(最大 16.67mm ⇒ ∅33 盒近似 34mm),厚 12mm",
    "offset": [
-    -0.16999999999999998,
-    -0.06,
-    0.02
+    0.0,
+    0.048,
+    0.016
    ],
    "part_id": "shaft_drum_index",
    "role": "motion",
@@ -668,7 +680,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 输出轴 X=指根X · Y=指根Y-30 · Z=16"
   },
   {
    "anchor": "center",
@@ -681,9 +694,9 @@
    "member_id": "encoder_index",
    "note": "AS5600 磁编码器模块:catalog/parts-motors.json#/items[id=encoder-as5600](模块 18×22mm 量级,盒近似)",
    "offset": [
-    -0.16999999999999998,
-    -0.105,
-    0.005
+    0.0,
+    0.016300000000000002,
+    0.015
    ],
    "part_id": "encoder_index",
    "role": "sensing",
@@ -692,7 +705,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 轴塔半宽 22.7 ⇒ 编码器贴塔背面"
   },
   {
    "anchor": "center",
@@ -705,9 +719,9 @@
    "member_id": "cable_index",
    "note": "Bowden 套管(只画):内索 ∅3 是物理件(catalog/params.json#/arm/cable/outer_diameter),套管本身不进物理 ⇒ role=decorative;竖直示意索路",
    "offset": [
-    -0.16999999999999998,
-    0.055,
-    0.175
+    0.0,
+    -0.46,
+    0.016
    ],
    "part_id": "tendon_sheath_index",
    "role": "decorative",
@@ -716,7 +730,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.2 索路:主端绳鼓(Y=48)→臂导向轮×5→远端卷筒(Y=-968)⇒ 长 1016"
   },
   {
    "anchor": "base",
@@ -729,9 +744,9 @@
    "member_id": "hand_finger_middle",
    "note": "指套外廓盒:三指节链长 catalog/params.json#/hand/phalange_len(40+25+20=85mm),截面为壳体近似;映射来源 catalog/parts-made.json M 族指套件",
    "offset": [
-    -0.09999999999999998,
-    0,
-    0
+    0.022,
+    0.1205,
+    -0.0011000000000000003
    ],
    "part_id": "glove_shell_middle",
    "role": "structure",
@@ -740,7 +755,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.1 指套长=三节链长;指轴高=MCP轴 Z10"
   },
   {
    "anchor": "center",
@@ -753,9 +769,9 @@
    "member_id": "glove_link_middle",
    "note": "指令鼓座:catalog/params.json#/hand/shaft/command_drum_radius(7mm ⇒ ∅14 盒近似 20mm)",
    "offset": [
-    -0.05499999999999998,
-    0,
-    0.01
+    0.022,
+    0.088,
+    0.016
    ],
    "part_id": "glove_pulley_middle",
    "role": "motion",
@@ -764,7 +780,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指套基部内的导向滑轮(∅20×8)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -777,9 +794,9 @@
    "member_id": "master_shaft_middle",
    "note": "绳鼓:catalog/params.json#/hand/shaft/shaft_drum_radius_by_finger(最大 16.67mm ⇒ ∅33 盒近似 34mm),厚 12mm",
    "offset": [
-    -0.09999999999999998,
-    -0.06,
-    0.02
+    0.022,
+    0.048,
+    0.016
    ],
    "part_id": "shaft_drum_middle",
    "role": "motion",
@@ -788,7 +805,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 输出轴 X=指根X · Y=指根Y-30 · Z=16"
   },
   {
    "anchor": "center",
@@ -801,9 +819,9 @@
    "member_id": "encoder_middle",
    "note": "AS5600 磁编码器模块:catalog/parts-motors.json#/items[id=encoder-as5600](模块 18×22mm 量级,盒近似)",
    "offset": [
-    -0.09999999999999998,
-    -0.105,
-    0.005
+    0.022,
+    0.016300000000000002,
+    0.015
    ],
    "part_id": "encoder_middle",
    "role": "sensing",
@@ -812,7 +830,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 轴塔半宽 22.7 ⇒ 编码器贴塔背面"
   },
   {
    "anchor": "center",
@@ -825,9 +844,9 @@
    "member_id": "cable_middle",
    "note": "Bowden 套管(只画):内索 ∅3 是物理件(catalog/params.json#/arm/cable/outer_diameter),套管本身不进物理 ⇒ role=decorative;竖直示意索路",
    "offset": [
-    -0.09999999999999998,
-    0.055,
-    0.175
+    0.022,
+    -0.46,
+    0.016
    ],
    "part_id": "tendon_sheath_middle",
    "role": "decorative",
@@ -836,7 +855,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.2 索路:主端绳鼓(Y=48)→臂导向轮×5→远端卷筒(Y=-968)⇒ 长 1016"
   },
   {
    "anchor": "base",
@@ -849,9 +869,9 @@
    "member_id": "hand_finger_ring",
    "note": "指套外廓盒:三指节链长 catalog/params.json#/hand/phalange_len(40+25+20=85mm),截面为壳体近似;映射来源 catalog/parts-made.json M 族指套件",
    "offset": [
-    -0.02999999999999997,
-    0,
-    0
+    0.044,
+    0.1205,
+    -0.0005999999999999998
    ],
    "part_id": "glove_shell_ring",
    "role": "structure",
@@ -860,7 +880,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.1 指套长=三节链长;指轴高=MCP轴 Z10"
   },
   {
    "anchor": "center",
@@ -873,9 +894,9 @@
    "member_id": "glove_link_ring",
    "note": "指令鼓座:catalog/params.json#/hand/shaft/command_drum_radius(7mm ⇒ ∅14 盒近似 20mm)",
    "offset": [
-    0.015000000000000027,
-    0,
-    0.01
+    0.044,
+    0.088,
+    0.016
    ],
    "part_id": "glove_pulley_ring",
    "role": "motion",
@@ -884,7 +905,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指套基部内的导向滑轮(∅20×8)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -897,9 +919,9 @@
    "member_id": "master_shaft_ring",
    "note": "绳鼓:catalog/params.json#/hand/shaft/shaft_drum_radius_by_finger(最大 16.67mm ⇒ ∅33 盒近似 34mm),厚 12mm",
    "offset": [
-    -0.02999999999999997,
-    -0.06,
-    0.02
+    0.044,
+    0.048,
+    0.016
    ],
    "part_id": "shaft_drum_ring",
    "role": "motion",
@@ -908,7 +930,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 输出轴 X=指根X · Y=指根Y-30 · Z=16"
   },
   {
    "anchor": "center",
@@ -921,9 +944,9 @@
    "member_id": "encoder_ring",
    "note": "AS5600 磁编码器模块:catalog/parts-motors.json#/items[id=encoder-as5600](模块 18×22mm 量级,盒近似)",
    "offset": [
-    -0.02999999999999997,
-    -0.105,
-    0.005
+    0.044,
+    0.016300000000000002,
+    0.015
    ],
    "part_id": "encoder_ring",
    "role": "sensing",
@@ -932,7 +955,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 轴塔半宽 22.7 ⇒ 编码器贴塔背面"
   },
   {
    "anchor": "center",
@@ -945,9 +969,9 @@
    "member_id": "cable_ring",
    "note": "Bowden 套管(只画):内索 ∅3 是物理件(catalog/params.json#/arm/cable/outer_diameter),套管本身不进物理 ⇒ role=decorative;竖直示意索路",
    "offset": [
-    -0.02999999999999997,
-    0.055,
-    0.175
+    0.044,
+    -0.46,
+    0.016
    ],
    "part_id": "tendon_sheath_ring",
    "role": "decorative",
@@ -956,7 +980,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.2 索路:主端绳鼓(Y=48)→臂导向轮×5→远端卷筒(Y=-968)⇒ 长 1016"
   },
   {
    "anchor": "base",
@@ -969,9 +994,9 @@
    "member_id": "hand_finger_pinky",
    "note": "指套外廓盒:三指节链长 catalog/params.json#/hand/phalange_len(40+25+20=85mm),截面为壳体近似;映射来源 catalog/parts-made.json M 族指套件",
    "offset": [
-    0.040000000000000036,
-    0,
-    0
+    0.066,
+    0.1205,
+    0.00040000000000000105
    ],
    "part_id": "glove_shell_pinky",
    "role": "structure",
@@ -980,7 +1005,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.1 指套长=三节链长;指轴高=MCP轴 Z10"
   },
   {
    "anchor": "center",
@@ -993,9 +1019,9 @@
    "member_id": "glove_link_pinky",
    "note": "指令鼓座:catalog/params.json#/hand/shaft/command_drum_radius(7mm ⇒ ∅14 盒近似 20mm)",
    "offset": [
-    0.08500000000000003,
-    0,
-    0.01
+    0.066,
+    0.088,
+    0.016
    ],
    "part_id": "glove_pulley_pinky",
    "role": "motion",
@@ -1004,7 +1030,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指套基部内的导向滑轮(∅20×8)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1017,9 +1044,9 @@
    "member_id": "master_shaft_pinky",
    "note": "绳鼓:catalog/params.json#/hand/shaft/shaft_drum_radius_by_finger(最大 16.67mm ⇒ ∅33 盒近似 34mm),厚 12mm",
    "offset": [
-    0.040000000000000036,
-    -0.06,
-    0.02
+    0.066,
+    0.048,
+    0.016
    ],
    "part_id": "shaft_drum_pinky",
    "role": "motion",
@@ -1028,7 +1055,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 输出轴 X=指根X · Y=指根Y-30 · Z=16"
   },
   {
    "anchor": "center",
@@ -1041,9 +1069,9 @@
    "member_id": "encoder_pinky",
    "note": "AS5600 磁编码器模块:catalog/parts-motors.json#/items[id=encoder-as5600](模块 18×22mm 量级,盒近似)",
    "offset": [
-    0.040000000000000036,
-    -0.105,
-    0.005
+    0.066,
+    0.016300000000000002,
+    0.015
    ],
    "part_id": "encoder_pinky",
    "role": "sensing",
@@ -1052,7 +1080,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§2.2 轴塔半宽 22.7 ⇒ 编码器贴塔背面"
   },
   {
    "anchor": "center",
@@ -1065,9 +1094,9 @@
    "member_id": "cable_pinky",
    "note": "Bowden 套管(只画):内索 ∅3 是物理件(catalog/params.json#/arm/cable/outer_diameter),套管本身不进物理 ⇒ role=decorative;竖直示意索路",
    "offset": [
-    0.040000000000000036,
-    0.055,
-    0.175
+    0.066,
+    -0.46,
+    0.016
    ],
    "part_id": "tendon_sheath_pinky",
    "role": "decorative",
@@ -1076,7 +1105,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.2 索路:主端绳鼓(Y=48)→臂导向轮×5→远端卷筒(Y=-968)⇒ 长 1016"
   },
   {
    "anchor": "center",
@@ -1089,9 +1119,9 @@
    "member_id": "arm_seg_1",
    "note": "铝管:catalog/params.json#/arm/tube/outer_diameter(∅25mm),节长 #/arm/segment_length(200mm),端部留 20mm 万向节让位",
    "offset": [
-    0.1,
-    0.15,
-    0.1
+    0.0,
+    -0.1,
+    0.04
    ],
    "part_id": "arm_tube_1",
    "role": "structure",
@@ -1100,7 +1130,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【参数】arm.segment_length=200 ⇒ 第1节中心"
   },
   {
    "anchor": "center",
@@ -1113,9 +1144,9 @@
    "member_id": "arm_seg_2",
    "note": "铝管:catalog/params.json#/arm/tube/outer_diameter(∅25mm),节长 #/arm/segment_length(200mm),端部留 20mm 万向节让位",
    "offset": [
-    0.30000000000000004,
-    0.15,
-    0.1
+    0.0,
+    -0.3,
+    0.04
    ],
    "part_id": "arm_tube_2",
    "role": "structure",
@@ -1124,7 +1155,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【参数】arm.segment_length=200 ⇒ 第2节中心"
   },
   {
    "anchor": "center",
@@ -1137,9 +1169,9 @@
    "member_id": "arm_seg_3",
    "note": "铝管:catalog/params.json#/arm/tube/outer_diameter(∅25mm),节长 #/arm/segment_length(200mm),端部留 20mm 万向节让位",
    "offset": [
-    0.5,
-    0.15,
-    0.1
+    0.0,
+    -0.5,
+    0.04
    ],
    "part_id": "arm_tube_3",
    "role": "structure",
@@ -1148,7 +1180,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【参数】arm.segment_length=200 ⇒ 第3节中心"
   },
   {
    "anchor": "center",
@@ -1161,9 +1194,9 @@
    "member_id": "arm_seg_4",
    "note": "铝管:catalog/params.json#/arm/tube/outer_diameter(∅25mm),节长 #/arm/segment_length(200mm),端部留 20mm 万向节让位",
    "offset": [
-    0.7000000000000001,
-    0.15,
-    0.1
+    0.0,
+    -0.7,
+    0.04
    ],
    "part_id": "arm_tube_4",
    "role": "structure",
@@ -1172,7 +1205,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【参数】arm.segment_length=200 ⇒ 第4节中心"
   },
   {
    "anchor": "center",
@@ -1185,9 +1219,9 @@
    "member_id": "arm_seg_5",
    "note": "铝管:catalog/params.json#/arm/tube/outer_diameter(∅25mm),节长 #/arm/segment_length(200mm),端部留 20mm 万向节让位",
    "offset": [
-    0.9,
-    0.15,
-    0.1
+    0.0,
+    -0.9,
+    0.04
    ],
    "part_id": "arm_tube_5",
    "role": "structure",
@@ -1196,7 +1230,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【参数】arm.segment_length=200 ⇒ 第5节中心"
   },
   {
    "anchor": "center",
@@ -1209,9 +1244,9 @@
    "member_id": "arm_joint_1",
    "note": "万向节:catalog/params.json#/arm/joint(max_bend_deg=35),盒近似 34mm",
    "offset": [
-    0.2,
-    0.15,
-    0.1
+    0.0,
+    -0.2,
+    0.04
    ],
    "part_id": "arm_joint_1",
    "role": "motion",
@@ -1220,7 +1255,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.1 Hooke 万向节 ×4,位于节间节点"
   },
   {
    "anchor": "center",
@@ -1233,9 +1269,9 @@
    "member_id": "arm_joint_2",
    "note": "万向节:catalog/params.json#/arm/joint(max_bend_deg=35),盒近似 34mm",
    "offset": [
-    0.4,
-    0.15,
-    0.1
+    0.0,
+    -0.4,
+    0.04
    ],
    "part_id": "arm_joint_2",
    "role": "motion",
@@ -1244,7 +1280,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.1 Hooke 万向节 ×4,位于节间节点"
   },
   {
    "anchor": "center",
@@ -1257,9 +1294,9 @@
    "member_id": "arm_joint_3",
    "note": "万向节:catalog/params.json#/arm/joint(max_bend_deg=35),盒近似 34mm",
    "offset": [
-    0.6000000000000001,
-    0.15,
-    0.1
+    0.0,
+    -0.6,
+    0.04
    ],
    "part_id": "arm_joint_3",
    "role": "motion",
@@ -1268,7 +1305,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.1 Hooke 万向节 ×4,位于节间节点"
   },
   {
    "anchor": "center",
@@ -1281,9 +1319,9 @@
    "member_id": "arm_joint_4",
    "note": "万向节:catalog/params.json#/arm/joint(max_bend_deg=35),盒近似 34mm",
    "offset": [
-    0.8,
-    0.15,
-    0.1
+    0.0,
+    -0.8,
+    0.04
    ],
    "part_id": "arm_joint_4",
    "role": "motion",
@@ -1292,7 +1330,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.1 Hooke 万向节 ×4,位于节间节点"
   },
   {
    "anchor": "center",
@@ -1305,9 +1344,9 @@
    "member_id": "arm_guide_1",
    "note": "导向轮座:catalog/parts-made.json guide-pulley-bracket;轮 ∅20(catalog/params.json#/arm/guide_pulley/diameter)",
    "offset": [
-    0.1,
-    0.15,
-    0.125
+    0.0,
+    -0.19,
+    0.016
    ],
    "part_id": "arm_guide_1",
    "role": "motion",
@@ -1316,7 +1355,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 组导向滑轮支架(∅20 滑轮)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1329,9 +1369,9 @@
    "member_id": "arm_tensioner_1",
    "note": "张紧座:catalog/parts-made.json arm-tensioner-seat;k=50N/m preload=2N(catalog/params.json#/arm/tensioner)",
    "offset": [
-    0.1,
-    0.185,
-    0.1
+    0.0,
+    -0.19,
+    0.016
    ],
    "part_id": "arm_tensioner_1",
    "role": "motion",
@@ -1340,7 +1380,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 个张紧轮座(弹簧 k=50 N/m)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1353,9 +1394,9 @@
    "member_id": "arm_guide_2",
    "note": "导向轮座:catalog/parts-made.json guide-pulley-bracket;轮 ∅20(catalog/params.json#/arm/guide_pulley/diameter)",
    "offset": [
-    0.30000000000000004,
-    0.15,
-    0.125
+    0.0,
+    -0.39,
+    0.016
    ],
    "part_id": "arm_guide_2",
    "role": "motion",
@@ -1364,7 +1405,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 组导向滑轮支架(∅20 滑轮)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1377,9 +1419,9 @@
    "member_id": "arm_tensioner_2",
    "note": "张紧座:catalog/parts-made.json arm-tensioner-seat;k=50N/m preload=2N(catalog/params.json#/arm/tensioner)",
    "offset": [
-    0.30000000000000004,
-    0.185,
-    0.1
+    0.0,
+    -0.39,
+    0.016
    ],
    "part_id": "arm_tensioner_2",
    "role": "motion",
@@ -1388,7 +1430,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 个张紧轮座(弹簧 k=50 N/m)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1401,9 +1444,9 @@
    "member_id": "arm_guide_3",
    "note": "导向轮座:catalog/parts-made.json guide-pulley-bracket;轮 ∅20(catalog/params.json#/arm/guide_pulley/diameter)",
    "offset": [
-    0.5,
-    0.15,
-    0.125
+    0.0,
+    -0.59,
+    0.016
    ],
    "part_id": "arm_guide_3",
    "role": "motion",
@@ -1412,7 +1455,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 组导向滑轮支架(∅20 滑轮)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1425,9 +1469,9 @@
    "member_id": "arm_tensioner_3",
    "note": "张紧座:catalog/parts-made.json arm-tensioner-seat;k=50N/m preload=2N(catalog/params.json#/arm/tensioner)",
    "offset": [
-    0.5,
-    0.185,
-    0.1
+    0.0,
+    -0.59,
+    0.016
    ],
    "part_id": "arm_tensioner_3",
    "role": "motion",
@@ -1436,7 +1480,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 个张紧轮座(弹簧 k=50 N/m)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1449,9 +1494,9 @@
    "member_id": "arm_guide_4",
    "note": "导向轮座:catalog/parts-made.json guide-pulley-bracket;轮 ∅20(catalog/params.json#/arm/guide_pulley/diameter)",
    "offset": [
-    0.7000000000000001,
-    0.15,
-    0.125
+    0.0,
+    -0.79,
+    0.016
    ],
    "part_id": "arm_guide_4",
    "role": "motion",
@@ -1460,7 +1505,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 组导向滑轮支架(∅20 滑轮)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1473,9 +1519,9 @@
    "member_id": "arm_tensioner_4",
    "note": "张紧座:catalog/parts-made.json arm-tensioner-seat;k=50N/m preload=2N(catalog/params.json#/arm/tensioner)",
    "offset": [
-    0.7000000000000001,
-    0.185,
-    0.1
+    0.0,
+    -0.79,
+    0.016
    ],
    "part_id": "arm_tensioner_4",
    "role": "motion",
@@ -1484,7 +1530,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 个张紧轮座(弹簧 k=50 N/m)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1497,9 +1544,9 @@
    "member_id": "arm_guide_5",
    "note": "导向轮座:catalog/parts-made.json guide-pulley-bracket;轮 ∅20(catalog/params.json#/arm/guide_pulley/diameter)",
    "offset": [
-    0.9,
-    0.15,
-    0.125
+    0.0,
+    -0.99,
+    0.016
    ],
    "part_id": "arm_guide_5",
    "role": "motion",
@@ -1508,7 +1555,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 组导向滑轮支架(∅20 滑轮)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1521,9 +1569,9 @@
    "member_id": "arm_tensioner_5",
    "note": "张紧座:catalog/parts-made.json arm-tensioner-seat;k=50N/m preload=2N(catalog/params.json#/arm/tensioner)",
    "offset": [
-    0.9,
-    0.185,
-    0.1
+    0.0,
+    -0.99,
+    0.016
    ],
    "part_id": "arm_tensioner_5",
    "role": "motion",
@@ -1532,7 +1580,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§3.3 每节末端 1 个张紧轮座(弹簧 k=50 N/m)· 轮轴高=绳平面 Z16"
   },
   {
    "anchor": "center",
@@ -1545,9 +1594,9 @@
    "member_id": "clutch",
    "note": "单向棘轮离合:catalog/parts-made.json clutch-housing + clutch-link-rod;鼓 ∅8(catalog/params.json#/remote/clutch/drum_radius 4mm)",
    "offset": [
-    -0.1,
-    0.32,
-    0.05
+    0.0,
+    -0.45,
+    0.0725
    ],
    "part_id": "clutch_housing",
    "role": "motion",
@@ -1556,7 +1605,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】超越离合轮壳:臂背侧"
   },
   {
    "anchor": "center",
@@ -1569,9 +1619,9 @@
    "member_id": "assist_spring",
    "note": "助力弹簧:catalog/params.json#/assist(spring_k=2000,stroke=0.04m ⇒ 长 40mm)",
    "offset": [
-    -0.04,
-    0.32,
-    0.05
+    0.0,
+    -0.15,
+    0.0725
    ],
    "part_id": "assist_spring_coil",
    "role": "motion",
@@ -1580,7 +1630,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】助力弹簧:臂背侧"
   },
   {
    "anchor": "center",
@@ -1593,9 +1644,9 @@
    "member_id": "assist_motor",
    "note": "助力电机 1:100:catalog/parts-motors.json#/items[id=gearmotor-12v-100-assist];体径按 N20 族 ∅20.4 长 38.9(catalog/params.json#/assist/motor)",
    "offset": [
-    0.02,
-    0.32,
-    0.05
+    0.0,
+    -0.3,
+    0.071
    ],
    "part_id": "assist_motor_body",
    "role": "motion",
@@ -1604,7 +1655,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】助力电机:臂背侧、装于电机板"
   },
   {
    "anchor": "center",
@@ -1617,9 +1669,9 @@
    "member_id": "remote_motor_thumb",
    "note": "远端指电机:catalog/parts-motors.json#/items[id=gearmotor-n20-12v-30](输出 ∅20.4×38.9,1:30)",
    "offset": [
-    -0.24,
-    0.6,
-    0.03
+    -0.022,
+    -0.9935,
+    0.0195
    ],
    "part_id": "remote_motor_thumb",
    "role": "motion",
@@ -1628,7 +1680,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 电机盒 92×46×34 装在掌板后缘"
   },
   {
    "anchor": "center",
@@ -1641,9 +1694,9 @@
    "member_id": "remote_spool_thumb",
    "note": "远端卷筒 ∅8:catalog/parts-motors.json#/items[id=spool-remote-8] 与 catalog/params.json#/remote/spool_diameter",
    "offset": [
-    -0.24,
-    0.565,
-    0.03
+    -0.022,
+    -0.968,
+    0.016
    ],
    "part_id": "remote_spool_thumb",
    "role": "motion",
@@ -1652,7 +1705,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.4 远端 ∅8 卷筒(每指 1 个)"
   },
   {
    "anchor": "center",
@@ -1665,9 +1719,9 @@
    "member_id": "remote_link_thumb",
    "note": "杠杆连杆:tendon_moment_arm=10mm(catalog/params.json#/remote/tendon_moment_arm),盒近似",
    "offset": [
-    -0.24,
-    0.635,
-    0.03
+    -0.022,
+    -0.959,
+    0.016
    ],
    "part_id": "remote_link_thumb",
    "role": "motion",
@@ -1676,7 +1730,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】索→指根连杆:自卷筒 Y=12 连到指根 Y=30"
   },
   {
    "anchor": "base",
@@ -1689,9 +1744,9 @@
    "member_id": "remote_finger_thumb",
    "note": "远端指身:catalog/params.json#/remote/finger_len/thumb(60mm)",
    "offset": [
-    -0.24,
-    0.7,
-    0
+    -0.022,
+    -0.92,
+    0.01
    ],
    "part_id": "remote_finger_thumb",
    "role": "structure",
@@ -1700,7 +1755,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.2 指长 60 mm ⇒ 自指根 O1 沿 +Y"
   },
   {
    "anchor": "center",
@@ -1713,9 +1769,9 @@
    "member_id": "pad_thumb",
    "note": "指垫:catalog/parts-made.json finger-pad-soft/hard(TPU/PA-CF 两档);接触件 ⇒ target",
    "offset": [
-    -0.24,
-    0.7,
-    0.063
+    -0.022,
+    -0.898,
+    0.007
    ],
    "part_id": "pad_thumb",
    "role": "target",
@@ -1724,7 +1780,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指垫贴远端指尖腹侧(厚 6)"
   },
   {
    "anchor": "center",
@@ -1737,9 +1794,9 @@
    "member_id": "remote_motor_index",
    "note": "远端指电机:catalog/parts-motors.json#/items[id=gearmotor-n20-12v-30](输出 ∅20.4×38.9,1:30)",
    "offset": [
-    -0.16999999999999998,
-    0.6,
-    0.03
+    0.0,
+    -0.9935,
+    0.0195
    ],
    "part_id": "remote_motor_index",
    "role": "motion",
@@ -1748,7 +1805,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 电机盒 92×46×34 装在掌板后缘"
   },
   {
    "anchor": "center",
@@ -1761,9 +1819,9 @@
    "member_id": "remote_spool_index",
    "note": "远端卷筒 ∅8:catalog/parts-motors.json#/items[id=spool-remote-8] 与 catalog/params.json#/remote/spool_diameter",
    "offset": [
-    -0.16999999999999998,
-    0.565,
-    0.03
+    0.0,
+    -0.968,
+    0.016
    ],
    "part_id": "remote_spool_index",
    "role": "motion",
@@ -1772,7 +1830,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.4 远端 ∅8 卷筒(每指 1 个)"
   },
   {
    "anchor": "center",
@@ -1785,9 +1844,9 @@
    "member_id": "remote_link_index",
    "note": "杠杆连杆:tendon_moment_arm=10mm(catalog/params.json#/remote/tendon_moment_arm),盒近似",
    "offset": [
-    -0.16999999999999998,
-    0.635,
-    0.03
+    0.0,
+    -0.954,
+    0.016
    ],
    "part_id": "remote_link_index",
    "role": "motion",
@@ -1796,7 +1855,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】索→指根连杆:自卷筒 Y=12 连到指根 Y=40"
   },
   {
    "anchor": "base",
@@ -1809,9 +1869,9 @@
    "member_id": "remote_finger_index",
    "note": "远端指身:catalog/params.json#/remote/finger_len/index(75mm)",
    "offset": [
-    -0.16999999999999998,
-    0.7,
-    0
+    0.0,
+    -0.9025,
+    0.01
    ],
    "part_id": "remote_finger_index",
    "role": "structure",
@@ -1820,7 +1880,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.2 指长 75 mm ⇒ 自指根 O1 沿 +Y"
   },
   {
    "anchor": "center",
@@ -1833,9 +1894,9 @@
    "member_id": "pad_index",
    "note": "指垫:catalog/parts-made.json finger-pad-soft/hard(TPU/PA-CF 两档);接触件 ⇒ target",
    "offset": [
-    -0.16999999999999998,
-    0.7,
-    0.078
+    0.0,
+    -0.873,
+    0.007
    ],
    "part_id": "pad_index",
    "role": "target",
@@ -1844,7 +1905,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指垫贴远端指尖腹侧(厚 6)"
   },
   {
    "anchor": "center",
@@ -1857,9 +1919,9 @@
    "member_id": "remote_motor_middle",
    "note": "远端指电机:catalog/parts-motors.json#/items[id=gearmotor-n20-12v-30](输出 ∅20.4×38.9,1:30)",
    "offset": [
-    -0.09999999999999998,
-    0.6,
-    0.03
+    0.022,
+    -0.9935,
+    0.0195
    ],
    "part_id": "remote_motor_middle",
    "role": "motion",
@@ -1868,7 +1930,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 电机盒 92×46×34 装在掌板后缘"
   },
   {
    "anchor": "center",
@@ -1881,9 +1944,9 @@
    "member_id": "remote_spool_middle",
    "note": "远端卷筒 ∅8:catalog/parts-motors.json#/items[id=spool-remote-8] 与 catalog/params.json#/remote/spool_diameter",
    "offset": [
-    -0.09999999999999998,
-    0.565,
-    0.03
+    0.022,
+    -0.968,
+    0.016
    ],
    "part_id": "remote_spool_middle",
    "role": "motion",
@@ -1892,7 +1955,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.4 远端 ∅8 卷筒(每指 1 个)"
   },
   {
    "anchor": "center",
@@ -1905,9 +1969,9 @@
    "member_id": "remote_link_middle",
    "note": "杠杆连杆:tendon_moment_arm=10mm(catalog/params.json#/remote/tendon_moment_arm),盒近似",
    "offset": [
-    -0.09999999999999998,
-    0.635,
-    0.03
+    0.022,
+    -0.954,
+    0.016
    ],
    "part_id": "remote_link_middle",
    "role": "motion",
@@ -1916,7 +1980,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】索→指根连杆:自卷筒 Y=12 连到指根 Y=40"
   },
   {
    "anchor": "base",
@@ -1929,9 +1994,9 @@
    "member_id": "remote_finger_middle",
    "note": "远端指身:catalog/params.json#/remote/finger_len/middle(85mm)",
    "offset": [
-    -0.09999999999999998,
-    0.7,
-    0
+    0.022,
+    -0.8975,
+    0.01
    ],
    "part_id": "remote_finger_middle",
    "role": "structure",
@@ -1940,7 +2005,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.2 指长 85 mm ⇒ 自指根 O1 沿 +Y"
   },
   {
    "anchor": "center",
@@ -1953,9 +2019,9 @@
    "member_id": "pad_middle",
    "note": "指垫:catalog/parts-made.json finger-pad-soft/hard(TPU/PA-CF 两档);接触件 ⇒ target",
    "offset": [
-    -0.09999999999999998,
-    0.7,
-    0.08800000000000001
+    0.022,
+    -0.863,
+    0.007
    ],
    "part_id": "pad_middle",
    "role": "target",
@@ -1964,7 +2030,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指垫贴远端指尖腹侧(厚 6)"
   },
   {
    "anchor": "center",
@@ -1977,9 +2044,9 @@
    "member_id": "remote_motor_ring",
    "note": "远端指电机:catalog/parts-motors.json#/items[id=gearmotor-n20-12v-30](输出 ∅20.4×38.9,1:30)",
    "offset": [
-    -0.02999999999999997,
-    0.6,
-    0.03
+    0.044,
+    -0.9935,
+    0.0195
    ],
    "part_id": "remote_motor_ring",
    "role": "motion",
@@ -1988,7 +2055,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 电机盒 92×46×34 装在掌板后缘"
   },
   {
    "anchor": "center",
@@ -2001,9 +2069,9 @@
    "member_id": "remote_spool_ring",
    "note": "远端卷筒 ∅8:catalog/parts-motors.json#/items[id=spool-remote-8] 与 catalog/params.json#/remote/spool_diameter",
    "offset": [
-    -0.02999999999999997,
-    0.565,
-    0.03
+    0.044,
+    -0.968,
+    0.016
    ],
    "part_id": "remote_spool_ring",
    "role": "motion",
@@ -2012,7 +2080,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.4 远端 ∅8 卷筒(每指 1 个)"
   },
   {
    "anchor": "center",
@@ -2025,9 +2094,9 @@
    "member_id": "remote_link_ring",
    "note": "杠杆连杆:tendon_moment_arm=10mm(catalog/params.json#/remote/tendon_moment_arm),盒近似",
    "offset": [
-    -0.02999999999999997,
-    0.635,
-    0.03
+    0.044,
+    -0.954,
+    0.016
    ],
    "part_id": "remote_link_ring",
    "role": "motion",
@@ -2036,7 +2105,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】索→指根连杆:自卷筒 Y=12 连到指根 Y=40"
   },
   {
    "anchor": "base",
@@ -2049,9 +2119,9 @@
    "member_id": "remote_finger_ring",
    "note": "远端指身:catalog/params.json#/remote/finger_len/ring(80mm)",
    "offset": [
-    -0.02999999999999997,
-    0.7,
-    0
+    0.044,
+    -0.9,
+    0.01
    ],
    "part_id": "remote_finger_ring",
    "role": "structure",
@@ -2060,7 +2130,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.2 指长 80 mm ⇒ 自指根 O1 沿 +Y"
   },
   {
    "anchor": "center",
@@ -2073,9 +2144,9 @@
    "member_id": "pad_ring",
    "note": "指垫:catalog/parts-made.json finger-pad-soft/hard(TPU/PA-CF 两档);接触件 ⇒ target",
    "offset": [
-    -0.02999999999999997,
-    0.7,
-    0.083
+    0.044,
+    -0.868,
+    0.007
    ],
    "part_id": "pad_ring",
    "role": "target",
@@ -2084,7 +2155,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指垫贴远端指尖腹侧(厚 6)"
   },
   {
    "anchor": "center",
@@ -2097,9 +2169,9 @@
    "member_id": "remote_motor_pinky",
    "note": "远端指电机:catalog/parts-motors.json#/items[id=gearmotor-n20-12v-30](输出 ∅20.4×38.9,1:30)",
    "offset": [
-    0.040000000000000036,
-    0.6,
-    0.03
+    0.066,
+    -0.9935,
+    0.0195
    ],
    "part_id": "remote_motor_pinky",
    "role": "motion",
@@ -2108,7 +2180,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 电机盒 92×46×34 装在掌板后缘"
   },
   {
    "anchor": "center",
@@ -2121,9 +2194,9 @@
    "member_id": "remote_spool_pinky",
    "note": "远端卷筒 ∅8:catalog/parts-motors.json#/items[id=spool-remote-8] 与 catalog/params.json#/remote/spool_diameter",
    "offset": [
-    0.040000000000000036,
-    0.565,
-    0.03
+    0.066,
+    -0.968,
+    0.016
    ],
    "part_id": "remote_spool_pinky",
    "role": "motion",
@@ -2132,7 +2205,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.4 远端 ∅8 卷筒(每指 1 个)"
   },
   {
    "anchor": "center",
@@ -2145,9 +2219,9 @@
    "member_id": "remote_link_pinky",
    "note": "杠杆连杆:tendon_moment_arm=10mm(catalog/params.json#/remote/tendon_moment_arm),盒近似",
    "offset": [
-    0.040000000000000036,
-    0.635,
-    0.03
+    0.066,
+    -0.954,
+    0.016
    ],
    "part_id": "remote_link_pinky",
    "role": "motion",
@@ -2156,7 +2230,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】索→指根连杆:自卷筒 Y=12 连到指根 Y=40"
   },
   {
    "anchor": "base",
@@ -2169,9 +2244,9 @@
    "member_id": "remote_finger_pinky",
    "note": "远端指身:catalog/params.json#/remote/finger_len/pinky(65mm)",
    "offset": [
-    0.040000000000000036,
-    0.7,
-    0
+    0.066,
+    -0.9075,
+    0.01
    ],
    "part_id": "remote_finger_pinky",
    "role": "structure",
@@ -2180,7 +2255,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.2 指长 65 mm ⇒ 自指根 O1 沿 +Y"
   },
   {
    "anchor": "center",
@@ -2193,9 +2269,9 @@
    "member_id": "pad_pinky",
    "note": "指垫:catalog/parts-made.json finger-pad-soft/hard(TPU/PA-CF 两档);接触件 ⇒ target",
    "offset": [
-    0.040000000000000036,
-    0.7,
-    0.068
+    0.066,
+    -0.883,
+    0.007
    ],
    "part_id": "pad_pinky",
    "role": "target",
@@ -2204,7 +2280,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】指垫贴远端指尖腹侧(厚 6)"
   },
   {
    "anchor": "center",
@@ -2217,8 +2294,8 @@
    "member_id": "object",
    "note": "抓取物:0.5kg(catalog/params.json#/remote/object_mass),80mm 立方示意",
    "offset": [
-    0.0,
-    0.8,
+    0.022,
+    -0.815,
     0.04
    ],
    "part_id": "object_block",
@@ -2228,7 +2305,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】抓握目标物:置于远端指尖前方(80×80×80)⇒ 用于判读指垫是否对位"
   },
   {
    "anchor": "center",
@@ -2241,9 +2319,9 @@
    "member_id": "camera_wrist",
    "note": "腕部相机:catalog/parts-electronics.json#/items[id=camera-openmv-h7](OpenMV H7 Plus,45×20mm 量级)",
    "offset": [
-    0.25,
-    0.66,
-    0.1
+    0.0,
+    -0.04,
+    0.068
    ],
    "part_id": "camera_wrist_body",
    "role": "sensing",
@@ -2252,7 +2330,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】腕部相机:臂近端背侧"
   },
   {
    "anchor": "base",
@@ -2265,9 +2344,9 @@
    "member_id": "camera_palm",
    "note": "掌部相机:catalog/parts-electronics.json#/items[id=camera-openmv-h4](OpenMV H4 Plus,36×36mm 量级)",
    "offset": [
-    0.1,
-    0.7,
-    0.006
+    -0.016,
+    -0.906,
+    0.01
    ],
    "part_id": "camera_palm_body",
    "role": "sensing",
@@ -2276,7 +2355,8 @@
    "source": {
     "id": "telehand.catalog",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 掌部相机座:掌板左上角"
   },
   {
    "anchor": "center",
@@ -2289,9 +2369,9 @@
    "member_id": "camera",
    "note": "主观测相机本体:catalog/params.json#/remote/camera/wrist(type=rgb);内参在空间 camera 成员上(渲染向,§2.2 硬规则:物理向参数不复制)",
    "offset": [
-    0.32,
-    0.66,
-    0.1
+    0.06,
+    -0.906,
+    0.0155
    ],
    "part_id": "camera_body",
    "role": "sensing",
@@ -2300,7 +2380,8 @@
    "source": {
     "id": "telehand.params",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§8 远端相机位:掌板右上角"
   },
   {
    "anchor": "base",
@@ -2313,9 +2394,9 @@
    "member_id": "plate_assist",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    0.0,
+    -0.309,
+    0.0525
    ],
    "part_id": "made-assist-plate",
    "role": "structure",
@@ -2323,7 +2404,8 @@
    "source": {
     "id": "catalog/parts-made.json",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】助力安装板:臂背侧"
   },
   {
    "anchor": "base",
@@ -2336,9 +2418,9 @@
    "member_id": "plate_master_back",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    -0.0010000000000000018,
+    -0.005,
+    0.01
    ],
    "part_id": "made-master-backplate",
    "role": "structure",
@@ -2346,7 +2428,8 @@
    "source": {
     "id": "catalog/parts-made.json",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】背板叠在掌板背侧(厚 3)⇒ Z 10..13"
   },
   {
    "anchor": "base",
@@ -2359,9 +2442,9 @@
    "member_id": "plate_master_palm",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    0.013,
+    0.027,
+    0.0
    ],
    "part_id": "made-master-palm-plate",
    "role": "structure",
@@ -2369,7 +2452,8 @@
    "source": {
     "id": "catalog/parts-made.json",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】掌板覆盖 X -53..79 · Y -25..79 · 厚 10 ⇒ Z 0..10,底贴手背 Z=0"
   },
   {
    "anchor": "base",
@@ -2382,9 +2466,9 @@
    "member_id": "plate_motor",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    0.0,
+    -0.317,
+    0.0525
    ],
    "part_id": "made-motor-plate",
    "role": "structure",
@@ -2392,7 +2476,8 @@
    "source": {
     "id": "catalog/parts-made.json",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】电机安装板:臂背侧"
   },
   {
    "anchor": "base",
@@ -2405,9 +2490,9 @@
    "member_id": "plate_remote_back",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    3.552713678800501e-18,
+    -0.962,
+    0.01
    ],
    "part_id": "made-remote-backplate",
    "role": "structure",
@@ -2415,7 +2500,8 @@
    "source": {
     "id": "catalog/parts-made.json",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【设计】远端背板叠在掌板背侧(厚 3)"
   },
   {
    "anchor": "base",
@@ -2428,9 +2514,9 @@
    "member_id": "plate_remote_palm",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    0.02,
+    -0.939,
+    0.0
    ],
    "part_id": "made-remote-palm-plate",
    "role": "structure",
@@ -2438,7 +2524,8 @@
    "source": {
     "id": "catalog/parts-made.json",
     "version": "1.0"
-   }
+   },
+   "worn_note": "【文档】§6.1 远端掌板外廓 X -34..74 · Y -10..92"
   },
   {
    "anchor": "base",
@@ -2451,15 +2538,475 @@
    "member_id": "bracket_wrist",
    "note": "★ 2026-12-09 补仿真新增成员(原则:不能出现没有仿真的零件)⇒ 渲染与制造包必须看得见",
    "offset": [
-    0,
-    0,
-    0
+    0.007999999999999998,
+    -0.03,
+    -0.003
    ],
    "part_id": "made-wrist-bracket",
    "role": "structure",
    "size": null,
    "source": {
     "id": "catalog/parts-made.json",
+    "version": "1.0"
+   },
+   "worn_note": "【设计】腕托:掌板后缘之外、贴腕骨顶面 Z=-3(厚 3)⇒ Z -3..0"
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "显式声明(腕骨 50×30×3mm;顶面=腕托底 −3;Y=−30 跟腕托)",
+   "offset": [
+    0.013,
+    -0.03,
+    -0.0045
+   ],
+   "part_id": "wearer_wrist",
+   "role": "reference",
+   "size": [
+    0.05,
+    0.03,
+    0.003
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "显式声明(掌体 110×90×8mm;Z −8..0 顶面=手背平面 Z=0;覆盖指根 X −36..66)",
+   "offset": [
+    0.013,
+    0.03,
+    -0.004
+   ],
+   "part_id": "wearer_palm",
+   "role": "reference",
+   "size": [
+    0.11,
+    0.09,
+    0.008
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.proximal = 40mm(全长;指宽 24mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    -0.036,
+    0.082,
+    0.01
+   ],
+   "part_id": "wearer_thumb_proximal",
+   "role": "reference",
+   "size": [
+    0.024,
+    0.04,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.middle = 25mm(全长;指宽 24mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    -0.036,
+    0.1145,
+    0.01
+   ],
+   "part_id": "wearer_thumb_middle",
+   "role": "reference",
+   "size": [
+    0.024,
+    0.025,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.distal = 20mm(全长;指宽 24mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    -0.036,
+    0.137,
+    0.01
+   ],
+   "part_id": "wearer_thumb_distal",
+   "role": "reference",
+   "size": [
+    0.024,
+    0.02,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.proximal = 40mm(全长;指宽 18mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.0,
+    0.098,
+    0.01
+   ],
+   "part_id": "wearer_index_proximal",
+   "role": "reference",
+   "size": [
+    0.018,
+    0.04,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.middle = 25mm(全长;指宽 18mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.0,
+    0.1305,
+    0.01
+   ],
+   "part_id": "wearer_index_middle",
+   "role": "reference",
+   "size": [
+    0.018,
+    0.025,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.distal = 20mm(全长;指宽 18mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.0,
+    0.153,
+    0.01
+   ],
+   "part_id": "wearer_index_distal",
+   "role": "reference",
+   "size": [
+    0.018,
+    0.02,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.proximal = 40mm(全长;指宽 19mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.022,
+    0.098,
+    0.01
+   ],
+   "part_id": "wearer_middle_proximal",
+   "role": "reference",
+   "size": [
+    0.019,
+    0.04,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.middle = 25mm(全长;指宽 19mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.022,
+    0.1305,
+    0.01
+   ],
+   "part_id": "wearer_middle_middle",
+   "role": "reference",
+   "size": [
+    0.019,
+    0.025,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.distal = 20mm(全长;指宽 19mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.022,
+    0.153,
+    0.01
+   ],
+   "part_id": "wearer_middle_distal",
+   "role": "reference",
+   "size": [
+    0.019,
+    0.02,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.proximal = 40mm(全长;指宽 18mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.044,
+    0.098,
+    0.01
+   ],
+   "part_id": "wearer_ring_proximal",
+   "role": "reference",
+   "size": [
+    0.018,
+    0.04,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.middle = 25mm(全长;指宽 18mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.044,
+    0.1305,
+    0.01
+   ],
+   "part_id": "wearer_ring_middle",
+   "role": "reference",
+   "size": [
+    0.018,
+    0.025,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.distal = 20mm(全长;指宽 18mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.044,
+    0.153,
+    0.01
+   ],
+   "part_id": "wearer_ring_distal",
+   "role": "reference",
+   "size": [
+    0.018,
+    0.02,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.proximal = 40mm(全长;指宽 16mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.066,
+    0.098,
+    0.01
+   ],
+   "part_id": "wearer_pinky_proximal",
+   "role": "reference",
+   "size": [
+    0.016,
+    0.04,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.middle = 25mm(全长;指宽 16mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.066,
+    0.1305,
+    0.01
+   ],
+   "part_id": "wearer_pinky_middle",
+   "role": "reference",
+   "size": [
+    0.016,
+    0.025,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
+    "version": "1.0"
+   }
+  },
+  {
+   "anchor": "center",
+   "color": [
+    0.86,
+    0.72,
+    0.62
+   ],
+   "kind": "assembly",
+   "member_id": "wearer_hand",
+   "note": "params#/hand: phalange_len.distal = 20mm(全长;指宽 16mm = lead 校核值;link_ratio 未施加 = lead 指定全长落位)",
+   "offset": [
+    0.066,
+    0.153,
+    0.01
+   ],
+   "part_id": "wearer_pinky_distal",
+   "role": "reference",
+   "size": [
+    0.016,
+    0.02,
+    0.012
+   ],
+   "source": {
+    "id": "task-56",
     "version": "1.0"
    }
   }

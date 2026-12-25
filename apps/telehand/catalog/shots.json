@@ -1,19 +1,24 @@
 {
  "format": "simspace-shots/1.0",
- "note": "机位表:每个机位给出**相机外参**与**灯光声明**。它们是**观测声明**(归交接面),不是渲染器的私货(SP-43 / SP-56)。★ 2026-12-23 补:按**实测标定的 4.6 × 包围盒对角线**定距(机器相机是微距⇒ 距离太近只拍到局部)。",
+ "note": "机位表:每个机位给出**相机外参**与**灯光声明**。它们是**观测声明**(归交接面),不是渲染器的私货(SP-43 / SP-56)。★ 2026-12-23 补:按**实测标定的 4.6 × 包围盒对角线**定距(机器相机是微距⇒ 距离太近只拍到局部)。 ★ 2026-12-25 穿戴态重标定:瞄点=该机位所框件范围的外接球中心;距离=k × 该范围直径(k_iso=3.8 / k_detail=3.2) ⇒ 起因:渲染器 subject_center 取各件中心平均值(export_pose.rs:370) ⇒ 穿戴态下瞄点会偏 ⇒ 机器又小又偏。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。 ★ 2026-12-25 v2 机位标定(fit-to-frame):瞄点=框选件世界包围盒中心;距离由相机内参(3 mm 镜头 / 2.2 µm 像元)与包围盒八角点解出 ⇒ 主体在画面里恰好装下;框选范围声明在 catalog/worn-layout.json 的 shots.frames ⇒ camera.direction 是机位方向的声明源,eye_offset/target_offset 是**本工具派生**的值。",
  "shots": {
-  "hero": {
+  "detail_grip": {
    "camera": {
-    "relative_to": "subject",
-    "eye_offset": [
-     4.859,
-     -4.41,
-     2.317
+    "direction": [
+     0.4504,
+     0.3003,
+     0.8408
     ],
+    "eye_offset": [
+     0.8083,
+     0.5241,
+     1.4984
+    ],
+    "relative_to": "subject",
     "target_offset": [
-     0.0,
-     0.0,
-     -0.05
+     0.0007,
+     -0.0144,
+     -0.0092
     ],
     "up": [
      0,
@@ -22,14 +27,6 @@
     ]
    },
    "light": {
-    "key": {
-     "direction": [
-      0.78,
-      -0.42,
-      0.46
-     ],
-     "intensity": 2.2
-    },
     "fill": {
      "direction": [
       -0.3,
@@ -37,30 +34,7 @@
       0.42
      ],
      "weight": 0.8
-    }
-   },
-   "note": "hero 机位"
-  },
-  "iso": {
-   "camera": {
-    "relative_to": "subject",
-    "eye_offset": [
-     4.111,
-     -4.261,
-     4.56
-    ],
-    "target_offset": [
-     0.0,
-     0.0,
-     -0.05
-    ],
-    "up": [
-     0,
-     0,
-     1
-    ]
-   },
-   "light": {
+    },
     "key": {
      "direction": [
       0.78,
@@ -68,46 +42,35 @@
       0.46
      ],
      "intensity": 2.2
-    },
-    "fill": {
-     "direction": [
-      -0.3,
-      -0.6,
-      0.42
-     ],
-     "weight": 0.8
     }
    },
-   "note": "iso 机位"
+   "note": "detail_grip 机位 · 瞄点=框选件世界包围盒中心 · 距离=fit-to-frame(内参 0.003/2.2e-06 m, 出图 960x720, margin 0.88)"
   },
   "front": {
    "camera": {
-    "relative_to": "subject",
-    "eye_offset": [
-     0.149,
-     -5.083,
-     1.196
+    "direction": [
+     0.0,
+     0.0995,
+     0.995
     ],
+    "eye_offset": [
+     0.0007,
+     0.4939,
+     0.5388
+    ],
+    "relative_to": "subject",
     "target_offset": [
-     0.0,
-     0.0,
-     -0.05
+     0.0007,
+     0.4419,
+     0.0185
     ],
     "up": [
      0,
-     0,
-     1
+     1,
+     0
     ]
    },
    "light": {
-    "key": {
-     "direction": [
-      0.78,
-      -0.42,
-      0.46
-     ],
-     "intensity": 2.2
-    },
     "fill": {
      "direction": [
       -0.3,
@@ -115,22 +78,35 @@
       0.42
      ],
      "weight": 0.8
+    },
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
     }
    },
-   "note": "front 机位"
+   "note": "front 机位 · 瞄点=框选件世界包围盒中心 · 距离=fit-to-frame(内参 0.003/2.2e-06 m, 出图 960x720, margin 0.88)"
   },
-  "detail_grip": {
+  "hero": {
    "camera": {
-    "relative_to": "subject",
-    "eye_offset": [
-     1.495,
-     -1.719,
-     0.822
+    "direction": [
+     0.3197,
+     0.3996,
+     0.8591
     ],
+    "eye_offset": [
+     0.1926,
+     0.6817,
+     0.5342
+    ],
+    "relative_to": "subject",
     "target_offset": [
-     0.0,
-     0.0,
-     -0.05
+     0.0007,
+     0.4419,
+     0.0185
     ],
     "up": [
      0,
@@ -139,14 +115,6 @@
     ]
    },
    "light": {
-    "key": {
-     "direction": [
-      0.78,
-      -0.42,
-      0.46
-     ],
-     "intensity": 2.2
-    },
     "fill": {
      "direction": [
       -0.3,
@@ -154,9 +122,105 @@
       0.42
      ],
      "weight": 0.8
+    },
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
     }
    },
-   "note": "detail_grip 机位"
+   "note": "hero 机位 · 瞄点=框选件世界包围盒中心 · 距离=fit-to-frame(内参 0.003/2.2e-06 m, 出图 960x720, margin 0.88)"
+  },
+  "iso": {
+   "camera": {
+    "direction": [
+     -0.4181,
+     0.5176,
+     0.7465
+    ],
+    "eye_offset": [
+     -0.2472,
+     0.7488,
+     0.4612
+    ],
+    "relative_to": "subject",
+    "target_offset": [
+     0.0007,
+     0.4419,
+     0.0185
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    },
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    }
+   },
+   "note": "iso 机位 · 瞄点=框选件世界包围盒中心 · 距离=fit-to-frame(内参 0.003/2.2e-06 m, 出图 960x720, margin 0.88)"
+  },
+  "system": {
+   "camera": {
+    "direction": [
+     0.5514,
+     0.4511,
+     0.7018
+    ],
+    "eye_offset": [
+     0.998,
+     0.7782,
+     1.2872
+    ],
+    "relative_to": "subject",
+    "target_offset": [
+     0.0047,
+     -0.0344,
+     0.023
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "light": {
+    "fill": {
+     "direction": [
+      -0.3,
+      -0.6,
+      0.42
+     ],
+     "weight": 0.8
+    },
+    "key": {
+     "direction": [
+      0.78,
+      -0.42,
+      0.46
+     ],
+     "intensity": 2.2
+    }
+   },
+   "note": "system 机位 · 瞄点=框选件世界包围盒中心 · 距离=fit-to-frame(内参 0.003/2.2e-06 m, 出图 960x720, margin 0.92)"
   }
  }
 }
