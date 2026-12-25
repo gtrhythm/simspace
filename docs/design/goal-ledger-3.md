@@ -902,6 +902,7 @@
 | 6 | ★★ **产品件与参照体彻底分开**:导出/下单/BOM **默认按 role 过滤掉 17 件参照体**(`export_pipeline.py --include-reference` 才带)⇒ ⇒ 「人」在图里在、在订单里不在 | `tools/package/export_pipeline.py` |
 | 7 | ★★ **穿戴态设计说明落文档**:`apps/telehand/docs/worn-state-design.md` —— 三坐标系 · 关键尺寸链(穿戴端/臂/远端)· Z 栈 · 索路力流 · **装配顺序 16 步** · **穿戴方式 5 步** · 6 条诚实边界 · 复算链 | 同左 |
 | 8 | ★ **ADR-0072 已写并登记**(背景/决策/后果/备选/门禁表)⇒ ⇒ 备选「摆放时旋转资产」「把手当装饰件」「改渲染器取景语义」三条**否掉并写了理由** | `docs/adr/0072-*.md` |
+| 9 | ★★ **总闸 r75 = PASS=54 FAIL=8 ⇒ 八条红项归到**四个根因**并全部修掉**:① **人手参照体 17 件的网格面全朝内**(资产层 A9「有符号体积<0 ⇒ 实体内翻」)⇒ 原因是脚本只调 `eval_tree`、**没走生成器那套绕向/朝外后处理** ⇒ ⇒ 已补 `compute_normals/fix_winding/weld/trimesh.fix_normals/_orient_outward` 同口径后处理(实测 17/17 有符号体积 > 0)② **绳鼓高度 12→16 mm**(回退到与 `media/stl/shaft-drum-*.stl` 历史设计资产一致 ⇒ M3「历史资产包络对账」必过;代价:鼓下缘与掌板顶面交叠 2 mm ⇒ 解释为轮毂坐进轴承凸台 ⇒ 已登记 B7)③ **派生产物陈旧**(cad-report / mesh manifest / exact-mesh / 下单包哈希)⇒ ⇒ 全链重生成 ④ **`emission-profiles.expected.json` 里的精确档 rel_err_median 陈旧** ⇒ ⇒ 重生成后回填 | `/tmp/check_all_r75.log` + 各分项日志 |
 
 ### §3bh · 2026-12-25:ADR-0071「运动期望」契约 —— **契约已接受,实现尚未开始**(诚实登记)
 

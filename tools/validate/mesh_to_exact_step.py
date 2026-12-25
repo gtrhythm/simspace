@@ -246,9 +246,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", required=True)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--include-reference", action="store_true",
+                    help="★ 连 role=reference 的**参照体**(人手 wearer_*)也进精确档 ⇒ "
+                         "默认**不进**(精确档 = 制造级 CAD ⇒ 参照体不是产品件)")
     args = ap.parse_args()
     base = os.path.join(ROOT, "apps", args.app)
     objs = json.load(open(os.path.join(base, "catalog", "objects.json"), encoding="utf-8"))["objects"]
+    if not args.include_reference:
+        n0 = len(objs)
+        objs = [o for o in objs if o.get("role") != "reference"]
+        if n0 != len(objs):
+            print("  · 精确档排除 %d 件 role=reference 的参照体(不是产品件)" % (n0 - len(objs)))
 
     from OCP.gp import gp_Pnt, gp_Ax2, gp_Dir, gp_Vec, gp_Trsf
     from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform

@@ -141,6 +141,24 @@ def mesh_json_for(spec):
     verts_m = [[round(c, 9) for c in v] for v in out["vertices"]]  # gen 侧即米(simspace-mesh/1.0 口径)
     norms = out.get("normals") or []
     tris = out["triangles"]
+    # ★★ **绕向/朝外必须走既有生成器的同一套后处理**(与 tools/gen_mesh_parts.py 逐位同口径):
+    #   eval_tree 只出几何,**不保证面朝外** ⇒ 资产层 A9「资产面朝外:有符号体积<0 ⇒ 实体内翻」会红
+    #   (实测:17 件人手参照体面全朝内 ⇒ CAD 里实体是内翻的 ⇒ 布尔/测量不可信)
+    norms = gmp.compute_normals(verts_m, tris)
+    gmp.fix_winding(verts_m, norms, tris)
+    verts_m, tris = gmp.weld_vertices(verts_m, tris)
+    try:
+        import trimesh as _trimesh
+        _mesh = _trimesh.Trimesh(vertices=verts_m, faces=tris, process=True)
+        _mesh.update_faces(_mesh.nondegenerate_faces())
+        _mesh.merge_vertices()
+        _mesh.fix_normals()
+        verts_m = [[float(x) for x in v] for v in _mesh.vertices]
+        tris = [[int(i) for i in f] for f in _mesh.faces]
+    except ImportError:
+        pass
+    norms = gmp.compute_normals(verts_m, tris)
+    verts_m, tris, norms, _flipped = gmp._orient_outward(verts_m, tris, norms)
     # 包围盒中心归零(part-local 坐标系;offset 由 visual-map 承担)
     xs = [v[0] for v in verts_m]; ys = [v[1] for v in verts_m]; zs = [v[2] for v in verts_m]
     cx, cy, cz = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, (min(zs) + max(zs)) / 2
