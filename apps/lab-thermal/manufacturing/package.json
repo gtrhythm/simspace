@@ -90,6 +90,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "制冷模块整机采购",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "冷源温度恒定",
+     "冷量充足"
+    ],
+    "coverage": [
+     "cross_heat"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "制冷模块整机采购"
@@ -131,6 +141,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "被测设备整机",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "器件热容集中",
+     "传感器贴装接触为假定"
+    ],
+    "coverage": [
+     "local_temp_rise",
+     "sensor_agreement"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "被测设备整机"
@@ -295,6 +316,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "排风机总成采购",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "排气流量=风机曲线",
+     "通道阻力未建模"
+    ],
+    "coverage": [
+     "exhaust_margin"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "排风机总成采购"
@@ -336,6 +367,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "风机总成采购",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "风量-转速为幂律拟合",
+     "风机效率为常数"
+    ],
+    "coverage": [
+     "local_temp_rise",
+     "blade_load"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "风机总成采购"
@@ -377,6 +419,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "加热模块整机采购",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "加热为集中热容",
+     "散热=对流系数×温差"
+    ],
+    "coverage": [
+     "local_temp_rise"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "加热模块整机采购"
@@ -418,6 +470,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "配电箱整机采购",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "电源上限为常数",
+     "瞬态不建模"
+    ],
+    "coverage": [
+     "power_headroom"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "配电箱整机采购"
@@ -531,6 +593,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "型材+板材下料(非打印件);STL 为装配/下料参考几何(缩比验证用),材料/工艺为工程默认档(目录未给,显式登记) 尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "偏差=线性+噪声",
+     "标定值来自真源"
+    ],
+    "coverage": [
+     "sensor_agreement"
+    ]
+   },
    "closure": {
     "tier": "exact"
    }
@@ -687,20 +759,90 @@
   "model_level": "L1",
   "model_level_reason": "热学为集中参数(集总)模型;真实气流/辐射/安装面导热为假定",
   "coverage": {
-   "local_temp_rise": "L1+",
-   "cross_heat": "L1+",
-   "power_headroom": "L1+",
-   "exhaust_margin": "L1+",
-   "sensor_agreement": "L1+",
-   "blade_load": "L1+",
    "airflow_detail": "L3+",
-   "mount_thermal_path": "L4+"
+   "blade_load": "L1+",
+   "cross_heat": "L1+",
+   "exhaust_margin": "L1+",
+   "local_temp_rise": "L1+",
+   "mount_thermal_path": "L4+",
+   "power_headroom": "L1+",
+   "sensor_agreement": "L1+"
   },
   "assumptions": [
    "airflow_detail(流场细节/局部涡流):L3 未建模",
-   "mount_thermal_path(安装面导热链):L4 未建模"
+   "mount_thermal_path(安装面导热链):L4 未建模",
+   "风机/排气机的**效率曲线与背压**为拟合/未建模 ⇒ 排气余量结论是'在拟合曲线下'的结论",
+   "传感器**贴装接触**(安装面导热/接触热阻)未建模 ⇒ 传感器一致性结论不含接触热阻项"
   ],
-  "criteria_requirements": {},
+  "criteria_requirements": {
+   "blade_load_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "blade_load"
+    ],
+    "reason": "叶片载荷=流量×动压(算式) ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "fan_01"
+    ]
+   },
+   "cross_heat_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "cross_heat"
+    ],
+    "reason": "串热=集中耦合算式 ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "heater_rack",
+     "chiller_rack"
+    ]
+   },
+   "exhaust_margin_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "exhaust_margin"
+    ],
+    "reason": "排气余量=需求流量-可用流量(算式) ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "exhaust_channel"
+    ]
+   },
+   "local_temp_rise_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "local_temp_rise"
+    ],
+    "reason": "温升=集中热容算式 ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "heater_rack"
+    ]
+   },
+   "power_headroom_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "power_headroom"
+    ],
+    "reason": "功率余量=额定-峰值(算式) ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "power_heater"
+    ]
+   },
+   "sensor_agreement_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "sensor_agreement"
+    ],
+    "reason": "传感器偏差=标称+偏差模型 ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "sensor_device"
+    ]
+   }
+  },
   "note": "★ 粒度=**现象集合**(不是精度):本级**不可判**的现象已列在 assumptions 里,它们**不算通过**,只算未覆盖;跨级一致性由 tools/validate/fidelity_levels.py 检查"
  }
 }

@@ -2540,6 +2540,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "机器侧为刚性(不判机器变形)",
+     "接触成立"
+    ],
+    "coverage": [
+     "stroke",
+     "output_force"
+    ]
+   },
    "closure": {
     "tier": "exact"
    }
@@ -2588,6 +2599,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "安装面为刚性基准",
+     "装配间隙未建模"
+    ],
+    "coverage": [
+     "clearance_chain"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
@@ -2883,6 +2904,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "机器侧为刚性(不判机器变形)",
+     "接触成立"
+    ],
+    "coverage": [
+     "stroke",
+     "output_force"
+    ]
+   },
    "closure": {
     "tier": "exact"
    }
@@ -3169,6 +3201,16 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "安装面为刚性基准",
+     "装配间隙未建模"
+    ],
+    "coverage": [
+     "clearance_chain"
+    ]
+   },
    "closure": {
     "tier": "preview",
     "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
@@ -3219,6 +3261,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "机器侧为刚性(不判机器变形)",
+     "接触成立"
+    ],
+    "coverage": [
+     "stroke",
+     "output_force"
+    ]
+   },
    "closure": {
     "tier": "exact"
    }
@@ -3268,6 +3321,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "机器侧为刚性(不判机器变形)",
+     "接触成立"
+    ],
+    "coverage": [
+     "stroke",
+     "output_force"
+    ]
+   },
    "closure": {
     "tier": "exact"
    }
@@ -3317,6 +3381,17 @@
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
    "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "fidelity": {
+    "level": "L1",
+    "assumes": [
+     "机器侧为刚性(不判机器变形)",
+     "接触成立"
+    ],
+    "coverage": [
+     "stroke",
+     "output_force"
+    ]
+   },
    "closure": {
     "tier": "exact"
    }
@@ -6811,29 +6886,123 @@
   "model_level": "L1",
   "model_level_reason": "外部算式 budget.py 给出行程/力/速度/动作时间;机构接触与摩擦为**假定**(无接触求解)",
   "coverage": {
-   "stroke": "L1+",
-   "output_force": "L1+",
    "action_time": "L1+",
+   "belt_wear": "L4+",
+   "clearance_chain": "L4+",
    "detent_breakout": "L1+",
    "grip_friction": "L1+",
-   "paint_pressure": "L1+",
    "mechanism_contact": "L3+",
-   "belt_wear": "L4+",
-   "clearance_chain": "L4+"
+   "output_force": "L1+",
+   "paint_pressure": "L1+",
+   "stroke": "L1+"
   },
   "assumptions": [
    "mechanism_contact_ok(真实接触/摩擦/脱扣):L1 不可判(接触为假定)⇒ 需 L3 接触级",
    "丝杠家族的回位相位:当前模型的动作时间含理想回位;实测回位(含摩擦/温度/批次)未建模",
-   "clearance_chain(装配误差链:多环节叠加 + 基准体系):未建模"
+   "clearance_chain(装配误差链:多环节叠加 + 基准体系):未建模",
+   "mount_ok(装配间隙链)与 belt_wear(带磨损)在 L4 未建模 ⇒ '装得下吗/磨得坏吗'类结论当前**不可判**",
+   "P-made-finger-30: 件 made-finger-30(压指本体 PA-CF 长 30 mm(3 档))⇒ **已补仿真:新增独立成员 finger_30**(几何 20×12×30 mm 取自 media/stl/finger-30.stl 包围盒;质量 2.18 g = media/cad-report.json 体积 1982.5 mm³ × ρ1100 kg/m³)⇒ 该件不再「运行期不建模」;★ 证据边界:coffee 的 catalog/parts-made.json 用 `files[]` 且 `categories` 在 `items` 之前 ⇒ part_bounds_from_catalog() 取不到行 ⇒ 该 app 的兜底几何比较**不可评**(工具侧限制)⇒ 几何改由 STL + cad-report.json 核对",
+   "P-made-finger-35: 件 made-finger-35(压指本体 PA-CF 长 35 mm(3 档))⇒ **已补仿真:新增独立成员 finger_35**(几何 20×12×35 mm 取自 media/stl/finger-35.stl;质量 3.01 g = 体积 2732.5 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+   "P-made-finger-40: 件 made-finger-40(压指本体 PA-CF 长 40 mm(3 档))⇒ **已补仿真:新增独立成员 finger_40**(几何 20×12×40 mm 取自 media/stl/finger-40.stl;质量 3.83 g = 体积 3482.5 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+   "P-made-finger-seat: 件 made-finger-seat(压指座(带 M8×1 预压螺纹座))⇒ **已补仿真:新增独立成员 finger_seat**(几何 24×18×10 mm 取自 media/stl/finger-seat.stl;质量 2.91 g = 体积 2644.48 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+   "P-made-lateral-seat: 件 made-lateral-seat(侧向弹性座(2 mm 机械限位滑柱))⇒ **已补仿真:新增独立成员 lateral_seat**(几何 16×26×14 mm 取自 media/stl/lateral-seat.stl;质量 4.39 g = 体积 3987.24 mm³ × ρ1100;挂在 finger_seat 之下 ⇒ 随滑架)⇒ 不再「运行期不建模」",
+   "P-made-lift-cam: 件 made-lift-cam(抬起凸轮(复位零受力))⇒ **已补仿真:新增独立成员 lift_cam**(几何 12×18×1.5 mm 取自 media/stl/lift-cam.stl;质量 0.24 g = 体积 217.66 mm³ × ρ1100;固定在悬臂下、停放位 Y=15)⇒ 不再「运行期不建模」",
+   "P-made-limit-block-1: 件 made-limit-block-1(机械限位块 档1(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_1**(几何 20×12×10 mm 取自 media/stl/limit-block-1.stl;质量 1.95 g = 体积 1769.48 mm³ × ρ1100;夹在导轨 MGN12H 上)⇒ 不再「运行期不建模」",
+   "P-made-limit-block-2: 件 made-limit-block-2(机械限位块 档2(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_2**(几何 20×12×10 mm 取自 media/stl/limit-block-2.stl;质量 1.95 g = 体积 1769.03 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+   "P-made-limit-block-3: 件 made-limit-block-3(机械限位块 档3(可调 ±5 mm))⇒ **已补仿真:新增独立成员 limit_block_3**(几何 20×12×10 mm 取自 media/stl/limit-block-3.stl;质量 1.95 g = 体积 1768.58 mm³ × ρ1100)⇒ 不再「运行期不建模」",
+   "P-made-motor-mount: 件 made-motor-mount(电机座(抱箍夹 37D 减速箱))⇒ **已补仿真:新增独立成员 motor_mount**(几何 44×44.213×14 mm 取自 media/stl/motor-mount.stl;质量 6.30 g = 体积 5731.42 mm³ × ρ1100;装在电机板背面、抱住减速箱)⇒ 不再「运行期不建模」",
+   "本 app 的物理是**外部闭式算式**(budget.py)⇒ 内核侧**无逐帧时间演化**(每步同一组量)⇒ ⇒ 动态 CAD 的几何是**静态**的 ⇒ 这是口径不是缺陷 ⇒ 与 telehand(几何动)/lab(状态动)不同"
   ],
   "criteria_requirements": {
-   "flip_ok": {
+   "action_time_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "action_time"
+    ],
+    "reason": "动作时间=行程÷平均速度(含理想回位) ⇒ L1 可见",
     "requires_level": "L1",
-    "reason": "L1 已可判(行程/力窗口);但**接触成立本身是假定** ⇒ 结论应读作'在假定接触成立下成立'"
+    "scope_units": [
+     "drive_machine",
+     "power_ble"
+    ]
+   },
+   "flip_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "stroke",
+     "output_force"
+    ],
+    "reason": "L1 已可判(行程/力窗口);但**接触成立本身是假定** ⇒ 结论应读作'在假定接触成立下成立'",
+    "requires_level": "L1",
+    "scope_units": [
+     "drive_machine"
+    ]
+   },
+   "force_margin_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "output_force"
+    ],
+    "reason": "输出力与需求力之比=算式 ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "drive_machine"
+    ]
+   },
+   "grip_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "grip_friction"
+    ],
+    "reason": "抓握摩擦=系数式 ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "drive_machine"
+    ]
    },
    "mechanism_contact_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "mechanism_contact"
+    ],
+    "reason": "真实接触/摩擦/脱扣过程需接触力学;L1 不可见 ⇒ 该判据在当前粒度**不可判**",
     "requires_level": "L3",
-    "reason": "真实接触/摩擦/脱扣过程需接触力学;L1 不可见 ⇒ 该判据在当前粒度**不可判**"
+    "scope_units": [
+     "drive_machine"
+    ]
+   },
+   "mount_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "clearance_chain"
+    ],
+    "reason": "clearance_chain(装配间隙链)需制造级公差数据;L1 不可见 ⇒ 当前粒度**不可判**",
+    "requires_level": "L4",
+    "scope_units": [
+     "drive_bracket"
+    ]
+   },
+   "paint_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "paint_pressure"
+    ],
+    "reason": "漆面压强=力÷接触面积(包络) ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "drive_machine"
+    ]
+   },
+   "stroke_ok": {
+    "base_level": "L1",
+    "phenomena": [
+     "stroke"
+    ],
+    "reason": "行程=算式输出 ⇒ L1 可见",
+    "requires_level": "L1",
+    "scope_units": [
+     "drive_machine"
+    ]
    }
   },
   "note": "★ 粒度=**现象集合**(不是精度):本级**不可判**的现象已列在 assumptions 里,它们**不算通过**,只算未覆盖;跨级一致性由 tools/validate/fidelity_levels.py 检查"
