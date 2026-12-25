@@ -153,7 +153,12 @@ run "真源一致性 P7(双真源对账)"    python3 tools/validate/check_source
 # ★ **下单包哈希必须跟着「精确档」重算**(2026-12-25 实测踩到):精确档这一步会**重生成网格资产**
 #   ⇒ ⇒ 下单包里记的上游资产哈希**变陈旧**⇒ ⇒ 「包不是上游那份」红(顺序错,不是真缺陷)
 #   ★ **制造清单也要先重算**:下单包记的是「制造清单声明的几何源哈希」⇒ ⇒ 制造清单陈旧 ⇒ 下单包必红
-run "派生刷新:制造清单 + 下单包(哈希跟着精确档重算)" bash -c 'for a in telehand coffee-switch-actuator lab-thermal laser-engraver; do python3 tools/gen_manufacturing_package.py "$a" >/dev/null 2>&1; python3 tools/package/build_order_package.py --app "$a" >/dev/null 2>&1; done'
+#   ★ **DXF 也要先重算**:钣金件的制造清单记的是 **DXF 展开**的几何源哈希 ⇒ ⇒ 尺寸真源一改 ⇒ DXF 陈旧 ⇒ 清单/下单包双红
+run "派生刷新:DXF 展开 + 制造清单 + 下单包(哈希跟着精确档重算)" bash -c '
+  kernel-rs/target/release/dxf-export --app telehand --catalog apps/telehand/catalog/parts-made.json --params apps/telehand/catalog/params.json --space apps/telehand/space/telehand.json --old-dir apps/telehand/media/dxf --out artifacts/telehand/dxf >/dev/null 2>&1
+  kernel-rs/target/release/dxf-export --app coffee-switch-actuator --catalog apps/coffee-switch-actuator/catalog/parts-made.json --space apps/coffee-switch-actuator/space/cs-actuator.json --old-dir apps/coffee-switch-actuator/media/dxf --out artifacts/coffee-switch-actuator/dxf >/dev/null 2>&1
+  for a in telehand coffee-switch-actuator lab-thermal laser-engraver; do python3 tools/gen_manufacturing_package.py "$a" >/dev/null 2>&1; python3 tools/package/build_order_package.py --app "$a" >/dev/null 2>&1; done
+'
 run "下单包 O1–O7"             python3 tools/package/check_order_package.py
 # ★ **建模假定台账**(L-12)：交付报告里的「成立」必须是「**在这些前提下成立**」
 #   ⇒ ⇒ 四台设备都要有台账 + 方向未知的必须落到实测/验收 ⇒ ⇒ 不许给"无条件的成立"

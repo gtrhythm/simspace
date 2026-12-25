@@ -335,12 +335,24 @@ def build(app):
                 geom_src = {"path": os.path.relpath(src_stl, ROOT), "sha256": SHA(src_stl),
                             "kind": "media-stl(面片预览档;无精确档/成员映射 ⇒ 降级使用,显式登记)"}
             elif os.path.isfile(src_mesh):
-                dst = os.path.join(out, "parts", pid + ".stl")
-                tris = mesh_to_stl(src_mesh, dst)
-                stl_rel = f"manufacturing/parts/{pid}.stl"
-                geom_src = {"path": os.path.relpath(src_mesh, ROOT), "sha256": SHA(src_mesh),
-                            "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
-                            "triangles": tris}
+                # ★ **钣金件优先用 DXF(真 2D 外廓)而不是资产包围盒**(2026-12-25 实测):
+                #   板件的工艺是「激光切割」⇒ 下单方要的是**展开轮廓**(DXF)⇒ ⇒
+                #   若落到资产网格(包围盒代表)⇒ ① 工艺与几何源不一致 ② 板件的「展开」属性丢失
+                #   ⇒ ⇒ **DXF 存在 ⇒ 走 DXF**;没有 DXF 才退到资产网格(并显式登记降级)
+                dxf_src = os.path.join(ROOT, f"artifacts/{app}/dxf/{short}.dxf")
+                if os.path.isfile(dxf_src):
+                    dst = os.path.join(out, "sheets", pid + ".dxf")
+                    shutil.copyfile(dxf_src, dst)
+                    sheet_rel = f"manufacturing/sheets/{pid}.dxf"
+                    geom_src = {"path": os.path.relpath(dxf_src, ROOT), "sha256": SHA(dxf_src),
+                                "kind": "dxf(钣金展开,dxf-export 轨产物;真 2D 外廓)"}
+                else:
+                    dst = os.path.join(out, "parts", pid + ".stl")
+                    tris = mesh_to_stl(src_mesh, dst)
+                    stl_rel = f"manufacturing/parts/{pid}.stl"
+                    geom_src = {"path": os.path.relpath(src_mesh, ROOT), "sha256": SHA(src_mesh),
+                                "kind": "asset-mesh(资产层特征树求值;真源 geom_*;※ 无 DXF ⇒ 降级为包围盒代表)",
+                                "triangles": tris}
             else:
                 # 几何来源 3:钣金展开(板件 ⇒ DXF;来源 = dxf 轨产物)
                 dxf_src = os.path.join(ROOT, f"artifacts/{app}/dxf/{short}.dxf")

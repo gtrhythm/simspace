@@ -51,7 +51,18 @@ def load_node(node, attrs, depth=0):
             x = float(val)
             # 米 ⇒ 毫米(与 Rust 侧同一口径:属性以米存,几何以毫米算)
             return x * 1000.0 if dim == "m" else x
-        raise ValueError(f"参数既不是数也不是 $attr 引用: {v!r}")
+        # $member / $variant(与内核 num_or_attr 同口径;P13-A 任务-30)
+        if "$member" in v:
+            members = attrs.get("_members")
+            if members is None or v["$member"] not in members:
+                raise ValueError(f"$member 引用未解析: {v['$member']}")
+            return float(members[v["$member"]])
+        if "$variant" in v:
+            variants = attrs.get("_variant")
+            if variants is None or v["$variant"] not in variants:
+                raise ValueError(f"$variant 引用未解析: {v['$variant']}")
+            return float(variants[v["$variant"]])
+        raise ValueError(f"参数既不是数也不是 $attr/$member/$variant 引用: {v!r}")
 
     def vec(v, default=(0.0, 0.0, 0.0)):
         if v is None:
@@ -130,6 +141,26 @@ def main():
         xmax, ymax, zmax = box.CornerMax().X(), box.CornerMax().Y(), box.CornerMax().Z()
         empty = False
 
+    # 解析面普查(P13-A · S8 判据数据源):圆柱面半径集/平面数/非解析面数
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_SurfaceType
+    from OCP.TopExp import TopExp_Explorer
+    from OCP.TopAbs import TopAbs_FACE
+    cyl_radii = []
+    plane_n = 0
+    other_n = 0
+    from OCP.TopoDS import TopoDS
+    fexp = TopExp_Explorer(shape, TopAbs_FACE)
+    while fexp.More():
+        st = BRepAdaptor_Surface(TopoDS.Face(fexp.Current())).GetType()
+        if st == GeomAbs_SurfaceType.GeomAbs_Cylinder:
+            cyl_radii.append(round(BRepAdaptor_Surface(TopoDS.Face(fexp.Current())).Cylinder().Radius(), 6))
+        elif st == GeomAbs_SurfaceType.GeomAbs_Plane:
+            plane_n += 1
+        else:
+            other_n += 1
+        fexp.Next()
+
     report = {
         "evaluator": "exact-brep/OCCT",
         "kind": kind,
@@ -137,6 +168,12 @@ def main():
         "empty": empty,
         "bbox_mm": [xmin, ymin, zmin, xmax, ymax, zmax],
         "size_mm": [xmax - xmin, ymax - ymin, zmax - zmin],
+        "tier": "exact-brep",
+        "cylindrical_face_radii_mm": sorted(set(cyl_radii)),
+        "cylindrical_face_count": len(cyl_radii),
+        "plane_face_count": plane_n,
+        "nonanalytic_face_count": other_n,
+        "fully_analytic": other_n == 0,
     }
 
     if args.out_step:

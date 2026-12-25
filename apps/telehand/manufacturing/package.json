@@ -8,8 +8,8 @@
   "rows": 112,
   "self_made": 75,
   "purchased": 37,
-  "stl": 75,
-  "sheets": 0,
+  "stl": 70,
+  "sheets": 5,
   "self_made_without_geometry": 0
  },
  "rows": [
@@ -671,7 +671,7 @@
    "category": "unclassified",
    "material": "铝 6061-T6 3 mm",
    "process": "激光切割",
-   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
    "tolerance_band": {
     "nominal_mm": 0.0,
     "lower_mm": -0.1,
@@ -681,35 +681,27 @@
     "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
    },
    "source_geometry": {
-    "path": "apps/telehand/assets/meshes/made-assist-plate.mesh.json",
-    "sha256": "sha256:dd83ac78e27ab9afd6c2132f5e375661d1bc1d45b77f95ed56a391fa6921168c",
-    "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
-    "triangles": 204
+    "path": "artifacts/telehand/dxf/assist-plate.dxf",
+    "sha256": "sha256:1489561a8b8fc1aeb68219b5155ebd749487e3f7b8e26c16cb353c12b2be0e32",
+    "kind": "dxf(钣金展开,dxf-export 轨产物;真 2D 外廓)"
    },
-   "stl": "manufacturing/parts/made-assist-plate.stl",
-   "sheet": null,
-   "print_advice": {
-    "orientation": "最长边平放(贴板),短 轴朝上",
-    "support": "none(底面为平面)",
-    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
-    "layer_height_mm": 0.2,
-    "walls": 3,
-    "aspect_ratio": 39.33
-   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-assist-plate.dxf",
+   "print_advice": null,
    "process_card": "manufacturing/process-cards/made-assist-plate.md",
-   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
    "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
    "trust_source": {
     "bom": "artifacts/telehand/bom.json(part_id 主键)",
     "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
-    "geometry_sha256": "sha256:dd83ac78e27ab9afd6c2132f5e375661d1bc1d45b77f95ed56a391fa6921168c",
+    "geometry_sha256": "sha256:1489561a8b8fc1aeb68219b5155ebd749487e3f7b8e26c16cb353c12b2be0e32",
     "process_card": true,
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
-   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "note": "",
    "closure": {
     "tier": "preview",
-    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
    }
   },
   {
@@ -1184,7 +1176,7 @@
    "category": "unclassified",
    "material": "铝 6061-T6 3 mm",
    "process": "激光切割",
-   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
    "tolerance_band": {
     "nominal_mm": 0.0,
     "lower_mm": -0.1,
@@ -1194,35 +1186,27 @@
     "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
    },
    "source_geometry": {
-    "path": "apps/telehand/assets/meshes/made-master-backplate.mesh.json",
-    "sha256": "sha256:3e82ce3f9b3ea533235417291944c8f4469d5dba2515b1bbc5849eb812163f74",
-    "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
-    "triangles": 204
+    "path": "artifacts/telehand/dxf/master-backplate.dxf",
+    "sha256": "sha256:34b54c9db47063d7ec926c2ed3fd3f93e7be3550e3ac933c9ac82257ce461fb2",
+    "kind": "dxf(钣金展开,dxf-export 轨产物;真 2D 外廓)"
    },
-   "stl": "manufacturing/parts/made-master-backplate.stl",
-   "sheet": null,
-   "print_advice": {
-    "orientation": "最长边平放(贴板),短 轴朝上",
-    "support": "none(底面为平面)",
-    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
-    "layer_height_mm": 0.2,
-    "walls": 3,
-    "aspect_ratio": 44.0
-   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-master-backplate.dxf",
+   "print_advice": null,
    "process_card": "manufacturing/process-cards/made-master-backplate.md",
-   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
    "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
    "trust_source": {
     "bom": "artifacts/telehand/bom.json(part_id 主键)",
     "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
-    "geometry_sha256": "sha256:3e82ce3f9b3ea533235417291944c8f4469d5dba2515b1bbc5849eb812163f74",
+    "geometry_sha256": "sha256:34b54c9db47063d7ec926c2ed3fd3f93e7be3550e3ac933c9ac82257ce461fb2",
     "process_card": true,
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
-   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "note": "",
    "closure": {
     "tier": "preview",
-    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
    }
   },
   {
@@ -1332,7 +1316,7 @@
    "category": "unclassified",
    "material": "铝 6061-T6 3 mm",
    "process": "激光切割",
-   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
    "tolerance_band": {
     "nominal_mm": 0.0,
     "lower_mm": -0.1,
@@ -1342,35 +1326,27 @@
     "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
    },
    "source_geometry": {
-    "path": "apps/telehand/assets/meshes/made-motor-plate.mesh.json",
-    "sha256": "sha256:6049136c80b8932d6c475231873dc216d1f675897c702f171fba9eb65539cc80",
-    "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
-    "triangles": 204
+    "path": "artifacts/telehand/dxf/motor-plate.dxf",
+    "sha256": "sha256:9d7060842847b36145a729b2ad025d7a0ffb37e83176d6c9fdeb3c6bd3e9d8b6",
+    "kind": "dxf(钣金展开,dxf-export 轨产物;真 2D 外廓)"
    },
-   "stl": "manufacturing/parts/made-motor-plate.stl",
-   "sheet": null,
-   "print_advice": {
-    "orientation": "最长边平放(贴板),短 轴朝上",
-    "support": "none(底面为平面)",
-    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
-    "layer_height_mm": 0.2,
-    "walls": 3,
-    "aspect_ratio": 30.67
-   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-motor-plate.dxf",
+   "print_advice": null,
    "process_card": "manufacturing/process-cards/made-motor-plate.md",
-   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
    "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
    "trust_source": {
     "bom": "artifacts/telehand/bom.json(part_id 主键)",
     "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
-    "geometry_sha256": "sha256:6049136c80b8932d6c475231873dc216d1f675897c702f171fba9eb65539cc80",
+    "geometry_sha256": "sha256:9d7060842847b36145a729b2ad025d7a0ffb37e83176d6c9fdeb3c6bd3e9d8b6",
     "process_card": true,
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
-   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "note": "",
    "closure": {
     "tier": "preview",
-    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
    }
   },
   {
@@ -1382,7 +1358,7 @@
    "category": "unclassified",
    "material": "铝 6061-T6 3 mm",
    "process": "激光切割",
-   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
    "tolerance_band": {
     "nominal_mm": 0.0,
     "lower_mm": -0.1,
@@ -1392,35 +1368,27 @@
     "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
    },
    "source_geometry": {
-    "path": "apps/telehand/assets/meshes/made-remote-backplate.mesh.json",
-    "sha256": "sha256:6d085d0cf1cc08ab386c520ec8dabf88035e38b4d07a11fdc4db1b88aeef1e84",
-    "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
-    "triangles": 204
+    "path": "artifacts/telehand/dxf/remote-backplate.dxf",
+    "sha256": "sha256:5138d14e1858b5a168d52772e407df7817c7601957f736a0e08fb06374660eb2",
+    "kind": "dxf(钣金展开,dxf-export 轨产物;真 2D 外廓)"
    },
-   "stl": "manufacturing/parts/made-remote-backplate.stl",
-   "sheet": null,
-   "print_advice": {
-    "orientation": "最长边平放(贴板),短 轴朝上",
-    "support": "none(底面为平面)",
-    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
-    "layer_height_mm": 0.2,
-    "walls": 3,
-    "aspect_ratio": 36.0
-   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-remote-backplate.dxf",
+   "print_advice": null,
    "process_card": "manufacturing/process-cards/made-remote-backplate.md",
-   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
    "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
    "trust_source": {
     "bom": "artifacts/telehand/bom.json(part_id 主键)",
     "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
-    "geometry_sha256": "sha256:6d085d0cf1cc08ab386c520ec8dabf88035e38b4d07a11fdc4db1b88aeef1e84",
+    "geometry_sha256": "sha256:5138d14e1858b5a168d52772e407df7817c7601957f736a0e08fb06374660eb2",
     "process_card": true,
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
-   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "note": "",
    "closure": {
     "tier": "preview",
-    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
    }
   },
   {
@@ -4141,7 +4109,7 @@
    "category": "unclassified",
    "material": "铝 6061-T6 3 mm",
    "process": "激光切割",
-   "tolerance": "标称 ±0.2 mm(FDM 默认档)",
+   "tolerance": "标称 ±0.5 mm(钣金默认档)",
    "tolerance_band": {
     "nominal_mm": 0.0,
     "lower_mm": -0.1,
@@ -4151,35 +4119,27 @@
     "source": "工艺默认档(铣削/车削 ±0.1 mm;非实测)"
    },
    "source_geometry": {
-    "path": "apps/telehand/assets/meshes/made-wrist-bracket.mesh.json",
-    "sha256": "sha256:37d495848ed448fe6d98b5c7edaace33514ba81d62e23dbddd0a0f72ee53dc69",
-    "kind": "asset-mesh(资产层特征树求值;真源 geom_*)",
-    "triangles": 204
+    "path": "artifacts/telehand/dxf/wrist-bracket.dxf",
+    "sha256": "sha256:6795e35ae63dc9067c467b0653194820d6713547c10b0d86cb55f8b23f8941dc",
+    "kind": "dxf(钣金展开,dxf-export 轨产物;真 2D 外廓)"
    },
-   "stl": "manufacturing/parts/made-wrist-bracket.stl",
-   "sheet": null,
-   "print_advice": {
-    "orientation": "最长边平放(贴板),短 轴朝上",
-    "support": "none(底面为平面)",
-    "material_profile": "PLA(工程默认档;目录未给 ⇒ 显式登记)",
-    "layer_height_mm": 0.2,
-    "walls": 3,
-    "aspect_ratio": 23.33
-   },
+   "stl": null,
+   "sheet": "manufacturing/sheets/made-wrist-bracket.dxf",
+   "print_advice": null,
    "process_card": "manufacturing/process-cards/made-wrist-bracket.md",
-   "inspection": "外形尺寸数显卡尺 ±0.2 mm;孔径塞规;层间/表面目测(FDM 默认检验档)",
+   "inspection": "板厚/外形卡尺 ±0.5 mm;孔径塞规(钣金默认检验档)",
    "source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
    "trust_source": {
     "bom": "artifacts/telehand/bom.json(part_id 主键)",
     "manufacturing_source": "目录生成器出处:apps/telehand/tools/gen_cad.py",
-    "geometry_sha256": "sha256:37d495848ed448fe6d98b5c7edaace33514ba81d62e23dbddd0a0f72ee53dc69",
+    "geometry_sha256": "sha256:6795e35ae63dc9067c467b0653194820d6713547c10b0d86cb55f8b23f8941dc",
     "process_card": true,
     "note": "几何 = 资产层/自制 CAD 真源;制造信息 = 目录/卡(缺 ⇒ 显式登记)"
    },
-   "note": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)",
+   "note": "",
    "closure": {
     "tier": "preview",
-    "reason": "尺寸声明来源 = 几何文件自身(目录 key_specs 空 ⇒ 显式登记)"
+    "reason": "无精确档等价(装配层板件/跨指组件);差额口径显式登记,非同源对账对象"
    }
   },
   {

@@ -74,12 +74,13 @@ def voxel_report(tree_path, res):
 RES = 96
 vox_sleeve = voxel_report(tree_sleeve, RES)
 vox_interfere = voxel_report(tree_interfere, RES)
-vox_gap = voxel_report(tree_gap, RES)
+vox_gap = voxel_report(tree_gap, 240)
 
 vox_vol = vox_sleeve["volume_mm3"]
 # 外圆柱体积(解析,作空心率分母——同一声明的解析值,两档通用)
 v_outer = math.pi / 4 * D * D * L
-vox_empty = 1 - vox_vol / v_outer
+# 空心率(lead 公式):V_solid/V_outer ≈ (D²−d²)/D² = 壁材料占包络比
+vox_empty = vox_vol / v_outer
 # 体素量化容差:表面三角形片对体积的误差 ~ 表面积 × voxel 尺寸
 voxel = 40.0 / RES  # grid 覆盖 ~40mm 域
 tol_vox = max(0.02, (math.pi * D * L) * voxel / (v_outer) * 3)
@@ -108,8 +109,8 @@ def exact(tree_path, tag):
     rp = os.path.join(TMP, f"ex-{tag}.json")
     sp = os.path.join(TMP, f"ex-{tag}.step")
     subprocess.run(
-        ["python3", ex, "--tree", tree_path, "--attrs", attrs_path,
-         "--out-step", sp, "--out-report", rp],
+        ["python3", ex, "--csg", tree_path, "--attrs", attrs_path,
+         "--out-step", sp, "--json", rp],
         check=True, capture_output=True)
     return json.load(open(rp)), sp
 
@@ -118,15 +119,15 @@ ex_interfere, _ = exact(tree_interfere, "int")
 ex_gap, _ = exact(tree_gap, "gap")
 
 ex_vol = ex_sleeve["volume_mm3"]
-ex_empty = 1 - ex_vol / v_outer
+ex_empty = ex_vol / v_outer
 ok("A1 空心率(精确)", abs(ex_empty - EXPECT_EMPTY_RATE) < 1e-4,
    f"实测 {ex_empty:.6f} vs 期望 {EXPECT_EMPTY_RATE:.6f}(容差 1e-4)")
 
 radii = ex_sleeve["cylindrical_face_radii_mm"]
 ok("A2 孔径(精确)", any(abs(r - d / 2) < 1e-6 for r in radii),
    f"圆柱面半径集 {radii}(期望含 {d/2})")
-ok("A2b 解析面(精确)", ex_sleeve["analytic"],
-   f"圆柱面 {ex_sleeve['cylindrical_face_count']} · 平面 {ex_sleeve['plane_face_count']} · 非解析 {ex_sleeve['other_face_count']}")
+ok("A2b 解析面(精确)", ex_sleeve["fully_analytic"],
+   f"圆柱面 {ex_sleeve['cylindrical_face_count']} · 平面 {ex_sleeve['plane_face_count']} · 非解析 {ex_sleeve['nonanalytic_face_count']}")
 
 ok("A3a 干涉体积 == 0(精确)", abs(ex_interfere["volume_mm3"]) < 1e-9,
    f"实测 {ex_interfere['volume_mm3']:.2e}mm³")
@@ -139,7 +140,7 @@ import shutil
 art = os.path.join(ROOT, "artifacts", "laser-engraver", "slice-thimble")
 os.makedirs(art, exist_ok=True)
 shutil.copy(ex_step, os.path.join(art, "slice-exact.step"))
-shutil.copy(os.path.join(TMP, "r-sleeve.json-96"), os.path.join(art, "slice-voxel.report.json"))
+shutil.copy(os.path.join(TMP, "r-sleeve.json-96.json"), os.path.join(art, "slice-voxel.report.json"))
 shutil.copy(os.path.join(TMP, "ex-sleeve.json"), os.path.join(art, "slice-exact.report.json"))
 json.dump(tree_sleeve, open(os.path.join(art, "slice-tree.json"), "w"), indent=1)
 json.dump(attrs, open(os.path.join(art, "slice-attrs.json"), "w"), indent=1)
