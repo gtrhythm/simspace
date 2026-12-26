@@ -162,7 +162,7 @@
         0.15,
         0.1
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -292,7 +292,7 @@
         0.32,
         0.05
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -305,7 +305,7 @@
         0.32,
         0.05
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -318,7 +318,7 @@
         0.075,
         0.0
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -435,7 +435,7 @@
         0.32,
         0.05
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -578,7 +578,7 @@
         0.0,
         0.0425
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -591,7 +591,7 @@
         0.0,
         0.0425
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -604,7 +604,7 @@
         0.0,
         0.0425
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -617,7 +617,7 @@
         0.0,
         0.0425
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -630,7 +630,7 @@
         0.0,
         0.0425
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -786,7 +786,7 @@
         0.32,
         0.0285
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -799,7 +799,7 @@
         0.0,
         -0.0025
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -812,7 +812,7 @@
         0.0,
         0.005
       ],
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "status": "undeclared"
     },
     {
@@ -1113,6 +1113,19 @@
       ],
       "parent": "remote_motor_thumb",
       "status": "undeclared"
+    },
+    {
+      "child": "wearer_hand",
+      "fastener": null,
+      "frame": "base",
+      "note": "未声明紧固件(真源无该连接的紧固依据 —— 不许编;见落地稿待办)",
+      "offset_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "parent": "scenario_cond",
+      "status": "undeclared"
     }
   ],
   "packing_rule": "declared 必须可核:真源文本同时出现该连接的父子成员与紧固型号;查不到 ⇒ 显式 undeclared(不许编型号/数量/扭矩)。设备级默认档单列,不冒充连接级声明。",
@@ -1120,11 +1133,11 @@
     "inputs": [
       {
         "path": "space/telehand.json",
-        "sha256": "140e6ee02191560a07ac02ce9ba4f4e602a3cbe980510702e4fd3358747fa47d"
+        "sha256": "d3bf443383d1d687a481e34c6c0a986c5c62b59fc1cb3acf75e705a0d8fb7440"
       },
       {
         "path": "../../artifacts/telehand/csg-tree.json",
-        "sha256": "e27c564ead8d48220e5c5d9fb27caba2a5264596e34f295a4bdb79815004182a"
+        "sha256": "ce8d66cd2c4b2d90c3b460e621099e310512fd846bd8fc2d8f3e6049ddc75786"
       }
     ],
     "packer": {
@@ -1135,7 +1148,7 @@
   "schema": "simspace-fasteners/1.0",
   "summary": {
     "declared": 0,
-    "edges_total": 83,
-    "undeclared": 83
+    "edges_total": 84,
+    "undeclared": 84
   }
 }

@@ -350,7 +350,7 @@ pub fn validate(text: &str, tree_text: Option<&str>) -> Result<Vec<String>, Vec<
 
     // S5 装配索引对账
     if let Some(tt) = tree_text {
-        let mut members: Vec<(String, String, [f64; 3], usize, bool, Vec<(String, usize)>)> =
+        let mut members: Vec<(String, String, [f64; 3], usize, bool, Vec<(String, usize)>, bool)> =
             Vec::new();
         for seg in tt.split("\"member_id\"").skip(1) {
             let q0 = match seg.find('"') {
@@ -370,6 +370,10 @@ pub fn validate(text: &str, tree_text: Option<&str>) -> Result<Vec<String>, Vec<
             // ★ 逐成员的 solid 列表(名字,面数):CSG 成员按叶子拆多个 solid
             //   (object ⇒ object_leaf0/object_leaf1)——不能假设"成员名 == 实体名"。
             let mut solid_list: Vec<(String, usize)> = Vec::new();
+            // ★ 「solids 键**存在**但数组为空」= 该成员是**坐标系节点**(无几何)
+            //   (例:人手参照体 wearer_hand —— 它只提供挂接坐标系,不画实体)⇒
+            //   ⇒ 这种成员**没有实体可查** ⇒ 跳过(但要计数报出来,不许静默)。
+            let has_solids_key = seg.contains("\"solids\"");
             if let Some(spos) = seg.find("\"solids\"") {
                 let tail = &seg[spos..];
                 let mut rest = tail;
@@ -401,7 +405,7 @@ pub fn validate(text: &str, tree_text: Option<&str>) -> Result<Vec<String>, Vec<
                     rest = &after[q0 + 1..];
                 }
             }
-            members.push((mid, gs, color, faces, faceted, solid_list));
+            members.push((mid, gs, color, faces, faceted, solid_list, has_solids_key));
         }
         let faceted_breps = named(&entities, "FACETED_BREP");
         let sbsms = named(&entities, "SHELL_BASED_SURFACE_MODEL");
@@ -472,9 +476,15 @@ pub fn validate(text: &str, tree_text: Option<&str>) -> Result<Vec<String>, Vec<
         }
         let mut local_bad: Vec<String> = Vec::new();
         let mut checked = 0usize;
-        for (mid, _gs, color, faces, faceted, solid_list) in &members {
+        let mut frame_only = 0usize;
+        for (mid, _gs, color, faces, faceted, solid_list, has_solids_key) in &members {
+            // ★ **坐标系节点**(`solids: []` 显式声明)⇒ 没有实体可查 ⇒ 跳过并计数
+            if solid_list.is_empty() && *has_solids_key {
+                frame_only += 1;
+                continue;
+            }
             checked += 1;
-            // 期望的 solid 列表:索引里的 solids[];没有则退回"成员名本身"一个 solid
+            // 期望的 solid 列表:索引里的 solids[];**键不存在**才退回"成员名本身"一个 solid
             let expected: Vec<(String, usize)> = if solid_list.is_empty() {
                 vec![(mid.clone(), *faces)]
             } else {
@@ -547,7 +557,7 @@ pub fn validate(text: &str, tree_text: Option<&str>) -> Result<Vec<String>, Vec<
         }
         if local_bad.is_empty() {
             report.push(format!(
-                "PASS  S5 装配索引对账:{checked} 成员(同名 solid · 面数一致 · 颜色一致;面片化面数==三角形数)"
+                "PASS  S5 装配索引对账:{checked} 成员(同名 solid · 面数一致 · 颜色一致;面片化面数==三角形数);坐标系节点 {frame_only} 个(solids:[] 显式声明 ⇒ 无实体可查 ⇒ 跳过)"
             ));
         } else {
             errs.push(format!("S5:{local_bad:?}"));
