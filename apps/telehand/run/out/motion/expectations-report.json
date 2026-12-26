@@ -1,0 +1,145 @@
+{
+ "schema": "simspace-motion-expectation-report/1.0",
+ "space_id": null,
+ "expectations": [
+  {
+   "id": "E1.motion-realized",
+   "layer": "L1",
+   "title": "手真的动了(运动指令被执行)",
+   "statement": "在 G-worn-motion 工况下,运动剖面走到 0.60 s 时,五指与手腕的指令角都应到达各自满行程(运动比例 ≥ 0.99)。",
+   "source": {
+    "kind": "scenario-declaration",
+    "ref": "apps/telehand/catalog/params.json#/motion",
+    "note": "手怎么动是**场景声明**(外生输入);神经肌肉系统不在框架内 ⇒ 这一条只判『指令有没有被执行』,不判『人能不能做到』。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "b3f8479f96778ca08f6d810255981d734f7c04595ab7ee3cbfe95c6f972664e2",
+      "digest_2": "b3f8479f96778ca08f6d810255981d734f7c04595ab7ee3cbfe95c6f972664e2",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "wrist_joint": "成立",
+     "master_drive_thumb": "成立",
+     "master_drive_index": "成立",
+     "master_drive_middle": "成立",
+     "master_drive_ring": "成立",
+     "master_drive_pinky": "成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E2.tip-force-delivered",
+   "layer": "L2",
+   "title": "握合过程中远端指尖力达到该档目标",
+   "statement": "握合到指令行程(40°)时,远端指尖力应达到该档目标( micro 档 10 N / force 档 60 N)的 90% 以上。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/remote/tip_force_target",
+    "note": "目标值来自参数真源;判据用的是**比值**(tip_force_dyn / tip_force_target)⇒ 阈值跨档位通用。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "1eeb2480fc56b62e15dab07c3bd6c4ec79da566ed14064f6d5520e80d1dfe4d5",
+      "digest_2": "1eeb2480fc56b62e15dab07c3bd6c4ec79da566ed14064f6d5520e80d1dfe4d5",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "checked": 5,
+      "note": "内核(mech.finger_load) vs Python(budget.py S2–S9 口径)的独立实现对拍"
+     }
+    },
+    "per_target": {
+     "master_drive_thumb": "成立",
+     "master_drive_index": "成立",
+     "master_drive_middle": "成立",
+     "master_drive_ring": "成立",
+     "master_drive_pinky": "成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E3.wrist-carrying",
+   "layer": "L1",
+   "title": "设备随手一起转(穿戴保持)",
+   "statement": "手腕转动 30° 时,戴在手上的设备应随手一起转(穿戴保持:不掉、不穿手、不错位)。",
+   "source": {
+    "kind": "user-requirement",
+    "ref": "用户 2026-12-26 原话:『这个设备穿戴在手上,手运动,设备跟着运动』",
+    "note": "这是**穿戴态的核心要求**,但今天判不了。"
+   },
+   "conclusion": "判不了",
+   "attribution": "未覆盖",
+   "evidence": {
+    "uncovered_reason": {
+     "code": "NO_GRAVITY_NO_CONTACT_NO_POSE",
+     "detail": "内核**没有重力/自由落体/静置/自持原语**,也**没有挂接树(placement)的运行期求值** ⇒ 穿戴保持(不掉、不穿手)与位姿跟随今天**没有可判的量**。",
+     "registration": "docs/design/library-gap-ledger.md"
+    }
+   }
+  },
+  {
+   "id": "E4.master-effort-within-human-limit",
+   "layer": "L2",
+   "title": "主端所需关节力矩不超过人的能力上限",
+   "statement": "屈指过程中,主端 MCP 关节力矩不得超过人的能力上限(指尖力 30 N × 指长 85 mm = 2.55 N·m)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/hand/human_fingertip_force_max"
+   },
+   "conclusion": "判不了",
+   "attribution": "无鉴别力",
+   "evidence": {
+    "vacuous_reason": {
+     "detail": "★ **当前的人手代理**把握力定义成『随输出轴转角线性上升到人的上限』⇒ M = F_human·L ≤ 上限 **恒成立** ⇒ 这条期望**没有鉴别力**(恒真)。它仍然被记录,但**不能**用来判设计好坏。",
+     "what_would_make_it_discriminating": "人手模型换成『力由人给定、角度由动力学积分』(mech.revolute 积分人的关节)或接入外部求解器(T3)。"
+    }
+   }
+  }
+ ],
+ "counts": {
+  "成立": 2,
+  "不成立": 0,
+  "判不了": 2
+ }
+}

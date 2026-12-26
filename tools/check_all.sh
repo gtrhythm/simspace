@@ -182,6 +182,10 @@ run "库真源三方一致"            python3 tools/validate/check_library_trut
 #   (落地即抓到两处真缺陷:`heat.from_power` 的清单读集与实现不符、
 #    `le.projector_pose` 的清单写着一个空间里根本不存在的量名 `projector_temp`)
 run "库清单⇄空间读集对账 L-11"   python3 tools/validate/check_space_library_reads.py
+# ★ **运动期望仲裁**(2026-12-26 · ADR-0073):穿戴态运动链的期望声明 + 仲裁程序
+#   ⇒ 顺序:**先查仿真**(确定性/量纲/基线/跨实现对拍)→ **后查期望** → **归因四分类**
+#   ⇒ 判据成立与否**不是**结论;「仿真错 / 期望错 / 设计缺口 / 未覆盖」才是。
+run "运动期望仲裁(ADR-0073)"    python3 tools/validate/check_motion_expectations.py
 
 run "高速基线自洽"              bash tools/perf_gate.sh
 # ★ **M8c 交付门禁**:CAD 装配 STEP 的**位置/结构/命名/在动**四档判定

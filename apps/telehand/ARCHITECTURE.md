@@ -146,6 +146,12 @@
 | `mech.motor@1.0` | pair | `motor_omega` `motor_voltage` `motor_kv` `motor_r` `gear_ratio` `limit_current` `stall_torque` | `motor_torque` `motor_current` `motor_omega_actual` `motor_stalled` | 力矩-转速 + 限流 + 堵转 |
 | `mech.finger_pad@1.0` | pair | `pad_gap` `pad_stiffness` `object_stiffness` `friction_coef` | `pad_force` `pad_contact` `pad_slip` `pad_shear` | 指垫接触 + 摩擦滑移 |
 | `mech.bend_loss@1.0` | pair | `wrap_angle` `friction_coef` `tendon_force` `seg_len` | `bend_loss` `bend_angle` | 弯折节点损耗（可并入 tendon；独立更便于**按弯折角分组取证**） |
+| `mech.joint_command@1.0` | pair | `cmd_angle_start` `cmd_angle_end` `cmd_t_start` `cmd_t_end` `cmd_shape` `cmd_full_deg` | `joint_angle_cmd` `joint_rate_cmd` `motion_ratio` | **外生关节运动指令**(按时间剖面)——「手怎么动」是场景给定的输入 |
+| `mech.finger_drive@1.0` | pair | `joint_angle_cmd` `joint_rate_cmd` `ratio` | `shaft_angle_in` `shaft_rate_in` | 主端指令桥:手指关节角 × 传动比 ⇒ 输出轴角 |
+| `mech.finger_load@1.0` | pair | `shaft_angle_out` `shaft_full_deg` `tip_force_target` `human_force_max` `finger_len` `finger_radius` `drum_radius` `link_efficiency` `cmd_drum_radius` `cable_mu` `cable_wrap_deg` `remote_mu` `remote_wrap_deg` `spool_radius` `tendon_arm` `remote_finger_len` `force_stage` | `joint_torque_cmd` `rope_tension` `shaft_torque_dyn` `cmd_tension` `tendon_tension` `tip_force_dyn` `tip_force_ratio` | 主端载荷链:人力(代理)→ 关节力矩 → 索张力 → 远端指尖力(照抄 `budget.py` S2–S9 口径) |
+
+**穿戴态运动链**（2026-12-26 · ADR-0073）：`mech.joint_command@1.0` → `mech.finger_drive@1.0` →
+`mech.finger_load@1.0` —— 三条**必须同一个成员对**（数据流只在成员对内流动）⇒ 落在 `master_drive_<指>` 上。
 
 **判据**：`mech.range_criterion@1.0`（区间：min/max）、`mech.fidelity_criterion@1.0`（误差 ≤ 阈值）、
 `mech.ratio_criterion@1.0`（助力增益 ≥ 阈值）——**统一落到框架已有的四槽判定记录**。

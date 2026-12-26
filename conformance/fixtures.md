@@ -736,7 +736,7 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 
 > **一句话**:这一节是 **TeleHand 的机械行为库**的规格 —— 穿戴端的传动/助力/离合/索、
 > 传动臂的弯折损耗、远端手的电机与指垫接触,在框架里**怎么算、算到什么数**,写在这里;
-> 实现是 [`../kernel-rs/src/fixtures.rs`](../kernel-rs/src/fixtures.rs)(`mech.*` 11 条),
+> 实现是 [`../kernel-rs/src/fixtures.rs`](../kernel-rs/src/fixtures.rs)(`mech.*` **15 条 = 12 函数 + 3 判据**),
 > 契约是 [`../apps/telehand/ARCHITECTURE.md`](../apps/telehand/ARCHITECTURE.md) §4。
 >
 > ★ **为什么这一节在框架的规格文件里**:行为库的 id / 版本 / 作用域 / 读写集 / 语义 /
@@ -1059,12 +1059,139 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 
 > ★ 本条是**通用下限判据**(与 `conf.min_criterion` 同机制);在 TeleHand 里它判的是**助力增益**。
 
-### 11.13 三条判据的共同点(★ 框架侧的四槽纪律)
+### 11.13 `mech.joint_command@1.0` —— 外生关节运动指令
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `cmd_angle_start` `cmd_angle_end` `cmd_t_start` `cmd_t_end` `cmd_shape` `cmd_full_deg` |
+| 写集 | `joint_angle_cmd` `joint_rate_cmd` `motion_ratio` |
+| 失败 | `cmd_t_end ≤ cmd_t_start` ⇒ `BAD_RESULT`;`cmd_full_deg ≤ 0` ⇒ `BAD_RESULT` |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | `t = view.time()`(**子步的起始时刻**——内核把当前子步的起始时间传给扩展) |
+| ② | 进度:`t ≤ cmd_t_start` ⇒ `u = 0`、`du/dt = 0`;`t ≥ cmd_t_end` ⇒ `u = 1`、`du/dt = 0`;否则 `u_raw = (t − cmd_t_start) / (cmd_t_end − cmd_t_start)` |
+| ③ | 形状码:`cmd_shape < 0.5` ⇒ **线性**(`u = u_raw`、`du/dt = 1/(cmd_t_end − cmd_t_start)`);`cmd_shape ≥ 0.5` ⇒ **平滑阶跃**(`u = 3u_raw² − 2u_raw³`、`du/dt = (6u_raw − 6u_raw²)/(cmd_t_end − cmd_t_start)`) |
+| ④ | `joint_angle_cmd = cmd_angle_start + (cmd_angle_end − cmd_angle_start)·u`(**度**) |
+| ⑤ | `joint_rate_cmd = (cmd_angle_end − cmd_angle_start)· du/dt`(**度/秒**;剖面端点外为 0) |
+| ⑥ | `motion_ratio = min(\|joint_angle_cmd\| / cmd_full_deg, 1)`(**指令角占满行程的比例**,0…1) |
+
+> **精确数值**(线性:`cmd_angle_start = 0`、`cmd_angle_end = 40`、`cmd_t_start = 0.1 s`、`cmd_t_end = 0.6 s`、
+> `cmd_shape = 0`、`cmd_full_deg = 40`;取 `t = 0.35 s`):`u_raw = (0.35 − 0.1)/0.5 = 0.5` ⇒
+> `joint_angle_cmd = 40 × 0.5 = **20.0 度**`、`joint_rate_cmd = 40 × (1/0.5) = **80.0 度/秒**`、
+> `motion_ratio = 20/40 = **0.5**`。
+> **精确数值**(平滑阶跃:同参数、`cmd_shape = 1`、`t = 0.35 s`):`u = 3×0.25 − 2×0.125 = 0.5` ⇒ 角仍是
+> **20.0 度**,但 `du/dt = (6×0.5 − 6×0.25)/0.5 = 3.0` ⇒ `joint_rate_cmd = 40 × 3.0 = **120.0 度/秒**`
+> (端点一阶导为 0 ⇒ 启停不跳变)。
+> **精确数值**(平滑阶跃、`t = 0.225 s` ⇒ `u_raw = 0.25`):`u = 3×0.0625 − 2×0.015625 = 0.15625` ⇒
+> 角 = **6.25 度**、速率 = 40 × (1.125/0.5) = **90.0 度/秒**(线性同一时刻是 10 度 / 80 度/秒 ⇒ 平滑阶跃起动更缓)。
+
+> ★ **两条口径声明**:
+> * **角度单位 = 度**:本空间的角度量纲约定是「度」(`apps/telehand/MODEL.md` §6)⇒ 模型凡是要弧度的地方
+>   **自己换算**(`π/180`)——**本条不需要换算**(剖面两端都给度)。
+> * **这是外生输入**:「手怎么动」由场景给定,**不**由动力学算出来 —— 人的神经肌肉系统不在本框架内
+>   (登记于 [`../docs/design/library-gap-ledger.md`](../docs/design/library-gap-ledger.md) §3-G7 / §6.1-M1)。
+>
+> ★ **形状码**:`0` = 线性,`1` = 平滑阶跃(`3u² − 2u³`);空间生成侧的映射见
+> `apps/telehand/tools/build_space.py:76`(`SHAPE_CODES = {"linear": 0.0, "smoothstep": 1.0}`)。
+>
+> 落地说明(参数来源 · 量纲口径 · 三条诚实边界):
+> [`../docs/design/model-library/worn-motion-chain.md`](../docs/design/model-library/worn-motion-chain.md)。
+
+### 11.14 `mech.finger_drive@1.0` —— 主端指令桥
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `joint_angle_cmd` `joint_rate_cmd` |
+| 写集 | `shaft_angle_in` `shaft_rate_in` |
+| 失败 | 无(写出的值必有限 ⇒ 非有限 ⇒ `NON_FINITE_VALUE`) |
+
+**逐步语义**:
+
+| 步 | 做什么 |
+|---|---|
+| ① | `shaft_angle_in = joint_angle_cmd`(**度**) |
+| ② | `shaft_rate_in = joint_rate_cmd`(**度/秒**) |
+
+> **精确数值**(拇指:`joint_angle_cmd = 20.0 度`、`joint_rate_cmd = 80.0 度/秒`):
+> `shaft_angle_in = **20.0 度**`、`shaft_rate_in = **80.0 度/秒**`。
+
+> ★ **口径(踩过的坑,写在这里免得再踩)**:
+> * ★ **本条不乘传动比**:传动比 `ratio` 由**下游的 `mech.gear_ratio`** 施加一次
+>   (`shaft_angle_out = shaft_angle_in · ratio`)⇒ 若本条再乘一次 ⇒ **比值被乘两遍**
+>   (2026-12-26 **跨实现对拍**实测抓到:`ratio = 0.6` 的拇指 ⇒ 输出轴角少了 `0.36` 倍)⇒ ⇒ **本条是适配器,不是传动级**。
+> * `ratio` 的物理含义 = `Δθ_shaft / Δθ_finger` = `r_finger / r_shaft`(绳传动:降速、力矩放大 `1/ratio`);
+>   校验:`hand.shaft.travel_by_finger_deg` = 85° × ratio ⇒ 与本链自洽。
+> * **角度单位 = 度**(与 `mech.joint_command@1.0` 一致)。
+> * 本条只做**运动学桥**;力/能量链在 `mech.finger_load@1.0`(§11.15)。
+
+### 11.15 `mech.finger_load@1.0` —— 主端载荷链
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `shaft_angle_out` `shaft_full_deg` `tip_force_target` `human_force_max` `finger_len` `finger_radius` `drum_radius` `link_efficiency` `cmd_drum_radius` `cable_mu` `cable_wrap_deg` `remote_mu` `remote_wrap_deg` `spool_radius` `tendon_arm` `remote_finger_len` `force_stage` |
+| 写集 | `joint_torque_cmd` `rope_tension` `shaft_torque_dyn` `cmd_tension` `tendon_tension` `tip_force_dyn` `tip_force_ratio` |
+| 失败 | `shaft_full_deg ≤ 0` ⇒ `BAD_RESULT`;`tip_force_target ≤ 0` ⇒ `BAD_RESULT`;`finger_radius ≤ 0` / `cmd_drum_radius ≤ 0` / `remote_finger_len ≤ 0` ⇒ `BAD_RESULT`;`link_efficiency ∉ (0, 1]` ⇒ `BAD_RESULT` |
+
+**逐步语义**(七级链,逐字照抄 `apps/telehand/tools/budget.py` 的 S2–S9 口径):
+
+| 步 | 做什么 | 写出 |
+|---|---|---|
+| ① | **人力代理**:`u = min(\|shaft_angle_out\| / shaft_full_deg, 1)`;`F_human = human_force_max · u` | —— |
+| ② | `M_joint = F_human · finger_len`(MCP 关节力矩) | `joint_torque_cmd` |
+| ③ | `T_rope = M_joint / finger_radius`(指节绳张力) | `rope_tension` |
+| ④ | `τ_shaft = T_rope · drum_radius · link_efficiency`(绳传动:降速 ⇒ 力矩放大) | `shaft_torque_dyn` |
+| ⑤ | `T_cmd = τ_shaft / cmd_drum_radius`(指令索张力) | `cmd_tension` |
+| ⑥ | `T_tendon = T_cmd / (e^{μ_arm·β_arm} · e^{μ_rem·β_rem})`(绞盘**只减不增**;`β` 用弧度) | `tendon_tension` |
+| ⑦ | `F_tip = T_tendon · (tendon_arm / remote_finger_len) · force_stage`(远端指尖力) | `tip_force_dyn` |
+| ⑧ | `tip_force_ratio = F_tip / tip_force_target`(与目标的可比量,**档位无关** ⇒ 判据阈值可跨档复用) | `tip_force_ratio` |
+
+> **精确数值**(拇指 · micro 档;`shaft_angle_out = 7.2 度` = §11.2 `mech.gear_ratio` 的
+> `shaft_angle_in(12.0) × ratio(0.6)`):`shaft_full_deg = 51.0`、
+> `human_force_max = 30 N`、`finger_len = 0.085 m`、`finger_radius = 0.01 m`、`drum_radius = 0.016667 m`、
+> `link_efficiency = 0.85`、`cmd_drum_radius = 0.007 m`、`cable_mu = 0.1`、`cable_wrap_deg = 150`、
+> `remote_mu = 0.15`、`remote_wrap_deg = 30`、`tendon_arm = 0.01 m`、`remote_finger_len = 0.06 m`、
+> `force_stage = 1.0`、`tip_force_target = 10 N`:
+> ① `u = 7.2/51 = 0.1411764705882353` ⇒ `F_human = **4.235294117647059 N**`;
+> ② `M_joint = 4.235294117647059 × 0.085 = **0.36 N·m**`;
+> ③ `T_rope = 0.36/0.01 = **36.0 N**`;
+> ④ `τ_shaft = 36.0 × 0.016667 × 0.85 = **0.5100102 N·m**`;
+> ⑤ `T_cmd = 0.5100102/0.007 = **72.8586 N**`;
+> ⑥ `e^{0.1×150°} = **1.2992658676977813**`、`e^{0.15×30°} = **1.0817064238953293**` ⇒
+> `T_tendon = 72.8586 / (1.2992658676977813 × 1.0817064238953293) = **51.84100157299814 N**`;
+> ⑦ `F_tip = 51.84100157299814 × (0.01/0.06) × 1.0 = **8.640166928833024 N**`;
+> ⑧ `tip_force_ratio = 8.640166928833024/10 = **0.8640166928833024**`。
+
+> ★ **三条口径声明**:
+> * **助力不在本条里**:助力带/离合那一级(预算 S4)是**准静态叠加**,与手的时变动作不是同一个量纲口径
+>   ⇒ 本条只算「人力链」;助力增益仍由预算轨判(登记为已知缺口)。
+> * **人力代理是契约,不是生理模型**:`F_human` 与角度的线性关系是**声明的人手代理**,
+>   用来把「手在动」变成「链上有力」;真实的人机关系需要外部求解器(框架 T3)。
+> * **摩擦只减不增**:与 `budget.py` S6/S7 同一口径(曾写成乘法导致张力反增,已修正)。
+>
+> ★ **诚实记账(读而不算)**:读集里的 `spool_radius`(远端卷筒半径)在本条**不参与任何算式** ——
+> 预算 S8 的 `τ_spool = T_tendon · r_spool` 不在本条的七级链里;它留在读集里,是为了让空间能声明它、
+> 也为了让后续接 S8 时不必改读集。
+>
+> 落地说明(参数来源 · 量纲口径 · 三条诚实边界):
+> [`../docs/design/model-library/worn-motion-chain.md`](../docs/design/model-library/worn-motion-chain.md)。
+
+> ★ **小节号说明(诚实记账)**:规格锚点 `§11.13` / `§11.14` / `§11.15` 由能力清单与注册表固定
+> (`kernel-rs/src/fixtures.rs` 的 `library_manifest()`)⇒ 本节**末尾**原有的三条汇总小节
+> (11.13 共同点 / 11.14 精确数值汇总 / 11.15 钉住它们的用例)**沿用旧号未改** ⇒ 与上面三条**重号**
+> (登记项;内核 `--library check` 只按条目 id 检索,不受影响)。
+
+### 11.16 三条判据的共同点(★ 框架侧的四槽纪律)
 
 三条判据的产出**全部落到框架已有的四槽判定记录**(`conclusion` / `witness` / `dependency` / `uncovered`)
 ⇒ **没有新增槽、没有新增结论词**(只有框架既有的 `成立` / `不成立` / `判不了` 三态)。
 
-### 11.14 精确数值汇总(手算逐位可复核)
+### 11.17 精确数值汇总(手算逐位可复核)
 
 | 条目 | 输入 | 输出(精确值) |
 |---|---|---|
@@ -1081,7 +1208,7 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 | `mech.bend_loss` | `μ = 0.18`、`β = π/6`、`F = 100`、`L = 0.2` | `bend_loss = **49.41599017286124** N/m` |
 | `mech.freeze` | `angle_err_deg_in = 1.5`、`assist_gain_in = 2.5`、… | `assist_gain = **2.5**`、`angle_err_deg = **1.5**`(同名搬运,读缺失 ⇒ 0) |
 
-### 11.15 钉住它们的用例
+### 11.18 钉住它们的用例
 
 | 用例 | 钉住什么 |
 |---|---|

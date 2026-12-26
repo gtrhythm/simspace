@@ -2254,6 +2254,26 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "mech.ratio_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:助力增益(增益 ≥ 阈值)",
             scope: "declaration", reads: None, writes: None, spec: "§11.12" },
+        // ---- `mech.*` 穿戴态运动链(2026-12-26;ADR-0073)------------------------
+        LibraryEntry { id: "mech.joint_command", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
+            scope: "pair",
+            reads: Some(&["cmd_angle_start", "cmd_angle_end", "cmd_t_start", "cmd_t_end", "cmd_shape", "cmd_full_deg"]),
+            writes: Some(&["joint_angle_cmd", "joint_rate_cmd", "motion_ratio"]), spec: "§11.13" },
+        LibraryEntry { id: "mech.finger_drive", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "主端指令桥:手指关节角 ⇒ 传动级输入轴角(传动比由 mech.gear_ratio 施加一次)",
+            scope: "pair",
+            reads: Some(&["joint_angle_cmd", "joint_rate_cmd"]),
+            writes: Some(&["shaft_angle_in", "shaft_rate_in"]), spec: "§11.14" },
+        LibraryEntry { id: "mech.finger_load", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "主端载荷链:人力(代理)→ 关节力矩 → 索张力 → 远端指尖力(照抄 budget.py S2–S9 口径)",
+            scope: "pair",
+            reads: Some(&["shaft_angle_out", "shaft_full_deg", "tip_force_target", "human_force_max",
+                          "finger_len", "finger_radius", "drum_radius", "link_efficiency", "cmd_drum_radius",
+                          "cable_mu", "cable_wrap_deg", "remote_mu", "remote_wrap_deg",
+                          "spool_radius", "tendon_arm", "remote_finger_len", "force_stage"]),
+            writes: Some(&["joint_torque_cmd", "rope_tension", "shaft_torque_dyn",
+                           "cmd_tension", "tendon_tension", "tip_force_dyn", "tip_force_ratio"]), spec: "§11.15" },
         LibraryEntry { id: "gear.rotary_drive", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
             scope: "member", reads: Some(&["theta", "omega"]), writes: Some(&["theta"]), spec: "docs/design/model-library/gear-mesh.md" },
@@ -2440,6 +2460,12 @@ pub fn make_registry() -> Registry {
         ("mech.range_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_range_criterion),
         ("mech.fidelity_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_fidelity_criterion),
         ("mech.ratio_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_ratio_criterion),
+        // ---- 穿戴态运动链(2026-12-26;ADR-0073)--------------------------------
+        //   「手怎么动」是**外生输入**(神经肌肉系统不在框架内)⇒ 指令剖面模型;
+        //   「手动了设备怎么跟」= 主端指令桥;「功能怎么随动」= 主端载荷链。
+        ("mech.joint_command", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_joint_command),
+        ("mech.finger_drive", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_finger_drive),
+        ("mech.finger_load", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_finger_load),
         // ---- 行为库 `cs-v1`(咖啡机开关执行器;2026-12-12)----------------------
         //
         // 契约:`apps/coffee-switch-actuator/MODEL.md` §3 · 落地稿:`docs/design/model-library/coffee-behaviors.md`。
@@ -3896,6 +3922,476 @@ pub unsafe extern "C" fn simspace_fx_mech_freeze(
                     return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
                 }
             }
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---- `mech.joint_command@1.0` —— 外生关节运动指令(按时间剖面) ---------------
+
+/// `mech.joint_command@1.0` —— 成员对级:**外生关节运动指令**。
+///
+/// ## 语义(逐步可复核)
+///
+/// ① `t = view.time()`(**子步的起始时刻**——内核把当前子步的起始时间传给扩展);
+/// ② 剖面参数:`u = (t − cmd_t_start) / (cmd_t_end − cmd_t_start)`;
+///    `t ≤ cmd_t_start` ⇒ `u = 0`;`t ≥ cmd_t_end` ⇒ `u = 1`;
+/// ③ 形状:`cmd_shape = 0` ⇒ 线性(`u`);`cmd_shape = 1` ⇒ 平滑阶跃(`3u² − 2u³`);
+/// ④ `joint_angle_cmd = cmd_angle_start + (cmd_angle_end − cmd_angle_start)·u`;
+/// ⑤ `joint_rate_cmd = (cmd_angle_end − cmd_angle_start)·du/dt`(剖面端点外为 0)。
+///
+/// ## ★ 两条口径声明
+///
+/// * **角度单位 = 度**:本空间的角度量纲约定是「度」(见 `apps/telehand/MODEL.md` 量表)
+///   ⇒ 模型凡是要弧度的地方**自己换算**(`π/180`)。
+/// * **这是外生输入**:「手怎么动」由场景给定,**不**由动力学算出来
+///   ——人的神经肌肉系统不在本框架内(登记于 `docs/design/library-gap-ledger.md`)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_joint_command(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let start_slot = match need_read(&view, "cmd_angle_start") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let end_slot = match need_read(&view, "cmd_angle_end") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let t0_slot = match need_read(&view, "cmd_t_start") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let t1_slot = match need_read(&view, "cmd_t_end") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let shape_slot = match need_read(&view, "cmd_shape") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let full_slot = match need_read(&view, "cmd_full_deg") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_angle = match need_write(&view, "joint_angle_cmd") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_rate = match need_write(&view, "joint_rate_cmd") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_ratio = match need_write(&view, "motion_ratio") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    let t = view.time();
+    for target in 0..view.target_count() {
+        let a0 = match view.read_value(start_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let a1 = match view.read_value(end_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let t0 = match view.read_value(t0_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let t1 = match view.read_value(t1_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let shape = match view.read_value(shape_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let full_deg = match view.read_value(full_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if !(t1 > t0) {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/cmd_t_end",
+                "运动剖面的时间窗必须是正区间(cmd_t_end > cmd_t_start)",
+                "把 cmd_t_end 设成比 cmd_t_start 大的时刻",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let span = a1 - a0;
+        let (u, du) = if t <= t0 {
+            (0.0, 0.0)
+        } else if t >= t1 {
+            (1.0, 0.0)
+        } else {
+            let raw = (t - t0) / (t1 - t0);
+            let shaped = if shape >= 0.5 {
+                // 平滑阶跃:3u² − 2u³ ⇒ 端点一阶导为 0(启停不跳变)
+                (3.0 * raw * raw - 2.0 * raw * raw * raw, 6.0 * raw - 6.0 * raw * raw)
+            } else {
+                (raw, 1.0)
+            };
+            (shaped.0, shaped.1 / (t1 - t0))
+        };
+        let angle = a0 + span * u;
+        let rate = span * du;
+        if !(full_deg > 0.0) {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/cmd_full_deg",
+                "指令行程角必须为正",
+                "把 cmd_full_deg 设成该关节的满行程角(度)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        // ★ 「运动确实发生了吗」的可机检量:指令角占满行程的比例(0…1)
+        let ratio = (angle.abs() / full_deg).min(1.0);
+        if write_finite(&view, w_angle, target, angle).is_err()
+            || write_finite(&view, w_rate, target, rate).is_err()
+            || write_finite(&view, w_ratio, target, ratio).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---- `mech.finger_drive@1.0` —— 手指关节角 → 输出轴角(主端指令桥) -----------
+
+/// `mech.finger_drive@1.0` —— 成员对级:**主端指令桥**(手指关节角 → 传动级输入轴角)。
+///
+/// ## 语义
+///
+/// ① `shaft_angle_in = joint_angle_cmd`;
+/// ② `shaft_rate_in = joint_rate_cmd`。
+///
+/// ## ★ 口径(踩过的坑,写在这里免得再踩)
+///
+/// * **本条不乘传动比**:传动比 `ratio` 由**下游的 `mech.gear_ratio`** 施加一次
+///   (`shaft_angle_out = shaft_angle_in · ratio`)。若本条再乘一次 ⇒ 比值被乘两遍
+///   (实测:`ratio = 0.6` 的拇指 ⇒ 输出轴角少了 0.36 倍)⇒ **本条是适配器,不是传动级**。
+/// * ★ `ratio` 的物理含义 = `Δθ_shaft / Δθ_finger` = `r_finger / r_shaft`(绳传动:降速、力矩放大 `1/ratio`)。
+///   校验:`travel_by_finger_deg`(`hand.shaft`)= 85° × ratio ⇒ 与本链自洽。
+/// * **角度单位 = 度**(与空间的角度约定一致;见 `mech.joint_command@1.0`)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_finger_drive(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let angle_slot = match need_read(&view, "joint_angle_cmd") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rate_slot = match need_read(&view, "joint_rate_cmd") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_angle = match need_write(&view, "shaft_angle_in") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_rate = match need_write(&view, "shaft_rate_in") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    for target in 0..view.target_count() {
+        let angle = match view.read_value(angle_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let rate = match view.read_value(rate_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if write_finite(&view, w_angle, target, angle).is_err()
+            || write_finite(&view, w_rate, target, rate).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---- `mech.finger_load@1.0` —— 主端载荷链(人力 → 索张力 → 远端指尖力) ------
+
+/// `mech.finger_load@1.0` —— 成员对级:**主端载荷链**(人力 → 索张力 → 远端指尖力)。
+///
+/// ## 语义(逐级照抄 `apps/telehand/tools/budget.py` 的 S2–S9 口径)
+///
+/// ① **人力代理**:握力随输出轴转角线性上升
+///    `u = clamp(|shaft_angle_out| / cmd_full_deg, 0, 1)`;`F_human = human_force_max · u`;
+///    (`cmd_full_deg` = 满行程时的输出轴角;`human_force_max` = 人的指尖力上限)
+/// ② `M_joint = F_human · finger_len` ⇒ `joint_torque_cmd`(MCP 关节力矩);
+/// ③ `T_rope = M_joint / finger_radius` ⇒ `rope_tension`(指节绳张力);
+/// ④ `τ_shaft = T_rope · drum_radius · link_efficiency` ⇒ `shaft_torque_dyn`;
+/// ⑤ `T_cmd = τ_shaft / cmd_drum_radius` ⇒ `cmd_tension`(指令索张力);
+/// ⑥ `T_tendon = T_cmd / (e^{μ_arm·β_arm} · e^{μ_rem·β_rem})` ⇒ `tendon_tension`;
+///    (绞盘**只减不增**:臂内绕行 + 远端腱导向)
+/// ⑦ `F_tip = T_tendon · (tendon_arm / remote_finger_len) · force_stage` ⇒ `tip_force_dyn`。
+///
+/// ## ★ 三条口径声明
+///
+/// * **助力不在本条里**:助力带/离合那一级(预算 S4)是**准静态叠加**,与手的时变动作
+///   不是同一个量纲口径 ⇒ 本条只算「人力链」;助力增益仍由预算轨判(登记为已知缺口)。
+/// * **人力代理是契约,不是生理模型**:`F_human` 与角度的线性关系是**声明的人手代理**,
+///   用来把「手在动」变成「链上有力」;真实的人机关系需要外部求解器(框架 T3)。
+/// * **摩擦只减不增**:与 `budget.py` S6/S7 同一口径(曾写成乘法导致张力反增,已修正)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_finger_load(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let shaft_slot = match need_read(&view, "shaft_angle_out") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let full_slot = match need_read(&view, "shaft_full_deg") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let target_slot = match need_read(&view, "tip_force_target") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let fmax_slot = match need_read(&view, "human_force_max") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let flen_slot = match need_read(&view, "finger_len") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let frad_slot = match need_read(&view, "finger_radius") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let drum_slot = match need_read(&view, "drum_radius") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let eff_slot = match need_read(&view, "link_efficiency") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let cmd_drum_slot = match need_read(&view, "cmd_drum_radius") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let arm_mu_slot = match need_read(&view, "cable_mu") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let arm_wrap_slot = match need_read(&view, "cable_wrap_deg") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rem_mu_slot = match need_read(&view, "remote_mu") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rem_wrap_slot = match need_read(&view, "remote_wrap_deg") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let spool_slot = match need_read(&view, "spool_radius") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let arm_slot = match need_read(&view, "tendon_arm") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rlen_slot = match need_read(&view, "remote_finger_len") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let stage_slot = match need_read(&view, "force_stage") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    let w_torque = match need_write(&view, "joint_torque_cmd") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_rope = match need_write(&view, "rope_tension") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_shaft = match need_write(&view, "shaft_torque_dyn") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_cmd = match need_write(&view, "cmd_tension") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_tendon = match need_write(&view, "tendon_tension") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_tip = match need_write(&view, "tip_force_dyn") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_ratio = match need_write(&view, "tip_force_ratio") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    for target in 0..view.target_count() {
+        let shaft_deg = match view.read_value(shaft_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let full_deg = match view.read_value(full_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let f_max = match view.read_value(fmax_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let finger_len = match view.read_value(flen_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let finger_r = match view.read_value(frad_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let drum_r = match view.read_value(drum_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let eff = match view.read_value(eff_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let cmd_r = match view.read_value(cmd_drum_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let arm_mu = match view.read_value(arm_mu_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let arm_wrap = match view.read_value(arm_wrap_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let rem_mu = match view.read_value(rem_mu_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let rem_wrap = match view.read_value(rem_wrap_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let spool_r = match view.read_value(spool_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let tendon_arm = match view.read_value(arm_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let remote_len = match view.read_value(rlen_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let stage = match view.read_value(stage_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let tip_target = match view.read_value(target_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+
+        if !(full_deg > 0.0) {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/shaft_full_deg",
+                "满行程角必须为正",
+                "把 shaft_full_deg 设成该指的满行程输出轴角(度)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if !(tip_target > 0.0) {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/tip_force_target",
+                "指尖力目标必须为正",
+                "把 tip_force_target 设成该档位的目标指尖力(N)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if !(finger_r > 0.0) || !(cmd_r > 0.0) || !(remote_len > 0.0) {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/finger_radius",
+                "有效半径 / 卷筒半径 / 远端指长必须为正",
+                "把 finger_radius、cmd_drum_radius、remote_finger_len 设成实际值(> 0)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if !(eff > 0.0) || eff > 1.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/link_efficiency",
+                "传动效率必须落在 (0, 1]",
+                "把 link_efficiency 设成实际效率",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+
+        // ① 人力代理(线性)
+        let u = (shaft_deg.abs() / full_deg).min(1.0);
+        let f_human = f_max * u;
+        // ②③ 关节力矩 → 指节绳张力
+        let m_joint = f_human * finger_len;
+        let t_rope = m_joint / finger_r;
+        // ④ 输出轴力矩(绳传动:降速 ⇒ 力矩放大)
+        let tau_shaft = t_rope * drum_r * eff;
+        // ⑤ 指令索张力
+        let t_cmd = tau_shaft / cmd_r;
+        // ⑥ 绞盘损耗(只减不增)
+        let arm_gain = (arm_mu * arm_wrap.to_radians()).exp();
+        let rem_gain = (rem_mu * rem_wrap.to_radians()).exp();
+        let t_tendon = t_cmd / (arm_gain * rem_gain);
+        // ⑦ 远端指尖力(F = T·ρ/L)
+        let f_tip = t_tendon * (tendon_arm / remote_len) * stage;
+        // ★ 与目标的可比量(档位无关 ⇒ 判据阈值可以跨档复用)
+        let f_ratio = f_tip / tip_target;
+
+        if write_finite(&view, w_torque, target, m_joint).is_err()
+            || write_finite(&view, w_rope, target, t_rope).is_err()
+            || write_finite(&view, w_shaft, target, tau_shaft).is_err()
+            || write_finite(&view, w_cmd, target, t_cmd).is_err()
+            || write_finite(&view, w_tendon, target, t_tendon).is_err()
+            || write_finite(&view, w_tip, target, f_tip).is_err()
+            || write_finite(&view, w_ratio, target, f_ratio).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
         }
     }
     set_result(&mut *outcome, &Json::obj());

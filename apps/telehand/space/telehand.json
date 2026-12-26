@@ -15,7 +15,140 @@
    "groups": [
     "control"
    ],
-   "vars": {},
+   "vars": {
+    "joint_angle_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "joint_rate_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "motion_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "angle_err_deg": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "assist_gain": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "backlash_deg": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "energy_J": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "loss_frac": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "tension_var": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    },
+    "tip_force_N": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "scenario_cond",
+       "wearer_hand"
+      ],
+      "id": "wrist_joint"
+     }
+    }
+   },
    "attrs": {
     "remote_mode": {
      "dim": null,
@@ -52,6 +185,126 @@
     "bend_deg_per_joint": {
      "dim": null,
      "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.45,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "angle_err_deg_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "assist_gain_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "backlash_deg_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "energy_J_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "loss_frac_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tension_var_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_N_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "freeze_role": {
+     "dim": null,
+     "value": "freeze",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -302,6 +555,116 @@
       "id": "master_drive_thumb"
      }
     },
+    "joint_angle_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "joint_rate_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "motion_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "joint_torque_cmd": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "rope_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "shaft_torque_dyn": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "cmd_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "tendon_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "tip_force_dyn": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "tip_force_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.25,
@@ -316,6 +679,28 @@
     "backlash_deg": {
      "dim": null,
      "value": 0.25094128780628633,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_thumb",
+       "master_shaft_thumb"
+      ],
+      "id": "master_drive_thumb"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "glove_link_thumb",
@@ -557,22 +942,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 51.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 5.016606544995707,
@@ -581,9 +950,185 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 51.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.016667,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.06,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -705,6 +1250,28 @@
     "assist_gain": {
      "dim": null,
      "value": 3.255274705682466,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_thumb"
+      ],
+      "id": "master_clutch_thumb"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_thumb"
+      ],
+      "id": "master_clutch_thumb"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "clutch",
@@ -965,22 +1532,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 51.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 5.016606544995707,
@@ -989,9 +1540,193 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 51.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_radius": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.016667,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.06,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -1383,6 +2118,28 @@
     "loss_frac": {
      "dim": null,
      "value": 0.23033458750676017,
+     "owner": {
+      "pair": [
+       "arm_guide_1",
+       "cable_thumb"
+      ],
+      "id": "bowden_thumb"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_1",
+       "cable_thumb"
+      ],
+      "id": "bowden_thumb"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "arm_guide_1",
@@ -1823,6 +2580,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "remote_motor_thumb",
+       "remote_spool_thumb"
+      ],
+      "id": "remote_drive_thumb"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_motor_thumb",
+       "remote_spool_thumb"
+      ],
+      "id": "remote_drive_thumb"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "remote_motor_thumb",
@@ -2684,6 +3463,28 @@
       "id": "remote_tendon_thumb"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_thumb",
+       "remote_spool_thumb"
+      ],
+      "id": "remote_tendon_thumb"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_thumb",
+       "remote_spool_thumb"
+      ],
+      "id": "remote_tendon_thumb"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -3081,6 +3882,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_thumb"
+      ],
+      "id": "pad_contact_thumb"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_thumb"
+      ],
+      "id": "pad_contact_thumb"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "object",
@@ -3626,6 +4449,116 @@
       "id": "master_drive_index"
      }
     },
+    "joint_angle_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "joint_rate_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "motion_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "joint_torque_cmd": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "rope_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "shaft_torque_dyn": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "cmd_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "tendon_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "tip_force_dyn": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "tip_force_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.25,
@@ -3640,6 +4573,28 @@
     "backlash_deg": {
      "dim": null,
      "value": 0.25094128780628633,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_index",
+       "master_shaft_index"
+      ],
+      "id": "master_drive_index"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "glove_link_index",
@@ -3881,22 +4836,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 76.5,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.8124398783290396,
@@ -3905,9 +4844,185 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 76.5,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.012222,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.075,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -4029,6 +5144,28 @@
     "assist_gain": {
      "dim": null,
      "value": 3.255274705682466,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_index"
+      ],
+      "id": "master_clutch_index"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_index"
+      ],
+      "id": "master_clutch_index"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "clutch",
@@ -4289,22 +5426,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 76.5,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.8124398783290396,
@@ -4313,9 +5434,193 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 76.5,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_radius": {
+     "dim": "m",
+     "value": 0.011,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.012222,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.075,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -4643,6 +5948,28 @@
     "loss_frac": {
      "dim": null,
      "value": 0.23033458750676017,
+     "owner": {
+      "pair": [
+       "arm_guide_2",
+       "cable_index"
+      ],
+      "id": "bowden_index"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_2",
+       "cable_index"
+      ],
+      "id": "bowden_index"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "arm_guide_2",
@@ -5083,6 +6410,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "remote_motor_index",
+       "remote_spool_index"
+      ],
+      "id": "remote_drive_index"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_motor_index",
+       "remote_spool_index"
+      ],
+      "id": "remote_drive_index"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "remote_motor_index",
@@ -5944,6 +7293,28 @@
       "id": "remote_tendon_index"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_index",
+       "remote_spool_index"
+      ],
+      "id": "remote_tendon_index"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_index",
+       "remote_spool_index"
+      ],
+      "id": "remote_tendon_index"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -6341,6 +7712,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_index"
+      ],
+      "id": "pad_contact_index"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_index"
+      ],
+      "id": "pad_contact_index"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "object",
@@ -6886,6 +8279,116 @@
       "id": "master_drive_middle"
      }
     },
+    "joint_angle_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "joint_rate_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "motion_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "joint_torque_cmd": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "rope_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "shaft_torque_dyn": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "cmd_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "tendon_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "tip_force_dyn": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "tip_force_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.25,
@@ -6900,6 +8403,28 @@
     "backlash_deg": {
      "dim": null,
      "value": 0.25094128780628633,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_middle",
+       "master_shaft_middle"
+      ],
+      "id": "master_drive_middle"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "glove_link_middle",
@@ -7141,22 +8666,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 85.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.5716065449957064,
@@ -7165,9 +8674,185 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 85.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7289,6 +8974,28 @@
     "assist_gain": {
      "dim": null,
      "value": 3.255274705682466,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_middle"
+      ],
+      "id": "master_clutch_middle"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_middle"
+      ],
+      "id": "master_clutch_middle"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "clutch",
@@ -7549,22 +9256,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 85.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.5716065449957064,
@@ -7573,9 +9264,193 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 85.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_radius": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -7903,6 +9778,28 @@
     "loss_frac": {
      "dim": null,
      "value": 0.23033458750676017,
+     "owner": {
+      "pair": [
+       "arm_guide_3",
+       "cable_middle"
+      ],
+      "id": "bowden_middle"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_3",
+       "cable_middle"
+      ],
+      "id": "bowden_middle"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "arm_guide_3",
@@ -8343,6 +10240,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "remote_motor_middle",
+       "remote_spool_middle"
+      ],
+      "id": "remote_drive_middle"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_motor_middle",
+       "remote_spool_middle"
+      ],
+      "id": "remote_drive_middle"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "remote_motor_middle",
@@ -9204,6 +11123,28 @@
       "id": "remote_tendon_middle"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_middle",
+       "remote_spool_middle"
+      ],
+      "id": "remote_tendon_middle"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_middle",
+       "remote_spool_middle"
+      ],
+      "id": "remote_tendon_middle"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -9601,6 +11542,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_middle"
+      ],
+      "id": "pad_contact_middle"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_middle"
+      ],
+      "id": "pad_contact_middle"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "object",
@@ -10146,6 +12109,116 @@
       "id": "master_drive_ring"
      }
     },
+    "joint_angle_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "joint_rate_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "motion_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "joint_torque_cmd": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "rope_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "shaft_torque_dyn": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "cmd_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "tendon_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "tip_force_dyn": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "tip_force_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.25,
@@ -10160,6 +12233,28 @@
     "backlash_deg": {
      "dim": null,
      "value": 0.25094128780628633,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_ring",
+       "master_shaft_ring"
+      ],
+      "id": "master_drive_ring"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "glove_link_ring",
@@ -10401,22 +12496,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 85.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.5716065449957064,
@@ -10425,9 +12504,185 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 85.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -10549,6 +12804,28 @@
     "assist_gain": {
      "dim": null,
      "value": 3.255274705682466,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_ring"
+      ],
+      "id": "master_clutch_ring"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_ring"
+      ],
+      "id": "master_clutch_ring"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "clutch",
@@ -10809,22 +13086,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 85.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.5716065449957064,
@@ -10833,9 +13094,193 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 85.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_radius": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.08,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -11163,6 +13608,28 @@
     "loss_frac": {
      "dim": null,
      "value": 0.23033458750676017,
+     "owner": {
+      "pair": [
+       "arm_guide_4",
+       "cable_ring"
+      ],
+      "id": "bowden_ring"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_4",
+       "cable_ring"
+      ],
+      "id": "bowden_ring"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "arm_guide_4",
@@ -11603,6 +14070,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "remote_motor_ring",
+       "remote_spool_ring"
+      ],
+      "id": "remote_drive_ring"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_motor_ring",
+       "remote_spool_ring"
+      ],
+      "id": "remote_drive_ring"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "remote_motor_ring",
@@ -12464,6 +14953,28 @@
       "id": "remote_tendon_ring"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_ring",
+       "remote_spool_ring"
+      ],
+      "id": "remote_tendon_ring"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_ring",
+       "remote_spool_ring"
+      ],
+      "id": "remote_tendon_ring"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -12861,6 +15372,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_ring"
+      ],
+      "id": "pad_contact_ring"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_ring"
+      ],
+      "id": "pad_contact_ring"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "object",
@@ -13406,6 +15939,116 @@
       "id": "master_drive_pinky"
      }
     },
+    "joint_angle_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "joint_rate_cmd": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "motion_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "joint_torque_cmd": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "rope_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "shaft_torque_dyn": {
+     "dim": "N*m",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "cmd_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "tendon_tension": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "tip_force_dyn": {
+     "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "tip_force_ratio": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.25,
@@ -13420,6 +16063,28 @@
     "backlash_deg": {
      "dim": null,
      "value": 0.25094128780628633,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "glove_link_pinky",
+       "master_shaft_pinky"
+      ],
+      "id": "master_drive_pinky"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "glove_link_pinky",
@@ -13661,22 +16326,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 76.5,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.8124398783290396,
@@ -13685,9 +16334,185 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 76.5,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.011667,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.065,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -13809,6 +16634,28 @@
     "assist_gain": {
      "dim": null,
      "value": 3.255274705682466,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_pinky"
+      ],
+      "id": "master_clutch_pinky"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "clutch",
+       "master_shaft_pinky"
+      ],
+      "id": "master_clutch_pinky"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "clutch",
@@ -14069,22 +16916,6 @@
       "version": "1.0"
      }
     },
-    "shaft_angle_in": {
-     "dim": null,
-     "value": 76.5,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
-    "shaft_rate_in": {
-     "dim": null,
-     "value": 0.0,
-     "source": {
-      "id": "telehand.mech-v1",
-      "version": "1.0"
-     }
-    },
     "shaft_torque_in": {
      "dim": "N*m",
      "value": 3.8124398783290396,
@@ -14093,9 +16924,193 @@
       "version": "1.0"
      }
     },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.6,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 40.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "shaft_full_deg": {
+     "dim": null,
+     "value": 76.5,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "human_force_max": {
+     "dim": "N",
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_len": {
+     "dim": "m",
+     "value": 0.085,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "finger_radius": {
+     "dim": "m",
+     "value": 0.0105,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "drum_radius": {
+     "dim": "m",
+     "value": 0.011667,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "link_efficiency": {
+     "dim": null,
+     "value": 0.85,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_drum_radius": {
+     "dim": "m",
+     "value": 0.007,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_mu": {
+     "dim": null,
+     "value": 0.1,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cable_wrap_deg": {
+     "dim": null,
+     "value": 150.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_mu": {
+     "dim": null,
+     "value": 0.15,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_wrap_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "spool_radius": {
+     "dim": "m",
+     "value": 0.004,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tendon_arm": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "remote_finger_len": {
+     "dim": "m",
+     "value": 0.065,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "force_stage": {
+     "dim": null,
+     "value": 1.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_target": {
+     "dim": "N",
+     "value": 10.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "master_drive_role": {
      "dim": null,
      "value": "master_drive",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -14752,6 +17767,28 @@
     "tip_force_N": {
      "dim": "N",
      "value": 10.0,
+     "owner": {
+      "pair": [
+       "remote_motor_pinky",
+       "remote_spool_pinky"
+      ],
+      "id": "remote_drive_pinky"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_motor_pinky",
+       "remote_spool_pinky"
+      ],
+      "id": "remote_drive_pinky"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "remote_motor_pinky",
@@ -15613,6 +18650,28 @@
       "id": "remote_tendon_pinky"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_pinky",
+       "remote_spool_pinky"
+      ],
+      "id": "remote_tendon_pinky"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "remote_finger_pinky",
+       "remote_spool_pinky"
+      ],
+      "id": "remote_tendon_pinky"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -16018,6 +19077,28 @@
       "id": "pad_contact_pinky"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_pinky"
+      ],
+      "id": "pad_contact_pinky"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "object",
+       "pad_pinky"
+      ],
+      "id": "pad_contact_pinky"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -16362,6 +19443,28 @@
      }
     },
     "tension_var": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_1",
+       "arm_seg_1"
+      ],
+      "id": "arm_bend_1"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_1",
+       "arm_seg_1"
+      ],
+      "id": "arm_bend_1"
+     }
+    },
+    "shaft_rate_in": {
      "dim": null,
      "value": 0.0,
      "owner": {
@@ -17946,6 +21049,28 @@
       "id": "arm_joint_1"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_1",
+       "arm_seg_2"
+      ],
+      "id": "arm_joint_1"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_1",
+       "arm_seg_2"
+      ],
+      "id": "arm_joint_1"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -18309,6 +21434,28 @@
      }
     },
     "at_limit": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_2",
+       "arm_seg_3"
+      ],
+      "id": "arm_joint_2"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_2",
+       "arm_seg_3"
+      ],
+      "id": "arm_joint_2"
+     }
+    },
+    "shaft_rate_in": {
      "dim": null,
      "value": 0.0,
      "owner": {
@@ -18692,6 +21839,28 @@
       "id": "arm_joint_3"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_3",
+       "arm_seg_4"
+      ],
+      "id": "arm_joint_3"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_3",
+       "arm_seg_4"
+      ],
+      "id": "arm_joint_3"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -19055,6 +22224,28 @@
      }
     },
     "at_limit": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_4",
+       "arm_seg_5"
+      ],
+      "id": "arm_joint_4"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_joint_4",
+       "arm_seg_5"
+      ],
+      "id": "arm_joint_4"
+     }
+    },
+    "shaft_rate_in": {
      "dim": null,
      "value": 0.0,
      "owner": {
@@ -19852,6 +23043,28 @@
       "id": "arm_bend_2"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_2",
+       "arm_seg_2"
+      ],
+      "id": "arm_bend_2"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_2",
+       "arm_seg_2"
+      ],
+      "id": "arm_bend_2"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -20367,6 +23580,28 @@
      }
     },
     "tension_var": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_3",
+       "arm_seg_3"
+      ],
+      "id": "arm_bend_3"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_3",
+       "arm_seg_3"
+      ],
+      "id": "arm_bend_3"
+     }
+    },
+    "shaft_rate_in": {
      "dim": null,
      "value": 0.0,
      "owner": {
@@ -20902,6 +24137,28 @@
       "id": "arm_bend_4"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_4",
+       "arm_seg_4"
+      ],
+      "id": "arm_bend_4"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_4",
+       "arm_seg_4"
+      ],
+      "id": "arm_bend_4"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -21419,6 +24676,28 @@
     "loss_frac": {
      "dim": null,
      "value": 0.23033458750676017,
+     "owner": {
+      "pair": [
+       "arm_guide_5",
+       "cable_pinky"
+      ],
+      "id": "bowden_pinky"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "arm_guide_5",
+       "cable_pinky"
+      ],
+      "id": "bowden_pinky"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
      "owner": {
       "pair": [
        "arm_guide_5",
@@ -22178,6 +25457,28 @@
       "id": "assist_spring_motor"
      }
     },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "assist_motor",
+       "assist_spring"
+      ],
+      "id": "assist_spring_motor"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "assist_motor",
+       "assist_spring"
+      ],
+      "id": "assist_spring_motor"
+     }
+    },
     "angle_err_deg": {
      "dim": null,
      "value": 0.0,
@@ -22540,6 +25841,28 @@
     },
     "tip_force_N": {
      "dim": "N",
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "assist_motor",
+       "master_shaft_thumb"
+      ],
+      "id": "assist_drive"
+     }
+    },
+    "shaft_angle_in": {
+     "dim": null,
+     "value": 0.0,
+     "owner": {
+      "pair": [
+       "assist_motor",
+       "master_shaft_thumb"
+      ],
+      "id": "assist_drive"
+     }
+    },
+    "shaft_rate_in": {
+     "dim": null,
      "value": 0.0,
      "owner": {
       "pair": [
@@ -23629,6 +26952,126 @@
     "geometry.asset_mesh": {
      "dim": null,
      "value": "assets/meshes/wearer_wrist.mesh.json",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_start": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_angle_end": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_start": {
+     "dim": "s",
+     "value": 0.05,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_t_end": {
+     "dim": "s",
+     "value": 0.45,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_shape": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "cmd_full_deg": {
+     "dim": null,
+     "value": 30.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "hand_joint_role": {
+     "dim": null,
+     "value": "hand_joint",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "angle_err_deg_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "assist_gain_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "backlash_deg_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "energy_J_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "loss_frac_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tension_var_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "tip_force_N_in": {
+     "dim": null,
+     "value": 0.0,
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "freeze_role": {
+     "dim": null,
+     "value": "freeze",
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -25092,9 +28535,500 @@
     "slip_rate": 0.0
    },
    "failure_policy": "abort"
+  },
+  {
+   "id": "hand_motion",
+   "impl": {
+    "id": "mech.joint_command",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "hand_joint_role",
+      "mode": "pair"
+     },
+     "value": "hand_joint"
+    }
+   },
+   "reads": [
+    {
+     "name": "hand_joint_role",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_angle_start",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_angle_end",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_t_start",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_t_end",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_shape",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_full_deg",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "joint_angle_cmd",
+     "mode": "pair"
+    },
+    {
+     "name": "joint_rate_cmd",
+     "mode": "pair"
+    },
+    {
+     "name": "motion_ratio",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "params": {},
+   "failure_policy": "abort"
+  },
+  {
+   "id": "finger_drive_run",
+   "impl": {
+    "id": "mech.finger_drive",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "master_drive_role",
+      "mode": "pair"
+     },
+     "value": "master_drive"
+    }
+   },
+   "reads": [
+    {
+     "name": "master_drive_role",
+     "mode": "pair"
+    },
+    {
+     "name": "joint_angle_cmd",
+     "mode": "pair"
+    },
+    {
+     "name": "joint_rate_cmd",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "shaft_angle_in",
+     "mode": "pair"
+    },
+    {
+     "name": "shaft_rate_in",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "params": {},
+   "failure_policy": "abort"
+  },
+  {
+   "id": "finger_load_run",
+   "impl": {
+    "id": "mech.finger_load",
+    "version": "1.0"
+   },
+   "scope": {
+    "kind": "pair",
+    "predicate": {
+     "op": "eq",
+     "read": {
+      "name": "master_drive_role",
+      "mode": "pair"
+     },
+     "value": "master_drive"
+    }
+   },
+   "reads": [
+    {
+     "name": "master_drive_role",
+     "mode": "pair"
+    },
+    {
+     "name": "shaft_angle_out",
+     "mode": "pair"
+    },
+    {
+     "name": "shaft_full_deg",
+     "mode": "pair"
+    },
+    {
+     "name": "tip_force_target",
+     "mode": "pair"
+    },
+    {
+     "name": "human_force_max",
+     "mode": "pair"
+    },
+    {
+     "name": "finger_len",
+     "mode": "pair"
+    },
+    {
+     "name": "finger_radius",
+     "mode": "pair"
+    },
+    {
+     "name": "drum_radius",
+     "mode": "pair"
+    },
+    {
+     "name": "link_efficiency",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_drum_radius",
+     "mode": "pair"
+    },
+    {
+     "name": "cable_mu",
+     "mode": "pair"
+    },
+    {
+     "name": "cable_wrap_deg",
+     "mode": "pair"
+    },
+    {
+     "name": "remote_mu",
+     "mode": "pair"
+    },
+    {
+     "name": "remote_wrap_deg",
+     "mode": "pair"
+    },
+    {
+     "name": "spool_radius",
+     "mode": "pair"
+    },
+    {
+     "name": "tendon_arm",
+     "mode": "pair"
+    },
+    {
+     "name": "remote_finger_len",
+     "mode": "pair"
+    },
+    {
+     "name": "force_stage",
+     "mode": "pair"
+    }
+   ],
+   "writes": [
+    {
+     "name": "joint_torque_cmd",
+     "mode": "pair"
+    },
+    {
+     "name": "rope_tension",
+     "mode": "pair"
+    },
+    {
+     "name": "shaft_torque_dyn",
+     "mode": "pair"
+    },
+    {
+     "name": "cmd_tension",
+     "mode": "pair"
+    },
+    {
+     "name": "tendon_tension",
+     "mode": "pair"
+    },
+    {
+     "name": "tip_force_dyn",
+     "mode": "pair"
+    },
+    {
+     "name": "tip_force_ratio",
+     "mode": "pair"
+    }
+   ],
+   "time_scope": "always",
+   "params": {},
+   "failure_policy": "abort"
   }
  ],
  "attributes": [
+  {
+   "name": "cmd_angle_start",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_angle_end",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_start",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": "s",
+   "value": 0.05,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_end",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": "s",
+   "value": 0.45,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_shape",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_full_deg",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "hand_joint_role",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": "hand_joint",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "angle_err_deg_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "assist_gain_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "backlash_deg_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "energy_J_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "loss_frac_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tension_var_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tip_force_N_in",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "freeze_role",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": "freeze",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "pair_role",
+   "owner": {
+    "pair": [
+     "scenario_cond",
+     "wearer_hand"
+    ],
+    "id": "wrist_joint"
+   },
+   "dim": null,
+   "value": "hand_joint",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
   {
    "name": "ratio",
    "owner": {
@@ -25144,38 +29078,6 @@
    }
   },
   {
-   "name": "shaft_angle_in",
-   "owner": {
-    "pair": [
-     "glove_link_thumb",
-     "master_shaft_thumb"
-    ],
-    "id": "master_drive_thumb"
-   },
-   "dim": null,
-   "value": 51.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
-   "name": "shaft_rate_in",
-   "owner": {
-    "pair": [
-     "glove_link_thumb",
-     "master_shaft_thumb"
-    ],
-    "id": "master_drive_thumb"
-   },
-   "dim": null,
-   "value": 0.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
    "name": "shaft_torque_in",
    "owner": {
     "pair": [
@@ -25192,6 +29094,358 @@
    }
   },
   {
+   "name": "cmd_angle_start",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_angle_end",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_start",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "s",
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_end",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "s",
+   "value": 0.6,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_shape",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "shaft_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 51.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "human_force_max",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "N",
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.085,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_radius",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.01,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.016667,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "link_efficiency",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 0.85,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.007,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_mu",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 150.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_mu",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 0.15,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "spool_radius",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.004,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tendon_arm",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.01,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "m",
+   "value": 0.06,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "force_stage",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": 1.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tip_force_target",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": "N",
+   "value": 10.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
    "name": "master_drive_role",
    "owner": {
     "pair": [
@@ -25202,6 +29456,22 @@
    },
    "dim": null,
    "value": "master_drive",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "hand_joint_role",
+   "owner": {
+    "pair": [
+     "glove_link_thumb",
+     "master_shaft_thumb"
+    ],
+    "id": "master_drive_thumb"
+   },
+   "dim": null,
+   "value": "hand_joint",
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -26664,38 +30934,6 @@
    }
   },
   {
-   "name": "shaft_angle_in",
-   "owner": {
-    "pair": [
-     "glove_link_index",
-     "master_shaft_index"
-    ],
-    "id": "master_drive_index"
-   },
-   "dim": null,
-   "value": 76.5,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
-   "name": "shaft_rate_in",
-   "owner": {
-    "pair": [
-     "glove_link_index",
-     "master_shaft_index"
-    ],
-    "id": "master_drive_index"
-   },
-   "dim": null,
-   "value": 0.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
    "name": "shaft_torque_in",
    "owner": {
     "pair": [
@@ -26712,6 +30950,358 @@
    }
   },
   {
+   "name": "cmd_angle_start",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_angle_end",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_start",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "s",
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_end",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "s",
+   "value": 0.6,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_shape",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "shaft_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 76.5,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "human_force_max",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "N",
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.085,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_radius",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.011,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.012222,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "link_efficiency",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 0.85,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.007,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_mu",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 150.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_mu",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 0.15,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "spool_radius",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.004,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tendon_arm",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.01,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "m",
+   "value": 0.075,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "force_stage",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": 1.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tip_force_target",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": "N",
+   "value": 10.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
    "name": "master_drive_role",
    "owner": {
     "pair": [
@@ -26722,6 +31312,22 @@
    },
    "dim": null,
    "value": "master_drive",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "hand_joint_role",
+   "owner": {
+    "pair": [
+     "glove_link_index",
+     "master_shaft_index"
+    ],
+    "id": "master_drive_index"
+   },
+   "dim": null,
+   "value": "hand_joint",
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -28184,38 +32790,6 @@
    }
   },
   {
-   "name": "shaft_angle_in",
-   "owner": {
-    "pair": [
-     "glove_link_middle",
-     "master_shaft_middle"
-    ],
-    "id": "master_drive_middle"
-   },
-   "dim": null,
-   "value": 85.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
-   "name": "shaft_rate_in",
-   "owner": {
-    "pair": [
-     "glove_link_middle",
-     "master_shaft_middle"
-    ],
-    "id": "master_drive_middle"
-   },
-   "dim": null,
-   "value": 0.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
    "name": "shaft_torque_in",
    "owner": {
     "pair": [
@@ -28232,6 +32806,358 @@
    }
   },
   {
+   "name": "cmd_angle_start",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_angle_end",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_start",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "s",
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_end",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "s",
+   "value": 0.6,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_shape",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "shaft_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 85.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "human_force_max",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "N",
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.085,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_radius",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.012,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.012,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "link_efficiency",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 0.85,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.007,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_mu",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 150.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_mu",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 0.15,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "spool_radius",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.004,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tendon_arm",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.01,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "m",
+   "value": 0.085,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "force_stage",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": 1.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tip_force_target",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": "N",
+   "value": 10.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
    "name": "master_drive_role",
    "owner": {
     "pair": [
@@ -28242,6 +33168,22 @@
    },
    "dim": null,
    "value": "master_drive",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "hand_joint_role",
+   "owner": {
+    "pair": [
+     "glove_link_middle",
+     "master_shaft_middle"
+    ],
+    "id": "master_drive_middle"
+   },
+   "dim": null,
+   "value": "hand_joint",
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -29704,38 +34646,6 @@
    }
   },
   {
-   "name": "shaft_angle_in",
-   "owner": {
-    "pair": [
-     "glove_link_ring",
-     "master_shaft_ring"
-    ],
-    "id": "master_drive_ring"
-   },
-   "dim": null,
-   "value": 85.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
-   "name": "shaft_rate_in",
-   "owner": {
-    "pair": [
-     "glove_link_ring",
-     "master_shaft_ring"
-    ],
-    "id": "master_drive_ring"
-   },
-   "dim": null,
-   "value": 0.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
    "name": "shaft_torque_in",
    "owner": {
     "pair": [
@@ -29752,6 +34662,358 @@
    }
   },
   {
+   "name": "cmd_angle_start",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_angle_end",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_start",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "s",
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_end",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "s",
+   "value": 0.6,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_shape",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "shaft_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 85.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "human_force_max",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "N",
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.085,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_radius",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.012,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.012,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "link_efficiency",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 0.85,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.007,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_mu",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 150.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_mu",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 0.15,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "spool_radius",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.004,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tendon_arm",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.01,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "m",
+   "value": 0.08,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "force_stage",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": 1.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tip_force_target",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": "N",
+   "value": 10.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
    "name": "master_drive_role",
    "owner": {
     "pair": [
@@ -29762,6 +35024,22 @@
    },
    "dim": null,
    "value": "master_drive",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "hand_joint_role",
+   "owner": {
+    "pair": [
+     "glove_link_ring",
+     "master_shaft_ring"
+    ],
+    "id": "master_drive_ring"
+   },
+   "dim": null,
+   "value": "hand_joint",
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -31224,38 +36502,6 @@
    }
   },
   {
-   "name": "shaft_angle_in",
-   "owner": {
-    "pair": [
-     "glove_link_pinky",
-     "master_shaft_pinky"
-    ],
-    "id": "master_drive_pinky"
-   },
-   "dim": null,
-   "value": 76.5,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
-   "name": "shaft_rate_in",
-   "owner": {
-    "pair": [
-     "glove_link_pinky",
-     "master_shaft_pinky"
-    ],
-    "id": "master_drive_pinky"
-   },
-   "dim": null,
-   "value": 0.0,
-   "source": {
-    "id": "telehand.mech-v1",
-    "version": "1.0"
-   }
-  },
-  {
    "name": "shaft_torque_in",
    "owner": {
     "pair": [
@@ -31272,6 +36518,358 @@
    }
   },
   {
+   "name": "cmd_angle_start",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_angle_end",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_start",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "s",
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_t_end",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "s",
+   "value": 0.6,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_shape",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 0.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 40.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "shaft_full_deg",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 76.5,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "human_force_max",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "N",
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.085,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "finger_radius",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.0105,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.011667,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "link_efficiency",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 0.85,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cmd_drum_radius",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.007,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_mu",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 0.1,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "cable_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 150.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_mu",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 0.15,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_wrap_deg",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 30.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "spool_radius",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.004,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tendon_arm",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.01,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "remote_finger_len",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "m",
+   "value": 0.065,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "force_stage",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": 1.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "tip_force_target",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": "N",
+   "value": 10.0,
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
    "name": "master_drive_role",
    "owner": {
     "pair": [
@@ -31282,6 +36880,22 @@
    },
    "dim": null,
    "value": "master_drive",
+   "source": {
+    "id": "telehand.mech-v1",
+    "version": "1.0"
+   }
+  },
+  {
+   "name": "hand_joint_role",
+   "owner": {
+    "pair": [
+     "glove_link_pinky",
+     "master_shaft_pinky"
+    ],
+    "id": "master_drive_pinky"
+   },
+   "dim": null,
+   "value": "hand_joint",
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -35146,6 +40760,60 @@
     },
     "max": {
      "value": 120.0,
+     "dim": null
+    }
+   }
+  },
+  {
+   "id": "motion_ok",
+   "impl": {
+    "id": "mech.range_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "motion_ratio",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "full"
+   },
+   "agg": "max",
+   "params": {
+    "min": {
+     "value": 0.99,
+     "dim": null
+    },
+    "max": {
+     "value": 1.0,
+     "dim": null
+    }
+   }
+  },
+  {
+   "id": "tip_force_ratio_ok",
+   "impl": {
+    "id": "mech.range_criterion",
+    "version": "1.0"
+   },
+   "reads": [
+    {
+     "name": "tip_force_ratio",
+     "mode": "pair"
+    }
+   ],
+   "window": {
+    "kind": "full"
+   },
+   "agg": "max",
+   "params": {
+    "min": {
+     "value": 0.9,
+     "dim": null
+    },
+    "max": {
+     "value": 100.0,
      "dim": null
     }
    }

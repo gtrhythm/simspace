@@ -1788,6 +1788,122 @@
    "writes": []
   },
   {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "mech.joint_command",
+   "kind": "function",
+   "reads": [
+    "cmd_angle_start",
+    "cmd_angle_end",
+    "cmd_t_start",
+    "cmd_t_end",
+    "cmd_shape",
+    "cmd_full_deg"
+   ],
+   "scope": "pair",
+   "spec": "§11.13",
+   "summary": "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
+   "supported": true,
+   "supported_reason": "声明的契约,非文献权威:运动剖面是**场景声明**(外生输入),人的神经肌肉系统不在框架内(台账 G7/M1)⇒ 没有可引的外部权威;★ 角度单位=度(空间约定),模型内部不换算",
+   "tags": [
+    "motion",
+    "exogenous",
+    "profile"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "deg",
+   "version": "1.0",
+   "writes": [
+    "joint_angle_cmd",
+    "joint_rate_cmd",
+    "motion_ratio"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "mech.joint_command"
+   ],
+   "domain": "kinematics",
+   "id": "mech.finger_drive",
+   "kind": "function",
+   "reads": [
+    "joint_angle_cmd",
+    "joint_rate_cmd"
+   ],
+   "scope": "pair",
+   "spec": "§11.14",
+   "summary": "主端指令桥:手指关节角 ⇒ 传动级输入轴角(传动比由 mech.gear_ratio 施加一次)",
+   "supported": true,
+   "supported_reason": "声明的契约,非文献权威:传动比是**场景声明**(绳传动几何 k=r_f/r_s),不是有文献出处的器件模型;★ 角度单位=度(空间约定),模型内部不换算 ★ 传动比**只由下游 mech.gear_ratio 施加一次**;本条若再乘一次就会把比值乘两遍(2026-12-26 跨实现对拍实测抓到:ratio=0.6 的拇指输出轴角少了 0.36 倍)。",
+   "tags": [
+    "drive",
+    "ratio",
+    "tendon"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "deg",
+   "version": "1.0",
+   "writes": [
+    "shaft_angle_in",
+    "shaft_rate_in"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "mech.gear_ratio"
+   ],
+   "domain": "kinematics",
+   "id": "mech.finger_load",
+   "kind": "function",
+   "reads": [
+    "shaft_angle_out",
+    "shaft_full_deg",
+    "tip_force_target",
+    "human_force_max",
+    "finger_len",
+    "finger_radius",
+    "drum_radius",
+    "link_efficiency",
+    "cmd_drum_radius",
+    "cable_mu",
+    "cable_wrap_deg",
+    "remote_mu",
+    "remote_wrap_deg",
+    "spool_radius",
+    "tendon_arm",
+    "remote_finger_len",
+    "force_stage"
+   ],
+   "scope": "pair",
+   "spec": "§11.15",
+   "summary": "主端载荷链:人力(代理)→ 关节力矩 → 索张力 → 远端指尖力(照抄 budget.py S2–S9 口径)",
+   "supported": true,
+   "supported_reason": "声明的契约,非文献权威:七级链路逐字照抄 apps/telehand/tools/budget.py 的 S2–S9 口径(本仓库口径),人手那一级是**声明的代理模型**而非生理模型;★ 助力带/离合那一级不在本条里(仍是预算轨)",
+   "tags": [
+    "load-chain",
+    "capstan",
+    "human-proxy"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "N",
+   "version": "1.0",
+   "writes": [
+    "joint_torque_cmd",
+    "rope_tension",
+    "shaft_torque_dyn",
+    "cmd_tension",
+    "tendon_tension",
+    "tip_force_dyn",
+    "tip_force_ratio"
+   ]
+  },
+  {
    "authority": {
     "note": "权威:KHK §3.5 z_min=17.10 · Kang 2023 Machines 11(2):150 式27/30 · JIS B1701-2:1999",
     "source": "tools/validate/benchmark_gear_mesh.py(20 行:authority 7 + cross-check 7 + finding 6)"

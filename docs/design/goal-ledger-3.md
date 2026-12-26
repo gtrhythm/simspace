@@ -913,3 +913,21 @@
 | 2 | ★★ **冲突仲裁程序写死**:先查仿真(确定性重跑 / 量纲健全 / 基线回归三件套 ⇒ 任一不过 ⇒ **仿真错,禁止改期望**)⇒ 再查期望 ⇒ 归因落四槽 ⇒ ⇒ 「用期望掩盖仿真错」在程序上不可能 | 同上 |
 | 3 | ★★ **现状审计(带行号)**:现有 `motion.expected` 只表达 presence+载体;E3 唯一判据 = 首末姿态顶点集合差 > 0(`tools/validate/check_pose_world.py:126-135`)⇒ **`auto` 档用观测反推期望 ⇒ 期望≡观测 ⇒ 永不红**(`tools/package/build_dynamic_cad.py:293-295`)⇒ 「推车没被带走 / 散架」在今天口径下**必然通过** | `artifacts/audit/motion-expectation/audit.md` |
 | 4 | ★ **状态登记**:ADR 由 **Proposed → Accepted**(契约获接受)⇒ ⇒ **但最小切片 S1/S2 仍无代码** ⇒ ⇒ **不得把「契约已接受」说成「能力已具备」** ⇒ ⇒ 本条就是这条缺口的登记处 | 本节 |
+
+### §3bi · 2026-12-26:穿戴态运动闭环(ADR-0073)——「手怎么动 → 设备怎么跟 → 功能怎么随动 → 期望怎么判」
+
+| # | 结论 | 出处(实测) |
+|---|---|---|
+| 1 | ★★★ **「手怎么动」进了仿真**:新增 `mech.joint_command@1.0`(外生关节运动指令 · 按时间剖面)⇒ 手腕 + 五指各有一条指令剖面(0→30° / 0→40°)⇒ 关节角**随步演化**(不再只有 7 条稳态判据) | `kernel-rs/src/fixtures.rs` · `apps/telehand/space/telehand.json`(函数 `hand_motion`) |
+| 2 | ★★★ **「设备怎么跟」进了仿真**:主端传动链现在**吃的是关节角** —— `finger_drive_run`(适配器)→ `master_transmission`(`mech.gear_ratio`,传动比 + 回差)⇒ 输出轴角随手动而变(食指 0→32.4° = 40° × 0.9)⇒ ⇒ 挂接绑定读的 `shaft_angle_out` 因此**是动态的** | `apps/telehand/space/telehand.json` · `tools/mesh-export/src/main.rs:1268`(挂接树求值读 Run 快照) |
+| 3 | ★★★ **「功能怎么随动」进了仿真**:新增 `mech.finger_load@1.0`(七级主端载荷链,照抄 `budget.py` S2–S9 口径)⇒ 指尖力随握合上升(食指 0→13.82 N)⇒ ⇒ 判据从「稳态」改成「**窗口 + 聚合**」 | `kernel-rs/src/fixtures.rs` · `apps/telehand/run/out/motion/G-worn-motion.trajectory.json` |
+| 4 | ★★★ **动态链压在一个成员对上**(框架现状,不是偏好):数据流只在成员对内流动 ⇒ 「手指角 → 输出轴角 → 索张力 → 指尖力」必须同对 ⇒ `master_drive_<指>` 兼挂 `master_drive` + `hand_joint` 两个角色量 ⇒ 另加手腕对 `wrist_joint`(scenario_cond ↔ wearer_hand) | `apps/telehand/tools/build_space.py`(`extra_roles`) |
+| 5 | ★★★ **期望声明 + 仲裁程序落地**(ADR-0071 的 S1/S2 从「无代码」变成「有代码」):`apps/telehand/catalog/motion-expectations.json`(4 条 · 可证伪三件套 + 一致性边界)· `tools/validate/check_motion_expectations.py`(先查仿真 → 后查期望 → 归因四分类)⇒ ⇒ 归因**不塞进判定记录第四槽** | `tools/validate/check_motion_expectations.py` · `apps/telehand/run/out/motion/expectations-report.md` |
+| 6 | ★★★ **跨实现对拍抓到一处真缺陷**:内核(Rust)与 Python(`budget.py` 口径)是同一契约的两次独立实现 ⇒ 对拍报红 ⇒ **桥里多乘了一次传动比**(比值被乘两遍;拇指 1.728 vs 2.880,相对差 40%)⇒ 已改成适配器 ⇒ ⇒ **教训**:同契约两次独立实现互相对拍 > 自己看一遍公式 | `tools/validate/check_motion_expectations.py`(`cross-implementation`)· `docs/design/model-library/worn-motion-chain.md` §1.2 |
+| 7 | ★★★ **实测(700 步 · 67900 次扩展调用 · 0.92 s)**:G-worn-motion ⇒ `motion_ok` **成立 6/6**(运动比例窗口最大 = 1.0)· `tip_force_ratio_ok` **成立 5/5**(食指 1.382 / 中指 1.220 / 拇指 1.728)· 跨实现相对差 **< 1e-9** | `bash apps/telehand/run/run.sh run` · `apps/telehand/run/out/kernel-run-summary.json` |
+| 8 | ★★★ **两条期望显式登记「判不了」**:E3 穿戴保持(不掉、不穿手)⇒ **未覆盖**(内核**无重力/接触/自持原语**,也**无挂接树运行期求值**)· E4 主端力矩不超上限 ⇒ **无鉴别力**(人手代理使然:握力按定义不会超上限 ⇒ 恒真)⇒ ⇒ **不拿恒真/判不了的期望当设计结论** | `apps/telehand/catalog/motion-expectations.json` · `apps/telehand/run/out/motion/expectations-report.md` |
+| 9 | ★★ **两类判据必须分开跑**(否则假红):预算判据读冻结值 ⇒ 20 步够;动态判据必须跑满运动窗口 ⇒ **700 步** ⇒ ⇒ 跑法写进 `apps/telehand/run/run.sh`(运动变体单独跑) | `apps/telehand/run/run.sh` |
+| 10 | ★★ **属性运行期只读 ⇒ 随步演化的量必须是变量**:`shaft_angle_in` / `shaft_rate_in` 从属性改成变量(由 `mech.finger_drive` 写)⇒ ⇒ 冻结值里没有它们的份 ⇒ 静态预算轨不受影响(7 条判据结论逐条不变) | `apps/telehand/tools/build_space.py`(`DYNAMIC_VARS`) |
+| 11 | ★★ **ADR-0073 已写并登记**:背景(五条实测)· 决策(五条)· 后果(实测表 + **抓到的一个真缺陷** + **六条诚实边界**)· 「不变的东西」(扩展 C ABI / 三动作 / 装载两阶段 / 判定记录四槽 **一字未改**)⇒ ⇒ 本轮只新增**三个模型条目** + 一条 ADR + 一个声明文件 + 一个校验工具 | `docs/adr/0073-worn-motion-chain-and-expectation-arbitration.md` |
+| 12b | ★★ **「设备跟着手运动」的两侧要分开说**(实测位姿表):**远端侧成立** —— 挂接绑定读 `shaft_angle_out` ⇒ 食指 `accumulated_rot_deg` 0°→**36°**(= 40° × 0.9 ✓)、拇指 0°→**24°**(= 40° × 0.6 ✓)⇒ 随帧变化;**穿戴侧不成立** —— 指套/掌板/臂的位姿没变 ⇒ ⇒ **两处具体障碍已定位**:① 挂接树的旋转中心是**件自己的原点**(`tools/mesh-export/src/main.rs:1297-1327`)⇒ 「绕腕关节转」需要**旋转中心在关节上的挂接语义**(新能力)② 戴在手上的件挂在 `scenario_cond` 下,而人手参照体 `wearer_hand` **没有几何**(17 件在 visual-map 里)⇒ 需要一个**带几何的腕坐标系件** + 改挂 ⇒ ⇒ **下一片做**,本轮显式登记 | `artifacts/telehand/dynamic-cad-motion/motion/motion-manifest.json` · `tools/mesh-export/src/main.rs:1297` |
+| 12 | ★ **未做项登记**:本链**没有框架级 fixture 用例与快照**(`conformance/fixtures.md` §11.18 只覆盖旧 12 条)⇒ ⇒ 目前靠「跨实现对拍 + 判据 + 仲裁报告」三道机检守着 ⇒ ⇒ 远端指的运动学是**视觉近似**(挂接绑定用主端输出轴角驱动远端指,未算远端卷筒半径/力臂比)⇒ ⇒ 助力带/离合那一级仍在**预算轨** | `conformance/fixtures.md` §11.18 · `docs/adr/0073-*.md` |

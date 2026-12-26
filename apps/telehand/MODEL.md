@@ -48,7 +48,7 @@
 
 ---
 
-## 3. 函数（9 个行为 · 全部来自 `mech-v1` 库）
+## 3. 函数（12 个行为 · 全部来自 `mech-v1` 库）
 
 | 函数 | 库条目 | 作用域角色 | 读 ⇒ 写 |
 |---|---|---|---|
@@ -61,13 +61,20 @@
 | `arm_joint_run` | `mech.revolute@1.0` | `arm_joint` | `joint_angle` `joint_rate` `applied_torque` `inertia` `damping` `limit_*` ⇒ `joint_angle` `joint_rate` `joint_torque` `at_limit` |
 | `freeze_budget` | `mech.freeze@1.0` | `freeze` | 7 个 `<名>_in` 属性 ⇒ 7 个 `<名>` 变量 |
 | `pad_contact_run` | `mech.finger_pad@1.0` | `pad_contact` | `pad_gap` `pad_stiffness` `object_stiffness` `pad_friction_coef` `pad_slip` ⇒ `pad_force` `pad_contact` `pad_slip` `pad_shear` |
+| `hand_motion` | `mech.joint_command@1.0` | `hand_joint` | `cmd_angle_start` `cmd_angle_end` `cmd_t_start` `cmd_t_end` `cmd_shape` `cmd_full_deg` ⇒ `joint_angle_cmd` `joint_rate_cmd` `motion_ratio` |
+| `finger_drive_run` | `mech.finger_drive@1.0` | `master_drive` | `joint_angle_cmd` `joint_rate_cmd` `ratio` ⇒ `shaft_angle_in` `shaft_rate_in` |
+| `finger_load_run` | `mech.finger_load@1.0` | `master_drive` | `shaft_angle_out` `shaft_full_deg` `tip_force_target` `human_force_max` `finger_len` `finger_radius` `drum_radius` `link_efficiency` `cmd_drum_radius` `cable_mu` `cable_wrap_deg` `remote_mu` `remote_wrap_deg` `spool_radius` `tendon_arm` `remote_finger_len` `force_stage` ⇒ `joint_torque_cmd` `rope_tension` `shaft_torque_dyn` `cmd_tension` `tendon_tension` `tip_force_dyn` `tip_force_ratio` |
 
+> ★ **后三条(2026-12-26 · ADR-0073)= 穿戴态运动链**:「手怎么动」(`hand_motion`,**外生输入**)⇒
+> 「输出轴怎么跟」(`finger_drive_run`)⇒ 「链上因此有了什么力」(`finger_load_run`)。
+> ⇒ 三条必须**落在同一个成员对**上(`master_drive_<指>`):**框架的数据流只在成员对内流动**。
+>
 > ★ `mech.freeze@1.0` 是本项目的**架构关键**：**外部算式算预算 → 冻结值进属性 → 运行期搬进变量 → 判据读变量**。
 > 没有它，判据就只能读属性（`EMPTY_WINDOW`）或读无写者的变量（`NO_WRITER`）—— 两条都是实测。
 
 ---
 
-## 4. 判据（7 条 ⇒ 四槽判定记录）
+## 4. 判据（9 条 ⇒ 四槽判定记录）
 
 | 判据 | 库条目 | 读 | 阈值 | 含义 |
 |---|---|---|---|---|
@@ -78,6 +85,8 @@
 | `assist_gain_ok` | `mech.ratio_criterion` | `assist_gain` | ≥ 2.0 | **助力增益** |
 | `tip_force_ok` | `mech.range_criterion` | `tip_force_N` | 0…1000 N | **指尖力** |
 | `energy_ok` | `mech.range_criterion` | `energy_J` | 0…120 J | **能量预算** |
+| `motion_ok` | `mech.range_criterion` | `motion_ratio` | 0.99…1.0 | **动态**:指令角占满行程的比例(窗口内最大)⇒ 判「运动有没有被执行」 |
+| `tip_force_ratio_ok` | `mech.range_criterion` | `tip_force_ratio` | ≥ 0.9 | **动态**:握合过程中指尖力 / 该档目标 ⇒ 判「设计把力送到没有」 |
 
 > 另有两类**不写成判据、但必须核**的安全项：
 > **离合异向传递力矩 = 0**（不被顶手）· **关节限位余量 ≥ 3°**。
@@ -121,4 +130,4 @@
 | `mech.tendon` 的绞盘项按乘法写 | 预算按负载侧除法 ⇒ **口径不同**，已记台账 |
 | 指垫接触 = 线性刚度 + 库仑摩擦 | 软指垫的真实本构更复杂 ⇒ 缺口 L5 |
 | 关节限位余量 3° | 设计选择 |
-| **没有"随时间变化的外部输入"** | 人的动作是分档工况（`mech.freeze` 冻结），不是连续输入 ⇒ 缺口 M1/G7 |
+| ~~没有"随时间变化的外部输入"~~ | **2026-12-26 已补**:`mech.joint_command@1.0` 给出**按时间剖面**的关节角(外生输入)⇒ 动态判据 `motion_ok` / `tip_force_ratio_ok` 成立;**人力与角度的关系仍是声明的代理**(人手模型不在框架内)⇒ 缺口 G7 仍在 |

@@ -91,6 +91,17 @@ VARIANTS = {
         "scenario.bend_deg_per_joint": 35.0,
         "scenario.arm_power_path": "cable_signal_only",
     },
+    "G-worn-motion": {
+        "_note": "G:穿戴态运动工况（手在动 ⇒ 设备跟动 ⇒ 功能随动）;"
+                 "★ 动态判据（motion_ok / tip_force_ratio_ok）**只在这个变体上跑**",
+        "scenario.remote_mode": "micro",
+        "scenario.assist_enabled": True,
+        "scenario.assist_location": "master",
+        "scenario.bend_deg_per_joint": 0.0,
+        "scenario.arm_power_path": "cable_signal_only",
+        "motion.wrist.angle_end_deg": 30.0,
+        "motion.finger.angle_end_deg": 40.0,
+    },
 }
 
 BELT_LOSS = 0.12  # 变体 D：同步带 + 万向轴的附加沿程损耗（幂传动的效率账，见 decision-table.md）
@@ -281,7 +292,7 @@ def stage_chain(p: dict, f: str, mode: str = "force", assist_scale: float = 1.0,
     # S3 绳传动 → 输出轴力矩（恒比 k，效率 η_link）
     # ★ 方向：k = Δθ_shaft/Δφ_finger = r_f/r_s ⇒ 输出轴**转得少、力矩大**：
     #   τ_shaft = T_rope·r_s = (M/r_f)·r_s = M·η/k  ⇒ **力矩比是 1/k，不是 k**。
-    eta_link = 0.85
+    eta_link = shaft["link_efficiency"]   # ★ 真源:hand.shaft.link_efficiency(不再写死)
     tau_human = m_joint * eta_link / geo["k"]
     add(
         "S3 绳传动→输出轴力矩（人驱侧）",
@@ -1099,6 +1110,8 @@ def main() -> int:
     ap.add_argument("--variant", help="只跑一个变体")
     ap.add_argument("--json", action="store_true", help="只输出 JSON")
     ap.add_argument("--curve", action="store_true", help="打印弯折角 vs 误差曲线")
+    ap.add_argument("--check", action="store_true",
+                    help="只检查落盘产物与当前真源一致(不写文件);不一致 ⇒ 退出码 1")
     args = ap.parse_args()
 
     p = load_params()
@@ -1107,6 +1120,24 @@ def main() -> int:
     for vid in vids:
         overlay = load_variant(vid)
         results[vid] = evaluate(p, vid, overlay)
+
+    if args.check:
+        # ★ **基线回归**:落盘的预算产物必须与**当前真源**算出来的一致
+        #   ⇒ 动态轨(内核里的运动链)不许偷偷改了静态结论。
+        out_name = "budget-%s.json" % (args.variant if args.variant else "all")
+        out_path = os.path.join(OUT_DIR, out_name)
+        if not os.path.isfile(out_path):
+            print("落盘产物不存在:%s ⇒ 先跑一次 budget.py" % out_path)
+            return 1
+        with open(out_path, "r", encoding="utf-8") as fh:
+            old = json.load(fh)
+        same = (json.dumps(old, ensure_ascii=False, sort_keys=True)
+                == json.dumps(results, ensure_ascii=False, sort_keys=True))
+        if not same:
+            print("不一致:%s 与当前真源算出的结果不同 ⇒ 重跑 budget.py" % out_path)
+            return 1
+        print("一致 ✓(%d 个变体)" % len(results))
+        return 0
 
     if args.curve:
         base = evaluate(p, vids[0], load_variant(vids[0]))

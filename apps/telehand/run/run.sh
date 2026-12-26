@@ -48,13 +48,28 @@ check() {
 }
 
 # 内核实跑:每个变体 × 每条判据
+#
+# ★ 两类判据(2026-12-26 · ADR-0073):
+#   · **预算判据**(7 条):读**冻结值**(稳态口径)⇒ 20 步就够 ⇒ 所有变体都跑。
+#   · **动态判据**(2 条):读**随步演化的量**(运动态口径)⇒ 必须跑满运动窗口
+#     ⇒ 只在运动变体上跑,且步数取 700(= 0.7 s > 运动剖面的 0.60 s 终点)。
+#   ⇒ 混跑会出**假红**(20 步时手还没动完 ⇒ 运动比例 ≈ 0 ⇒ 判据不成立)。
 run_all() {
   need_kernel
-  python3 - "$SPACE" "$V" "$OUT" "$KERNEL" <<'PY'
+  python3 - "$SPACE" "$V" "$OUT" "$KERNEL" "$ROOT" <<'PY'
 import json, subprocess, sys, pathlib
-space_path, vdir, outdir, kernel = sys.argv[1:5]
+space_path, vdir, outdir, kernel, root = sys.argv[1:6]
 space = json.load(open(space_path, encoding="utf-8"))
 out = pathlib.Path(outdir); out.mkdir(parents=True, exist_ok=True)
+# ★ 运动工况的信封**很大**(700 步 × 全量快照 ≈ 200 MB)⇒ 落 artifacts/(不入 git)
+#   ⇒ git 里留的是**紧凑证据**(轨迹表 + 期望仲裁报告),大件走交付目录。
+artifacts = pathlib.Path(root) / "artifacts" / "telehand" / "run" / "motion"
+
+# ★ 动态判据 = 读「随步演化的量」的判据(不是冻结值)
+MOTION_CRITERIA = {"motion_ok", "tip_force_ratio_ok"}
+# ★ 运动变体 = 声明了运动剖面的变体(空间里 cmd_* 属性非零 ⇒ 由变体表决定)
+MOTION_VARIANTS = {"G-worn-motion"}
+MOTION_STEPS = 700
 
 # 每个判据 ⇒ 拥有该量的那些对(作用对象)
 def owners_of(qname, mode):
@@ -88,6 +103,10 @@ for vp in variants:
         reads = c.get("reads", [])
         if not reads: continue
         r = reads[0]
+        # ★ 判据的分类决定「跑不跑、跑几步」
+        is_motion = c["id"] in MOTION_CRITERIA
+        if is_motion and vid not in MOTION_VARIANTS: continue
+        if (not is_motion) and vid in MOTION_VARIANTS: continue
         targets = owners_of(r["name"], r["mode"])
         frozen = budget.frozen_values(params, vid)
         hit = [pid for pid, q in frozen.items() if r["name"] in q]
@@ -95,9 +114,12 @@ for vp in variants:
             targets = [t for t in targets if t in set(hit)] or targets
         if not targets:
             continue
-        req = {"space_id": "telehand", "definition": space, "steps": 20,
+        steps = MOTION_STEPS if vid in MOTION_VARIANTS else 20
+        req = {"space_id": "telehand", "definition": space, "steps": steps,
                "params": vparams, "judge": {"criterion": c["id"], "targets": targets}}
-        rq = out / ("%s.%s.request.json" % (vid, c["id"]))
+        dest = artifacts if vid in MOTION_VARIANTS else out
+        dest.mkdir(parents=True, exist_ok=True)
+        rq = dest / ("%s.%s.request.json" % (vid, c["id"]))
         rq.write_text(json.dumps(req, ensure_ascii=False), encoding="utf-8")
         proc = subprocess.run([kernel, "--request", str(rq), "--envelope"],
                               capture_output=True, text=True)
@@ -124,12 +146,76 @@ for vp in variants:
             "failures": [f.get("code") for f in ((env.get("summary") or {}).get("failures") or [])],
             "criterion_failures": bad_recs,
         }
-        (out / ("%s.%s.envelope.json" % (vid, c["id"]))).write_text(
+        (dest / ("%s.%s.envelope.json" % (vid, c["id"]))).write_text(
             json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
 
 (out / "kernel-run-summary.json").write_text(
     json.dumps({"%s/%s" % k: v for k, v in summary.items()}, ensure_ascii=False, indent=1),
     encoding="utf-8")
+
+# ★ **运动工况的带帧信封**（2026-12-26 · ADR-0073）:
+#   判据跑完 ⇒ 再跑一次**带 probes=["snapshots"]** 的运行 ⇒ 落成
+#   `run/out/motion/motion.envelope.json` ⇒
+#   **动态 CAD 的位姿就从这份信封取**（tools/package/build_dynamic_cad.py）
+#   ⇒ 「设备跟着手运动」在 CAD 交付物里**看得见**,而且与仿真同源。
+artifacts.mkdir(parents=True, exist_ok=True)
+compact = out / "motion"
+compact.mkdir(parents=True, exist_ok=True)
+# ★ 要跟动的量（位姿绑定读的那几个）+ 功能量（指尖力）⇒ 紧凑轨迹表的列
+TRACKED = ["joint_angle_cmd", "shaft_angle_out", "joint_torque_cmd",
+           "rope_tension", "cmd_tension", "tendon_tension", "tip_force_dyn"]
+for vid in sorted(MOTION_VARIANTS):
+    vpath = pathlib.Path(vdir) / ("%s.json" % vid)
+    if not vpath.is_file():
+        continue
+    vparams = {k: v for k, v in json.load(open(vpath, encoding="utf-8")).items()
+               if not k.startswith("_")}
+    req = {"space_id": "telehand", "definition": space, "steps": MOTION_STEPS,
+           "params": vparams, "probes": ["snapshots"]}
+    rq = artifacts / ("%s.request.json" % vid)
+    rq.write_text(json.dumps(req, ensure_ascii=False), encoding="utf-8")
+    proc = subprocess.run([kernel, "--request", str(rq), "--envelope"],
+                          capture_output=True, text=True)
+    try:
+        env = json.loads(proc.stdout)
+    except Exception:
+        env = {"status": "invalid", "error": {"reason": proc.stderr[:200]}}
+    (artifacts / ("%s.envelope.json" % vid)).write_text(
+        json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
+    snaps = ((env.get("probes") or {}).get("snapshots")) or []
+    # ★ 紧凑轨迹表：逐帧抽**位姿绑定量 + 功能量**（每 10 帧一行 ⇒ 70 行,可入 git）
+    # ★ 快照里的 owner 文本 = **成员对两个成员名**(排序后用 "+" 连)⇒ 不是对 id
+    owner_text = {}
+    for attr in space.get("attributes") or []:
+        own = attr.get("owner") or {}
+        if own.get("pair"):
+            owner_text[own.get("id")] = "+".join(own["pair"])
+    for member in space.get("members") or []:
+        for decl in (member.get("vars") or {}).values():
+            own = decl.get("owner") or {}
+            if own.get("pair"):
+                owner_text[own.get("id")] = "+".join(own["pair"])
+    watch = owner_text.get("master_drive_index", "")
+    rows = []
+    for snap in snaps:
+        row = {"time": snap.get("time"), "step": snap.get("step")}
+        for blk in (snap.get("blocks") or []):
+            for cell in (blk if isinstance(blk, list) else []):
+                name = cell.get("name")
+                if name not in TRACKED:
+                    continue
+                if cell.get("owner") != watch:
+                    continue
+                row[name] = cell.get("value")
+        rows.append(row)
+    keep = rows[::10] + ([rows[-1]] if rows and rows[-1] is not rows[-10:-9] else [])
+    (compact / ("%s.trajectory.json" % vid)).write_text(json.dumps(
+        {"variant": vid, "steps": MOTION_STEPS, "frames": len(rows),
+         "columns": TRACKED, "owner": "master_drive_index",
+         "sampled_every": 10, "rows": keep}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    print("运动信封:%s(帧 %d · 退出码 %s · 紧凑轨迹 %d 行)" % (
+        vid, len(snaps), env.get("exit_code"), len(keep)))
 
 print("%-16s %-22s %-8s %-6s %s" % ("变体", "判据", "退出码", "记录", "结论"))
 for (vid, cid), v in sorted(summary.items()):

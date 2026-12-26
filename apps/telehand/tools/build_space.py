@@ -71,6 +71,11 @@ _ASSET_MESH = _member_asset_map()
 FINGERS = ["thumb", "index", "middle", "ring", "pinky"]
 DEG = 180.0 / 3.141592653589793
 
+# ★ 运动剖面的形状码(参数真源里的名字 ⇒ 内核模型里的数值)
+#   内核契约 `mech.joint_command@1.0`:0 = 线性,1 = 平滑阶跃(3u²−2u³)。
+SHAPE_CODES = {"linear": 0.0, "smoothstep": 1.0}
+_SHAPE_CODE = SHAPE_CODES
+
 # ---------------------------------------------------------------------------
 # 行为契约（id@version 只在这里出现一次 ⇒ 改一处即同步全部）
 # ---------------------------------------------------------------------------
@@ -106,7 +111,19 @@ MECH = {
     "range_criterion": mech("mech.range_criterion"),
     "fidelity_criterion": mech("mech.fidelity_criterion"),
     "ratio_criterion": mech("mech.ratio_criterion"),
+    # ★ 穿戴态运动链(2026-12-26 · ADR-0073):
+    #   joint_command = 「手怎么动」(**外生输入**:神经肌肉系统不在框架内)
+    #   finger_drive  = 「手动了输出轴怎么跟」(运动学桥)
+    #   finger_load   = 「链上因此有了什么力」(主端载荷链)
+    "joint_command": mech("mech.joint_command"),
+    "finger_drive": mech("mech.finger_drive"),
+    "finger_load": mech("mech.finger_load"),
 }
+
+# ★ **动态量清单**:这些量**必须是成员变量**(不是属性)——
+#   属性在运行期只读(ADR-0041)⇒ 要随步演化的量只能由模型写。
+#   声明在 `build_pairs()` 里从 params 挪到 vars(初值取参数真源)。
+DYNAMIC_VARS = ("shaft_angle_in", "shaft_rate_in")
 
 
 # ---------------------------------------------------------------------------
@@ -1126,20 +1143,34 @@ def build_pairs(p: dict, frozen: dict) -> list:
     arm = p["arm"]
     remote = p["remote"]
     assist = p["assist"]
+    mot = p["motion"]
+    # ★ 手指全长(近+中+远)—— 人手代理模型里「指尖力 → 关节力矩」的力臂
+    phal = hand["phalange_len"]
+    finger_len = phal["proximal"] + phal["middle"] + phal["distal"]
     pairs = []
 
-    def pair(pid, a, b, role, params, variables):
+    def pair(pid, a, b, role, params, variables, extra_roles=()):
         # ★ 每个 scope 用**专属**的角色量（`<role>_role`）—— 框架规矩：
         #   同层里两个行为的读写集不能相交；而 scope 谓词要读的那个量**算进读集**
         #   ⇒ 若都用同一个 `pair_role`，八个行为互相冲突（LAYER_CONFLICT，已实测）。
         #   先例：apps/laser-engraver 用 proj_pair_role / work_role / axis_role 各自分开。
+        # ★ `extra_roles`：一个对可以**同时**落进多个 scope ⇒
+        #   「手的运动指令」与「主端传动」必须**同一个对**（数据流只在对内流动），
+        #   所以这两个 scope 用两个角色量挂在同一个对上（不是同层冲突：读写集不相交）。
         params = dict(params)
         params["%s_role" % role] = (role, None)
+        for extra in extra_roles:
+            params["%s_role" % extra] = (extra, None)
         variables = dict(variables)
         for name in list(params.keys()):
             if name in CRITERION_VARS:
                 value, dim = params.pop(name)
                 variables[name] = (dim, value)
+        # ★ 动态量:它们**必须是变量**(属性运行期只读 ⇒ 随步演化的量必须能写)。
+        #   初值 0.0(由模型每步写)⇒ 不在 params 里声明(声明成属性会与变量撞名)。
+        for name in DYNAMIC_VARS:
+            if name not in variables:
+                variables[name] = (None, 0.0)
         # ★ 统一的"预算冻结通道"：
         #   判据必须读**成员变量**（状态），而成员变量必须有唯一写者（NO_WRITER 规则）
         #   ⇒ 用一条 `mech.freeze@1.0` 行为：读每对上的 `<名>_in` 属性 → 写 `<名>` 变量。
@@ -1165,9 +1196,40 @@ def build_pairs(p: dict, frozen: dict) -> list:
             }
         )
 
+    # ★ **手腕关节对**(2026-12-26 · ADR-0073):「抬手」那一下。
+    #   · 成员对 = (scenario_cond, wearer_hand):手腕相对**世界系**的转动
+    #     (scenario_cond 是挂接树的根 = 世界锚;wearer_hand 是人手参照体)。
+    #   · 同一条 `mech.joint_command` 行为(同一个 scope `hand_joint`)⇒
+    #     「关节角」这个量在整个空间**只有一个写者**(框架硬规矩)。
+    pair(
+        "wrist_joint",
+        "scenario_cond",
+        "wearer_hand",
+        "hand_joint",
+        {
+            "cmd_angle_start": (mot["wrist"]["angle_start_deg"], None),
+            "cmd_angle_end": (mot["wrist"]["angle_end_deg"], None),
+            "cmd_t_start": (mot["wrist"]["t_start_s"], "s"),
+            "cmd_t_end": (mot["wrist"]["t_end_s"], "s"),
+            "cmd_shape": (_SHAPE_CODE[mot["shape"]], None),
+            "cmd_full_deg": (mot["wrist"]["full_deg"], None),
+        },
+        {
+            "joint_angle_cmd": (None, 0.0),
+            "joint_rate_cmd": (None, 0.0),
+            "motion_ratio": (None, 0.0),
+        },
+    )
+
     for f in FINGERS:
         k = hand["link_ratio"][f]
         fr = frozen.get("master_drive_%s" % f, {})
+        # ★ 穿戴态运动链(2026-12-26 · ADR-0073):**同一个对上**挂三条行为 ——
+        #   ① `hand_joint` scope:mech.joint_command ——「手怎么动」(外生指令剖面)
+        #   ② `master_drive` scope:mech.gear_ratio —— 输出轴角(既有)
+        #   ③ `master_drive` scope:mech.finger_drive / mech.finger_load —— 指令桥 + 载荷链
+        #   ⇒ 为什么必须同一个对:**框架的数据流只在「成员对」内流动**
+        #     (跨对读不到别人的量)⇒ 手指角 → 输出轴角 → 索张力 → 指尖力必须同对。
         pair(
             "master_drive_%s" % f,
             "glove_link_%s" % f,
@@ -1175,14 +1237,40 @@ def build_pairs(p: dict, frozen: dict) -> list:
             "master_drive",
             {
                 "ratio": (k, None),
-                "efficiency": (0.85, None),
+                "efficiency": (hand["shaft"]["link_efficiency"], None),
                 "backlash": (hand["shaft"]["backlash_deg"], None),
-                "shaft_angle_in": (hand["shaft"]["travel_by_finger_deg"][f], None),
-                "shaft_rate_in": (0.0, None),
+                # ★ `shaft_angle_in` / `shaft_rate_in` 是**动态量** ⇒ 由
+                #   `mech.finger_drive` 写(见 DYNAMIC_VARS)⇒ 这里**不再声明为属性**。
                 "shaft_torque_in": (fr.get("shaft_torque", 0.0), "N*m"),
                 # ★ 判据输入（预算冻结值）：fidelity_ok / backlash_ok 读这两个
                 "angle_err_deg": (fr.get("angle_err_deg", 0.0), None),
                 "backlash_deg": (fr.get("backlash_deg", 0.0), None),
+                # ---- 运动指令剖面（外生输入；角度=度,时间=秒）----
+                "cmd_angle_start": (mot["finger"]["angle_start_deg"], None),
+                "cmd_angle_end": (mot["finger"]["angle_end_deg"], None),
+                "cmd_t_start": (mot["finger"]["t_start_s"], "s"),
+                "cmd_t_end": (mot["finger"]["t_end_s"], "s"),
+                "cmd_shape": (_SHAPE_CODE[mot["shape"]], None),
+                "cmd_full_deg": (mot["finger"]["full_deg"], None),
+                # ---- 主端载荷链的参数（全部来自 catalog/params.json）----
+                "shaft_full_deg": (hand["shaft"]["travel_by_finger_deg"][f], None),
+                "human_force_max": (hand["human_fingertip_force_max"], "N"),
+                "finger_len": (finger_len, "m"),
+                "finger_radius": (hand["shaft"]["finger_effective_radius"][f], "m"),
+                "drum_radius": (hand["shaft"]["shaft_drum_radius_by_finger"][f], "m"),
+                "link_efficiency": (hand["shaft"]["link_efficiency"], None),
+                "cmd_drum_radius": (hand["shaft"]["command_drum_radius"], "m"),
+                "cable_mu": (arm["cable"]["friction_coef"], None),
+                "cable_wrap_deg": (arm["segments"] * arm["guide_pulley"]["wrap_deg_per_seg"], None),
+                "remote_mu": (remote["tendon"]["friction_coef"], None),
+                "remote_wrap_deg": (arm["guide_pulley"]["wrap_deg_per_seg"], None),
+                "spool_radius": (remote["spool_radius"], "m"),
+                "tendon_arm": (remote["tendon_moment_arm"], "m"),
+                "remote_finger_len": (remote["finger_len"][f], "m"),
+                # ★ 档位相关量(force_stage / tip_force_target)由**变体**覆盖
+                #   (见 build_variants)⇒ 默认取 micro 档。
+                "force_stage": (remote["force_stage_ratio"]["micro"], None),
+                "tip_force_target": (remote["tip_force_target"]["micro"], "N"),
             },
             {
                 "shaft_angle_out": (None, 0.0),
@@ -1191,7 +1279,19 @@ def build_pairs(p: dict, frozen: dict) -> list:
                 "trans_loss": (None, 0.0),
                 # 换向记忆（mech.gear_ratio 自读自写）
                 "last_dir": (None, 0.0),
+                # ---- 穿戴态运动链的状态量（每个量**只有一个写者**）----
+                "joint_angle_cmd": (None, 0.0),     # mech.joint_command
+                "joint_rate_cmd": (None, 0.0),      # mech.joint_command
+                "motion_ratio": (None, 0.0),        # mech.joint_command
+                "joint_torque_cmd": ("N*m", 0.0),   # mech.finger_load
+                "rope_tension": ("N", 0.0),         # mech.finger_load
+                "shaft_torque_dyn": ("N*m", 0.0),   # mech.finger_load
+                "cmd_tension": ("N", 0.0),          # mech.finger_load
+                "tendon_tension": ("N", 0.0),       # mech.finger_load
+                "tip_force_dyn": ("N", 0.0),        # mech.finger_load
+                "tip_force_ratio": (None, 0.0),     # mech.finger_load
             },
+            extra_roles=("hand_joint",),
         )
 
         fr = frozen.get("master_clutch_%s" % f, {})
@@ -1529,6 +1629,69 @@ def build_functions(pairs: list, member_level_names: set = None) -> list:
             # 指垫的切向载荷与滑移速率：**常数参数**（框架当前没有"随时间变化的外部输入"的表达位 ⇒ 见台账 M1）
             {"tangential_load": 0.0, "slip_rate": 0.0},
         ),
+        # ★ 穿戴态运动链(2026-12-26 · ADR-0073)—— 三个新行为:
+        #   ① `hand_motion`  :「手怎么动」(**外生输入**:神经肌肉系统不在框架内)
+        #   ② `finger_drive` :「手动了输出轴怎么跟」(运动学桥)
+        #   ③ `finger_load`  :「链上因此有了什么力」(主端载荷链)
+        #   ★ 分层由**读写依赖**自动决定(内核的依赖图):
+        #      hand_motion → finger_drive → master_transmission → finger_load
+        #   ⇒ 同层读写集不相交(框架硬规矩)⇒ 层间才允许"读上游写的量"。
+        function(
+            "hand_motion",
+            MECH["joint_command"],
+            "hand_joint",
+            [
+                "cmd_angle_start",
+                "cmd_angle_end",
+                "cmd_t_start",
+                "cmd_t_end",
+                "cmd_shape",
+                "cmd_full_deg",
+            ],
+            ["joint_angle_cmd", "joint_rate_cmd", "motion_ratio"],
+        ),
+        function(
+            "finger_drive_run",
+            MECH["finger_drive"],
+            "master_drive",
+            # ★ 读集里**没有 ratio**:传动比由下游 `mech.gear_ratio` 施加一次
+            #   (桥里再乘一次 ⇒ 比值被乘两遍;2026-12-26 跨实现对拍实测抓到)
+            ["joint_angle_cmd", "joint_rate_cmd"],
+            ["shaft_angle_in", "shaft_rate_in"],
+        ),
+        function(
+            "finger_load_run",
+            MECH["finger_load"],
+            "master_drive",
+            [
+                "shaft_angle_out",
+                "shaft_full_deg",
+                "tip_force_target",
+                "human_force_max",
+                "finger_len",
+                "finger_radius",
+                "drum_radius",
+                "link_efficiency",
+                "cmd_drum_radius",
+                "cable_mu",
+                "cable_wrap_deg",
+                "remote_mu",
+                "remote_wrap_deg",
+                "spool_radius",
+                "tendon_arm",
+                "remote_finger_len",
+                "force_stage",
+            ],
+            [
+                "joint_torque_cmd",
+                "rope_tension",
+                "shaft_torque_dyn",
+                "cmd_tension",
+                "tendon_tension",
+                "tip_force_dyn",
+                "tip_force_ratio",
+            ],
+        ),
     ]
     return functions
 
@@ -1618,6 +1781,34 @@ def build_criteria(p: dict) -> list:
                 "max": {"value": tg["energy_max_J"], "dim": None},
             },
         ),
+        # ★ 穿戴态**动态**判据(2026-12-26 · ADR-0073):
+        #   读的是**随步演化的量**(不是冻结值)⇒ 判据口径从「稳态」变成「窗口 + 聚合」。
+        #   · `motion_ok`:手真的动了 —— 指令角占满行程的比例(窗口内最大)∈ [0.99, 1.0]
+        #     ⇒ 这条判的是**仿真本身**(运动有没有被执行),不是设计 ⇒ 归因时属「仿真侧」。
+        #   · `tip_force_ratio_ok`:功能随动 —— 握合过程中指尖力 / 该档目标 ≥ 0.9
+        #     ⇒ 这条判的是**设计**(力到不到位)⇒ 归因时属「设计侧」。
+        criterion(
+            "motion_ok",
+            MECH["range_criterion"],
+            [("motion_ratio", "pair")],
+            {"kind": "full"},
+            "max",
+            {
+                "min": {"value": 0.99, "dim": None},
+                "max": {"value": 1.0, "dim": None},
+            },
+        ),
+        criterion(
+            "tip_force_ratio_ok",
+            MECH["range_criterion"],
+            [("tip_force_ratio", "pair")],
+            {"kind": "full"},
+            "max",
+            {
+                "min": {"value": 0.9, "dim": None},
+                "max": {"value": 100.0, "dim": None},
+            },
+        ),
     ]
 
 
@@ -1691,6 +1882,10 @@ def build_space(p: dict, frozen: dict) -> dict:
                     "source": SRC,
                 }
             )
+            # ★ 动态量**不落到成员属性上**:它已经是该对上的**变量** ⇒
+            #   再复制一份成员级属性会变成"陈旧的第二份值"(位置真源纪律)。
+            if name in DYNAMIC_VARS:
+                continue
             for mid in (a, b):
                 entry = by_id[mid]["attrs"].get(name)
                 if entry is None:
@@ -1741,6 +1936,43 @@ FROZEN_TO_ATTR = {
     "shaft_torque": "shaft_torque_in",  # master_drive 对上是输入侧扭矩
 }
 
+# ★ 运动剖面覆盖：`motion.<关节>.<字段>` ⇒ 对级属性 `<cmd_*>@pair:<对>`
+MOTION_FIELD_TO_ATTR = {
+    "angle_start_deg": "cmd_angle_start",
+    "angle_end_deg": "cmd_angle_end",
+    "t_start_s": "cmd_t_start",
+    "t_end_s": "cmd_t_end",
+    "full_deg": "cmd_full_deg",
+}
+
+
+def _apply_motion_overlay(overlay: dict, key: str, value) -> None:
+    """`motion.<关节>.<字段>` ⇒ 对级属性覆盖。
+
+    ★ 关节 → 对:手腕 ⇒ `wrist_joint`;手指 ⇒ `master_drive_<指>` ×5。
+    ★ 形状(`motion.shape`)是**字符串**(参数真源口径)⇒ 这里换成内核的数值码。
+    """
+    parts = key.split(".")
+    if len(parts) == 2 and parts[1] == "shape":
+        code = SHAPE_CODES[value]
+        overlay["cmd_shape@pair:wrist_joint"] = code
+        for f in FINGERS:
+            overlay["cmd_shape@pair:master_drive_%s" % f] = code
+        return
+    if len(parts) != 3:
+        raise ValueError("motion 覆盖的键形如 motion.<关节>.<字段>:%s" % key)
+    joint, field = parts[1], parts[2]
+    attr = MOTION_FIELD_TO_ATTR.get(field)
+    if attr is None:
+        raise ValueError("motion 覆盖里的字段不认识:%s" % field)
+    if joint == "wrist":
+        overlay["%s@pair:wrist_joint" % attr] = value
+    elif joint == "finger":
+        for f in FINGERS:
+            overlay["%s@pair:master_drive_%s" % (attr, f)] = value
+    else:
+        raise ValueError("motion 覆盖里的关节不认识:%s" % joint)
+
 
 def build_variants(p: dict, pair_attrs: dict = None) -> dict:
     """变体文件 = 情景覆盖（参数真源路径）+ **冻结值**（算出来的预算结论）。
@@ -1765,7 +1997,17 @@ def build_variants(p: dict, pair_attrs: dict = None) -> dict:
                     value = 1.0 if value else 0.0  # 属性是数值型（实测：布尔覆盖类型不相容）
                 overlay["%s@member:scenario_cond" % name] = value
                 continue
+            if key.startswith("motion."):
+                # 运动剖面 ⇒ 对级属性覆盖（手腕对 / 五指主端对）
+                _apply_motion_overlay(overlay, key, value)
+                continue
             overlay[key] = value
+        # ★ 档位相关量（力档的增力级与指尖力目标）⇒ **按变体的 remote_mode** 覆盖
+        #   （空间默认值是 micro 档 ⇒ 不覆盖就是 micro 档 ⇒ 与真源一致）
+        mode = spec.get("scenario.remote_mode", p["scenario"]["remote_mode"])
+        for f in FINGERS:
+            overlay["force_stage@pair:master_drive_%s" % f] = p["remote"]["force_stage_ratio"][mode]
+            overlay["tip_force_target@pair:master_drive_%s" % f] = p["remote"]["tip_force_target"][mode]
         frozen = budget.frozen_values(p, vid)
         for pid, quantities in frozen.items():
             declared = (pair_attrs or {}).get(pid)
