@@ -170,6 +170,14 @@ def check_pose(app, step_path, tree_path):
     reds, notes = [], []
     tree = json.load(open(tree_path, encoding="utf-8"))
     members = tree["members"]
+    # ★ **坐标系节点**(索引里 `solids: []` ⇒ 显式声明「该成员无几何」)不进 STEP
+    #   (例:人手参照体 wearer_hand —— 它只提供挂接坐标系,没有实体)⇒ ⇒ 期望集合
+    #   要排除它们 ⇒ 否则「子节点数 == 树成员数」「名集核对」「平移配对」三项都差一个。
+    frame_nodes = {m["member_id"] for m in members if m.get("solids") == []}
+    if frame_nodes:
+        members = [m for m in members if m["member_id"] not in frame_nodes]
+        notes.append("坐标系节点 %d 个(solids:[] ⇒ 无实体 ⇒ 不参与 STEP 对账):%s"
+                     % (len(frame_nodes), ", ".join(sorted(frame_nodes))))
     centers = {m["member_id"]: (m.get("placement") or {}).get("world_center_mm") for m in members}
     rooted = [k for k, v in centers.items() if v is None]
     expected = {k: tuple(float(x) for x in v) for k, v in centers.items() if v is not None}
