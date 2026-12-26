@@ -77,10 +77,38 @@ d=json.load(open('$APP/run/out/kernel-run-summary.json'))
 bad=[(k,len(v.get('criterion_failures') or [])) for k,v in d.items() if v.get('criterion_failures')]
 print('%d|%s' % (len(bad), ';'.join('%s:%d'%(k,n) for k,n in bad[:8])))
 " 2>/dev/null || echo "1|?")
-    if [[ "${CBAD%%|*}" == "0" ]]; then
-      pass "判据逐条全成立(无'不成立'记录)"
+    # ★ **负向用例是设计的一部分**(2026-12-26):B/E(无助力)· D(同步带)· F(全弯)
+    #   的某些判据**本来就该不成立**⇒ ⇒ 门禁按 `budget.py` 的 VARIANTS 表里
+    #   `_expect_criteria_fail` **逐条核对**(多了少了都红)⇒ ⇒ 而不是「一条不成立就红」。
+    MISMATCH=$(python3 -c "
+import json,sys,pathlib
+sys.path.insert(0, '$APP/tools')
+import budget
+expect = {vid: set(spec.get('_expect_criteria_fail') or []) for vid, spec in budget.VARIANTS.items()}
+d = json.load(open('$APP/run/out/kernel-run-summary.json', encoding='utf-8'))
+bad = []
+for key, v in d.items():
+    vid, _, cid = key.partition('/')
+    if not v.get('criterion_failures'):
+        continue
+    if cid in expect.get(vid, set()):
+        continue
+    bad.append('%s(%d 条)' % (key, len(v.get('criterion_failures') or [])))
+missing = []
+for vid, cids in expect.items():
+    for cid in cids:
+        key = '%s/%s' % (vid, cid)
+        v = d.get(key) or {}
+        if not v.get('criterion_failures'):
+            missing.append(key)
+print('%d|%s' % (len(bad) + len(missing),
+      ('非预期不成立:' + ';'.join(bad) if bad else '') +
+      ('; 预期不成立但实际成立:' + ';'.join(missing) if missing else '')))
+" 2>/dev/null || echo "1|读不到变体表")
+    if [[ "${MISMATCH%%|*}" == "0" ]]; then
+      pass "判据结论与预期一致(负向用例按表核对;其余变体逐条成立)"
     else
-      fail "有 ${CBAD%%|*} 个判据项不成立:${CBAD#*|}  ⇒ 造出来也过不了自己的判据(见 gaps.md)"
+      fail "判据结论与预期不一致:${MISMATCH#*|}  ⇒ 造出来过不了自己的判据(见 gaps.md)"
     fi
   else
     fail "内核实跑失败(见 /tmp/th_kernel_run.log)"

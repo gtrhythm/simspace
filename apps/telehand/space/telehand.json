@@ -460,7 +460,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.24,
@@ -4354,7 +4354,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.16999999999999998,
@@ -8184,7 +8184,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.09999999999999998,
@@ -12014,7 +12014,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.02999999999999997,
@@ -15844,7 +15844,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        0.040000000000000036,
@@ -19674,7 +19674,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        0.1,
@@ -25311,7 +25311,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.1,
@@ -25665,7 +25665,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.04,
@@ -26068,7 +26068,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        0.02,
@@ -26957,6 +26957,38 @@
       "version": "1.0"
      }
     },
+    "geometry.placement.read": {
+     "dim": null,
+     "value": "joint_angle_cmd@pair:scenario_cond+wearer_hand",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement.op": {
+     "dim": null,
+     "value": "rotate-z",
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "scenario_cond",
+      "frame": "base",
+      "offset": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "source": {
+      "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
     "cmd_angle_start": {
      "dim": null,
      "value": 0.0,
@@ -27179,7 +27211,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        0.0,
@@ -27302,7 +27334,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.1,
@@ -27425,7 +27457,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.1,
@@ -27917,7 +27949,7 @@
     "geometry.placement": {
      "dim": null,
      "value": {
-      "parent": "scenario_cond",
+      "parent": "wearer_hand",
       "frame": "base",
       "offset": [
        -0.1,

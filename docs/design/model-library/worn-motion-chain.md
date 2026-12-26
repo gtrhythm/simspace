@@ -48,7 +48,7 @@
 > `apps/telehand/space/telehand.json` 的 `hand_joint_role` 属性)⇒ 一次调用就把**腕 + 五指**的指令都算出来;
 > ②③ 只挂在**五个手指对**(`master_drive_role`)⇒ 力链只对"有输出轴的手指"成立。
 > ★ **框架规矩**:同层两个行为**读集相交**(哪怕都读)即冲突 ⇒ 每个 scope 要有**专属角色量**
-> ([`docs/design/library-gap-ledger.md`](../../library-gap-ledger.md) §4-F-1)—— 本空间用
+> ([`docs/design/library-gap-ledger.md`](../library-gap-ledger.md) §4-F-1)—— 本空间用
 > `hand_joint_role` / `master_drive_role` 两个专属量分开。
 
 ---
@@ -74,6 +74,19 @@
 | ④ | `joint_angle_cmd = cmd_angle_start + (cmd_angle_end − cmd_angle_start)·u`(**度**) |
 | ⑤ | `joint_rate_cmd = (cmd_angle_end − cmd_angle_start)·du/dt`(**度/秒**) |
 | ⑥ | `motion_ratio = min(\|joint_angle_cmd\|/cmd_full_deg, 1)`(指令角占满行程的比例) |
+
+### 1.1b 位姿轨:手腕转动 ⇒ 穿戴侧整体跟动(2026-12-26 第二轮)
+
+> ★ **这条不是模型**,是**挂接树 + 位姿求值**的能力 ⇒ ⇒ 记在这里是因为它与本链同属「穿戴态运动」。
+
+| 项 | 内容 | 出处 |
+|---|---|---|
+| 坐标系节点 | 人手参照体 `wearer_hand` **没有几何**(17 件在 visual-map 里)⇒ ⇒ 它**只当腕坐标系**(原点 + 累计角)⇒ 戴在它下面的件随手腕转 | `apps/telehand/space/telehand.json`(成员 `wearer_hand` 的 `geometry.placement`) |
+| 手腕绑定 | `geometry.placement.read = joint_angle_cmd@pair:scenario_cond+wearer_hand` + `op = rotate-z` | `apps/telehand/tools/build_space.py`(`PLACEMENT_BINDINGS`) |
+| 改挂的件 | 指套 ×5 · 掌板/背板/腕托 · 助力板/弹簧/电机 · 离合 · **臂首节**(⇒ 整条臂)—— 偏移**一字未动** ⇒ 绝对位逐件不变 | `build_space.py`(`TREE`) |
+| 求值器改动 | `tools/mesh-export` 三处:① 挂接声明**几何有无都解析** ② 树边从声明表建(父件可以没有几何)③ 装配索引补**坐标系节点**(0 solid)—— 不补它下游会看到**两个根** | `tools/mesh-export/src/main.rs` |
+| 实测 | 运动工况 0.001 s → 0.7 s:位姿表里 **56 个成员**变了 · 指套/掌板/臂首节 0°→**30°**(= 手腕指令角)· 远端指 0°→**36°**(= 40° × 0.9)· 远端掌部相机与被抓物**不动** | `artifacts/telehand/dynamic-cad-motion/motion/` |
+| 仍缺 | ① **手指屈曲不带动指套**(指节转动没有关节点语义)② 「不掉、不穿手」判不了(内核无重力/接触/自持原语) | `docs/adr/0073-*.md` |
 
 ### 1.2 `mech.finger_drive@1.0` —— 主端指令桥
 
@@ -189,7 +202,7 @@
 ★ **口径分歧登记(不粉饰)**:本链的 ⑥ 级用 `T_load = T_pull / e^{μβ}`(护套索**只减不增**),
 而库里 `mech.tendon@1.0` 的合同口径是 `F_out = F_in·e^{+μβ}`(绞盘口径:驱动侧要出的力)
 ⇒ **两者符号相反**,这是**已登记的合同与物理张力**
-([`docs/design/library-gap-ledger.md`](../../library-gap-ledger.md) §6.1-M3),本链照抄**预算轨**的口径。
+([`docs/design/library-gap-ledger.md`](../library-gap-ledger.md) §6.1-M3),本链照抄**预算轨**的口径。
 
 ---
 
@@ -237,7 +250,7 @@
 * ⇒ 腕对 `wrist_joint` 上也有 ①(腕指令),但腕**没有**输出轴 ⇒ 腕的指令**进不了**手指的力链
   (跨对不可达)⇒ 这也是为什么腕指令只判 `motion_ok`,不参与指尖力链。
 * ⇒ 要让"腕动 ⇒ 指动"这类跨对耦合成立,得改**框架机制**(新的归属/传递语义)⇒ 要 ADR
-  ([`docs/design/library-gap-ledger.md`](../../library-gap-ledger.md) §6.1),**不是**本设计能解决的。
+  ([`docs/design/library-gap-ledger.md`](../library-gap-ledger.md) §6.1),**不是**本设计能解决的。
 
 ---
 

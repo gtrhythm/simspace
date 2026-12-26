@@ -1,5 +1,5 @@
 {
- "assembly_member_count": 83,
+ "assembly_member_count": 84,
  "assembly_solid_count": 84,
  "degenerate_triangles_skipped": 0,
  "geometry_sources": {
@@ -29,7 +29,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.24,
@@ -389,7 +389,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.16999999999999998,
@@ -749,7 +749,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.09999999999999998,
@@ -1109,7 +1109,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.02999999999999997,
@@ -1469,7 +1469,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      0.040000000000000036,
@@ -1829,7 +1829,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      0.1,
@@ -2513,7 +2513,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.1,
@@ -2549,7 +2549,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.04,
@@ -2585,7 +2585,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      0.02,
@@ -2771,7 +2771,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      0.0,
@@ -2807,7 +2807,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.1,
@@ -2843,7 +2843,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.1,
@@ -2987,7 +2987,7 @@
     }
    ],
    "placement": {
-    "parent": "scenario_cond",
+    "parent": "wearer_hand",
     "frame": "base",
     "offset_m": [
      -0.1,
@@ -3002,11 +3002,34 @@
     "accumulated_rot_deg": 0.0,
     "joint_axis": "z"
    }
+  },
+  {
+   "member_id": "wearer_hand",
+   "geometry_source": "none(坐标系节点:该成员无几何,只提供挂接坐标系)",
+   "solid_count": 0,
+   "faceted": "false",
+   "solids": [],
+   "placement": {
+    "parent": "scenario_cond",
+    "frame": "base",
+    "offset_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "world_center_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "accumulated_rot_deg": 0.0,
+    "joint_axis": "z"
+   }
   }
  ],
  "note": "装配索引(P7-L4b):member_count/solid_count 并记(CSG 成员按叶子拆 solid);面片化资产 = FACETED_BREP;解析件 = MANIFOLD_SOLID_BREP;颜色逐成员(AP214 STYLED_ITEM/COLOUR_RGB)",
  "provenance": {
-  "assembly_index_canonical_sha256": "0846d62e53ab93d6e3e5efe8d49fac8cb2952bbaf7b19a732f459b39a631948f",
+  "assembly_index_canonical_sha256": "1e77ebf6b213d1b33719f2ea27ff393b8f0c4dc641f988b7f3feebb114d14928",
   "projector": "simspace.mesh_export/1.0"
  },
  "schema": "simspace-assembly-index/1.0"

@@ -907,6 +907,30 @@ fn main() -> std::process::ExitCode {
         let mut evidence = Vec::new();
         let mut approximations: Vec<String> = Vec::new();
         let mut pass = true;
+        // ★ **成员自带尺寸 ⇒ 成员级 geom_* 不是渲染来源 ⇒ 免查**(2026-12-26)
+        //   判据的意图是「**画得出来**」⇒ 若该成员的**每个**条目都自带 size,
+        //   渲染器直接用条目尺寸(例:人手参照体 wearer_hand —— 它的 17 件在映射表里
+        //   各带尺寸,而成员级**故意**没有包络盒)⇒ ⇒ 此时要求成员级 geom_* 齐全
+        //   就是**规则过严**(不是缺陷)⇒ ⇒ 这里按「意图」收窄,不是放宽判据。
+        let mut members_with_own_size: std::collections::BTreeSet<String> =
+            std::collections::BTreeSet::new();
+        {
+            let mut ids: Vec<String> = entries
+                .iter()
+                .filter_map(|e| e.member_id.clone())
+                .collect();
+            ids.sort();
+            ids.dedup();
+            for id in ids {
+                let own: Vec<&MapEntry> = entries
+                    .iter()
+                    .filter(|e| e.member_id.as_deref() == Some(id.as_str()))
+                    .collect();
+                if !own.is_empty() && own.iter().all(|e| e.size.is_some()) {
+                    members_with_own_size.insert(id);
+                }
+            }
+        }
         for entry in &entries {
             let id = match entry.member_id.as_deref() {
                 Some(id) => id,
@@ -932,6 +956,13 @@ fn main() -> std::process::ExitCode {
                 Some(member) => member,
                 None => continue, // ④ 已经报了
             };
+            if members_with_own_size.contains(id) {
+                evidence.push(format!(
+                    "`{}` → 成员 `{id}`:该成员的条目都自带 size ⇒ 成员级 geom_* 不是渲染来源 ⇒ 免查",
+                    entry.part_id
+                ));
+                continue;
+            }
             let mut problems: Vec<String> = Vec::new();
             // geom_shape
             match member.attr("geom_shape") {

@@ -83,282 +83,7 @@
  "map_version": "1.0",
  "members": [
   {
-   "member_id": "scenario_cond",
-   "note": "控制/场景参数成员,无物理本体 ⇒ 无视觉件(规格 §3.3 显式登记)",
-   "own_part": false
-  },
-  {
-   "member_id": "hand_finger_thumb",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "glove_link_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "master_shaft_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "encoder_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "cable_thumb",
-   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_motor_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_spool_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_link_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_finger_thumb",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "pad_thumb",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "hand_finger_index",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "glove_link_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "master_shaft_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "encoder_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "cable_index",
-   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_motor_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_spool_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_link_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_finger_index",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "pad_index",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "hand_finger_middle",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "glove_link_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "master_shaft_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "encoder_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "cable_middle",
-   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_motor_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_spool_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_link_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_finger_middle",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "pad_middle",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "hand_finger_ring",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "glove_link_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "master_shaft_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "encoder_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "cable_ring",
-   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_motor_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_spool_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_link_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_finger_ring",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "pad_ring",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "hand_finger_pinky",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "glove_link_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "master_shaft_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "encoder_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "cable_pinky",
-   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_motor_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_spool_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_link_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "remote_finger_pinky",
-   "note": "本体由 own 件覆盖(壳/指身)",
-   "own_part": true
-  },
-  {
-   "member_id": "pad_pinky",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_seg_1",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
    "member_id": "arm_guide_1",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_tensioner_1",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_joint_1",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_seg_2",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
@@ -368,37 +93,7 @@
    "own_part": false
   },
   {
-   "member_id": "arm_tensioner_2",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_joint_2",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_seg_3",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
    "member_id": "arm_guide_3",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_tensioner_3",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_joint_3",
-   "note": "本体由装配件覆盖,不单独画",
-   "own_part": false
-  },
-  {
-   "member_id": "arm_seg_4",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
@@ -408,7 +103,22 @@
    "own_part": false
   },
   {
-   "member_id": "arm_tensioner_4",
+   "member_id": "arm_guide_5",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_joint_1",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_joint_2",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_joint_3",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
@@ -418,12 +128,47 @@
    "own_part": false
   },
   {
+   "member_id": "arm_seg_1",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_seg_2",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_seg_3",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_seg_4",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
    "member_id": "arm_seg_5",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
   {
-   "member_id": "arm_guide_5",
+   "member_id": "arm_tensioner_1",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_tensioner_2",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_tensioner_3",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "arm_tensioner_4",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
@@ -433,7 +178,7 @@
    "own_part": false
   },
   {
-   "member_id": "clutch",
+   "member_id": "assist_motor",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
@@ -443,12 +188,42 @@
    "own_part": false
   },
   {
-   "member_id": "assist_motor",
-   "note": "本体由装配件覆盖,不单独画",
+   "member_id": "bracket_wrist",
+   "note": "自制件(激光切割腕带支架)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "cable_index",
+   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
    "own_part": false
   },
   {
-   "member_id": "object",
+   "member_id": "cable_middle",
+   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "cable_pinky",
+   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "cable_ring",
+   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "cable_thumb",
+   "note": "物理真身是 ∅3 内索;视觉以 tendon_sheath_<f>(decorative)示意,本体不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "camera",
+   "note": "观测口径成员(SP-43):renderkit read_camera 按 id=camera 读渲染向内参;本体由 own 件覆盖(catalog/params.json#/remote/camera/wrist 的 OpenMV H7 族,像元/焦距为工程估算)",
+   "own_part": true
+  },
+  {
+   "member_id": "camera_palm",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
@@ -458,14 +233,274 @@
    "own_part": false
   },
   {
-   "member_id": "camera_palm",
+   "member_id": "clutch",
    "note": "本体由装配件覆盖,不单独画",
    "own_part": false
   },
   {
-   "member_id": "camera",
-   "note": "观测口径成员(SP-43):renderkit read_camera 按 id=camera 读渲染向内参;本体由 own 件覆盖(catalog/params.json#/remote/camera/wrist 的 OpenMV H7 族,像元/焦距为工程估算)",
+   "member_id": "encoder_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "encoder_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "encoder_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "encoder_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "encoder_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "glove_link_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "glove_link_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "glove_link_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "glove_link_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "glove_link_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "hand_finger_index",
+   "note": "本体由 own 件覆盖(壳/指身)",
    "own_part": true
+  },
+  {
+   "member_id": "hand_finger_middle",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "hand_finger_pinky",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "hand_finger_ring",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "hand_finger_thumb",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "master_shaft_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "master_shaft_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "master_shaft_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "master_shaft_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "master_shaft_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "object",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "pad_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "pad_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "pad_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "pad_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "pad_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "plate_assist",
+   "note": "自制件(激光切割助力安装板)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "plate_master_back",
+   "note": "自制件(激光切割铝背板)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "plate_master_palm",
+   "note": "自制件(FDM 掌板)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "plate_motor",
+   "note": "自制件(激光切割电机安装板)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "plate_remote_back",
+   "note": "自制件(激光切割远端铝背板)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "plate_remote_palm",
+   "note": "自制件(FDM 远端掌板)· 本体由 own 件覆盖",
+   "own_part": true
+  },
+  {
+   "member_id": "remote_finger_index",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "remote_finger_middle",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "remote_finger_pinky",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "remote_finger_ring",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "remote_finger_thumb",
+   "note": "本体由 own 件覆盖(壳/指身)",
+   "own_part": true
+  },
+  {
+   "member_id": "remote_link_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_link_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_link_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_link_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_link_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_motor_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_motor_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_motor_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_motor_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_motor_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_spool_index",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_spool_middle",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_spool_pinky",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_spool_ring",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "remote_spool_thumb",
+   "note": "本体由装配件覆盖,不单独画",
+   "own_part": false
+  },
+  {
+   "member_id": "scenario_cond",
+   "note": "控制/场景参数成员,无物理本体 ⇒ 无视觉件(规格 §3.3 显式登记)",
+   "own_part": false
   },
   {
    "member_id": "wearer_hand",

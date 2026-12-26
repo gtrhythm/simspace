@@ -164,7 +164,7 @@ MADE_PART_MEMBERS = [
         "part": "made-assist-plate",
         "part_role": "assist_mount_plate",
         "groups": ["assist"],
-        "parent": "scenario_cond",
+        "parent": "wearer_hand",
         "frame": "base",
         "offset": [0.0, 0.32, 0.0285],
         "file_text": "apps/telehand/media/dxf/assist-plate.dxf",
@@ -183,7 +183,7 @@ MADE_PART_MEMBERS = [
         "part": "made-master-backplate",
         "part_role": "palm_backplate",
         "groups": ["hand"],
-        "parent": "scenario_cond",
+        "parent": "wearer_hand",
         "frame": "base",
         "offset": [-0.1, 0.0, -0.0025],
         "file_text": "media/dxf/master-backplate.dxf",
@@ -203,7 +203,7 @@ MADE_PART_MEMBERS = [
         "part": "made-master-palm-plate",
         "part_role": "palm_plate",
         "groups": ["hand"],
-        "parent": "scenario_cond",
+        "parent": "wearer_hand",
         "frame": "base",
         "offset": [-0.1, 0.0, 0.005],
         "file_text": "media/stl/master-palm-plate.stl",
@@ -276,7 +276,7 @@ MADE_PART_MEMBERS = [
         "part": "made-wrist-bracket",
         "part_role": "wrist_bracket",
         "groups": ["hand"],
-        "parent": "scenario_cond",
+        "parent": "wearer_hand",
         "frame": "base",
         "offset": [-0.1, 0.075, 0.0],
         "file_text": "media/dxf/wrist-bracket.dxf",
@@ -1033,6 +1033,11 @@ def build_members(p: dict) -> list:
         PLACEMENT_BINDINGS[f"remote_finger_{f}"] = (
             f"shaft_angle_out@pair:glove_link_{f}+master_shaft_{f}", "rotate-x",
         )
+    # ★ **手腕转动** ⇒ 人手参照体(= 腕坐标系)绕 z 转 ⇒ 戴在它下面的件(指套/掌板/臂)
+    #   一起转 ⇒ ⇒ 「设备跟着手运动」在**位姿轨**上也成立(不只是功能轨)。
+    PLACEMENT_BINDINGS["wearer_hand"] = (
+        "joint_angle_cmd@pair:scenario_cond+wearer_hand", "rotate-z",
+    )
     for i in range(1, 6):
         PLACEMENT_BINDINGS[f"arm_seg_{i}"] = (
             f"bend_angle@pair:arm_guide_{i}+arm_seg_{i}", "rotate-y",
@@ -1044,10 +1049,14 @@ def build_members(p: dict) -> list:
     #   frame 声明配合基准:flush+z:<gap> = 沿 z 贴合;shaft-x:3 = 轴孔 ∅3/φ3。
     xg = lambda i: -0.24 + i * 0.07
     TREE = {}
+    # ★ **「戴在手上」= 挂在人手参照体(wearer_hand)下**(2026-12-26 · ADR-0073)
+    #   ⇒ wearer_hand 是**腕坐标系**(原点 = 腕)⇒ 手腕转动 ⇒ 下面这些件一起转。
+    #   ⇒ **偏移一律不变**( wearer_hand 也在原点 ⇒ 绝对位逐件不变 ⇒ 跨通道对账不受影响)。
+    WORN = "wearer_hand"
     for i, f in enumerate(FINGERS):
         x = xg(i)
         fl = flen[f]
-        TREE[f"hand_finger_{f}"] = ("scenario_cond", "base", [x, 0.0, 0.0425])
+        TREE[f"hand_finger_{f}"] = (WORN, "base", [x, 0.0, 0.0425])
         TREE[f"glove_link_{f}"] = (f"hand_finger_{f}", "mount", [0.045, 0.0, -0.0325])
         TREE[f"master_shaft_{f}"] = (f"glove_link_{f}", "mount", [-0.045, -0.060, 0.010])
         TREE[f"encoder_{f}"] = (f"master_shaft_{f}", "mount", [0.0, -0.045, -0.015])
@@ -1057,16 +1066,18 @@ def build_members(p: dict) -> list:
         TREE[f"remote_link_{f}"] = (f"remote_motor_{f}", "mount", [0.0, 0.035, 0.0])
         TREE[f"remote_finger_{f}"] = ("scenario_cond", "base", [x, 0.70, fl / 2.0])
         TREE[f"pad_{f}"] = (f"remote_finger_{f}", "flush+z:0", [0.0, 0.0, fl / 2.0 + 0.003])
-    TREE["arm_seg_1"] = ("scenario_cond", "base", [0.10, 0.15, 0.10])
+    # ★ 人手参照体本身 = **腕坐标系**(原点 = 腕)⇒ 它的转动带动下面所有件
+    TREE["wearer_hand"] = ("scenario_cond", "base", [0.0, 0.0, 0.0])
+    TREE["arm_seg_1"] = (WORN, "base", [0.10, 0.15, 0.10])
     for i in range(1, 5):
         TREE[f"arm_joint_{i}"] = (f"arm_seg_{i}", "mount", [0.100, 0.0, 0.0])
         TREE[f"arm_seg_{i + 1}"] = (f"arm_joint_{i}", "mount", [0.100, 0.0, 0.0])
     for i in range(1, 6):
         TREE[f"arm_guide_{i}"] = (f"arm_seg_{i}", "mount", [0.0, 0.0, 0.025])
         TREE[f"arm_tensioner_{i}"] = (f"arm_seg_{i}", "mount", [0.0, 0.035, 0.0])
-    TREE["clutch"] = ("scenario_cond", "base", [-0.10, 0.32, 0.05])
-    TREE["assist_spring"] = ("scenario_cond", "base", [-0.04, 0.32, 0.05])
-    TREE["assist_motor"] = ("scenario_cond", "base", [0.02, 0.32, 0.05])
+    TREE["clutch"] = (WORN, "base", [-0.10, 0.32, 0.05])
+    TREE["assist_spring"] = (WORN, "base", [-0.04, 0.32, 0.05])
+    TREE["assist_motor"] = (WORN, "base", [0.02, 0.32, 0.05])
     TREE["object"] = ("scenario_cond", "base", [0.0, 0.80, 0.04])
     TREE["camera_wrist"] = ("scenario_cond", "base", [0.25, 0.66, 0.10])
     TREE["camera_palm"] = ("scenario_cond", "base", [0.10, 0.70, 0.006])
@@ -1987,8 +1998,11 @@ def build_variants(p: dict, pair_attrs: dict = None) -> dict:
         overlay = {}
         note = ""
         for key, value in spec.items():
-            if key == "_note":
-                note = value
+            # ★ `_` 前缀 = **元数据**(说明 / 预期判据)⇒ 不进覆盖表
+            #   (覆盖表只放 `<量>@<归属>` 形态的键 ⇒ 别的键内核不认)
+            if key.startswith("_"):
+                if key == "_note":
+                    note = value
                 continue
             if key.startswith("scenario."):
                 # 情景条件 ⇒ 成员属性覆盖（合法键格式）

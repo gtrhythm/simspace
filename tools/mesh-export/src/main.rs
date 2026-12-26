@@ -44,6 +44,7 @@
 #[path = "assembly.rs"]
 mod assembly;
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -663,10 +664,23 @@ struct MemberMesh {
     bbox_mm: [f64; 3],
 }
 
+/// ★ **挂接声明**(几何有无都要记):父件 / 配合面 / 偏移(mm) / 读哪个量 / 怎么转。
+///   ★ 挂接树里的父件**可以没有几何**(例如人手参照体 `wearer_hand`
+///   —— 它的 17 件在 visual-map 里,不是一个可投影的体)⇒ ⇒ 它只当**坐标系**用
+///   (提供位置与累计角)⇒ ⇒ **戴在它下面的件随它动**。
+#[derive(Clone, Default)]
+struct PlacementDecl {
+    parent: Option<String>,
+    frame: Option<String>,
+    offset_mm: Option<[f64; 3]>,
+    read: Option<String>,
+    op: Option<String>,
+}
+
 fn load_member_meshes(
     space: &Json,
     app_root: &std::path::Path,
-) -> Result<(Vec<MemberMesh>, Vec<String>, Vec<String>), String> {
+) -> Result<(Vec<MemberMesh>, Vec<String>, Vec<String>, BTreeMap<String, PlacementDecl>), String> {
     let members = space
         .get("members")
         .and_then(|m| m.as_arr())
@@ -674,6 +688,8 @@ fn load_member_meshes(
     let mut out = Vec::new();
     let mut skipped = Vec::new();
     let mut all_ids = Vec::new();
+    // ★ 挂接读/转映射(几何有无都记)—— 见函数注释
+    let mut placements: BTreeMap<String, PlacementDecl> = BTreeMap::new();
     for member in members {
         let id = member
             .get("id")
@@ -701,6 +717,43 @@ fn load_member_meshes(
                 .and_then(|s| s.get("dim"))
                 .and_then(|v| v.as_str())
         };
+        // ★ 挂接声明:**几何有无都要解析**(父件可以没有几何 ⇒ 只当坐标系)
+        let (tree_parent, tree_frame, tree_offset_mm) =
+            match attrs.and_then(|a| a.get("geometry.placement")).and_then(|v| v.get("value")) {
+                Some(obj) => {
+                    let parent = obj.get("parent").and_then(|v| v.as_str()).map(String::from);
+                    let frame = obj.get("frame").and_then(|v| v.as_str()).map(String::from);
+                    let offset = match obj.get("offset").and_then(|v| v.as_arr()) {
+                        Some(list) => {
+                            let mut o = [0.0; 3];
+                            for (i, slot) in o.iter_mut().enumerate() {
+                                *slot = list.get(i).and_then(|v| v.as_f64()).unwrap_or(0.0) * 1000.0;
+                            }
+                            Some(o)
+                        }
+                        None => Some([0.0; 3]),
+                    };
+                    match parent {
+                        Some(p) => (Some(p), frame, offset),
+                        None => {
+                            return Err(format!(
+                                "{id}:geometry.placement 缺 parent(挂接树绑定必须声明父件;独立 offset 声明已由 §8 取代)"
+                            ))
+                        }
+                    }
+                }
+                None => (None, None, None),
+            };
+        placements.insert(
+            id.clone(),
+            PlacementDecl {
+                parent: tree_parent.clone(),
+                frame: tree_frame.clone(),
+                offset_mm: tree_offset_mm,
+                read: attr_s("geometry.placement.read"),
+                op: attr_s("geometry.placement.op"),
+            },
+        );
         let (sx, sy, sz) = match (val("geom_size_x"), val("geom_size_y"), val("geom_size_z")) {
             (Some(a), Some(b), Some(c)) => (a, b, c),
             _ => {
@@ -779,32 +832,7 @@ fn load_member_meshes(
         };
         let mapping = attr_s("geometry.mapping").unwrap_or_else(|| shape.to_string());
         // 挂接树绑定(spec §8):geometry.placement = {parent, frame, offset(米)}
-        let (tree_parent, tree_frame, tree_offset_mm) =
-            match attrs.and_then(|a| a.get("geometry.placement")).and_then(|v| v.get("value")) {
-                Some(obj) => {
-                    let parent = obj.get("parent").and_then(|v| v.as_str()).map(String::from);
-                    let frame = obj.get("frame").and_then(|v| v.as_str()).map(String::from);
-                    let offset = match obj.get("offset").and_then(|v| v.as_arr()) {
-                        Some(list) => {
-                            let mut o = [0.0; 3];
-                            for (i, slot) in o.iter_mut().enumerate() {
-                                *slot = list.get(i).and_then(|v| v.as_f64()).unwrap_or(0.0) * 1000.0;
-                            }
-                            Some(o)
-                        }
-                        None => Some([0.0; 3]),
-                    };
-                    match parent {
-                        Some(p) => (Some(p), frame, offset),
-                        None => {
-                            return Err(format!(
-                                "{id}:geometry.placement 缺 parent(挂接树绑定必须声明父件;独立 offset 声明已由 §8 取代)"
-                            ))
-                        }
-                    }
-                }
-                None => (None, None, None),
-            };
+        //   ★ **已在上面解析过**(几何有无都要)⇒ 这里复用,不重复解析。
         // 装载期校验(spec §6:mapping 不在封闭枚举 ⇒ 报错)
         const KNOWN_MAPPINGS: &[&str] =
         // ★ P8-A:新增族 "asset-mesh"(资产层 mesh.json —— 与渲染同源的几何唯一真源)
@@ -875,7 +903,7 @@ fn load_member_meshes(
                 .map(String::from),
         });
     }
-    Ok((out, skipped, all_ids))
+    Ok((out, skipped, all_ids, placements))
 }
 
 // ---------------------------------------------------------------------------
@@ -962,7 +990,7 @@ fn run() -> Result<i32, String> {
         .and_then(|x| x.parent())
         .map(|x| x.to_path_buf())
         .unwrap_or_else(|| std::path::PathBuf::from("."));
-    let (members, skipped, all_ids) = load_member_meshes(&space, &app_root_for_members)?;
+    let (members, skipped, all_ids, placements) = load_member_meshes(&space, &app_root_for_members)?;
 
     // ---- 装配模式:读 visual-map 的 member_id/color/role(--map 只读)----
     let mut map_sha: Option<String> = None;
@@ -1160,15 +1188,20 @@ fn run() -> Result<i32, String> {
     // 声明树 = 带 geometry.placement 的成员;求值 placement(x) = placement(parent) ∘ Rigid[frame,offset]
     let mut tree_edges: std::collections::BTreeMap<String, (String, Option<String>, [f64; 3])> =
         std::collections::BTreeMap::new(); // child -> (parent, frame, offset_mm)
-    for m in env_members {
-        if let Some(p) = &m.tree_parent {
+    // ★ 树边从**挂接声明表**建(几何有无都算)⇒ ⇒ 没有几何的坐标系成员
+    //   (例如人手参照体 wearer_hand)也能当父件 ⇒ ⇒ 戴在它下面的件随它动。
+    for (id, decl) in &placements {
+        if let Some(p) = &decl.parent {
             if !all_ids.contains(p) {
                 return Err(format!(
                     "挂接树装载失败:{} 的 parent {} 不存在(装载期校验,spec §8)",
-                    m.id, p
+                    id, p
                 ));
             }
-            tree_edges.insert(m.id.clone(), (p.clone(), m.tree_frame.clone(), m.tree_offset_mm.unwrap()));
+            tree_edges.insert(
+                id.clone(),
+                (p.clone(), decl.frame.clone(), decl.offset_mm.unwrap_or([0.0; 3])),
+            );
         }
     }
     if !tree_edges.is_empty() {
@@ -1243,6 +1276,7 @@ fn run() -> Result<i32, String> {
             edges: &std::collections::BTreeMap<String, (String, Option<String>, [f64; 3])>,
             layout: &std::collections::HashMap<String, [f64; 3]>,
             members: &[MemberMesh],
+            placements: &std::collections::BTreeMap<String, PlacementDecl>,
             snapshot: &Option<Snapshot>,
             depth: usize,
         ) -> Result<([f64; 3], f64, String), String> {
@@ -1258,14 +1292,18 @@ fn run() -> Result<i32, String> {
                     .unwrap_or([0.0; 3]);
                 return Ok((base, 0.0, "z".to_string()));
             }
-            let m = members
-                .iter()
-                .find(|x| x.id == id)
-                .ok_or_else(|| format!("挂接树:{id} 不存在"))?;
+            // ★ 挂接树里的节点**可以没有几何**(例如人手参照体 wearer_hand:
+            //   它的 17 件在 visual-map 里,不是一个可投影的体)⇒ ⇒ 它只当**坐标系**
+            //   (提供位置与累计角)⇒ ⇒ 戴在它下面的件随它动。
+            let decl = placements
+                .get(id)
+                .cloned()
+                .ok_or_else(|| format!("挂接树:{id} 不是空间里的成员"))?;
+            let (read_bind, op_bind) = (decl.read, decl.op);
             // ★ 操作有两类:**rotate-***(关节角,度)与 **translate-***(关节位移,米)
             //   ⇒ translate 类**不产生累计角**,只把本级 offset 沿指定轴平移(米⇒毫米)。
             //   (此前 translate-* 会回落成绕 z 旋转 ⇒ 轴的平移在 CAD 里不生效 ⇒ 已修)
-            let (_jr, joint_val, joint_axis) = match (&m.placement_read, &m.placement_op, snapshot) {
+            let (_jr, joint_val, joint_axis) = match (&read_bind, &op_bind, snapshot) {
                 (Some(read), Some(op), Some(snap)) => match resolve_binding(read, snap) {
                     Some(v) => {
                         let axis = op
@@ -1279,8 +1317,7 @@ fn run() -> Result<i32, String> {
                 },
                 _ => (false, 0.0, "z".to_string()),
             };
-            let op_kind = m
-                .placement_op
+            let op_kind = op_bind
                 .as_deref()
                 .map(|o| {
                     if o.starts_with("translate-") {
@@ -1296,7 +1333,7 @@ fn run() -> Result<i32, String> {
             let translate_mm = if op_kind == 1 { joint_val * 1000.0 } else { 0.0 };
             if let Some((parent, _frame, offset)) = edges.get(id) {
                 let (pc, prot, prot_axis) =
-                    solve(parent, edges, layout, members, &snapshot, depth + 1)?;
+                    solve(parent, edges, layout, members, placements, &snapshot, depth + 1)?;
                 // 父累计旋转作用于本级的 offset 向量(绕父中心,父的转轴)
                 let rad = prot * std::f64::consts::PI / 180.0;
                 let (s, c) = (rad.sin(), rad.cos());
@@ -1316,7 +1353,11 @@ fn run() -> Result<i32, String> {
                 let world = [pc[0] + rotated[0], pc[1] + rotated[1], pc[2] + rotated[2]];
                 Ok((world, prot + joint_deg, joint_axis))
             } else {
-                let mut base: [f64; 3] = layout.get(id).copied().unwrap_or(m.pose_mm);
+                let mut base: [f64; 3] = layout
+                    .get(id)
+                    .copied()
+                    .or_else(|| members.iter().find(|x| x.id == id).map(|x| x.pose_mm))
+                    .unwrap_or([0.0; 3]);
                 match joint_axis.as_str() {
                     "x" => base[0] += translate_mm,
                     "y" => base[1] += translate_mm,
@@ -1326,13 +1367,12 @@ fn run() -> Result<i32, String> {
                 Ok((base, joint_deg, joint_axis))
             }
         }
-        for m in env_members {
-            if tree_edges.contains_key(&m.id) {
-                let (wc, rot, ax) =
-                    solve(&m.id, &tree_edges, &layout, env_members, &snapshot, 0)
-                        .map_err(|e| format!("{e}"))?;
-                world_centers.insert(m.id.clone(), (wc, rot, ax));
-            }
+        // ★ 求值覆盖**所有**挂接树节点(含没有几何的坐标系成员,例如人手参照体)
+        for id in tree_edges.keys() {
+            let (wc, rot, ax) =
+                solve(id, &tree_edges, &layout, env_members, &placements, &snapshot, 0)
+                    .map_err(|e| format!("{e}"))?;
+            world_centers.insert(id.clone(), (wc, rot, ax));
         }
         // ★ **多姿态**(动态 CAD):按抽样帧重算位姿 ⇒ 每帧一份**位姿表**
         //   ⇒ 上层(tools/validate/step_assembly.py)可逐份出 STEP,或合成一个动画文档。
@@ -1360,24 +1400,20 @@ fn run() -> Result<i32, String> {
                 for (k, idx) in picked_idx.iter().enumerate() {
                     let snap = &snaps[*idx];
                     let mut centers = std::collections::BTreeMap::new();
-                    for m in env_members {
-                        if tree_edges.contains_key(&m.id) {
-                            let (wc, rot, ax) =
-                                solve(&m.id, &tree_edges, &layout, env_members, &Some(snap.clone()), 0)
-                                    .map_err(|e| format!("{e}"))?;
-                            centers.insert(m.id.clone(), (wc, rot, ax));
-                        }
+                    for id in tree_edges.keys() {
+                        let (wc, rot, ax) =
+                            solve(id, &tree_edges, &layout, env_members, &placements, &Some(snap.clone()), 0)
+                                .map_err(|e| format!("{e}"))?;
+                        centers.insert(id.clone(), (wc, rot, ax));
                     }
                     let mut rows = Vec::new();
-                    for m in env_members {
-                        if let Some((wc, rot, ax)) = centers.get(&m.id) {
-                            let mut row = Json::obj();
-                            row.set("member_id", Json::from_str(&m.id));
-                            row.set("world_center_mm", Json::arr(wc.iter().map(|v| Json::from_f64(*v)).collect()));
-                            row.set("accumulated_rot_deg", Json::from_f64(*rot));
-                            row.set("joint_axis", Json::from_str(ax));
-                            rows.push(row);
-                        }
+                    for (id, (wc, rot, ax)) in &centers {
+                        let mut row = Json::obj();
+                        row.set("member_id", Json::from_str(id));
+                        row.set("world_center_mm", Json::arr(wc.iter().map(|v| Json::from_f64(*v)).collect()));
+                        row.set("accumulated_rot_deg", Json::from_f64(*rot));
+                        row.set("joint_axis", Json::from_str(ax));
+                        rows.push(row);
                     }
                     let mut out = Json::obj();
                     out.set("schema", Json::from_str("simspace-pose-set/1.0"));
@@ -2409,6 +2445,48 @@ fn run() -> Result<i32, String> {
                     row.set("placement", pl);
                 }
                 index_rows.push(row);
+            }
+            // ★ **没有几何的坐标系成员**(例如人手参照体 wearer_hand)也要进装配索引:
+            //   它是挂接树里的**父节点**⇒ 不进索引 ⇒ 下游(Python step_assembly.py)
+            //   会把它当成**第二个根**⇒ 报「挂接树必须单根」⇒ ⇒ 这里补一行(0 solid)。
+            for (id, decl) in &placements {
+                if env_members.iter().any(|m| m.id == *id) {
+                    continue;
+                }
+                if let Some((parent, pframe, poffset)) = tree_edges.get(id) {
+                    let (wc, rot, ax) = world_centers
+                        .get(id)
+                        .cloned()
+                        .unwrap_or(([0.0; 3], 0.0, "z".to_string()));
+                    let mut row = Json::obj();
+                    row.set("member_id", Json::from_str(id));
+                    row.set("geometry_source", Json::from_str("none(坐标系节点:该成员无几何,只提供挂接坐标系)"));
+                    row.set("solid_count", Json::from_i64(0));
+                    row.set("faceted", Json::from_str("false"));
+                    row.set("solids", Json::arr(vec![]));
+                    let mut pl = Json::obj();
+                    pl.set("parent", Json::from_str(parent));
+                    pl.set(
+                        "frame",
+                        match pframe {
+                            Some(x) => Json::from_str(x),
+                            None => Json::from_str("base"),
+                        },
+                    );
+                    pl.set(
+                        "offset_m",
+                        Json::arr(poffset.iter().map(|v| Json::from_f64(v / 1000.0)).collect()),
+                    );
+                    pl.set(
+                        "world_center_mm",
+                        Json::arr(wc.iter().map(|v| Json::from_f64(*v)).collect()),
+                    );
+                    pl.set("accumulated_rot_deg", Json::from_f64(rot));
+                    pl.set("joint_axis", Json::from_str(&ax));
+                    row.set("placement", pl);
+                    let _ = decl;
+                    index_rows.push(row);
+                }
             }
             let mut tree = Json::obj();
             tree.set("schema", Json::from_str("simspace-assembly-index/1.0"));

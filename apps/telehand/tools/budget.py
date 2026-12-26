@@ -53,6 +53,9 @@ VARIANTS = {
     },
     "B-remote-assist": {
         "_note": "B:助力搬到远端（远端电机直驱腱索，无离合）⇒ 穿戴端零助力、弯曲不影响负载能力",
+        # ★ **本变体**预期的「不成立」判据(负向用例;应用级机检按这张表核对,
+        #   而不是「一条不成立就红」—— 否则负向用例本身会把门禁弄红)。
+        "_expect_criteria_fail": ["assist_gain_ok"],
         "scenario.remote_mode": "micro",
         "scenario.assist_enabled": False,
         "scenario.assist_location": "remote",
@@ -69,6 +72,7 @@ VARIANTS = {
     },
     "D-belt-power": {
         "_note": "D:动力走臂（同步带 + 万向轴）⇒ 弯折误差进入载荷路径（附加沿程损耗 12%）",
+        "_expect_criteria_fail": ["cable_loss_ok"],
         "scenario.remote_mode": "micro",
         "scenario.assist_enabled": True,
         "scenario.assist_location": "master",
@@ -77,6 +81,7 @@ VARIANTS = {
     },
     "E-no-assist": {
         "_note": "E:关掉助力（纯人力基线）⇒ 人机增益判据失效 ⇒ 与 A 对照",
+        "_expect_criteria_fail": ["assist_gain_ok"],
         "scenario.remote_mode": "micro",
         "scenario.assist_enabled": False,
         "scenario.assist_location": "none",
@@ -85,6 +90,7 @@ VARIANTS = {
     },
     "F-bend-extreme": {
         "_note": "F:5 节全弯 ±35°（保真度最坏工况）⇒ 弓形效应进入载荷路径",
+        "_expect_criteria_fail": ["fidelity_ok"],
         "scenario.remote_mode": "micro",
         "scenario.assist_enabled": True,
         "scenario.assist_location": "master",
