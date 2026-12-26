@@ -19593,9 +19593,17 @@
     },
     "mass": {
      "dim": "kg",
-     "value": 0.095,
+     "value": 0.070233,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -19852,9 +19860,17 @@
     },
     "mass": {
      "dim": "kg",
-     "value": 0.095,
+     "value": 0.070233,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -19948,7 +19964,7 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.059773333,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -20159,9 +20175,17 @@
     },
     "mass": {
      "dim": "kg",
-     "value": 0.095,
+     "value": 0.070233,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -20255,7 +20279,7 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.025164635,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -20466,9 +20490,17 @@
     },
     "mass": {
      "dim": "kg",
-     "value": 0.095,
+     "value": 0.070233,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -20562,7 +20594,7 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.007411964,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -20773,9 +20805,17 @@
     },
     "mass": {
      "dim": "kg",
-     "value": 0.095,
+     "value": 0.070233,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "mass_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -20869,7 +20909,7 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.000896644,
      "source": {
       "id": "telehand.mech-v1",
       "version": "1.0"
@@ -21184,9 +21224,17 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.059773333,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "inertia_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -21579,9 +21627,17 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.025164635,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "inertia_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -21974,9 +22030,17 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.007411964,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "inertia_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -22369,9 +22433,17 @@
     },
     "inertia": {
      "dim": null,
-     "value": 0.00012,
+     "value": 0.000896644,
      "source": {
       "id": "telehand.mech-v1",
+      "version": "1.0"
+     }
+    },
+    "inertia_basis": {
+     "dim": null,
+     "value": "臂管段质量 = 空心管 ∅25×壁2 × 长180 mm ⇒ V=2.6012e-05 m³ × ρ2700 kg/m³ = 0.070233 kg(外购目录 alu-tube-6061-od25x2 · 密度取 parts-made materials[铝 6061-T6]);关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×200 mm,I_cm=m[3(Ro²+Ri²)+L²]/12(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 3.397 倍)⇒ 网格真值不可当质量用;★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)",
+     "source": {
+      "id": "catalog/parts-mechanics.json",
       "version": "1.0"
      }
     },
@@ -38559,7 +38631,7 @@
     "id": "arm_joint_1"
    },
    "dim": null,
-   "value": 0.00012,
+   "value": 0.059773333,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -39007,7 +39079,7 @@
     "id": "arm_joint_2"
    },
    "dim": null,
-   "value": 0.00012,
+   "value": 0.025164635,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -39455,7 +39527,7 @@
     "id": "arm_joint_3"
    },
    "dim": null,
-   "value": 0.00012,
+   "value": 0.007411964,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"
@@ -39903,7 +39975,7 @@
     "id": "arm_joint_4"
    },
    "dim": null,
-   "value": 0.00012,
+   "value": 0.000896644,
    "source": {
     "id": "telehand.mech-v1",
     "version": "1.0"

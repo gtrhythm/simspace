@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -331,15 +332,122 @@ def _material_density(material: str, materials: dict) -> float:
 
     ★ 目录里材料的**键**可能比条目的 `material` 短（"铝 6061-T6" vs "铝 6061-T6 3 mm"）
       ⇒ 先精确匹配、再取**最长前缀**；都读不到就报错（密度不许猜）。
+    ★ 也可能反过来：条目的 `material` 比目录键**短**（外购铝管 "6061-T6" vs
+      目录键 "铝 6061-T6"）⇒ 再取**最长包含**（material ⊂ key）；仍读不到就报错。
     """
     spec = materials.get(material)
     if spec is None:
         keys = [k for k in materials if material.startswith(k)]
         if keys:
             spec = materials[max(keys, key=len)]
+    if spec is None:
+        keys = [k for k in materials if material in k]
+        if keys:
+            spec = materials[max(keys, key=len)]
     if not isinstance(spec, dict) or spec.get("density_kg_m3") is None:
         raise ValueError("catalog 里读不到密度(材料=%r)" % material)
     return float(spec["density_kg_m3"])
+
+
+# ---------------------------------------------------------------------------
+# ★ F 切片(2026-12-27):**几何 → 质量/惯量** —— 臂管段与万向节
+#
+#   口径(每条都有出处;**不手填**):
+#     · 零件 = 外购铝管 `alu-tube-6061-od25x2`
+#              (apps/telehand/catalog/parts-mechanics.json · key_specs:
+#               外径 25 mm · 壁厚 2 mm · 材料 6061-T6)
+#     · 段长 = 臂节长 200 mm − 万向节让位 20 mm = **180 mm**
+#              (= 导出网格的 bbox 长度 ⇒ 同一份长度,不许有第二份)
+#     · 体积 = π·(R_o²−R_i²)·L,R_i = R_o − 壁 ⇒ **空心管**(物理件口径)
+#     · 密度 = 2700 kg/m³(catalog/parts-made.json · materials[铝 6061-T6])
+#     · 惯量 = 关节 i = Σ_{远端段 j}( m·d_ij² + I_cm,j )
+#              · I_cm,j = m·[3(R_o²+R_i²)+L²]/12(空心圆柱绕自身横轴)
+#              · d_ij  = (j−i−0.5)·节距(= 臂节长 200 mm)
+#              ⇒ **直链全展开 = 上界**(弯曲构型下更小)
+#
+#   ★ 诚实边界:
+#     · 导出网格是**实心代理**(Ø25×180 实心柱)⇒ 网格体积是物理件的 3.397 倍
+#       ⇒ 网格真值**不可当质量用**;质量取物理件,口径差登记在册
+#     · 远端手部/掌板/被抓物的质量**没有折合进惯量**
+#     · 重量对动力学的影响仍**判不了**(内核没有重力/静置/自持原语)
+# ---------------------------------------------------------------------------
+
+TUBE_PART_ID = "alu-tube-6061-od25x2"
+JOINT_CLEARANCE_M = 0.020   # 万向节让位(节长 200 mm → 管长 180 mm = 导出网格口径)
+
+
+def _purchased_part(part_id: str, catalog: str = "parts-mechanics.json"):
+    """外购件目录条目 + 该目录的出处标识(版本随目录走)。"""
+    path = os.path.join(APP, "catalog", catalog)
+    with open(path, encoding="utf-8") as fh:
+        doc = json.load(fh)
+    for item in doc.get("items") or []:
+        if item.get("id") == part_id:
+            return item, {"id": "catalog/" + catalog,
+                          "version": str(doc.get("catalog_version") or "")}
+    raise ValueError("catalog/%s 里没有外购件:%s" % (catalog, part_id))
+
+
+def _arm_tube_mass_inertia(arm: dict) -> dict:
+    """臂管段质量 + 各万向节的**折合惯量** —— 由规范几何算(不手填)。
+
+    ★ 尺寸以**参数真源**(params.arm.tube)为准,**交叉核对**外购目录的 key_specs
+      (两处尺寸不许漂移;漂了报错,不静默取一个)。
+    """
+    item, cat_source = _purchased_part(TUBE_PART_ID)
+    ks = item.get("key_specs") or {}
+    od_mm = float(ks["outer_diameter_mm"])
+    wall_mm = float(ks["wall_mm"])
+    material = str(ks.get("material") or "")
+    od = float(arm["tube"]["outer_diameter"]) * 1000.0
+    wall = float(arm["tube"]["wall"]) * 1000.0
+    if abs(od - od_mm) > 1e-9 or abs(wall - wall_mm) > 1e-9:
+        raise ValueError(
+            "臂管尺寸两处不一致:params=%g/%g mm vs 目录 %s=%g/%g mm"
+            % (od, wall, TUBE_PART_ID, od_mm, wall_mm))
+
+    _items, _ver, materials = _parts_made_index()
+    density = _material_density(material, materials)
+
+    length = float(arm["segment_length"]) - JOINT_CLEARANCE_M
+    r_o = od_mm / 2000.0
+    r_i = (od_mm - 2.0 * wall_mm) / 2000.0
+    volume = math.pi * (r_o ** 2 - r_i ** 2) * length
+    mass = volume * density
+    i_cm = mass * (3.0 * (r_o ** 2 + r_i ** 2) + length ** 2) / 12.0
+
+    n_seg = int(arm["segments"])
+    pitch = float(arm["segment_length"])
+    joint_inertia = {}
+    for i in range(1, n_seg):
+        d2 = 0.0
+        cnt = 0
+        for j in range(i + 1, n_seg + 1):
+            d = (j - i - 0.5) * pitch
+            d2 += d * d
+            cnt += 1
+        joint_inertia[i] = mass * d2 + cnt * i_cm
+
+    solid_ratio = (r_o ** 2) / (r_o ** 2 - r_i ** 2)
+    basis = (
+        "臂管段质量 = 空心管 ∅%g×壁%g × 长%g mm ⇒ V=%.4e m³ × ρ%g kg/m³ = %.6f kg"
+        "(外购目录 %s · 密度取 parts-made materials[铝 6061-T6]);"
+        "关节折合惯量 = Σ_远端段(m·d²+I_cm),d=(j−i−0.5)×%g mm,I_cm=m[3(Ro²+Ri²)+L²]/12"
+        "(直链全展开=上界);★ 导出网格是实心代理(体积是物理件的 %.3f 倍)⇒ 网格真值不可当质量用;"
+        "★ 远端手部/负载质量未折合;★ 重量对动力学的影响判不了(内核无重力/静置/自持原语)"
+        % (od_mm, wall_mm, length * 1000.0, volume, density, mass,
+           TUBE_PART_ID, pitch * 1000.0, solid_ratio)
+    )
+    return {
+        "mass_kg": round(mass, 6),
+        "volume_m3": volume,
+        "length_m": length,
+        "density": density,
+        "i_cm": i_cm,
+        "joint_inertia": joint_inertia,
+        "basis": basis,
+        "source": cat_source,
+    }
 
 
 def _plate_thickness_mm(material: str, materials: dict) -> float:
@@ -778,8 +886,12 @@ def build_members(p: dict) -> list:
             },
         )
 
+    # ★ F 切片(2026-12-27):质量/惯量**由规范几何算**(不手填)——
+    #   外购铝管规格 × 密度 × 段长 ⇒ 段质量;远端链折合 ⇒ 关节等效惯量。
+    tube_phys = _arm_tube_mass_inertia(arm)
+
     for i in range(1, arm["segments"] + 1):
-        member(
+        m = member(
             "arm_seg_%d" % i,
             ["arm"],
             {
@@ -789,11 +901,13 @@ def build_members(p: dict) -> list:
                 "tube_outer_diameter": (arm["tube"]["outer_diameter"], "m"),
                 "tube_wall": (arm["tube"]["wall"], "m"),
                 "material": (arm["tube"]["material"], None),
-                "mass": (0.095, "kg"),
+                "mass": (tube_phys["mass_kg"], "kg"),
+                "mass_basis": (tube_phys["basis"], None),
             },
         )
+        m["attrs"]["mass_basis"]["source"] = tube_phys["source"]
     for i in range(1, arm["segments"]):
-        member(
+        m = member(
             "arm_joint_%d" % i,
             ["arm"],
             {
@@ -801,13 +915,15 @@ def build_members(p: dict) -> list:
                 "part_role": ("hooke_joint", None),
                 "joint_type": (arm["joint"]["type"], None),
                 "max_bend_deg": (arm["joint"]["max_bend_deg"], None),
-                "inertia": (0.00012, None),
+                "inertia": (round(tube_phys["joint_inertia"][i], 9), None),
+                "inertia_basis": (tube_phys["basis"], None),
                 "damping": (0.02, None),
                 "limit_low": (-arm["joint"]["max_bend_deg"], None),
                 "limit_high": (arm["joint"]["max_bend_deg"], None),
                 "max_torque": (arm["joint"]["max_torque"], "N*m"),
             },
         )
+        m["attrs"]["inertia_basis"]["source"] = tube_phys["source"]
     for i in range(1, arm["segments"] + 1):
         member(
             "arm_guide_%d" % i,
@@ -1155,6 +1271,8 @@ def build_pairs(p: dict, frozen: dict) -> list:
     remote = p["remote"]
     assist = p["assist"]
     mot = p["motion"]
+    # ★ F 切片(2026-12-27):关节等效惯量 = 远端链折合(直链全展开=上界)· 由几何算
+    tube_phys = _arm_tube_mass_inertia(arm)
     # ★ 手指全长(近+中+远)—— 人手代理模型里「指尖力 → 关节力矩」的力臂
     phal = hand["phalange_len"]
     finger_len = phal["proximal"] + phal["middle"] + phal["distal"]
@@ -1449,7 +1567,8 @@ def build_pairs(p: dict, frozen: dict) -> list:
             "arm_seg_%d" % (i + 1),
             "arm_joint",
             {
-                "inertia": (0.00012, None),
+                # ★ F 切片:关节等效惯量 = 远端链折合(直链全展开=上界)· 由几何算
+                "inertia": (round(tube_phys["joint_inertia"][i], 9), None),
                 "damping": (0.02, None),
                 "limit_low": (-arm["joint"]["max_bend_deg"], None),
                 "limit_high": (arm["joint"]["max_bend_deg"], None),
