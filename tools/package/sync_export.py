@@ -429,6 +429,21 @@ def build_plan():
         p = os.path.join(ROOT, sub)
         if os.path.isdir(p):
             plan.append((sub, dst))
+    # ★ **flap-plane**(第五台 app 的**第一阶段**):扑翼轮式小车(能站地面的扑翼轮式模型)
+    #   —— ★ **它还不是可下单制造包** ⇒ ⇒ **不进 `apps-manufacturing/` 的四台清单**
+    #   (那个清单里每个 app 都要 `manufacturing/gaps.md` + `package.json` + 订单包 ⇒ 它没有)
+    #   ⇒ 单独一个区,只带**现在就是真的**东西:设计真源 · 运行定义 · 运动期望(统一格式)
+    #   · 期望表原文与口径对账 · 复跑脚本 ⇒ ⇒ 收件人能看能复跑,但不会被误当成下单包。
+    fp = os.path.join(ROOT, "apps", "flap-plane")
+    if os.path.isdir(fp):
+        for sub in ("catalog", "design", "docs", "models", "models-ext", "tools"):
+            p = os.path.join(fp, sub)
+            if os.path.isdir(p):
+                plan.append((os.path.join("apps", "flap-plane", sub),
+                             os.path.join("apps-flap-plane", sub)))
+        if os.path.exists(os.path.join(fp, "README.md")):
+            plan.append((os.path.join("apps", "flap-plane", "README.md"),
+                         os.path.join("apps-flap-plane", "README.md")))
     return plan
 
 
@@ -551,6 +566,7 @@ def main():
              "| `purchase-orders/<app>/` | 采购清单（逐件状态：可下单 / 缺什么） |",
              "| `apps-manufacturing/<app>/` | 制造信息（package.json / gaps.md / 目录快照） |",
              "| `apps-manufacturing/<app>/catalog/part_members.json` | **件→装配成员归属表**（逐件一行 · `confirmed:true` 才生效） |",
+             "| `apps-flap-plane/` | ★ **第五台 app 的第一阶段：扑翼轮式小车**（能站地面的扑翼轮式模型）—— ⚠ **还不是可下单制造包**（缺制造真源 / 视觉映射 / 订单包 ⇒ 不在四台制造包清单里）⇒ 单独成区：设计真源 `design/` · 运行定义 `models/`（带内容哈希守卫）· **运动期望** `catalog/motion-expectations.json`（统一格式）· 期望表原文与口径对账 `docs/` · 复跑脚本 `tools/` |",
              "| `docs-design/m7-acceptance-report.md` | **验收报告**（从产物生成，数字权威） |",
              "| `docs-design/delivery/current-state.md` | **续跑入口**：当前状态 · 待办 · 工具地图 · 纪律 |",
              "| `docs-design/manufacturing-package-spec.md` | 制造包规范与 M 链 |",
