@@ -1,0 +1,17 @@
+{
+ "space_id": "flap-plane-gear_tooth-v1",
+ "steps": 5000,
+ "judge": {
+  "criterion": "gear_tooth_ok",
+  "targets": [
+   "judge_01"
+  ]
+ },
+ "probes": [
+  "state_records"
+ ],
+ "params": {},
+ "_needs_registry": true,
+ "definition_ref": "models/definition-c.json",
+ "definition_sha256_16": "27cfc301e8ef46f2"
+}

@@ -1,0 +1,17 @@
+{
+ "space_id": "flap-plane-mass-v1",
+ "steps": 2,
+ "judge": {
+  "criterion": "mass_ok",
+  "targets": [
+   "judge_01"
+  ]
+ },
+ "probes": [
+  "state_records"
+ ],
+ "params": {},
+ "_needs_registry": true,
+ "definition_ref": "models/definition-c.json",
+ "definition_sha256_16": "27cfc301e8ef46f2"
+}

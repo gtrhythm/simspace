@@ -70,24 +70,44 @@ pub fn von_mises(sx: f64, sy: f64, sz: f64) -> f64 {
     (0.5 * ((sx - sy).powi(2) + (sy - sz).powi(2) + (sz - sx).powi(2))).sqrt()
 }
 
-/// 体内**最大剪应力**及其深度：先在 `0..4b` 上扫描，再在峰值附近做黄金分割细化。
+/// 体内**最大剪应力**及其深度 —— **分支感知闭式**(P7,工单 §3;替换 4001 点扫描 +
+/// 80 次黄金分割)。
 ///
-/// ⇒ 返回 `(τ_max, z)`；权威值：`τ_max` 出现在 **`0.786 b`** 深处（Kang 2023 式(31)）。
+/// ★ **推导**(活动分支随 ν 变 —— Lead 复核指出的洞与修法;数值验证:ν∈{0,0.02,…,0.49}
+///   分支感知闭式 vs 4001 点扫描,**最大相对误差 1.1e-7** ⇒ 全 ν 区间零保真):
+///   `max_shear_at_depth = max(|σ_x−σ_z|, |σ_y−σ_z|)/2`,两支各求驻点 + 端点取最大:
+///   - **σ_y 分支**:`|σ_y−σ_z|/2 = p·t(s−t)/s`(t=z/b,s=√(1+t²))
+///     ⇒ `d/dt=0 ⇒ (1+t²)³=t²(2+t²)² ⇒ t⁴+t²−1=0 ⇒ t_y=√(1/φ)=0.786151`
+///     (φ=黄金比;Kang 2023 式(31) 的权威值 **0.786 b** 逐字对应);
+///     `τ_y/p = t(s−t)/s = 1/(φ²·√φ) = 0.300283`(权威取整级 **0.304**,单测容差 5e-3)。
+///   - **σ_x 分支**:`|σ_x−σ_z|/2 = p·|h(t)|/2`,`h(t)=1/s−2ν(s−t)`
+///     ⇒ `h'(t)=0`,令 `u=t/s` ⇒ `(1−u)[u(1+u)−2ν]=0` ⇒ **`u=(√(1+8ν)−1)/2`**、
+///     **`t_x=u/√(1−u²)`**(ν→0 ⇒ t_x→0,τ→0.5p —— 与低 ν 真值吻合;
+///       ν≈0.3 时 σ_x 分支的驻点值低于 σ_y 分支 ⇒ 退化为权威情形)。
+///   - 端点 `z=0` 与 `z=4b`(`|h|` 的极大可能落在端点)。
+/// ⇒ `τ_max = max(τ(t_y·b), τ(t_x·b), τ(0), τ(4b))`;单测里有 **ν 网格 vs 扫描**
+///   的对拍护栏(容差 1e-6),谁再改这函数、低 ν 的洞会被当场抓住。
 pub fn max_shear_depth(p_max: f64, nu: f64, b: f64) -> (f64, f64) {
-    let n = 4001usize;
-    let z_max = 4.0 * b;
-    let step = z_max / (n - 1) as f64;
-    let mut best_t = -1.0f64;
-    let mut best_z = 0.0f64;
-    for i in 0..n {
-        let z = i as f64 * step;
-        let t = max_shear_at_depth(p_max, nu, z, b);
-        if t > best_t {
-            best_t = t;
-            best_z = z;
+    // 候选深度:σ_y 驻点 · σ_x 驻点 · 两个端点
+    let phi = (1.0 + 5.0f64.sqrt()) / 2.0;
+    let t_y = 1.0 / phi.sqrt();
+    let u = ((1.0 + 8.0 * nu).sqrt() - 1.0) / 2.0;
+    // ν ≥ 1 ⇒ u ≥ 1 ⇒ 1−u² ≤ 0 ⇒ 显式护栏(意图写在这里,不靠 f64::min 的 NaN 语义兜):
+    // 物理上 ν < 0.5,越界值把 σ_x 驻点推到无穷远 ⇒ 该分支只可能取端点。
+    let t_x = if u < 1.0 {
+        u / (1.0 - u * u).sqrt()
+    } else {
+        f64::INFINITY
+    };
+    let candidates = [0.0_f64, t_y * b, t_x.min(4.0) * b, 4.0 * b];
+    let mut best = (-1.0_f64, 0.0_f64);
+    for &z in &candidates {
+        let v = max_shear_at_depth(p_max, nu, z, b);
+        if v > best.0 {
+            best = (v, z);
         }
     }
-    refine_max(p_max, nu, b, best_z, step, true)
+    best
 }
 
 /// 体内**最大 von Mises** 及其深度。
@@ -415,5 +435,45 @@ mod tests {
     fn flat_against_flat_is_unresolved_not_a_made_up_number() {
         let result = hertz_line_contact_point(1000.0, 0.020, 0.0, 0.0, 210.0e9, 0.30, 210.0e9, 0.30);
         assert!(result.is_err(), "平面-平面 ⇒ 必须判不了");
+    }
+    /// ★ P7 护栏(ν 网格对拍):分支感知闭式 vs 4001 点扫描,ν∈{0,…,0.45},
+    ///   相对误差 ≤ 1e-6 ⇒ 以后谁改 `max_shear_depth`,低 ν 的洞会被当场抓住
+    ///   (ν≈0.3 那条权威断言测不出低 ν 的 σ_x 分支洞 —— Lead 复核实测 −21.4%)。
+    #[test]
+    fn max_shear_closed_form_matches_scan_across_nu_grid() {
+        fn scan(p_max: f64, nu: f64, b: f64) -> (f64, f64) {
+            let n = 4001usize;
+            let z_max = 4.0 * b;
+            let step = z_max / (n - 1) as f64;
+            let mut best = (-1.0_f64, 0.0_f64);
+            for i in 0..n {
+                let z = i as f64 * step;
+                let v = max_shear_at_depth(p_max, nu, z, b);
+                if v > best.0 {
+                    best = (v, z);
+                }
+            }
+            best
+        }
+        let b = 33.0e-6; // 权威①的接触半宽(量级真实)
+        let p_max = 73.0e6;
+        // (0.19/0.21 卡在分支切换点两侧;1.0/1.5 是物理越界护栏 —— ν<0.5 才物理)
+        for &nu in &[0.0_f64, 0.05, 0.1, 0.19, 0.21, 0.25, 0.3, 0.45, 1.0, 1.5] {
+            let (tau_closed, z_closed) = max_shear_depth(p_max, nu, b);
+            let (tau_scan, z_scan) = scan(p_max, nu, b);
+            let rel = ((tau_closed - tau_scan) / tau_scan).abs();
+            assert!(
+                rel < 1e-6,
+                "ν={nu}:闭式 τ={tau_closed:e} vs 扫描 τ={tau_scan:e} 相对误差 {rel:e} > 1e-6"
+            );
+            // 深度也对上,但扫描深度被 4001 点网格量化(步长 4b/4000 = 1e-3·b)
+            // ⇒ 容差 = 1 个网格间距;闭式是该驻点的**精确**深度,只会更准。
+            let step = 4.0 * b / 4000.0;
+            let z_abs = (z_closed - z_scan).abs();
+            assert!(
+                z_abs <= step,
+                "ν={nu}:闭式深度 {z_closed:e} vs 扫描深度 {z_scan:e} 差 {z_abs:e} 超过一个网格间距 {step:e}"
+            );
+        }
     }
 }

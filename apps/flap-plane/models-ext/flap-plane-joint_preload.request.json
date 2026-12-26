@@ -1,0 +1,31 @@
+{
+ "space_id": "flap-plane-joint_preload-v1",
+ "steps": 2,
+ "judge": {
+  "criterion": "joint_preload_ok",
+  "targets": [
+   "j_bevel_mount_rail",
+   "j_deck_rail_l",
+   "j_deck_rail_r",
+   "j_mid_wall_rail_l",
+   "j_mid_wall_rail_r",
+   "j_motor_mount_rail_l",
+   "j_motor_mount_rail_r",
+   "j_nose_beam_rail_l",
+   "j_nose_beam_rail_r",
+   "j_pylon_deck_l_a",
+   "j_pylon_deck_l_b",
+   "j_pylon_deck_r_a",
+   "j_pylon_deck_r_b",
+   "j_tail_beam_rail_l",
+   "j_tail_beam_rail_r"
+  ]
+ },
+ "probes": [
+  "state_records"
+ ],
+ "params": {},
+ "_needs_registry": true,
+ "definition_ref": "models/definition-c.json",
+ "definition_sha256_16": "27cfc301e8ef46f2"
+}

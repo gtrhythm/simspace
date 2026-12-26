@@ -69,6 +69,11 @@ pub struct Run<'a> {
     wall_start: std::time::Instant,
     /// 作用域表(**跨步复用**):目标没变 ⇒ 预备好的调用直接拿来用)
     scopes: HashMap<usize, ScopeEntry>,
+    /// ★ P1b:已发过 `EV_SCOPE_SKIP` 的 (函数, 作用对象) ⇒ 跳过集是空间的常量
+    ///   (静态谓词读的全是冻结属性),**只在进入跳过集时发一次**;
+    ///   变量谓词仍每步重算(拓扑变化 ⇒ 目标变化 ⇒ 语义不变,只是事件不再每步重发)。
+    ///   值 = 最近一次发的理由(理由变了 ⇒ 视为重新进入,再发一次)。
+    skip_reported: HashMap<(usize, u64), String>,
     /// 接触候选(只取决于空间 ⇒ 算一次)
     contact_candidates: Option<contact::CandidateSet>,
     /// ★ **成员作用域的候选顺序**(按成员名排序)—— **跨步恒定** ⇒ 只算一次。
@@ -134,6 +139,7 @@ impl<'a> Run<'a> {
             extension_calls: 0,
             wall_start: std::time::Instant::now(),
             scopes: HashMap::new(),
+            skip_reported: HashMap::new(),
             contact_candidates: None,
             member_scope_order,
             function_order,
@@ -509,16 +515,29 @@ impl<'a> Run<'a> {
                 match self.predicate_holds(function, &owner) {
                     (true, _) => selected.push(owner),
                     (false, Some(reason)) => {
-                        self.state.append_event(
-                            EV_SCOPE_SKIP,
-                            t,
-                            self.step,
-                            jobj! {
-                                "function" => Json::from_str(&function.id),
-                                "target" => Json::from_str(&self.space.owner_text(&owner)),
-                                "reason" => Json::from_str(&reason),
-                            },
-                        );
+                        // ★ P1b:**只在进入跳过集时发一次**(理由变了 ⇒ 视为重新进入)。
+                        //   之前每步、每个被跳过的候选都重发同一理由 ⇒ telehand 395 事件/步
+                        //   全是同一常量的重复记账(工单 §1.2:no_skip 消融 67.6%)。
+                        //   跳过**判定**仍每步做(变量谓词语义不变)⇒ 目标集与原来逐字一致。
+                        let key = (fid, self.space.owner_uid(&owner));
+                        if self
+                            .skip_reported
+                            .get(&key)
+                            .map(|prev| prev != &reason)
+                            .unwrap_or(true)
+                        {
+                            self.skip_reported.insert(key, reason.clone());
+                            self.state.append_event(
+                                EV_SCOPE_SKIP,
+                                t,
+                                self.step,
+                                jobj! {
+                                    "function" => Json::from_str(&function.id),
+                                    "target" => Json::from_str(&self.space.owner_text(&owner)),
+                                    "reason" => Json::from_str(&reason),
+                                },
+                            );
+                        }
                     }
                     (false, None) => {}
                 }
@@ -529,8 +548,10 @@ impl<'a> Run<'a> {
                 .map(|entry| entry.targets == selected)
                 .unwrap_or(false);
             if reuse {
-                let entry = scopes.get_mut(&fid).expect("作用域表里有这一项");
-                entry.call.refresh(&self.state);
+                // ★ P3:这里原来的 `refresh(&self.state)` 是**死工** ——
+                //   `PreparedCall::new` 已经 gather 过一次(含 static_slot),
+                //   而 `invoke_batch` 在调用前**无条件再 refresh 一次**并写满每一个位置,
+                //   冻结时的这份结果根本没人读。删掉(工单 §3 P3)。
             } else {
                 let call = self.build_prepared(function, &selected)?;
                 scopes.insert(fid, ScopeEntry { targets: selected, call });
@@ -550,23 +571,45 @@ impl<'a> Run<'a> {
             Mode::Member => &self.space.members[owner.index as usize].groups,
             Mode::Pair => &[],
         };
+        // ★ P1a:"不拥有"是**否定答案**不是错误 ⇒ 走 `read_by_qid` 的 `Option` 读法,
+        //   **不构造** `StructuredError`(旧路径每次不拥有读要建完整结构化错误 ≈ 9 次堆分配,
+        //   而 telehand 每步 395 次 ⇒ 全是白扔的理由串)。理由串**只在真的要发事件时**拼一次。
+        let mut not_owned_qkey: Option<QuantityKey> = None;
+        let state = &self.state;
+        let quantity_index = &self.space.quantity_index;
+        let space_ref: &crate::definitions::Space = self.space;
         let mut read = |qkey: &QuantityKey| -> std::result::Result<Json, crate::predicates::PredError> {
-            match self.state.read(self.space, qkey, owner) {
-                Ok(value) => Ok(value.to_json()),
-                // ★ **"不拥有" ⇒ 这个作用对象不是目标 ⇒ 跳过**(不是定义错误);
-                //   "未声明" ⇒ 定义错误。
-                Err(err) if err.code == "QUANTITY_NOT_OWNED" => {
-                    Err(crate::predicates::PredError::NotOwned(err.reason))
-                }
-                Err(err) => Err(crate::predicates::PredError::Other(err.reason)),
+            match quantity_index.get(qkey) {
+                // 未声明 ⇒ 定义错误(写错了),不是"不拥有"
+                None => Err(crate::predicates::PredError::Other(format!(
+                    "量 {} 未声明",
+                    space_ref.quantity_text(qkey)
+                ))),
+                Some(qid) => match state.read_by_qid(space_ref, *qid as usize, owner) {
+                    Some(value) => Ok(value.to_json()),
+                    // ★ 不拥有 ⇒ 否定答案;理由串延迟到发事件时再拼(P1a 的全部意义)
+                    None => {
+                        not_owned_qkey = Some(qkey.clone());
+                        Err(crate::predicates::PredError::NotOwned(String::new()))
+                    }
+                },
             }
         };
-        match crate::predicates::evaluate(&function.scope.predicate, &mut read, groups) {
+        let eval_result =
+            crate::predicates::evaluate(&function.scope.predicate, &mut read, groups);
+        match eval_result {
             Ok(holds) => (holds, None),
-            Err(crate::predicates::PredError::NotOwned(reason)) => (
-                false,
-                Some(format!("作用域谓词读的量在该作用对象上不存在:{}", reason)),
-            ),
+            Err(crate::predicates::PredError::NotOwned(_)) => {
+                let reason = match not_owned_qkey.take() {
+                    Some(qkey) => format!(
+                        "作用域谓词读的量在该作用对象上不存在:量 {} 不属于 {}",
+                        self.space.quantity_text(&qkey),
+                        self.space.owner_text(owner)
+                    ),
+                    None => "作用域谓词读的量在该作用对象上不存在".to_string(),
+                };
+                (false, Some(reason))
+            }
             Err(crate::predicates::PredError::Other(reason)) => {
                 let err = definition_error(
                     "PREDICATE_ERROR",
@@ -1028,12 +1071,19 @@ impl<'a> Run<'a> {
                 qid,
                 indices,
                 text: false,
+                static_slot: self.space.quantities[qid].is_attribute,
             };
         }
         // 文本槽 ⇔ 这个量是文本 **且** 至少有一个位置真的有值
         let text = self.space.quantities[qid].text_kind
             && indices.iter().any(|&index| index != NONE);
-        ext::SlotPlan { qid, indices, text }
+        ext::SlotPlan {
+            qid,
+            indices,
+            text,
+            // ★ P2:冻结属性 ⇒ static_slot(见 ext.rs SlotPlan 字段注)
+            static_slot: self.space.quantities[qid].is_attribute,
+        }
     }
 
     /// 归属键的第 ``which`` 个成员(成员作用域只有第一个)。

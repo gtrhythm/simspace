@@ -47,6 +47,9 @@
      "master_drive_ring": "成立",
      "master_drive_pinky": "成立"
     },
+    "observed_quantities": [
+     "motion_ratio"
+    ],
     "preconditions": {
      "ok": true,
      "declared": 0,
@@ -101,6 +104,9 @@
      "master_drive_ring": "成立",
      "master_drive_pinky": "成立"
     },
+    "observed_quantities": [
+     "tip_force_ratio"
+    ],
     "preconditions": {
      "ok": true,
      "declared": 0,
@@ -153,5 +159,43 @@
   "成立": 2,
   "不成立": 0,
   "判不了": 2
+ },
+ "discipline": {
+  "schema": "simspace-expectation-discipline/1.0",
+  "note": "★ 兄弟树 H02–H04 口径;本轮**只报告不判红**(--strict-discipline 才判红)",
+  "H02_reverse_reconciliation": {
+   "criteria_total": 9,
+   "criteria_covered_by_expectation": 2,
+   "orphan_criteria": [
+    "fidelity_ok",
+    "backlash_ok",
+    "cable_loss_ok",
+    "tension_variation_ok",
+    "assist_gain_ok",
+    "tip_force_ok",
+    "energy_ok"
+   ],
+   "ok": false,
+   "detail": "每条判据都该有期望出处(无主判据 = 红)"
+  },
+  "H03_unique_writer": {
+   "observed_quantities": 2,
+   "no_writer": [],
+   "multi_writer": [],
+   "injected_attribute": [],
+   "ok": true,
+   "detail": "观测量必须有**唯一写者**;属性(运行期只读)不能冒充观测量"
+  },
+  "H04_criterion_basis_declared": {
+   "expectations_without_basis": [
+    "E1.motion-realized",
+    "E2.tip-force-delivered",
+    "E3.wrist-carrying",
+    "E4.master-effort-within-human-limit"
+   ],
+   "ok": false,
+   "detail": "判定窗口与标准步长必须写在期望里(先声明后仿真)"
+  },
+  "ok": false
  }
 }

@@ -1,0 +1,3605 @@
+{
+ "meta": {
+  "project": "flap-plane",
+  "title": "零件级真源 —— 扑翼轮式模型全部零件(CAD/DXF/动画共用这一份)",
+  "schema": "parts[] = {id,name,role,plane,thickness_mm,origin,sign,material,outline,holes,notches,tabs,notes};qty(可选)=同规格件数(质量/BOM 按 qty 计,仅登记件用);density_kg_m3(可选)=登记件材料密度(缺省钢)",
+  "plane": {
+   "xy": "局部 u→X, v→Y, 法向 n→Z(水平板)",
+   "xz": "局部 u→X, v→Z, 法向 n→Y(竖直板)",
+   "yz": "局部 u→Y, v→Z, 法向 n→X(横板)"
+  },
+  "origin": "装配坐标里 局部(0,0,0) 的位置(mm);+X 前进、+Y 左、+Z 上、地面 Z=0",
+  "sign": "[u,v,n] 三轴朝向(±1);负号 = 镜像 ⇒ 左右件共用同一份局部定义",
+  "outline": "rect{w,h,r?} | poly{pts} | disc{d} | spur_gear{z,module,x} | crown{r_pitch,teeth,module} | tabbed_rect{w,h,r?}",
+  "holes": "circle{u,v,d} | rect{u,v,w,h,depth_mm?}(★rect 带 depth_mm ⇒ 盲槽/卯槽) | slot{u,v,w,h}",
+  "notches": "edge=u0|u1|v0|v1, at=沿该边坐标, r=缺口半径(半圆切口,销轴坐在缺口喉部)",
+  "tabs": "edge=u0|u1|v0|v1, at, tw=榫头宽(已含画大 δ=+0.10), out=凸出量(含 δ);parts_geom 外凸方向仅 v0/u1 朝外 ⇒ 双向榫用 poly 手画、朝上榫用 sign 翻转 v",
+  "assembly_frame": "+X 前进(机身纵轴), +Y 左(翼展), +Z 上;装配原点 = 地面上机身中心",
+  "tolerance": {
+   "kerf_mm": 0.2,
+   "char_layer_mm_per_side": 0.1,
+   "tab_draw_bigger_delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "mortise_nominal_w_mm": 6.0,
+   "tab_tw_drawn_mm": 6.2,
+   "slot_w_drawn_mm": 5.7,
+   "slot_h_drawn_mm": 2.7,
+   "blind_slot_depth_mm": 2.8,
+   "tab_effective_thickness_mm": 2.8,
+   "interference_after_cut_mm": [
+    0.05,
+    0.15
+   ],
+   "pin_hole_drawn_d_mm": 3.0,
+   "pin_dia_H7_max_mm": 3.02,
+   "dowel_play_after_cut_mm": [
+    0.13,
+    0.2
+   ]
+  },
+  "glue_joints": [
+   "j_motor_mount",
+   "j_batt_bay_mount"
+  ],
+  "glue_note": "全系统零胶,白名单胶接口恰好 2 处(j_motor_mount 电机↔电机座、j_batt_bay_mount 电池仓↔平台);其余接口全部榫卯/销钉/螺钉(见 joints.json,P-A2)",
+  "flap_linkage": {
+   "crank_center": {
+    "y": 0.0,
+    "z": 56.0
+   },
+   "hinge": {
+    "y": 40.0,
+    "z": 78.0
+   },
+   "r": 5.0,
+   "L": 21.0,
+   "e": 30.0,
+   "frame_d_mm": 45.6508,
+   "swing_deg": 27.4328,
+   "min_transmission_deg": 104.3128,
+   "beta_range_deg": [
+    -3.771,
+    23.662
+   ],
+   "tip_clearance_min_mm": 67.33,
+   "tip_ground_clearance_mm": 67.33,
+   "tip_deck_clearance_mm": 4.33,
+   "rod_pin_y_range": [
+    10.0,
+    12.522
+   ],
+   "rod_pin_z_range": [
+    65.96,
+    79.973
+   ],
+   "solver": "一次性脚本 /tmp/flap_solve_pa1.py(不进仓):YZ 平面四杆,曲柄销 A=O2+r·(cosθ,sinθ),圆-圆求交解翼臂点 B(‖O4B‖=e, ‖AB‖=L),扫一整圈 2880 步;判据 摆角∈[20,30]°、最小传动角≥50°、全周可解、翼尖不撞平台顶(63)/地面(0)。给定候选 (7,20,45)/(7,17,42) 在本机架摆角<20° 不达标 ⇒ 整数扫描自选 (r,L,e)=(5,21,30);θ=0 工位:A=(Y5,Z56)、B=(Y10.043,Z76.385),‖AB‖=21.000"
+  },
+  "gear_train": [
+   {
+    "id": "stage_ab",
+    "pinion": "gt_in_01",
+    "wheel": "gt_mid_01",
+    "z": [
+     12,
+     36
+    ],
+    "module": 1.0,
+    "face_width_mm": 3.0,
+    "pressure_angle_deg": 20.0,
+    "plane_x_mm": -34.0,
+    "axis_pinion": {
+     "y": 0.0,
+     "z": 25.0
+    },
+    "axis_wheel": {
+     "y": 0.0,
+     "z": 49.0
+    },
+    "center_dist_mm": 24.0,
+    "ratio": 3.0,
+    "note": "A 轴=电机轴(Z=25 由 B−24 推出,parameters gear_z_b『Z=25+24』)★P-G17:A 级啮合面由 X=−40 改到 X=-34.0(真电机齿轮箱前端面;小齿轮装在真电机 ⌀3 输出轴上)"
+   },
+   {
+    "id": "stage_bc",
+    "pinion": "gt_mid_pin_01",
+    "wheel": "gt_out_01",
+    "z": [
+     12,
+     36
+    ],
+    "module": 1.0,
+    "face_width_mm": 3.0,
+    "pressure_angle_deg": 20.0,
+    "plane_x_mm": -10.0,
+    "axis_pinion": {
+     "y": 0.0,
+     "z": 49.0
+    },
+    "axis_wheel": {
+     "y": 23.7432,
+     "z": 52.5
+    },
+    "center_dist_mm": 24.0,
+    "ratio": 3.0,
+    "note": "C 轴由 |B−C|=|C−E|=24 解出:y=√(24²−3.5²)=23.7432、z=52.5(prompt 原文 C=(0,43) 与中心距 24 不相容:|B−C|=6);C 轴双支承=左梁双孔(X=−15/15)"
+   },
+   {
+    "id": "stage_ce",
+    "pinion": "gt_d_01",
+    "wheel": "gt_e_01",
+    "z": [
+     12,
+     36
+    ],
+    "module": 1.0,
+    "face_width_mm": 3.0,
+    "pressure_angle_deg": 20.0,
+    "plane_x_mm": 20.0,
+    "axis_pinion": {
+     "y": 23.7432,
+     "z": 52.5
+    },
+    "axis_wheel": {
+     "y": 0.0,
+     "z": 56.0
+    },
+    "center_dist_mm": 24.0,
+    "ratio": 3.0,
+    "note": "E 轴=扑翼曲柄轴,Y=0 保证左右扑翼对称(prompt 原文 E=(18,43) 与对称四杆及中心距 24 均不相容:|C−E|=18);总减速 27,2400 r/min ⇒ 曲柄 89 r/min ≈ 1.48 Hz;E 轴支承=中隔墙 mid_wall_01 + 前梁"
+   },
+   {
+    "id": "stage_bevel_drive",
+    "pinion": "gt_bevel_drive_e_01",
+    "wheel": "gt_bevel_drive_i_01",
+    "z": [
+     34,
+     34
+    ],
+    "module": 1.0,
+    "face_width_mm": 3.0,
+    "pressure_angle_deg": 20.0,
+    "plane_x_mm": 33.0,
+    "axis_pinion": {
+     "y": 0.0,
+     "z": 56.0
+    },
+    "axis_wheel": {
+     "y": 0.0,
+     "z": 22.0
+    },
+    "center_dist_mm": 34.0,
+    "ratio": 1.0,
+    "note": "★P-G7 新增 1:1 直齿取力级(z34×z34,m=1.0):E 轴(Z=56) → 中间轴(Z=22),中心距 34=(34+34)/2 = 两轴高差。这一级是**锥顶条件**逼出来的必要级(要素级偏差 D1):单对离散锥齿轮要求两轴交于锥顶,而 E 轴线 {Y=0,Z=56} 与轮轴线 {X=15,Z=22} 异面 34 mm ⇒ 无公共锥顶 ⇒ 装不上也咬不上;把中间轴放到 Z=22(轮轴高度)后,锥齿轮副的两轴才真正相交于 (X15,Y0,Z22)。1:1 ⇒ 轮速 = 曲柄轴速 = 88.89 r/min(PG7 目标不变)"
+   },
+   {
+    "id": "stage_bevel",
+    "pinion": "bevel_e_01",
+    "wheel": "bevel_w_01",
+    "module": 1.0,
+    "face_width_mm": 4.34,
+    "shaft_angle_deg": 90.0,
+    "cone_angle_deg": 45.0,
+    "teeth": 20,
+    "ratio": 1.0,
+    "axis_pinion": {
+     "dir": "x",
+     "y": 0.0,
+     "z": 22.0
+    },
+    "axis_wheel": {
+     "dir": "y",
+     "x": 15.0,
+     "z": 22.0
+    },
+    "apex_mm": [
+     15.0,
+     0.0,
+     22.0
+    ],
+    "pitch_radius_mm": 10.0,
+    "bore_mm": 3.0,
+    "vendor": "1 模 20T×20T,⌀3 孔,轴交角 90°",
+    "note": "★P-G7 外购 1:1 伞齿轮副(1 模 20T×20T,⌀3 孔):中间轴(∥X,Y0,Z22) ↔ 轮轴(∥Y,X15,Z22),轴交角 90°,公共锥顶 (X15,Y0,Z22) ⇒ 齿面公法向存在(真三维接触由实体件承担)⇒ 本级 fidelity=L1(不再是 L2),RED-20 可关闭。锥齿副**无 z 概念**(不是正齿级,中心距/速比按 vendor 手册值:节圆 ⌀20、1:1)"
+   }
+  ],
+  "bearing_plan": "∥X 传动轴(Y=0 的 A/B/E/冠轴)轴承在中隔墙 mid_wall_01(X −3..0)与 前/后梁;C 轴(Y=23.7432)径向轴承 = ★P-G17 新增两片轴承耳片 bearing_lug_c_a_01(X −16..−13)/ bearing_lug_c_b_01(X 12..15)(⌀3.2 座孔,放在左梁 c_shaft_clearance 让位窗内);轮轴(∥Y)轴承=侧梁孔;电机轴由电机座抱紧(⌀25.4 孔夹 ⌀25 齿轮箱)+ 贯穿轴 ⌀3",
+  "known_deviation_notes": [
+   "轴位 A(0,25)/B(0,49) 照 parameters;C=(23.7432,52.5)、E=(0,56) 由 GEOM-SPEC『中心距=m(z₁+z₂)/2=24』定律数值解出(prompt 所给 C=(0,43)/E=(18,43) 自身矛盾:|B−C|=6、|C−E|=18,均≠24)",
+   "轮 ⌀44、轮心 Z=22(parameters wheel_dia_mm/wheel_axle_z_mm):冠轴 Z=40 时节圆恰相切(18);prompt 的 ⌀40/Z=20 与切距 18 几何不相容(ΔZ=20>18 永不相切)",
+   "扑翼四杆给定候选 (7,20,45)/(7,17,42) 验证摆角<20° 不达标,按任务书扫描改用 (5,21,30);铰轴 Y=±40(左臂尖 Y≥7.0、右臂尖 Y≤−7.0,不过中线互撞)",
+   "电池仓从 parameters bay_station_x=−30 移到 X −34..0、Y −50..5:平台必须为 gt_mid/gt_out/gt_e/gt_aux_e 开让位窗,仓 footprint 必须落在实板区",
+   "电机座在 gt_in 内侧 X −37..−34(电机贯穿轴 X −40..−5,parameters motor_shaft_len_mm=35):X −42..−40 之间放不下 3 mm 座板且会撞 gt_mid 顶圆"
+  ],
+  "load_paths": [
+   {
+    "id": "lp_stage_ab",
+    "covers": "stage_ab",
+    "joints": [
+     "j_gear_ab"
+    ],
+    "element": "正齿啮合齿面(渐开线齿廓,3 mm 层板切齿)",
+    "params": [
+     "gear_module_mm",
+     "gear_z_in",
+     "gear_z_mid",
+     "gear_face_width_mm",
+     "E_birch_ply_Pa",
+     "sigma_allow_bending_Pa",
+     "gear_bending_safety_min",
+     "gear_mesh_backlash_mm"
+    ],
+    "criteria": [
+     {
+      "criterion": "gear_ratio_ok",
+      "observable": "gear_ratio_obs"
+     },
+     {
+      "criterion": "gear_tooth_ok",
+      "observable": "mesh_tooth_force_peak"
+     },
+     {
+      "criterion": "knock_ok",
+      "observable": "mesh_knock_rate"
+     },
+     {
+      "criterion": "backlash_ok",
+      "observable": "backlash_obs"
+     }
+    ],
+    "static_checks": [
+     "B01",
+     "B13",
+     "B14"
+    ],
+    "fidelity": "L1"
+   },
+   {
+    "id": "lp_stage_bc",
+    "covers": "stage_bc",
+    "joints": [
+     "j_gear_bc"
+    ],
+    "element": "正齿啮合齿面(同 stage_ab 口径)",
+    "params": [
+     "gear_module_mm",
+     "gear_z_mid_pin",
+     "gear_z_out"
+    ],
+    "criteria": [
+     {
+      "criterion": "gear_ratio_ok",
+      "observable": "gear_ratio_obs"
+     }
+    ],
+    "static_checks": [
+     "B01",
+     "B13",
+     "B14"
+    ],
+    "fidelity": "L1"
+   },
+   {
+    "id": "lp_stage_ce",
+    "covers": "stage_ce",
+    "joints": [
+     "j_gear_ce"
+    ],
+    "element": "正齿啮合齿面(同 stage_ab 口径)",
+    "params": [
+     "gear_module_mm",
+     "gear_z_d",
+     "gear_z_out"
+    ],
+    "criteria": [
+     {
+      "criterion": "gear_ratio_ok",
+      "observable": "gear_ratio_obs"
+     }
+    ],
+    "static_checks": [
+     "B01",
+     "B13",
+     "B14"
+    ],
+    "fidelity": "L1"
+   },
+   {
+    "id": "lp_stage_bevel_drive",
+    "covers": "stage_bevel_drive",
+    "joints": [
+     "j_gear_bevel_drive"
+    ],
+    "element": "正齿啮合齿面(z34→z34,m=1.0,1:1 直齿取力级)",
+    "params": [
+     "gear_module_mm",
+     "gear_face_width_mm",
+     "bevel_drive_teeth_z",
+     "bevel_drive_center_dist_mm",
+     "E_birch_ply_Pa"
+    ],
+    "criteria": [
+     {
+      "criterion": "gear_ratio_ok",
+      "observable": "gear_ratio_obs"
+     }
+    ],
+    "static_checks": [
+     "B01",
+     "B13",
+     "B14"
+    ],
+    "fidelity": "L1"
+   },
+   {
+    "id": "lp_stage_bevel",
+    "covers": "stage_bevel",
+    "joints": [
+     "j_bevel_mesh"
+    ],
+    "element": "外购伞齿轮齿面啮合(1 模 20T×20T,⌀3 孔,轴交角 90°,公共锥顶)(真三维接触由实体件承担)",
+    "params": [
+     "bevel_vendor_module_mm",
+     "bevel_vendor_teeth",
+     "bevel_vendor_ratio",
+     "bevel_vendor_pitch_radius_mm",
+     "bevel_vendor_bore_mm",
+     "bevel_vendor_rated_torque_Nm",
+     "bevel_vendor_efficiency",
+     "bevel_axis_angle_deg",
+     "bevel_cone_angle_deg",
+     "bevel_mount_shim_mm",
+     "sheet_thickness_mm"
+    ],
+    "criteria": [
+     {
+      "criterion": "crown_no_slip_ok",
+      "observable": "crown_slip"
+     },
+     {
+      "criterion": "car_moves_ok",
+      "observable": "x_body"
+     }
+    ],
+    "static_checks": [
+     "B02",
+     "B15",
+     "B16"
+    ],
+    "fidelity": "L1"
+   },
+   {
+    "id": "lp_wheel_ground",
+    "covers": "wheel_ground_contact",
+    "joints": [
+     "j_wheel_ground_l",
+     "j_wheel_ground_r"
+    ],
+    "element": "轮-地滚动接触(轮胎面,正则化库仑摩擦)",
+    "params": [
+     "wheel_tire_mu",
+     "mu_ground",
+     "no_slip_max_ratio",
+     "wheel_dia_mm"
+    ],
+    "criteria": [
+     {
+      "criterion": "no_slip_ok",
+      "observable": "slip_abs_max_steady"
+     },
+     {
+      "criterion": "car_moves_ok",
+      "observable": "x_body"
+     }
+    ],
+    "static_checks": [
+     "B11"
+    ],
+    "fidelity": "L1"
+   }
+  ],
+  "note_fidelity": "保真度分级口径见 docs/BRIEF-AGENTS.md §7(G-GOV3):L0=三维接触求解;L1=等效单边接触(背隙+刚度+容量,几何语义成立);L2=运动学声明(必须挂豁免 waiver+blocked_questions 双挂账,C5/E14 执法)。★P-G7 起**全机无 L2**:唯一曾经的 L2(冠-轮销齿假啮合)已被外购伞齿轮实体件取代(真三维接触由实体件承担),RED-20 关闭。主控行为级问题的因果链上不许有挡路的 L2(§7.2)。",
+  "P-G10b": "★P-G10b:9 处手画通榫(mid_wall/nose_beam/tail_beam/motor_mount/bevel_mount)在件级加 `library_refs`(榫头侧)与孔级加 `library_ref`(卯槽侧)⇒ 尺寸的**参数化来源**是家族级零件库条目 lib-parts-mortise-tenon-001 的规则(画大/画小/割缝补偿);app 的真源仍是这三份手写 JSON;app 侧消费层 lib/library_parts.py;app 侧**几何接线**(改库条目 ⇒ 几何自动跟着变)见 LEAK-REGISTRY PG10B-01"
+ },
+ "parts": [
+  {
+   "id": "deck_01",
+   "name": "机身平台",
+   "role": "structure",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    -45.0,
+    -50.0,
+    60.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 90.0,
+    "h": 100.0,
+    "r": 3.0
+   },
+   "holes": [
+    {
+     "type": "rect",
+     "u": 3.0,
+     "v": 29.0,
+     "w": 8.0,
+     "h": 42.0,
+     "role": "window_gear_mid",
+     "note": "gt_mid_01 让位窗(通)"
+    },
+    {
+     "type": "rect",
+     "u": 33.0,
+     "v": 55.0,
+     "w": 7.0,
+     "h": 37.0,
+     "role": "window_gear_out",
+     "note": "gt_out_01 让位窗(通)"
+    },
+    {
+     "type": "rect",
+     "u": 63.0,
+     "v": 30.0,
+     "w": 7.0,
+     "h": 40.0,
+     "role": "window_gear_e",
+     "note": "gt_e_01 让位窗(通)"
+    },
+    {
+     "type": "rect",
+     "u": 12.15,
+     "v": 71.15,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_rail_l_1"
+    },
+    {
+     "type": "rect",
+     "u": 72.15,
+     "v": 71.15,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_rail_l_3"
+    },
+    {
+     "type": "rect",
+     "u": 12.15,
+     "v": 26.15,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_rail_r_1"
+    },
+    {
+     "type": "rect",
+     "u": 42.15,
+     "v": 26.15,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_rail_r_2"
+    },
+    {
+     "type": "rect",
+     "u": 72.15,
+     "v": 26.15,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_rail_r_3"
+    },
+    {
+     "type": "rect",
+     "u": 73.15,
+     "v": 88.65,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_pylon_l_a"
+    },
+    {
+     "type": "rect",
+     "u": 82.15,
+     "v": 88.65,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_pylon_l_b"
+    },
+    {
+     "type": "rect",
+     "u": 73.15,
+     "v": 8.65,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_pylon_r_a"
+    },
+    {
+     "type": "rect",
+     "u": 82.15,
+     "v": 8.65,
+     "w": 5.7,
+     "h": 2.7,
+     "depth_mm": 2.8,
+     "role": "mortise_pylon_r_b"
+    },
+    {
+     "type": "circle",
+     "u": 15.0,
+     "v": 54.5,
+     "d": 3.0,
+     "role": "dowel_batt_1"
+    },
+    {
+     "type": "circle",
+     "u": 28.0,
+     "v": 54.5,
+     "d": 3.0,
+     "role": "dowel_batt_2"
+    },
+    {
+     "type": "rect",
+     "u": 76.5,
+     "v": 32.0,
+     "w": 7.0,
+     "h": 38.0,
+     "role": "window_gear_bevel_drive",
+     "note": "gt_bevel_drive_e_01(⌀36)让位窗(通);Y −19..19 覆盖齿顶包络"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "主平台:底面 Z=60、宽 X=90(X −45..45)、长 Y=100(parameters deck_*)。四个让位窗=齿轮顶圆穿出平台(有意开窗):gt_mid 顶 Z≤68、gt_out ≤71.5、gt_e ≤75、gt_aux_e ≤67。盲槽=卯槽(画小 0.30、深 2.8):6 条侧梁顶榫、4 条翼铰塔柱榫。销孔 ⌀3.00(切后 3.15~3.20,配 ⌀3 H7)。电池仓(胶接口 j_batt_bay_mount)与塔柱装在顶面 Z=63,仓 footprint 全落在实板区;★P-G7:撤除 window_gear_aux_e(冠级删除),新增 window_gear_bevel_drive(给 1:1 取力级主动轮让位,有意) |★P-G11a-3:取消平台盲槽 mortise_rail_l_2(X=0)—— 左梁的中间平台榫因 C 轴顶开让位窗而取消(梁体孤岛必须一起去掉,否则梁散架);左梁现为 2 榫(X=−30/+30),右梁仍 3 榫。 | ★P-G12-3:两枚压条销孔 v 53.5→54.5(全局 Y 3.5→4.5),与加长后的电池仓/压条同轴。"
+  },
+  {
+   "id": "rail_l_01",
+   "name": "左侧梁",
+   "role": "structure",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -45.0,
+    21.0,
+    60.0
+   ],
+   "sign": [
+    1,
+    -1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "tabbed_rect",
+    "w": 103.0,
+    "h": 42.0,
+    "r": 2.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 60.0,
+     "v": 38.0,
+     "d": 3.0,
+     "role": "bore_wheel_axle"
+    },
+    {
+     "type": "rect",
+     "u": 34.0,
+     "v": 0.0,
+     "w": 6.0,
+     "h": 26.5,
+     "role": "window_gt_out"
+    },
+    {
+     "type": "rect",
+     "u": 64.0,
+     "v": 0.0,
+     "w": 7.0,
+     "h": 14.5,
+     "role": "window_gt_d"
+    },
+    {
+     "type": "rect",
+     "u": 2.15,
+     "v": 32.15,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_motor_mount",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_motor_mount_rail_l",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     },
+     "note": "★P-G17:随真电机前移 6 mm(u 8.15→2.15,X −42.85..−40.15)"
+    },
+    {
+     "type": "rect",
+     "u": 87.15,
+     "v": 6.15,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_nose_beam",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_nose_beam_rail_l",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    },
+    {
+     "type": "rect",
+     "u": 0.65,
+     "v": 6.15,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_tail_beam",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_tail_beam_rail_l",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    },
+    {
+     "type": "rect",
+     "u": 42.15,
+     "v": 12.05,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_mid_wall",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_mid_wall_rail_l",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    },
+    {
+     "type": "rect",
+     "u": 28.0,
+     "v": 0.0,
+     "w": 43.5,
+     "h": 10.4,
+     "role": "c_shaft_clearance",
+     "note": "★P-G17:让位窗加深到 Z 49.6..60(给两片轴承耳片留座孔壁厚;加深量受 B24 盲卯槽余壁 ≥ 2×割缝 约束:再深会把余壁从 1.65 吃到 0.05)"
+    }
+   ],
+   "notches": [],
+   "tabs": [
+    {
+     "edge": "v0",
+     "at": 15.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck_1"
+    },
+    {
+     "edge": "v0",
+     "at": 75.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck_3"
+    }
+   ],
+   "notes": "左侧梁:X −45..58、Y 21..24、Z 18..60;sign v=−1 ⇒ 局部 v=0=Z=60 顶缘,顶榫(v0,凸 +Z)入平台盲槽(X=−30/+30,★P-G11a-3 取消了中间那枚 X=0 的榫:让位窗顶开 ⇒ 孤岛梁体必须一起去掉)。★P-G11a-3:C 轴(Y=23.7432)是 ∥X 的 ⌀3 圆杆 ⇒ 原 bore_axis_c_1/2(两个 **Y 法向** ⌀3 孔)轴线与杆轴**垂直,给不了轴承** ⇒ 已删除;改成**顶开让位窗** c_shaft_clearance(u=28.0→X=−17,w=43.5→X=26.5;v=0→Z=60,h=9.6→Z=50.4):C 轴从梁的顶开窗里穿过去,梁体在 Z 50.4 以下连续(不散架);C 轴的径向定位由 gt_out_01 / gt_d_01 两枚齿轮轮毂承担。轮轴承孔(★P-G11a-1:u 61.5→60.0 ⇒ X=16.5→**15**;v=38→Z=22)。两开顶窗=gt_out/gt_d(C 轴偏 Y=23.74 齿轮越过本梁)让位。电机座/前后梁/中隔墙卯槽=盲槽(画小 0.30、深 2.8) | ★P-G17:C 轴让位窗 c_shaft_clearance 加深(Z 50.4..60 ⇒ Z 49.6..60),窗口内放两片轴承耳片(⌀3.2 座孔)给 C 轴真正的径向支承。 | ★P-G17:电机座盲槽前移 6 mm(真电机机身后移,电机座随之前移到 X −43..−40)。"
+  },
+  {
+   "id": "rail_r_01",
+   "name": "右侧梁",
+   "role": "structure",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -45.0,
+    -24.0,
+    60.0
+   ],
+   "sign": [
+    1,
+    -1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "tabbed_rect",
+    "w": 103.0,
+    "h": 42.0,
+    "r": 2.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 60.0,
+     "v": 38.0,
+     "d": 3.0,
+     "role": "bore_wheel_axle"
+    },
+    {
+     "type": "rect",
+     "u": 2.15,
+     "v": 32.15,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_motor_mount",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_motor_mount_rail_r",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     },
+     "note": "★P-G17:随真电机前移 6 mm(u 8.15→2.15,X −42.85..−40.15)"
+    },
+    {
+     "type": "rect",
+     "u": 87.15,
+     "v": 6.15,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_nose_beam",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_nose_beam_rail_r",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    },
+    {
+     "type": "rect",
+     "u": 0.65,
+     "v": 6.15,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_tail_beam",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_tail_beam_rail_r",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    },
+    {
+     "type": "rect",
+     "u": 42.15,
+     "v": 12.05,
+     "w": 2.7,
+     "h": 5.7,
+     "depth_mm": 2.8,
+     "role": "mortise_mid_wall",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_mid_wall_rail_r",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    },
+    {
+     "type": "rect",
+     "u": 71.0,
+     "v": 35.15,
+     "w": 3.3,
+     "h": 5.7,
+     "role": "slot_bevel_mount",
+     "note": "bevel_mount_01 通榫盲槽(榫画 6.20 → 槽画 5.70 ⇒ 过盈 0.10);★P-G9a 修正:槽 v 34.90→35.15(原偏心 0.25 mm ⇒ 单边过盈 0.30/0.000,现对中 0.05/0.05)",
+     "library_ref": {
+      "entry": "lib-parts-mortise-tenon-001",
+      "interface": "j_bevel_mount_rail",
+      "role": "slot",
+      "fit_dim": "w",
+      "note": "★P-G10b:卯槽尺寸由家族库条目 lib-parts-mortise-tenon-001 的规则算出(榫画大/槽画小/割缝补偿)"
+     }
+    }
+   ],
+   "notches": [],
+   "tabs": [
+    {
+     "edge": "v0",
+     "at": 15.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck_1"
+    },
+    {
+     "edge": "v0",
+     "at": 45.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck_2"
+    },
+    {
+     "edge": "v0",
+     "at": 75.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck_3"
+    }
+   ],
+   "notes": "右侧梁(Y −24..−21),与左梁同板:C 轴只过左梁(Y=+23.74),本梁无 C 孔/无齿轮窗。轮轴承孔 ★P-G11a-1:u 61.5→60.0(X=16.5→**15**,与轮轴/伞齿轮/轮毂轴线同轴 —— 原孔位**偏 1.5 mm** 是此前无人发现的建模错位;Z=22);★P-G7:新增 slot_bevel_mount(伞齿轮组支架板通榫盲槽,过盈 0.10) | ★P-G17:电机座盲槽前移 6 mm(真电机机身后移,电机座随之前移到 X −43..−40)。"
+  },
+  {
+   "id": "nose_beam_01",
+   "name": "前梁",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    42.0,
+    -21.0,
+    18.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      42,
+      0
+     ],
+     [
+      42,
+      29.9
+     ],
+     [
+      44.9,
+      29.9
+     ],
+     [
+      44.9,
+      36.1
+     ],
+     [
+      42,
+      36.1
+     ],
+     [
+      42,
+      42
+     ],
+     [
+      0,
+      42
+     ],
+     [
+      0,
+      36.1
+     ],
+     [
+      -2.9,
+      36.1
+     ],
+     [
+      -2.9,
+      29.9
+     ],
+     [
+      0,
+      29.9
+     ]
+    ]
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 38.0,
+     "d": 3.0,
+     "role": "bore_axis_e"
+    },
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 10.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 22.0,
+     "d": 8.0,
+     "role": "lightening"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "前梁(+X 前进方向,X 42..45):Y −21..21、Z 18..60;两端手画通榫(poly 凸出:宽 6.2 含画大 δ、凸 2.9)入左右侧梁盲槽(Z 48.15..53.85 画小 0.30),压配过盈 ≈0.10;E 轴轴承孔(21,38)→(Y0,Z56)(shaft_e_01 穿过,轴穿孔有意重叠)。X>45 为曲柄/连杆/塔柱区 | ★P-G15:轮廓顶点次序修正:右端凸耳的四个顶点原本写成 「(42,h1)→(44.9,h1)→(44.9,h2)→(42,h2)」,导致随后那条 (42,h2)→(42,H) 与前面的 (42,0)→(42,h1) **同线重叠** ⇒ 外轮廓**自交**(不是简单闭曲线)⇒ 切出来有歧义、面积被鞋带公式少算(凸耳只算一半)。已改为 「(42,h2)→(44.9,h2)→(44.9,h1)→(42,h1)」⇒ 图形意图(矩形 + 左右各一个凸耳)与所有尺寸**一个都没动**,只改顶点次序。★ 该缺陷由新判据 **E24「该连通的地方要连通」的数学验证**(第 1 步:Jordan 简单闭曲线)当场抓出。",
+   "library_refs": [
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_nose_beam_rail_l",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_nose_beam",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    },
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_nose_beam_rail_r",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_nose_beam",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    }
+   ]
+  },
+  {
+   "id": "tail_beam_01",
+   "name": "后梁",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -44.5,
+    -21.0,
+    42.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      42,
+      0
+     ],
+     [
+      42,
+      5.9
+     ],
+     [
+      44.9,
+      5.9
+     ],
+     [
+      44.9,
+      12.1
+     ],
+     [
+      42,
+      12.1
+     ],
+     [
+      42,
+      18
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      0,
+      12.1
+     ],
+     [
+      -2.9,
+      12.1
+     ],
+     [
+      -2.9,
+      5.9
+     ],
+     [
+      0,
+      5.9
+     ]
+    ]
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 7.0,
+     "d": 3.0,
+     "role": "bore_axis_b"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "后梁(X −45..−42,电机端):抬升到 Z 42..60 让位电机区;B 轴轴承孔(21,7)→(Y0,Z49)(shaft_b_01 穿过,轴穿孔有意重叠);两端手画通榫入侧梁盲槽(榫头画大 δ、槽画小 0.30) | ★P-G15:轮廓顶点次序修正:右端凸耳的四个顶点原本写成 「(42,h1)→(44.9,h1)→(44.9,h2)→(42,h2)」,导致随后那条 (42,h2)→(42,H) 与前面的 (42,0)→(42,h1) **同线重叠** ⇒ 外轮廓**自交**(不是简单闭曲线)⇒ 切出来有歧义、面积被鞋带公式少算(凸耳只算一半)。已改为 「(42,h2)→(44.9,h2)→(44.9,h1)→(42,h1)」⇒ 图形意图(矩形 + 左右各一个凸耳)与所有尺寸**一个都没动**,只改顶点次序。★ 该缺陷由新判据 **E24「该连通的地方要连通」的数学验证**(第 1 步:Jordan 简单闭曲线)当场抓出。",
+   "library_refs": [
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_tail_beam_rail_l",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_tail_beam",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    },
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_tail_beam_rail_r",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_tail_beam",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    }
+   ]
+  },
+  {
+   "id": "mid_wall_01",
+   "name": "中隔墙(B/E/冠轴轴承墙)",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -3.0,
+    -21.0,
+    30.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      42,
+      0
+     ],
+     [
+      42,
+      12.0
+     ],
+     [
+      44.9,
+      12.0
+     ],
+     [
+      44.9,
+      18.2
+     ],
+     [
+      42,
+      18.2
+     ],
+     [
+      42,
+      30
+     ],
+     [
+      0,
+      30
+     ],
+     [
+      0,
+      18.2
+     ],
+     [
+      -2.9,
+      18.2
+     ],
+     [
+      -2.9,
+      12.0
+     ],
+     [
+      0,
+      12.0
+     ]
+    ]
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 10.0,
+     "d": 3.0,
+     "role": "bore_crown_shaft"
+    },
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 19.0,
+     "d": 3.0,
+     "role": "bore_axis_b"
+    },
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 26.0,
+     "d": 3.0,
+     "role": "bore_axis_e"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "附加件(任务书零件清单为『至少这些 id』):Y=0 的 B/E/冠轴在侧梁(Y=±21..24)上没有轴承位 ⇒ 加本墙(X −3..0、Y −21..21、Z 30..60);三孔 ⌀3.00:冠轴 (Y0,Z40)、B (Y0,Z49)、E (Y0,Z56)(轴穿孔有意重叠);两端手画通榫入左右侧梁盲槽(Z 42..48.2,榫带下移避开 C 轴 Y23.74/Z51..54);顶面 Z=60 与平台底贴合 | ★P-G15:轮廓顶点次序修正:右端凸耳的四个顶点原本写成 「(42,h1)→(44.9,h1)→(44.9,h2)→(42,h2)」,导致随后那条 (42,h2)→(42,H) 与前面的 (42,0)→(42,h1) **同线重叠** ⇒ 外轮廓**自交**(不是简单闭曲线)⇒ 切出来有歧义、面积被鞋带公式少算(凸耳只算一半)。已改为 「(42,h2)→(44.9,h2)→(44.9,h1)→(42,h1)」⇒ 图形意图(矩形 + 左右各一个凸耳)与所有尺寸**一个都没动**,只改顶点次序。★ 该缺陷由新判据 **E24「该连通的地方要连通」的数学验证**(第 1 步:Jordan 简单闭曲线)当场抓出。",
+   "library_refs": [
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_mid_wall_rail_l",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_mid_wall",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    },
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_mid_wall_rail_r",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_mid_wall",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    }
+   ]
+  },
+  {
+   "id": "motor_mount",
+   "name": "电机座",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -43.0,
+    -21.0,
+    8.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0,
+      0
+     ],
+     [
+      42,
+      0
+     ],
+     [
+      42,
+      13.9
+     ],
+     [
+      44.9,
+      13.9
+     ],
+     [
+      44.9,
+      20.1
+     ],
+     [
+      42,
+      20.1
+     ],
+     [
+      42,
+      34
+     ],
+     [
+      0,
+      34
+     ],
+     [
+      0,
+      20.1
+     ],
+     [
+      -2.9,
+      20.1
+     ],
+     [
+      -2.9,
+      13.9
+     ],
+     [
+      0,
+      13.9
+     ]
+    ]
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 17.0,
+     "d": 25.4,
+     "role": "motor_boss",
+     "note": "★P-G17:真机 GA25 级齿轮箱外径 ⌀25.0 ⇒ 座孔画 ⌀25.4(单边让位 0.2,保证能装进去再夹紧+胶接)"
+    },
+    {
+     "type": "circle",
+     "u": 8.0,
+     "v": 4.0,
+     "d": 2.5,
+     "role": "screw"
+    },
+    {
+     "type": "circle",
+     "u": 34.0,
+     "v": 4.0,
+     "d": 2.5,
+     "role": "screw"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★胶接口 j_motor_mount(电机↔电机座,白名单胶 1/2;电机 ⌀25 凸缘压入孔 25 + 胶固定)。站位 X −37..−34(gt_in 内侧:−42..−40 之间放不下 3 mm 板且会撞 gt_mid 顶圆,见 meta.known_deviation_notes);电机轴线 A(Y0,Z25);电机贯穿轴 X −40..−5(parameters motor_shaft_len_mm=35:左端带 gt_in、右端带桨);两端手画榫(画大 δ)入左右侧梁盲槽(Y=±21..23.9,Z 22.15..27.85)。本件与侧梁是榫接(非胶),胶只在电机-座接口 | ★P-G15:轮廓顶点次序修正:右端凸耳的四个顶点原本写成 「(42,h1)→(44.9,h1)→(44.9,h2)→(42,h2)」,导致随后那条 (42,h2)→(42,H) 与前面的 (42,0)→(42,h1) **同线重叠** ⇒ 外轮廓**自交**(不是简单闭曲线)⇒ 切出来有歧义、面积被鞋带公式少算(凸耳只算一半)。已改为 「(42,h2)→(44.9,h2)→(44.9,h1)→(42,h1)」⇒ 图形意图(矩形 + 左右各一个凸耳)与所有尺寸**一个都没动**,只改顶点次序。★ 该缺陷由新判据 **E24「该连通的地方要连通」的数学验证**(第 1 步:Jordan 简单闭曲线)当场抓出。 | ★P-G17:电机座 ⌀25 孔改 ⌀25.4(真机齿轮箱 ⌀25.0 + 单边 0.2 装配让位);真电机 = GA25 级齿轮减速电机(⌀25 齿轮箱 + ⌀3 输出轴 × 12),齿轮箱**穿过本座板的 ⌀25.4 孔**(经典 GA25 抱箍式安装),输出轴从座板 +X 面伸出 12 mm ⇒ 小齿轮 gt_in_01 与桨 prop_01 都装在这根真输出轴上(原设计假定 35 mm『贯穿轴』,真机做不到)。 | ★P-G17 修订:电机座随真电机前移到 X −43..−40(齿轮箱 ⌀25 穿过本座板 ⌀25.4 孔;左右侧梁的 mortise_motor_mount 盲槽同步前移 6 mm ⇒ 与齿轮箱/尾梁均零干涉)。",
+   "library_refs": [
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_motor_mount_rail_l",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_motor_mount",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    },
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_motor_mount_rail_r",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "mortise_motor_mount",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    }
+   ]
+  },
+  {
+   "id": "motor_01",
+   "name": "外购齿轮减速电机(GA25 级,⌀25 齿轮箱,⌀3 输出轴)",
+   "role": "payload",
+   "plane": "yz",
+   "thickness_mm": 36.0,
+   "origin": [
+    -76.0,
+    0.0,
+    25.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 25.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G17 外购件登记(注册口径:登记外包络 + 真实质量,不入拼版/不进 DXF)。真件 = **GA25 级 370 齿轮减速电机**:齿轮箱外径 ⌀25.0、输出轴 ⌀3.0、输出轴长 12.0 mm(从齿轮箱前端面伸出)、机长 ≈36 mm(齿轮箱 12 + 电机筒 24)、质量 30 g、额定 3 V、减速比 1:100~1:500、空载输出转速按级选取。安装面 = 齿轮箱前端面(与电机座 motor_mount 的 −X 面胶接,白名单胶接口 j_motor_mount);齿轮箱 ⌀25 穿过电机座 ⌀25.4 孔;输出轴轴线 A=(Y0,Z25)。**几何口径说明**:整台电机登记为 ⌀25.0 × 36 的包络圆柱(齿轮箱 ⌀25 与电机筒 ⌀24.4 的外包络),占 X -76.0..-40.0 —— 机尾伸出机架尾梁后方(原 A 级站位沿 A 轴只有 20.5 mm 空当,装不下真机)。见 docs/真机配件清单.md(型号/规格/来源 URL)。★P-G17 修订(实测后):机身整体后移到 X −76..−40 —— 齿轮箱(⌀25×12)在 X −52..−40、电机筒(⌀24.4×24)在 X −76..−52;前端面 X=−40 与小齿轮 gt_in_01 的平面共面(A/B 啮合共面),机身与 gt_mid_01(B 级齿轮面 X −40..−37)**相切零干涉**。代价:机身伸出机尾梁后方 31 mm。",
+   "qty": 1,
+   "density_kg_m3": 7850.0
+  },
+  {
+   "id": "bay_01",
+   "name": "电池仓托盘",
+   "role": "structure",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    -34.0,
+    -50.0,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 34.0,
+    "h": 58.0,
+    "r": 2.0
+   },
+   "holes": [
+    {
+     "type": "rect",
+     "u": 1.4,
+     "v": 1.15,
+     "w": 29.2,
+     "h": 50.7,
+     "role": "cell_slot",
+     "note": "★P-G17:仓腔按真电池 ⌀14.5×50.5 让位 —— 槽长 50.5→50.7(电池两端各 0.1 mm 装配间隙);槽宽仍 29.2(两节相接 29.0,单边让位 0.10)"
+    },
+    {
+     "type": "circle",
+     "u": 4.0,
+     "v": 54.5,
+     "d": 3.2,
+     "role": "dowel_clear"
+    },
+    {
+     "type": "circle",
+     "u": 17.0,
+     "v": 54.5,
+     "d": 3.2,
+     "role": "dowel_clear"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★胶接口 j_batt_bay_mount(仓↔平台,白名单胶 2/2;胶 + 2×⌀3 压条销 dowel_batt_01/02 同时把仓体压在平台顶面 Z=63 上)。★P-G11a-1:仓位由「两节独立槽 + 1.5 mm 中隔」改为**单槽 29.2×50.5**(u1.4,v1.25 ⇒ X −32.6..−3.4、Y −48.75..1.75),与电池组 footprint 29.0×50.5 对齐(单边让位 0.10)⇒ 电池与仓壁零干涉(GAP-B18-01 销账)。两节 5 号槽 ⌀14.5×50.5(parameters battery_dia/len)并排成 29.0 宽、沿 Y 布置;仓位 X −34..0、Y −50..5(footprint 全落平台实板区、避开四个齿轮让位窗,见 meta.known_deviation_notes)。★P-G11a-1:原两处 M2.5 螺钉孔(X=−8)落在**电池槽空腔里** —— 50.5 mm 电池组几乎占满 55 mm 长的仓,两端只剩 1.25/3.25 mm,⌀2.5 螺钉无立足材料(螺钉会戳进电池)⇒ 删除该两孔,改由既有的 2×⌀3 压条销(过仓体让位孔压入平台销孔)承担仓体固定,胶 + 双销可拆可重复装配。上缘两 ⌀3.2 让位孔=压条销通道 | ★P-G12-3:仓体沿 Y 加长 55→58 mm(尾端材料带 3.25→6.25 mm)⇒ 两个 ⌀3.2 压条销让位孔 v 53.5→54.5(孔两侧余量 1.15/1.90 mm),**不再越出件轮廓**(修前越界 0.138 mm);电池槽与电池本体不动。 | ★P-G17:仓槽沿 Y 放长到 50.7(真电池 ⌀14.5×50.5 两端各留 0.1 mm 装配间隙),槽宽 29.2 不变(两节相接 29.0)。"
+  },
+  {
+   "id": "bay_strap_01",
+   "name": "电池压条",
+   "role": "structure",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    -34.0,
+    -50.0,
+    77.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 34.0,
+    "h": 58.0,
+    "r": 2.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 4.0,
+     "v": 54.5,
+     "d": 3.0,
+     "role": "dowel"
+    },
+    {
+     "type": "circle",
+     "u": 17.0,
+     "v": 54.5,
+     "d": 3.0,
+     "role": "dowel"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "压条压住两节电池(电池**真顶面 Z=77.50**(⌀14.5 圆柱坐在平台顶面 Z=63 上),压条 Z 77.50..80.50);两 ⌀3.00 销孔配 dowel_batt_01/02(⌀3 H7 销,下端过仓体让位孔压入平台销孔 —— 销钉接口,非胶)。★P-G17:压条原在 Z 75..78,**低于**电池真顶面 77.5 ⇒ 与真圆柱电池相撞(平板登记时看不出来)⇒ 本轮按真实电池高度下移 2.50 mm。"
+  },
+  {
+   "id": "batt_01",
+   "name": "电池节 A(5 号碱性 ⌀14.5×50.5,真圆柱)",
+   "role": "payload",
+   "plane": "xz",
+   "thickness_mm": 50.5,
+   "origin": [
+    -25.25,
+    -48.75,
+    70.25
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 14.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G17 真件化:登记件(外购件,不入拼版/不进 DXF;material=steel 仅表示『只登记』类)。**真件 = 一节 5 号(AA)碱性电池 = ⌀14.5×50.5 的圆柱**(不是平板!)⇒ 几何按 plane=xz(法向 ∥Y)+ outline disc ⌀14.5 + thickness 50.5 登记:轴心 (X=-25.25, Z=70.25),占 X -32.50..-18.00 / Y -48.75..1.75 / Z 63.00..77.50。质量按厂家规格 24.0 g/节(parameters battery_mass_g_each);标称 1.5 V/节,2 节串联 = 3.0 V(parameters motor_V_supply)。型号:Energizer/GP 超霸 5 号碱性 LR6(Adafruit 产品 3521/3349)与 5 号碱性 AA —— 见 docs/真机配件清单.md。本轮把电池从『俯视平板』改成真圆柱 ⇒ 电池仓/压条/平台的高度关系第一次在模型里成立。"
+  },
+  {
+   "id": "batt_02",
+   "name": "电池节 B(5 号碱性 ⌀14.5×50.5,真圆柱)",
+   "role": "payload",
+   "plane": "xz",
+   "thickness_mm": 50.5,
+   "origin": [
+    -10.75,
+    -48.75,
+    70.25
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 14.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G17 真件化:登记件(外购件,不入拼版/不进 DXF;material=steel 仅表示『只登记』类)。**真件 = 一节 5 号(AA)碱性电池 = ⌀14.5×50.5 的圆柱**(不是平板!)⇒ 几何按 plane=xz(法向 ∥Y)+ outline disc ⌀14.5 + thickness 50.5 登记:轴心 (X=-10.75, Z=70.25),占 X -18.00..-3.50 / Y -48.75..1.75 / Z 63.00..77.50。质量按厂家规格 24.0 g/节(parameters battery_mass_g_each);标称 1.5 V/节,2 节串联 = 3.0 V(parameters motor_V_supply)。型号:Energizer/GP 超霸 5 号碱性 LR6(Adafruit 产品 3521/3349)与 5 号碱性 AA —— 见 docs/真机配件清单.md。本轮把电池从『俯视平板』改成真圆柱 ⇒ 电池仓/压条/平台的高度关系第一次在模型里成立。两节**串联**(节 A 负极 → 节 B 正极),并排躺在仓槽 29.2×50.5 里(两节相接,总宽 29.0,单边让位 0.10)。"
+  },
+  {
+   "id": "fuse_01",
+   "name": "保险丝",
+   "role": "payload",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    2.0,
+    -40.0,
+    66.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "rect",
+    "w": 10.0,
+    "h": 5.0,
+    "r": 0.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "登记件(外购件,不入拼版/不进 DXF):3 V 回路保护,置于平台顶面电池仓与齿轮系之间;骨架成员 fuse_01 兼作机身(总重/重心载体)。★P-G17:按真件登记 —— **5×10 mm 微型玻璃管保险丝**(⌀2×10 mm 玻璃管 + 两端帽,总长 10 mm),规格 1 A/250 V 或 2 A/125 V(随电机堵转电流选);质量约 0.5 g(现登记 1.18 g 是**外包络盒代理**,购入后按实物称重回填)。见 docs/真机配件清单.md。"
+  },
+  {
+   "id": "gt_in_01",
+   "name": "输入小齿轮",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -40.0,
+    0.0,
+    25.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 12,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "A 级 z12 m1.0(电机轴 A=(Y0,Z25),A/B 面 X=−40);轴孔 ⌀3.00 压配电机贯穿轴 shaft_prop_01(轴穿孔有意重叠);与 gt_mid_01 啮合中心距 24(齿圈包络有意重叠=齿轮啮合) | ★P-G17:小齿轮仍装在**真电机输出轴**上,但**平面回到 X=−40** —— A 级小齿轮必须与 B 级大齿轮 gt_mid_01 **共面**才能啮合(实测:改到 X=−34 会让两级齿轮错开 6 mm);真电机机身在 X ≤ −40(后侧)。"
+  },
+  {
+   "id": "gt_mid_01",
+   "name": "中间大齿轮",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -40.0,
+    0.0,
+    49.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 36,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "B 轴 (Y0,Z49)(parameters gear_z_b);顶圆 Z≤68 穿出平台让位窗 window_gear_mid(有意);与电机座 X 相错(座 −37..−34)不干涉"
+  },
+  {
+   "id": "gt_mid_pin_01",
+   "name": "中间同轴小齿轮",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -10.0,
+    0.0,
+    49.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 12,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "B/C 面 X=−10;与 gt_mid_01 同轴(B 轴,shaft_b_01 贯穿,轴穿孔有意重叠);与 gt_out_01 啮合中心距 24"
+  },
+  {
+   "id": "gt_out_01",
+   "name": "输出大齿轮",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -10.0,
+    23.7432,
+    52.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 36,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "C 轴 (Y23.7432,Z52.5)——由 |B−C|=|C−E|=24 数值解出;顶圆穿平台窗 window_gear_out 与左梁让位窗 rail_l/window_gt_out(有意);与 gt_mid_pin_01 啮合中心距 24"
+  },
+  {
+   "id": "gt_d_01",
+   "name": "D 级小齿轮(C 轴)",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    20.0,
+    23.7432,
+    52.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 12,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "C/E 面 X=+20;与 gt_out_01 同轴(C 轴 shaft_c_01,轴承=左梁双孔);越过左梁 rail_l/window_gt_d 让位窗(有意);与 gt_e_01 啮合中心距 24"
+  },
+  {
+   "id": "gt_e_01",
+   "name": "E 轴大齿轮(扑翼曲柄轴)",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    20.0,
+    0.0,
+    56.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 36,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "E 轴 (Y0,Z56)=扑翼曲柄轴(总减速 27 ⇒ 89 r/min ≈ 1.48 Hz);顶圆 Z≤75 穿平台窗 window_gear_e(有意);E 轴取 Y=0 保证左右扑翼对称;X 45..57 伸出端装曲柄 crank_l/r_01"
+  },
+  {
+   "id": "prop_01",
+   "name": "螺旋桨",
+   "role": "prop",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -33.5,
+    0.0,
+    25.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      3.5,
+      4.5
+     ],
+     [
+      3.5,
+      13
+     ],
+     [
+      2.4,
+      16
+     ],
+     [
+      1.2,
+      17.5
+     ],
+     [
+      0,
+      18
+     ],
+     [
+      -1.2,
+      17.5
+     ],
+     [
+      -2.4,
+      16
+     ],
+     [
+      -3.5,
+      13
+     ],
+     [
+      -3.5,
+      4.5
+     ],
+     [
+      -5.5,
+      2
+     ],
+     [
+      -5.5,
+      -2
+     ],
+     [
+      -3.5,
+      -4.5
+     ],
+     [
+      -3.5,
+      -13
+     ],
+     [
+      -2.4,
+      -16
+     ],
+     [
+      -1.2,
+      -17.5
+     ],
+     [
+      0,
+      -18
+     ],
+     [
+      1.2,
+      -17.5
+     ],
+     [
+      2.4,
+      -16
+     ],
+     [
+      3.5,
+      -13
+     ],
+     [
+      3.5,
+      -4.5
+     ],
+     [
+      5.5,
+      -2
+     ],
+     [
+      5.5,
+      2
+     ]
+    ]
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 2.7,
+     "role": "shaft_pinch"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "⌀36 两叶桨(parameters prop_dia_mm);盘面法向 X、桨轴 ∥X=电机贯穿轴 A;站位 X=−15(盘 X −16.5..−13.5);桨毂 ⌀12、桨轴夹孔 ⌀2.70(切完 ≈⌀2.95 ⇒ 夹紧 ⌀3 电机轴,j_prop_hub 夹紧接口,轴穿孔有意重叠);桨尖 Z 7..43(离地 7 mm) | ★P-G17:桨改站到真电机输出轴上(X −33.5..−30.5,轴伸 12 mm 内),原站位 X=−15 在真轴够不到的地方。"
+  },
+  {
+   "id": "wheel_l_01",
+   "name": "左轮",
+   "role": "wheel",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    15.0,
+    24.5,
+    22.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "disc",
+    "d": 44.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    },
+    {
+     "type": "circle",
+     "u": 13.0,
+     "v": 0.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 13.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": -13.0,
+     "v": 0.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": -13.0,
+     "d": 8.0,
+     "role": "lightening"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "⌀44 轮(parameters wheel_dia_mm=44、wheel_axle_z_mm=22 ⇒ 轮缘触地 Z=0;prompt 的 ⌀40/Z=20 与冠切距 18 不相容,见 meta.known_deviation_notes);轮心 (X15, Y26, Z22)、盘 Y 24.5..27.5;hub ⌀3.00 压配 axle_l_01(轴穿孔有意重叠);轮-地相切接触=有意重叠(j_wheel_ground_l)"
+  },
+  {
+   "id": "wheel_r_01",
+   "name": "右轮",
+   "role": "wheel",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    15.0,
+    -27.5,
+    22.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "disc",
+    "d": 44.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    },
+    {
+     "type": "circle",
+     "u": 13.0,
+     "v": 0.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 13.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": -13.0,
+     "v": 0.0,
+     "d": 8.0,
+     "role": "lightening"
+    },
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": -13.0,
+     "d": 8.0,
+     "role": "lightening"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "右轮,轮心 (X15, Y−26, Z22),镜像同板;轮距 52(wheel_track_y_mm=26)"
+  },
+  {
+   "id": "shaft_prop_01",
+   "name": "电机输出轴(steel ⌀3,真圆杆,伸出 12 mm)",
+   "role": "shaft",
+   "plane": "yz",
+   "thickness_mm": 12.0,
+   "origin": [
+    -40.0,
+    0.0,
+    25.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:真 **⌀3 圆杆**(plane=yz,法向 ∥X ⇒ 杆轴 ∥X)(不是 35×3 扁板代理),⌀3.0×12.0、轴线 A=(Y0,Z25)、占 X -34.0..-22.0(从真电机齿轮箱前端面伸出 12 mm);左端装 gt_in_01(⌀3 孔,X −40..−37),右端装 prop_01(桨毂夹孔 ⌀2.70 ⇒ 夹紧 ⌀3 轴,X −33.5..−30.5)。原设计『贯穿轴 X −40..−5(35 mm)』在真机上不存在(GA25 输出轴只从齿轮箱一端伸出)。"
+  },
+  {
+   "id": "shaft_b_01",
+   "name": "B 轴(steel ⌀3)",
+   "role": "shaft",
+   "plane": "yz",
+   "thickness_mm": 44.5,
+   "origin": [
+    -44.0,
+    0.0,
+    49.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:真 **⌀3 圆杆**(plane=yz,法向 ∥X ⇒ 杆轴 ∥X)(不是 扁板代理),⌀3.0×44.5、轴线 (Y0,Z49.0)、占 X -44.0..0.5;轴承=后梁 bore_axis_b(X −45..−42)+ 中隔墙 bore_axis_b(X −3..0);穿 gt_mid_01/gt_mid_pin_01 轮毂(轴穿孔有意重叠)。★P-G17:按真圆杆登记(杆件质量按圆柱算,不再按扁板代理)。"
+  },
+  {
+   "id": "shaft_c_01",
+   "name": "C 轴(steel ⌀3)",
+   "role": "shaft",
+   "plane": "yz",
+   "thickness_mm": 41.5,
+   "origin": [
+    -16.0,
+    23.7432,
+    52.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、轴线 (Y23.7432,Z52.5)、X −16..25.5;★P-G11a-3(销账 GAP-B18-02):原登记是 41.5×3 **扁板**(法向 ∥Y)⇒ 整根轴躺在左梁 Y 21..24 的腹板里、且左梁那两个 bore_axis_c_1/2 是 **Y 法向的 ⌀3 孔**(与 ∥X 的轴垂直 ⇒ 给不了轴承)—— 现改为**真 ⌀3 圆杆**(法向 ∥X,plane=yz,origin=[-16.0,23.7432,52.5],thickness=41.5,outline=disc d=3);左梁相应改为**让位槽**(role=c_shaft_clearance)让 ∥X 的轴穿过腹板;C 轴的径向定位改由两枚齿轮轮毂(gt_out_01 / gt_d_01 的 ⌀3 孔)承担。"
+  },
+  {
+   "id": "shaft_e_01",
+   "name": "E 轴(steel ⌀3,曲柄轴)",
+   "role": "shaft",
+   "plane": "yz",
+   "thickness_mm": 61.0,
+   "origin": [
+    -3.0,
+    0.0,
+    56.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:真 **⌀3 圆杆**(plane=yz,法向 ∥X ⇒ 杆轴 ∥X)(不是 扁板代理),⌀3.0×61.0、轴线 (Y0,Z56.0)、占 X -3.0..58.0;轴承=中隔墙 bore_axis_e + 前梁;穿 gt_e_01 / gt_bevel_drive_e_01 轮毂(轴穿孔有意重叠)。★P-G17:按真圆杆登记(杆件质量按圆柱算,不再按扁板代理)。"
+  },
+  {
+   "id": "axle_l_01",
+   "name": "左轮轴(steel ⌀3,∥Y)",
+   "role": "shaft",
+   "plane": "xz",
+   "thickness_mm": 58.0,
+   "origin": [
+    15.0,
+    -29.0,
+    22.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、∥Y、轴线 (X15,Z22)、Y −29..29(单根贯通轮轴);穿左右梁 bore_wheel_axle(Y 21..24)与左右轮 hub(轴穿孔有意重叠);中点装外购伞齿轮大齿轮 bevel_w_01(Y 5.66..10,⌀3 孔压配);★P-G7:原设计『两段背靠背 + ⌀2 横销』不可行 —— ⌀2 销孔穿 ⌀3 钢轴只剩 0.5 mm 孔壁,且机检 A05 实测孔越界 1.01 mm ⇒ 改为**单根贯通轴**(抗扭更好、零件更少;见 docs/决策备忘-PG7-换向方案.md);★P-G11a-1:原先按 3×58 **方板**登记(且板心 Z=20.5、X 向占 15..18)⇒ 与 ⌀3 孔不是同轴几何 ⇒ 真解 = 按**真圆杆**登记:plane=xz(法向 ∥Y)+ outline disc ⌀3 + thickness 58(杆长)⇒ 轴线 (X15,Z22) 落在 ⌀3 孔轴线上,实测交集体积 23.486 → 0.000"
+  },
+  {
+   "id": "crank_l_01",
+   "name": "左曲柄",
+   "role": "linkage",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    45.0,
+    -9.0,
+    47.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 18.0,
+    "h": 18.0,
+    "r": 3.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 9.0,
+     "v": 9.0,
+     "d": 3.0,
+     "role": "axle_e"
+    },
+    {
+     "type": "circle",
+     "u": 14.0,
+     "v": 9.0,
+     "d": 3.0,
+     "role": "crank_pin"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "曲柄中心=E 轴 (Y0,Z56)(meta.flap_linkage.crank_center);曲柄销半径 r=5(销孔 (14,9)→世界 (Y5,Z56),名义 θ=0 位姿);装在 E 轴 X 45..48(前梁外侧);与连杆 rod_l_01 共面销接(dowel_cl_01,有意重叠=曲柄与翼臂共面) | ★P-G17:外廓由 22×22 缩到 **18×18**(圆角 r=3 不变)并**重新对中到 E 轴**(origin Y −11→−9、Z 45→47,两个孔的局部坐标同步平移)⇒ **孔的全局位置(Y0/Z56 与 Y±5/Z56)、孔径 ⌀3、力臂 r=5、销位、摆角、传动角一个不动**(曲柄销孔边到板边 2.46 mm)⇒ 传动关系不变。★ 为什么缩:相位联算判据 D22 抓到曲柄方板在 **θ≈266.5° 扫到翼臂销座耳片**(修前 **4.1367 mm³**(X 切片口径)/4.1394 mm³(点采样口径),两口径一致 ⇒ 真碰撞);根因(★更正此前把耳片 ⌀3 孔说成肇事者的表述):肇事的是**耳片的外廓角**(局部 Y7/Z73 那只角)绕铰轴摆时**离 E 轴最近 12.3433 mm**,而 22×22 圆角板的**最远点离 E 轴 14.3137 mm**(差 1.97 mm ⇒ 转到对齐的相位就相撞);峰值相位上干涉区**离耳片孔壁还有 1.2675 mm** ⇒ **孔壁没参与** ⇒ 耳片与孔位一律不动。★ 结果:缩板后曲柄最远点离 E 轴 **11.4853 mm** ⇒ 该对件**最大干涉 0.000000 mm³**、**最小间隙 1.2411 mm**(θ=260.5°);曲柄质量 0.9386 g → **0.6132 g**/件(整机 −0.651 g)。"
+  },
+  {
+   "id": "crank_r_01",
+   "name": "右曲柄",
+   "role": "linkage",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    54.0,
+    -9.0,
+    47.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 18.0,
+    "h": 18.0,
+    "r": 3.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 9.0,
+     "v": 9.0,
+     "d": 3.0,
+     "role": "axle_e"
+    },
+    {
+     "type": "circle",
+     "u": 4.0,
+     "v": 9.0,
+     "d": 3.0,
+     "role": "crank_pin"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "右曲柄(X 54..57,与左曲柄 X 错开防连杆干涉),销孔镜像到 −Y ⇒ 相位差 180°(左右翼反相扑动);销孔 (4,9)→世界 (Y−5,Z56) | ★P-G17:外廓由 22×22 缩到 **18×18**(圆角 r=3 不变)并**重新对中到 E 轴**(origin Y −11→−9、Z 45→47,两个孔的局部坐标同步平移)⇒ **孔的全局位置(Y0/Z56 与 Y±5/Z56)、孔径 ⌀3、力臂 r=5、销位、摆角、传动角一个不动**(曲柄销孔边到板边 2.46 mm)⇒ 传动关系不变。★ 为什么缩:相位联算判据 D22 抓到曲柄方板在 **θ≈266.5° 扫到翼臂销座耳片**(修前 **4.1367 mm³**(X 切片口径)/4.1394 mm³(点采样口径),两口径一致 ⇒ 真碰撞);根因(★更正此前把耳片 ⌀3 孔说成肇事者的表述):肇事的是**耳片的外廓角**(局部 Y7/Z73 那只角)绕铰轴摆时**离 E 轴最近 12.3433 mm**,而 22×22 圆角板的**最远点离 E 轴 14.3137 mm**(差 1.97 mm ⇒ 转到对齐的相位就相撞);峰值相位上干涉区**离耳片孔壁还有 1.2675 mm** ⇒ **孔壁没参与** ⇒ 耳片与孔位一律不动。★ 结果:缩板后曲柄最远点离 E 轴 **11.4853 mm** ⇒ 该对件**最大干涉 0.000000 mm³**、**最小间隙 1.2411 mm**(θ=260.5°);曲柄质量 0.9386 g → **0.6132 g**/件(整机 −0.651 g)。"
+  },
+  {
+   "id": "rod_l_01",
+   "name": "左连杆",
+   "role": "linkage",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    49.5,
+    2.0,
+    53.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 12.0,
+    "h": 25.0,
+    "r": 2.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 2.5,
+     "d": 3.0,
+     "role": "crank_pin"
+    },
+    {
+     "type": "circle",
+     "u": 8.043,
+     "v": 22.885,
+     "d": 3.0,
+     "role": "wing_arm_pin"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "连杆 L=21:两销孔心距=|(5,56)−(10.043,76.385)|=21.000 ✓(θ=0 求解位姿:曲柄销 (Y5,Z56)、翼臂销 (Y10.043,Z76.385),由 /tmp 求解脚本圆-圆求交);X 49.5..52.5,与曲柄/翼臂共面销接(有意重叠);与右连杆 Y 错开(rod_r Y −14..−2)互不干涉;静态注册位姿=θ=0,装配中由四杆运动学驱动(meta.flap_linkage)"
+  },
+  {
+   "id": "rod_r_01",
+   "name": "右连杆",
+   "role": "linkage",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    49.5,
+    -14.0,
+    53.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 12.0,
+    "h": 25.0,
+    "r": 2.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 9.0,
+     "v": 2.5,
+     "d": 3.0,
+     "role": "crank_pin"
+    },
+    {
+     "type": "circle",
+     "u": 3.957,
+     "v": 22.885,
+     "d": 3.0,
+     "role": "wing_arm_pin"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "右连杆(镜像):销世界位 (Y−5,Z56)/(Y−10.043,Z76.385),孔距 21.000=L ✓;与左连杆同 X 但 Y 错开(2..14 vs −14..−2)无干涉"
+  },
+  {
+   "id": "wing_l_01",
+   "name": "左翼面半",
+   "role": "wing",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    31.0,
+    40.0,
+    76.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0,
+      4.2
+     ],
+     [
+      4.5,
+      4.2
+     ],
+     [
+      4.5,
+      4.0
+     ],
+     [
+      7.5,
+      4.0
+     ],
+     [
+      7.5,
+      4.2
+     ],
+     [
+      10.5,
+      4.2
+     ],
+     [
+      10.5,
+      1.9
+     ],
+     [
+      40,
+      1.9
+     ],
+     [
+      40,
+      45
+     ],
+     [
+      0,
+      45
+     ]
+    ]
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:原翼为整块 L/T 形板(翼根臂与翼面同体),铰链轴(∥X,Y40,Z78)落在板中面 ⇒ 销杆穿过板体必然穿模。现拆为**翼面半**(本件)与**翼根臂 wing_boom**(Y ≤ 38.3),中间让出 3.6 mm 铰链带,两半经两耳片 + 贯通肋成一体。|★P-G15:四片铰链耳片加宽(w 4.7→6.0)⇒ 耳片外端面从 Y41.7 退到 Y43.0 ⇒ **翼根缘必须相应让位**:X31..41.5 段的翼根缘从 Y41.9 退到 **Y43.2**(比耳片外面再让 0.2 mm 摆动间隙,与改前的 41.9/41.7 同口径);X35.5..38.5 的翼面耳片让位槽仍在 **Y43.0** ⇒ 与 wing_l_lug_s_01 外端面齐平 ⇒ 胶接面(3.0×2.1 mm)不变。翼根缘共退 1.3 mm×10.5 mm(翼面面积 1720.70→1710.95 mm²,−9.75 mm²,−0.57%);翼面根梁线的起点从 X41.5 前移到 X31。**翼根刚度下降是本轮的已知代价**(见报告遗留风险)。|★P-G16 摆动干涉修法:翼面根缘外移 1.0 mm(局部 v 3.2/3.0→4.2/4.0;全局 Y43.2→44.2、胶接段 Y43.0→44.0)。理由(机检查理由册):塔柱耳片的**顶外角**(Y43/Z80.4)在摆动末端(β=+23.662°)落到翼面根缘的扫掠区内(对根缘的投影 3.712 mm > 根缘半径 3.2 mm)⇒ 实测摆动干涉 0.440 mm³(翼面×塔柱耳片 A)、0.880 mm³(翼面×塔柱耳片 B)⇒ 根缘半径 3.2→4.2 mm 后投影余量 0.488 mm。翼耳片段的胶接面随翼耳片外端面(Y43→44)同步外移,贴合关系不变;其余段仍留 0.2 mm 摆动间隙。翼面面积 1710.95→1700.45 mm²(−0.61%);**铰链轴/孔径/四杆运动学未动**。"
+  },
+  {
+   "id": "wing_l_boom_01",
+   "name": "左翼根臂",
+   "role": "wing",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    31.0,
+    40.0,
+    76.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      1.5,
+      -26.5
+     ],
+     [
+      5.0,
+      -26.5
+     ],
+     [
+      5.0,
+      -33.0
+     ],
+     [
+      15.4,
+      -33.0
+     ],
+     [
+      15.4,
+      -20.5
+     ],
+     [
+      21.7,
+      -20.5
+     ],
+     [
+      21.7,
+      -33.0
+     ],
+     [
+      25,
+      -33.0
+     ],
+     [
+      25,
+      -1.7
+     ],
+     [
+      10.5,
+      -1.7
+     ],
+     [
+      10.5,
+      -4.5
+     ],
+     [
+      7.5,
+      -4.5
+     ],
+     [
+      7.5,
+      -3.0
+     ],
+     [
+      1.5,
+      -3.0
+     ]
+    ]
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:承载翼臂销(⌀3 孔 @ 全局 (X51,Y10))与铰链耳片; | ★P-G12-4:翼臂销座改由**独立耳片**(法向 ∥X)承担 ⇒ 翼臂板上那个 ∌�3 孔(整个圆落在尾部缺口的空腔里、周围没有材料)删除;尾部口袋由 u18.3..21.7×v−33..−28.4 扩成 **u15.3..21.7×v−33..−26.5**(全局 X46.3..52.7 × Y7..13)⇒ 同时给耳片与连杆上端让位。翼臂板是 XY 板(孔轴 ∥Z),连杆是 YZ 板(孔轴 ∥X)⇒ 两件孔轴垂直,销副不成立。 |★P-G12-4b:口袋再加深 0.5 mm(Y 7..13.5)⇒ 连杆 ⌀10 圆头(Z76.5..78.5 段 Y 到 13.111)全程让开 | ★P-G12-4c:尾端整体退到 **Y=15.5**(轮廓简化为 23.5×22.8 的规整矩形+ 顶部让铰链耳片的台阶)⇒ 连杆上端的 **⌀10 圆头**(绕销心)在摆动全周期内都有自由空间(原来只能把翼臂尾挖成两根细条,结构上不成立);销座由独立的 ∥X 耳片 wing_*_boom_lug_01 承担(挂在尾端下方)。 | ★P-G12-4d:尾部改回**带口袋的叉**:口袋 u15.4..21.7 × v−33..−26.5(全局 X46.4..52.7 × Y7..13.5)—— 左边是叉指(抵住耳片舌),右边给连杆上端摆动让位;★P-G12-4c 曾把尾部整体退到 Y=15.5,结果**销座耳片无处依托**(挂空)⇒ 本单元改回口袋式。 | ★P-G12-4e:尾部口袋按**连杆大圆头的扫掠包络**定尺寸(scratch/pg12_sweep.py:四杆扫 2880 步 ⇒ 圆头 Y 4.0..18.5)⇒ 口袋 u15.4..21.7 × v−33..−20.5(全局 X46.4..52.7 × Y7..19.5,含 1 mm 让位);口袋底(Y=19.5)给销座耳片当**搭肩**,右侧给连杆上端摆动让位(单边 0.2 mm)。|★P-G16 摆动干涉修法:两处让位。① **根缘让位段**(X38.5..41.5,=塔柱耳片 B 的 X 段)从 Y37 退到 Y35.5:根缘绕铰轴摆动时向外摆 ~0.85 mm(弦的中垂),原来与塔柱耳片 B 的**内侧带**(Y37..38.5)**齐平** ⇒ 摆到头蹭耳片(实测 1.867 mm³)⇒ 退 1.5 mm 后摆动全程余量 0.52 mm;翼耳片段(X32.5..38.5)的根缘仍在 Y37,与翼耳片内侧的贴合关系不变。② **叉指根部**(X32.5..36,=摆角齿轮 gt_bevel_drive_e_01 的 X 段)底边从 Y7 退到 Y13.5:齿轮的**齿顶圆包络**(⌀36 @Y0/Z56)是静止的(齿轮在转、包络不动)⇒ 翼根臂叉指摆下来会穿过它(实测 34.8 mm³)⇒ 退 6.5 mm 后对齿顶圆的投影余量 1.15 mm。**翼臂销座耳片 wing_*_boom_lug_01 与连杆的对位未动**。"
+  },
+  {
+   "id": "wing_l_lug_b_01",
+   "name": "翼根臂铰链耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    32.5,
+    37.0,
+    75.6
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 7.0,
+    "h": 4.8,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 2.4,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G15:E25 实测本件「孔到外廓最小连颈」= **0.1953 mm**(⌀3.0 孔心 @ 全局 Y40/Z78=铰轴,到外廓 Y41.7 只剩 0.2 mm 名义壁;实测值还比名义少 0.0047 是轮廓圆角处顶点被丢导致的弦差)⇒ **小于割缝 0.20 mm** ⇒ 激光一割,孔周材料被两侧割缝吃光、孔与外边连通 ⇒ **这片耳片现实世界做不出来**。修法:**只加宽不挪孔** —— 外廓 w 4.7→**6.0 mm**(件占 Y37..43),⌀3.0 孔与铰轴(全局 Y40,Z78)原地不动 ⇒ 孔壁 ±Y 变 1.4953/1.4953 mm(同族好样板 wing_l_lug_s_01 的 w=6.0 口径),±Z 仍 0.8953 mm(与好样板同,见遗留)。**铰链轴/铰销/孔径一律未动** ⇒ 四杆运动学(摆角 [−3.77°,+23.66°]、最小传动角 104.3°)不变;外端多出的 1.3 mm 由**翼根缘退到 Y43.2**让位(见 wing_l_01 的 notes),摆动间隙照旧(0.2 mm 名义)。|★P-G16 摆动干涉修法:外廓 Y 宽 6.0→7.0 mm(件占 Y37→44)。理由:翼耳片段的外端面必须跟着翼面根缘(Y44.2)外移,否则翼面根缘与耳片脱开 1.2 mm ⇒ 胶接面失效;**孔(⌀3.0 @铰轴 Y40/Z78)与铰轴原地不动** ⇒ 孔壁 ±Y 由 1.5/1.5 变 1.5/2.5 mm(≥2×割缝);摆动干涉修好后本件不再蹭塔柱杆。面积 21.43→26.32 mm²(+2.9 g/件,翼侧共 4 件)。"
+  },
+  {
+   "id": "wing_l_lug_s_01",
+   "name": "翼面铰链耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    35.5,
+    37.0,
+    75.6
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 7.0,
+    "h": 4.8,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 2.4,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:翼面耳片,⌀3.2 孔 @ (Y40,Z78);其 Y 向余量伸入翼面前缘的让位槽(X 35.5..38.5)⇒ 与翼面为插榫式连接。|★P-G16 摆动干涉修法:外廓 Y 宽 6.0→7.0 mm(件占 Y37→44)。理由:翼耳片段的外端面必须跟着翼面根缘(Y44.2)外移,否则翼面根缘与耳片脱开 1.2 mm ⇒ 胶接面失效;**孔(⌀3.0 @铰轴 Y40/Z78)与铰轴原地不动** ⇒ 孔壁 ±Y 由 1.5/1.5 变 1.5/2.5 mm(≥2×割缝);摆动干涉修好后本件不再蹭塔柱杆。面积 21.43→26.32 mm²(+2.9 g/件,翼侧共 4 件)。"
+  },
+  {
+   "id": "wing_r_01",
+   "name": "右翼面半",
+   "role": "wing",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    31.0,
+    -40.0,
+    76.5
+   ],
+   "sign": [
+    1,
+    -1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0,
+      4.2
+     ],
+     [
+      4.5,
+      4.2
+     ],
+     [
+      4.5,
+      4.0
+     ],
+     [
+      7.5,
+      4.0
+     ],
+     [
+      7.5,
+      4.2
+     ],
+     [
+      10.5,
+      4.2
+     ],
+     [
+      10.5,
+      1.9
+     ],
+     [
+      40,
+      1.9
+     ],
+     [
+      40,
+      45
+     ],
+     [
+      0,
+      45
+     ]
+    ]
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:原翼为整块 L/T 形板(翼根臂与翼面同体),铰链轴(∥X,Y−40,Z78)落在板中面 ⇒ 销杆穿过板体必然穿模。现拆为**翼面半**(本件)与**翼根臂 wing_boom**(Y ≥ −38.3),中间让出 3.6 mm 铰链带,两半经两耳片 + 贯通肋成一体。|★P-G15:四片铰链耳片加宽(w 4.7→6.0)⇒ 耳片外端面从 Y−41.7 退到 Y−43.0 ⇒ **翼根缘必须相应让位**:X31..41.5 段的翼根缘从 Y−41.9 退到 **Y−43.2**(比耳片外面再让 0.2 mm 摆动间隙,与改前的 41.9/41.7 同口径);X35.5..38.5 的翼面耳片让位槽仍在 **Y−43.0** ⇒ 与 wing_r_lug_s_01 外端面齐平 ⇒ 胶接面(3.0×2.1 mm)不变。翼根缘共退 1.3 mm×10.5 mm(翼面面积 1720.70→1710.95 mm²,−9.75 mm²,−0.57%);翼面根梁线的起点从 X41.5 前移到 X31。**翼根刚度下降是本轮的已知代价**(见报告遗留风险)。|★P-G16 摆动干涉修法:翼面根缘外移 1.0 mm(局部 v 3.2/3.0→4.2/4.0;全局 Y43.2→44.2、胶接段 Y43.0→44.0)。理由(机检查理由册):塔柱耳片的**顶外角**(Y43/Z80.4)在摆动末端(β=+23.662°)落到翼面根缘的扫掠区内(对根缘的投影 3.712 mm > 根缘半径 3.2 mm)⇒ 实测摆动干涉 0.440 mm³(翼面×塔柱耳片 A)、0.880 mm³(翼面×塔柱耳片 B)⇒ 根缘半径 3.2→4.2 mm 后投影余量 0.488 mm。翼耳片段的胶接面随翼耳片外端面(Y43→44)同步外移,贴合关系不变;其余段仍留 0.2 mm 摆动间隙。翼面面积 1710.95→1700.45 mm²(−0.61%);**铰链轴/孔径/四杆运动学未动**。"
+  },
+  {
+   "id": "wing_r_boom_01",
+   "name": "右翼根臂",
+   "role": "wing",
+   "plane": "xy",
+   "thickness_mm": 3.0,
+   "origin": [
+    31.0,
+    -40.0,
+    76.5
+   ],
+   "sign": [
+    1,
+    -1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      1.5,
+      -26.5
+     ],
+     [
+      5.0,
+      -26.5
+     ],
+     [
+      5.0,
+      -33.0
+     ],
+     [
+      15.4,
+      -33.0
+     ],
+     [
+      15.4,
+      -20.5
+     ],
+     [
+      21.7,
+      -20.5
+     ],
+     [
+      21.7,
+      -33.0
+     ],
+     [
+      25,
+      -33.0
+     ],
+     [
+      25,
+      -1.7
+     ],
+     [
+      10.5,
+      -1.7
+     ],
+     [
+      10.5,
+      -4.5
+     ],
+     [
+      7.5,
+      -4.5
+     ],
+     [
+      7.5,
+      -3.0
+     ],
+     [
+      1.5,
+      -3.0
+     ]
+    ]
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:承载翼臂销(⌀3 孔 @ 全局 (X51,Y10))与铰链耳片; | ★P-G12-4:翼臂销座改由**独立耳片**(法向 ∥X)承担 ⇒ 翼臂板上那个 ∌�3 孔(整个圆落在尾部缺口的空腔里、周围没有材料)删除;尾部口袋由 u18.3..21.7×v−33..−28.4 扩成 **u15.3..21.7×v−33..−26.5**(全局 X46.3..52.7 × Y7..13)⇒ 同时给耳片与连杆上端让位。翼臂板是 XY 板(孔轴 ∥Z),连杆是 YZ 板(孔轴 ∥X)⇒ 两件孔轴垂直,销副不成立。 |★P-G12-4b:口袋再加深 0.5 mm(Y 7..13.5)⇒ 连杆 ⌀10 圆头(Z76.5..78.5 段 Y 到 13.111)全程让开 | ★P-G12-4c:尾端整体退到 **Y=15.5**(轮廓简化为 23.5×22.8 的规整矩形+ 顶部让铰链耳片的台阶)⇒ 连杆上端的 **⌀10 圆头**(绕销心)在摆动全周期内都有自由空间(原来只能把翼臂尾挖成两根细条,结构上不成立);销座由独立的 ∥X 耳片 wing_*_boom_lug_01 承担(挂在尾端下方)。 | ★P-G12-4d:尾部改回**带口袋的叉**:口袋 u15.4..21.7 × v−33..−26.5(全局 X46.4..52.7 × Y7..13.5)—— 左边是叉指(抵住耳片舌),右边给连杆上端摆动让位;★P-G12-4c 曾把尾部整体退到 Y=15.5,结果**销座耳片无处依托**(挂空)⇒ 本单元改回口袋式。 | ★P-G12-4e:尾部口袋按**连杆大圆头的扫掠包络**定尺寸(scratch/pg12_sweep.py:四杆扫 2880 步 ⇒ 圆头 Y 4.0..18.5)⇒ 口袋 u15.4..21.7 × v−33..−20.5(全局 X46.4..52.7 × Y7..19.5,含 1 mm 让位);口袋底(Y=19.5)给销座耳片当**搭肩**,右侧给连杆上端摆动让位(单边 0.2 mm)。|★P-G16 摆动干涉修法:两处让位。① **根缘让位段**(X38.5..41.5,=塔柱耳片 B 的 X 段)从 Y37 退到 Y35.5:根缘绕铰轴摆动时向外摆 ~0.85 mm(弦的中垂),原来与塔柱耳片 B 的**内侧带**(Y37..38.5)**齐平** ⇒ 摆到头蹭耳片(实测 1.867 mm³)⇒ 退 1.5 mm 后摆动全程余量 0.52 mm;翼耳片段(X32.5..38.5)的根缘仍在 Y37,与翼耳片内侧的贴合关系不变。② **叉指根部**(X32.5..36,=摆角齿轮 gt_bevel_drive_e_01 的 X 段)底边从 Y7 退到 Y13.5:齿轮的**齿顶圆包络**(⌀36 @Y0/Z56)是静止的(齿轮在转、包络不动)⇒ 翼根臂叉指摆下来会穿过它(实测 34.8 mm³)⇒ 退 6.5 mm 后对齿顶圆的投影余量 1.15 mm。**翼臂销座耳片 wing_*_boom_lug_01 与连杆的对位未动**。"
+  },
+  {
+   "id": "wing_r_lug_b_01",
+   "name": "翼根臂铰链耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    32.5,
+    -44.0,
+    75.6
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 7.0,
+    "h": 4.8,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 4.0,
+     "v": 2.4,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G15:E25 实测本件「孔到外廓最小连颈」= **0.1953 mm**(⌀3.0 孔心 @ 全局 Y−40/Z78=铰轴,到外廓 Y−41.7 只剩 0.2 mm 名义壁)⇒ **小于割缝 0.20 mm** ⇒ 激光一割孔就与外边连通 ⇒ **这片耳片现实世界做不出来**。修法:**只加宽不挪孔** —— 外廓 w 4.7→**6.0 mm** 且 origin Y −41.7→−43.0、孔局部 u 1.7→3.0 ⇒ 件占 Y −43..−37、**孔心仍在全局 Y−40=铰轴**(与左侧镜像)⇒ 孔壁 ±Y 1.4953/1.4953 mm(同族好样板 wing_r_lug_s_01 的 w=6.0 口径),±Z 仍 0.8953 mm。**铰链轴/铰销/孔径一律未动** ⇒ 四杆运动学不变;外端多出的 1.3 mm 由**翼根缘退到 Y−43.2**让位(见 wing_r_01 的 notes)。|★P-G16 摆动干涉修法:外廓 Y 宽 6.0→7.0 mm(件占 Y37→44)。理由:翼耳片段的外端面必须跟着翼面根缘(Y44.2)外移,否则翼面根缘与耳片脱开 1.2 mm ⇒ 胶接面失效;**孔(⌀3.0 @铰轴 Y40/Z78)与铰轴原地不动** ⇒ 孔壁 ±Y 由 1.5/1.5 变 1.5/2.5 mm(≥2×割缝);摆动干涉修好后本件不再蹭塔柱杆。面积 21.43→26.32 mm²(+2.9 g/件,翼侧共 4 件)。"
+  },
+  {
+   "id": "wing_r_lug_s_01",
+   "name": "翼面铰链耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    35.5,
+    -44.0,
+    75.6
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 7.0,
+    "h": 4.8,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 4.0,
+     "v": 2.4,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:翼面耳片,⌀3.2 孔 @ (Y40,Z78);其 Y 向余量伸入翼面前缘的让位槽(X 35.5..38.5)⇒ 与翼面为插榫式连接。|★P-G16 摆动干涉修法:外廓 Y 宽 6.0→7.0 mm(件占 Y37→44)。理由:翼耳片段的外端面必须跟着翼面根缘(Y44.2)外移,否则翼面根缘与耳片脱开 1.2 mm ⇒ 胶接面失效;**孔(⌀3.0 @铰轴 Y40/Z78)与铰轴原地不动** ⇒ 孔壁 ±Y 由 1.5/1.5 变 1.5/2.5 mm(≥2×割缝);摆动干涉修好后本件不再蹭塔柱杆。面积 21.43→26.32 mm²(+2.9 g/件,翼侧共 4 件)。"
+  },
+  {
+   "id": "pylon_l_a_01",
+   "name": "左翼铰塔柱 A",
+   "role": "structure",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    27.0,
+    38.5,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "tabbed_rect",
+    "w": 8.0,
+    "h": 11.0,
+    "r": 1.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [
+    {
+     "edge": "v0",
+     "at": 4.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck"
+    }
+   ],
+   "notes": "翼根铰塔柱(站平台顶 Z=63、Y 38.5..41.5、X 27..35):顶缘半圆缺口(r=1.5,喉部坐 ⌀3 铰销 dowel_l_01,缺口与孔同受割缝放大 ⇒ 配合口径一致);底榫入平台盲槽(X=31,画大 δ/画小 0.30 已含);铰销轴线 (Y40,Z78) 与 meta.flap_linkage.hinge 一致。★P-G11a-2:顶缘由 Z78 降到 Z75.6(高度 15→12.6),原 r=1.5 半圆铰链座删除 —— 铰链改由**耳片**(YZ 平面)承担,原座是 ∥Y 向缺口,与 ∥X 铰链轴不同轴 ⇒ 拓扑不成立。|★P-G16 摆动干涉修法:外廓 h 12.6→11.0 mm(顶面 Z75.6→74.0)。理由:翼耳片(绕铰轴摆动的件)下缘在摆动时**下沉 ~1.0 mm**(弦的中垂:下缘中点比名义位置低 |dy|·sinβ−|dz|(1−cosβ)),原来与杆顶面**齐平**(Z75.6)⇒ 摆动末端蹭杆顶(实测 1.857 mm³)⇒ 杆顶面下移 1.6 mm 后摆动全程余量 0.72 mm。**底榫与平台卯槽的对位不变**(底面仍 Z63、榫头位置不变)。质量略减(面积 100.8→88.0 mm²)。"
+  },
+  {
+   "id": "pylon_l_b_01",
+   "name": "左翼铰塔柱 B",
+   "role": "structure",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    36.0,
+    38.5,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "tabbed_rect",
+    "w": 8.0,
+    "h": 11.0,
+    "r": 1.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [
+    {
+     "edge": "v0",
+     "at": 4.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck"
+    }
+   ],
+   "notes": "第二塔柱(X 36..44、缺口 X=40)⇒ 铰销双支承;X≤44 避开翼臂扫掠带(X 46..56)。★P-G11a-2:顶缘由 Z78 降到 Z75.6(高度 15→12.6),原 r=1.5 半圆铰链座删除 —— 铰链改由**耳片**(YZ 平面)承担,原座是 ∥Y 向缺口,与 ∥X 铰链轴不同轴 ⇒ 拓扑不成立。|★P-G16 摆动干涉修法:外廓 h 12.6→11.0 mm(顶面 Z75.6→74.0)。理由:翼耳片(绕铰轴摆动的件)下缘在摆动时**下沉 ~1.0 mm**(弦的中垂:下缘中点比名义位置低 |dy|·sinβ−|dz|(1−cosβ)),原来与杆顶面**齐平**(Z75.6)⇒ 摆动末端蹭杆顶(实测 1.857 mm³)⇒ 杆顶面下移 1.6 mm 后摆动全程余量 0.72 mm。**底榫与平台卯槽的对位不变**(底面仍 Z63、榫头位置不变)。质量略减(面积 100.8→88.0 mm²)。"
+  },
+  {
+   "id": "pylon_r_a_01",
+   "name": "右翼铰塔柱 A",
+   "role": "structure",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    27.0,
+    -41.5,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "tabbed_rect",
+    "w": 8.0,
+    "h": 11.0,
+    "r": 1.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [
+    {
+     "edge": "v0",
+     "at": 4.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck"
+    }
+   ],
+   "notes": "右翼塔柱 A(Y −41.5..−38.5),铰销 dowel_r_01 轴线 (Y−40,Z78)。★P-G11a-2:顶缘由 Z78 降到 Z75.6(高度 15→12.6),原 r=1.5 半圆铰链座删除 —— 铰链改由**耳片**(YZ 平面)承担,原座是 ∥Y 向缺口,与 ∥X 铰链轴不同轴 ⇒ 拓扑不成立。|★P-G16 摆动干涉修法:外廓 h 12.6→11.0 mm(顶面 Z75.6→74.0)。理由:翼耳片(绕铰轴摆动的件)下缘在摆动时**下沉 ~1.0 mm**(弦的中垂:下缘中点比名义位置低 |dy|·sinβ−|dz|(1−cosβ)),原来与杆顶面**齐平**(Z75.6)⇒ 摆动末端蹭杆顶(实测 1.857 mm³)⇒ 杆顶面下移 1.6 mm 后摆动全程余量 0.72 mm。**底榫与平台卯槽的对位不变**(底面仍 Z63、榫头位置不变)。质量略减(面积 100.8→88.0 mm²)。"
+  },
+  {
+   "id": "pylon_r_b_01",
+   "name": "右翼铰塔柱 B",
+   "role": "structure",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    36.0,
+    -41.5,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "tabbed_rect",
+    "w": 8.0,
+    "h": 11.0,
+    "r": 1.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [
+    {
+     "edge": "v0",
+     "at": 4.0,
+     "tw": 6.2,
+     "out": 2.9,
+     "role": "tenon_deck"
+    }
+   ],
+   "notes": "右翼塔柱 B(X 36..44)。★P-G11a-2:顶缘由 Z78 降到 Z75.6(高度 15→12.6),原 r=1.5 半圆铰链座删除 —— 铰链改由**耳片**(YZ 平面)承担,原座是 ∥Y 向缺口,与 ∥X 铰链轴不同轴 ⇒ 拓扑不成立。|★P-G16 摆动干涉修法:外廓 h 12.6→11.0 mm(顶面 Z75.6→74.0)。理由:翼耳片(绕铰轴摆动的件)下缘在摆动时**下沉 ~1.0 mm**(弦的中垂:下缘中点比名义位置低 |dy|·sinβ−|dz|(1−cosβ)),原来与杆顶面**齐平**(Z75.6)⇒ 摆动末端蹭杆顶(实测 1.857 mm³)⇒ 杆顶面下移 1.6 mm 后摆动全程余量 0.72 mm。**底榫与平台卯槽的对位不变**(底面仍 Z63、榫头位置不变)。质量略减(面积 100.8→88.0 mm²)。"
+  },
+  {
+   "id": "dowel_l_01",
+   "name": "翼根铰销(steel ⌀3,∥X)",
+   "role": "pin",
+   "plane": "yz",
+   "thickness_mm": 12.0,
+   "origin": [
+    29.5,
+    40.0,
+    78.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:原先登记为 23×3×3 **扁板**(沿 X),与铰链轴(∥X)不符 ⇒ 现按 3×3 方断面杆沿 X 登记,穿 4 个 ⌀3.2 孔;翼的两耳片被两塔柱耳片轴向夹死 ⇒ 翼只能绕销轴转动。"
+  },
+  {
+   "id": "pylon_l_a_lug_01",
+   "name": "翼铰塔柱A 耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    29.5,
+    37.0,
+    74.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 6.0,
+    "h": 6.4,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 4.0,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G15:E25 实测本件「孔到外廓最小连颈」= **0.1953 mm**(⌀3.0 孔心 @ 全局 Y40/Z78=铰轴,到外廓 Y41.7 只剩 0.2 mm 名义壁;实测值还比名义少 0.0047 是轮廓圆角处顶点被丢导致的弦差)⇒ **小于割缝 0.20 mm** ⇒ 激光一割,孔周材料被两侧割缝吃光、孔与外边连通 ⇒ **这片耳片现实世界做不出来**。修法:**只加宽不挪孔** —— 外廓 w 4.7→**6.0 mm**(件占 Y37..43),⌀3.0 孔与铰轴(全局 Y40,Z78)原地不动 ⇒ 孔壁 ±Y 变 1.4953/1.4953 mm(同族好样板 wing_l_lug_s_01 的 w=6.0 口径),±Z 仍 0.8953 mm(与好样板同,见遗留)。**铰链轴/铰销/孔径一律未动** ⇒ 四杆运动学(摆角 [−3.77°,+23.66°]、最小传动角 104.3°)不变;外端多出的 1.3 mm 由**翼根缘退到 Y43.2**让位(见 wing_l_01 的 notes),摆动间隙照旧(0.2 mm 名义)。|★P-G16 摆动干涉修法:原点 Z 75.6→74.0、外廓 h 4.8→6.4、铰链孔的局部 v 2.4→4.0 ⇒ **孔心仍在铰轴 Z78**(轴不许动)。理由:① 塔柱杆顶面随之下移到 Z74.0(见杆的 notes),耳片仍坐在杆顶面上(接触面 Y38.5..41.5 不变);② 摆动时**翼耳片下缘**绕铰轴下沉 ~1.0 mm(弦的中垂),原来与杆顶面齐平 ⇒ 摆到头蹭杆(实测 1.857 mm³)⇒ 杆顶面下移后摆动全程余量 0.72 mm。外廓顶面仍在 Z80.4 ⇒ 顶外角(Y43/Z80.4)与翼面根缘的投影余量 0.488 mm。面积 21.43→26.80 mm²。"
+  },
+  {
+   "id": "pylon_l_b_lug_01",
+   "name": "翼铰塔柱B 耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    38.5,
+    37.0,
+    74.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 6.0,
+    "h": 6.4,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 4.0,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G15:E25 实测本件「孔到外廓最小连颈」= **0.1953 mm**(⌀3.0 孔心 @ 全局 Y40/Z78=铰轴,到外廓 Y41.7 只剩 0.2 mm 名义壁;实测值还比名义少 0.0047 是轮廓圆角处顶点被丢导致的弦差)⇒ **小于割缝 0.20 mm** ⇒ 激光一割,孔周材料被两侧割缝吃光、孔与外边连通 ⇒ **这片耳片现实世界做不出来**。修法:**只加宽不挪孔** —— 外廓 w 4.7→**6.0 mm**(件占 Y37..43),⌀3.0 孔与铰轴(全局 Y40,Z78)原地不动 ⇒ 孔壁 ±Y 变 1.4953/1.4953 mm(同族好样板 wing_l_lug_s_01 的 w=6.0 口径),±Z 仍 0.8953 mm(与好样板同,见遗留)。**铰链轴/铰销/孔径一律未动** ⇒ 四杆运动学(摆角 [−3.77°,+23.66°]、最小传动角 104.3°)不变;外端多出的 1.3 mm 由**翼根缘退到 Y43.2**让位(见 wing_l_01 的 notes),摆动间隙照旧(0.2 mm 名义)。|★P-G16 摆动干涉修法:原点 Z 75.6→74.0、外廓 h 4.8→6.4、铰链孔的局部 v 2.4→4.0 ⇒ **孔心仍在铰轴 Z78**(轴不许动)。理由:① 塔柱杆顶面随之下移到 Z74.0(见杆的 notes),耳片仍坐在杆顶面上(接触面 Y38.5..41.5 不变);② 摆动时**翼耳片下缘**绕铰轴下沉 ~1.0 mm(弦的中垂),原来与杆顶面齐平 ⇒ 摆到头蹭杆(实测 1.857 mm³)⇒ 杆顶面下移后摆动全程余量 0.72 mm。外廓顶面仍在 Z80.4 ⇒ 顶外角(Y43/Z80.4)与翼面根缘的投影余量 0.488 mm。面积 21.43→26.80 mm²。"
+  },
+  {
+   "id": "dowel_r_01",
+   "name": "翼根铰销(steel ⌀3,∥X)",
+   "role": "pin",
+   "plane": "yz",
+   "thickness_mm": 12.0,
+   "origin": [
+    29.5,
+    -40.0,
+    78.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G11a-2:原先登记为 23×3×3 **扁板**(沿 X),与铰链轴(∥X)不符 ⇒ 现按 3×3 方断面杆沿 X 登记,穿 4 个 ⌀3.2 孔;翼的两耳片被两塔柱耳片轴向夹死 ⇒ 翼只能绕销轴转动。"
+  },
+  {
+   "id": "pylon_r_a_lug_01",
+   "name": "翼铰塔柱A 耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    29.5,
+    -43.0,
+    74.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 6.0,
+    "h": 6.4,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 4.0,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G15:E25 实测本件「孔到外廓最小连颈」= **0.1953 mm**(⌀3.0 孔心 @ 全局 Y−40/Z78=铰轴,到外廓 Y−41.7 只剩 0.2 mm 名义壁)⇒ **小于割缝 0.20 mm** ⇒ 激光一割孔就与外边连通 ⇒ **这片耳片现实世界做不出来**。修法:**只加宽不挪孔** —— 外廓 w 4.7→**6.0 mm** 且 origin Y −41.7→−43.0、孔局部 u 1.7→3.0 ⇒ 件占 Y −43..−37、**孔心仍在全局 Y−40=铰轴**(与左侧镜像)⇒ 孔壁 ±Y 1.4953/1.4953 mm(同族好样板 wing_r_lug_s_01 的 w=6.0 口径),±Z 仍 0.8953 mm。**铰链轴/铰销/孔径一律未动** ⇒ 四杆运动学不变;外端多出的 1.3 mm 由**翼根缘退到 Y−43.2**让位(见 wing_r_01 的 notes)。|★P-G16 摆动干涉修法:原点 Z 75.6→74.0、外廓 h 4.8→6.4、铰链孔的局部 v 2.4→4.0 ⇒ **孔心仍在铰轴 Z78**(轴不许动)。理由:① 塔柱杆顶面随之下移到 Z74.0(见杆的 notes),耳片仍坐在杆顶面上(接触面 Y38.5..41.5 不变);② 摆动时**翼耳片下缘**绕铰轴下沉 ~1.0 mm(弦的中垂),原来与杆顶面齐平 ⇒ 摆到头蹭杆(实测 1.857 mm³)⇒ 杆顶面下移后摆动全程余量 0.72 mm。外廓顶面仍在 Z80.4 ⇒ 顶外角(Y43/Z80.4)与翼面根缘的投影余量 0.488 mm。面积 21.43→26.80 mm²。"
+  },
+  {
+   "id": "pylon_r_b_lug_01",
+   "name": "翼铰塔柱B 耳片",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    38.5,
+    -43.0,
+    74.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 6.0,
+    "h": 6.4,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.0,
+     "v": 4.0,
+     "d": 3.0,
+     "role": "hinge_seat"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G15:E25 实测本件「孔到外廓最小连颈」= **0.1953 mm**(⌀3.0 孔心 @ 全局 Y−40/Z78=铰轴,到外廓 Y−41.7 只剩 0.2 mm 名义壁)⇒ **小于割缝 0.20 mm** ⇒ 激光一割孔就与外边连通 ⇒ **这片耳片现实世界做不出来**。修法:**只加宽不挪孔** —— 外廓 w 4.7→**6.0 mm** 且 origin Y −41.7→−43.0、孔局部 u 1.7→3.0 ⇒ 件占 Y −43..−37、**孔心仍在全局 Y−40=铰轴**(与左侧镜像)⇒ 孔壁 ±Y 1.4953/1.4953 mm(同族好样板 wing_r_lug_s_01 的 w=6.0 口径),±Z 仍 0.8953 mm。**铰链轴/铰销/孔径一律未动** ⇒ 四杆运动学不变;外端多出的 1.3 mm 由**翼根缘退到 Y−43.2**让位(见 wing_r_01 的 notes)。|★P-G16 摆动干涉修法:原点 Z 75.6→74.0、外廓 h 4.8→6.4、铰链孔的局部 v 2.4→4.0 ⇒ **孔心仍在铰轴 Z78**(轴不许动)。理由:① 塔柱杆顶面随之下移到 Z74.0(见杆的 notes),耳片仍坐在杆顶面上(接触面 Y38.5..41.5 不变);② 摆动时**翼耳片下缘**绕铰轴下沉 ~1.0 mm(弦的中垂),原来与杆顶面齐平 ⇒ 摆到头蹭杆(实测 1.857 mm³)⇒ 杆顶面下移后摆动全程余量 0.72 mm。外廓顶面仍在 Z80.4 ⇒ 顶外角(Y43/Z80.4)与翼面根缘的投影余量 0.488 mm。面积 21.43→26.80 mm²。"
+  },
+  {
+   "id": "dowel_cl_01",
+   "name": "左曲柄销(steel ⌀3)",
+   "role": "pin",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    45.2,
+    3.5,
+    54.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "rect",
+    "w": 7.8,
+    "h": 3.0,
+    "r": 0.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、∥X、名义 (Y5,Z56)、X 45.2..53(避开前梁 X≤45、右曲柄 X≥54);穿 crank_l_01 销孔 + rod_l_01 下孔(j_crank_rod_l,有意重叠)"
+  },
+  {
+   "id": "dowel_cr_01",
+   "name": "右曲柄销(steel ⌀3)",
+   "role": "pin",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    50.0,
+    -6.5,
+    54.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "rect",
+    "w": 7.5,
+    "h": 3.0,
+    "r": 0.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、名义 (Y−5,Z56)、X 50..57.5;穿 crank_r_01 销孔(X 54..57)+ rod_r_01 下孔(X 49.5..52.5),避开左曲柄(X≤48)与左连杆(Y 2..14)(j_crank_rod_r,有意重叠)"
+  },
+  {
+   "id": "dowel_rl_01",
+   "name": "左连杆-翼臂销(steel ⌀3)",
+   "role": "pin",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    46.4,
+    8.543,
+    74.885
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "rect",
+    "w": 6.2,
+    "h": 3.0,
+    "r": 0.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、名义 (Y10.043,Z76.385)(θ=0 求解位姿)、X 48..54;穿 rod_l_01 上孔 + 翼臂孔(X=51)(j_rod_wing_l,有意重叠);避开右曲柄(X≥54) | ★P-G12-4:销长 X46.4..52.6(w 6.0→6.2)⇒ 盖住新加的翼臂销座耳片(X46.4..49.4)与连杆(X49.5..52.5)两处 ⌀3 孔。 |★P-G12-4b:长度收回到口袋的 X 上限之内(52.7),否则销会插进翼臂的材料"
+  },
+  {
+   "id": "dowel_rr_01",
+   "name": "右连杆-翼臂销(steel ⌀3)",
+   "role": "pin",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    46.4,
+    -11.543,
+    74.885
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "rect",
+    "w": 6.2,
+    "h": 3.0,
+    "r": 0.5
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、名义 (Y−10.043,Z76.385);j_rod_wing_r | ★P-G12-4:销长 X46.4..52.6(w 6.0→6.2)⇒ 盖住新加的翼臂销座耳片(X46.4..49.4)与连杆(X49.5..52.5)两处 ⌀3 孔。 |★P-G12-4b:长度收回到口袋的 X 上限之内(52.7),否则销会插进翼臂的材料"
+  },
+  {
+   "id": "dowel_batt_01",
+   "name": "电池压条销(steel ⌀3,真圆柱销 ⌀3×18)",
+   "role": "pin",
+   "plane": "xy",
+   "thickness_mm": 18.0,
+   "origin": [
+    -30.0,
+    4.5,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记(不进拼版/不进 DXF):**真 ⌀3 圆杆销**(不是 3×16.5 的扁板代理),⌀3.0×18.0、∥Z、轴心 (X=-30.0, Y=4.5),占 Z 63..81.0;下端坐在平台顶面 Z=63、过仓体 ⌀3.2 让位孔,上端穿压条 ⌀3.00 孔(销钉接口,非胶);顶部露出压条顶面 0.5 mm 当销头。真件口径:ISO 2338 / DIN 6325 m6 ⌀3 定位销(标准件长度档 3/4/5/6/8/10/12/16/20/25/30/35/40/50/60/80/100)。"
+  },
+  {
+   "id": "dowel_batt_02",
+   "name": "电池压条销(steel ⌀3,真圆柱销 ⌀3×18)",
+   "role": "pin",
+   "plane": "xy",
+   "thickness_mm": 18.0,
+   "origin": [
+    -17.0,
+    4.5,
+    63.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 3.0
+   },
+   "holes": [],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记(不进拼版/不进 DXF):**真 ⌀3 圆杆销**(不是 3×16.5 的扁板代理),⌀3.0×18.0、∥Z、轴心 (X=-17.0, Y=4.5),占 Z 63..81.0;下端坐在平台顶面 Z=63、过仓体 ⌀3.2 让位孔,上端穿压条 ⌀3.00 孔(销钉接口,非胶);顶部露出压条顶面 0.5 mm 当销头。真件口径:ISO 2338 / DIN 6325 m6 ⌀3 定位销(标准件长度档 3/4/5/6/8/10/12/16/20/25/30/35/40/50/60/80/100)。"
+  },
+  {
+   "id": "gt_bevel_drive_e_01",
+   "name": "伞齿轮取力级主动轮(z34,E 轴)",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    33.0,
+    0.0,
+    56.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 34,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G7 新增 1:1 直齿取力级主动轮(z34,m=1.0):装 E 轴(Y0,Z56)、X 33..36,与gt_bevel_drive_i_01 啮合(中心距 34=(34+34)/2,轴交角 0°)。中心距 34 = E 轴 Z56 与中间轴 Z22 的高差 ⇒ 这一级是**锥顶条件**逼出来的必要取力级(要素级偏差 D1,见docs/决策备忘-PG7-换向方案.md):单对离散锥齿轮要求两轴交于锥顶,而 E 轴与轮轴异面 34 mm。顶圆 ⌀36 过平台 ⇒ deck_01 开窗 window_gear_bevel_drive(有意)"
+  },
+  {
+   "id": "gt_bevel_drive_i_01",
+   "name": "伞齿轮取力级从动轮(z34,中间轴)",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    33.0,
+    0.0,
+    22.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "spur_gear",
+    "z": 34,
+    "module": 1.0,
+    "x": 0.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G7 新增 1:1 直齿取力级从动轮(z34,m=1.0):装中间轴(Y0,Z22)、X 33..36,与gt_bevel_drive_e_01 啮合(中心距 34)。中间轴 = 伞齿轮小齿轮的载体轴(见 shaft_bevel_i_01),它的 Z=22 由**锥顶条件**决定(锥顶必须落在轮轴线 X=15,Z=22 上)⇒ 要素级偏差 D1"
+  },
+  {
+   "id": "bevel_e_01",
+   "name": "外购伞齿轮小齿轮(1 模 20T,⌀3 孔)",
+   "role": "gear",
+   "plane": "yz",
+   "thickness_mm": 4.34,
+   "origin": [
+    20.66,
+    0.0,
+    22.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 20.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G7 外购件(登记件,不入拼版/不进 DXF):1 模 20T 锥齿轮,节圆 ⌀20(⌀3 孔),装中间轴(Y0,Z22)、X 20.66..25(锥顶在 X=15,45° 半锥角 ⇒ 本体距锥顶 5.66..10)。与 bevel_w_01构成 1:1 伞齿轮副(轴交角 90°,公共锥顶 (X15,Y0,Z22))。质量按外包络盒代理登记(真件为锥体+轮毂,约 7 g;购入后按实物称重回填)。几何/规格 = 厂商手册值;性能(额定扭矩/效率/接触刚度)按 parameters bevel_vendor_* 登记",
+   "qty": 1,
+   "density_kg_m3": 7850.0
+  },
+  {
+   "id": "bevel_w_01",
+   "name": "外购伞齿轮大齿轮(1 模 20T,⌀3 孔)",
+   "role": "gear",
+   "plane": "xz",
+   "thickness_mm": 4.34,
+   "origin": [
+    15.0,
+    5.66,
+    22.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "disc",
+    "d": 20.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 0.0,
+     "v": 0.0,
+     "d": 3.0,
+     "role": "axle"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G7 外购件(登记件,不入拼版/不进 DXF):1 模 20T 锥齿轮,节圆 ⌀20(⌀3 孔;孔径 = 手册值),装轮轴(∥Y,X15,Z22)、Y 5.66..10(锥顶在 Y=0 ⇒ 本体距锥顶 5.66..10)。与 bevel_e_01 构成 1:1 伞齿轮副(轴交角 90°)。★这是全机唯一承担 90° 换向的接口:真三维接触由实体件承担 ⇒ load_paths.lp_stage_bevel 的 fidelity = L1(等效单边接触,公法向存在)⇒ RED-20 可关闭。质量按外包络盒代理登记(购入后按实物称重回填)",
+   "qty": 1,
+   "density_kg_m3": 7850.0
+  },
+  {
+   "id": "shaft_bevel_i_01",
+   "name": "伞齿轮取力级中间轴(steel ⌀3,∥X)",
+   "role": "shaft",
+   "plane": "xz",
+   "thickness_mm": 3.0,
+   "origin": [
+    19.66,
+    -1.5,
+    20.5
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "steel",
+   "outline": {
+    "type": "rect",
+    "w": 17.34,
+    "h": 3.0,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 13.33,
+     "v": 1.5,
+     "d": 2.0,
+     "role": "bore_axle_pin"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "钢件只登记:⌀3、∥X、轴线 (Y0,Z22)、X 19.66..37;左端装 bevel_e_01(锥体),右端装gt_bevel_drive_i_01(z34);中段由 bevel_mount_01 轴承座支承(自由量 0.15~0.20);轴端 ⌀2 横销孔(与 axle_l/axle_r 的对中横销共轴)"
+  },
+  {
+   "id": "bevel_mount_01",
+   "name": "伞齿轮组支架板(中间轴轴承座 + 通榫入右梁)",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    26.0,
+    -21.0,
+    16.0
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "poly",
+    "pts": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      2.9
+     ],
+     [
+      -2.9,
+      2.9
+     ],
+     [
+      -2.9,
+      9.1
+     ],
+     [
+      0.0,
+      9.1
+     ],
+     [
+      0.0,
+      12.0
+     ],
+     [
+      27.0,
+      12.0
+     ],
+     [
+      27.0,
+      0.0
+     ]
+    ]
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 21.0,
+     "v": 6.0,
+     "d": 3.0,
+     "role": "bore_bevel_shaft"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G7 新件:中间轴(∥X,Y0,Z22)的轴承座板 + 与右梁 rail_r_01 的通榫接口。本体 Y −21..+6 / Z 16..28(X 26..29),⌀3 轴承孔(切后 ⌀3.2,自由量 0.2);Y=−21 侧手画通榫(榫宽 6.2、外伸 2.9、榫有效厚 2.80 ⇒ 过盈 0.10)入 rail_r_01 的slot_bevel_mount 盲槽;★不承力矩(力矩走齿面),只定位轴心并接住中间轴的径向力",
+   "library_refs": [
+    {
+     "entry": "lib-parts-mortise-tenon-001",
+     "interface": "j_bevel_mount_rail",
+     "role": "tenon",
+     "tenon_out_mm": 2.9,
+     "tenon_role": "slot_bevel_mount",
+     "note": "★P-G10b:通榫尺寸(榫宽/榫深/槽宽/槽深/压入量/承压面)由家族库条目 lib-parts-mortise-tenon-001 的规则算出;本引用只是**接线标记**(app 真源仍是三份手写 JSON)"
+    }
+   ]
+  },
+  {
+   "id": "wing_l_boom_lug_01",
+   "name": "翼臂销座耳片(左)",
+   "material": "ply",
+   "plane": "yz",
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "thickness_mm": 3.0,
+   "origin": [
+    46.4,
+    7.0,
+    73.0
+   ],
+   "outline": {
+    "type": "rect",
+    "w": 12.5,
+    "h": 6.0,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.043,
+     "v": 3.385,
+     "d": 3.0,
+     "role": "wing_arm_pin"
+    }
+   ],
+   "notes": "★P-G12-4:翼臂销座耳片(YZ 平面,法向 ∥X,厚 3)⇒ 与连杆 rod_l/r_01 的翼臂销孔**同轴**(孔心全局 (Y±10.043, Z76.385),连杆孔轴 ∥X);装在翼根臂尾部的口袋里(X46.4..49.4,Y±7.1..∓12.9,Z72.5..79.5)⇒ 定位靠口袋壁(单边 0.1 mm),载荷由 ⌀3 销孔壁承担(与铰链耳片同一套记账口径)。孔壁余量 ≥1.36 mm(比铰链耳片的 0.19 mm 好)。 | ★P-G12-4c:耳片改成挂在翼根臂尾端**下方**的一块板(X46.4..49.4,Y7.1..15.3,Z72.5..79.5),上缘与翼臂尾端面贴合(0.2 mm 间隙);孔壁余量:−Y 1.44 / +Y 3.76 / −Z 2.39 / +Z 1.62 mm。 | ★P-G12-4d:改为 6.0(Y)×6.0(Z) 的方板,装在翼臂尾**口袋**里;上段(与翼臂板同厚的一段)抵住口袋壁 ⇒ 靠肩定位;下段垂在翼臂板下方;⌀3 孔 @ 全局 (Y±10.043, Z76.385),与连杆孔**同轴**(轴 ∥X);孔壁余量 −Y 1.54 / +Y 1.46 / −Z 1.89 / +Z 1.12 mm。 | ★P-G12-4e:改成 **搭肩式**:上端(Y=19.5)搭在翼臂尾口袋的底肩上 ⇒ 载荷路径 = 销 → 耳片孔壁 → 搭肩 → 翼臂;孔 ⌀3 @ 全局 (Y±10.043, Z76.385),与连杆孔**同轴**(轴 ∥X);孔壁余量 −Y 1.54 / +Y 7.96 / −Z 1.89 / +Z 1.12 mm。"
+  },
+  {
+   "id": "wing_r_boom_lug_01",
+   "name": "翼臂销座耳片(右)",
+   "material": "ply",
+   "plane": "yz",
+   "sign": [
+    -1,
+    1,
+    1
+   ],
+   "thickness_mm": 3.0,
+   "origin": [
+    46.4,
+    -7.0,
+    73.0
+   ],
+   "outline": {
+    "type": "rect",
+    "w": 12.5,
+    "h": 6.0,
+    "r": 0.5
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 3.043,
+     "v": 3.385,
+     "d": 3.0,
+     "role": "wing_arm_pin"
+    }
+   ],
+   "notes": "★P-G12-4:翼臂销座耳片(YZ 平面,法向 ∥X,厚 3)⇒ 与连杆 rod_l/r_01 的翼臂销孔**同轴**(孔心全局 (Y±10.043, Z76.385),连杆孔轴 ∥X);装在翼根臂尾部的口袋里(X46.4..49.4,Y−12.9..−7.1,Z72.5..79.5)⇒ 定位靠口袋壁(单边 0.1 mm),载荷由 ⌀3 销孔壁承担(与铰链耳片同一套记账口径)。孔壁余量 ≥1.36 mm(比铰链耳片的 0.19 mm 好)。 |★P-G12-4b:sign 修正为 [−1,1,1](本项目的 sign 是**平面内两轴**的符号:plane yz ⇒ sign[0]=u 沿 Y、sign[1]=v 沿 Z) |★P-G12-4c:右耳片的孔局部 u 修正 −2.943→**+2.943**(sign[0]=−1 ⇒ Y=−7.1−u ⇒ 孔心 Y=−10.043,与销/连杆同轴) | ★P-G12-4c:耳片改成挂在翼根臂尾端**下方**的一块板(X46.4..49.4,Y7.1..15.3,Z72.5..79.5),上缘与翼臂尾端面贴合(0.2 mm 间隙);孔壁余量:−Y 1.44 / +Y 3.76 / −Z 2.39 / +Z 1.62 mm。 | ★P-G12-4d:改为 6.0(Y)×6.0(Z) 的方板,装在翼臂尾**口袋**里;上段(与翼臂板同厚的一段)抵住口袋壁 ⇒ 靠肩定位;下段垂在翼臂板下方;⌀3 孔 @ 全局 (Y±10.043, Z76.385),与连杆孔**同轴**(轴 ∥X);孔壁余量 −Y 1.54 / +Y 1.46 / −Z 1.89 / +Z 1.12 mm。 | ★P-G12-4e:改成 **搭肩式**:上端(Y=19.5)搭在翼臂尾口袋的底肩上 ⇒ 载荷路径 = 销 → 耳片孔壁 → 搭肩 → 翼臂;孔 ⌀3 @ 全局 (Y±10.043, Z76.385),与连杆孔**同轴**(轴 ∥X);孔壁余量 −Y 1.54 / +Y 7.96 / −Z 1.89 / +Z 1.12 mm。 | ★P-G15:sign 由 [1,-1,1] 改回 **[−1,1,1]**(本项目 sign 是**局部轴**[u,v,n]的朝向;plane=yz ⇒ u→Y、v→Z、n→X)⇒ 原值把耳片放到 Y−7.0..+5.5、Z67.0..73.0、孔心 (Y−3.957, Z69.615),**与翼臂销/连杆孔(Y−10.043, Z76.385)不同轴 ⇒ 销穿不过耳片 ⇒ 右侧载荷路径不存在**(本件的 P-G12-4b/c 备注里本来就写着该用 [−1,1,1])⇒ 改后耳片回到 Y−19.5..−7.0、Z73.0..79.0、孔心 (Y−10.043, Z76.385) 与销同轴、搭肩落在翼根臂尾口袋底肩 Y−19.5 上。★ 该缺陷由新判据 **E26「该连通的地方要连通」** 当场抓出(销-孔副必须共轴)。"
+  },
+  {
+   "id": "bearing_lug_c_a_01",
+   "name": "C 轴轴承耳片(座孔 ⌀3.2,按家族库 lib-parts-bearing-block-001)",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    -16.0,
+    21.0,
+    49.6
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 6.0,
+    "h": 7.4,
+    "r": 1.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 2.7432000000000016,
+     "v": 2.8999999999999986,
+     "d": 3.2,
+     "role": "bore_shaft_c",
+     "note": "★P-G17 座孔画径 ⌀3.2(切后 ⌀3.35~3.40)⇒ 与 ⌀3 钢轴的径向间隙 0.175~0.20 mm(直径向 0.35~0.40);画 ⌀3.00 会与 ⌀3 杆的多边形离散咬合(64 边形 vs 128 边形)⇒ 改 ⌀3.2 取零干涉 ★修:孔心 = 轴心 (Y=23.7432, Z=52.5)—— 耳片下沿移到 Z=49.6 后 v 同步改 2.9(B18 实测:孔心偏 1.6 mm 时耳片与 ⌀3 杆交叠 12.743 mm³)"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G17 新件:C 轴(∥X,Y=23.7432,Z=52.5)的**径向轴承耳片**(座孔轴 ∥X,与 C 轴同轴)。占 X -16.0..-13.0 / Y 21.0..27.0 / Z 49.6..57.0,放在左梁 c_shaft_clearance 让位窗里(左梁窗 Z 49.6..60、本轮加深)。座孔口径按家族级零件库条目 **lib-parts-bearing-block-001**(座孔画径/割缝/锥度/轴颈/壁厚):画 ⌀3.2、割缝 0.20、锥度 0.05 ⇒ 切后 ⌀3.35~3.40;轴颈 ⌀3.00(H7 ≤3.02)⇒ 装配间隙 0.33~0.38 mm(直径向)—— 偏松(真机应为压配/球轴承),见 docs/真机配件清单.md『未解决』。★修订:耳片下沿落到 Z=49.6(坐在左梁让位窗底边上)⇒ 座孔下方壁厚 = 2.9−1.5 = 1.4 mm(窗口再深会吃掉中隔墙盲槽的余壁 ⇒ B24 判红)。★修:座孔心与 C 轴同轴(B18 实测抓到孔心偏移 ⇒ 已改)。"
+  },
+  {
+   "id": "bearing_lug_c_b_01",
+   "name": "C 轴轴承耳片(座孔 ⌀3.2,按家族库 lib-parts-bearing-block-001)",
+   "role": "structure",
+   "plane": "yz",
+   "thickness_mm": 3.0,
+   "origin": [
+    12.0,
+    21.0,
+    49.6
+   ],
+   "sign": [
+    1,
+    1,
+    1
+   ],
+   "material": "ply",
+   "outline": {
+    "type": "rect",
+    "w": 6.0,
+    "h": 7.4,
+    "r": 1.0
+   },
+   "holes": [
+    {
+     "type": "circle",
+     "u": 2.7432000000000016,
+     "v": 2.8999999999999986,
+     "d": 3.2,
+     "role": "bore_shaft_c",
+     "note": "★P-G17 座孔画径 ⌀3.2(切后 ⌀3.35~3.40)⇒ 与 ⌀3 钢轴的径向间隙 0.175~0.20 mm(直径向 0.35~0.40);画 ⌀3.00 会与 ⌀3 杆的多边形离散咬合(64 边形 vs 128 边形)⇒ 改 ⌀3.2 取零干涉 ★修:孔心 = 轴心 (Y=23.7432, Z=52.5)—— 耳片下沿移到 Z=49.6 后 v 同步改 2.9(B18 实测:孔心偏 1.6 mm 时耳片与 ⌀3 杆交叠 12.743 mm³)"
+    }
+   ],
+   "notches": [],
+   "tabs": [],
+   "notes": "★P-G17 新件:C 轴(∥X,Y=23.7432,Z=52.5)的**径向轴承耳片**(座孔轴 ∥X,与 C 轴同轴)。占 X 12.0..15.0 / Y 21.0..27.0 / Z 49.6..57.0,放在左梁 c_shaft_clearance 让位窗里(左梁窗 Z 49.6..60、本轮加深)。座孔口径按家族级零件库条目 **lib-parts-bearing-block-001**(座孔画径/割缝/锥度/轴颈/壁厚):画 ⌀3.2、割缝 0.20、锥度 0.05 ⇒ 切后 ⌀3.35~3.40;轴颈 ⌀3.00(H7 ≤3.02)⇒ 装配间隙 0.33~0.38 mm(直径向)—— 偏松(真机应为压配/球轴承),见 docs/真机配件清单.md『未解决』。★修订:耳片下沿落到 Z=49.6(坐在左梁让位窗底边上)⇒ 座孔下方壁厚 = 2.9−1.5 = 1.4 mm(窗口再深会吃掉中隔墙盲槽的余壁 ⇒ B24 判红)。★修:座孔心与 C 轴同轴(B18 实测抓到孔心偏移 ⇒ 已改)。"
+  }
+ ]
+}

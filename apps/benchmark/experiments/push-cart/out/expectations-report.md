@@ -9,6 +9,12 @@
 | `C3.no-input-no-motion` | L1 | 成立 | — | 无输入 ⇒ 不动 |
 | `C4.self-intact` | L1 | 判不了 | 未覆盖 | 散架(结构连接失效)—— **判不了** |
 
+## 期望纪律(兄弟树 H02–H04 口径 · 只报告不判红)
+
+- **H02 判据↔期望双向对账**:2/3 条判据有期望出处 · **无主判据 1 条**:displacement_ok
+- **H03 观测量唯一写者**:1 个观测量 · 无写者 0 · 多写者 0 · 属性冒充 0
+- **H04 判定口径已声明**:4 条期望缺口径声明 · C1.pushed-moves, C2.pushed-moves-too-weak, C3.no-input-no-motion, C4.self-intact
+
 ## `C1.pushed-moves` —— 推力够 ⇒ 小车被带走
 
 - **说法**:在 push-strong 工况(推力 40 N > 静摩擦上限 μ_s·m·g = 30 N)下,小车应被推动 ⇒ moved = 1、位移约 1 m。

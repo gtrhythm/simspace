@@ -41,6 +41,9 @@
     "per_target": {
      "cart_0": "成立"
     },
+    "observed_quantities": [
+     "moved"
+    ],
     "preconditions": {
      "ok": true,
      "declared": 1,
@@ -92,6 +95,9 @@
     "per_target": {
      "cart_0": "不成立"
     },
+    "observed_quantities": [
+     "moved"
+    ],
     "preconditions": {
      "ok": false,
      "declared": 1,
@@ -145,6 +151,9 @@
     "per_target": {
      "cart_0": "成立"
     },
+    "observed_quantities": [
+     "moved"
+    ],
     "preconditions": {
      "ok": true,
      "declared": 0,
@@ -179,5 +188,37 @@
   "成立": 2,
   "不成立": 1,
   "判不了": 1
+ },
+ "discipline": {
+  "schema": "simspace-expectation-discipline/1.0",
+  "note": "★ 兄弟树 H02–H04 口径;本轮**只报告不判红**(--strict-discipline 才判红)",
+  "H02_reverse_reconciliation": {
+   "criteria_total": 3,
+   "criteria_covered_by_expectation": 2,
+   "orphan_criteria": [
+    "displacement_ok"
+   ],
+   "ok": false,
+   "detail": "每条判据都该有期望出处(无主判据 = 红)"
+  },
+  "H03_unique_writer": {
+   "observed_quantities": 1,
+   "no_writer": [],
+   "multi_writer": [],
+   "injected_attribute": [],
+   "ok": true,
+   "detail": "观测量必须有**唯一写者**;属性(运行期只读)不能冒充观测量"
+  },
+  "H04_criterion_basis_declared": {
+   "expectations_without_basis": [
+    "C1.pushed-moves",
+    "C2.pushed-moves-too-weak",
+    "C3.no-input-no-motion",
+    "C4.self-intact"
+   ],
+   "ok": false,
+   "detail": "判定窗口与标准步长必须写在期望里(先声明后仿真)"
+  },
+  "ok": false
  }
 }

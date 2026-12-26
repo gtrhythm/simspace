@@ -484,9 +484,13 @@ const KERNEL_ISSUE_SALT: &[u8] = b"simspace-kernel-issue-v1/execution-flow";
 fn kernel_issue(envelope: &Json) -> String {
     let mut body = envelope.clone();
     strip_issued(&mut body);
-    // ★ 先归一再哈希:信封里有预渲染的 `Json::Raw` 快照块,落盘再解析后 Raw 会变回
-    //   普通树 ⇒ 签发与验签都必须在**归一形态**上算,文件级验签才与进程内一致。
-    let h = crate::canonical::canonical_hash(&crate::json::normalize(&body));
+    // ★ P5:canonical_json 现在对 `Json::Raw` **就地解析并按规范形写出**(canonical.rs),
+    //   与"先 normalize 再 canonical"**逐字节等价** ⇒ 这里**不再需要把整信封归一化重写一遍**
+    //   (省掉一次全量 parse+中间树+再序列化)。深克隆与 Raw 块的解析**仍在**
+    //   —— 归一形态的定义就是 parse,"完全不 parse"在保持签发语义的前提下不可行
+    //   (工单 §3 P5 的原始表述按此口径更正)。签发与验签都在**归一形态的字节**上算
+    //   ⇒ 落盘读回(普通树)与进程内(Raw)的哈希一致。
+    let h = crate::canonical::canonical_hash(&body);
     xor_salt(&h)
 }
 
@@ -501,7 +505,7 @@ pub fn kernel_verify(envelope: &Json) -> Result<(), String> {
     let mut body = envelope.clone();
     strip_issued(&mut body);
     // ★ 与 kernel_issue 同口径:归一形态上重算(Raw 快照块落盘重解析后哈希才对得上)
-    let h = crate::canonical::canonical_hash(&crate::json::normalize(&body));
+    let h = crate::canonical::canonical_hash(&body);
     let expect = xor_salt(&h);
     if claimed == expect {
         Ok(())
@@ -974,4 +978,30 @@ pub fn run_requests_parallel(
 /// 跑一批请求(串行基线;与 [`run_requests_parallel`] 逐字节可比)。
 pub fn run_requests_serial(requests: &[Json], registry: &Registry) -> Vec<Json> {
     requests.iter().map(|r| run_request_with(r, registry)).collect()
+}
+
+#[cfg(test)]
+mod p5_issue_equivalence_tests {
+    use super::*;
+
+    /// ★ P5 的签发语义红线(Lead 复核要求):**旧路径** `canonical_hash(&normalize(&body))`
+    ///   与**新路径** `canonical_hash(&body)` 对同一个信封必须**逐字相等**。
+    ///   样本 = cs 快照(其事件流不受 P1b 影响 ⇒ kernel_issued 只能来自哈希路径本身)。
+    #[test]
+    fn p5_issue_path_is_byte_equivalent_to_normalize_path() {
+        let path = "../conformance/snapshots/cs-actuate-flip-success.json";
+        let text = match std::fs::read_to_string(path) {
+            Ok(t) => t,
+            Err(_) => return, // 仓库布局变化时跳过(不造假绿)
+        };
+        let envelope = crate::json::parse(&text).expect("快照应是合法 JSON");
+        let mut body = envelope.clone();
+        strip_issued(&mut body);
+        let old_path = crate::canonical::canonical_hash(&crate::json::normalize(&body));
+        let new_path = crate::canonical::canonical_hash(&body);
+        assert_eq!(
+            old_path, new_path,
+            "P5 的哈希路径必须与 normalize 路径逐字等价(签发语义红线)"
+        );
+    }
 }

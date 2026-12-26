@@ -1,0 +1,520 @@
+{
+ "schema": "flap-plane/feasibility-digest/1",
+ "date": "2026-12-26",
+ "kernel": "今天主仓内核副本 /tmp/sp-kernel-feasibility(cp 自 kernel-rs/target/release/simspace-kernel;未跑 cargo build)",
+ "method": "apps/flap-plane/tools/feasibility_kernel_check.sh(组装器 models/definition-*.json + 薄覆盖 ⇒ /tmp 组装 ⇒ 内核 --envelope;全量信封只在 /tmp,不入仓)",
+ "registry": "/tmp 软链:源树 ext/libs/*.so(2026-11-23 编)+ /simspace-root/lib/library/contact/ext/libs/*.so",
+ "counts": {
+  "requests": 38,
+  "status_normal": 38,
+  "identical_to_source_tree": 38,
+  "mismatches_vs_source_tree": 0,
+  "byte_diff_vs_previous_round": 0
+ },
+ "structural_diff_note": "字节不逐位相同是**已知的结构性差异**:新内核信封带 kernel_issued(ADR-0053 内核签发值),旧信封没有;语义摘要(判定结论 + witness 目标/量/值/阈值/裕度 + step/time)逐字段比对。",
+ "rows": [
+  {
+   "name": "flap-plane-backlash",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "0f5ab6113d99743e",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-battery_cg",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "912f649e6e62699f",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-battery_fit",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "0823bdeac5f4feb0",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-battery_supply",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "d51064c695da1eec",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-bearing_clearance",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "c08a63a8f36d0184",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-car_moves",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "b4e26b0034b76d81",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-crown_no_slip",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "db972b533e3c80b9",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-cut_envelope",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "440866d6a73b29ad",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-dowel-play-ext",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 13,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "87028ebb4374fdc4",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-dowel_fit",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "52b8c0daacd7c0ff",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-energy",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "104cac13b64acfe4",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-fit-loose",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 0,
+    "不成立": 13,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "5dd17e89299c97d5",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-fit",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 13,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "d111044e6848f365",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-flap_amplitude",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "9366b26010f5a515",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-gear-mesh-flip",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 2,
+    "不成立": 1,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "27d3b6fd785bbb02",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-gear_mesh",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 3,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "4df2cf996913a477",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-gear_ratio",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "06b5f3d9059fd22b",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-gear_tooth",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "949a1935ddd2a458",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-glue_free",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "f24fed4bab5875e6",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-ground-run",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "5461672455f5eaac",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-ground_balance",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "ec949d6bd90d66af",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-joint-preload",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 15,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "0c2ac39e30c15ec7",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-joint_face_hold-flip",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 52,
+    "不成立": 1,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "330332fbfd2d4daa",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-joint_face_hold",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 53,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "9d8703d5fc720f51",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-joint_fit",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "b1a17a6bf18afc9b",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-joint_preload",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 15,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "5305b6aa7c98681c",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-knock",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "4af12624a1957f84",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-mass",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "ece7e0a7eb61c079",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-motor_margin",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "e46edf111e2ca445",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-nest_area",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "6fe5aa284c39bb5f",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-no_slip",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "4a414b633b769fcd",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-omega_e_steady",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "c49f8ca123b8ad0a",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-prop_clearance",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "8a3a9a59c498128b",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-sheet_thickness",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "41244d9e48b66ecf",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-stall",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "a16b7162f19f2272",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-tip",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "e7ef8b29a946db82",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-torque_chain",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "0b752d54de4da14f",
+   "identical_to_previous_round": null
+  },
+  {
+   "name": "flap-plane-wheel_load",
+   "status": "normal",
+   "error": null,
+   "criteria": {
+    "成立": 1,
+    "不成立": 0,
+    "判不了": 0
+   },
+   "identical_to_source_tree": true,
+   "new_sha256_16": "14f5cea7a2335d13",
+   "identical_to_previous_round": null
+  }
+ ],
+ "design_truth_sha256": {
+  "cad-derived.json": "0169175bd97cd5dee4dcbe9bef06216ad378a3af3260f97499ad538eac0b2bb1",
+  "derived.json": "ae85e4de521c9c5f915960e1fc8208073cf742baa8dee076c0b2146d5e6ddeff",
+  "joints.json": "1f4886dff957d552a9caf67954c92b0951417f937becbd5bdc828dfd4b893344",
+  "parameters.json": "d670a1ab6dabe3e0ebffc0678ec0ae759a61aa643bf3aef1e4612da2c390a329",
+  "parts.json": "2404f5c52ba8995f7d65098a978fdec1a7b9f6bb57c1d764a37c23d7c2cf388c"
+ },
+ "baseline": "2026-12-26 最终内核(git 0b16848,P0/P1a/P1b/P2/P3/P5/P7 落地后)重跑 ⇒ 本文件即主仓基线摘要(全量信封不入仓)",
+ "kernel_note": "内核副本 /tmp/sp-kernel-final(= kernel-rs/target/release/simspace-kernel,构建于 0b16848 提交之后)"
+}

@@ -1,0 +1,372 @@
+{
+ "schema": "simspace-motion-expectations/1.0",
+ "note": "flap-plane 的运动期望声明 —— 由源树 docs/运动模式期望表.md 的 EXP-R1…R11 迁入(2026-12-26 · task-59),格式严格照 apps/telehand/catalog/motion-expectations.json(simspace-motion-expectations/1.0,ADR-0071 可证伪三件套:source / applies_if / falsifiers)。★ 原表语义·条件·可证伪项逐条保留;**凡今天不能机器判定的条目显式标 uncovered_reason,不硬凑**。原表宪法(期望先于仿真声明·可失败·不符=设计信息)原文见 apps/flap-plane/docs/运动模式期望表.md 头注。",
+ "source_of_truth": {
+  "table": "apps/flap-plane/docs/运动模式期望表.md(逐字节复制自源树 /simspace-root/projects/simspace-apps/flap-plane/docs/运动模式期望表.md)",
+  "reconciliation": "apps/flap-plane/docs/期望对账表.md(源树同名文档逐字节复制)",
+  "design_truth": "apps/flap-plane/design/{parameters,parts,joints,cad-derived,derived}.json(源树逐字节复制,cmp 已验一致)",
+  "original_runs": "源树 runs/*.envelope.json(38 份;本轮可行性实证见 apps/flap-plane/README.md §2)"
+ },
+ "arbitration": {
+  "order": [
+   "simulation-soundness",
+   "expectation-falsifier",
+   "attribution"
+  ],
+  "soundness_checks": [
+   "determinism",
+   "dimension-sanity",
+   "baseline-regression"
+  ],
+  "attribution_classes": [
+   "仿真错",
+   "期望错",
+   "设计缺口",
+   "未覆盖"
+  ],
+  "note": "★ 先查仿真:确定性/量纲/基线任一不过 ⇒ 结论归『仿真错』,不许先去怀疑期望(ADR-0071 仲裁顺序,不可颠倒)。★ 期望自身与声明的物理边界冲突 ⇒ 归『期望错』。★ 仿真与期望都没问题而设计没做到 ⇒ 归『设计缺口』。★ 框架没有这个能力 ⇒ 归『未覆盖』。"
+ },
+ "expectations": [
+  {
+   "id": "EXP-R1.gear-ratio-emerges",
+   "layer": "L2",
+   "title": "传动链涌现减速比(ω_A/ω_E)等于三级齿数比之积",
+   "statement": "稳态窗 t∈[2,3] s 的 gear_ratio_obs 均值 ≤ 27×(1+5%)=27.27(三级齿数比之积 3³ × 容差 gear_ratio_tol);判定步长 sim_max_step_s=2e-4 s。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/derived.json#/gear_train/ratios/motor_to_crank + design/parts.json(meta 齿数)",
+    "note": "③声明+真源:减速比是齿数比的涌现量(mech.dyn 接触解),不是注入常数。"
+   },
+   "applies_if": {
+    "criterion": "gear_ratio_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "gear_ratio_ok",
+     "detail": "稳态窗均值超 27.27 ⇒ 齿轮打滑/跳齿/背隙吞步进 ⇒ 传动不成立。可失败性证据:F09(容差轴翻);P-G5 §扫描复核(原表注:旧几何的『翻转』是步长假象,窗口均值口径 §4.4(2) 已修)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而传不动 ⇒ 『设计缺口』(齿形/背隙/装配中心距)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "稳态窗 t ∈ [2,3] s 的均值",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R2.tooth-force-limit",
+   "layer": "L3",
+   "title": "三级正齿啮合齿面力峰值不超过木齿许用齿面力",
+   "statement": "mesh_tooth_force_peak ≤ 1.56 N(σ_许用·b·m·Lewis Y ÷ 安全系数 1.5 下限)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/sigma_allow_bending_Pa(手册)×b×m×Y",
+    "note": "齿面力是 mech.dyn 接触解的涌现峰值;冠级摩擦力单列(EXP-M2,量级登记非判据,见原表)。"
+   },
+   "applies_if": {
+    "criterion": "gear_tooth_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "gear_tooth_ok",
+     "detail": "峰值超 1.56 N ⇒ 齿面压溃/断齿 ⇒ 齿强度不够。可失败性证据:F06(翼质量×40 翻;×3 实测不翻,原表如实报告)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而超限 ⇒ 『设计缺口』(模数/齿宽/材料档)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "全程峰值(源表该行未单列窗口;判定步长按总则)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R3.backlash-half-pitch",
+   "layer": "L3",
+   "title": "翼驱动的角游隙(背隙折算)小于 E 轮半齿距角",
+   "statement": "3×backlash_obs/r_E ≤ 5.0°(=360/36/2;r_E=18 mm,derived 齿轮几何;参数 crank_slop_tol_deg)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/crank_slop_tol_deg + design/derived.json(齿轮几何 r_E)",
+    "note": "③声明(半齿距规则)。obs 是脱开态齿面坐标差×2 的运行最大值,不读注入 j(几何 j=2×kerf=0.40 mm 是要素登记 EXP-M1,非判据)。"
+   },
+   "applies_if": {
+    "criterion": "backlash_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "backlash_ok",
+     "detail": "角游隙超半齿距角 ⇒ 换向失去齿面接续 ⇒ 翼时序不可信。可失败性证据:F07(j 0.40→0.80 mm 翻);P-G5 复核:翻转边界 0.5↔0.6 mm(双步长一致;旧几何 0.20↔0.21 mm 边界属借用的销孔阈值,已废)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而超 ⇒ 『设计缺口』(kerf 补偿/齿厚账)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "运行最大值(obs = 脱开态齿面坐标差×2 的运行最大值)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R4.knock-rate-bounded",
+   "layer": "L3",
+   "title": "背隙拍击率不超过接触模态的结构上限",
+   "statement": "mesh_knock_rate ≤ Σ√(k_i·K_i)/π = 7513 次/s(结构上限:k_i 齿根悬臂梁 3EI/h³、K_i=r₁²/J₁+r₂²/J₂,均出自真源;口径=计数÷窗口时长,步长无关;上限与步数无关)。★ §4.4(1) 口径修复原文见 apps/flap-plane/docs/运动模式期望表.md。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parts.json(k_i 网状刚度)+ design/derived.json(K_i)",
+    "note": "结构量上限,非拍脑袋阈值;原始拍击计数(mesh_knock_count)∝步数 ⇒ 只登记监测(EXP-M3),不装判据。"
+   },
+   "applies_if": {
+    "criterion": "knock_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "knock_ok",
+     "detail": "拍击率超结构上限 ⇒ 啮合抖振快于接触模态所能响应 ⇒ 刚度/阻尼/背隙失配。可失败性证据:F08(上限 ÷4 翻)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而超 ⇒ 『设计缺口』(刚度/阻尼/背隙三要素失配)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "拍击率 = 计数 ÷ 窗口时长(§4.4(1) 口径修复,步长无关)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R5.crank-speed-nominal",
+   "layer": "L2",
+   "title": "曲柄轴稳态转速落在标称值 ±15%",
+   "statement": "稳态窗 t∈[2,3] s 的 omega_e_steady 均值 ∈ [7.91,10.70] rad/s(标称 2400/27 r/min × omega_e_steady_tol_ratio;判定步长 2e-4 s)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/derived.json#/gear_train/speeds_rpm/crank_E + design/parameters.json#/omega_e_steady_tol_ratio",
+    "note": "标称来自外购电机减速箱(与 EXP-R9 的标称注入同源,由本判据间接检验)。"
+   },
+   "applies_if": {
+    "criterion": "omega_e_steady_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "omega_e_steady_ok",
+     "detail": "稳态转速偏出容差 ⇒ 电机减速箱标称/负载账不符。可失败性证据:F09(容差轴翻);实验报告 G3(减速箱比 3300↔3450 r/min 翻;P-G5 复核新边界)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而偏 ⇒ 『设计缺口』(负载账/电机选型)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "稳态窗 t ∈ [2,3] s 的均值",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R6.no-stall",
+   "layer": "L2",
+   "title": "电机不堵转(稳态窗内电流峰值 < 堵转电流)",
+   "statement": "t≥2 s 的 motor_current_peak ≤ V/R_w = 2.0 A。★ 口径注(原表):全程峰值恒=堵转(t=0 采样,定义性伪值)⇒ 只判稳态窗(可失败性口径);全程值仍发布,不藏不利数字。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/motor_V_supply + /motor_R_w_ohm",
+    "note": "窗口口径与 EXP-R8(slip 稳态窗 t≥2 s)同一约定。"
+   },
+   "applies_if": {
+    "criterion": "stall_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "stall_ok",
+     "detail": "稳态窗电流峰值 ≥ 堵转电流 ⇒ 涌现堵转 ⇒ 负载账或电机选型错。可失败性证据:F09(堵转电流口径轴翻)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而堵转 ⇒ 『设计缺口』(负载/减速比/电机档)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "稳态窗 t ≥ 2 s 峰值(t=0 的堵转电流是定义性伪值,不进判定窗)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R7.energy-budget",
+   "layer": "L2",
+   "title": "演示 3 s 耗能不超过电池可用能量",
+   "statement": "energy_J = ∫V·I dt ≤ 17280 J(2×AA × 80% 放电深度;能量是 mech.dyn 积分观测量)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/derived.json#/energy/usable_energy_J",
+    "note": "积分观测量,非静态算式。"
+   },
+   "applies_if": {
+    "criterion": "energy_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "energy_ok",
+     "detail": "3 s 耗能超可用能量 ⇒ 续航账不符 ⇒ 电池选型错。可失败性证据:F09(可用能量轴翻)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而超 ⇒ 『设计缺口』(效率链/电池容量)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "全程积分终值(0→3 s,∫V·I dt)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R8.slip-ratio-cap",
+   "layer": "L3",
+   "title": "轮地滑移率上限(设计意向:滚动为主)",
+   "statement": "稳态窗(t ≥ 2 s)内 slip 绝对值最大 ≤ 0.02(阈值 0.02 不动)。★ 口径先声明(原表 P-G10d):①判定窗 = 稳态窗 t ≥ 2 s —— slip=(ω_W·R−v_body)/max(|ω_W·R|,|v_body|) 是尺度无关比值,起步瞬态恒 ≈1,留在判定窗里该期望数学上永不可达;②库仑摩擦正则化参考速度 ground_slip_ref_speed_mps 1e-3 → 3e-2 m/s 是数值化过渡尺度(非物理属性;实测 v_ref→3e-2 ⇒ 稳态 max 0.16873→0.00080,不动任何物理量)。★ 全程 slip_abs_max 保留并继续发布(诚实上报,不删不利数字;不进判据读集)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/no_slip_max_ratio + /ground_slip_ref_speed_mps",
+    "note": "基准态稳态窗观测 0.1687 ≫ 0.02 ⇒ 该期望在基准态**即不符**(对账结论见 apps/flap-plane/docs/期望对账表.md §10 与原表尾注)⇒ 处置是回①改要素(轮级速比/轮径/接触刚度/摩擦正则化尺度),不许动 0.02 阈值、不加豁免。"
+   },
+   "applies_if": {
+    "criterion": "no_slip_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "no_slip_ok",
+     "detail": "稳态窗 |slip| 最大值 > 0.02 ⇒ 轮地摩擦/驱动比失配 ⇒ 回①改要素。可失败性证据:F09;P-G10d 基准态实测本身即不符(0.1687)。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "slip",
+     "max": 1.0,
+     "unit": "1",
+     "source": "apps/flap-plane/ext/mech_ext.c:185(『slip = (ω_W·R − v_body)/max(|ω_W·R|,|v_body|)』尺度无关比值)",
+     "note": "★ 期望自身的一致性边界:|slip| 数学上 ≤1 ⇒ 若观测 >1 ⇒ 归『仿真错』,不许先怀疑期望。"
+    }
+   ],
+   "attribution_hint": "仿真与期望都没问题而超 ⇒ 『设计缺口』(轮级速比/轮径/接触刚度);若 |slip|>1 ⇒ 『仿真错』。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "稳态窗 t ≥ 2 s 的 |slip| 运行最大值(P-G10d 口径先声明)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R9.gearhead-nameplate",
+   "layer": "L2",
+   "title": "电机减速箱比是外购电机标称属性(空载输出 2400 r/min)",
+   "statement": "gearhead = n_noload ÷ (V/k_t),±0(标称注入,非观测;降维 DYN-02 登记,[估]→建议实测)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/motor_n_noload_rpm(手册)",
+    "note": "★ 标称注入量,无独立判据 —— 由 EXP-R1/R5 间接检验;可失败性证据:实验报告 G3(该轴 ±30% 移动稳态转速与判据余量)。"
+   },
+   "applies_if": {
+    "criterion": null,
+    "targets": []
+   },
+   "falsifiers": [],
+   "uncovered_reason": {
+    "code": "NOMINAL_INJECTION_NO_CRITERION",
+    "detail": "减速箱比是**注入的标称属性**(源表原文:『标称注入,非观测』),框架里没有把它当观测量来判的判据 ⇒ 今天不能机器判定,只能由 EXP-R1(传动比涌现)/EXP-R5(稳态转速)间接检验。",
+    "registration": "apps/flap-plane/docs/运动模式期望表.md EXP-R9 行(原文照录,不硬凑判据)"
+   },
+   "consistency": [],
+   "attribution_hint": "判不了本体 ⇒ 归『未覆盖』;间接检验不成立时按 R1/R5 各自的归因走。"
+  },
+  {
+   "id": "EXP-R10.crown-stage-no-slip",
+   "layer": "L3",
+   "title": "换向级不打滑:外购伞齿轮的承载能力不被打满(轮跟得上中间轴)",
+   "statement": "稳态窗 t∈[2,3] s 的轮速比亏欠均值(crown_slip)≤ 0.05(③声明 crown_slip_tol,P-G6c 先声明后仿真;容量 T_max = 厂商额定输出扭矩 0.3 N·m,P-G7 真源由『销-槽承压算式』换成『厂商额定扭矩』[目录量级,购入后按铭牌回填];判定步长 2e-4 s)。等价监测口径:稳态窗 crown_torque_demand ≤ T_max(基线 0.015 ≪ 0.116 N·m)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/crown_slip_tol + /bevel_vendor_rated_torque_Nm + design/derived.json#/bevel_stage/capacity",
+    "note": "容量是外购件的目录量级 ⇒ [估]标 registered;不据此虚构精度。"
+   },
+   "applies_if": {
+    "criterion": "crown_no_slip_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "crown_no_slip_ok",
+     "detail": "轮速比亏欠均值 > 0.05 ⇒ 容量被钳位打满 ⇒ 轮跟不上 ⇒ 回①改换向级要素(换更小规格的伞齿轮组/补装配中心偏移),不许动阈值。可失败性证据:F09(冠级容量 T_max ÷20 ⇒ 钳位打满 ⇒ crown_slip 增大翻红)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "仿真与期望都没问题而亏欠超 ⇒ 『设计缺口』(换向级容量/装配中心偏移)。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "稳态窗 t ∈ [2,3] s 的均值",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  },
+  {
+   "id": "EXP-R11.car-moves",
+   "layer": "L2",
+   "title": "车动了:3 s 内机身真实前进",
+   "statement": "x_body(3 s 末) ≥ 0.10 m(car_moves_min_m = 稳态车速量级 0.1 m/s × 1 s 折算,主控可改、改了记裁决;判定窗 = 全程 0→3 s 的积分终值;观测量是 mech.dyn 积分的机身位移,非纯滚假设推算)。",
+   "source": {
+    "kind": "user-requirement",
+    "ref": "用户原话(apps/flap-plane/docs/运动模式期望表.md EXP-R11 行):『我希望它动,仿真的时候看一下动没动,如果没动,就说明设计有问题』",
+    "note": "这是运动期望的**原型判例**(EXP-R11 载用户原话)。"
+   },
+   "applies_if": {
+    "criterion": "car_moves_ok",
+    "targets": [
+     "judge_01"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "car_moves_ok",
+     "detail": "x_body(3 s) < 0.10 m ⇒ 车没动 = 设计有问题(传动/驱动/地面任一环节失效)⇒ 回①(冠级容量/轮地/传动链),不许动阈值迎合。可失败性证据:F10(冠级容量 T_max →≈0 ⇒ 车停 ⇒ 翻红)。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "★ 可行性实证(2026-12-26,今天内核):conclusion=成立,witness value=0.41450983390386903 m ≥ 0.1,margin=0.314509833903869,与源树旧信封逐字段一致(README §2)⇒ 当前基态**成立**。",
+   "criterion_basis": {
+    "step_s": 0.0002,
+    "window": "全程积分终值(0→3 s 的机身位移)",
+    "note": "口径先声明(apps/flap-plane/docs/运动模式期望表.md §判定口径总则:标准判定步长 sim_max_step_s=2e-4 s;稳态类判据窗口 = t∈[2,3] s 均值;不许改阈值迎合)"
+   }
+  }
+ ]
+}

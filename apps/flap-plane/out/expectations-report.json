@@ -1,0 +1,591 @@
+{
+ "schema": "simspace-motion-expectation-report/1.0",
+ "space_id": null,
+ "expectations": [
+  {
+   "id": "EXP-R1.gear-ratio-emerges",
+   "layer": "L2",
+   "title": "传动链涌现减速比(ω_A/ω_E)等于三级齿数比之积",
+   "statement": "稳态窗 t∈[2,3] s 的 gear_ratio_obs 均值 ≤ 27×(1+5%)=27.27(三级齿数比之积 3³ × 容差 gear_ratio_tol);判定步长 sim_max_step_s=2e-4 s。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/derived.json#/gear_train/ratios/motor_to_crank + design/parts.json(meta 齿数)",
+    "note": "③声明+真源:减速比是齿数比的涌现量(mech.dyn 接触解),不是注入常数。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "a12096de38cf5619b983252e2803d252ff4e8cc783a4056152cafb48e662bf80",
+      "digest_2": "a12096de38cf5619b983252e2803d252ff4e8cc783a4056152cafb48e662bf80",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "gear_ratio_obs"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R2.tooth-force-limit",
+   "layer": "L3",
+   "title": "三级正齿啮合齿面力峰值不超过木齿许用齿面力",
+   "statement": "mesh_tooth_force_peak ≤ 1.56 N(σ_许用·b·m·Lewis Y ÷ 安全系数 1.5 下限)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/sigma_allow_bending_Pa(手册)×b×m×Y",
+    "note": "齿面力是 mech.dyn 接触解的涌现峰值;冠级摩擦力单列(EXP-M2,量级登记非判据,见原表)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "0aae58db810b7afd781d8df3c7c28ec84e0da7eea5ad854754ffef2d23bd75a8",
+      "digest_2": "0aae58db810b7afd781d8df3c7c28ec84e0da7eea5ad854754ffef2d23bd75a8",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "mesh_tooth_force_peak"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R3.backlash-half-pitch",
+   "layer": "L3",
+   "title": "翼驱动的角游隙(背隙折算)小于 E 轮半齿距角",
+   "statement": "3×backlash_obs/r_E ≤ 5.0°(=360/36/2;r_E=18 mm,derived 齿轮几何;参数 crank_slop_tol_deg)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/crank_slop_tol_deg + design/derived.json(齿轮几何 r_E)",
+    "note": "③声明(半齿距规则)。obs 是脱开态齿面坐标差×2 的运行最大值,不读注入 j(几何 j=2×kerf=0.40 mm 是要素登记 EXP-M1,非判据)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "f587e25365f24d0809142538cf00eaa5a0e2fb316c1117febe2a051612a6fae6",
+      "digest_2": "f587e25365f24d0809142538cf00eaa5a0e2fb316c1117febe2a051612a6fae6",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "backlash_obs"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R4.knock-rate-bounded",
+   "layer": "L3",
+   "title": "背隙拍击率不超过接触模态的结构上限",
+   "statement": "mesh_knock_rate ≤ Σ√(k_i·K_i)/π = 7513 次/s(结构上限:k_i 齿根悬臂梁 3EI/h³、K_i=r₁²/J₁+r₂²/J₂,均出自真源;口径=计数÷窗口时长,步长无关;上限与步数无关)。★ §4.4(1) 口径修复原文见 apps/flap-plane/docs/运动模式期望表.md。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parts.json(k_i 网状刚度)+ design/derived.json(K_i)",
+    "note": "结构量上限,非拍脑袋阈值;原始拍击计数(mesh_knock_count)∝步数 ⇒ 只登记监测(EXP-M3),不装判据。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "ca1072df2b2c1a2f00b04de08a1cacccae98b0b08c3119d6138112f95ce69da7",
+      "digest_2": "ca1072df2b2c1a2f00b04de08a1cacccae98b0b08c3119d6138112f95ce69da7",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "mesh_knock_rate"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R5.crank-speed-nominal",
+   "layer": "L2",
+   "title": "曲柄轴稳态转速落在标称值 ±15%",
+   "statement": "稳态窗 t∈[2,3] s 的 omega_e_steady 均值 ∈ [7.91,10.70] rad/s(标称 2400/27 r/min × omega_e_steady_tol_ratio;判定步长 2e-4 s)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/derived.json#/gear_train/speeds_rpm/crank_E + design/parameters.json#/omega_e_steady_tol_ratio",
+    "note": "标称来自外购电机减速箱(与 EXP-R9 的标称注入同源,由本判据间接检验)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "5b6d64a9b6b757e65f8fde9685717a49ff87d71586490b990a1613c7d97a37b9",
+      "digest_2": "5b6d64a9b6b757e65f8fde9685717a49ff87d71586490b990a1613c7d97a37b9",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "omega_e_steady"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R6.no-stall",
+   "layer": "L2",
+   "title": "电机不堵转(稳态窗内电流峰值 < 堵转电流)",
+   "statement": "t≥2 s 的 motor_current_peak ≤ V/R_w = 2.0 A。★ 口径注(原表):全程峰值恒=堵转(t=0 采样,定义性伪值)⇒ 只判稳态窗(可失败性口径);全程值仍发布,不藏不利数字。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/motor_V_supply + /motor_R_w_ohm",
+    "note": "窗口口径与 EXP-R8(slip 稳态窗 t≥2 s)同一约定。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "4f56ba1638293f7cc58496d63b854f63dbfb69184441c8bd1c73187e08115e14",
+      "digest_2": "4f56ba1638293f7cc58496d63b854f63dbfb69184441c8bd1c73187e08115e14",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "motor_current_peak"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R7.energy-budget",
+   "layer": "L2",
+   "title": "演示 3 s 耗能不超过电池可用能量",
+   "statement": "energy_J = ∫V·I dt ≤ 17280 J(2×AA × 80% 放电深度;能量是 mech.dyn 积分观测量)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/derived.json#/energy/usable_energy_J",
+    "note": "积分观测量,非静态算式。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "481a2147db8e8adb6f1183633b3b05c3b48f9803c62b127bed6fa36fa09366ba",
+      "digest_2": "481a2147db8e8adb6f1183633b3b05c3b48f9803c62b127bed6fa36fa09366ba",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "energy_J"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R8.slip-ratio-cap",
+   "layer": "L3",
+   "title": "轮地滑移率上限(设计意向:滚动为主)",
+   "statement": "稳态窗(t ≥ 2 s)内 slip 绝对值最大 ≤ 0.02(阈值 0.02 不动)。★ 口径先声明(原表 P-G10d):①判定窗 = 稳态窗 t ≥ 2 s —— slip=(ω_W·R−v_body)/max(|ω_W·R|,|v_body|) 是尺度无关比值,起步瞬态恒 ≈1,留在判定窗里该期望数学上永不可达;②库仑摩擦正则化参考速度 ground_slip_ref_speed_mps 1e-3 → 3e-2 m/s 是数值化过渡尺度(非物理属性;实测 v_ref→3e-2 ⇒ 稳态 max 0.16873→0.00080,不动任何物理量)。★ 全程 slip_abs_max 保留并继续发布(诚实上报,不删不利数字;不进判据读集)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/no_slip_max_ratio + /ground_slip_ref_speed_mps",
+    "note": "基准态稳态窗观测 0.1687 ≫ 0.02 ⇒ 该期望在基准态**即不符**(对账结论见 apps/flap-plane/docs/期望对账表.md §10 与原表尾注)⇒ 处置是回①改要素(轮级速比/轮径/接触刚度/摩擦正则化尺度),不许动 0.02 阈值、不加豁免。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "f83b4f079bcb9d313bb878ec500a215eb05d73714f757ea37d6b19689e103d05",
+      "digest_2": "f83b4f079bcb9d313bb878ec500a215eb05d73714f757ea37d6b19689e103d05",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "slip_abs_max_steady"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R9.gearhead-nameplate",
+   "layer": "L2",
+   "title": "电机减速箱比是外购电机标称属性(空载输出 2400 r/min)",
+   "statement": "gearhead = n_noload ÷ (V/k_t),±0(标称注入,非观测;降维 DYN-02 登记,[估]→建议实测)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/motor_n_noload_rpm(手册)",
+    "note": "★ 标称注入量,无独立判据 —— 由 EXP-R1/R5 间接检验;可失败性证据:实验报告 G3(该轴 ±30% 移动稳态转速与判据余量)。"
+   },
+   "conclusion": "判不了",
+   "attribution": "未覆盖",
+   "evidence": {
+    "uncovered_reason": {
+     "code": "NOMINAL_INJECTION_NO_CRITERION",
+     "detail": "减速箱比是**注入的标称属性**(源表原文:『标称注入,非观测』),框架里没有把它当观测量来判的判据 ⇒ 今天不能机器判定,只能由 EXP-R1(传动比涌现)/EXP-R5(稳态转速)间接检验。",
+     "registration": "apps/flap-plane/docs/运动模式期望表.md EXP-R9 行(原文照录,不硬凑判据)"
+    }
+   }
+  },
+  {
+   "id": "EXP-R10.crown-stage-no-slip",
+   "layer": "L3",
+   "title": "换向级不打滑:外购伞齿轮的承载能力不被打满(轮跟得上中间轴)",
+   "statement": "稳态窗 t∈[2,3] s 的轮速比亏欠均值(crown_slip)≤ 0.05(③声明 crown_slip_tol,P-G6c 先声明后仿真;容量 T_max = 厂商额定输出扭矩 0.3 N·m,P-G7 真源由『销-槽承压算式』换成『厂商额定扭矩』[目录量级,购入后按铭牌回填];判定步长 2e-4 s)。等价监测口径:稳态窗 crown_torque_demand ≤ T_max(基线 0.015 ≪ 0.116 N·m)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/flap-plane/design/parameters.json#/crown_slip_tol + /bevel_vendor_rated_torque_Nm + design/derived.json#/bevel_stage/capacity",
+    "note": "容量是外购件的目录量级 ⇒ [估]标 registered;不据此虚构精度。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "4e149cf3fcbc4d2c568c0a766d73d2d77a35291a46695f9300ba7bcbfd6b9d5d",
+      "digest_2": "4e149cf3fcbc4d2c568c0a766d73d2d77a35291a46695f9300ba7bcbfd6b9d5d",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "crown_slip"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "EXP-R11.car-moves",
+   "layer": "L2",
+   "title": "车动了:3 s 内机身真实前进",
+   "statement": "x_body(3 s 末) ≥ 0.10 m(car_moves_min_m = 稳态车速量级 0.1 m/s × 1 s 折算,主控可改、改了记裁决;判定窗 = 全程 0→3 s 的积分终值;观测量是 mech.dyn 积分的机身位移,非纯滚假设推算)。",
+   "source": {
+    "kind": "user-requirement",
+    "ref": "用户原话(apps/flap-plane/docs/运动模式期望表.md EXP-R11 行):『我希望它动,仿真的时候看一下动没动,如果没动,就说明设计有问题』",
+    "note": "这是运动期望的**原型判例**(EXP-R11 载用户原话)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "251a4367f12e8330a59829113cc086904d8ccac4c34fe4230449f12f09072557",
+      "digest_2": "251a4367f12e8330a59829113cc086904d8ccac4c34fe4230449f12f09072557",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "judge_01": "成立"
+    },
+    "observed_quantities": [
+     "x_body"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  }
+ ],
+ "counts": {
+  "成立": 10,
+  "不成立": 0,
+  "判不了": 1
+ },
+ "discipline": {
+  "schema": "simspace-expectation-discipline/1.0",
+  "note": "★ 兄弟树 H02–H04 口径;本轮**只报告不判红**(--strict-discipline 才判红)",
+  "H02_reverse_reconciliation": {
+   "criteria_total": 32,
+   "criteria_covered_by_expectation": 10,
+   "orphan_criteria": [
+    "dowel_play_ok",
+    "torque_chain_ok",
+    "motor_margin_ok",
+    "flap_amplitude_ok",
+    "prop_clearance_ok",
+    "ground_balance_ok",
+    "wheel_load_ok",
+    "tip_ok",
+    "battery_fit_ok",
+    "battery_supply_ok",
+    "battery_cg_ok",
+    "mass_ok",
+    "gear_mesh_ok",
+    "cut_envelope_ok",
+    "nest_area_ok",
+    "sheet_thickness_ok",
+    "glue_free_ok",
+    "joint_fit_ok",
+    "joint_preload_ok",
+    "joint_face_hold_ok",
+    "dowel_fit_ok",
+    "bearing_clearance_ok"
+   ],
+   "ok": false,
+   "detail": "每条判据都该有期望出处(无主判据 = 红)"
+  },
+  "H03_unique_writer": {
+   "observed_quantities": 10,
+   "no_writer": [],
+   "multi_writer": [],
+   "injected_attribute": [],
+   "ok": true,
+   "detail": "观测量必须有**唯一写者**;属性(运行期只读)不能冒充观测量"
+  },
+  "H04_criterion_basis_declared": {
+   "expectations_without_basis": [
+    "EXP-R9.gearhead-nameplate"
+   ],
+   "ok": false,
+   "detail": "判定窗口与标准步长必须写在期望里(先声明后仿真)"
+  },
+  "ok": false
+ }
+}

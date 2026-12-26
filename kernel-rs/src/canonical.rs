@@ -29,7 +29,17 @@ fn write_value(value: &Json, out: &mut String) {
             write_string(&text, out);
         }
         Json::Str(s) => write_string(s, out),
-        Json::Raw(text) => out.push_str(text),
+        Json::Raw(text) => {
+            // ★ P5(工单):预渲染块**就地**解析并按规范形写出 —— 与
+            //   `json::normalize(&value)` 之后再 canonical **逐字节等价**
+            //   (normalize 的定义就是"Raw ⇒ parse ⇒ 递归处理";解析失败同样保留原文)。
+            //   ⇒ `canonical_hash(&body)` 不再需要先 `normalize` ⇒ 免掉整信封深克隆
+            //   与中间树(kernel_issue 的热路径;工单 §3 P5)。
+            match crate::json::parse(text) {
+                Ok(parsed) => write_value(&parsed, out),
+                Err(_) => out.push_str(text),
+            }
+        }
         Json::Arr(items) => {
             out.push('[');
             for (index, item) in items.iter().enumerate() {

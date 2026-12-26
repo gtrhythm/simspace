@@ -1,0 +1,29 @@
+{
+ "space_id": "flap-plane-fit-v1",
+ "steps": 5,
+ "judge": {
+  "criterion": "dowel_play_ok",
+  "targets": [
+   "j_batt_in_bay",
+   "j_batt_strap",
+   "j_bevel_mesh",
+   "j_crank_rod_l",
+   "j_crank_rod_r",
+   "j_gear_ab",
+   "j_gear_bc",
+   "j_gear_bevel_drive",
+   "j_gear_ce",
+   "j_rod_wing_l",
+   "j_rod_wing_r",
+   "j_wing_hinge_l",
+   "j_wing_hinge_r"
+  ]
+ },
+ "probes": [
+  "state_records",
+  "snapshots"
+ ],
+ "params": {},
+ "definition_ref": "models/definition-b.json",
+ "definition_sha256_16": "eaefb1a9d79fdb13"
+}

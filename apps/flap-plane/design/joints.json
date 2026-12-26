@@ -1,0 +1,2852 @@
+{
+ "meta": {
+  "project": "flap-plane",
+  "title": "接口真源 —— 每一个「装得上吗 / 松不松」都变成数字(全系统零胶,白名单胶恰好 2 处)",
+  "schema": "joints[] = {id,kind,axis,members,count,male_part,female_part,nominal_w_mm,delta_mm,slot_draw_smaller_mm,interference_mm,blind_depth_mm,hole_dia_drawn_mm,dowel_dia_mm,role,note}",
+  "source_of_truth": "件 id / 轴位 / 槽榫几何全部取自 design/parts.json(meta.gear_train · meta.flap_linkage · meta.tolerance);数值口径与 design/parameters.json 一致",
+  "kind": {
+   "mortise": "通榫/盲卯槽压配(榫头画大 δ=+0.10/侧、卯槽画小 0.30、盲槽深 2.80 ⇒ 装配过盈 0.10 ∈[0.05,0.15])",
+   "tongue_slot": "槽榫/燕尾(本轮未用到,允许集合成员);★P-G9b:也用于**面接口**(face_of 指向母接口)—— 面接口只登记**一个接触面**的过盈/榫宽/槽深/承压面积,不进 lib/calc_cad.py 的 1-D 宽度链(母接口的 15 条配合账口径不变)",
+   "pin": "⌀3 销钉/销轴接口(孔画 ⌀3.00、切完 ⌀3.15~3.20,配 ⌀3 H7 销 最大 ⌀3.02 ⇒ 自由量 0.13~0.20);含齿轮啮合/滚动接触这类『挂在销轴上的运动接口』(role 里区分,不带紧固语义)",
+   "screw": "螺钉(本轮仅作为胶接口的辅助固定手段写在 note,不单独立 kind=screw 条目)",
+   "glue": "白名单胶接(全系统恰好 2 处:j_motor_mount / j_batt_bay_mount)"
+  },
+  "fit_semantics": {
+   "kerf_mm": 0.2,
+   "char_layer_mm_per_side": 0.1,
+   "mortise_chain": "名义榫宽 6.00;榫头画大 δ=+0.10/侧 ⇒ 画 6.20;卯槽画小 0.30 ⇒ 画 5.70(高 2.70、盲深 2.80);切后 榫 6.20−0.20=6.00、槽 5.70+0.20=5.90 ⇒ 装配过盈 = 6.00−5.90 = 0.10 mm ∈[0.05,0.15] ✓(榫头有效厚 = 3.0−2×0.10 = 2.80)",
+   "pin_chain": "销孔画 ⌀3.00 ⇒ 切完 ⌀3.15~3.20(割缝+锥度);⌀3 H7 销最大 ⌀3.02 ⇒ 直径自由量 0.13~0.20 mm ✓(≤0.20)",
+   "pinch_chain": "桨毂夹孔画 ⌀2.70 ⇒ 切完 ≈⌀2.95 ⇒ 夹紧 ⌀3.00 电机贯穿轴(过盈 ≈0.05,靠弹性夹持传扭)",
+   "note": "★ 全表唯一口径(parts.json meta.tolerance 逐字复述):图纸画的是名义尺寸,切完的才是配合尺寸"
+  },
+  "members_note": "members 一律为 design/parts.json 真实件 id;唯一例外 ground_01(地面,轮-地接口)。★P-G17:电机本体已立件 = motor_01(外购 GA25 级齿轮减速电机,⌀25 齿轮箱 + ⌀3 输出轴 × 12),j_motor_mount 的电机侧成员用 motor_01 承载;轴 shaft_prop_01 是真电机自带的 ⌀3 输出轴。fuse_01 为登记件(置于平台顶面),无紧固接口。dowel_*_01 钢销是紧固件硬件,在各 pin 条目的 note 里点名,不作为 members;★P-G17:batt_02(电池节 B)与 bearing_lug_c_a_01/_b_01(C 轴轴承耳片)已立件并入册;★P-G17:batt_02(电池节 B)与 bearing_lug_c_a_01/_b_01(C 轴轴承耳片)已立件并入册",
+  "r2_tags": "本表数值口径:榫卯/销孔配合=外部算的(链式算式见 fit_semantics);齿轮中心距/速比=外部算的(=parts.json meta.gear_train 逐条复述);冠齿轮(面齿轮)几何近似=纸面推断的(唯一指定项,见 j_crown_mesh/j_crown_mesh_r,docs/参数表.md R2 栏须标)",
+  "face_interfaces": "★P-G9b:每个过盈接口按**真实几何**拆成若干**面接口**(joints[] 里 kind=tongue_slot 且带 face_of/face_role 的条目):榫头的两个正交侧面 + 盲槽的槽底;通槽(无槽底)只有两个侧面;过盈接口的榫头数(count)逐个拆开。面接口 ⇒ 每个面一个成员对 ⇒ 逐面一条判定记录(照 app-assembly-bolted-plates 的先例)。"
+ },
+ "joints": [
+  {
+   "id": "j_motor_mount",
+   "kind": "glue",
+   "axis": "x",
+   "members": [
+    "motor_01",
+    "motor_mount"
+   ],
+   "count": 1,
+   "male_part": "motor_01(外购 GA25 齿轮箱 ⌀25)",
+   "female_part": "motor_mount(⌀25.4 夹持孔 + 通榫入侧梁)",
+   "role": "白名单胶 1/2:电机固定(真电机 GA25 齿轮箱 ⌀25 穿过电机座 ⌀25.4 夹持孔 + 胶接;输出轴 ⌀3 从电机座 +X 面伸出 12 mm)",
+   "note": "★P-G17 真件化:电机 = 外购 GA25 级 370 齿轮减速电机(motor_01:⌀25 齿轮箱 + ⌀3 输出轴 × 12,机长 ≈36 mm,12 V/6 V 档,输出 1360~12 rpm 共 11 档,堵转 9 kg·cm;厂商页见 docs/真机配件清单.md)。★**沿 A 轴只有 20.5 mm 空当**(原设计假定电机本体穿过 motor_mount 的 ⌀25 孔、且轴从两侧伸出 —— 真机不可能:GA25 输出轴只从齿轮箱一端伸出),⇒ 真机布局改成:电机座前移到 X −43..−40,齿轮箱(⌀25×12)穿过座孔、电机筒伸到机尾梁后方(机身 X −76..−40),真输出轴 X −40..−28 上装小齿轮(共面 X −40..−37)与桨(X −33.5..−30.5)。电机座孔 ⌀25 → ⌀25.4(真齿轮箱 ⌀25.0 + 单边 0.2 装配让位)。注意:motor_mount↔左右侧梁是榫接(j_motor_mount_rail_l/r,非胶),胶只在本接口"
+  },
+  {
+   "id": "j_batt_bay_mount",
+   "kind": "glue",
+   "axis": "z",
+   "members": [
+    "bay_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "bay_01",
+   "female_part": "deck_01",
+   "role": "白名单胶 2/2:电池仓固定到平台顶面 Z=63(胶 + 2×⌀3 压条销 dowel_batt_01/02 穿仓体让位孔压入平台销孔定位;★P-G11a-1 删除原 2 处 M2.5 螺钉孔 —— 50.5 mm 电池组占满 55 mm 仓长,⌀2.5 螺钉无立足材料且会戳进电池)",
+   "note": "仓位 X −34..0、Y −50..5,footprint 全落平台实板区、避开四个齿轮让位窗(parts.json known_deviation_notes);两节 5 号槽 ⌀14.5×50.5 沿 Y 布置;★P-G17:电池改真圆柱后**仓腔按 ⌀14.5 让位**(单槽 29.2×50.5,单边让位 0.10),压条改坐在电池顶面 Z=77.5 上"
+  },
+  {
+   "id": "j_gear_ab",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "gt_in_01",
+    "gt_mid_01"
+   ],
+   "count": 1,
+   "male_part": "gt_in_01",
+   "female_part": "gt_mid_01",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "A 级正齿啮合(运动接口,挂 ⌀3 销轴口径):z12→z36,m=1.0,b=3.0,α=20°,中心距 24.0,速比 3.0",
+   "note": "=parts.json meta.gear_train.stage_ab:A 轴=电机轴(Y0,Z25)、B 轴(Y0,Z49),啮合面 X=−40(★P-G17:小齿轮仍与 gt_mid_01 共面;真电机机身在 X ≤ −40 后侧);两轮 ⌀3.00 轮毂孔各自穿轴(A=shaft_prop_01、B=shaft_b_01),孔配合=销孔口径(切后 ⌀3.15~3.20,自由量 0.13~0.20);齿圈包络有意重叠=啮合",
+   "fit_kind": "envelope",
+   "fit_members": [
+    {
+     "id": "shaft_prop_01",
+     "kind": "bore"
+    },
+    {
+     "id": "shaft_b_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_gear_bc",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "gt_mid_pin_01",
+    "gt_out_01"
+   ],
+   "count": 1,
+   "male_part": "gt_mid_pin_01",
+   "female_part": "gt_out_01",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "B 级正齿啮合:z12→z36,m=1.0,中心距 24.0,速比 3.0",
+   "note": "=stage_bc:B 轴(Y0,Z49)→C 轴(Y23.7432,Z52.5,由 |B−C|=|C−E|=24 数值解出),啮合面 X=−10;gt_out_01 顶圆穿平台窗 window_gear_out 与左梁窗(有意)",
+   "fit_kind": "envelope",
+   "fit_members": [
+    {
+     "id": "shaft_b_01",
+     "kind": "bore"
+    },
+    {
+     "id": "shaft_c_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_gear_ce",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "gt_d_01",
+    "gt_e_01"
+   ],
+   "count": 1,
+   "male_part": "gt_d_01",
+   "female_part": "gt_e_01",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "C 级正齿啮合(扑翼支路末级):z12→z36,m=1.0,中心距 24.0,速比 3.0;总减速 27 ⇒ 曲柄轴 89 r/min ≈ 1.48 Hz",
+   "note": "=stage_ce:C 轴(Y23.7432,Z52.5)→E 轴=扑翼曲柄轴(Y0,Z56,取 Y=0 保证左右扑翼对称),啮合面 X=+20;E 轴 X 45..57 伸出端装曲柄",
+   "fit_kind": "envelope",
+   "fit_members": [
+    {
+     "id": "shaft_e_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_prop_hub",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "prop_01",
+    "shaft_prop_01"
+   ],
+   "count": 1,
+   "male_part": "shaft_prop_01",
+   "female_part": "prop_01",
+   "hole_dia_drawn_mm": 2.7,
+   "dowel_dia_mm": 3.0,
+   "role": "桨毂夹紧(画 ⌀2.70 是故意的:切完 ≈⌀2.95 ⇒ 弹性夹紧 ⌀3.00 电机贯穿轴,过盈 ≈0.05)",
+   "note": "⌀36 两叶桨、桨毂 ⌀12、盘面法向 X、站位 X=−33.5(盘 X −33.5..−30.5)★P-G17:改站到真电机输出轴上(轴伸 12 mm);桨轴=电机轴 A(Y0,Z25);桨尖 Z 7..43(离地 7 mm);孔配合口径见 meta.fit_semantics.pinch_chain",
+   "fit_kind": "envelope",
+   "fit_members": [
+    {
+     "id": "gt_in_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_crank_rod_l",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "crank_l_01",
+    "rod_l_01"
+   ],
+   "count": 1,
+   "male_part": "dowel_cl_01(⌀3 H7 销)",
+   "female_part": "crank_l_01+rod_l_01 共孔",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "左曲柄-连杆销接:曲柄销半径 r=5(四杆输入),销名义位 (Y5,Z56)(θ=0 位姿)",
+   "note": "dowel_cl_01(⌀3,X 45.2..53)穿 crank_l_01 crank_pin 孔(X 45..48)+ rod_l_01 下孔(X 49.5..52.5);孔画 ⌀3.00 ⇒ 切后 ⌀3.15~3.20 ⇒ 自由量 0.13~0.20(要能转);曲柄本体 ⌀3.00 孔穿 E 轴(轴穿孔有意重叠);有意重叠=曲柄与翼臂同平面区",
+   "fit_members": [
+    {
+     "id": "dowel_cl_01",
+     "kind": "bore"
+    },
+    {
+     "id": "shaft_e_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_crank_rod_r",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "crank_r_01",
+    "rod_r_01"
+   ],
+   "count": 1,
+   "male_part": "dowel_cr_01(⌀3 H7 销)",
+   "female_part": "crank_r_01+rod_r_01 共孔",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "右曲柄-连杆销接:销名义位 (Y−5,Z56),与左曲柄相位差 180°(左右翼反相扑动)",
+   "note": "dowel_cr_01(⌀3,X 50..57.5)穿 crank_r_01 销孔(X 54..57,镜像到 −Y)+ rod_r_01 下孔;右曲柄与左曲柄 X 错开(54..57 vs 45..48)防连杆干涉;自由量 0.13~0.20",
+   "fit_members": [
+    {
+     "id": "dowel_cr_01",
+     "kind": "bore"
+    },
+    {
+     "id": "shaft_e_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_rod_wing_l",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "rod_l_01",
+    "wing_l_boom_lug_01"
+   ],
+   "count": 1,
+   "male_part": "dowel_rl_01(⌀3 H7 销)",
+   "female_part": "rod_l_01+wing_l_boom_lug_01 共孔",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "连杆 ↔ 翼臂销座耳片:销 ⌀3 穿连杆与耳片的同轴 ⌀3 孔(★P-G12-4:销座从「翼臂板上的孔」改成**法向 ∥X 的耳片**——翼臂板是 XY 板、连杆是 YZ 板,原两件孔轴垂直 ⇒ 销副不成立)",
+   "note": "★P-G12-4:耳片 wing_*_boom_lug_01 装在翼根臂尾部口袋里;销 ⌀3 穿「连杆孔 + 耳片孔」⇒ 转动副两件的孔轴同轴(∥X)",
+   "fit_members": [
+    {
+     "id": "dowel_rl_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_rod_wing_r",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "rod_r_01",
+    "wing_r_boom_lug_01"
+   ],
+   "count": 1,
+   "male_part": "dowel_rr_01(⌀3 H7 销)",
+   "female_part": "rod_r_01+wing_r_boom_lug_01 共孔",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "连杆 ↔ 翼臂销座耳片:销 ⌀3 穿连杆与耳片的同轴 ⌀3 孔(★P-G12-4:销座从「翼臂板上的孔」改成**法向 ∥X 的耳片**——翼臂板是 XY 板、连杆是 YZ 板,原两件孔轴垂直 ⇒ 销副不成立)",
+   "note": "★P-G12-4:耳片 wing_*_boom_lug_01 装在翼根臂尾部口袋里;销 ⌀3 穿「连杆孔 + 耳片孔」⇒ 转动副两件的孔轴同轴(∥X)",
+   "fit_members": [
+    {
+     "id": "dowel_rr_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_wing_hinge_l",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "wing_l_lug_b_01",
+    "pylon_l_a_lug_01"
+   ],
+   "count": 1,
+   "male_part": "dowel_l_01(⌀3 H7 铰销,真圆杆 ∥X,X 29.5..41.5)",
+   "female_part": "wing_l_lug_b_01 + wing_l_lug_s_01 + pylon_l_a_lug_01 + pylon_l_b_lug_01(⌀3.00 孔,轴心 (Y40,Z78))",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "左翼根铰(∥X):铰轴 (Y40,Z78)=meta.flap_linkage.hinge;翼摆角 β∈[−3.77°,+23.66°](稳态摆幅 27.43°,最小传动角 104.3°,外部算的)",
+   "note": "★P-G12-4:正式成员改成**真正承力的铰链耳片**(原来挂的是 wing_l_01 + pylon_l_a_01 —— P-G11a-2 之后这两件早已互不接触,属声明漂移);其余两片耳片列入配合成员,销 ⌀3 穿四片耳片的同轴 ⌀3 孔 |★P-G15:四片耳片外廓 w 4.7→6.0 mm(E25 实测孔壁 0.1953 mm < 割缝 0.20 ⇒ 激光一割孔就与外边连通 ⇒ 耳片做不出来);⌀3.0 孔与铰轴 (Y40,Z78) 原地不动 ⇒ 孔壁 ±Y 1.4953/1.4953 mm(±Z 仍 0.8953 mm,与同族 wing_l_lug_s_01 同口径);耳片外端面 Y41.7→43.0 ⇒ 翼面 wing_l_01 根缘在 X31..41.5 退到 Y43.2(名义摆动间隙 0.2 mm 不变);铰链轴/铰销/孔径/四杆运动学一律未动",
+   "fit_members": [
+    {
+     "id": "dowel_l_01",
+     "kind": "bore"
+    },
+    {
+     "id": "wing_l_lug_s_01",
+     "kind": "bore"
+    },
+    {
+     "id": "pylon_l_b_lug_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_wing_hinge_r",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "wing_r_lug_b_01",
+    "pylon_r_a_lug_01"
+   ],
+   "count": 1,
+   "male_part": "dowel_r_01(⌀3 H7 铰销,真圆杆 ∥X,X 29.5..41.5)",
+   "female_part": "wing_r_lug_b_01 + wing_r_lug_s_01 + pylon_r_a_lug_01 + pylon_r_b_lug_01(⌀3.00 孔,轴心 (Y−40,Z78))",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "右翼根铰(∥X):铰轴 (Y−40,Z78),与左翼镜像",
+   "note": "★P-G12-4:正式成员改成**真正承力的铰链耳片**(原来挂的是 wing_l_01 + pylon_l_a_01 —— P-G11a-2 之后这两件早已互不接触,属声明漂移);其余两片耳片列入配合成员,销 ⌀3 穿四片耳片的同轴 ⌀3 孔 |★P-G15:四片耳片外廓 w 4.7→6.0 mm(E25 实测孔壁 0.1953 mm < 割缝 0.20 ⇒ 激光一割孔就与外边连通 ⇒ 耳片做不出来);⌀3.0 孔与铰轴 (Y−40,Z78) 原地不动 ⇒ 孔壁 ±Y 1.4953/1.4953 mm(±Z 仍 0.8953 mm,与同族 wing_r_lug_s_01 同口径);耳片外端面 Y−41.7→−43.0 ⇒ 翼面 wing_r_01 根缘在 X31..41.5 退到 Y−43.2(名义摆动间隙 0.2 mm 不变);铰链轴/铰销/孔径/四杆运动学一律未动",
+   "fit_members": [
+    {
+     "id": "dowel_r_01",
+     "kind": "bore"
+    },
+    {
+     "id": "wing_r_lug_s_01",
+     "kind": "bore"
+    },
+    {
+     "id": "pylon_r_b_lug_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_wheel_axle_l",
+   "kind": "pin",
+   "axis": "y",
+   "members": [
+    "wheel_l_01",
+    "axle_l_01"
+   ],
+   "count": 1,
+   "male_part": "axle_l_01(⌀3 钢轮轴)",
+   "female_part": "wheel_l_01 hub",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "左轮装轴:轮 hub ⌀3.00 孔穿 axle_l_01(∥Y,Z=22),轮随轴转(冠齿轮级驱动)",
+   "note": "轮心 (X15,Y26,Z22)、盘 Y 24.5..27.5;孔切后 ⌀3.15~3.20 vs 轴 ⌀3.00 ⇒ 自由量 0.15~0.20(≈销孔口径,轴向由轮轴-侧梁轴承位约束)"
+  },
+  {
+   "id": "j_wheel_axle_r",
+   "kind": "pin",
+   "axis": "y",
+   "members": [
+    "axle_l_01",
+    "wheel_r_01"
+   ],
+   "count": 1,
+   "male_part": "axle_l_01(⌀3 单根贯通轮轴)",
+   "female_part": "wheel_r_01(hub)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "★P-G7:单根贯通轮轴(原 axle_l/axle_r 两段 + ⌀2 横销不可行:⌀2 孔穿 ⌀3 钢轴只剩 0.5 mm 孔壁且机检 A05 实测越界 1.01 mm)⇒ 右轮改挂在同一根轴上",
+   "note": "轴 ⌀3 ∥Y 轴线 (X15,Z22) 单根贯通 Y −29..29;右轮 hub ⌀3 压配(轴穿孔有意重叠);自由量 0.15~0.20"
+  },
+  {
+   "id": "j_wheel_ground_l",
+   "kind": "pin",
+   "axis": "z",
+   "members": [
+    "wheel_l_01",
+    "ground_01"
+   ],
+   "count": 1,
+   "male_part": "wheel_l_01",
+   "female_part": "ground_01",
+   "role": "左轮-地滚动接触(运动/受力接口,非紧固;kind=pin 仅为允许集合归类,无销孔配合、不参与 dowel_fit)",
+   "note": "轮 ⌀44(parameters wheel_dia_mm=44)⇒ 轮心 Z=22 时轮缘触地 Z=0;承担法向力/摩擦/无滑移滚动判据(ground_balance/wheel_load/no_slip);⌀40 轮与冠切距 18 几何不相容,见 parts.json known_deviation_notes"
+  },
+  {
+   "id": "j_wheel_ground_r",
+   "kind": "pin",
+   "axis": "z",
+   "members": [
+    "wheel_r_01",
+    "ground_01"
+   ],
+   "count": 1,
+   "male_part": "wheel_r_01",
+   "female_part": "ground_01",
+   "role": "右轮-地滚动接触(同左,非紧固)",
+   "note": "同 j_wheel_ground_l 口径;两轮法向力之和 vs 总重残差 ≤1%(ground_balance_ok)"
+  },
+  {
+   "id": "j_batt_in_bay",
+   "kind": "pin",
+   "axis": "z",
+   "members": [
+    "batt_01",
+    "batt_02",
+    "bay_01"
+   ],
+   "count": 2,
+   "male_part": "batt_01/batt_02(2 节 ⌀14.5×50.5 真圆柱,串联 3.0 V)",
+   "female_part": "bay_01(单槽 29.2×50.5)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "电池入仓:batt_01/batt_02 **真圆柱**(⌀14.5×50.5,轴 ∥Y)落入 bay_01 单槽 29.2×50.5(两节相接 = 29.0 宽,单边让位 0.10),由 bay_strap_01+dowel_batt_01/02 压住(可拆)",
+   "note": "★P-G17:电池改为**真圆柱**(原为俯视平板 29.0×50.5×3 登记 ⇒ 高度信息缺失);电池坐在平台顶面 Z=63 上 ⇒ 电池顶面 Z=77.5 ⇒ 压条随之落到 Z 77.5..80.5;2 节 5 号碱性串联 = 3.0 V、24 g/节(parameters battery_*);battery_fit_ok 判仓体容纳 2 节 AA"
+  },
+  {
+   "id": "j_batt_strap",
+   "kind": "pin",
+   "axis": "z",
+   "members": [
+    "bay_strap_01",
+    "bay_01"
+   ],
+   "count": 2,
+   "male_part": "dowel_batt_01/02(⌀3 H7 销)",
+   "female_part": "bay_strap_01+bay_01",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "电池压条销接(非胶):压条两 ⌀3.00 孔对角布置,销下端过仓体 ⌀3.2 让位孔压入平台 ⌀3.00 销孔(deck_01 dowel_batt_1/2)",
+   "note": "★P-G17:dowel_batt_01(X −31.5..−28.5)/dowel_batt_02(X −18.5..−15.5)改为**真 ⌀3 圆杆销**(⌀3.0×18、∥Z、Z 63..81,ISO 2338/DIN 6325 m6 档);压条下移到 Z 77.5..80.5(坐在电池真顶面上),压条孔画 ⌀3.00 ⇒ 切后 ⌀3.15~3.20 ⇒ 自由量 0.13~0.20(可拆)",
+   "fit_members": [
+    {
+     "id": "dowel_batt_01",
+     "kind": "bore"
+    },
+    {
+     "id": "dowel_batt_02",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_deck_rail_l",
+   "kind": "mortise",
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 2,
+   "male_part": "rail_l_01(tenon_deck_1/3)",
+   "female_part": "deck_01(mortise_rail_l_1/3)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "平台↔左梁顶榫×2 入平台顶面盲卯槽(X=−30/+30;★P-G11a-3 取消了中间那枚 X=0 的榫:C 轴顶开让位窗 ⇒ 左梁腹板在 Z 50.4 以上被让位窗打开,梁体孤岛必须一起去掉)",
+   "note": "★P-G11a-3:面接口由 9 条减为 **6 条**(j_deck_rail_l_f1/f2/f3 + f7/f8/f9;中间榫的 f4/f5/f6 已删除);榫画 6.20/槽画 5.70 ⇒ 切后 6.00/5.90,装配过盈 0.10 不变",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": -0.5,
+     "wr": -0.5,
+     "w": 0.196736,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_deck_rail_l_f1",
+    "j_deck_rail_l_f2",
+    "j_deck_rail_l_f3",
+    "j_deck_rail_l_f7",
+    "j_deck_rail_l_f8",
+    "j_deck_rail_l_f9"
+   ],
+   "face_count": 6
+  },
+  {
+   "id": "j_deck_rail_r",
+   "kind": "mortise",
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 3,
+   "male_part": "rail_r_01(tenon_deck_1/2/3)",
+   "female_part": "deck_01(mortise_rail_r_1/2/3)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "平台↔右侧梁(镜像):顶榫 ×3 入平台盲卯槽",
+   "note": "口径同 j_deck_rail_l;过盈 0.10 ∈[0.05,0.15] ✓",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": -0.5,
+     "wr": -0.5,
+     "w": 0.196736,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_deck_rail_r_f1",
+    "j_deck_rail_r_f2",
+    "j_deck_rail_r_f3",
+    "j_deck_rail_r_f4",
+    "j_deck_rail_r_f5",
+    "j_deck_rail_r_f6",
+    "j_deck_rail_r_f7",
+    "j_deck_rail_r_f8",
+    "j_deck_rail_r_f9"
+   ],
+   "face_count": 9
+  },
+  {
+   "id": "j_nose_beam_rail_l",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(手画通榫,poly 凸出 6.2 宽/2.9 凸)",
+   "female_part": "rail_l_01(mortise_nose_beam)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "前梁↔左侧梁:前梁 +Y 端通榫入左梁盲槽(Z 48.15..53.85)",
+   "note": "榫画 6.20/槽画 5.70 ⇒ 过盈 0.10 ✓;前梁 X 42..45、E 轴承孔 bore_axis_e(Y0,Z56)",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": -1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.017069,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_nose_beam_rail_l_f1",
+    "j_nose_beam_rail_l_f2",
+    "j_nose_beam_rail_l_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_nose_beam_rail_r",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_nose_beam)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "前梁↔右侧梁(镜像)",
+   "note": "口径同 j_nose_beam_rail_l;过盈 0.10 ✓",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.017069,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_nose_beam_rail_r_f1",
+    "j_nose_beam_rail_r_f2",
+    "j_nose_beam_rail_r_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_tail_beam_rail_l",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(+Y 端通榫)",
+   "female_part": "rail_l_01(mortise_tail_beam)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "后梁↔左侧梁:后梁(X −45..−42,抬升 Z 42..60 让位电机区)端榫入左梁盲槽",
+   "note": "过盈 0.10 ✓;后梁 B 轴承孔 bore_axis_b(Y0,Z49)",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": -1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.007718,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_tail_beam_rail_l_f1",
+    "j_tail_beam_rail_l_f2",
+    "j_tail_beam_rail_l_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_tail_beam_rail_r",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_tail_beam)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "后梁↔右侧梁(镜像)",
+   "note": "口径同 j_tail_beam_rail_l;过盈 0.10 ✓",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.007718,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_tail_beam_rail_r_f1",
+    "j_tail_beam_rail_r_f2",
+    "j_tail_beam_rail_r_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_mid_wall_rail_l",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(+Y 端通榫,榫带下移避开 C 轴 Y23.74/Z51..54)",
+   "female_part": "rail_l_01(mortise_mid_wall)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "中隔墙↔左侧梁:附加件(Y=0 的 B/E/冠轴在侧梁上无轴承位 ⇒ 加本墙),端榫入左梁盲槽(Z 42..48.2)",
+   "note": "过盈 0.10 ✓;墙 X −3..0、顶面 Z=60 与平台底贴合(面接触,不立接口)",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": -1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.012765,
+     "cy": 0.0,
+     "cz": 2.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_mid_wall_rail_l_f1",
+    "j_mid_wall_rail_l_f2",
+    "j_mid_wall_rail_l_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_mid_wall_rail_r",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_mid_wall)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "中隔墙↔右侧梁(镜像)",
+   "note": "口径同 j_mid_wall_rail_l;过盈 0.10 ✓",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.012765,
+     "cy": 0.0,
+     "cz": 2.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_mid_wall_rail_r_f1",
+    "j_mid_wall_rail_r_f2",
+    "j_mid_wall_rail_r_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_motor_mount_rail_l",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(+Y 端手画榫)",
+   "female_part": "rail_l_01(mortise_motor_mount)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "电机座↔左侧梁:座板端榫入左梁盲槽(Y 21..23.9,Z 22.15..27.85)—— 榫接,非胶(胶只在 j_motor_mount 电机-座接口)",
+   "note": "过盈 0.10 ✓;电机轴线 A(Y0,Z25) 由本定位保证与 B 轴中心距 24",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": -1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.009554,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_motor_mount_rail_l_f1",
+    "j_motor_mount_rail_l_f2",
+    "j_motor_mount_rail_l_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_motor_mount_rail_r",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(−Y 端手画榫)",
+   "female_part": "rail_r_01(mortise_motor_mount)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "电机座↔右侧梁(镜像)—— 榫接,非胶",
+   "note": "口径同 j_motor_mount_rail_l;过盈 0.10 ✓",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.009554,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_motor_mount_rail_r_f1",
+    "j_motor_mount_rail_r_f2",
+    "j_motor_mount_rail_r_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_pylon_deck_l_a",
+   "kind": "mortise",
+   "axis": "z",
+   "members": [
+    "pylon_l_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_a)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "左翼铰塔柱 A↔平台:塔柱底榫入平台顶面盲槽(X=31)",
+   "note": "过盈 0.10 ✓;塔柱 X 27..35、Y 38.5..41.5,顶缘 r=1.5 缺口坐铰销(见 j_wing_hinge_l)",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 1.0,
+     "wr": 0.0,
+     "w": -0.00139,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_pylon_deck_l_a_f1",
+    "j_pylon_deck_l_a_f2",
+    "j_pylon_deck_l_a_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_pylon_deck_l_b",
+   "kind": "mortise",
+   "axis": "z",
+   "members": [
+    "pylon_l_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_b)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "左翼铰塔柱 B↔平台:第二塔柱(X 36..44,缺口 X=40)⇒ 铰销双支承;X≤44 避开翼臂扫掠带(X 46..56)",
+   "note": "过盈 0.10 ✓",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 1.0,
+     "wr": 0.0,
+     "w": -0.00139,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_pylon_deck_l_b_f1",
+    "j_pylon_deck_l_b_f2",
+    "j_pylon_deck_l_b_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_pylon_deck_r_a",
+   "kind": "mortise",
+   "axis": "z",
+   "members": [
+    "pylon_r_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_a)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "右翼铰塔柱 A↔平台(Y −41.5..−38.5,铰销轴线 (Y−40,Z78))",
+   "note": "过盈 0.10 ✓;镜像 j_pylon_deck_l_a",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 1.0,
+     "w": -0.00139,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_pylon_deck_r_a_f1",
+    "j_pylon_deck_r_a_f2",
+    "j_pylon_deck_r_a_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_pylon_deck_r_b",
+   "kind": "mortise",
+   "axis": "z",
+   "members": [
+    "pylon_r_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_b)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "右翼铰塔柱 B↔平台(X 36..44,第二支承)",
+   "note": "过盈 0.10 ✓;镜像 j_pylon_deck_l_b",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 1.0,
+     "w": -0.00139,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 0.0,
+     "cz": 0.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_pylon_deck_r_b_f1",
+    "j_pylon_deck_r_b_f2",
+    "j_pylon_deck_r_b_f3"
+   ],
+   "face_count": 3
+  },
+  {
+   "id": "j_shaft_c_bearing",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "shaft_c_01",
+    "rail_l_01"
+   ],
+   "count": 2,
+   "male_part": "shaft_c_01(⌀3 钢轴)",
+   "female_part": "rail_l_01(bore_axis_c_1/2)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "C 轴(∥X 的 ⌀3 圆杆,X −16..25.5)径向支承:★P-G17 新增两片**轴承耳片** bearing_lug_c_a_01(X −16..−13)/ bearing_lug_c_b_01(X 12..15),座孔画 ⌀3.2(切后 ⌀3.35~3.40)⇒ 与 ⌀3 杆零干涉、径向间隙 0.175~0.20 mm;耳片放在左梁 c_shaft_clearance 让位窗内(本轮把窗加深到 Z 48..60);C 轴的径向定位由**耳片座孔 + 两枚齿轮轮毂**共同承担",
+   "note": "★P-G17(销账 GAP-B18-02 的收口):C 轴原先**只有齿轮轮毂定位**(无径向轴承)⇒ 本轮按家族库条目 lib-parts-bearing-block-001 建两片轴承耳片(座孔画径/割缝/锥度/轴颈/最小壁厚口径来自该条目,app 侧注入);members 不变(shaft_c_01 与 rail_l_01)。★未解决:耳片与机架的**连接方式**(榫卯/销/胶三种都会产生新的实体重叠件对 ⇒ 需要理由册加条目,而本轮禁止改 check_consistency.py)⇒ 耳片本轮只做『座孔几何 + 接口声明』",
+   "fit_members": [
+    {
+     "id": "gt_out_01",
+     "kind": "bore"
+    },
+    {
+     "id": "gt_d_01",
+     "kind": "bore"
+    },
+    {
+     "id": "bearing_lug_c_a_01",
+     "kind": "bore"
+    },
+    {
+     "id": "bearing_lug_c_b_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_shaft_b_tail_beam",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "shaft_b_01",
+    "tail_beam_01"
+   ],
+   "count": 1,
+   "male_part": "shaft_b_01(⌀3 钢轴)",
+   "female_part": "tail_beam_01(bore_axis_b)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "B 轴↔后梁轴承座(B 轴 Y0,Z49,X −44..0.5 的 −X 端支承)",
+   "note": "自由量 0.15~0.20;轴穿孔有意重叠"
+  },
+  {
+   "id": "j_shaft_b_mid_wall",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "shaft_b_01",
+    "mid_wall_01"
+   ],
+   "count": 1,
+   "male_part": "shaft_b_01",
+   "female_part": "mid_wall_01(bore_axis_b)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "B 轴↔中隔墙轴承座(+X 端支承,孔位 (Y0,Z49))",
+   "note": "自由量 0.15~0.20;B 轴穿 gt_mid_01/gt_mid_pin_01 轮毂(有意重叠)"
+  },
+  {
+   "id": "j_shaft_e_mid_wall",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "shaft_e_01",
+    "mid_wall_01"
+   ],
+   "count": 1,
+   "male_part": "shaft_e_01(⌀3 钢曲柄轴)",
+   "female_part": "mid_wall_01(bore_axis_e)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "E 轴(扑翼曲柄轴)↔中隔墙轴承座(−X 端支承,孔位 (Y0,Z56))",
+   "note": "自由量 0.15~0.20;E 轴 X −3..58,穿 gt_aux_e_01/gt_e_01/曲柄(有意重叠);曲柄段悬伸属正常(小载荷)"
+  },
+  {
+   "id": "j_shaft_e_nose_beam",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "shaft_e_01",
+    "nose_beam_01"
+   ],
+   "count": 1,
+   "male_part": "shaft_e_01",
+   "female_part": "nose_beam_01(bore_axis_e)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "E 轴↔前梁轴承座(+X 端支承,孔位 (Y0,Z56))",
+   "note": "自由量 0.15~0.20;曲柄 crank_l/r_01 装在前梁外侧 X 45..57"
+  },
+  {
+   "id": "j_axle_l_rail",
+   "kind": "pin",
+   "axis": "y",
+   "members": [
+    "axle_l_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "axle_l_01(⌀3 钢轮轴 ∥Y)",
+   "female_part": "rail_l_01(bore_wheel_axle)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "左轮轴↔左梁轴承座:孔位 (X16.5,Z22) 定轮轴高度 ⇒ 轮心 Z=22、轮缘触地",
+   "note": "自由量 0.15~0.20;轮轴 Y 0..29,穿 wp_fl_01 hub + 左轮 hub(有意重叠)"
+  },
+  {
+   "id": "j_axle_r_rail",
+   "kind": "pin",
+   "axis": "y",
+   "members": [
+    "axle_l_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "axle_l_01(⌀3 单根贯通轮轴)",
+   "female_part": "rail_r_01(bore_wheel_axle)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "轮轴在右梁的轴承位(单根贯通轴,同一根轴同时过左右梁)",
+   "note": "自由量 0.15~0.20;轴穿右梁 bore_wheel_axle 槽(有意重叠)"
+  },
+  {
+   "id": "j_gear_bevel_drive",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "gt_bevel_drive_e_01",
+    "gt_bevel_drive_i_01"
+   ],
+   "count": 1,
+   "male_part": "gt_bevel_drive_e_01",
+   "female_part": "gt_bevel_drive_i_01",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "★P-G7 新增 1:1 直齿取力级(z34→z34,m=1.0,中心距 34=(34+34)/2;E 轴 Z=56 ↔ 中间轴 Z=22)",
+   "note": "=stage_bevel_drive:这一级由**锥顶条件**逼出来(要素级偏差 D1):E 轴与轮轴异面 34 mm,单对离散锥齿轮无公共锥顶 ⇒ 先用一级 1:1 直齿把动力取到中间轴(Z=22),再由外购 1:1 伞齿轮副换向到轮轴。1:1 ⇒ 轮速 = 曲柄轴速 88.89 r/min",
+   "fit_members": [
+    {
+     "id": "shaft_e_01",
+     "kind": "bore"
+    },
+    {
+     "id": "shaft_bevel_i_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_bevel_mesh",
+   "kind": "pin",
+   "axis": "x⊥y",
+   "members": [
+    "bevel_e_01",
+    "bevel_w_01"
+   ],
+   "count": 1,
+   "male_part": "bevel_w_01",
+   "female_part": "bevel_e_01",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.02,
+   "role": "★P-G7 外购 1:1 伞齿轮副(1 模 20T×20T,⌀3 孔):轴交角 90°,公共锥顶 (X15,Y0,Z22),节圆 ⌀20,速比 1:1(中间轴 ↔ 轮轴)",
+   "note": "=stage_bevel:★R2 栏由「纸面推断」改为「外部算/实体件」—— 真三维接触由实体件承担(这正是 RED-20 的关闭条件);锥顶位置由两轴实交点决定(中间轴 Z=22 与轮轴 Z=22 同高)",
+   "fit_kind": "envelope",
+   "fit_members": [
+    {
+     "id": "shaft_bevel_i_01",
+     "kind": "bore"
+    }
+   ]
+  },
+  {
+   "id": "j_bevel_mount_bearing",
+   "kind": "pin",
+   "axis": "x",
+   "members": [
+    "shaft_bevel_i_01",
+    "bevel_mount_01"
+   ],
+   "count": 1,
+   "male_part": "shaft_bevel_i_01(⌀3 钢中间轴)",
+   "female_part": "bevel_mount_01(bore_bevel_shaft)",
+   "hole_dia_drawn_mm": 3.0,
+   "dowel_dia_mm": 3.0,
+   "role": "中间轴(∥X,Y0,Z22)在支架板上的轴承位(支架板 X 26..29)",
+   "note": "自由量 0.15~0.20(孔画 ⌀3.0、切后 ⌀3.2、轴 ⌀3);支架板另以通榫入右梁定位"
+  },
+  {
+   "id": "j_bevel_mount_rail",
+   "kind": "mortise",
+   "axis": "y",
+   "members": [
+    "bevel_mount_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "bevel_mount_01(通榫,手画入轮廓)",
+   "female_part": "rail_r_01(slot_bevel_mount)",
+   "nominal_w_mm": 6.0,
+   "delta_mm": 0.1,
+   "slot_draw_smaller_mm": 0.3,
+   "interference_mm": 0.1,
+   "blind_depth_mm": 2.8,
+   "role": "支架板通榫入右梁盲槽(定位支架,不承力矩)",
+   "note": "榫画 6.20(δ=+0.10/侧)→ 切后 6.00;槽画 5.70 → 切后 5.90 ⇒ 装配过盈 0.10 ∈[0.05,0.15];榫头有效厚 2.80 mm",
+   "load_path": {
+    "channels": [
+     "wing_l",
+     "wing_r",
+     "weight",
+     "crank_y",
+     "crank_z"
+    ],
+    "channel_note": "wing_l/wing_r=翼反力(运行期 flap_T_react_±÷力臂,向上为正);weight=总重(runtime total_weight_N);crank_y/crank_z=曲柄负载力矩折算的当量切向力按曲柄角分解",
+    "ax": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.0,
+     "cy": 1.0,
+     "cz": 0.0
+    },
+    "lat": {
+     "wl": 0.0,
+     "wr": 0.0,
+     "w": 0.003449,
+     "cy": 0.0,
+     "cz": 1.0
+    },
+    "sign": "ax>0 = 拉拔方向(把榫头从槽里拔出来);lat = 榫宽方向的横向载荷"
+   },
+   "face_ids": [
+    "j_bevel_mount_rail_f1",
+    "j_bevel_mount_rail_f2"
+   ],
+   "face_count": 2
+  },
+  {
+   "id": "j_deck_rail_l_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_l",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "rail_l_01(tenon_deck_1)",
+   "female_part": "deck_01(mortise_rail_l_1)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck_1 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_l_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_l",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "rail_l_01(tenon_deck_1)",
+   "female_part": "deck_01(mortise_rail_l_1)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck_1 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_l_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_l",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "rail_l_01(tenon_deck_1)",
+   "female_part": "deck_01(mortise_rail_l_1)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_rail_l_1 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_deck_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 0.333333,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_l_f7",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_l",
+   "face_role": "side_1",
+   "face_tenon": 3,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "rail_l_01(tenon_deck_3)",
+   "female_part": "deck_01(mortise_rail_l_3)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck_3 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_l 的第 3 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_l_f8",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_l",
+   "face_role": "side_2",
+   "face_tenon": 3,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "rail_l_01(tenon_deck_3)",
+   "female_part": "deck_01(mortise_rail_l_3)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck_3 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_l 的第 3 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_l_f9",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_l",
+   "face_role": "bottom",
+   "face_tenon": 3,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "rail_l_01(tenon_deck_3)",
+   "female_part": "deck_01(mortise_rail_l_3)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_rail_l_3 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_deck_rail_l 的第 3 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 0.333333,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_1/2/3)",
+   "female_part": "deck_01(mortise_rail_r_1/2/3)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck_1 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_1/2/3)",
+   "female_part": "deck_01(mortise_rail_r_1/2/3)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck_1 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_1/2/3)",
+   "female_part": "deck_01(mortise_rail_r_1/2/3)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_rail_r_1 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 0.333333,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f4",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 2,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_2#2)",
+   "female_part": "deck_01(mortise_rail_r_2#2)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck_2 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 2 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f5",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 2,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_2#2)",
+   "female_part": "deck_01(mortise_rail_r_2#2)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck_2 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 2 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f6",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 2,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_2#2)",
+   "female_part": "deck_01(mortise_rail_r_2#2)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_rail_r_2 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 2 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 0.333333,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f7",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 3,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_3#3)",
+   "female_part": "deck_01(mortise_rail_r_3#3)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck_3 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 3 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f8",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 3,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_3#3)",
+   "female_part": "deck_01(mortise_rail_r_3#3)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck_3 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 3 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.166667,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_deck_rail_r_f9",
+   "kind": "tongue_slot",
+   "face_of": "j_deck_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 3,
+   "axis": "z",
+   "members": [
+    "deck_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "rail_r_01(tenon_deck_3#3)",
+   "female_part": "deck_01(mortise_rail_r_3#3)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_rail_r_3 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_deck_rail_r 的第 3 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 0.333333,
+   "face_load_share_lat": 0.333333
+  },
+  {
+   "id": "j_nose_beam_rail_l_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_nose_beam_rail_l",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(手画通榫,poly 凸出 6.2 宽/2.9 凸)",
+   "female_part": "rail_l_01(mortise_nose_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_nose_beam_01_1 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_nose_beam_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_nose_beam_rail_l_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_nose_beam_rail_l",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(手画通榫,poly 凸出 6.2 宽/2.9 凸)",
+   "female_part": "rail_l_01(mortise_nose_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_nose_beam_01_1 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_nose_beam_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_nose_beam_rail_l_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_nose_beam_rail_l",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(手画通榫,poly 凸出 6.2 宽/2.9 凸)",
+   "female_part": "rail_l_01(mortise_nose_beam)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_nose_beam 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_nose_beam_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_nose_beam_rail_r_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_nose_beam_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_nose_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_nose_beam_01_2 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_nose_beam_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_nose_beam_rail_r_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_nose_beam_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_nose_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_nose_beam_01_2 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_nose_beam_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_nose_beam_rail_r_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_nose_beam_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "nose_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "nose_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_nose_beam)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_nose_beam 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_nose_beam_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_tail_beam_rail_l_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_tail_beam_rail_l",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(+Y 端通榫)",
+   "female_part": "rail_l_01(mortise_tail_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_tail_beam_01_1 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_tail_beam_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_tail_beam_rail_l_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_tail_beam_rail_l",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(+Y 端通榫)",
+   "female_part": "rail_l_01(mortise_tail_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_tail_beam_01_1 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_tail_beam_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_tail_beam_rail_l_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_tail_beam_rail_l",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(+Y 端通榫)",
+   "female_part": "rail_l_01(mortise_tail_beam)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_tail_beam 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_tail_beam_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_tail_beam_rail_r_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_tail_beam_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_tail_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_tail_beam_01_2 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_tail_beam_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_tail_beam_rail_r_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_tail_beam_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_tail_beam)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_tail_beam_01_2 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_tail_beam_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_tail_beam_rail_r_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_tail_beam_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "tail_beam_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "tail_beam_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_tail_beam)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_tail_beam 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_tail_beam_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_mid_wall_rail_l_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_mid_wall_rail_l",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(+Y 端通榫,榫带下移避开 C 轴 Y23.74/Z51..54)",
+   "female_part": "rail_l_01(mortise_mid_wall)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_mid_wall_01_1 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_mid_wall_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_mid_wall_rail_l_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_mid_wall_rail_l",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(+Y 端通榫,榫带下移避开 C 轴 Y23.74/Z51..54)",
+   "female_part": "rail_l_01(mortise_mid_wall)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_mid_wall_01_1 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_mid_wall_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_mid_wall_rail_l_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_mid_wall_rail_l",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(+Y 端通榫,榫带下移避开 C 轴 Y23.74/Z51..54)",
+   "female_part": "rail_l_01(mortise_mid_wall)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_mid_wall 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_mid_wall_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_mid_wall_rail_r_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_mid_wall_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_mid_wall)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_mid_wall_01_2 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_mid_wall_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_mid_wall_rail_r_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_mid_wall_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_mid_wall)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_mid_wall_01_2 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_mid_wall_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_mid_wall_rail_r_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_mid_wall_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "mid_wall_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "mid_wall_01(−Y 端通榫)",
+   "female_part": "rail_r_01(mortise_mid_wall)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_mid_wall 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_mid_wall_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_motor_mount_rail_l_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_motor_mount_rail_l",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(+Y 端手画榫)",
+   "female_part": "rail_l_01(mortise_motor_mount)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_motor_mount_1 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_motor_mount_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_motor_mount_rail_l_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_motor_mount_rail_l",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(+Y 端手画榫)",
+   "female_part": "rail_l_01(mortise_motor_mount)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_motor_mount_1 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_motor_mount_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_motor_mount_rail_l_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_motor_mount_rail_l",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_l_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(+Y 端手画榫)",
+   "female_part": "rail_l_01(mortise_motor_mount)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_motor_mount 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_motor_mount_rail_l 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_motor_mount_rail_r_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_motor_mount_rail_r",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(−Y 端手画榫)",
+   "female_part": "rail_r_01(mortise_motor_mount)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 hand_motor_mount_2 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_motor_mount_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_motor_mount_rail_r_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_motor_mount_rail_r",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(−Y 端手画榫)",
+   "female_part": "rail_r_01(mortise_motor_mount)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 hand_motor_mount_2 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_motor_mount_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_motor_mount_rail_r_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_motor_mount_rail_r",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "motor_mount",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "motor_mount(−Y 端手画榫)",
+   "female_part": "rail_r_01(mortise_motor_mount)",
+   "face_normal": "y",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_motor_mount 的盲槽底面,法向 y = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_motor_mount_rail_r 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_l_a_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_l_a",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_l_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_a)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_l_a 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_l_a_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_l_a",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_l_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_a)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_l_a 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_l_a_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_l_a",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_l_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_a)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_pylon_l_a 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_pylon_deck_l_a 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_l_b_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_l_b",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_l_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_b)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_l_b 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_l_b_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_l_b",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_l_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_b)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_l_b 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_l_b_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_l_b",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_l_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_l_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_l_b)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_pylon_l_b 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_pylon_deck_l_b 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_r_a_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_r_a",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_r_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_a)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_r_a 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_r_a_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_r_a",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_r_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_a)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_r_a 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_r_a_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_r_a",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_r_a_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_a_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_a)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_pylon_r_a 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_pylon_deck_r_a 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_r_b_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_r_b",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_r_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_b)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面1(榫头 tenon_deck 的一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_r_b 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_r_b_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_r_b",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_r_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_b)",
+   "face_normal": "x",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 7.84,
+   "role": "侧面2(榫头 tenon_deck 的另一侧壁面,法向 x;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_pylon_deck_r_b 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 2.800 / 榫有效厚 2.800;承压面积 7.840 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_pylon_deck_r_b_f3",
+   "kind": "tongue_slot",
+   "face_of": "j_pylon_deck_r_b",
+   "face_role": "bottom",
+   "face_tenon": 1,
+   "axis": "z",
+   "members": [
+    "pylon_r_b_01",
+    "deck_01"
+   ],
+   "count": 1,
+   "male_part": "pylon_r_b_01(tenon_deck)",
+   "female_part": "deck_01(mortise_pylon_r_b)",
+   "face_normal": "z",
+   "face_interference_mm": 0.1,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 2.9,
+   "engaged_depth_mm": 2.8,
+   "slot_depth_mm": 2.8,
+   "bearing_area_mm2": 16.8,
+   "role": "槽底(卯槽 mortise_pylon_r_b 的盲槽底面,法向 z = 装配轴;轴向压入 0.100 mm)",
+   "note": "面接口(母接口 j_pylon_deck_r_b 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.100 / 槽深 2.800 / 榫有效厚 2.800;承压面积 16.800 mm²",
+   "face_load_share_ax": 1.0,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_bevel_mount_rail_f1",
+   "kind": "tongue_slot",
+   "face_of": "j_bevel_mount_rail",
+   "face_role": "side_1",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "bevel_mount_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "bevel_mount_01(通榫,手画入轮廓)",
+   "female_part": "rail_r_01(slot_bevel_mount)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 3.5,
+   "engaged_depth_mm": 3.0,
+   "slot_depth_mm": 3.0,
+   "bearing_area_mm2": 8.4,
+   "role": "侧面1(榫头 hand_bevel_mount_01_1 的一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_bevel_mount_rail 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 3.000 / 榫有效厚 2.800;承压面积 8.400 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  },
+  {
+   "id": "j_bevel_mount_rail_f2",
+   "kind": "tongue_slot",
+   "face_of": "j_bevel_mount_rail",
+   "face_role": "side_2",
+   "face_tenon": 1,
+   "axis": "y",
+   "members": [
+    "bevel_mount_01",
+    "rail_r_01"
+   ],
+   "count": 1,
+   "male_part": "bevel_mount_01(通榫,手画入轮廓)",
+   "female_part": "rail_r_01(slot_bevel_mount)",
+   "face_normal": "z",
+   "face_interference_mm": 0.05,
+   "tenon_w_mm": 6.0,
+   "slot_w_mm": 5.9,
+   "tenon_thk_mm": 2.8,
+   "slot_thk_mm": 3.5,
+   "engaged_depth_mm": 3.0,
+   "slot_depth_mm": 3.0,
+   "bearing_area_mm2": 8.4,
+   "role": "侧面2(榫头 hand_bevel_mount_01_1 的另一侧壁面,法向 z;单边过盈 0.050 mm)",
+   "note": "面接口(母接口 j_bevel_mount_rail 的第 1 个榫头的接触面)⇒ 逐面一条成员对;几何取自 design/parts.json(榫头 tabs/手画 poly + 卯槽 holes)经 lib/parts_geom.py 解析:切后榫宽 6.000 / 槽宽 5.900 / 单边过盈 0.050 / 槽深 3.000 / 榫有效厚 2.800;承压面积 8.400 mm²",
+   "face_load_share_ax": 0.5,
+   "face_load_share_lat": 1.0
+  }
+ ]
+}

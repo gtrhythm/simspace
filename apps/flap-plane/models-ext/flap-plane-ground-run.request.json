@@ -1,0 +1,18 @@
+{
+ "space_id": "flap-plane-ground-run-v1",
+ "steps": 15000,
+ "judge": {
+  "criterion": "ground_balance_ok",
+  "targets": [
+   "judge_01"
+  ]
+ },
+ "probes": [
+  "state_records",
+  "snapshots"
+ ],
+ "params": {},
+ "_needs_registry": true,
+ "definition_ref": "models/definition-c.json",
+ "definition_sha256_16": "27cfc301e8ef46f2"
+}

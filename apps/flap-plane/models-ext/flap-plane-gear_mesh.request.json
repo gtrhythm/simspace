@@ -1,0 +1,19 @@
+{
+ "space_id": "flap-plane-gear_mesh-v1",
+ "steps": 2,
+ "judge": {
+  "criterion": "gear_mesh_ok",
+  "targets": [
+   "j_gear_ab",
+   "j_gear_bc",
+   "j_gear_ce"
+  ]
+ },
+ "probes": [
+  "state_records"
+ ],
+ "params": {},
+ "_needs_registry": true,
+ "definition_ref": "models/definition-c.json",
+ "definition_sha256_16": "27cfc301e8ef46f2"
+}

@@ -987,6 +987,11 @@ pub struct SlotPlan {
     pub qid: usize,
     pub indices: Vec<u32>,
     pub text: bool,
+    /// ★ P2:这个槽读的是**冻结属性**(装载期定值、运行期三重不可写)⇒
+    ///   `PreparedCall::new` 的首次 gather **照常填**(值就在那儿),
+    ///   但 `refresh()` **跳过**(每步重搬常量 = 白搬;telehand 属性位占 93.6%,
+    ///   工单 §1.4)。属性仍在读集里 ⇒ ADR-0061 读侧对账不受影响(只改搬运,不改声明)。
+    pub static_slot: bool,
 }
 
 impl SlotPlan {
@@ -1125,7 +1130,15 @@ impl PreparedCall {
             params_c: None,
         };
         call.link();
-        call.refresh(state);
+        // ★ P2:首次 gather **必须全量填**(含 static_slot)—— 这是"装载期参数覆盖之后"
+        //   的那一次,冻结属性的值就在这儿进槽;此后的 `refresh()` 才跳过 static 槽。
+        //   (若这里也走 refresh,static 槽永远停留在 0 ⇒ 扩展读属性读到 0 ⇒ 判定全变。)
+        for index in 0..call.read_plans.len() {
+            gather(state, &call.read_plans[index], &mut call.input.read_slots[index]);
+        }
+        for index in 0..call.write_plans.len() {
+            gather(state, &call.write_plans[index], &mut call.input.write_slots[index]);
+        }
         call
     }
 
@@ -1299,6 +1312,11 @@ impl PreparedCall {
     pub fn refresh(&mut self, state: &StateStore) {
         for index in 0..self.read_plans.len() {
             let plan = &self.read_plans[index];
+            // ★ P2:冻结属性槽在 `new()` 的首次 gather 已填好(装载期参数覆盖之后),
+            //   运行期值不变 ⇒ 每步重搬是白搬 ⇒ 跳过。**只改搬运,不改声明/读集。**
+            if plan.static_slot {
+                continue;
+            }
             gather(state, plan, &mut self.input.read_slots[index]);
         }
         for index in 0..self.write_plans.len() {

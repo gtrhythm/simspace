@@ -9,6 +9,12 @@
 | `E3.wrist-carrying` | L1 | 判不了 | 未覆盖 | 设备随手一起转(穿戴保持) |
 | `E4.master-effort-within-human-limit` | L2 | 判不了 | 无鉴别力 | 主端所需关节力矩不超过人的能力上限 |
 
+## 期望纪律(兄弟树 H02–H04 口径 · 只报告不判红)
+
+- **H02 判据↔期望双向对账**:2/9 条判据有期望出处 · **无主判据 7 条**:fidelity_ok, backlash_ok, cable_loss_ok, tension_variation_ok, assist_gain_ok, tip_force_ok, energy_ok
+- **H03 观测量唯一写者**:2 个观测量 · 无写者 0 · 多写者 0 · 属性冒充 0
+- **H04 判定口径已声明**:4 条期望缺口径声明 · E1.motion-realized, E2.tip-force-delivered, E3.wrist-carrying, E4.master-effort-within-human-limit
+
 ## `E1.motion-realized` —— 手真的动了(运动指令被执行)
 
 - **说法**:在 G-worn-motion 工况下,运动剖面走到 0.60 s 时,五指与手腕的指令角都应到达各自满行程(运动比例 ≥ 0.99)。

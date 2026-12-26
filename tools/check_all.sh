@@ -199,6 +199,15 @@ run "推车母例 · 期望仲裁(ADR-0074)" bash -c 'python3 tools/validate/che
   --app-dir apps/benchmark/experiments/push-cart --steps 100' 
 
 run "高速基线自洽"              bash tools/perf_gate.sh
+# ★ **每步成本账单**(2026-12-26 · perf-workorder P0 §3.3):消融法把"一步的钱花在哪"落成账单
+#   ⇒ ⚠ **只打印、不判红**:账单是**度量底座**,共享机慢/抖动不该把门禁跑红
+#     (判"基线自洽"的红由上面的 perf_gate.sh(S1–S7)守;正式红项不含本条)
+BILL_LOG="$LOGDIR/每步成本账单.log"
+if python3 tools/validate/perf_bill.py --only laser --rounds 1 --repeats 3 > "$BILL_LOG" 2>&1; then
+  printf "  ✓ %-38s     (只打印不判红 · 日志:%s)\n" "每步成本账单" "$BILL_LOG"
+else
+  printf "  ⚠ %-38s     (账单跑失败,不计 FAIL;日志:%s)\n" "每步成本账单" "$BILL_LOG"
+fi
 # ★ **M8c 交付门禁**:CAD 装配 STEP 的**位置/结构/命名/在动**四档判定
 #   (2026-12-14 用户实测「motion 里的 CAD 感觉不太对」⇒ 根因:资产分支没把世界中心烘进顶点
 #    ⇒ 整机堆在原点 ⇒ 已修;此门禁把这类缺陷钉住:无参扫四台 apps/<app>/run/out/dynamic-cad/motion)

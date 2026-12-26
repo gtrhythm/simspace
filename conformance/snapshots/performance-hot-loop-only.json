@@ -10749,18 +10749,18 @@
     }
   ],
   "exit_code": 0,
-  "kernel_issued": "115d5f43110456041b0f50105a50541c5a461013044e13041d004d5c5a164c515a5a49520858164b0c5f40130354561b0851110d50081b5b4a444d031b130517",
+  "kernel_issued": "160b0f414604055c4b535210575c5d1a59451611531944044a041e575710165b565f1a040a5814450b5444445357071b525c455c04084b0d161213011a15574d",
   "probes": {
     "hot_loop": {
       "extension_calls": 12500,
       "members": 100,
-      "ns_per_member_step": 4656.006,
-      "projected_10k_step_seconds": 0.04656006,
-      "projected_1m_step_seconds": 4.656006,
+      "ns_per_member_step": 4928.614,
+      "projected_10k_step_seconds": 0.04928613999999999,
+      "projected_1m_step_seconds": 4.928614,
       "repeats": 5,
       "steps": 1,
       "substeps": 10,
-      "total_ns": 2328003
+      "total_ns": 2464307
     }
   },
   "provenance": {
@@ -10823,7 +10823,7 @@
       "extension_calls": 2500,
       "steps": 1,
       "time": 0.1,
-      "wall_seconds": 0.001498
+      "wall_seconds": 0.001522
     },
     "conclusion_counts": {
       "不成立": 0,
