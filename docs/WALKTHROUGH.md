@@ -1289,6 +1289,9 @@ ABI 的粒度是**一次调用处理整个作用域目标集**(不是逐目标�
 | 153 | `cs-supply-degenerate-efficiency` | **退化**:变换效率非法(`converter_eff = 0`)⇒ 行为返回 `BAD_RESULT` ⇒ 判据落 **判不了** | I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
 | 154 | `cs-actuate-input-source-write` | **输入源不可被写**(ADR-0059):给 `cs.actuate` 的写集塞输入源 ⇒ **装载期**红 `INPUT_SOURCE_WRITE` | I-4 · I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
 | 155 | `cs-mount-input-source-write` | **输入源不可被写**:给 `cs.mount` 的写集塞输入源 ⇒ **装载期**红 `INPUT_SOURCE_WRITE` | I-4 · I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
+| 157 | `mech-ballistic-parabola` | ★ **重力**(第一次进框架):`mech.ballistic` ⇒ g=10、初速 (3,4,5) ⇒ 飞行时间 **1 s**、落点 (3,4)、**射程 5**(3-4-5 精确命中) | I-1 · I-6 | — | §11 |
+| 158 | `mech-push-slide-stuck` | ★ **推不动**(推车母例):静摩擦顶住(20 N ≤ μ_s·N = 30 N)⇒ 位移 **0**、`moved = 0` ⇒ 「推了没被带走」 | I-1 · I-6 | — | §11 |
+| 159 | `mech-push-slide-slides` | ★ **被带走**(推车母例):40 N > 静摩擦上限 ⇒ 起动 a = 2 m/s² ⇒ 100 步 × 0.01 s ⇒ 位移 **1.01 m**(解析 1.0 m,+1%) | I-1 · I-6 | — | §11 |
 | 156 | `cs-supply-input-source-write` | **输入源不可被写**:给 `cs.supply` 的写集塞输入源 ⇒ **装载期**红 `INPUT_SOURCE_WRITE` | I-4 · I-15 | `定义`语义错误 · 退出码 2 | §11 · §13 |
 
 > ⇒ **机检**:遍历 `conformance/cases/*.json`,**每个 id 都必须出现在本节**(覆盖率 100%);

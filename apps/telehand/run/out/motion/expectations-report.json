@@ -47,6 +47,12 @@
      "master_drive_ring": "成立",
      "master_drive_pinky": "成立"
     },
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
     "attribution_reason": "成立 ⇒ 无需归因"
    }
   },
@@ -94,6 +100,12 @@
      "master_drive_middle": "成立",
      "master_drive_ring": "成立",
      "master_drive_pinky": "成立"
+    },
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
     },
     "attribution_reason": "成立 ⇒ 无需归因"
    }

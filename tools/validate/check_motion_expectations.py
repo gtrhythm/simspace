@@ -38,8 +38,13 @@ ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 APP = os.path.join(ROOT, "apps", "telehand")
 SPACE_PATH = os.path.join(APP, "space", "telehand.json")
 EXPECT_PATH = os.path.join(APP, "catalog", "motion-expectations.json")
+VARIANTS_DIR = os.path.join(APP, "variants")
 KERNEL = os.path.join(ROOT, "kernel-rs", "target", "release", "simspace-kernel")
 OUT_DIR = os.path.join(APP, "run", "out", "motion")
+# ★ **可配置**(2026-12-26 · ADR-0074):同一套仲裁程序要能判**别的**场景
+#   (推车母例:apps/benchmark/experiments/push-cart/)⇒ 默认值保持 telehand 原样。
+STEPS_OVERRIDE = 0
+BASELINE_APP = APP
 
 
 # ---------------------------------------------------------------------------
@@ -79,8 +84,9 @@ def run_case(space: dict, params: dict, criterion: str, targets: list, steps: in
     """跑一次内核 ⇒ 返回信封(失败 ⇒ {"_error": ...})。"""
     if not os.path.isfile(KERNEL):
         return {"_error": "找不到内核:%s" % KERNEL}
+    space_id = space.get("id") or os.path.splitext(os.path.basename(SPACE_PATH))[0].replace(".space", "")
     req = {
-        "space_id": space.get("id", "telehand"),
+        "space_id": space_id,
         "definition": space,
         "steps": steps,
         "params": params,
@@ -255,9 +261,18 @@ def cross_check_chain(space: dict, expectation: dict, envelope: dict) -> dict:
 
 
 def check_baseline() -> dict:
-    """**基线回归**:预算轨没有漂移(静态结论不能被动态轨偷偷改掉)。"""
-    proc = subprocess.run([sys.executable, os.path.join(APP, "tools", "budget.py"), "--check"],
-                          capture_output=True, text=True, cwd=APP)
+    """**基线回归**:预算轨没有漂移(静态结论不能被动态轨偷偷改掉)。
+
+    ★ 只对**有预算轨**的场景适用(有 `tools/budget.py`)⇒ 没有就**跳过并说明**,
+      不假装跑过(诚实边界)。
+    """
+    budget_py = os.path.join(BASELINE_APP, "tools", "budget.py")
+    if not os.path.isfile(budget_py):
+        return {"ok": True, "skipped": True,
+                "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;"
+                          "本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"}
+    proc = subprocess.run([sys.executable, budget_py, "--check"],
+                          capture_output=True, text=True, cwd=BASELINE_APP)
     return {"ok": proc.returncode == 0, "returncode": proc.returncode,
             "stdout_tail": proc.stdout[-400:], "stderr_tail": proc.stderr[-200:]}
 
@@ -265,6 +280,60 @@ def check_baseline() -> dict:
 # ---------------------------------------------------------------------------
 # ② 期望判定 + ③ 归因
 # ---------------------------------------------------------------------------
+
+
+def pair_attr_values(space: dict, params: dict, pair_id: str) -> dict:
+    """某个成员对上的**对级属性值**(已套上该变体的装载期覆盖)。"""
+    out = {}
+    for attr in space.get("attributes") or []:
+        own = attr.get("owner") or {}
+        if own.get("id") == pair_id:
+            out[attr.get("name")] = attr.get("value")
+    for key, value in (params or {}).items():
+        if not isinstance(key, str) or key.startswith("_"):
+            continue
+        name, _, rest = key.partition("@")
+        if rest == "pair:%s" % pair_id:
+            out[name] = value
+    return out
+
+
+def check_preconditions(space: dict, params: dict, expectation: dict) -> dict:
+    """期望自己声明的**适用前提**(`preconditions`)在本工况是否成立。
+
+    ★ **为什么要有它**(2026-12-26 实测逼出来的):没有它 ⇒ 期望不成立时只能归「设计缺口」
+      ⇒ 「**期望不适用**」与「**设计没做到**」分不开(实测:推车母例 C2 被归成设计缺口)
+      ⇒ ⇒ 用户那句「当然我们也可以说期望本身有问题」就没有落点。
+    ★ 判据形式:`{"quantity": <对级量名>, "op": ">" | ">=" | "<" | "<=" | "==", "value": <数>}`
+      ⇒ 取该变体覆盖后的对级属性值比较(装载期覆盖 ⇒ 就是 `params` 里的值)。
+    ★ 没声明 `preconditions` ⇒ 恒成立(不拦着旧声明)。
+    """
+    items = expectation.get("preconditions") or []
+    if not items:
+        return {"ok": True, "declared": 0, "failed": [],
+                "note": "这条期望没声明适用前提 ⇒ 前提恒成立"}
+    targets = (expectation.get("applies_if") or {}).get("targets") or []
+    if not targets:
+        return {"ok": False, "declared": len(items), "failed": ["没有作用对象 ⇒ 前提无法求值"],
+                "note": "期望声明了前提却没有作用对象"}
+    values = pair_attr_values(space, params, targets[0])
+    ops = {">": lambda a, b: a > b, ">=": lambda a, b: a >= b,
+           "<": lambda a, b: a < b, "<=": lambda a, b: a <= b,
+           "==": lambda a, b: a == b}
+    failed = []
+    for item in items:
+        name = item.get("quantity")
+        op = item.get("op", ">")
+        want = item.get("value")
+        got = values.get(name)
+        if got is None or op not in ops:
+            failed.append("%s %s %s(取不到值或算子不认识)" % (name, op, want))
+            continue
+        if not ops[op](float(got), float(want)):
+            failed.append("%s = %s 不满足 %s %s" % (name, got, op, want))
+    return {"ok": not failed, "declared": len(items), "failed": failed,
+            "values": {k: values.get(k) for k in [i.get("quantity") for i in items]},
+            "note": "前提不成立 ⇒ 这条期望**不适用于本工况** ⇒ 归因「期望错」(适用条件写窄了)"}
 
 
 def evaluate_expectation(space, params, expectation, steps) -> dict:
@@ -319,6 +388,9 @@ def evaluate_expectation(space, params, expectation, steps) -> dict:
     result["conclusion"] = "成立" if held else "不成立"
 
     # ③ 归因
+    #   ★ 前提检查**不进 `sound`** —— 否则「前提不成立」会被误判成「仿真错」。
+    precond = check_preconditions(space, params, expectation)
+    result["evidence"]["preconditions"] = precond
     unsound = [name for name, item in sound.items() if not item.get("ok")]
     if unsound:
         result["attribution"] = "仿真错"
@@ -326,6 +398,11 @@ def evaluate_expectation(space, params, expectation, steps) -> dict:
     elif any("期望错" in p for p in (sound.get("dimension-sanity", {}).get("problems") or [])):
         result["attribution"] = "期望错"
         result["evidence"]["attribution_reason"] = "期望自己声明的物理边界被突破 ⇒ 期望的要求不成立"
+    elif not precond.get("ok"):
+        result["attribution"] = "期望错"
+        result["evidence"]["attribution_reason"] = (
+            "期望自己声明的**适用前提**不成立(%s)⇒ 这条期望不适用于本工况 ⇒ "
+            "**适用条件写窄了**(不是设计没做到)" % "; ".join(precond.get("failed") or []))
     elif held:
         result["attribution"] = None
         result["evidence"]["attribution_reason"] = "成立 ⇒ 无需归因"
@@ -369,6 +446,11 @@ def render_markdown(report: dict) -> str:
                 lines.append("- **健全性 %s**:%s%s" % (
                     name, "通过" if item2.get("ok") else "**不过**",
                     ("—— %s" % item2.get("reason")) if item2.get("reason") else ""))
+        pre = ev.get("preconditions") or {}
+        if pre.get("declared"):
+            lines.append("- **适用前提**:%s(%s)" % (
+                "成立" if pre.get("ok") else "**不成立**",
+                "; ".join(pre.get("failed") or []) or "全部满足"))
         if ev.get("uncovered_reason"):
             lines.append("- **未覆盖**:%s" % ev["uncovered_reason"].get("detail"))
         if ev.get("vacuous_reason"):
@@ -378,10 +460,30 @@ def render_markdown(report: dict) -> str:
 
 
 def main() -> int:
+    global SPACE_PATH, EXPECT_PATH, VARIANTS_DIR, OUT_DIR, STEPS_OVERRIDE, BASELINE_APP
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default=os.path.join(OUT_DIR, "expectations-report.json"))
     ap.add_argument("--md", default=os.path.join(OUT_DIR, "expectations-report.md"))
+    # ★ **可配置**(ADR-0074):同一套仲裁程序判别的场景(推车母例)⇒ 默认值=telehand 原样
+    ap.add_argument("--space", default=SPACE_PATH, help="空间定义(JSON)")
+    ap.add_argument("--expectations", default=EXPECT_PATH, help="期望声明(JSON)")
+    ap.add_argument("--variants-dir", default=VARIANTS_DIR, help="变体覆盖目录")
+    ap.add_argument("--out-dir", default=OUT_DIR, help="报告落盘目录")
+    ap.add_argument("--app-dir", default=APP, help="基线回归用的 app 目录")
+    ap.add_argument("--steps", type=int, default=0, help="步数(0 = 按空间反推)")
     args = ap.parse_args()
+
+    SPACE_PATH = args.space
+    EXPECT_PATH = args.expectations
+    VARIANTS_DIR = args.variants_dir
+    OUT_DIR = args.out_dir
+    BASELINE_APP = args.app_dir
+    STEPS_OVERRIDE = args.steps
+    # 报告落盘目录没显式给 ⇒ 跟着 --out-dir 走
+    if args.json == os.path.join(APP, "run", "out", "motion", "expectations-report.json"):
+        args.json = os.path.join(OUT_DIR, "expectations-report.json")
+    if args.md == os.path.join(APP, "run", "out", "motion", "expectations-report.md"):
+        args.md = os.path.join(OUT_DIR, "expectations-report.md")
 
     for path in (SPACE_PATH, EXPECT_PATH):
         if not os.path.isfile(path):
@@ -394,7 +496,7 @@ def main() -> int:
     results = []
     for expectation in spec.get("expectations") or []:
         vid = (expectation.get("applies_if") or {}).get("variant")
-        vpath = os.path.join(APP, "variants", "%s.json" % vid)
+        vpath = os.path.join(VARIANTS_DIR, "%s.json" % vid)
         if not os.path.isfile(vpath):
             results.append({"id": expectation.get("id"), "conclusion": "判不了",
                             "attribution": "未覆盖",
@@ -402,7 +504,7 @@ def main() -> int:
             continue
         overlay = load_json(vpath)
         params = {k: v for k, v in overlay.items() if not k.startswith("_")}
-        steps = motion_steps(space, params)
+        steps = STEPS_OVERRIDE or motion_steps(space, params)
         results.append(evaluate_expectation(space, params, expectation, steps))
 
     report = {

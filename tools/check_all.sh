@@ -186,6 +186,17 @@ run "库清单⇄空间读集对账 L-11"   python3 tools/validate/check_space_l
 #   ⇒ 顺序:**先查仿真**(确定性/量纲/基线/跨实现对拍)→ **后查期望** → **归因四分类**
 #   ⇒ 判据成立与否**不是**结论;「仿真错 / 期望错 / 设计缺口 / 未覆盖」才是。
 run "运动期望仲裁(ADR-0073)"    python3 tools/validate/check_motion_expectations.py
+# ★ **重力与平面运动**(2026-12-26 · ADR-0074):跨实现对拍(内核 Rust ⇄ 独立 Python)
+#   + 自洽恒等式(落回发射平面/射程/机械能守恒/静摩擦阈值/一阶收敛)+ 负向反例 + 转录守卫
+run "重力跨实现对拍(ADR-0074)"  python3 tools/validate/benchmark_gravity.py
+# ★ **推车母例**(2026-12-26 · ADR-0074):用户 2026-12-25 原话那台车 ⇒ 真物理 + 可证伪期望 + 仲裁归因
+#   ⇒ 「同一句断言换工况 ⇒ 期望不再恒真 ⇒ 归因『期望错:适用条件写窄了』」
+run "推车母例 · 期望仲裁(ADR-0074)" bash -c 'python3 tools/validate/check_motion_expectations.py \
+  --space apps/benchmark/experiments/push-cart/cart.space.json \
+  --expectations apps/benchmark/experiments/push-cart/cart.expectations.json \
+  --variants-dir apps/benchmark/experiments/push-cart/variants \
+  --out-dir apps/benchmark/experiments/push-cart/out \
+  --app-dir apps/benchmark/experiments/push-cart --steps 100' 
 
 run "高速基线自洽"              bash tools/perf_gate.sh
 # ★ **M8c 交付门禁**:CAD 装配 STEP 的**位置/结构/命名/在动**四档判定
@@ -221,9 +232,9 @@ run "跨通道对账门禁 M8d" python3 tools/validate/check_cross_channel.py
 #   ⇒ ⇒ `catalog/mesh-props.json` 记的 bbox/半径变陈旧 ⇒ ⇒ 「导出件漂移」红(顺序错)
 run "派生刷新:网格真值台账(mesh-props · 跟着精确档重算)" bash -c 'for a in telehand coffee-switch-actuator lab-thermal laser-engraver; do python3 tools/package/mesh_props_export.py --app "apps/$a" --write >/dev/null 2>&1; done'
 run "几何→物理参数导出门禁(网格真值)" python3 tools/validate/check_mesh_props.py
-# ★ **物理覆盖度对账**(2026-12-17 · ADR-0064):八案例现象清单 ⇄ 模型库 ⇄ 缺口登记
+# ★ **物理覆盖度对账**(2026-12-17 · ADR-0064;2026-12-26 加第九案例「飞行器」· ADR-0074):九案例现象清单 ⇄ 模型库 ⇄ 缺口登记
 #   ⇒ 「物理做得出来」与「知道自己缺什么」同时被机检盯着:缺口既不许悄悄变大,也不许悄悄消失
-run "物理覆盖度对账(八案例)" python3 tools/validate/check_physics_coverage.py
+run "物理覆盖度对账(九案例)" python3 tools/validate/check_physics_coverage.py
 # ★ **「唯一对象」这一层不许漂**(2026-12-23):对象清单是**生成式**的 ⇒ 上游改了没重生成就会漂
 #   ⇒ 六层重算:件集合 / 归属 / 位置 / 尺寸 / 资产哈希 / 网格格式 ⇒ 漂了红
 run "对象清单对账门禁(六层重算)" python3 tools/validate/check_objects.py

@@ -1904,6 +1904,83 @@
    ]
   },
   {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "mech.ballistic",
+   "kind": "function",
+   "reads": [
+    "gravity",
+    "launch_vx",
+    "launch_vy",
+    "launch_vz"
+   ],
+   "scope": "pair",
+   "spec": "§11.19",
+   "summary": "自由抛体/落体:重力 + 初速(**闭式**,无阻力;ADR-0074)",
+   "supported": true,
+   "supported_reason": "闭式解(牛顿运动 + 匀强重力)⇒ 逐帧与步长无关 ⇒ 可手算复核;★ 只覆盖**无阻力**:阻力项让质量进入 β=k/m 且命中时间成**超越方程** ⇒ 不在 T1 档 ⇒ 另立条目;★ 扩展写接口是标量 ⇒ 向量量拆成分量",
+   "tags": [
+    "projectile",
+    "closed-form",
+    "gravity"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "pos_x",
+    "pos_y",
+    "pos_z",
+    "vel_x",
+    "vel_y",
+    "vel_z",
+    "flight_time",
+    "landing_x",
+    "landing_y",
+    "range_m"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "friction",
+   "id": "mech.push_slide",
+   "kind": "function",
+   "reads": [
+    "push_force",
+    "mass",
+    "mu_static",
+    "mu_kinetic",
+    "gravity",
+    "slide_position",
+    "slide_velocity"
+   ],
+   "scope": "pair",
+   "spec": "§11.20",
+   "summary": "水平面推力 ⇒ 库仑摩擦滑移(静/动;T2 逐帧;ADR-0074)",
+   "supported": true,
+   "supported_reason": "库仑摩擦(静/动)+ 半隐式欧拉 ⇒ 判据「推力是否超过最大静摩擦 ⇒ 被带动」可算;★ **滑块口径**:轮子当滑块 ⇒ 真实小车的滚动阻力更小 ⇒ 位移是**乐观上界**;★ T2 ⇒ 位移依赖步长 ⇒ 判据须用解析解对照并写明步长;★ 滚动阻力/多点接触/结构散架不在本条",
+   "tags": [
+    "friction",
+    "stick-slip",
+    "ground-motion"
+   ],
+   "tier": "T2",
+   "time_scope": null,
+   "unit": "m",
+   "version": "1.0",
+   "writes": [
+    "slide_position",
+    "slide_velocity",
+    "moved",
+    "net_force",
+    "friction_force",
+    "normal_force"
+   ]
+  },
+  {
    "authority": {
     "note": "权威:KHK §3.5 z_min=17.10 · Kang 2023 Machines 11(2):150 式27/30 · JIS B1701-2:1999",
     "source": "tools/validate/benchmark_gear_mesh.py(20 行:authority 7 + cross-check 7 + finding 6)"

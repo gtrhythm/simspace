@@ -1,0 +1,77 @@
+{
+ "rows": [
+  {
+   "conclusion": "不成立",
+   "criterion": "moved_ok",
+   "quantity": "moved",
+   "threshold": 0.5,
+   "value": 0.0,
+   "variant": "push-none"
+  },
+  {
+   "conclusion": "成立",
+   "criterion": "not_moved_ok",
+   "quantity": "moved",
+   "threshold": -0.5,
+   "value": 0.0,
+   "variant": "push-none"
+  },
+  {
+   "conclusion": "不成立",
+   "criterion": "displacement_ok",
+   "quantity": "slide_position",
+   "threshold": 0.9,
+   "value": 0.0,
+   "variant": "push-none"
+  },
+  {
+   "conclusion": "成立",
+   "criterion": "moved_ok",
+   "quantity": "moved",
+   "threshold": 0.5,
+   "value": 1.0,
+   "variant": "push-strong"
+  },
+  {
+   "conclusion": "不成立",
+   "criterion": "not_moved_ok",
+   "quantity": "moved",
+   "threshold": 0.5,
+   "value": 1.0,
+   "variant": "push-strong"
+  },
+  {
+   "conclusion": "成立",
+   "criterion": "displacement_ok",
+   "quantity": "slide_position",
+   "threshold": 1.1,
+   "value": 1.0100000000000013,
+   "variant": "push-strong"
+  },
+  {
+   "conclusion": "不成立",
+   "criterion": "moved_ok",
+   "quantity": "moved",
+   "threshold": 0.5,
+   "value": 0.0,
+   "variant": "push-weak"
+  },
+  {
+   "conclusion": "成立",
+   "criterion": "not_moved_ok",
+   "quantity": "moved",
+   "threshold": -0.5,
+   "value": 0.0,
+   "variant": "push-weak"
+  },
+  {
+   "conclusion": "不成立",
+   "criterion": "displacement_ok",
+   "quantity": "slide_position",
+   "threshold": 0.9,
+   "value": 0.0,
+   "variant": "push-weak"
+  }
+ ],
+ "schema": "simspace-push-cart-summary/1.0"
+}

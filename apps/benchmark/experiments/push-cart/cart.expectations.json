@@ -1,0 +1,145 @@
+{
+ "schema": "simspace-motion-expectation/1.0",
+ "note": "★ **推车母例**(用户 2026-12-25 原话:「我推动一辆车,推的力量会带着它走,如果没有带着它走,它散架了……说明不符合运动期望」)⇒ 这里把那句话**变成可证伪的数据契约**。★ 物理来自 `mech.push_slide@1.0`(ADR-0074);判决走 ADR-0071 的仲裁程序(先查仿真 ⇒ 后查期望 ⇒ 归因四分类)⇒ 工具层,引擎零改动。",
+ "arbitration": {
+  "procedure": "tools/validate/check_motion_expectations.py",
+  "order": [
+   "确定性重跑",
+   "量纲健全",
+   "基线回归",
+   "跨实现对拍",
+   "再查期望"
+  ],
+  "attribution": [
+   "仿真错",
+   "期望错",
+   "设计缺口",
+   "未覆盖"
+  ]
+ },
+ "expectations": [
+  {
+   "id": "C1.pushed-moves",
+   "layer": "L2",
+   "title": "推力够 ⇒ 小车被带走",
+   "statement": "在 push-strong 工况(推力 40 N > 静摩擦上限 μ_s·m·g = 30 N)下,小车应被推动 ⇒ moved = 1、位移约 1 m。",
+   "source": {
+    "kind": "physics-law",
+    "ref": "docs/adr/0074-gravity-and-planar-motion.md §D3",
+    "note": "库仑摩擦:净推力 > 最大静摩擦 ⇒ 起动;a = (F − μ_k·N)/m ⇒ 1 s 后位移 ≈ ½at² = 1 m。"
+   },
+   "applies_if": {
+    "variant": "push-strong",
+    "criterion": "moved_ok",
+    "targets": [
+     "cart_0"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "moved_ok",
+     "detail": "moved ≠ 1 ⇒ 推力没有带动小车 ⇒ 与库仑摩擦口径矛盾。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "判的是**物理链自身** ⇒ 不成立 ⇒ 「仿真错」或「模型口径错」,不关设计。",
+   "preconditions": [
+    {
+     "quantity": "push_force",
+     "op": ">",
+     "value": 30.0,
+     "note": "μ_s·m·g = 0.3 × 10 kg × 10 m/s² = 30 N(手算,见 README)"
+    }
+   ]
+  },
+  {
+   "id": "C2.pushed-moves-too-weak",
+   "layer": "L2",
+   "title": "同一句话,推力不够 ⇒ **不成立** ⇒ 归因到「期望的适用条件」",
+   "statement": "同 C1 的断言(推力 ⇒ 被带走),但用在 push-weak 工况(推力 20 N < 静摩擦上限 30 N)⇒ 物理上推不动 ⇒ 这条期望**不该**在这里成立。",
+   "source": {
+    "kind": "physics-law",
+    "ref": "docs/adr/0074-gravity-and-planar-motion.md §D3",
+    "note": "★ 这条是**故意的反例**:同一句断言换一个工况 ⇒ 期望不再恒真 ⇒ 归因必须落到「期望的适用条件(applies_if)写窄了」。"
+   },
+   "applies_if": {
+    "variant": "push-weak",
+    "criterion": "moved_ok",
+    "targets": [
+     "cart_0"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "moved_ok",
+     "detail": "moved = 1 ⇒ 推力 20 N 也推动了小车 ⇒ 与静摩擦口径矛盾。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "★ 不成立 ⇒ 先查仿真(确定性/量纲/基线)⇒ 都过 ⇒ ⇒ **期望错**:这条断言的前提(推力足够)在 push-weak 工况不成立 ⇒ 适用条件写窄了 ⇒ 这就是用户说的「当然我们也可以说期望本身有问题」。",
+   "preconditions": [
+    {
+     "quantity": "push_force",
+     "op": ">",
+     "value": 30.0,
+     "note": "μ_s·m·g = 0.3 × 10 kg × 10 m/s² = 30 N(手算,见 README) ⇒ 本工况(20 N)**不满足** ⇒ 这条期望不适用"
+    }
+   ]
+  },
+  {
+   "id": "C3.no-input-no-motion",
+   "layer": "L1",
+   "title": "无输入 ⇒ 不动",
+   "statement": "在 push-none 工况(推力 0 N)下,小车不应被移动 ⇒ moved = 0。",
+   "source": {
+    "kind": "physics-law",
+    "ref": "docs/adr/0074-gravity-and-planar-motion.md §D3",
+    "note": "静摩擦:无外力 ⇒ 净力 0 ⇒ 位置不变 ⇒ 「无输入不动」(ADR-0071 的 S2 第二条)。"
+   },
+   "applies_if": {
+    "variant": "push-none",
+    "criterion": "not_moved_ok",
+    "targets": [
+     "cart_0"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "not_moved_ok",
+     "detail": "moved = 1 ⇒ 无推力也会动 ⇒ 静摩擦/重力链出错。"
+    }
+   ],
+   "consistency": [],
+   "attribution_hint": "判的是**物理链自身** ⇒ 不成立 ⇒ 「仿真错」。"
+  },
+  {
+   "id": "C4.self-intact",
+   "layer": "L1",
+   "title": "散架(结构连接失效)—— **判不了**",
+   "statement": "推车不应散架(结构连接不失效)。",
+   "source": {
+    "kind": "requirement",
+    "ref": "docs/adr/0071-motion-expectation-contract.md §背景",
+    "note": "用户原话里的另一半:「它散架了,说明不符合运动期望」。"
+   },
+   "uncovered_reason": {
+    "code": "NO_STRUCTURAL_FAILURE_MODEL",
+    "detail": "★ 「散架」= 结构连接失效 ⇒ 模型库**没有承载/连接失效条目**(只有应力集中 Kt 与疲劳 S-N)⇒ 缺口 `struct.connection_failure` 已登记(ADR-0074 §后果)⇒ ⇒ 本条**判不了**,不许拿「没散架」当通过。",
+    "registration": "models/physics-gaps.json#struct.connection_failure"
+   },
+   "applies_if": {
+    "variant": "push-strong",
+    "criterion": "moved_ok",
+    "targets": [
+     "cart_0"
+    ]
+   },
+   "falsifiers": [],
+   "consistency": [],
+   "attribution_hint": "归因固定为「未覆盖」⇒ 诚实登记,不假装。"
+  }
+ ]
+}

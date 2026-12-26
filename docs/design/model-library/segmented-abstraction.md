@@ -136,7 +136,13 @@
 | `acoustics` | mechanism | T3 / L2 | **已显式拒绝** | 本文 §4 F 族 + [`t3-mounts.md`](./t3-mounts.md) | 声学（对应已有 `modal` 挂载点） |
 | `impact-solver` | mechanism | T3 / L2 | **已显式拒绝** | 本文 §4 F 族 + [`t3-mounts.md`](./t3-mounts.md) | 冲击/互补接触（D-5 边界） |
 | `asm.thread_pair` | model | T1 / L2 | 已登记规格 | [`irregular-body-modeling.md`](./irregular-body-modeling.md) §4.1 | 螺纹连接专用（旋合/预紧/自锁） |
-| `mech.ballistic` | model | T1 / L1 | 已登记规格 | 本文 §4.5 | 自由抛体(重力 + 初速度 + 阻尼)⇒ `le.gcode_motion` 是梯形速度剖面,**不是抛体** |
+| `mech.ballistic` | model | T1 / L1 | ✅ **已实现**(2026-12-26 · ADR-0074) | [`gravity-and-planar-motion.md`](./gravity-and-planar-motion.md) §2 + 本文 §4.5 | 自由抛体(重力 + 初速度)⇒ **闭式** ⇒ 落点/射程/飞行时间可判;★ 无阻力口径 |
+| `aero.lift` | model | T2 / L2 | 已登记规格 | 本文 §4.5 + [ADR-0074](../../adr/0074-gravity-and-planar-motion.md) | **飞行器**升力(½ρv²SC_L)⇒ C_L 随迎角变 ⇒ 需风洞/试验数据 ⇒ 只能自写 **L1 代理**并显式标注 |
+| `aero.drag` | model | T1 / L1 | 已登记规格 | 本文 §4.5 + [ADR-0074](../../adr/0074-gravity-and-planar-motion.md) | **飞行器**气动阻力(½ρv²C_DA)⇒ 闭式可算 ⇒ 但 C_D 无实测 ⇒ 声明的代理值 |
+| `aero.thrust` | model | T2 / L1 | 已登记规格 | 本文 §4.5 + [ADR-0074](../../adr/0074-gravity-and-planar-motion.md) | **飞行器**推进(与水推进 `hyd.propulsion` 同族)⇒ 飞行推进未建模 |
+| `flight.stability` | mechanism | T3 / L2 | **已显式拒绝** | 本文 §4.5 + [ADR-0074](../../adr/0074-gravity-and-planar-motion.md) | **飞行器**姿态配平与稳定(闭环飞控)⇒ 项目政策不引入外部求解器 ⇒ 显式判不了 |
+| `mech.ballistic_drag` | model | T2 / L1 | 已登记规格 | 本文 §4.5 + [ADR-0074](../../adr/0074-gravity-and-planar-motion.md) | 自由抛体**带线性阻力** ⇒ 命中时间成**超越方程** ⇒ 不在 T1 闭式档 ⇒ 需 T2 逐帧积分条目 |
+| `struct.connection_failure` | model | T2 / L2 | 已登记规格 | 本文 §4.5 + [ADR-0074](../../adr/0074-gravity-and-planar-motion.md) | 「**散架**」= 结构连接失效 ⇒ 模型库无承载/连接失效条目 ⇒ ⇒ ADR-0071 的 `self_intact` 判不了 ⇒ 显式登记 |
 | `human.control` | model | T2 / L1 | 已登记规格 | 本文 §4.5 | 人手控制压力/手感(接触力有了,**人的控制行为**没有) |
 
 ⇒ 登记底账：[`models/physics-gaps.json`](../../../models/physics-gaps.json) · 门禁：[`tools/validate/check_physics_coverage.py`](../../../tools/validate/check_physics_coverage.py)

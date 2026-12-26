@@ -861,14 +861,98 @@
    "why": "考察「塑性」+「材料转移」+「声学」三族同时出现"
   },
   {
+   "id": "aircraft_flight",
+   "name": "飞行器(飞机)",
+   "phenomena": [
+    {
+     "covered_by": [],
+     "gap": "model:aero.lift",
+     "grain": "L2",
+     "id": "aero_lift",
+     "inputs": [
+      "airspeed",
+      "wing_area",
+      "air_density",
+      "lift_coefficient"
+     ],
+     "layer": null,
+     "name": "升力",
+     "note": "★ **飞行器**需求在册(2026-12-26 · ADR-0074 §D2 第三档)⇒ 升力需 C_L 试验数据 ⇒ 只能自写 L1 代理并标注",
+     "outputs": [
+      "lift_force"
+     ],
+     "state": [],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:aero.drag",
+     "grain": "L1",
+     "id": "aero_drag",
+     "inputs": [
+      "airspeed",
+      "drag_area",
+      "air_density",
+      "drag_coefficient"
+     ],
+     "layer": null,
+     "name": "气动阻力",
+     "note": "★ 闭式可算(½ρv²C_DA)⇒ 但 C_D 无实测 ⇒ 声明的代理值",
+     "outputs": [
+      "drag_force"
+     ],
+     "state": [],
+     "tier": "T1"
+    },
+    {
+     "covered_by": [],
+     "gap": "model:aero.thrust",
+     "grain": "L1",
+     "id": "aero_thrust",
+     "inputs": [
+      "thrust_power",
+      "airspeed"
+     ],
+     "layer": null,
+     "name": "推进(螺旋桨/喷气)",
+     "note": "★ 与 `hyd.propulsion` 同族 ⇒ 飞行推进未建模",
+     "outputs": [
+      "thrust_force"
+     ],
+     "state": [],
+     "tier": "T2"
+    },
+    {
+     "covered_by": [],
+     "gap": "mechanism:flight.stability",
+     "grain": "L2",
+     "id": "flight_stability",
+     "inputs": [
+      "attitude",
+      "angular_rate",
+      "moment_arm"
+     ],
+     "layer": null,
+     "name": "姿态配平与稳定",
+     "note": "★ 闭环飞控 ⇒ 框架 T3 明确拒绝外部求解器 ⇒ 显式判不了",
+     "outputs": [
+      "control_surrogate"
+     ],
+     "state": [],
+     "tier": "T3"
+    }
+   ],
+   "why": "★ 用户最早的需求之一(「仿一架真实飞机」——docs/design/agent-library-entry-and-declaration.md §2 的路由示例) ⇒ 考察升力/阻力/推力与姿态配平 ⇒ 气动与飞控"
+  },
+  {
    "id": "basketball_bounce",
    "name": "篮球弹起",
    "phenomena": [
     {
      "covered_by": [
-      "le.gcode_motion"
+      "mech.ballistic"
      ],
-     "gap": "model:mech.ballistic",
+     "gap": "covered",
      "grain": "L1",
      "id": "ballistic",
      "inputs": [
@@ -877,12 +961,11 @@
      ],
      "layer": null,
      "name": "抛体运动",
-     "note": "★ **部分覆盖**:`le.gcode_motion` 给的是「按路点走梯形速度剖面」,**不是抛体运动**(无重力项/自由落体)⇒ 缺的那一环 = 自由抛体条目",
+     "note": "★ 已由 `mech.ballistic@1.0`(T1 闭式 · 无阻力)覆盖(2026-12-26 · ADR-0074);★ 无阻力口径 ⇒ 带阻力(`mech.ballistic_drag`)仍是缺口",
      "outputs": [
       "position",
       "velocity"
      ],
-     "partial": true,
      "state": [],
      "tier": "T1"
     },

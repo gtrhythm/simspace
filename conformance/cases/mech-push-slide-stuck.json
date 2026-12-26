@@ -1,0 +1,364 @@
+{
+ "id": "mech-push-slide-stuck",
+ "title": "**推不动**:静摩擦顶住(20 N ≤ μ_s·N = 30 N)⇒ 位移 **0**、`moved = 0` ⇒ 「推了没被带走」",
+ "covers": {
+  "acceptance": [
+   "M-1/5"
+  ],
+  "invariant": [
+   6,
+   7,
+   8
+  ]
+ },
+ "request": {
+  "space_id": "gravity-lab",
+  "definition": {
+   "members": [
+    {
+     "id": "cart",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "cart"
+     ],
+     "vars": {
+      "slide_position": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "cart",
+         "ground"
+        ],
+        "id": "cart_0"
+       }
+      },
+      "slide_velocity": {
+       "dim": "m/s",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "cart",
+         "ground"
+        ],
+        "id": "cart_0"
+       }
+      },
+      "moved": {
+       "dim": null,
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "cart",
+         "ground"
+        ],
+        "id": "cart_0"
+       }
+      },
+      "net_force": {
+       "dim": "N",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "cart",
+         "ground"
+        ],
+        "id": "cart_0"
+       }
+      },
+      "friction_force": {
+       "dim": "N",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "cart",
+         "ground"
+        ],
+        "id": "cart_0"
+       }
+      },
+      "normal_force": {
+       "dim": "N",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "cart",
+         "ground"
+        ],
+        "id": "cart_0"
+       }
+      }
+     }
+    },
+    {
+     "id": "ground",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "ground"
+     ],
+     "vars": {}
+    }
+   ],
+   "functions": [
+    {
+     "id": "push_slide",
+     "impl": {
+      "id": "mech.push_slide",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "pair"
+     },
+     "reads": [
+      {
+       "name": "push_force",
+       "mode": "pair"
+      },
+      {
+       "name": "mass",
+       "mode": "pair"
+      },
+      {
+       "name": "mu_static",
+       "mode": "pair"
+      },
+      {
+       "name": "mu_kinetic",
+       "mode": "pair"
+      },
+      {
+       "name": "gravity",
+       "mode": "pair"
+      },
+      {
+       "name": "slide_position",
+       "mode": "pair"
+      },
+      {
+       "name": "slide_velocity",
+       "mode": "pair"
+      }
+     ],
+     "writes": [
+      {
+       "name": "slide_position",
+       "mode": "pair"
+      },
+      {
+       "name": "slide_velocity",
+       "mode": "pair"
+      },
+      {
+       "name": "moved",
+       "mode": "pair"
+      },
+      {
+       "name": "net_force",
+       "mode": "pair"
+      },
+      {
+       "name": "friction_force",
+       "mode": "pair"
+      },
+      {
+       "name": "normal_force",
+       "mode": "pair"
+      }
+     ],
+     "time_scope": "always",
+     "failure_policy": "abort"
+    }
+   ],
+   "attributes": [
+    {
+     "name": "push_force",
+     "dim": "N",
+     "value": 20.0,
+     "owner": {
+      "pair": [
+       "cart",
+       "ground"
+      ],
+      "id": "cart_0"
+     },
+     "source": {
+      "id": "mech.push_slide",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "mass",
+     "dim": "kg",
+     "value": 10.0,
+     "owner": {
+      "pair": [
+       "cart",
+       "ground"
+      ],
+      "id": "cart_0"
+     },
+     "source": {
+      "id": "mech.push_slide",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "mu_static",
+     "dim": null,
+     "value": 0.3,
+     "owner": {
+      "pair": [
+       "cart",
+       "ground"
+      ],
+      "id": "cart_0"
+     },
+     "source": {
+      "id": "mech.push_slide",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "mu_kinetic",
+     "dim": null,
+     "value": 0.2,
+     "owner": {
+      "pair": [
+       "cart",
+       "ground"
+      ],
+      "id": "cart_0"
+     },
+     "source": {
+      "id": "mech.push_slide",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "gravity",
+     "dim": "m/s^2",
+     "value": 10.0,
+     "owner": {
+      "pair": [
+       "cart",
+       "ground"
+      ],
+      "id": "cart_0"
+     },
+     "source": {
+      "id": "mech.push_slide",
+      "version": "1.0"
+     }
+    }
+   ],
+   "criteria": [
+    {
+     "id": "moved_ok",
+     "impl": {
+      "id": "mech.range_criterion",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "moved",
+       "mode": "pair"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last",
+     "params": {
+      "min": {
+       "value": -0.5
+      },
+      "max": {
+       "value": 0.5
+      }
+     }
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "gravity-lab",
+     "units": {
+      "length": "m"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 1000000000.0,
+      "max_step": 0.01,
+      "reason": "mech-v1 的逐步语义"
+     }
+    ],
+    "budget": {
+     "max_steps": 100000,
+     "max_substeps": 10000000
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261123,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 100,
+  "dt": 0.01,
+  "judge": {
+   "criterion": "moved_ok",
+   "targets": [
+    "cart_0"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal",
+  "records_count": 1,
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  },
+  "records": [
+   {
+    "key": "cart_0",
+    "conclusion": "成立",
+    "witness": {
+     "quantity": "moved"
+    }
+   }
+  ]
+ }
+}

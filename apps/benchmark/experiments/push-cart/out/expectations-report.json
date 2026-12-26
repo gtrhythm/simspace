@@ -1,0 +1,183 @@
+{
+ "schema": "simspace-motion-expectation-report/1.0",
+ "space_id": null,
+ "expectations": [
+  {
+   "id": "C1.pushed-moves",
+   "layer": "L2",
+   "title": "推力够 ⇒ 小车被带走",
+   "statement": "在 push-strong 工况(推力 40 N > 静摩擦上限 μ_s·m·g = 30 N)下,小车应被推动 ⇒ moved = 1、位移约 1 m。",
+   "source": {
+    "kind": "physics-law",
+    "ref": "docs/adr/0074-gravity-and-planar-motion.md §D3",
+    "note": "库仑摩擦:净推力 > 最大静摩擦 ⇒ 起动;a = (F − μ_k·N)/m ⇒ 1 s 后位移 ≈ ½at² = 1 m。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "baa7f28e523570bb5ff18f72649e55f4a9dcdb5e114542b4704d5b7cd7a0484c",
+      "digest_2": "baa7f28e523570bb5ff18f72649e55f4a9dcdb5e114542b4704d5b7cd7a0484c",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "cart_0": "成立"
+    },
+    "preconditions": {
+     "ok": true,
+     "declared": 1,
+     "failed": [],
+     "values": {
+      "push_force": 40.0
+     },
+     "note": "前提不成立 ⇒ 这条期望**不适用于本工况** ⇒ 归因「期望错」(适用条件写窄了)"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "C2.pushed-moves-too-weak",
+   "layer": "L2",
+   "title": "同一句话,推力不够 ⇒ **不成立** ⇒ 归因到「期望的适用条件」",
+   "statement": "同 C1 的断言(推力 ⇒ 被带走),但用在 push-weak 工况(推力 20 N < 静摩擦上限 30 N)⇒ 物理上推不动 ⇒ 这条期望**不该**在这里成立。",
+   "source": {
+    "kind": "physics-law",
+    "ref": "docs/adr/0074-gravity-and-planar-motion.md §D3",
+    "note": "★ 这条是**故意的反例**:同一句断言换一个工况 ⇒ 期望不再恒真 ⇒ 归因必须落到「期望的适用条件(applies_if)写窄了」。"
+   },
+   "conclusion": "不成立",
+   "attribution": "期望错",
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "ce77e20037a77a793f0e0119ad871be0763db9adaa7bea94938775750c5eca36",
+      "digest_2": "ce77e20037a77a793f0e0119ad871be0763db9adaa7bea94938775750c5eca36",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "cart_0": "不成立"
+    },
+    "preconditions": {
+     "ok": false,
+     "declared": 1,
+     "failed": [
+      "push_force = 20.0 不满足 > 30.0"
+     ],
+     "values": {
+      "push_force": 20.0
+     },
+     "note": "前提不成立 ⇒ 这条期望**不适用于本工况** ⇒ 归因「期望错」(适用条件写窄了)"
+    },
+    "attribution_reason": "期望自己声明的**适用前提**不成立(push_force = 20.0 不满足 > 30.0)⇒ 这条期望不适用于本工况 ⇒ **适用条件写窄了**(不是设计没做到)"
+   }
+  },
+  {
+   "id": "C3.no-input-no-motion",
+   "layer": "L1",
+   "title": "无输入 ⇒ 不动",
+   "statement": "在 push-none 工况(推力 0 N)下,小车不应被移动 ⇒ moved = 0。",
+   "source": {
+    "kind": "physics-law",
+    "ref": "docs/adr/0074-gravity-and-planar-motion.md §D3",
+    "note": "静摩擦:无外力 ⇒ 净力 0 ⇒ 位置不变 ⇒ 「无输入不动」(ADR-0071 的 S2 第二条)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "3fc6d0b5cf3a26699f7b1fff7977fc81b4dd5f8bdba48ce52b7a247df2186693",
+      "digest_2": "3fc6d0b5cf3a26699f7b1fff7977fc81b4dd5f8bdba48ce52b7a247df2186693",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "skipped": true,
+      "reason": "本场景没有预算轨(无 tools/budget.py)⇒ 基线回归不适用;本判决器的另外三件套(确定性/量纲/跨实现)仍然跑"
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "cart_0": "成立"
+    },
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "C4.self-intact",
+   "layer": "L1",
+   "title": "散架(结构连接失效)—— **判不了**",
+   "statement": "推车不应散架(结构连接不失效)。",
+   "source": {
+    "kind": "requirement",
+    "ref": "docs/adr/0071-motion-expectation-contract.md §背景",
+    "note": "用户原话里的另一半:「它散架了,说明不符合运动期望」。"
+   },
+   "conclusion": "判不了",
+   "attribution": "未覆盖",
+   "evidence": {
+    "uncovered_reason": {
+     "code": "NO_STRUCTURAL_FAILURE_MODEL",
+     "detail": "★ 「散架」= 结构连接失效 ⇒ 模型库**没有承载/连接失效条目**(只有应力集中 Kt 与疲劳 S-N)⇒ 缺口 `struct.connection_failure` 已登记(ADR-0074 §后果)⇒ ⇒ 本条**判不了**,不许拿「没散架」当通过。",
+     "registration": "models/physics-gaps.json#struct.connection_failure"
+    }
+   }
+  }
+ ],
+ "counts": {
+  "成立": 2,
+  "不成立": 1,
+  "判不了": 1
+ }
+}

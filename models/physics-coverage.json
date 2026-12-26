@@ -15,17 +15,31 @@
    "gap": "covered",
    "note": "★ 已由 `mat.removal@1.0` 覆盖(Archard 去除+粘附转移+碎屑;T2 逐帧积分;实测见 wear-pair 实例)⇒ 但「**磨损改几何**」仍属机制缺口 `geometry-evolution`"
   },
+  "aero_drag": {
+   "covered_by": [],
+   "gap": "model:aero.drag",
+   "note": "★ 闭式可算(½ρv²C_DA)⇒ 但 C_D 无实测 ⇒ 声明的代理值"
+  },
+  "aero_lift": {
+   "covered_by": [],
+   "gap": "model:aero.lift",
+   "note": "★ **飞行器**需求在册(2026-12-26 · ADR-0074 §D2 第三档)⇒ 升力需 C_L 试验数据 ⇒ 只能自写 L1 代理并标注"
+  },
+  "aero_thrust": {
+   "covered_by": [],
+   "gap": "model:aero.thrust",
+   "note": "★ 与 `hyd.propulsion` 同族 ⇒ 飞行推进未建模"
+  },
   "ball_deformation": {
    "covered_by": [],
    "gap": "model:flex.body"
   },
   "ballistic": {
    "covered_by": [
-    "le.gcode_motion"
+    "mech.ballistic"
    ],
-   "gap": "model:mech.ballistic",
-   "note": "★ **部分覆盖**:`le.gcode_motion` 给的是「按路点走梯形速度剖面」,**不是抛体运动**(无重力项/自由落体)⇒ 缺的那一环 = 自由抛体条目",
-   "partial": true
+   "gap": "covered",
+   "note": "★ 已由 `mech.ballistic@1.0`(T1 闭式 · 无阻力)覆盖(2026-12-26 · ADR-0074);★ 无阻力口径 ⇒ 带阻力(`mech.ballistic_drag`)仍是缺口"
   },
   "beam_material": {
    "covered_by": [
@@ -78,6 +92,11 @@
     "conf.fan_curve"
    ],
    "gap": "covered"
+  },
+  "flight_stability": {
+   "covered_by": [],
+   "gap": "mechanism:flight.stability",
+   "note": "★ 闭环飞控 ⇒ 框架 T3 明确拒绝外部求解器 ⇒ 显式判不了"
   },
   "force_feedback": {
    "covered_by": [

@@ -2274,6 +2274,19 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
                           "spool_radius", "tendon_arm", "remote_finger_len", "force_stage"]),
             writes: Some(&["joint_torque_cmd", "rope_tension", "shaft_torque_dyn",
                            "cmd_tension", "tendon_tension", "tip_force_dyn", "tip_force_ratio"]), spec: "§11.15" },
+        LibraryEntry { id: "mech.ballistic", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "自由抛体/落体:重力 + 初速(**闭式**,无阻力;ADR-0074)",
+            scope: "pair",
+            reads: Some(&["gravity", "launch_vx", "launch_vy", "launch_vz"]),
+            writes: Some(&["pos_x", "pos_y", "pos_z", "vel_x", "vel_y", "vel_z",
+                           "flight_time", "landing_x", "landing_y", "range_m"]), spec: "§11.19" },
+        LibraryEntry { id: "mech.push_slide", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "水平面推力 ⇒ 库仑摩擦滑移(静/动;T2 逐帧;ADR-0074)",
+            scope: "pair",
+            reads: Some(&["push_force", "mass", "mu_static", "mu_kinetic", "gravity",
+                          "slide_position", "slide_velocity"]),
+            writes: Some(&["slide_position", "slide_velocity", "moved",
+                           "net_force", "friction_force", "normal_force"]), spec: "§11.20" },
         LibraryEntry { id: "gear.rotary_drive", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "物理模型库组合件:单级直齿轮啮合(见 docs/design/model-library/gear-mesh.md)",
             scope: "member", reads: Some(&["theta", "omega"]), writes: Some(&["theta"]), spec: "docs/design/model-library/gear-mesh.md" },
@@ -2466,6 +2479,9 @@ pub fn make_registry() -> Registry {
         ("mech.joint_command", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_joint_command),
         ("mech.finger_drive", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_finger_drive),
         ("mech.finger_load", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_finger_load),
+        // ---- 重力与平面运动(2026-12-26 · ADR-0074)---------------------------
+        ("mech.ballistic", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_ballistic),
+        ("mech.push_slide", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_push_slide),
         // ---- 行为库 `cs-v1`(咖啡机开关执行器;2026-12-12)----------------------
         //
         // 契约:`apps/coffee-switch-actuator/MODEL.md` §3 · 落地稿:`docs/design/model-library/coffee-behaviors.md`。
@@ -4390,6 +4406,354 @@ pub unsafe extern "C" fn simspace_fx_mech_finger_load(
             || write_finite(&view, w_tendon, target, t_tendon).is_err()
             || write_finite(&view, w_tip, target, f_tip).is_err()
             || write_finite(&view, w_ratio, target, f_ratio).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---- 重力与平面运动(2026-12-26 · ADR-0074)-----------------------------------
+
+/// `mech.ballistic@1.0` —— 成员对级:自由抛体/落体(**闭式**,无阻力)。
+///
+/// 语义(发射点在原点、+z 向上、发射时刻 `t = 0`):
+/// ① `pos_x = v_x0·t`、`pos_y = v_y0·t`、`pos_z = v_z0·t − ½·g·t²`;
+/// ② `vel_x = v_x0`、`vel_y = v_y0`、`vel_z = v_z0 − g·t`;
+/// ③ 回到发射平面的**飞行时间** `flight_time = 2·v_z0/g`(`v_z0 ≤ 0` ⇒ `0`:向下发射即落地);
+/// ④ **落点** `landing_x = v_x0·flight_time`、`landing_y = v_y0·flight_time`;
+/// ⑤ **射程** `range_m = √(landing_x² + landing_y²)`。
+///
+/// ★ **闭式 ⇒ 不是积分器**:每步按 `t` 重算同一条抛物线 ⇒ **逐帧结果与步长无关**
+///   (⇒ 与 `mech.push_slide` 的 T2 逐帧积分正好构成对照:一个与步长无关,一个依赖步长)。
+/// ★ **本条目只覆盖无阻力**:阻力项让质量进入 `β = k/m`,且命中时间变成**超越方程**
+///   ⇒ 不在 T1 闭式档 ⇒ 另立条目(ADR-0074 §后果)。
+/// ★ **扩展写接口是标量** ⇒ 向量量拆成分量(`pos_x/pos_y/pos_z` · `vel_x/vel_y/vel_z`)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_ballistic(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let g_slot = match need_read(&view, "gravity") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let vx_slot = match need_read(&view, "launch_vx") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let vy_slot = match need_read(&view, "launch_vy") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let vz_slot = match need_read(&view, "launch_vz") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_px = match need_write(&view, "pos_x") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_py = match need_write(&view, "pos_y") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_pz = match need_write(&view, "pos_z") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_vx = match need_write(&view, "vel_x") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_vy = match need_write(&view, "vel_y") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_vz = match need_write(&view, "vel_z") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_ft = match need_write(&view, "flight_time") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_lx = match need_write(&view, "landing_x") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_ly = match need_write(&view, "landing_y") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_rng = match need_write(&view, "range_m") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    let t = view.time();
+    for target in 0..view.target_count() {
+        let g = match view.read_value(g_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let vx0 = match view.read_value(vx_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let vy0 = match view.read_value(vy_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let vz0 = match view.read_value(vz_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if g <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/gravity",
+                "重力加速度必须为正",
+                "把 gravity 设成实际重力加速度(> 0)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let pos_x = vx0 * t;
+        let pos_y = vy0 * t;
+        let pos_z = vz0 * t - 0.5 * g * t * t;
+        let vel_z = vz0 - g * t;
+        let flight_time = if vz0 > 0.0 { 2.0 * vz0 / g } else { 0.0 };
+        let landing_x = vx0 * flight_time;
+        let landing_y = vy0 * flight_time;
+        let range_m = (landing_x * landing_x + landing_y * landing_y).sqrt();
+        if write_finite(&view, w_px, target, pos_x).is_err()
+            || write_finite(&view, w_py, target, pos_y).is_err()
+            || write_finite(&view, w_pz, target, pos_z).is_err()
+            || write_finite(&view, w_vx, target, vx0).is_err()
+            || write_finite(&view, w_vy, target, vy0).is_err()
+            || write_finite(&view, w_vz, target, vel_z).is_err()
+            || write_finite(&view, w_ft, target, flight_time).is_err()
+            || write_finite(&view, w_lx, target, landing_x).is_err()
+            || write_finite(&view, w_ly, target, landing_y).is_err()
+            || write_finite(&view, w_rng, target, range_m).is_err()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+/// `mech.push_slide@1.0` —— 成员对级:被推物体在水平面上的滑移(**库仑摩擦**,静/动)。
+///
+/// 语义(每步,`dt = view.step()`;x 沿推力方向):
+/// ① 法向载荷 `N = m·g`(水平面、无其它竖向力)⇒ `normal_force = N`;
+/// ② **静摩擦**:静止时若 `|F| ≤ μ_s·N` ⇒ **不动**(`v = 0`、位置不变、净力 = 0);
+/// ③ 起动/滑行:`a = sign(F)·(|F| − μ_k·N)/m`;**半隐式欧拉** `v' = v + a·dt`、`x' = x + v'·dt`;
+/// ④ `v'` 变号 ⇒ 回到静止判定(若 `|F| ≤ μ_s·N` ⇒ 钳到 `0` 并判为静止;否则立即反向起动);
+/// ⑤ 写回:`slide_position`、`slide_velocity`、`moved`(0/1 · 当前是否在滑移)、
+///    `net_force`(外力 − 摩擦力)、`friction_force`(实际摩擦力大小)。
+///
+/// ★ **滑块口径**:轮子当滑块 ⇒ 真实小车的**滚动阻力更小** ⇒ 位移是**乐观上界**。
+/// ★ **T2 ⇒ 位移依赖步长**(半隐式欧拉一阶)⇒ 判据要用**解析解**对照并写明步长。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_push_slide(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let f_slot = match need_read(&view, "push_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let m_slot = match need_read(&view, "mass") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let ms_slot = match need_read(&view, "mu_static") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let mk_slot = match need_read(&view, "mu_kinetic") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let g_slot = match need_read(&view, "gravity") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let x_slot = match need_read(&view, "slide_position") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let v_slot = match need_read(&view, "slide_velocity") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_x = match need_write(&view, "slide_position") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_v = match need_write(&view, "slide_velocity") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_moved = match need_write(&view, "moved") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_net = match need_write(&view, "net_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_fric = match need_write(&view, "friction_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_norm = match need_write(&view, "normal_force") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+
+    const V_EPS: f64 = 1e-12;
+    let dt = view.step();
+    for target in 0..view.target_count() {
+        let f = match view.read_value(f_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let mass = match view.read_value(m_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let mu_s = match view.read_value(ms_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let mu_k = match view.read_value(mk_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let g = match view.read_value(g_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let x = match view.read_value(x_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let v = match view.read_value(v_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if mass <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/mass",
+                "被推物体的质量必须为正",
+                "把 mass 设成实际质量(> 0)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if g <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/gravity",
+                "重力加速度必须为正",
+                "把 gravity 设成实际重力加速度(> 0)",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if mu_s < 0.0 || mu_k < 0.0 {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/mu_static",
+                "摩擦系数不能为负",
+                "把 mu_static / mu_kinetic 设成非负的摩擦系数",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        if mu_s < mu_k {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "reads/mu_static",
+                "静摩擦系数必须不小于动摩擦系数(mu_static ≥ mu_kinetic)",
+                "把 mu_static 改成不小于 mu_kinetic 的值",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+
+        let normal = mass * g;
+        let f_static_max = mu_s * normal;
+        let f_kinetic = mu_k * normal;
+        let sign_f = if f > 0.0 {
+            1.0
+        } else if f < 0.0 {
+            -1.0
+        } else {
+            0.0
+        };
+
+        let (x_new, v_new, friction, net, moved);
+        if v.abs() <= V_EPS {
+            // 静止:静摩擦能顶住 ⇒ 不动;顶不住 ⇒ 起动
+            if f.abs() <= f_static_max {
+                x_new = x;
+                v_new = 0.0;
+                friction = f.abs();
+                net = 0.0;
+                moved = 0.0;
+            } else {
+                let a = sign_f * (f.abs() - f_kinetic) / mass;
+                v_new = a * dt;
+                x_new = x + v_new * dt;
+                friction = f_kinetic;
+                net = f - sign_f * f_kinetic;
+                moved = 1.0;
+            }
+        } else {
+            // 滑行中:动摩擦**逆着速度**
+            let dir = if v > 0.0 { 1.0 } else { -1.0 };
+            let a = (f - dir * f_kinetic) / mass;
+            let v_raw = v + a * dt;
+            if v_raw * v <= 0.0 {
+                // 速度变号 ⇒ 停下并重新判静摩擦
+                if f.abs() <= f_static_max {
+                    x_new = x;
+                    v_new = 0.0;
+                    friction = f.abs();
+                    net = 0.0;
+                    moved = 0.0;
+                } else {
+                    let a2 = sign_f * (f.abs() - f_kinetic) / mass;
+                    v_new = a2 * dt;
+                    x_new = x + v_new * dt;
+                    friction = f_kinetic;
+                    net = f - sign_f * f_kinetic;
+                    moved = 1.0;
+                }
+            } else {
+                v_new = v_raw;
+                x_new = x + v_new * dt;
+                friction = f_kinetic;
+                net = f - dir * f_kinetic;
+                moved = 1.0;
+            }
+        }
+
+        if write_finite(&view, w_x, target, x_new).is_err()
+            || write_finite(&view, w_v, target, v_new).is_err()
+            || write_finite(&view, w_moved, target, moved).is_err()
+            || write_finite(&view, w_net, target, net).is_err()
+            || write_finite(&view, w_fric, target, friction).is_err()
+            || write_finite(&view, w_norm, target, normal).is_err()
         {
             return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
         }

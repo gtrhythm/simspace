@@ -53,6 +53,8 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CATALOG = os.path.join(ROOT, "models", "catalog.json")
 SPACE_GLOB = os.path.join(ROOT, "apps", "*", "space", "*.json")
+# ★ 基准实验的空间也算「用法」(2026-12-26 · ADR-0074):否则新模型的使用验证不被门禁覆盖
+EXPERIMENT_GLOB = os.path.join(ROOT, "apps", "benchmark", "experiments", "*", "*.space.json")
 
 
 def read_json(path: str) -> Any:
@@ -110,7 +112,7 @@ def catalog_reads(entry: Dict[str, Any]) -> Optional[Set[str]]:
 
 def collect_spaces() -> List[Tuple[str, Dict[str, Any]]]:
     out: List[Tuple[str, Dict[str, Any]]] = []
-    for path in sorted(glob.glob(SPACE_GLOB)):
+    for path in sorted(glob.glob(SPACE_GLOB)) + sorted(glob.glob(EXPERIMENT_GLOB)):
         try:
             space = read_json(path)
         except Exception as exc:  # 空间读不了 ⇒ 报红，不静默跳过

@@ -1,0 +1,396 @@
+{
+ "id": "mech-ballistic-parabola",
+ "title": "**自由抛体**:`mech.ballistic` ⇒ g=10、初速(3,4,5) ⇒ 飞行时间 1 s、落点(3,4)、射程 **5**(3-4-5 精确命中)",
+ "covers": {
+  "acceptance": [
+   "M-1/5"
+  ],
+  "invariant": [
+   6,
+   7,
+   8
+  ]
+ },
+ "request": {
+  "space_id": "gravity-lab",
+  "definition": {
+   "members": [
+    {
+     "id": "shell",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "shell"
+     ],
+     "vars": {
+      "pos_x": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "pos_y": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "pos_z": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "vel_x": {
+       "dim": "m/s",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "vel_y": {
+       "dim": "m/s",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "vel_z": {
+       "dim": "m/s",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "flight_time": {
+       "dim": "m/s",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "landing_x": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "landing_y": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      },
+      "range_m": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "shell",
+         "ground"
+        ],
+        "id": "shell_0"
+       }
+      }
+     }
+    },
+    {
+     "id": "ground",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "ground"
+     ],
+     "vars": {}
+    }
+   ],
+   "functions": [
+    {
+     "id": "ballistic_flight",
+     "impl": {
+      "id": "mech.ballistic",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "pair"
+     },
+     "reads": [
+      {
+       "name": "gravity",
+       "mode": "pair"
+      },
+      {
+       "name": "launch_vx",
+       "mode": "pair"
+      },
+      {
+       "name": "launch_vy",
+       "mode": "pair"
+      },
+      {
+       "name": "launch_vz",
+       "mode": "pair"
+      }
+     ],
+     "writes": [
+      {
+       "name": "pos_x",
+       "mode": "pair"
+      },
+      {
+       "name": "pos_y",
+       "mode": "pair"
+      },
+      {
+       "name": "pos_z",
+       "mode": "pair"
+      },
+      {
+       "name": "vel_x",
+       "mode": "pair"
+      },
+      {
+       "name": "vel_y",
+       "mode": "pair"
+      },
+      {
+       "name": "vel_z",
+       "mode": "pair"
+      },
+      {
+       "name": "flight_time",
+       "mode": "pair"
+      },
+      {
+       "name": "landing_x",
+       "mode": "pair"
+      },
+      {
+       "name": "landing_y",
+       "mode": "pair"
+      },
+      {
+       "name": "range_m",
+       "mode": "pair"
+      }
+     ],
+     "time_scope": "always",
+     "failure_policy": "abort"
+    }
+   ],
+   "attributes": [
+    {
+     "name": "gravity",
+     "dim": "m/s^2",
+     "value": 10.0,
+     "owner": {
+      "pair": [
+       "shell",
+       "ground"
+      ],
+      "id": "shell_0"
+     },
+     "source": {
+      "id": "mech.ballistic",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "launch_vx",
+     "dim": "m/s",
+     "value": 3.0,
+     "owner": {
+      "pair": [
+       "shell",
+       "ground"
+      ],
+      "id": "shell_0"
+     },
+     "source": {
+      "id": "mech.ballistic",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "launch_vy",
+     "dim": "m/s",
+     "value": 4.0,
+     "owner": {
+      "pair": [
+       "shell",
+       "ground"
+      ],
+      "id": "shell_0"
+     },
+     "source": {
+      "id": "mech.ballistic",
+      "version": "1.0"
+     }
+    },
+    {
+     "name": "launch_vz",
+     "dim": "m/s",
+     "value": 5.0,
+     "owner": {
+      "pair": [
+       "shell",
+       "ground"
+      ],
+      "id": "shell_0"
+     },
+     "source": {
+      "id": "mech.ballistic",
+      "version": "1.0"
+     }
+    }
+   ],
+   "criteria": [
+    {
+     "id": "range_ok",
+     "impl": {
+      "id": "mech.range_criterion",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "range_m",
+       "mode": "pair"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last",
+     "params": {
+      "min": {
+       "value": 4.999
+      },
+      "max": {
+       "value": 5.001
+      }
+     }
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "gravity-lab",
+     "units": {
+      "length": "m"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 1000000000.0,
+      "max_step": 0.01,
+      "reason": "mech-v1 的逐步语义"
+     }
+    ],
+    "budget": {
+     "max_steps": 100000,
+     "max_substeps": 10000000
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261123,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 100,
+  "dt": 0.01,
+  "judge": {
+   "criterion": "range_ok",
+   "targets": [
+    "shell_0"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal",
+  "records_count": 1,
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  },
+  "records": [
+   {
+    "key": "shell_0",
+    "conclusion": "成立",
+    "witness": {
+     "quantity": "range_m"
+    }
+   }
+  ]
+ }
+}

@@ -559,26 +559,30 @@
    ],
    "grain": "L1",
    "id": "mech.ballistic",
-   "phenomena": [
-    "ballistic"
-   ],
+   "phenomena": [],
    "priority": "P2",
    "reads": [
-    "launch_velocity",
     "gravity",
-    "mass",
-    "drag_coeff"
+    "launch_vx",
+    "launch_vy",
+    "launch_vz"
    ],
-   "spec": "docs/design/model-library/segmented-abstraction.md §4.5",
-   "status": "已登记规格",
+   "spec": "docs/design/model-library/gravity-and-planar-motion.md §2;docs/design/model-library/segmented-abstraction.md §4.5",
+   "status": "✅ 已实现(2026-12-26 · ADR-0074 · `mech.ballistic@1.0`)",
    "tier": "T1",
    "type": "model",
-   "why": "★ 复核时暴露:le.gcode_motion 是「路点梯形速度剖面」,**不是抛体** ⇒ 原判「已覆盖」是过度判定 ⇒ 自由抛体需新条目",
+   "why": "★ 已实现:`mech.ballistic@1.0`(T1 闭式 · 无阻力)⇒ 「自由抛体」现象由它覆盖;★ 口径偏差两处(诚实登记):① 扩展写接口是**标量** ⇒ 向向量量拆成分量;② 原登记的 `drag_coeff`/`mass` 拆走 —— **带阻力时命中时间成超越方程** ⇒ 不在 T1 档 ⇒ 另立 `mech.ballistic_drag`",
    "writes": [
-    "position",
-    "velocity",
-    "altitude",
-    "flight_time"
+    "pos_x",
+    "pos_y",
+    "pos_z",
+    "vel_x",
+    "vel_y",
+    "vel_z",
+    "flight_time",
+    "landing_x",
+    "landing_y",
+    "range_m"
    ]
   },
   {
@@ -636,6 +640,148 @@
     "visco_strain",
     "stress",
     "hysteresis_energy"
+   ]
+  },
+  {
+   "criteria": [
+    "射程/飞行时间在区间(带阻力)",
+    "落点误差 ≤ 允许"
+   ],
+   "grain": "L1",
+   "id": "mech.ballistic_drag",
+   "phenomena": [],
+   "priority": "P3",
+   "reads": [
+    "gravity",
+    "mass",
+    "launch_velocity",
+    "drag_coeff"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "★ 带线性阻力时命中时间成**超越方程** ⇒ 不在 T1 闭式档 ⇒ 需 T2 逐帧积分条目(ADR-0074 §后果)",
+   "writes": [
+    "position",
+    "velocity",
+    "altitude",
+    "flight_time"
+   ]
+  },
+  {
+   "criteria": [
+    "承载/连接不失效",
+    "散架前能承受的推力"
+   ],
+   "grain": "L2",
+   "id": "struct.connection_failure",
+   "phenomena": [],
+   "priority": "P3",
+   "reads": [
+    "force_on_connection",
+    "allowable"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "★ 「散架」= 结构连接失效 ⇒ 模型库**没有承载/连接失效条目**(只有应力集中 Kt 与疲劳 S-N)⇒ ⇒ ADR-0071 的 `self_intact` 判不了 ⇒ 显式登记",
+   "writes": [
+    "intact",
+    "failure_force"
+   ]
+  },
+  {
+   "criteria": [
+    "升力在设计迎角下 ≥ 起飞重量",
+    "失速速度可估"
+   ],
+   "grain": "L2",
+   "id": "aero.lift",
+   "phenomena": [],
+   "priority": "P2",
+   "reads": [
+    "airspeed",
+    "wing_area",
+    "air_density",
+    "lift_coefficient"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "★ 升力 = ½ρv²S·C_L;C_L 随迎角变 ⇒ 需试验/风洞数据 ⇒ 自写 L1 代理并显式标注",
+   "writes": [
+    "lift_force"
+   ]
+  },
+  {
+   "criteria": [
+    "航程/飞行时间在区间",
+    "阻力功耗占比在区间"
+   ],
+   "grain": "L1",
+   "id": "aero.drag",
+   "phenomena": [],
+   "priority": "P2",
+   "reads": [
+    "airspeed",
+    "drag_area",
+    "air_density",
+    "drag_coefficient"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
+   "status": "已登记规格",
+   "tier": "T1",
+   "type": "model",
+   "why": "★ 闭式(½ρv²C_DA)⇒ 但目录无 C_D 实测 ⇒ 声明的代理值",
+   "writes": [
+    "drag_force"
+   ]
+  },
+  {
+   "criteria": [
+    "推力 ≥ 阻力 + 剩余推力"
+   ],
+   "grain": "L1",
+   "id": "aero.thrust",
+   "phenomena": [],
+   "priority": "P3",
+   "reads": [
+    "thrust_power",
+    "airspeed"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
+   "status": "已登记规格",
+   "tier": "T2",
+   "type": "model",
+   "why": "★ 与水推进 `hyd.propulsion` 同族 ⇒ 飞行推进未建模",
+   "writes": [
+    "thrust_force"
+   ]
+  },
+  {
+   "criteria": [
+    "配平点存在",
+    "扰动后姿态不发散"
+   ],
+   "grain": "L2",
+   "id": "flight.stability",
+   "phenomena": [],
+   "priority": "P3",
+   "reads": [
+    "attitude",
+    "angular_rate",
+    "moment_arm"
+   ],
+   "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
+   "status": "已登记规格",
+   "tier": "T3",
+   "type": "mechanism",
+   "why": "★ 闭环飞控 ⇒ 项目政策不引入外部求解器 ⇒ 显式拒绝(与 T3 挂载点同口径)",
+   "writes": [
+    "control_surrogate"
    ]
   }
  ],

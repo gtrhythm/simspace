@@ -1207,6 +1207,9 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 | `mech.finger_pad` | `gap = −0.001`、`k = 131072`(两者)、`μ = 0.5`、`T = 40` | `F = **65.536**`、`shear = **32.768**`、`slip = **0.0001**` |
 | `mech.bend_loss` | `μ = 0.18`、`β = π/6`、`F = 100`、`L = 0.2` | `bend_loss = **49.41599017286124** N/m` |
 | `mech.freeze` | `angle_err_deg_in = 1.5`、`assist_gain_in = 2.5`、… | `assist_gain = **2.5**`、`angle_err_deg = **1.5**`(同名搬运,读缺失 ⇒ 0) |
+| `mech.ballistic` | `g = 10`、初速 `(v_x, v_y, v_z) = (3, 4, 5)`、`t = 1.0` | `flight_time = **1.0**`、`landing_x = **3.0**`、`landing_y = **4.0**`、`range_m = **5.0**`、`pos_z = **0.0**`、`vel_z = **−5.0**` |
+| `mech.push_slide`(**推不动**) | `m = 10`、`g = 10`、`μ_s = 0.3`、`μ_k = 0.2`、`F = 20 N`、`dt = 0.01` × 100 步 | `normal_force = **100.0**`、`friction_force = **20.0**`、`net_force = **0.0**`、`moved = **0**`、`slide_position = **0.0**` |
+| `mech.push_slide`(**被带走**) | 同上,`F = 40 N` | `slide_position = **1.01**`(解析 `½at² = 1.0` m ⇒ +1%,一阶收敛)、`slide_velocity = **2.0**`、`moved = **1**`、`net_force = **20.0**` |
 
 ### 11.18 钉住它们的用例
 
@@ -1225,11 +1228,87 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 | `mech-bend-loss` | 弯折节点损耗(单位节段长度口径) |
 | `mech-revolute-bad-inertia` | **失败分类**:惯量 ≤ 0 ⇒ `BAD_RESULT` ⇒ 退出码 **2**(不是"不成立") |
 | `mech-freeze-budget` | **预算冻结通道**:属性 → 变量 ⇒ 判据读得到(`assist_gain = 2.5` 精确命中) |
+| ★ `mech-ballistic-parabola` | ★ **重力第一次进框架**:闭式抛物线 + 落点/射程(3-4-5 精确命中 `range_m = 5.0`) |
+| ★ `mech-push-slide-stuck` | ★ **「推了没被带走」**:静摩擦顶住(20 N ≤ μ_s·N = 30 N)⇒ `moved = 0`、位移 `0` |
+| ★ `mech-push-slide-slides` | ★ **「被带走」**:40 N > 静摩擦上限 ⇒ 起动 ⇒ 位移 `1.01 m`(解析 1.0 m,+1%) |
 
-> ★ 这 13 条用例与 13 份快照在 `../conformance/cases/` 与 `../conformance/snapshots/`;
+> ★ 这 16 条用例与 16 份快照在 `../conformance/cases/` 与 `../conformance/snapshots/`;
 > **既有 131 条用例与快照逐字节不变**(新行为 = 新条目)。
 
 ---
+
+### 11.19 `mech.ballistic@1.0` —— 自由抛体/落体(闭式,无阻力)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `gravity` `launch_vx` `launch_vy` `launch_vz` |
+| 写集 | `pos_x` `pos_y` `pos_z` `vel_x` `vel_y` `vel_z` `flight_time` `landing_x` `landing_y` `range_m` |
+| 失败 | `gravity ≤ 0` ⇒ `BAD_RESULT` |
+| 档 | **T1 闭式**(逐帧重算同一条抛物线 ⇒ **结果与步长无关**) |
+
+**语义**(发射点在原点、+z 向上、发射时刻 `t = 0`;`t` 取扩展视图的当前时刻):
+
+| 步 | 做什么 | 写出 |
+|---|---|---|
+| ① | `pos_x = v_x0·t`、`pos_y = v_y0·t`、`pos_z = v_z0·t − ½·g·t²` | `pos_x` `pos_y` `pos_z` |
+| ② | `vel_x = v_x0`、`vel_y = v_y0`、`vel_z = v_z0 − g·t` | `vel_x` `vel_y` `vel_z` |
+| ③ | 回到发射平面的**飞行时间** `flight_time = 2·v_z0/g`(`v_z0 ≤ 0` ⇒ `0`:向下发射即落地) | `flight_time` |
+| ④ | **落点** `landing_x = v_x0·flight_time`、`landing_y = v_y0·flight_time` | `landing_x` `landing_y` |
+| ⑤ | **射程** `range_m = √(landing_x² + landing_y²)` | `range_m` |
+
+> **精确数值**(`g = 10`、初速 `(3, 4, 5)`、末步 `t = 1.0`):
+> `flight_time = 2×5/10 = **1.0**`;`landing_x = 3×1 = **3.0**`;`landing_y = 4×1 = **4.0**`;
+> `range_m = √(9+16) = **5.0**`(3-4-5);`pos_z = 5×1 − ½×10×1² = **0.0**`(回到发射平面);
+> `vel_z = 5 − 10 = **−5.0**`。
+
+> ★ **三条口径声明**:
+> * **只覆盖无阻力**:阻力项让质量进入 `β = k/m`,且命中时间变成**超越方程** ⇒ 不在 T1 闭式档 ⇒ 另立条目。
+> * **扩展写接口是标量** ⇒ 向向量量拆成分量(`pos_x/pos_y/pos_z` · `vel_x/vel_y/vel_z` · `landing_x/landing_y`)。
+> * **闭式 ⇒ 与步长无关**:同一 `t` 无论算几遍都一样 ⇒ 与 `mech.push_slide`(T2 逐帧积分)正好构成对照。
+
+落地说明(三档口径 · 判不了的部分 · 复核命令):
+[`../docs/design/model-library/gravity-and-planar-motion.md`](../docs/design/model-library/gravity-and-planar-motion.md) ·
+[`../docs/adr/0074-gravity-and-planar-motion.md`](../docs/adr/0074-gravity-and-planar-motion.md)。
+
+### 11.20 `mech.push_slide@1.0` —— 水平面推力 ⇒ 库仑摩擦滑移(静/动)
+
+| 项 | 内容 |
+|---|---|
+| 作用域 | 成员对 |
+| 读集 | `push_force` `mass` `mu_static` `mu_kinetic` `gravity` `slide_position` `slide_velocity` |
+| 写集 | `slide_position` `slide_velocity` `moved` `net_force` `friction_force` `normal_force` |
+| 失败 | `mass ≤ 0` ⇒ `BAD_RESULT`;`gravity ≤ 0` ⇒ `BAD_RESULT`;`mu_static < 0` 或 `mu_k < 0` ⇒ `BAD_RESULT`;`mu_static < mu_kinetic` ⇒ `BAD_RESULT` |
+| 档 | **T2 逐帧**(半隐式欧拉 ⇒ **位移依赖步长**) |
+
+**语义**(每步 `dt = view.step()`;x 沿推力方向;`N = m·g`):
+
+| 步 | 做什么 | 写出 |
+|---|---|---|
+| ① | 法向载荷 `N = m·g`;最大静摩擦 `F_s = μ_s·N`;动摩擦 `F_k = μ_k·N` | `normal_force` |
+| ② | **静止且 `|F| ≤ F_s`** ⇒ **不动**(`v = 0`、位置不变、摩擦恰好顶住外力 ⇒ 净力 0) | `slide_position` `slide_velocity` `moved = 0` `net_force = 0` `friction_force = |F|` |
+| ③ | **静止且 `|F| > F_s`** ⇒ 起动:`a = sign(F)·(|F| − F_k)/m`;半隐式欧拉 `v' = v + a·dt`、`x' = x + v'·dt` | `slide_position` `slide_velocity` `moved = 1` `net_force = F − sign(F)·F_k` `friction_force = F_k` |
+| ④ | **滑行中** ⇒ 动摩擦**逆着速度**:`a = (F − sign(v)·F_k)/m` ⇒ 同半隐式欧拉 | 同上 |
+| ⑤ | `v'` 变号 ⇒ 回到 ② 判定(静摩擦够 ⇒ 钳到 `0` 并判为静止;不够 ⇒ 立即反向起动) | 同上 |
+
+> **精确数值**(`m = 10 kg`、`g = 10 m/s²`、`μ_s = 0.3`、`μ_k = 0.2`、`dt = 0.01 s` × 100 步):
+> * **推不动**(`F = 20 N`):`N = **100.0**`、`F_s = 30.0 ≥ 20` ⇒ 静摩擦顶住 ⇒
+>   `friction_force = **20.0**`、`net_force = **0.0**`、`moved = **0**`、`slide_position = **0.0**`。
+> * **被带走**(`F = 40 N`):`40 > 30` ⇒ 起动 ⇒ `a = (40 − 20)/10 = **2.0 m/s²**` ⇒
+>   解析 `x(1 s) = ½·a·t² = **1.0 m**`;半隐式欧拉 100 步给 `x = Σ v_k·dt = **1.01 m**`(+1%,一阶收敛)、
+>   `v = **2.0 m/s**`、`moved = **1**`、`net_force = **20.0**`、`friction_force = **20.0**`。
+
+> ★ **四条口径声明**:
+> * **滑块口径**:轮子当滑块 ⇒ 真实小车的**滚动阻力更小** ⇒ 位移是**乐观上界**。
+> * **T2 ⇒ 位移依赖步长**:`dt = 0.01` 给 1.01 m、`dt = 0.001` 给 1.0001 m ⇒ 判据须用解析解对照并写明步长。
+> * **静/动摩擦都要声明**:两个系数分开给(`μ_s ≥ μ_k`),不给就报错(不许默认)。
+> * **只覆盖单平面、单刚体**:多点接触、滚动、结构散架**不在本条**。
+
+> ★ **为什么这一条重要**:它是「**推车**」这个母例(ADR-0071 §背景 · 用户 2026-12-25 原话)的**物理** ⇒
+> 「推力 ⇒ 有没有被带走」第一次**可以判不成立**(`mech-push-slide-stuck` 用例钉死)。
+
+落地说明:[`../docs/design/model-library/gravity-and-planar-motion.md`](../docs/design/model-library/gravity-and-planar-motion.md) ·
+[`../docs/adr/0074-gravity-and-planar-motion.md`](../docs/adr/0074-gravity-and-planar-motion.md)。
 
 ## §12 行为库 `cs-v1`(咖啡机开关执行器)
 
