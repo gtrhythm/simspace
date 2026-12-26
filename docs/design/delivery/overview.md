@@ -6,7 +6,7 @@
 
 | 设备 | 逐件就绪 | **判据状态**(造的那台) | 装配紧固件 | 几何档(解析/兜底) | 粒度 | 采购待补(规格页/交期/备选) | 所选变体 | 变体归属 |
 |---|---|---|---|---|---|---|---|---|
-| **遥操作手** | 112/112 | 基线 A-baseline:判据 7 条**全过** | 已确认 0 · 有首选 83 | 75 / 0 | L1 | 3 / 40 / 40 | **未记录** | 0/115 已归属 |
+| **遥操作手** | 112/112 | 基线 A-baseline:判据 7 条**全过** | 已确认 0 · 有首选 84 | 75 / 0 | L1 | 3 / 40 / 40 | **未记录** | 0/115 已归属 |
 | **咖啡机开关执行器** | 130/162 | 基线 A-belt-n20-slide:判据 10 条**全过** | 已确认 0 · 有首选 15 | 5 / 0 | L1 | 35 / 147 / 147 | **未记录** | 0/165 已归属 |
 | **热学实验台** | 15/15 | 基线 A-baseline:判据 6 条**全过** | 已确认 0 · 有首选 14 | 12 / 3 | L1 | 3 / 40 / 40 | **未记录** | 0/45 已归属 |
 | **激光雕刻机** | 78/78 | 基线 screw:判据 4 条**全过** | 已确认 0 · 有首选 12 | 12 / 0 | L1 | 76 / 64 / 64 | **未记录** | 0/78 已归属 |
@@ -21,6 +21,7 @@
 | 遥操作手 | `D-belt-power` | 7 条 | 变体特有:cable_loss_ok |
 | 遥操作手 | `E-no-assist` | 7 条 | 变体特有:assist_gain_ok |
 | 遥操作手 | `F-bend-extreme` | 7 条 | 变体特有:fidelity_ok |
+| 遥操作手 | `G-worn-motion` | 2 条 | **全过** |
 | 咖啡机开关执行器 | `A-belt-n20-slide` (基线) | 10 条 | **全过** |
 | 咖啡机开关执行器 | `B-rack-n20-slide` | 10 条 | **全过** |
 | 咖啡机开关执行器 | `C-screw-stepper-slide` | 10 条 | 变体特有:action_time_ok,i_limit_ok |
@@ -73,7 +74,7 @@
 | **工程** | 紧固件签字（★ 工作量 = **9 个类级开关**（`confirmed: true`），覆盖 107 条连接 ⇒ 不是逐条签 107 条） | 9 个开关 | `manufacturing/assembly/fastener_confirmations.json` 的 `classes` |
 | **工程** | 紧固件选型（目录无候选 ⇒ 按规格建议采购） | 0 条 | 同上（`procurement_spec` 给规格与检索提示） |
 | **工程/采购** | 检验量具采购登记（目录里买不到 ⇒ 必须外购登记） | 4 类 | 采购清单 §② |
-| **工程** | 装配步骤**工具/扭矩**确认 —— ★ **它依赖紧固件签字**：工具跟着该连接的紧固件走 ⇒ 签完紧固件，`tools/package/derive_step_tools.py` 自动推出 ⇒ **每台只需 1 个 `confirm_all` 开关**（不是逐步签 128 步） | 4 个开关 | `manufacturing/assembly/step_tool_confirmations.json`（`confirm_all: true`） |
+| **工程** | 装配步骤**工具/扭矩**确认 —— ★ **它依赖紧固件签字**：工具跟着该连接的紧固件走 ⇒ 签完紧固件，`tools/package/derive_step_tools.py` 自动推出 ⇒ **每台只需 1 个 `confirm_all` 开关**（不是逐步签 129 步） | 4 个开关 | `manufacturing/assembly/step_tool_confirmations.json`（`confirm_all: true`） |
 | **用户/工程** | **记录所选变体**（四台都还没记） | 4 项 | `catalog/selected_variant.json`（工具 `tools/package/select_variant.py set --app <app> --variant <id> --decided-by "<谁>"`）· 机检 `tools/validate/check_selected_variant.py`：**造的那台判据不过 ⇒ 门禁红** |
 | **工程** | 变体→件归属（**裁剪采购清单**）：共享件**只确认一次** + 各变体专属件 ⇒ **396 件次**（朴素做法 4050 件次 ⇒ 降到 10%）| 396 件次 | `catalog/variant_usage.json`（`ownership_suggestion`）· 推导 `derive_variant_parts.py` · 切分 `variant_ownership.py` |
 | **工程** | 给 laser 变体表补一条**基线(default)**条目 | 1 项 | laser 的 16 个变体全是参数改动 ⇒ 「所选变体」无从填 |

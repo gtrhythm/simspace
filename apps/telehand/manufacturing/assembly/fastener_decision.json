@@ -229,7 +229,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "arm_seg_1",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -449,7 +449,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "assist_motor",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -471,7 +471,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "assist_spring",
    "parent_material": "",
    "child_material": "",
@@ -493,7 +493,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "bracket_wrist",
    "parent_material": "",
    "child_material": "",
@@ -691,7 +691,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "clutch",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -933,7 +933,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_index",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -955,7 +955,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_middle",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -977,7 +977,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_pinky",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -999,7 +999,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_ring",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -1021,7 +1021,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_thumb",
    "parent_material": "",
    "child_material": "PA-CF",
@@ -1285,7 +1285,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "plate_assist",
    "parent_material": "",
    "child_material": "",
@@ -1307,7 +1307,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "plate_master_back",
    "parent_material": "",
    "child_material": "",
@@ -1329,7 +1329,7 @@
    "status": "undeclared"
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "plate_master_palm",
    "parent_material": "",
    "child_material": "",
@@ -1855,12 +1855,34 @@
     "载荷方向与大小(该连接的工况)"
    ],
    "status": "undeclared"
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "wearer_hand",
+   "parent_material": "",
+   "child_material": "",
+   "parent_part": "",
+   "child_part": "",
+   "frame": "base",
+   "must_decide": [
+    "螺纹规格(M3/M4/M5/…)",
+    "长度(按被连接件叠层厚度)",
+    "紧固方式(螺栓/螺钉+螺母/热熔螺母/自攻)",
+    "沉孔/通孔形式(决定是否要改零件几何)",
+    "拧紧扭矩档(与工艺卡默认档一致或特化)"
+   ],
+   "missing_for_calc": [
+    "被连接件的孔位与孔径(资产层未建模安装孔)",
+    "叠层厚度(取决于最终装配方案)",
+    "载荷方向与大小(该连接的工况)"
+   ],
+   "status": "undeclared"
   }
  ],
  "counts": {
-  "edges_total": 83,
+  "edges_total": 84,
   "declared": 0,
-  "to_decide": 83,
+  "to_decide": 84,
   "pool_available": 2
  }
 }

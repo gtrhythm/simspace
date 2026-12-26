@@ -196,7 +196,12 @@ def check_target(app, motion):
     except Exception as exc:
         check(f"[{app}] 环境缺失:tree 解析失败({exc})", False, motion)
         return False
-    tree_members = {m["member_id"] for m in tree.get("members", [])}
+    # ★ **坐标系节点**(索引里 `solids: []` ⇒ 显式声明「该成员无几何」)⇒ 它不进 STEP
+    #   (例:人手参照体 wearer_hand —— 它只提供挂接坐标系,没有实体)⇒ ⇒ 期望的树成员
+    #   集合要把它们去掉 ⇒ 否则「子节点数 == 树成员数」永远差一个(实测差 1:84 vs 83)。
+    frame_nodes = {m["member_id"] for m in tree.get("members", [])
+                   if m.get("solids") == []}
+    tree_members = {m["member_id"] for m in tree.get("members", [])} - frame_nodes
     # ★ M8c 裁决:顶层直接子节点数 == **树成员数**(树里没有的无几何成员——如场景容器
     #   scenario_cond——不得出现在交付件里 ⇒ 修导出,不开白名单)
     centers = {m["member_id"]: m["placement"]["world_center_mm"]

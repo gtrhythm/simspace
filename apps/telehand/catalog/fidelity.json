@@ -184,6 +184,38 @@
     "assist_spring"
    ]
   },
+  "finger_drive_run": {
+   "base": {
+    "assumes": [
+     "关节角到传动级输入轴是**适配器**(传动比由 mech.gear_ratio 施加一次)"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "绳传动弹性(在 gear_ratio)",
+     "换向回差(在 gear_ratio)"
+    ]
+   },
+   "scope_units": [
+    "master_drive_thumb"
+   ]
+  },
+  "finger_load_run": {
+   "base": {
+    "assumes": [
+     "人力随输出轴转角**线性上升**(声明的代理模型)",
+     "摩擦只减不增(照抄 budget.py S2–S9 口径)"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "助力带/离合那一级(仍在预算轨)",
+     "索的轴向弹性(用张力等价)",
+     "接触与指垫本构(由 mech.finger_pad 另算)"
+    ]
+   },
+   "scope_units": [
+    "master_drive_thumb"
+   ]
+  },
   "freeze_budget": {
    "base": {
     "assumes": [
@@ -197,6 +229,22 @@
    "scope_units": [
     "master_shaft_thumb",
     "remote_motor_thumb"
+   ]
+  },
+  "hand_motion": {
+   "base": {
+    "assumes": [
+     "手的运动是**外生给定**的指令剖面(神经肌肉系统不在框架内)"
+    ],
+    "level": "L1",
+    "not_modeled": [
+     "人的神经肌肉系统(不建模)",
+     "人手与关节角的真实关系(声明的代理)"
+    ]
+   },
+   "scope_units": [
+    "master_drive_thumb",
+    "wrist_joint"
    ]
   },
   "master_clutch": {

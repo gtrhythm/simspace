@@ -3,9 +3,9 @@
  "app": "telehand",
  "note": "★ confirmed = 人已确认(可据此标注装配图);proposed = 机器建议(待确认)",
  "counts": {
-  "total": 83,
+  "total": 84,
   "confirmed": 0,
-  "proposed": 83,
+  "proposed": 84,
   "signed_without_fastener_id": 0
  },
  "rows": [
@@ -199,7 +199,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "arm_seg_1",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -409,7 +409,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "assist_motor",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -430,7 +430,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "assist_spring",
    "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
    "suggested_spec": "M3",
@@ -451,7 +451,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "bracket_wrist",
    "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
    "suggested_spec": "M3",
@@ -640,7 +640,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "clutch",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -871,7 +871,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_index",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -892,7 +892,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_middle",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -913,7 +913,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_pinky",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -934,7 +934,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_ring",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -955,7 +955,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "hand_finger_thumb",
    "fastener_family": "热熔螺母 M3 + 机牙/自攻螺钉",
    "suggested_spec": "M3",
@@ -1207,7 +1207,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "plate_assist",
    "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
    "suggested_spec": "M3",
@@ -1228,7 +1228,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "plate_master_back",
    "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
    "suggested_spec": "M3",
@@ -1249,7 +1249,7 @@
    "signed_without_id": false
   },
   {
-   "parent": "scenario_cond",
+   "parent": "wearer_hand",
    "child": "plate_master_palm",
    "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
    "suggested_spec": "M3",
@@ -1734,6 +1734,27 @@
   {
    "parent": "remote_motor_thumb",
    "child": "remote_spool_thumb",
+   "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
+   "suggested_spec": "M3",
+   "catalog_candidates": [
+    "screw-m3-m4-set"
+   ],
+   "procurement_spec": null,
+   "torque_nm": [
+    0.6,
+    0.8
+   ],
+   "status": "proposed-pending-confirmation",
+   "basis": [
+    "被连接件尺寸未登记 ⇒ 按最小常用规格",
+    "ISO 4762 8.8 into 铝/钢",
+    "扭力扳手"
+   ],
+   "signed_without_id": false
+  },
+  {
+   "parent": "scenario_cond",
+   "child": "wearer_hand",
    "fastener_family": "内六角螺钉 M3 + 螺母(必要时弹簧垫)",
    "suggested_spec": "M3",
    "catalog_candidates": [
