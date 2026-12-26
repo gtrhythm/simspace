@@ -674,6 +674,17 @@
     "承载/连接不失效",
     "散架前能承受的推力"
    ],
+   "existing_implementation": {
+    "where": "/simspace-root/projects/simspace-apps/flap-plane/ext/joint_ext.c",
+    "model_ids": [
+     "joint.face_hold@1.0",
+     "joint.face@1.0",
+     "joint.demand@1.0"
+    ],
+    "form": "面接口承载 / 脱开判定",
+    "status": "未入主仓库 · 未进 L-11 · 无 conformance 用例",
+    "note": "★ 覆盖「某个面脱开/滑移」;「整体散架(intact / failure_force)」仍缺 ⇒ 缺口状态不变"
+   },
    "grain": "L2",
    "id": "struct.connection_failure",
    "phenomena": [],
@@ -686,7 +697,7 @@
    "status": "已登记规格",
    "tier": "T2",
    "type": "model",
-   "why": "★ 「散架」= 结构连接失效 ⇒ 模型库**没有承载/连接失效条目**(只有应力集中 Kt 与疲劳 S-N)⇒ ⇒ ADR-0071 的 `self_intact` 判不了 ⇒ 显式登记",
+   "why": "★ 「散架」= 结构连接失效 ⇒ 模型库**没有承载/连接失效条目**(只有应力集中 Kt 与疲劳 S-N)⇒ ⇒ ADR-0071 的 `self_intact` 判不了 ⇒ 显式登记 ⇒ ⇒ ★ **兄弟树有面接口级承载求解器**(`joint.face_hold@1.0`:逐面拉脱/承压/摩擦容量 + 是否脱开;56 个接触面)⇒ ⇒ **面级覆盖,整体散架仍缺**",
    "writes": [
     "intact",
     "failure_force"
@@ -697,6 +708,11 @@
     "升力在设计迎角下 ≥ 起飞重量",
     "失速速度可估"
    ],
+   "existing_implementation": {
+    "where": "/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c(仅 propeller + control-surface)",
+    "status": "无对应实现",
+    "note": "★ 明确记一句,免得后人重复去找"
+   },
    "grain": "L2",
    "id": "aero.lift",
    "phenomena": [],
@@ -711,7 +727,7 @@
    "status": "已登记规格",
    "tier": "T2",
    "type": "model",
-   "why": "★ 升力 = ½ρv²S·C_L;C_L 随迎角变 ⇒ 需试验/风洞数据 ⇒ 自写 L1 代理并显式标注",
+   "why": "★ 升力 = ½ρv²S·C_L;C_L 随迎角变 ⇒ 需试验/风洞数据 ⇒ 自写 L1 代理并显式标注 ⇒ ⇒ ★ **兄弟树只有「桨推力 + 舵面气动」(`aero_ext.c`),没有机翼升力模型 ⇒ 本缺口成立**",
    "writes": [
     "lift_force"
    ]
@@ -721,6 +737,10 @@
     "航程/飞行时间在区间",
     "阻力功耗占比在区间"
    ],
+   "existing_implementation": {
+    "where": "/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c(仅 propeller + control-surface)",
+    "status": "无对应实现"
+   },
    "grain": "L1",
    "id": "aero.drag",
    "phenomena": [],
@@ -735,7 +755,7 @@
    "status": "已登记规格",
    "tier": "T1",
    "type": "model",
-   "why": "★ 闭式(½ρv²C_DA)⇒ 但目录无 C_D 实测 ⇒ 声明的代理值",
+   "why": "★ 闭式(½ρv²C_DA)⇒ 但目录无 C_D 实测 ⇒ 声明的代理值 ⇒ ⇒ ★ **兄弟树只有「桨推力 + 舵面气动」,没有自由飞行阻力 ⇒ 本缺口成立**",
    "writes": [
     "drag_force"
    ]
@@ -744,6 +764,16 @@
    "criteria": [
     "推力 ≥ 阻力 + 剩余推力"
    ],
+   "existing_implementation": {
+    "where": "simspace-apps/flap-plane/ext/aero_ext.c",
+    "model_ids": [
+     "aero.prop@1.0",
+     "aero.drive@1.0"
+    ],
+    "form": "代理式(桨系数外注 · 电机-桨转速积分)",
+    "status": "未入主仓库 · 未进 L-11 · 无 conformance 用例",
+    "note": "★ 物理与出处见该文件头注释;主仓仍无该条目 ⇒ 缺口状态不变"
+   },
    "grain": "L1",
    "id": "aero.thrust",
    "phenomena": [],
@@ -756,7 +786,7 @@
    "status": "已登记规格",
    "tier": "T2",
    "type": "model",
-   "why": "★ 与水推进 `hyd.propulsion` 同族 ⇒ 飞行推进未建模",
+   "why": "★ 与水推进 `hyd.propulsion` 同族 ⇒ 飞行推进未建模 ⇒ ⇒ ★ **兄弟树已有代理式实现**(`/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c`):`aero.prop@1.0`(桨推力/扭矩 `T=K_T·ω²` / `τ=K_Q·ω²`,系数由 `design/derived.json` 注入)+ `aero.drive@1.0`(电机-桨转速积分,直流电机 `T_m(ω)=k_t·(V−k_t·ω)/R`)⇒ ⇒ **不是「零能力」,是「未入主仓库」**",
    "writes": [
     "thrust_force"
    ]
@@ -766,6 +796,16 @@
     "配平点存在",
     "扰动后姿态不发散"
    ],
+   "existing_implementation": {
+    "where": "/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c · /simspace-root/projects/simspace-apps/flap-plane/ext/mech_ext.c",
+    "model_ids": [
+     "aero.check_cg@1.0",
+     "mech.check_balance@1.0"
+    ],
+    "form": "配平 / 静力判据",
+    "status": "未入主仓库 · 未进 L-11 · 无 conformance 用例",
+    "note": "★ 覆盖「配平点存在」;「闭环飞控」部分仍缺 ⇒ 缺口状态不变"
+   },
    "grain": "L2",
    "id": "flight.stability",
    "phenomena": [],
@@ -779,7 +819,7 @@
    "status": "已登记规格",
    "tier": "T3",
    "type": "mechanism",
-   "why": "★ 闭环飞控 ⇒ 项目政策不引入外部求解器 ⇒ 显式拒绝(与 T3 挂载点同口径)",
+   "why": "★ 闭环飞控 ⇒ 项目政策不引入外部求解器 ⇒ 显式拒绝(与 T3 挂载点同口径) ⇒ ⇒ ★ **兄弟树有配平判据**(`aero.check_cg`:弦长比 + 在弦内 + 高于推力线;`mech.check_balance`)⇒ ⇒ **「配平点存在」有实现**;但「扰动后姿态不发散」(闭环飞控)仍缺",
    "writes": [
     "control_surrogate"
    ]
