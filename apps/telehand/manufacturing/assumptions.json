@@ -57,6 +57,18 @@
    "direction": "optimistic",
    "direction_note": "实际装配误差叠加 ⇒ 各判据**只覆盖给定参数**，不覆盖装配后的分布",
    "action": "按**公差带**做抽样验收（不是只测标称件）"
+  },
+  {
+   "id": "A-5",
+   "assumption": "**关节等效惯量按「直链全展开」上界算，且远端手部/负载质量未折合**",
+   "value": "远端段 Σ(m·d²+I_cm)（直链上界）· 远端件质量未计入",
+   "source": "`apps/telehand/catalog/fidelity.json` `known_uncovered`；`docs/design/geometry-to-mass-inertia.md`",
+   "affects": [
+    "arm_joint_run"
+   ],
+   "direction": "optimistic",
+   "direction_note": "实际弯曲构型惯量**更小** + 远端手部/负载质量未计 ⇒ 惯量被**高估** ⇒ 响应/余量判断偏乐观",
+   "action": "按**实际构型**与远端质量补算惯量，或对动态类结论加安全系数"
   }
  ]
 }
