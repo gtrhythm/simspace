@@ -273,7 +273,7 @@
 | 事实 | **当前值** | 怎么量 |
 |---|---|---|
 | 验收用例数 | **160** | `ls conformance/cases/*.json \| wc -l` |
-| 源码 `#[test]` 点 | **139** | `grep -rn "#\[test\]" kernel-rs/src --include="*.rs" \| wc -l`(P3 声明律 +4;2026-12-12 cs-v1 行为库单元测试 +5;2026-12-12 ADR-0060 多类型/部分承诺挂接测试 +5;2026-12-12 ADR-0061 读侧对账白盒单测 +2;2026-12-12 挂接层 ⑩ engrave_head 类型测试) |
+| 源码 `#[test]` 点 | **141** | `grep -rn "#\[test\]" kernel-rs/src --include="*.rs" \| wc -l`(P3 声明律 +4;2026-12-12 cs-v1 行为库单元测试 +5;2026-12-12 ADR-0060 多类型/部分承诺挂接测试 +5;2026-12-12 ADR-0061 读侧对账白盒单测 +2;2026-12-12 挂接层 ⑩ engrave_head 类型测试) |
 | 表达力矩阵主表 | **49 行 · A 27 · B 22 · C 0** | 数 `expression-matrix.md` §1 主表的行与档列 |
 | 案例矩阵条数 | **38** | `docs/design/scenario-matrix.md`(自检已核) |
 | 资产清单条目 | **50** | `apps/laser-engraver/assets/manifest.json`(M9 新增 x_nut_seat) |

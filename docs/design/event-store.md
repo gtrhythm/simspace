@@ -17,6 +17,13 @@
 | `events` | **1,110,004**（`scope_skip` 630,000 · `scope_enter` 210,000 · `scope_exit` 210,000 · `step_begin`/`step_end` 各 30,000 · `judgement` 4） |
 | `execution_order` | **390,000** |
 
+> ⚠ **2026-12-26 登记(P1b 落地后此表会变,实测数字待补,禁止臆造)**:性能施工单
+> ([`perf-workorder-2026-12-26.md`](./perf-workorder-2026-12-26.md) §P1b)把 `scope_skip`
+> 改成"**只在跳过集发生变化时发**" ⇒ 每步事件数将下降 —— 现基线:laser **42.1 事件/步**
+> (其中 `scope_skip` **21**)· telehand **421.1 事件/步**(其中 `scope_skip` **395**)
+> (出处:perf-workorder §1.3 实测;上表 1,110,004 条是 P1b **之前**的实测)。
+> P1b 之后每负载的新事件构成**等 perf-kernel 实测数字**,由该轮落表;本轮不改数字。
+
 **为什么占这么大**：每个事件 JSON 都**重复写** `kind` / `time` / `step` / `payload` 这些字段名；
 而 `scope_skip` 的 `reason` 文本、函数名、目标名**高度重复** ⇒ **列式 + 字典**能压一个量级。
 
