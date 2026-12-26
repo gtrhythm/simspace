@@ -45,6 +45,10 @@ OUT_DIR = os.path.join(APP, "run", "out", "motion")
 #   (推车母例:apps/benchmark/experiments/push-cart/)⇒ 默认值保持 telehand 原样。
 STEPS_OVERRIDE = 0
 BASELINE_APP = APP
+# ★ **扩展注册表目录**(2026-12-26):内核的 `--registry` 是**纯增**装载面(ADR-0043)
+#   ⇒ 场景的模型若是**私有扩展**(如 flap-plane 的 `libmech_ext.so`),仲裁程序要把
+#   这个目录透传给内核 ⇒ 否则模型找不到 ⇒ 期望全部判不了。
+REGISTRY_DIR = ""
 
 
 # ---------------------------------------------------------------------------
@@ -99,8 +103,11 @@ def run_case(space: dict, params: dict, criterion: str, targets: list, steps: in
     os.close(handle)
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(req, fh, ensure_ascii=False)
-    proc = subprocess.run([KERNEL, "--request", tmp, "--envelope"],
-                          capture_output=True, text=True)
+    # ★ 扩展注册表(ADR-0043 纯增装载面):场景模型是私有扩展时必须透传
+    cmd = [KERNEL, "--request", tmp, "--envelope"]
+    if REGISTRY_DIR:
+        cmd += ["--registry", REGISTRY_DIR]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
     try:
         os.unlink(tmp)
     except OSError:
@@ -127,6 +134,11 @@ def declared_dim(space: dict, name: str, mode: str = "pair"):
                 own = decl.get("owner") or {}
                 if own.get("pair"):
                     return decl.get("dim")
+                # ★ **成员级**量(无 pair 归属)也要认 ⇒ 否则成员级观测量会被误判成
+                #   「空间里找不到这个量的声明」。
+                #   (实测:2026-12-26 迁 flap-plane 时踩到 —— 它的 `x_body` 是**成员级 var**
+                #    ⇒ 量纲健全性不过 ⇒ 归因被带成「仿真错」,而期望其实**成立**。)
+                return decl.get("dim")
     return "MISSING"
 
 
@@ -375,6 +387,10 @@ def evaluate_expectation(space, params, expectation, steps) -> dict:
         w = rec.get("witness") or {}
         conclusions[w.get("target")] = rec.get("conclusion")
     result["evidence"]["per_target"] = conclusions
+    # ★ 本期望**实际观测到的量**(H03「观测量唯一写者」用它)
+    result["evidence"]["observed_quantities"] = sorted(
+        {w.get("quantity") for rec in records for w in [rec.get("witness") or {}]
+         if w.get("quantity")})
 
     if not records:
         result["conclusion"] = "判不了"
@@ -413,6 +429,100 @@ def evaluate_expectation(space, params, expectation, steps) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# ★ 期望纪律(兄弟树 `check_consistency.py` H01–H04 口径搬进统一程序)
+# ---------------------------------------------------------------------------
+#
+# ★ 为什么搬:兄弟工程树(simprospace-apps/flap-plane)对期望表有**三条更严**的纪律 ——
+#   **H02 双向对账**:每条判据都必须有期望出处(**无主判据 = 红**);期望的观测量 ∈ 判据读集;
+#   **H03 唯一写者**:表里指向的观测量必须有**唯一写者**(不许拿注入常数/无名量冒充);
+#   **H04 判定口径先声明**:判定窗口与标准步长必须写在表内。
+#   ⇒ 主仓的 ADR-0071 只管「每条期望要可证伪」(**正向**),**没有反向与写者口径** ⇒ 搬过来。
+#
+# ★ 本轮口径:**只报告、不判红**。理由(实测):telehand 的 9 条判据里,期望只覆盖 2 条
+#   ⇒ 另有 **7 条判据无期望出处** ⇒ 若直接判红会把总闸跑红 ⇒ ⇒ 先把事实摆出来,
+#   判红与否是**口径拍板**的事(`--strict-discipline` 已留好开关)。
+#
+#   出处:兄弟树 `/simspace-root/projects/simspace-apps/flap-plane/check_consistency.py`
+#         `:3356` H01 · `:3379` H02 · `:3418` H03 · `:3449` H04
+
+
+def space_criteria(space: dict) -> list:
+    """空间里声明的判据 id 列表。"""
+    return [c.get("id") for c in (space.get("criteria") or []) if c.get("id")]
+
+
+def space_writers(space: dict) -> dict:
+    """量名 → 写它的函数 id 列表(取空间内**函数声明的 `writes`**)。"""
+    out: dict = {}
+    for fn in space.get("functions") or []:
+        for w in fn.get("writes") or []:
+            name = w.get("name")
+            if name:
+                out.setdefault(name, []).append(fn.get("id"))
+    return out
+
+
+def space_attribute_names(space: dict) -> set:
+    """属性名集合(属性在运行期**只读** ⇒ 拿它当观测量就是"注入常数冒充观测量")。"""
+    return {a.get("name") for a in (space.get("attributes") or []) if a.get("name")}
+
+
+def discipline_checks(space: dict, spec: dict, results: list) -> dict:
+    """H02–H04 三条纪律 ⇒ 一份**报告**(本轮不判红)。"""
+    crits = space_criteria(space)
+    covered = set()
+    for e in spec.get("expectations") or []:
+        cid = (e.get("applies_if") or {}).get("criterion")
+        if cid:
+            covered.add(cid)
+    orphan = [c for c in crits if c not in covered]
+
+    writers = space_writers(space)
+    attrs = space_attribute_names(space)
+    observed: dict = {}
+    for r in results:
+        for q in (r.get("evidence") or {}).get("observed_quantities") or []:
+            observed.setdefault(q, []).append(r.get("id"))
+
+    no_writer, multi_writer, injected = [], [], []
+    for q, eids in sorted(observed.items()):
+        ws = writers.get(q) or []
+        if not ws:
+            (injected if q in attrs else no_writer).append({"quantity": q, "expectations": eids})
+        elif len(ws) > 1:
+            multi_writer.append({"quantity": q, "writers": ws, "expectations": eids})
+
+    no_basis = [e.get("id") for e in (spec.get("expectations") or [])
+                if not (e.get("criterion_basis") or e.get("judging_window"))]
+
+    return {
+        "schema": "simspace-expectation-discipline/1.0",
+        "note": "★ 兄弟树 H02–H04 口径;本轮**只报告不判红**(--strict-discipline 才判红)",
+        "H02_reverse_reconciliation": {
+            "criteria_total": len(crits),
+            "criteria_covered_by_expectation": len(crits) - len(orphan),
+            "orphan_criteria": orphan,
+            "ok": not orphan,
+            "detail": "每条判据都该有期望出处(无主判据 = 红)"
+        },
+        "H03_unique_writer": {
+            "observed_quantities": len(observed),
+            "no_writer": no_writer,
+            "multi_writer": multi_writer,
+            "injected_attribute": injected,
+            "ok": not (no_writer or multi_writer or injected),
+            "detail": "观测量必须有**唯一写者**;属性(运行期只读)不能冒充观测量"
+        },
+        "H04_criterion_basis_declared": {
+            "expectations_without_basis": no_basis,
+            "ok": not no_basis,
+            "detail": "判定窗口与标准步长必须写在期望里(先声明后仿真)"
+        },
+        "ok": not orphan and not (no_writer or multi_writer or injected) and not no_basis,
+    }
+
+
+# ---------------------------------------------------------------------------
 # 主流程
 # ---------------------------------------------------------------------------
 
@@ -426,6 +536,26 @@ def render_markdown(report: dict) -> str:
             item.get("id"), item.get("layer"), item.get("conclusion"),
             item.get("attribution") or "—", (item.get("title") or "")))
     lines.append("")
+    d = report.get("discipline")
+    if d:
+        h02 = d["H02_reverse_reconciliation"]
+        h03 = d["H03_unique_writer"]
+        h04 = d["H04_criterion_basis_declared"]
+        lines.append("## 期望纪律(兄弟树 H02–H04 口径 · 只报告不判红)")
+        lines.append("")
+        lines.append("- **H02 判据↔期望双向对账**:%d/%d 条判据有期望出处%s"
+                     % (h02["criteria_covered_by_expectation"], h02["criteria_total"],
+                        (" · **无主判据 %d 条**:%s" % (len(h02["orphan_criteria"]),
+                                                     ", ".join(h02["orphan_criteria"])))
+                        if h02["orphan_criteria"] else ""))
+        lines.append("- **H03 观测量唯一写者**:%d 个观测量 · 无写者 %d · 多写者 %d · 属性冒充 %d"
+                     % (h03["observed_quantities"], len(h03["no_writer"]),
+                        len(h03["multi_writer"]), len(h03["injected_attribute"])))
+        lines.append("- **H04 判定口径已声明**:%d 条期望缺口径声明%s"
+                     % (len(h04["expectations_without_basis"]),
+                        (" · %s" % ", ".join(h04["expectations_without_basis"]))
+                        if h04["expectations_without_basis"] else ""))
+        lines.append("")
     for item in report.get("expectations") or []:
         lines.append("## `%s` —— %s" % (item.get("id"), item.get("title")))
         lines.append("")
@@ -460,7 +590,7 @@ def render_markdown(report: dict) -> str:
 
 
 def main() -> int:
-    global SPACE_PATH, EXPECT_PATH, VARIANTS_DIR, OUT_DIR, STEPS_OVERRIDE, BASELINE_APP
+    global SPACE_PATH, EXPECT_PATH, VARIANTS_DIR, OUT_DIR, STEPS_OVERRIDE, BASELINE_APP, REGISTRY_DIR
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", default=os.path.join(OUT_DIR, "expectations-report.json"))
     ap.add_argument("--md", default=os.path.join(OUT_DIR, "expectations-report.md"))
@@ -471,6 +601,12 @@ def main() -> int:
     ap.add_argument("--out-dir", default=OUT_DIR, help="报告落盘目录")
     ap.add_argument("--app-dir", default=APP, help="基线回归用的 app 目录")
     ap.add_argument("--steps", type=int, default=0, help="步数(0 = 按空间反推)")
+    ap.add_argument("--strict-discipline", action="store_true",
+                    help="★ H02–H04 纪律不满足 ⇒ 退出码非零(默认**只报告**;"
+                         "判红与否是口径拍板的事)")
+    ap.add_argument("--registry", default="",
+                    help="★ 扩展注册表目录(透传内核 --registry;ADR-0043 纯增装载面)"
+                         "—— 场景模型是私有扩展时必须给(如 flap-plane 的 ext/libs)")
     args = ap.parse_args()
 
     SPACE_PATH = args.space
@@ -478,6 +614,7 @@ def main() -> int:
     VARIANTS_DIR = args.variants_dir
     OUT_DIR = args.out_dir
     BASELINE_APP = args.app_dir
+    REGISTRY_DIR = args.registry
     STEPS_OVERRIDE = args.steps
     # 报告落盘目录没显式给 ⇒ 跟着 --out-dir 走
     if args.json == os.path.join(APP, "run", "out", "motion", "expectations-report.json"):
@@ -496,14 +633,19 @@ def main() -> int:
     results = []
     for expectation in spec.get("expectations") or []:
         vid = (expectation.get("applies_if") or {}).get("variant")
-        vpath = os.path.join(VARIANTS_DIR, "%s.json" % vid)
-        if not os.path.isfile(vpath):
-            results.append({"id": expectation.get("id"), "conclusion": "判不了",
-                            "attribution": "未覆盖",
-                            "evidence": {"reason": "变体文件不存在:%s" % vpath}})
-            continue
-        overlay = load_json(vpath)
-        params = {k: v for k, v in overlay.items() if not k.startswith("_")}
+        if not vid:
+            # ★ **不声明变体 ⇒ 用基线**(无装载期覆盖)⇒ 不是"缺变体文件 ⇒ 判不了"。
+            #   (flap-plane 的 11 条期望都是这一类:每条自带自己的判据与工况。)
+            params = {}
+        else:
+            vpath = os.path.join(VARIANTS_DIR, "%s.json" % vid)
+            if not os.path.isfile(vpath):
+                results.append({"id": expectation.get("id"), "conclusion": "判不了",
+                                "attribution": "未覆盖",
+                                "evidence": {"reason": "变体文件不存在:%s" % vpath}})
+                continue
+            overlay = load_json(vpath)
+            params = {k: v for k, v in overlay.items() if not k.startswith("_")}
         steps = STEPS_OVERRIDE or motion_steps(space, params)
         results.append(evaluate_expectation(space, params, expectation, steps))
 
@@ -517,6 +659,8 @@ def main() -> int:
             "判不了": sum(1 for r in results if r.get("conclusion") == "判不了"),
         },
     }
+    # ★ 纪律报告(兄弟树 H02–H04 口径;默认只报告不判红)
+    report["discipline"] = discipline_checks(space, spec, results)
     with open(args.json, "w", encoding="utf-8") as fh:
         json.dump(report, fh, ensure_ascii=False, indent=1)
     with open(args.md, "w", encoding="utf-8") as fh:
@@ -526,8 +670,26 @@ def main() -> int:
     for item in results:
         print("  %-34s %-6s %s" % (item.get("id"), item.get("conclusion"),
                                    item.get("attribution") or "—"))
+    d = report["discipline"]
+    h02 = d["H02_reverse_reconciliation"]
+    h03 = d["H03_unique_writer"]
+    h04 = d["H04_criterion_basis_declared"]
+    print("期望纪律(兄弟树 H02–H04 口径 · %s):" % ("报告(不判红)" if not args.strict_discipline else "严格"))
+    print("  H02 判据↔期望双向对账:%d/%d 条判据有期望出处%s"
+          % (h02["criteria_covered_by_expectation"], h02["criteria_total"],
+             (" · 无主判据 %d 条:%s" % (len(h02["orphan_criteria"]), ",".join(h02["orphan_criteria"])))
+             if h02["orphan_criteria"] else ""))
+    print("  H03 观测量唯一写者:%d 个观测量 · 无写者 %d · 多写者 %d · 属性冒充 %d"
+          % (h03["observed_quantities"], len(h03["no_writer"]),
+             len(h03["multi_writer"]), len(h03["injected_attribute"])))
+    print("  H04 判定口径已声明:%d 条期望缺口径声明%s"
+          % (len(h04["expectations_without_basis"]),
+             (" · %s" % ",".join(h04["expectations_without_basis"])) if h04["expectations_without_basis"] else ""))
     print("报告:%s" % args.json)
     # 全部期望都判完了(成立/不成立/未覆盖/无鉴别力都算判完)⇒ 退出码 0
+    if args.strict_discipline and not d.get("ok"):
+        print("★ --strict-discipline:H02–H04 纪律未满足 ⇒ 退出码 1", file=sys.stderr)
+        return 1
     return 0
 
 
