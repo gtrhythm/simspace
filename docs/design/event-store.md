@@ -17,12 +17,13 @@
 | `events` | **1,110,004**（`scope_skip` 630,000 · `scope_enter` 210,000 · `scope_exit` 210,000 · `step_begin`/`step_end` 各 30,000 · `judgement` 4） |
 | `execution_order` | **390,000** |
 
-> ⚠ **2026-12-26 登记(P1b 落地后此表会变,实测数字待补,禁止臆造)**:性能施工单
-> ([`perf-workorder-2026-12-26.md`](./perf-workorder-2026-12-26.md) §P1b)把 `scope_skip`
-> 改成"**只在跳过集发生变化时发**" ⇒ 每步事件数将下降 —— 现基线:laser **42.1 事件/步**
-> (其中 `scope_skip` **21**)· telehand **421.1 事件/步**(其中 `scope_skip` **395**)
-> (出处:perf-workorder §1.3 实测;上表 1,110,004 条是 P1b **之前**的实测)。
-> P1b 之后每负载的新事件构成**等 perf-kernel 实测数字**,由该轮落表;本轮不改数字。
+> ✅ **2026-12-27 落实(P1b 已落地,实测数字补齐)**:P1b 把 `scope_skip` 改成"**只在进入跳过集时发**"
+> ⇒ 实测(Laser/telehand 双负载,`tools/validate/check_snapshot_judgment_stability.py` 对账 + Lead 复测):
+> **laser `scope_skip` 21/步 → 0.1/步**(全程只发一次量级)· **telehand 395/步 → 19.75/步** ⇒
+> 每步事件总数随之大降(telehand advance −57.6% 的主要成分,见 goal-ledger-3.md §3bl/§3bo)。
+> 上表 1,110,004 条是 P1b **之前**的实测(留作前后对照的真源);**P1b 之后的逐 kind 条数表待下一次
+> 全量 `small` 场景运行重列**(本轮只落每步口径,不臆造逐 kind 数字)。
+> 判定结论对账:D1 机检 ⇒ 判定四键 + summary(除墙钟)逐字节未变 ⇒ 事件流变少**没有动任何结论**。
 
 **为什么占这么大**：每个事件 JSON 都**重复写** `kind` / `time` / `step` / `payload` 这些字段名；
 而 `scope_skip` 的 `reason` 文本、函数名、目标名**高度重复** ⇒ **列式 + 字典**能压一个量级。

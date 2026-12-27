@@ -77,6 +77,9 @@ def main():
                 doc_text += fh.read()
 
     print("== 物理覆盖度对账(八案例需求侧 ⇄ 覆盖台账 ⇄ 模型库 ⇄ 缺口登记)==")
+    # ★ **计数器必须先初始化**(2026-12-27 修):原来 `bad = 0` 写在第一处 `bad += 1` **之后**
+    #   ⇒ 一旦两侧不一致就抛 UnboundLocalError **崩掉**(而不是干净地报红)⇒ ⇒ 门禁变成"崩"而不是"红"。
+    bad = 0
     # ⓪ **需求侧与覆盖台账必须一致** ⇒ 否则「重生成需求侧」会静默抹掉已实现的覆盖状态
     #   (2026-12-17 实测踩过:改完 physics-cases.json 又跑生成脚本 ⇒ 覆盖数被抹回 14)
     cov_map = cover.get("phenomena") or {}
@@ -99,7 +102,6 @@ def main():
             print("  [FAIL] 现象 %r 的 covered_by:清单=%s 台账=%s ⇒ 两边不一致"
                   % (pid, ph.get("covered_by"), entry.get("covered_by")))
             bad += 1
-    bad = 0
     used_gaps = set()
     n_phen = 0
     stats = {"covered": 0, "partial": 0, "model": 0, "mechanism": 0}

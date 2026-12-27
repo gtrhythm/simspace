@@ -1264,6 +1264,8 @@ ABI 的粒度是**一次调用处理整个作用域目标集**(不是逐目标�
 | 128 | `le-laser-power-scan-ledger` | 功率扫描(2/5/10/15 W)⇒ 台账里逐档给出切缝 | I-6 · I-7 | — | §8 |
 | 129 | `le-laser-resolution-fiber-0p1mm` | 1064 nm 光纤 + F#4 焦镜(光斑 0.05 mm)⇒ 雕刻分辨率 ≤ 0.1 mm | I-6 · I-7 | — | §8 |
 | 130 | `le-laser-resolution-355-cannot` | 355 nm DPSS + f=80 mm(光斑 0.15 mm)⇒ 分辨率进不了 0.1 mm ⇒ "不成立" | I-6 · I-7 | `定义`不成立 · 退出码 1 | §8 |
+| 131 | `aero-prop-thrust` | **桨推力/扭矩闭式**:ω=200 s⁻¹、K_T=1.25e-5 N·s²、K_Q=2.5e-7 N·m·s² ⇒ T=0.5 N、τ=0.01 N·m 逐位核对(ADR-0075) | — | — | §11.21 |
+| 132 | `aero-drive-spinup` | **电机-桨转速积分**(单步 dt=0.1 s):V=6 V、k_t=0.01 N·m/A、R=3 Ω、J=2e-4 kg·m²、K_Q=2.5e-7 ⇒ 转速从 0 按闭环式爬升(ADR-0075) | — | — | §11.21 |
 | 131 | `le-laser-rotary-axis-same-behaviour` | A 轴(旋转工作台)用**同一套**行为函数 ⇒ 切向误差判据同样成立 | I-6 · I-7 · I-8 | — | §8 |
 | 132 | `mech-spring-assist` | **助力弹簧**:`mech.spring` ⇒ `F = k(L−L0)`;压缩 10 mm ⇒ −20 N(负号 = 压缩方向) | I-1 · I-6 | — | §11 |
 | 133 | `mech-revolute-hits-limit` | **转动副**:`mech.revolute` ⇒ 恒定力矩加速 ⇒ 顶到限位 ⇒ 钳位(`joint_angle` 落在限位区间内) | I-1 · I-6 | — | §11 |
