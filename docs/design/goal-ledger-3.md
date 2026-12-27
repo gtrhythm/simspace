@@ -1651,3 +1651,12 @@
 | 2 | ★★ 但**同一个门禁的另一半(「声明哈希对账」)对小车是空的** —— 实测:小车的 `manufacturing/package.json` 65 行里,**声明了 `path`+`sha256` 的是 0 行** ⇒ ⇒ 小车用的是**另一套体例**:`source_geometry.sha256_16`(16 位前缀)+ **app 相对路径**(`manufacturing/dxf/bay_01.dxf`)⇒ ⇒ 门禁读 `sg.get("sha256")`(全量)且按**仓库根**解析路径 ⇒ ⇒ 两处都对不上 ⇒ ⇒ **静默跳过**(这正是「恒 0 / 没采到」家族) | Lead 实测(逐行统计)· 对照 telehand 一行:`{"path":"artifacts/telehand/exact-mesh/…","sha256":"sha256:591b…"}` |
 | 3 | ⇒ ⇒ 小车的声明哈希**不是没人守** —— 它由**另一条守卫**管:`catalog/cad-manifest.json`(源树清单原样)+ `tools/verify_frozen_artifacts.py`(逐个 sha256 + 设计五件真源 SHA)⇒ ⇒ **这是"体例分叉",不是"漏守"** ⇒ ⇒ 但**两套口径同时存在**这件事必须登记(否则将来的人会以为"小车没声明哈希 = 没守") | `apps/flap-plane/catalog/cad-manifest.json` · `apps/flap-plane/tools/verify_frozen_artifacts.py` |
 | 4 | ⇒ ⇒ **处置**:本轮**不改小车的 package.json**(g4-libs 在那边写,且这是"四台体例 ↔ 第五台体例"的收敛问题,不是 bug)⇒ ⇒ **登记为待办**:要么把小车的 `source_geometry` 收敛到四台体例(**仓库相对路径 + 全量 sha256**)⇒ 要么让门禁**同时认** 16 位前缀 + app 相对路径(两套都认)⇒ ⇒ **二选一,拍板再动**(不许两套并存又不写明) | 本节 |
+
+### §3ch · 2026-12-28:★★ 「已入库 ≠ 多应用可用」那条纪律的**收口**(B② 六条 = 槽索引制 ⇒ 结构免疫)· 几何可复现性门禁清单化
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★ **B② 那 6 条(`mech.gravity`/`mech.publish`/`contact.hertz`/`joint.demand`/`joint.face`/`joint.face_hold`)**是**槽索引制**(按槽序取数,名字由请求空间的 reads/writes 声明给出)⇒ ⇒ **结构上免疫** `aero.drive` 那种「槽名硬编码」问题 ⇒ ⇒ **无需修** | p3-dxf 代码层核查(逐行对照 C ABI)+ Lead 采纳 |
+| 2 | ⇒ ⇒ **未做第二空间实测**(rc-plane 的 15 场景**不引用**这 6 条 ⇒ 无从冒烟)⇒ ⇒ **显式登记**「结构免疫 + 未做第二空间实测」⇒ ★ 「给 rc-plane 硬加一条引用 joint 链的场景」= **编造**(rc-plane 设计上无多面榫槽结构)⇒ ⇒ **不做** | 同上 |
+| 3 | ⇒ ⇒ **纪律精化**(把 §3cf 那条写死):★ **库条目入库的验收要看它怎么取槽** —— **索引制 ⇒ 结构免疫**;**名字制 ⇒ 必须换一个生产空间冒烟** ⇒ ⇒ (ADR-0075 的 `aero.drive`/`aero.prop` 属于后者 ⇒ 已修成候选名序解析) | 本节 · fixtures.md §13.13 |
+| 4 | ★ **内核改动的一个字节级副产物(已核)**:槽名解析改成候选名序后,`conformance/cases/aero-drive-spinup.json` 与 `aero-prop-thrust.json` **文件字节变了** ⇒ ⇒ 但 **JSON 内容逐字段一致**(Lead 实测)⇒ ⇒ **既有快照零变化** ⇒ ⇒ **D1 成立**(语义没变)⇒ ⇒ 字节变化只是**缩进规范归一**(2 空格 → 1 空格,与仓内其余用例一致)⇒ ⇒ 已如实登记 | Lead 实测(`git show` 对比 + `git status conformance/snapshots/` 空) |
