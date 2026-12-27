@@ -1,0 +1,96 @@
+{
+ "schema": "rc-plane-exploded-manifest/1.0",
+ "app": "rc-plane",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物,勿手改;--check 重组装对账)",
+ "disclaimer": "★ exploded.step = 源树**装配** STEP(非爆开视图);散开距离是示意,不作为几何真值(E3 免责,Lead 拍板口径)",
+ "members": [
+  {
+   "member": "motor_01",
+   "groups": [
+    "motor"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "shaft_prop_01",
+   "groups": [
+    "propulsion"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "prop_01",
+   "groups": [
+    "prop"
+   ],
+   "geometry": "assets/meshes/prop_01.mesh.json"
+  },
+  {
+   "member": "fuse_01",
+   "groups": [
+    "structure"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "wing_l_01",
+   "groups": [
+    "wing"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "wing_r_01",
+   "groups": [
+    "wing"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "elev_l_01",
+   "groups": [
+    "surfaces",
+    "elevators"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "elev_r_01",
+   "groups": [
+    "surfaces",
+    "elevators"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "rud_01",
+   "groups": [
+    "surfaces",
+    "rudders"
+   ],
+   "geometry": "assets/meshes/rud_01.mesh.json"
+  },
+  {
+   "member": "servo_l_01",
+   "groups": [
+    "servo"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "servo_r_01",
+   "groups": [
+    "servo"
+   ],
+   "geometry": null
+  },
+  {
+   "member": "judge_01",
+   "groups": [
+    "judge"
+   ],
+   "geometry": null
+  }
+ ]
+}

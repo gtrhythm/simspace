@@ -1,0 +1,17 @@
+{
+ "schema": "rc-plane-fasteners/1.0",
+ "app": "rc-plane",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物,勿手改;--check 重组装对账)",
+ "threaded_fasteners_count": 0,
+ "note": "★ 螺纹紧固件 **0 件**(如实):连接 = ⌀3 销(定位/间隙配合)+ 胶 + 压配;电机座螺钉规格未给 ⇒ 缺口(gaps.md),未计入螺纹件",
+ "positioning_pins": {
+  "kind": "定位销(非螺纹)",
+  "spec": "⌀3 H7(间隙配合)",
+  "qty": 4,
+  "fit_semantics": "hole_dia_actual = 图纸 + 割缝 + 锥度;自由量(直径向)= hole_dia_actual − 销最大直径 ⇒ 0.230 mm ≤ 0.30 阈值(design/joints.json 全轮唯一口径)"
+ },
+ "open_items": [
+  "电机座螺钉规格未给 ⇒ 缺口(gaps.md)"
+ ]
+}

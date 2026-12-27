@@ -1,0 +1,129 @@
+{
+ "schema": "simspace-assembly-order/1.0",
+ "app": "rc-plane",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物,勿手改;--check 重组装对账)",
+ "rule": "连接类型分 5 阶段(胶/拼合 → 销 → 销槽舵面 → 压配动力 → 电子检查);拓扑近似(joints.json 真源)",
+ "disclaimer": "★ 散开距离/阶段为**示意**(非爆炸视图真值;exploded.step = 源树装配 STEP 逐字节复制,非爆开)",
+ "steps": [
+  {
+   "step": 1,
+   "action": "install",
+   "member": "fuse_01",
+   "parent": null,
+   "checkpoint": "阶段一(胶/拼合):6 张机身板按 DXF 拼合胶接 —— 打底(复合成员)",
+   "fastener": null,
+   "prerequisites": []
+  },
+  {
+   "step": 2,
+   "action": "install",
+   "member": "wing_l_01",
+   "parent": "fuse_01",
+   "checkpoint": "阶段二(销):wing_hinge_l ⌀3 销 ×2(dowel,间隙配合)",
+   "fastener": "hinge_pin_d3_h7",
+   "prerequisites": [
+    1
+   ]
+  },
+  {
+   "step": 3,
+   "action": "install",
+   "member": "wing_r_01",
+   "parent": "fuse_01",
+   "checkpoint": "阶段二(销):wing_hinge_r ⌀3 销 ×2(dowel)",
+   "fastener": "hinge_pin_d3_h7",
+   "prerequisites": [
+    2
+   ]
+  },
+  {
+   "step": 4,
+   "action": "install",
+   "member": "elev_l_01",
+   "parent": null,
+   "checkpoint": "阶段三(销/槽):升降舵 slot_pin + 舵机 servo_l 摇臂槽",
+   "fastener": "hinge_pin_d3_h7",
+   "prerequisites": [
+    3
+   ]
+  },
+  {
+   "step": 5,
+   "action": "install",
+   "member": "elev_r_01",
+   "parent": null,
+   "checkpoint": "阶段三(销/槽):右升降舵 + servo_r",
+   "fastener": "hinge_pin_d3_h7",
+   "prerequisites": [
+    4
+   ]
+  },
+  {
+   "step": 6,
+   "action": "install",
+   "member": "rud_01",
+   "parent": null,
+   "checkpoint": "阶段三(销/槽):方向舵 slot_pin",
+   "fastener": "hinge_pin_d3_h7",
+   "prerequisites": [
+    5
+   ]
+  },
+  {
+   "step": 7,
+   "action": "press",
+   "member": "prop_01",
+   "parent": "motor_01",
+   "checkpoint": "阶段四(压配/夹紧):桨毂 ⌀2.70 切后 ⌀2.95 夹紧 ⌀3 桨轴(press)",
+   "fastener": null,
+   "prerequisites": [
+    6
+   ]
+  },
+  {
+   "step": 8,
+   "action": "install",
+   "member": "motor_01",
+   "parent": "fuse_01",
+   "checkpoint": "阶段四:电机座(14×14 孔距;螺钉规格未给 ⇒ 缺口,不计螺纹件)",
+   "fastener": null,
+   "prerequisites": [
+    7
+   ]
+  },
+  {
+   "step": 9,
+   "action": "install",
+   "member": "shaft_prop_01",
+   "parent": "motor_01",
+   "checkpoint": "阶段四:桨轴",
+   "fastener": null,
+   "prerequisites": [
+    7
+   ]
+  },
+  {
+   "step": 10,
+   "action": "install",
+   "member": "servo_l_01",
+   "parent": null,
+   "checkpoint": "阶段五(电子/检查):舵机安装(规格未给 ⇒ 缺口)",
+   "fastener": null,
+   "prerequisites": [
+    6
+   ]
+  },
+  {
+   "step": 11,
+   "action": "install",
+   "member": "servo_r_01",
+   "parent": null,
+   "checkpoint": "阶段五:舵机安装",
+   "fastener": null,
+   "prerequisites": [
+    10
+   ]
+  }
+ ]
+}

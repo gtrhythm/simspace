@@ -5,3 +5,5 @@
 3. **椴木 3 mm 密度**:见 material_gaps.md。
 4. **网格体账**:mesh-reconciliation Δ 12/14 件 >1%(build_meshes.py 尚有分解缺陷)⇒ 几何通道(geometry.mapping/asset_mesh)未接入空间 ⇒ R7。
 5. **拼版机器产物**:nest-sheet DXF 为源树产物引用;下料机格式(G-code 等)未交付。
+
+6. **★ 配平判据的质量链有一环是反推值**:bom 逐件质量 = 净面积 × 厚 × 密度,密度无出处 ⇒ EXP-RC2(配平/重心 61.7 mm vs 推力线)的**质量输入**依赖该反推 ⇒ 验收用卡尺实测板重后回填,配平判据才算闭环。(Lead 2026-12-28 E3 指令点明)
