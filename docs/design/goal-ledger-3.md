@@ -1703,3 +1703,48 @@
 | 2 | ★★ ** Lead 的口径判断:rc-plane 本轮「已入列为 app,但不进制造级门禁」** —— 清单(`tools/apps.json`)的语义是「**哪几台进制造级门禁**」⇒ ⇒ **达标才进**;而 rc-plane 的 `manufacturing/package.json` 是 **0 行 + 自定义形状**(四台那套 = `rows[]` 逐件行,带 make_buy/qty/material/process/tolerance_band/source_geometry/stl/sheet/process_card/inspection …)⇒ ⇒ ⇒ `tools/package/build_order_package.py` 读的是 `rows[]` ⇒ ⇒ **接进去会出一个空包 ⇒ 假红** ⇒ ⇒ ⇒ **本轮不接线**,E3 把 package.json 转成四台体例后再接 | Lead 裁决 · `apps/rc-plane/manufacturing/package.json` vs `apps/telehand/manufacturing/package.json` |
 | 3 | ★ **形态要改的一处**:rc-plane 的 `catalog/fidelity.json` 用 `items[{channel, delivered, reason}]` ⇒ ⇒ 但 **ADR-0076 的豁免登记册读的是 `known_boundaries[{code, level, detail}]`** ⇒ ⇒ 形状不对 ⇒ ⇒ 门禁找不到登记 ⇒ ⇒ **已回执 p3-dxf 补**(code 最少 `DYNAMIC-CAD` / `PHYSICAL-CLOSURE` / `ORDER-CAD`,`detail` 不许为空) | `tools/app_registry.py::explicit_exemption` · `tools/validate/check_dynamic_cad_delivery.py` |
 | 4 | ⇒ ⇒ **rc-plane 现在的真实状态**:能装载 · 能跑判据(15 场景零外部 .so)· 有目录(11 件)· 有运动期望(5 条可证伪 + 1 条 uncovered)· 有真几何(2.5D,14 件)· 有制造骨架(**order 封锁**)· 有几何对账(geom-gate 2 条)⇒ ⇒ **它是第六台 app**,但**还不是「能下单」** —— 最后一步(E3)= 制造包转四台体例 ⇒ ⇒ 与**真缺口**(11 件外购钢种 / 电池·接收机细目 / 椴木密度出处)并行:后者**要人补**,前者**能做** | 本节 |
+
+### §3cl · 2026-12-28:★★ G5 收口 —— 小车**几何通道打通**(26 成员真几何 · 投影器实测 26)· 装配包补齐 · 动态 CAD **如实留未交付**并查到它的**结构性根因**
+
+> **一句话**:小车的动态 CAD 交付包最终**没有出** —— 但这一轮把「为什么出不来」查到了**结构层**:不是工具坏了、不是口径冲突,而是
+> **空间成员表只有传动链 38 件** ⇒ ⇒ 结构件(deck/rails/bay/motor_mount)不是成员 ⇒ ⇒ **挂接树无根** ⇒ ⇒
+> ⇒ 且**逐成员运动量未在空间里声明** ⇒ ⇒ ⇒ ⇒ **即便扩表也只得一个静态包** ⇒ ⇒ ⇒ ⇒ 诚实处置:**如实登记缺口,不交半成品**。
+
+#### 1 · 几何通道:通了(实测)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | ★★ **26 个成员件的几何通道打通**:`geom_size_x/y/z`(dim=m,**真几何包围盒**)+ `geometry.mapping=asset-mesh` + `geometry.asset_mesh` ⇒ ⇒ `mesh-export` 实测 **「成员网格 26 个(STL,mm) · asset 26 · 非投影 99 · status=PASS」** ⇒ ⇒ **26 件全进,无一件因 sha/路径被剔** | g4-libs 实测 + Lead 独立探针复现(注入 geom_size 后同一条输出) |
+| 2 | ★★ **D1 一手证据**:两处定义变更(几何通道 + 挂接树试验)**一起**重建 38 信封 ⇒ ⇒ **判定指纹 32 条逐条不变** · invalid 信封 **0** · `results.json` baseline **34** / 族 **40** / refs **38** | `apps/flap-plane/tools/make_evidence.sh`(全量无过滤) |
+| 3 | ★★ **SOURCE_MISMATCH 的真因(比两种猜测都准)**:kernel 按「量名+mode」**全局**去重 ⇒ ⇒ 首版给**每个成员**写了各自的 source 串 ⇒ ⇒ 不同成员同名量 source 不同 ⇒ ⇒ **在第二个成员处撞** ⇒ ⇒ **修法 = 全体成员同一条 source 串**(四台先例正是如此)⇒ ⇒ ⇒ 「只在一处声明」是**必要不充分**条件 | g4-libs 定位 + Lead 复核(内核 loader.rs 的去重键) |
+
+#### 2 · ★★ 动态 CAD:出不来,根因是**结构层**的(如实登记)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | ★★ **挂接树无根**:空间成员表只有 **传动链 38 件**;26 个几何成员里 **23 件的连接对端是结构件**(平台/梁/舱/电机座)⇒ ⇒ **结构件不是空间成员** ⇒ ⇒ 「成员-成员」的可派生连接**只有 3 件**(gear pin 链)⇒ ⇒ mesh-export 装载期报「parent deck_01/batt_02 不存在」⇒ ⇒ **不硬凑**(不写半棵挂接树)⇒ ⇒ 派生器转**登记模式**(`--check` 恒绿) | g4-libs `derive_placement.py` 实测 + Lead 拍板 |
+| 2 | ★★ **逐成员运动量未在空间里声明**:125 个成员的 `vars` 只有 `weight_N` / `seat_shift`(`theta_A`/`omega_A` 只出现在**函数读写集**里,不是成员变量)⇒ ⇒ 空间里**没有「哪个量驱动哪个成员」的声明** ⇒ ⇒ ⇒ ⇒ `read/op` **派生不出来** ⇒ ⇒ ⇒ ⇒ ⇒ **即使扩表,挂接树也只是静态基准位**(`motion.expected="none"`)⇒ ⇒ ⇒ ⇒ ⇒ **⇒ 扩表的边际价值低 ⇒ 不扩** | Lead 实测空间定义 + 四台先例(laser 的 `pos_act` 才是「动」的载体) |
+| 3 | ★★ **Lead 拍板:不扩空间成员表**(三条理由):① 扩表买到的仍是静态包(价值低)② **扩表不是「打包」而是「仿真语义」演进**(结构件一旦是成员就进物理作用域 ⇒ 须单独验 D1)③ **静态装配的等价交付物已经在**(`assembly STEP + exploded.step + exploded.manifest + order.json + fasteners.json` = `ASSEMBLY-PACKAGE` 已补齐) | Lead 裁决 · 台账 §3cl |
+| 4 | ⇒ ⇒ **登记两条真缺口**:`MEMBER-TABLE-STRUCTURAL`(空间成员表只有传动链 ⇒ 结构件无挂接/无运动量 —— 与 NON-MEMBER-PARTS 同根)· `MEMBER-MOTION-VARS`(逐成员运动量未声明)⇒ ⇒ ⇒ **E3 的活**,不是交付缺陷 | `apps/flap-plane/catalog/fidelity.json` |
+
+#### 3 · 终态数字(全绿)
+
+| 项 | 值 |
+|---|---|
+| 网格真值 | **60/65** = 45 自制 OCCT 真几何(体积对账 ≤1% 全 PASS · 最大 Δ **0.5006%**)· 15 外购装配代理(显式标注)· 5 件按体例不建模 · **gaps = 0** |
+| 几何通道 | 26 成员声明 · **判定 32/32 逐条不变** · 38 信封 **0 invalid** · baseline 34 / 族 40 / refs 38 |
+| 投影器 | `mesh-export` 实测 **成员网格 26 · asset 26 · 非投影 99 · PASS** |
+| 装配包 | **已补齐**(order.json 5 阶段 · fasteners.json(螺纹紧固件 **0 件如实**)· exploded.step 60 实体 · exploded.manifest.json) |
+| 门禁 | `fidelity_guard` 0 · 动态 CAD 门禁 exit 0(未交付·已登记)· `check_objects` **60 对象红 0** · readiness **54/65** 未回退 · asset 层 exit 0(A9 **0/230**)· 判定稳定性绿 · 七个生成器/守卫 `--check` 全 **0 漂移** |
+
+### §3cm · 2026-12-28:★★ **总闸 r94 = PASS=69 FAIL=0 ⇒ 全链全绿**(本轮四件事一起进闸:性能轮 + 第六台 E1/E2 + 门禁修复 + 几何通道)
+
+| # | 项 | 结果 |
+|---|---|---|
+| 1 | **总闸** | ★★ **PASS=69 FAIL=0**(85 min)⇒ 四台 + 小车的几何/物理/制造/交付/库/一致性全部绿 |
+| 2 | **selfcheck** | **421/421** · **conformance 169/169**(B② 6 条 + E1 新 3 条) |
+| 3 | **模型库** | 目录 **107 条** · `model_catalog --validate` **0 失败** · L-11 **三方一致 ✓** · 外部库登记册 22 个 id 里 **19 个已入主库** |
+| 4 | **交付** | 五台下单包全绿(168 / 53 / 28 / 22 / **103**)· 交付目录同步一致 |
+| 5 | **本轮进闸的四件事** | ① 性能第四轮 Opt A(快照常量串缓存 · telehand 快照成本 −19%)② 第六台 app rc-plane 的 E1(9 个 aero.* 入主库 + 骨架)与 E2(真几何 2.5D + geom-gate + 制造骨架)③ 两处门禁修复(实物闭环的「恒 0 / 静默漏检」+ 几何可复现性门禁清单化)④ 小车几何通道(26 成员 asset-mesh) |
+| 6 | **未进闸/未落地(如实)** | rc-plane **未入制造级门禁**(制造包体例未统一 ⇒ 接进去会假红)· 小车**动态 CAD 未交付**(挂接树无根 + 逐成员运动量未声明)· 小车 11 件外购钢种 + 电池/接收机细目 + 椴木密度出处(**要人补**) |
+
