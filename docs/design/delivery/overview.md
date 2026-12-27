@@ -1,4 +1,4 @@
-# 四台设备 · 可产出实物总览
+# 6 台设备 · 可产出实物总览
 
 > 一页看完：**到哪一步 · 还差什么 · 谁来做**。数据来自产物（就绪度/装配绑定/采购/几何档/粒度）⇒ 不会与实物漂移。
 
@@ -11,7 +11,7 @@
 | **热学实验台** | 15/15 | 基线 A-baseline:判据 6 条**全过** | 已确认 0 · 有首选 14 | 12 / 3 | L1 | 3 / 40 / 40 | **未记录** | 0/45 已归属 |
 | **激光雕刻机** | 78/78 | 基线 screw:判据 4 条**全过** | 已确认 0 · 有首选 12 | 12 / 0 | L1 | 76 / 64 / 64 | **未记录** | 0/78 已归属 |
 | **扑翼轮式小车** | 54/65 | 所选 baseline:判据 128 条**全过** | 已确认 0 · 有首选 0 | None / None | L4 | 0 / 0 / 0 | baseline | 0/65 已归属 |
-| **遥控飞机** | 14/21 | 判据产物无法按变体归属 | 已确认 0 · 有首选 0 | None / None | L1 | 0 / 0 / 0 | baseline | 0/16 已归属 |
+| **遥控飞机** | 14/21 | 所选 baseline:判据 21 条**全过** | 已确认 0 · 有首选 0 | None / None | L1 | 0 / 0 / 0 | baseline | 0/16 已归属 |
 
 ## 各台变体：判据现状（**机检算出来的**，不是抄的）
 
@@ -55,15 +55,16 @@
 | 激光雕刻机 | `power-5` | 1 条 | 变体特有:resolution_ok |
 | 激光雕刻机 | `screw` (基线) | 4 条 | **全过** |
 | 激光雕刻机 | `small-200` | 4 条 | 变体特有:drift_bounded |
-| 扑翼轮式小车 | `baseline` (基线) | 128 条 | **全过** |
+| 扑翼轮式小车 | `baseline` (基线) | 128 条 | 设备级缺口:backlash_ok,battery_cg_ok,battery_fit_ok,battery_supply_ok,bearing_clearance_ok,car_moves_ok,crown_no_slip_ok,cut_envelope_ok,dowel_fit_ok,dowel_play_ok,energy_ok,flap_amplitude_ok,gear_mesh_ok,gear_ratio_ok,gear_tooth_ok,glue_free_ok,ground_balance_ok,joint_face_hold_ok,joint_fit_ok,joint_preload_ok,knock_ok,mass_ok,motor_margin_ok,nest_area_ok,no_slip_ok,omega_e_steady_ok,prop_clearance_ok,sheet_thickness_ok,stall_ok,tip_ok,torque_chain_ok,wheel_load_ok |
+| 遥控飞机 | `baseline` (基线) | 21 条 | **全过** |
 
 ## 已收口（本轮机检/工具产出）
 
 | 事项 | 结果 | 证据 |
 |---|---|---|
 | 打印件工时/机器时间估算 | **0 件**已按几何算出(机器 0.0 h · 人工 0.0 h) | `tools/package/estimate_print_time.py`(体积÷流量+每层开销;非打印工艺件显式记「不适用」) |
-| 按类补录模板 | 四台合计 **71 份**模板(填 defaults ⇒ `batch_fill.py --apply` 整类生效) | `apps/<app>/catalog/fills/*.json` |
-| 诚实边界登记 | 四台的 `manufacturing/gaps.md` **逐台重算**（G1–G7 数字来自产物）+ 保留人工条目 | `tools/package/gen_gaps.py` |
+| 按类补录模板 | 全部 6 台合计 **71 份**模板(填 defaults ⇒ `batch_fill.py --apply` 整类生效) | `apps/<app>/catalog/fills/*.json` |
+| 诚实边界登记 | 各台的 `manufacturing/gaps.md` **逐台重算**（G1–G7 数字来自产物）+ 保留人工条目 | `tools/package/gen_gaps.py` |
 | 采购清单（"买什么"） | **5 台**已出清单并**放进下单包**(`purchase-order.md/.csv`)，按所选变体裁剪 + 逐件标状态 | 遥操作手 外购件 37 件 · 咖啡机开关执行器 外购件 144 件 · 热学实验台 外购件 10 件 · 激光雕刻机 外购件 76 件 · 扑翼轮式小车 外购件 20 件 |
 | 变体→件推导 | coffee 可**按模型数字**推件(带轮半径/带节距/丝杠导程)⇒ 只差人工确认 | `tools/package/derive_variant_parts.py` |
 
@@ -78,7 +79,7 @@
 | **工程** | 紧固件选型（目录无候选 ⇒ 按规格建议采购） | 0 条 | 同上（`procurement_spec` 给规格与检索提示） |
 | **工程/采购** | 检验量具采购登记（目录里买不到 ⇒ 必须外购登记） | 4 类 | 采购清单 §② |
 | **工程** | 装配步骤**工具/扭矩**确认 —— ★ **它依赖紧固件签字**：工具跟着该连接的紧固件走 ⇒ 签完紧固件，`tools/package/derive_step_tools.py` 自动推出 ⇒ **每台只需 1 个 `confirm_all` 开关**（不是逐步签 140 步） | 4 个开关 | `manufacturing/assembly/step_tool_confirmations.json`（`confirm_all: true`） |
-| **用户/工程** | **记录所选变体**（四台都还没记） | 4 项 | `catalog/selected_variant.json`（工具 `tools/package/select_variant.py set --app <app> --variant <id> --decided-by "<谁>"`）· 机检 `tools/validate/check_selected_variant.py`：**造的那台判据不过 ⇒ 门禁红** |
+| **用户/工程** | **记录所选变体**（2 台已记 · 4 台还没记:遥操作手、咖啡机开关执行器、热学实验台、激光雕刻机） | 4 项 | `catalog/selected_variant.json`（工具 `tools/package/select_variant.py set --app <app> --variant <id> --decided-by "<谁>"`）· 机检 `tools/validate/check_selected_variant.py`：**造的那台判据不过 ⇒ 门禁红** |
 | **工程** | 变体→件归属（**裁剪采购清单**）：共享件**只确认一次** + 各变体专属件 ⇒ **396 件次**（朴素做法 4050 件次 ⇒ 降到 10%）| 396 件次 | `catalog/variant_usage.json`（`ownership_suggestion`）· 推导 `derive_variant_parts.py` · 切分 `variant_ownership.py` |
 | **工程** | 给 laser 变体表补一条**基线(default)**条目 | 1 项 | laser 的 16 个变体全是参数改动 ⇒ 「所选变体」无从填 |
 | **工程** | lab 的件**没有目录条目** ⇒ 按类补录与变体归属两条路对 lab 无效 | 15 件 | lab 的件直接写在 `manufacturing/package.json`；须先立目录或让工具支持该口径 |
