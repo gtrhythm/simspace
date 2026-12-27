@@ -1364,3 +1364,6 @@ ADR-0040 写死的目标是 **≤ 200 ns/成员/步**;**实测超出它**。
 
 | 163 | `mech-check-balance` | **判据类入库**:`mech.check_balance@1.0`(兄弟树 flap-plane 原型 §13.1)⇒ ΣN=980 N、W=1000 N、容差 0.05 ⇒ rel=0.02 ≤ 0.05 ⇒ **成立**(margin=0.03,手算逐位核对) | — | — | §13.1 |
 | 164 | `aero-check-cg` | **判据类入库**:`aero.check_cg@1.0`(兄弟树 rc-plane 原型 §13.2)⇒ frac=0.35 ≥ 0.25 且在弦内且高于推力线 12 mm ⇒ **成立**(margin=0.10,手算逐位核对) | — | — | §13.2 |
+
+| 165 | `mech-gravity-publish` | **判据类入库·槽名绑定**:`mech.gravity`(mass_g_raw=500 克×1e-3×9.81 ⇒ weight_N=**4.905 N** 逐位)+ `mech.publish`(weight_N→total_weight_N 通道闭合)⇒ 判据成立(§13.4/§13.5;★ 用例跑的是**生产槽名** ⇒ 同时证算术与槽绑定——本轮「恒 0 变种」的正面记录) | — | — | §13.4–13.5 |
+| 166 | `contact-hertz-point` | **判据类入库**:`contact.hertz` 点接触过盈驱动(R*=0.01 m、δ=1e-4 m、钢-钢)⇒ F=**(4/3)E*√R*·δ^1.5 = 15384.615 N** 快照逐位;k=2.3076923e8 N/m 区间判据成立(§13.6;15 生产槽名含 mesh_face_flag 经 scope predicate 进作用域) | — | — | §13.6 |

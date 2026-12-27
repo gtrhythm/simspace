@@ -76,14 +76,13 @@ def diff_records(ra, rb):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--request", required=True)
-    ap.add_argument("--registry", default=None, help="原型外部实现的装载目录(.so 软链);不给 ⇒ 只跑 A 并跳过对拍")
+    ap.add_argument("--registry", required=True,
+                    help="原型外部实现的装载目录(.so 软链;必填——临时 /tmp 路径由调用方自建,见 make_evidence.sh / feasibility_kernel_check.sh 的拼装命令)")
     ap.add_argument("--kernel", default="kernel-rs/target/release/simspace-kernel")
     ap.add_argument("--out", default=None, help="JSON 报告路径(默认 artifacts/benchmark/parity-<请求名>.json)")
     args = ap.parse_args()
 
     a = run_kernel(args.kernel, args.request, None)
-    if not args.registry:
-        print("[parity] 未给 --registry ⇒ 只跑了 A;对拍需要 B(原型外部实现)"); return 0
     b = run_kernel(args.kernel, args.request, args.registry)
 
     sa, sb = scrub_env(a), scrub_env(b)
