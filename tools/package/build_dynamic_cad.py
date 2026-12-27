@@ -85,6 +85,20 @@ def extract_state_table(envelope_path):
     return frames, changed
 
 
+def _repo_root(root):
+    """仓库根 = **真仓**根(apps/ 是软链时,软链真身所在目录的上级)。
+
+    ★ 为什么需要:两仓结构里 `/opt/simspace/apps` 是指向真仓 `apps/` 的软链
+      ⇒ `ROOT` 与真仓里的文件**可以跨仓** ⇒ 相对路径必须相对**真仓根**算,
+      否则落盘产物里会留下「../../simspace-root/...」这种换台机器就失效的路径。
+    """
+    apps = os.path.join(root, "apps")
+    real_apps = os.path.realpath(apps)
+    if real_apps != os.path.abspath(apps):
+        return os.path.dirname(real_apps)
+    return os.path.abspath(root)
+
+
 def run(cmd, cwd=None):
     print("  $ " + " ".join(cmd))
     p = subprocess.run(cmd, cwd=cwd or ROOT, capture_output=True, text=True)
@@ -397,10 +411,11 @@ def main():
         "--map %s" % args.map,
         "--envelope %s" % args.envelope,
         "--request %s" % args.request,
-        # 路径一律按**实路径**算相对路径:ROOT 与 out 可能一个走软链一个走真路径
-        # ⇒ 直接 relpath 会写出「../../simspace-root/...」这种**换台机器就失效**的相对路径
-        # ⇒ 落盘产物里的重建命令必须开箱可跑(纪律: 派生产物不许混进运行机的相对路径)
-        "--out %s" % os.path.relpath(os.path.realpath(out), os.path.realpath(ROOT)),
+        # 路径一律相对**仓库根**算(纪律: 落盘产物不许混进运行机的相对路径)
+        #   ★ 坑:ROOT(/opt/simspace)与 out(真仓路径)可以**跨仓**(apps/ 是软链)
+        #     ⇒ 直接 relpath(out, ROOT) 会写出「../../simspace-root/...」这种换台机器就失效的路径
+        #   ⇒ 解法:先认准「apps/ 软链指向哪里」⇒ 那个目录的上级就是**真仓根**
+        "--out %s" % os.path.relpath(os.path.realpath(out), _repo_root(ROOT)),
         "--poses %d" % args.poses,
         "--frames %d" % args.frames,
     ] + (["--motion-expected %s" % args.motion_expected] if args.motion_expected else [])

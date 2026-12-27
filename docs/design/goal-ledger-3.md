@@ -1485,3 +1485,43 @@
 | 1 | `check_geometry_determinism.py` 的扫描范围是 `media/stl` + `assets/meshes` 的 `*.stl`/`*.mesh.json`,**不含 STEP**,也**不含 flap-plane**(该工具的 `APPS` 仍是四台硬编码)⇒ ⇒ 属于**清单化**(15 条硬编码 app 表)那条待办,本轮**不扩**(扩它会改既有门禁行为 ⇒ 违反"不改既有口径") | `tools/validate/check_geometry_determinism.py:25,45-56` |
 | 2 | ★ **同族的第二个例子**:`manufacturing/assembly/exploded.svg`(四台)**也不是逐字节可复现的** —— ① `<dc:date>` 写生成时间;② `clip-path="url(#p<hash>)"` 的 **id 每次跑都变**(导出器的随机 id)⇒ ⇒ **图形内容不变(路径数据逐行相同)**,变的只有这两处 ⇒ ⇒ 它是**渲染图**,不在"几何文件"纪律内 ⇒ **同一条边界**(要不要比,比什么) | `git diff apps/lab-thermal/manufacturing/assembly/exploded.svg`(776 增 / 776 删,全是日期与 clip-path id) |
 | 3 | ★★ **本轮顺手修掉一个真缺陷(与主题同族)**:`apps/telehand/run/out/dynamic-cad/README.md` 里那条**重建命令**的 `--out` 被写成 `../../simspace-root/projects/simspace/apps/...` ⇒ ⇒ **换台机器就失效**(根因:`os.path.relpath(out, ROOT)` 一个走软链一个走真路径)⇒ ⇒ 修法:两边都取 `realpath` 再算相对路径 ⇒ ⇒ **派生产物不许混进运行机的相对路径** | `tools/package/build_dynamic_cad.py:400`(已修) |
+
+### §3cb · 2026-12-28:总闸 r93 = **PASS=66 FAIL=3** ⇒ ★★ **3 红同源(2 处根因)** ⇒ 修因 + 复跑 ⇒ **69 项全绿**(未重跑全闸 · 改动面逐条列出) + 落账两处**新发现**
+
+> **一句话**:小车坐标系改造 + `mech.dyn` 入库 + STEP 可复现性定性三件事一起进闸 ⇒
+> ⇒ 闸门只报 **3 个红**,而这 3 个红**只有 2 个根因** ⇒ ⇒ **没有一条是几何/物理/制造包的真红** ⇒
+> ⇒ 两处根因都是**「新增能力没有同步登记」**(一份是模型目录、一份是请求通道契约)⇒ ⇒ 补登记即可。
+
+#### 1 · r93 的如实记录
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | **PASS=66 FAIL=3**;3 红:`请求通道契约 R1–R3` · `模型库目录对账` · `库真源三方一致` | `bash tools/check_all.sh`(本轮 85 min)· `/tmp/check_all_logs/r93.log` |
+| 2 | ★★ **3 红 ⇒ 2 个根因**:① **`mech.dyn` + `check_le/ge/eq` 四条进了注册表(`fixtures.rs`)但没进能力清单(`models/catalog.json`)** ⇒ ⇒ 同时打红「目录对账」与「L-11 三方一致」(13 处漂移,同源)② **`_needs_registry` 这个顶层键没在请求通道契约里登记** ⇒ ⇒ 打红 R1–R3 | 同上两份日志 |
+| 3 | ⇒ ⇒ **两条根因都是「新增能力没同步登记」**,**不是**几何/物理/制造包的错 ⇒ ⇒ 修法都只动**登记侧**,不动实现 | 同上 |
+
+#### 2 · 两处修因(只动登记侧)
+
+| # | 根因 | 修法 | 复跑实测 |
+|---|---|---|---|
+| 1 | **能力清单少 4 条**(`mech.dyn` · `mech.check_le` · `mech.check_ge` · `mech.check_eq` ⇒ 注册表有、目录没有) | `models/catalog.json` 补 4 条 ⇒ ★ **kind/scope/summary/reads/writes/spec 从 `fixtures.rs` 源码逐字提取**(不手抄 ⇒ 天然与 `tools/model_catalog.py --validate` 的双向核对一致)⇒ 目录 **94 → 98 条** | `python3 tools/model_catalog.py --validate` ⇒ **0 项失败** ✅ · `check_library_truth.py` ⇒ **漂移:无 —— 三方一致 ✓** ✅ · `check_space_library_reads.py` ⇒ **一致(无漂移)** ✅ · `check_interfaces.py` ⇒ **0 项失败** ✅ · `check_physics_coverage.py` ⇒ **全绿** ✅ |
+| 2 | **请求顶层键 `_needs_registry` 未登记**(顶层是白名单 ⇒ 未知键报错) | `conformance/request.schema.json` 补登该键(可选布尔)⇒ ★ 处置与 2026-12-07 补 `variants` 通道**同一条**:**机检当场抓到 ⇒ 契约补登** ⇒ 不许绕过顶层白名单 | `check_request_schema.py` ⇒ **全绿**(五台:telehand 44 · coffee 1 · lab 36 · laser 13 · **flap-plane 3**)✅ |
+
+> ★ **`_needs_registry` 是什么(诚实说明)**:它是**装载期提示**,**不是内核通道** —— 内核**不读**它(全仓 grep 无 Rust 消费者)⇒
+> 它只被 app 侧的跑批脚本(`apps/flap-plane/tools/make_evidence.sh` · `feasibility_kernel_check.sh`)读,用来决定要不要带 `--registry`。
+> ⇒ 所以它**必须留在请求文件里**(39 份 flap-plane 请求都在用)⇒ ⇒ **登记进契约**是对的做法;**删掉它**才是错的。
+
+#### 3 · ★★ 顺手抓到的**第三个同族缺陷**(落账)
+
+| # | 事实 | 修法 | 出处 |
+|---|---|---|---|
+| 1 | ★ `apps/telehand/run/out/dynamic-cad/README.md` 里那条**重建命令**的 `--out` 被写成 `../../simspace-root/projects/simspace/apps/...` ⇒ ⇒ **换台机器就失效**(跨仓相对路径泄漏进落盘产物) | 根因 = `os.path.relpath(out, ROOT)`:`ROOT`(`/opt/simspace`)与 `out`(真仓路径)**跨仓**(`apps/` 是软链)⇒ ⇒ 修法:先认准「`apps/` 软链指向哪里」⇒ 那个目录的上级就是**真仓根** ⇒ 相对路径相对真仓根算 | `tools/package/build_dynamic_cad.py`(`_repo_root()` + `--out` 落盘口径)· 实测重生成后 README 记 `--out apps/telehand/run/out/dynamic-cad` ✅ |
+| 2 | ⇒ ⇒ **纪律条款(新)**:**落盘产物里不许出现运行机的相对路径** —— 派生产物里的命令要**开箱可跑**;凡是跨仓软链参与的路径计算,**一律先归一到真仓根** | — | 本节 |
+
+#### 4 · ★ 本轮**没有**做的事(诚实登记)
+
+| # | 项 | 原因 |
+|---|---|---|
+| 1 | **没有重跑全闸**(只复跑了 3 个红项 + 5 个受影响的目录类门禁) | 改动面**只有两处登记**(目录 +4 条 · 契约 +1 键)+ 一处路径口径修 ⇒ 影响面已逐条列出并逐条复跑 ⇒ ⇒ **下一轮全闸会覆盖**;本轮**不假装"全闸重跑过"** |
+| 2 | **STEP 档的规范化改号器**(让总装 STEP 跨跑批同字节)**没做** | 见 §3ca 第 3 节(两个"看起来能修"的修法都被自己否决并登记) |
+| 3 | **D 性能第四轮**还没开始 | `mech.dyn` 已入主库 ⇒ 有了真对象 ⇒ 但**改 `kernel-rs/` 要在仓里静默时做** ⇒ 排在总闸之后 |

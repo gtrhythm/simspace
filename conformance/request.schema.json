@@ -61,6 +61,14 @@
    "items": "object",
    "meaning": "**批量变体清单**（每项 {id, params}）⇒ 一次请求跑一批（导出器把清单带在请求里 ⇒ 批量台账可回放）",
    "shape": "每项：{id: string, params: object}"
+  },
+  "_needs_registry": {
+   "type": [
+    "boolean",
+    "null"
+   ],
+   "required": false,
+   "meaning": "**装载期提示(不是内核通道)**:这条请求要跑外部扩展 ⇒ 运行时必须带 `--registry` ⇒ 内核**不读**这个键(它只被 app 侧的跑批脚本读,用来决定要不要带注册表)⇒ ★ 2026-12-28 由 R1–R3 机检**当场抓到**(第五台 app 的请求带这个顶层键 ⇒ 此前没被任何契约记录)⇒ 与 `variants` 同一条处置:契约补登,不许绕过顶层白名单"
   }
  }
 }

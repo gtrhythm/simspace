@@ -152,12 +152,13 @@
 | `tools/validate/resolve_part_ownership.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/step_assembly.py` | 硬编码 | ✓ | – | – | – | – |
 | `tools/validate/step_exact.py` | 硬编码 | ✓ | – | ✓ | – | – |
+| `tools/validate/step_fingerprint.py` | 硬编码 | ✓ | – | – | – | – |
 | `tools/validate/tolerance_stackup.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/validate_external.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 
 ## 统计
 
-- **telehand**:覆盖 98 道门禁
+- **telehand**:覆盖 99 道门禁
 - **coffee-switch-actuator**:覆盖 97 道门禁
 - **lab-thermal**:覆盖 86 道门禁
 - **laser-engraver**:覆盖 129 道门禁
