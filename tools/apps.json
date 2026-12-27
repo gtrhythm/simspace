@@ -1,0 +1,4 @@
+{
+ "apps": ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"],
+ "note": "制造级门禁的 app 清单(配置数据,不是系统概念):把「哪几台进制造级门禁」从各门禁脚本里的硬编码清单改成这一份数据 ⇒ 达标的新 app 一键入列(改这一行即可)。对账口径:清单里写了但磁盘上没有的 app ⇒ 门禁报红(缺 app 不许静默跳过);磁盘上有 app(space/catalog/run/manufacturing 任一目录)但清单没列 ⇒ 门禁点名(不判红,防新 app 被静默漏掉)。加载方 = tools/app_registry.py 的 load_app_list(逐门禁调用);本轮接线范围见 goal-ledger-3.md §3bq。"
+}

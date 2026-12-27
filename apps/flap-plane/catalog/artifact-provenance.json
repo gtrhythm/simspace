@@ -1,0 +1,680 @@
+{
+ "schema": "flap-plane-frozen-artifacts/1.0",
+ "note": "制造产物 = 源树 lib/build_models.py + lib/ 工具链的**派生产物冻结副本**(生成器未迁);逐文件 sha256 在册 ⇒ 核对口径 = apps/flap-plane/tools/verify_frozen_artifacts.py(现算 vs 在册,不一致即红);设计真源 SHA 见 design_truth_sha256(与 runs/feasibility-digest.json 同一批)。",
+ "copied": "2026-12-27",
+ "source_root": "/simspace-root/projects/simspace-apps/flap-plane/artifacts",
+ "generator": "源树 lib/build_models.py(W4)+ lib/build_cad.py(W6)+ lib/build_anim.py(W7)+ lib/dxf_gate.py(W6.5)——未迁入主仓 ⇒ 副本不自动跟随源树重生成",
+ "design_truth_sha256": {
+  "cad-derived.json": "0169175bd97cd5dee4dcbe9bef06216ad378a3af3260f97499ad538eac0b2bb1",
+  "derived.json": "ae85e4de521c9c5f915960e1fc8208073cf742baa8dee076c0b2146d5e6ddeff",
+  "joints.json": "1f4886dff957d552a9caf67954c92b0951417f937becbd5bdc828dfd4b893344",
+  "parameters.json": "d670a1ab6dabe3e0ebffc0678ec0ae759a61aa643bf3aef1e4612da2c390a329",
+  "parts.json": "2404f5c52ba8995f7d65098a978fdec1a7b9f6bb57c1d764a37c23d7c2cf388c"
+ },
+ "sets": {
+  "manufacturing/dxf": [
+   {
+    "path": "manufacturing/dxf/bay_01.dxf",
+    "sha256": "c65715342ac7c74299bd01d2955c5494ba70685fb181f1cc1af47342dee8f5bb",
+    "bytes": 39511
+   },
+   {
+    "path": "manufacturing/dxf/bay_01.svg",
+    "sha256": "384dea4576d428b9ad337602309403a541c3d98e61f5ded35f665fb5ac580e66",
+    "bytes": 2280
+   },
+   {
+    "path": "manufacturing/dxf/bay_strap_01.dxf",
+    "sha256": "2880c7531b4a8f1a5d5709b4ada8d63a12177aa9335db6e7921a9ff3ed3a7938",
+    "bytes": 39327
+   },
+   {
+    "path": "manufacturing/dxf/bay_strap_01.svg",
+    "sha256": "a78d75279cab8efc277de65233c18edfa1b50e5a08b214daf0a9fa19c08ca4e5",
+    "bytes": 2171
+   },
+   {
+    "path": "manufacturing/dxf/bearing_lug_c_a_01.dxf",
+    "sha256": "2c6166e5409c7127f63db7848564ba51a9950e205a600b703eb031cd6728787a",
+    "bytes": 38628
+   },
+   {
+    "path": "manufacturing/dxf/bearing_lug_c_a_01.svg",
+    "sha256": "991da4830588f9b21797f1fd78e88286fbafac0c218de6d5455d272b162f5ee0",
+    "bytes": 1788
+   },
+   {
+    "path": "manufacturing/dxf/bearing_lug_c_b_01.dxf",
+    "sha256": "be284cd3c90b1318bd7e86e2a2f4da2623b3eadfbc2ffce140a64bfe6dd492da",
+    "bytes": 38628
+   },
+   {
+    "path": "manufacturing/dxf/bearing_lug_c_b_01.svg",
+    "sha256": "d55634fb5e10615381d39a1756327e6331a0a54771f80dba1afeea005a2dc4ab",
+    "bytes": 1788
+   },
+   {
+    "path": "manufacturing/dxf/bevel_mount_01.dxf",
+    "sha256": "7d6863c4cbe3ef180c13eee39406f062660a610234481e0179e85e37cfd56dd1",
+    "bytes": 37194
+   },
+   {
+    "path": "manufacturing/dxf/bevel_mount_01.svg",
+    "sha256": "8f95f37027eaa024801b26d0a008853a324f562ff33cdac161140cfbb9185cca",
+    "bytes": 1347
+   },
+   {
+    "path": "manufacturing/dxf/crank_l_01.dxf",
+    "sha256": "145d7d3218979f7a9c5392dabaf82682446fe4416a05b5dece93f9e91663862c",
+    "bytes": 39297
+   },
+   {
+    "path": "manufacturing/dxf/crank_l_01.svg",
+    "sha256": "6bc19fa01b68b288fe2126098c94f8d9607d3f7478c51e85b0db91c4dce07e5c",
+    "bytes": 2137
+   },
+   {
+    "path": "manufacturing/dxf/crank_r_01.dxf",
+    "sha256": "f226e9fa707eacfc74ba874771738924b7254a3e50a41fe44ef9ee6816a99ece",
+    "bytes": 39321
+   },
+   {
+    "path": "manufacturing/dxf/crank_r_01.svg",
+    "sha256": "873a2487a4e02034aa947f7c5610c4fa5320ee9d64ac8849a9fca0f0bfdf2a9b",
+    "bytes": 2113
+   },
+   {
+    "path": "manufacturing/dxf/deck_01.dxf",
+    "sha256": "bccb77997e4469efaebac66ab0e0ef727df14df7c7650482be76949f269f14da",
+    "bytes": 52310
+   },
+   {
+    "path": "manufacturing/dxf/deck_01.svg",
+    "sha256": "ef720d386c791374d7df26a1e767a5c675a9a9a588e58e33c6a78b0b3ae99a5e",
+    "bytes": 10685
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-multi-sheet.dxf",
+    "sha256": "1e1fefe765b5dca9cc72dde602ea743b0cce2d2a052b4553e08cca178c3761e4",
+    "bytes": 508817
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-multi-sheet.svg",
+    "sha256": "ea993f465243a90d5051fae0d703ccd60c91310beb567fe4e7e9a4bc4546cfbd",
+    "bytes": 213189
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-one-sheet.dxf",
+    "sha256": "52a84264df9ad89ea6db2725f6f5673d8d5cd2f7c118b3b1df32c1eeb2655299",
+    "bytes": 510428
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-one-sheet.svg",
+    "sha256": "716b4336d67a13d5735884e0dbe7be316a4a8fe01a73680a75df82679b448b21",
+    "bytes": 209930
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-sheet-1.dxf",
+    "sha256": "c4e41933eea2fba2d3d54bddfa8fda6ce79e706dcf20bcbab3bb4fb6e345baec",
+    "bytes": 104955
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-sheet-1.svg",
+    "sha256": "769c8065fc695630185236d2aee00f0f0c84c7244610379e4b216d7270d0bad9",
+    "bytes": 36405
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-sheet-2.dxf",
+    "sha256": "8b5ce18ee767248aceb24b6ba0aeb4cfe36993c4b6945345d773f1f7b8683277",
+    "bytes": 431352
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-engrave-sheet-2.svg",
+    "sha256": "c705162ae4a4b7ef9d031a77fcbe6b13c4c135a31512aece446c135eccc91918",
+    "bytes": 169615
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-mortises.dxf",
+    "sha256": "25f3918dd7fa8d765693e4f4bb8273d43730957f3c8ca200a1637ebb1cd3112b",
+    "bytes": 43379
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-mortises.svg",
+    "sha256": "aeda5a110ccfc9ccc9f723cea4db1818f9675844174f44712b3241261da0f053",
+    "bytes": 5500
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-multi-sheet.dxf",
+    "sha256": "eee8817e94cc93f5b2244a894c86900d46b53301d052aa3e94bf743d7e1aecb4",
+    "bytes": 545493
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-multi-sheet.svg",
+    "sha256": "ee2c5920e214e6ccaed4f17b53a9fe172917924ea502e70b1cb626b769981b7b",
+    "bytes": 227339
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-one-sheet.dxf",
+    "sha256": "63f9efaddba63cfbe4ccd429746291500bd3118258863b14162a34f5f4f076b7",
+    "bytes": 546556
+   },
+   {
+    "path": "manufacturing/dxf/flap-plane-one-sheet.svg",
+    "sha256": "8510063ef0854a59af177a798f6e906ed3048bb4ae942370cfb1a3adc79d152f",
+    "bytes": 224665
+   },
+   {
+    "path": "manufacturing/dxf/gt_bevel_drive_e_01.dxf",
+    "sha256": "21baa2d68fc0e51bbd9c1e8d598ac9dc74f6bf9fecc09ceb88994565ea374d0a",
+    "bytes": 101455
+   },
+   {
+    "path": "manufacturing/dxf/gt_bevel_drive_e_01.svg",
+    "sha256": "bc0ab4c7b39db6c2f35e3d9ebbe49ef35d0ad06b4f73fa4280fa4585338c659a",
+    "bytes": 26308
+   },
+   {
+    "path": "manufacturing/dxf/gt_bevel_drive_i_01.dxf",
+    "sha256": "3f804c0e5f4c23afd09f40db05ee318db4120fc2e86ffe6354548c3b7901e331",
+    "bytes": 101438
+   },
+   {
+    "path": "manufacturing/dxf/gt_bevel_drive_i_01.svg",
+    "sha256": "19f195b500e34b723384dadbcfbd064b158d3e79aa547b50d3a13adaab3c293b",
+    "bytes": 26312
+   },
+   {
+    "path": "manufacturing/dxf/gt_d_01.dxf",
+    "sha256": "d2aeb9727c46afbda96170659ca4b6f870365aacb4a560aa8839426ee5ef32e3",
+    "bytes": 60834
+   },
+   {
+    "path": "manufacturing/dxf/gt_d_01.svg",
+    "sha256": "ccbea9f242507b61a36af901b26fd6e75d2c3cd1266ac421c5198c99eb241642",
+    "bytes": 9901
+   },
+   {
+    "path": "manufacturing/dxf/gt_e_01.dxf",
+    "sha256": "9ddc04f547a1065561ede7ff087af56a473f6924e3affb15e060542b2fe3d717",
+    "bytes": 105285
+   },
+   {
+    "path": "manufacturing/dxf/gt_e_01.svg",
+    "sha256": "e56afcfa625716da522cab8956469295f055831d77fe0b90cc57977010329e8e",
+    "bytes": 27839
+   },
+   {
+    "path": "manufacturing/dxf/gt_in_01.dxf",
+    "sha256": "d974897f8cfb257018f38dd9d7e5736f3ec9156e7b3f8d9d26b4506d24767f89",
+    "bytes": 60853
+   },
+   {
+    "path": "manufacturing/dxf/gt_in_01.svg",
+    "sha256": "ce2fa3eb133f4aa3900a61dd0eff08473970aea74e87a4242e290ec148ed0875",
+    "bytes": 9853
+   },
+   {
+    "path": "manufacturing/dxf/gt_mid_01.dxf",
+    "sha256": "ec00b861061a0bbaec057dec504b1c49d0f575b3f69decd752469ea701256418",
+    "bytes": 105228
+   },
+   {
+    "path": "manufacturing/dxf/gt_mid_01.svg",
+    "sha256": "5cfa398c77b091b7c481a66675bdbf9a6245647dfb14db7f1f93dbae7dbe35de",
+    "bytes": 27867
+   },
+   {
+    "path": "manufacturing/dxf/gt_mid_pin_01.dxf",
+    "sha256": "2a18d178d461563abfe0f4c6cd30836eda092b485a9692abb6eb231a3b4a066f",
+    "bytes": 60850
+   },
+   {
+    "path": "manufacturing/dxf/gt_mid_pin_01.svg",
+    "sha256": "e4782b40dfbdfb848e52e3c8d82586a03ff28427aeca0dcf8fdcda3b8f54fcd1",
+    "bytes": 9913
+   },
+   {
+    "path": "manufacturing/dxf/gt_out_01.dxf",
+    "sha256": "00fd52adf49db9a54253d6cbb8481d66386a109d4e33d9001440a3d1baeecaf4",
+    "bytes": 105180
+   },
+   {
+    "path": "manufacturing/dxf/gt_out_01.svg",
+    "sha256": "fbfa06e99cfc6170ac00f7d8954fa00763870067bca94d3939fe19ed021bc9e8",
+    "bytes": 27827
+   },
+   {
+    "path": "manufacturing/dxf/mid_wall_01.dxf",
+    "sha256": "f50ab9cf076d6f4d74471dd64a8ee801a311c17d250283dca06024fb96f991f7",
+    "bytes": 39160
+   },
+   {
+    "path": "manufacturing/dxf/mid_wall_01.svg",
+    "sha256": "b2ed8e5c1e4c2fb9e6c6c9d593eae7b32b308a0da88b61de9c4f2dc5dc744fc9",
+    "bytes": 2241
+   },
+   {
+    "path": "manufacturing/dxf/motor_mount.dxf",
+    "sha256": "97b34396fc9a4d0438b6bf6e5ba2b93407c0851a867936d7c4530c51859f2ae2",
+    "bytes": 39268
+   },
+   {
+    "path": "manufacturing/dxf/motor_mount.svg",
+    "sha256": "3af2b6a606ba4d9cabd7d2f0724cb6baa21806d56ecd34eb69395d9f073b9fca",
+    "bytes": 2197
+   },
+   {
+    "path": "manufacturing/dxf/nest-sheet-1.dxf",
+    "sha256": "e31ffc26a93eeaa282808346566b0bca3d0543df8474f1fdfe8030e567f9f1b8",
+    "bytes": 107258
+   },
+   {
+    "path": "manufacturing/dxf/nest-sheet-1.svg",
+    "sha256": "d69fbec4249a0d0eb27126457e7404cc7891a64028896f757e22e8b118fb4bbd",
+    "bytes": 33872
+   },
+   {
+    "path": "manufacturing/dxf/nest-sheet-2.dxf",
+    "sha256": "345c565434267e2a539ccdfc476f2c818ccc9e0420f97bd2faedb16a6a48c71b",
+    "bytes": 465301
+   },
+   {
+    "path": "manufacturing/dxf/nest-sheet-2.svg",
+    "sha256": "98541d8a6cf26d59a9eeda442c703c35d631e5686dcd89fe802422316b96b496",
+    "bytes": 185612
+   },
+   {
+    "path": "manufacturing/dxf/nose_beam_01.dxf",
+    "sha256": "363bdcbe0fe83f09a3bc769745a3ec67533f0d79d66aa0c4c8af4ac924862484",
+    "bytes": 39127
+   },
+   {
+    "path": "manufacturing/dxf/nose_beam_01.svg",
+    "sha256": "9c242a4ced1d25e16fa90f575f9a626803cfdf4ff8242f1dfdfa001b8272ebce",
+    "bytes": 2179
+   },
+   {
+    "path": "manufacturing/dxf/prop_01.dxf",
+    "sha256": "a7e0e854965294b76bfd13cc8db0104ac79f6e1f31bce45f101d08f07c3ccc61",
+    "bytes": 37576
+   },
+   {
+    "path": "manufacturing/dxf/prop_01.svg",
+    "sha256": "c357eafb028a8709229b0a29d25bddfd876b91fe8a867585be224b14ee0a64a3",
+    "bytes": 1449
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_a_01.dxf",
+    "sha256": "7a02b993fea7f677db17e23e684d205060f708543231fddf12de016f744bf866",
+    "bytes": 37581
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_a_01.svg",
+    "sha256": "1a1e657fe04ebd89084f79a41cf9626d1fd616a6f069c32bb5d60f075324c5ba",
+    "bytes": 1286
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_a_lug_01.dxf",
+    "sha256": "3be000c157a755beebe4c19f82f09aff0391033924c6f834f862b72c17fb7340",
+    "bytes": 38438
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_a_lug_01.svg",
+    "sha256": "87f6da501e8c6b83503cf2a079532860948c5c1bccc6a034b2c77f6078ab80df",
+    "bytes": 1707
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_b_01.dxf",
+    "sha256": "d8a785bc1ddd0b608871aa9440ec97de88ca5aaea5b0908ba5c67963613158cc",
+    "bytes": 37581
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_b_01.svg",
+    "sha256": "e8091d9b86319221c21997f8d9163b23216e06c35bc3438c64ac31d16cbcb4e9",
+    "bytes": 1286
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_b_lug_01.dxf",
+    "sha256": "4c1f7d59d5ec0851dd27463aefaeac6944e5510ba7d8c99600eee47e57ba72cd",
+    "bytes": 38438
+   },
+   {
+    "path": "manufacturing/dxf/pylon_l_b_lug_01.svg",
+    "sha256": "3cc76adc7008813ba3426d3301e4aedbb6c3462eec0d59a1fbcb0f4ecb9ac690",
+    "bytes": 1707
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_a_01.dxf",
+    "sha256": "56b429b7a4a402c8ed4166ccc6c373d175d22ab496007d6862276090a6a982bf",
+    "bytes": 37581
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_a_01.svg",
+    "sha256": "999b13ad61d8a5481b9de21255cc6e04504976e669d6b7079b7845857ea1a0dd",
+    "bytes": 1286
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_a_lug_01.dxf",
+    "sha256": "d23d3b3493fc20eda30ca35629febd1795c622f4d06d480eb525bd33b54296c3",
+    "bytes": 38438
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_a_lug_01.svg",
+    "sha256": "23e6d6608bb00667b58c793438505728f92e81fd12b8c15aff1b4ccc80b9d096",
+    "bytes": 1707
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_b_01.dxf",
+    "sha256": "5bfdbd74424f830ebb49cbd10a5ab8558153f0c8c2ecd166fe121a6cec64e4b3",
+    "bytes": 37581
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_b_01.svg",
+    "sha256": "e5f9715d093d4baf4f237ca350d4587a51c90d7f9fd18d2b7d19c05c3b18a0da",
+    "bytes": 1286
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_b_lug_01.dxf",
+    "sha256": "a1503b3c02d13f61377f3abdf1436e1ec9ed37a2c748093ee17cc3d63d9aa550",
+    "bytes": 38438
+   },
+   {
+    "path": "manufacturing/dxf/pylon_r_b_lug_01.svg",
+    "sha256": "de5290e3ba7c7aa3dec4b57050a179f17b6d604c3652729a0e5fd86654bbd7eb",
+    "bytes": 1707
+   },
+   {
+    "path": "manufacturing/dxf/rail_l_01.dxf",
+    "sha256": "2812c775d7962e073d28b15989ed22462f7a098c632270a8b051aa8ce2200101",
+    "bytes": 44263
+   },
+   {
+    "path": "manufacturing/dxf/rail_l_01.svg",
+    "sha256": "ff4067590f26f166b0d8d7a93e7c001645f9dfde1910200467d99faf1dd41c35",
+    "bytes": 5683
+   },
+   {
+    "path": "manufacturing/dxf/rail_r_01.dxf",
+    "sha256": "0762f3ac34f982efcfaec03846e4a29793f1d00183195a1b672883c9ee691a4a",
+    "bytes": 44195
+   },
+   {
+    "path": "manufacturing/dxf/rail_r_01.svg",
+    "sha256": "adf6d89ee9a687b69f81bf7490924a0d79fef83e3b24720db98dc472b046ab44",
+    "bytes": 5671
+   },
+   {
+    "path": "manufacturing/dxf/rod_l_01.dxf",
+    "sha256": "9b5e491ef722ea67b74a44dc35ae4b250abbce32f0fc6cfc669d299105d37495",
+    "bytes": 39416
+   },
+   {
+    "path": "manufacturing/dxf/rod_l_01.svg",
+    "sha256": "759d586e713ab840c99b59b6dc4fa74043a4207b43939beec3bd3aa6e9294fdd",
+    "bytes": 2144
+   },
+   {
+    "path": "manufacturing/dxf/rod_r_01.dxf",
+    "sha256": "672fec34f02793a6df913157ff313fb5d33f30e6fccf61821c867eaa27df97f7",
+    "bytes": 39386
+   },
+   {
+    "path": "manufacturing/dxf/rod_r_01.svg",
+    "sha256": "46ef0128b91bc677e1c6bfea2b61854c01e4056d6e8e73bb0ac6fdb92e8db757",
+    "bytes": 2151
+   },
+   {
+    "path": "manufacturing/dxf/tail_beam_01.dxf",
+    "sha256": "0fdaa296a6077fb49c774553dfec82e4b9241fea5931f351e5051e48791317d0",
+    "bytes": 37210
+   },
+   {
+    "path": "manufacturing/dxf/tail_beam_01.svg",
+    "sha256": "0545f7fd12347456406911de7876aca8fee1e2059f27fc2bdbec505986a2901f",
+    "bytes": 1334
+   },
+   {
+    "path": "manufacturing/dxf/wheel_l_01.dxf",
+    "sha256": "ca90e3ae14ca6dbfc99049ea430bbed8ca7102afd592fb172c5d037aac5d13f1",
+    "bytes": 44358
+   },
+   {
+    "path": "manufacturing/dxf/wheel_l_01.svg",
+    "sha256": "c1cbd542d7bc24c8662f4327783c42bcbb6c5b2749ab677fa56ae83164d92612",
+    "bytes": 3973
+   },
+   {
+    "path": "manufacturing/dxf/wheel_r_01.dxf",
+    "sha256": "26f496e55ed40d9ef40e7c62e9e93acb8e0c04341de644ac8348f85beb2a6895",
+    "bytes": 44358
+   },
+   {
+    "path": "manufacturing/dxf/wheel_r_01.svg",
+    "sha256": "752d625e337ef5d04b17697bd7e38a8dcde0ae38cdbd7051b5dccba51ef53196",
+    "bytes": 3973
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_01.dxf",
+    "sha256": "a2e3caa4193cb0f2569f4ebeb8ca892c444ed5bbd8992d18eec156b49ea629b9",
+    "bytes": 36212
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_01.svg",
+    "sha256": "86a44e6e15693e72c68962b0dceaa975e903aa80fdc719b248041feeadd44b44",
+    "bytes": 802
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_boom_01.dxf",
+    "sha256": "fed953621c1a82f45be78071654bcae415f8c77be913fa4a586d0e0ac47022f6",
+    "bytes": 36305
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_boom_01.svg",
+    "sha256": "7f57a98a12b1fc1e25730d629d56230ff88fc32c6cc65d8a5056edfcc1933db0",
+    "bytes": 872
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_boom_lug_01.dxf",
+    "sha256": "25e116613854331cb683c2b494683b46c8d7897433f9ef3598ba8b57efa4ba77",
+    "bytes": 38493
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_boom_lug_01.svg",
+    "sha256": "0a0c23659eb883fcff0163b067d985a7e647a6e9df07dfcf51eef739d457ab26",
+    "bytes": 1758
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_lug_b_01.dxf",
+    "sha256": "96dad3122cd362e6cf92caf7a6db126aa4f5ed5f1651b5184a8680beacd80133",
+    "bytes": 38456
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_lug_b_01.svg",
+    "sha256": "35c6f069722f8bed4b752bbc5d37523c06c4f44ee0aea3296fe5c91643ed5559",
+    "bytes": 1710
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_lug_s_01.dxf",
+    "sha256": "715e30e709d3c9cc25991850d57a0e659627a852d81823f5ebb0343c2c4aa8cb",
+    "bytes": 38453
+   },
+   {
+    "path": "manufacturing/dxf/wing_l_lug_s_01.svg",
+    "sha256": "5a4a82394648ef31bff8491e9092a9d0e709c0c2d8581359bb8eb595caf8bfa8",
+    "bytes": 1707
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_01.dxf",
+    "sha256": "0b78062121ebcfb5229126eb999ee20895d62174b519f69dee080e7b44392af0",
+    "bytes": 36212
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_01.svg",
+    "sha256": "cfb62e64211c83a3e2339d20ef06244c3a94a2487503bb4198fe8b606434e4c3",
+    "bytes": 802
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_boom_01.dxf",
+    "sha256": "86b4646ec1a5e26d71cfbb7596224e330bf8caa632ab460a65665b1e2ed7e1ec",
+    "bytes": 36305
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_boom_01.svg",
+    "sha256": "a55217d7e7720f031b7390e7c2019465f3da6eff2f023f0222cb2bce1fdb9eae",
+    "bytes": 872
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_boom_lug_01.dxf",
+    "sha256": "a517d08b83020e303ba8c80d38754a7abebfa37324b25d4557255399ac952b12",
+    "bytes": 38493
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_boom_lug_01.svg",
+    "sha256": "4efc7a10fef21506b3e415b4f4397c6f5eb0c75e5570d58a26cdba6ec542d0b0",
+    "bytes": 1758
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_lug_b_01.dxf",
+    "sha256": "bbfb678370d6e513cde91fc90f1c4d3b8f9761b067be16b6fa1001e3e7e94eca",
+    "bytes": 38453
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_lug_b_01.svg",
+    "sha256": "47acc14c95d40b52d551ed970d3c601712726780ffb1d334a77592d492f69b7e",
+    "bytes": 1710
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_lug_s_01.dxf",
+    "sha256": "fca69b2e9df726500ff90049ca9edef59f8586a290f514d90881638f66da27e8",
+    "bytes": 38450
+   },
+   {
+    "path": "manufacturing/dxf/wing_r_lug_s_01.svg",
+    "sha256": "dc6f0358e993954e1b2535578f000d6c4e27217449c982304d4aaf740bcdec9b",
+    "bytes": 1707
+   }
+  ],
+  "manufacturing/bom": [
+   {
+    "path": "manufacturing/bom/flap-plane-bom.csv",
+    "sha256": "dbebc534e435a869e67b3e3ac77a192bfeb1b913cae0f04215e7378e9aaea729",
+    "bytes": 57328
+   }
+  ],
+  "manufacturing/cut-list": [
+   {
+    "path": "manufacturing/cut-list/flap-plane-mortises.csv",
+    "sha256": "99b0a6bd738f6484aa2c474d31f8fa20b77c0991414a097c14e461ff14604e7b",
+    "bytes": 7363
+   },
+   {
+    "path": "manufacturing/cut-list/flap-plane-multi-sheet.csv",
+    "sha256": "8544e669149d5c241b7d8439557ff3a173eafaf6ac31d80b9b181404ff47d347",
+    "bytes": 4153
+   },
+   {
+    "path": "manufacturing/cut-list/flap-plane-multi-sheet.png",
+    "sha256": "77e4197c19baa10e9b115540f888499f6c1f0ca04d0bfddaa041e1d70613fa91",
+    "bytes": 60018
+   },
+   {
+    "path": "manufacturing/cut-list/flap-plane-one-sheet.csv",
+    "sha256": "3ee074f0a932e8d0a3d45f3451a00eee9bb3a2e49c4cf1a56dd3760941c10fdf",
+    "bytes": 4070
+   },
+   {
+    "path": "manufacturing/cut-list/flap-plane-one-sheet.png",
+    "sha256": "99518da58f44514bb9dd760a51f3033030269e980a192f6d11d2bcbaafec1fae",
+    "bytes": 54240
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-deck_01.dxf",
+    "sha256": "381f0ccfe1b550a1f936ae7c38630d4455c9a71460ce661837b7855b6cec7cb5",
+    "bytes": 44622
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-deck_01.png",
+    "sha256": "759cef81fb910b0e0cf1ca1d29c051429b47b00bf3641a1a2859faaf75c7894e",
+    "bytes": 9237
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-deck_01.svg",
+    "sha256": "d8b16542b21eb5e67bdbc0c3a1feed5fa987f876274c77dc5cfc412dc6c3f081",
+    "bytes": 6036
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-rail_l_01.dxf",
+    "sha256": "dc5e3355ded0dbe6aebcf4fa8d58cd1c1fd4c7f54996cf64f7ec2142708d9066",
+    "bytes": 41778
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-rail_l_01.png",
+    "sha256": "54eb4b7a2083c6d276a3b26201fcc647edb07594cc282385fec4330747d78856",
+    "bytes": 8122
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-rail_l_01.svg",
+    "sha256": "0ecbad59256c00a18a6dd6cf90acb226d048695e2d18ec75e9e06590f72e2e98",
+    "bytes": 4249
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-rail_r_01.dxf",
+    "sha256": "afb538a1b19e3008bc40fd593a729ab8b6d6c4196b8ad65b2d6533731896c791",
+    "bytes": 41848
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-rail_r_01.png",
+    "sha256": "84be659927b3dc4977fb510c0e6b0ae070271bc63390e050e0191813a748a7a1",
+    "bytes": 8132
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-templates/mortise-template-rail_r_01.svg",
+    "sha256": "6a2847a6543a72ca0c3d969a5c1171bfa24e780d2532b85bc018fa06c5b28e04",
+    "bytes": 4291
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-worksheet.csv",
+    "sha256": "6b9b25d823bd2312766c1ff20b2a4b86d94f573b8b0727d63008c6606e57178b",
+    "bytes": 6139
+   },
+   {
+    "path": "manufacturing/cut-list/mortise-worksheet.md",
+    "sha256": "fd33a7f45bdf7f9d6093a86fb8e14208a56d4c158067987036dc18e446b8ddeb",
+    "bytes": 8031
+   }
+  ],
+  "manufacturing/geom-gate": [
+   {
+    "path": "manufacturing/geom-gate/report.json",
+    "sha256": "87290edc06259742e9ff41186c846d6ae16b41e44a72fddc98f0c94de0795242",
+    "bytes": 449645
+   }
+  ],
+  "catalog/cad-manifest.json": [
+   {
+    "path": "catalog/cad-manifest.json",
+    "sha256": "e9482ccd4fd7fb33409dcd09044d26fa34273f1ab645ac1a7224a629f20047ca",
+    "bytes": 40624
+   }
+  ],
+  "catalog/anim-registry.json": [
+   {
+    "path": "catalog/anim-registry.json",
+    "sha256": "3d023822ee740759eca10aa432ea01b06f14cb62c32494f737259def37579196",
+    "bytes": 7174
+   }
+  ]
+ },
+ "external_delivery": {
+  "note": "大文件不入 git(顶层 artifacts/ 整体被 .gitignore:35 忽略;顶层 artifacts 是 → /simspace-root/projects/simspace/artifacts 的软链 ⇒ 即外部交付区)",
+  "step": {
+   "path": "artifacts/flap-plane/step/",
+   "sha256": "06c59eeebe7c9f01d3a20e91bdc9ad592de6bca45e0472dc777126be5c7d8b70"
+  },
+  "video": {
+   "path": "artifacts/flap-plane/video/",
+   "files": 602,
+   "bytes": 73282653
+  }
+ }
+}

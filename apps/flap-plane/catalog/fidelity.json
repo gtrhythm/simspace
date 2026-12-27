@@ -1,0 +1,37 @@
+{
+ "schema": "flap-plane-fidelity/1.0",
+ "app": "flap-plane",
+ "generated": "2026-12-27",
+ "source_of_truth": "apps/flap-plane/docs/运动模式期望表.md(RED/DYN 登记)+ docs/期望对账表.md + catalog/motion-expectations.json(uncovered_reason)",
+ "coverage": {
+  "gear_train": "L3+(三级正齿啮合涌现:mech.dyn 接触解;齿面力/背隙/拍击率可判)",
+  "ground_friction": "L3+(轮-地正则化库仑,带轮动力学;滑移率可判;P-G10d 口径)",
+  "bevel_stage": "L2(换向级容量钳位;厂商额定扭矩 [目录量级])",
+  "motor_chain": "L2(直流电机稳态直线 + 能量积分;无电感暂态)",
+  "propulsion": "L1(桨推力闭式已入主仓 aero.prop/aero.drive;ADR-0075)",
+  "aerodynamics_wing": "缺(升力/阻力无实现 ⇒ 飞不起来 ⇒ 本车是地面车,该缺口不阻塞地面结论)",
+  "structural": "L2(面接口逐面承载 joint.face_hold;整体散架仍缺)"
+ },
+ "known_boundaries": [
+  {
+   "code": "VISUAL-MAP",
+   "level": "缺口",
+   "detail": "视觉映射未做:四台设备的 assets/meshes 是逐成员网格真值;本车的几何真值是 STEP + 拼版 DXF + parts.json,**不是网格** ⇒ assets/ 登记为缺口,不造假网格/假几何(造资产归下一轮)"
+  },
+  {
+   "code": "GENERATOR",
+   "level": "冻结副本",
+   "detail": "制造产物是源树 lib/build_models.py 工具链的派生产物冻结副本(生成器未迁);守卫 = catalog/artifact-provenance.json + tools/verify_frozen_artifacts.py"
+  },
+  {
+   "code": "MANUFACTURING-PACKAGE",
+   "level": "缺口",
+   "detail": "manufacturing/readiness.json(make/buy 逐件判定)· gaps.md · material_gaps.md · assumptions.json · process-cards · sheets 目录体例**尚未按四台口径补齐** ⇒ 本车还不是可下单制造包(本轮迁的是产物与清单)"
+  },
+  {
+   "code": "AERO-CHECK-FAMILY",
+   "level": "登记",
+   "detail": "兄弟树 aero.check_* 判据族未入库(ADR-0075 显式不做)"
+  }
+ ]
+}

@@ -1,0 +1,497 @@
+{
+ "schema": "flap-plane-part-members/1.0",
+ "generated": "2026-12-27",
+ "generator": "apps/flap-plane/tools/build_catalog.py(--check 守卫)",
+ "source_of_truth": "design/parts.json(65 件)× models/definition-c.json(运行定义成员表)",
+ "rule": "件 id == 装配成员 id(1:1;兄弟树 build_models 直接按件生成成员);派生成员(jc_* 接口成员 · fc_* 面接口成员)是**接触求解的派生对象**,无制造件",
+ "mapping": [
+  {
+   "part_id": "deck_01",
+   "member_id": "deck_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "rail_l_01",
+   "member_id": "rail_l_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "rail_r_01",
+   "member_id": "rail_r_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "nose_beam_01",
+   "member_id": "nose_beam_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "tail_beam_01",
+   "member_id": "tail_beam_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "mid_wall_01",
+   "member_id": "mid_wall_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "motor_mount",
+   "member_id": "motor_mount",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "motor_01",
+   "member_id": "motor_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "bay_01",
+   "member_id": "bay_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "bay_strap_01",
+   "member_id": "bay_strap_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "batt_01",
+   "member_id": "batt_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "batt_02",
+   "member_id": "batt_02",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "fuse_01",
+   "member_id": "fuse_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "gt_in_01",
+   "member_id": "gt_in_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "gt_mid_01",
+   "member_id": "gt_mid_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "gt_mid_pin_01",
+   "member_id": "gt_mid_pin_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "gt_out_01",
+   "member_id": "gt_out_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "gt_d_01",
+   "member_id": "gt_d_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "gt_e_01",
+   "member_id": "gt_e_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "prop_01",
+   "member_id": "prop_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "wheel_l_01",
+   "member_id": "wheel_l_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "wheel_r_01",
+   "member_id": "wheel_r_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "shaft_prop_01",
+   "member_id": "shaft_prop_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "shaft_b_01",
+   "member_id": "shaft_b_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "shaft_c_01",
+   "member_id": "shaft_c_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "shaft_e_01",
+   "member_id": "shaft_e_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "axle_l_01",
+   "member_id": "axle_l_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "crank_l_01",
+   "member_id": "crank_l_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "crank_r_01",
+   "member_id": "crank_r_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "rod_l_01",
+   "member_id": "rod_l_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "rod_r_01",
+   "member_id": "rod_r_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_l_01",
+   "member_id": "wing_l_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_l_boom_01",
+   "member_id": "wing_l_boom_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_l_lug_b_01",
+   "member_id": "wing_l_lug_b_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_l_lug_s_01",
+   "member_id": "wing_l_lug_s_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_r_01",
+   "member_id": "wing_r_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_r_boom_01",
+   "member_id": "wing_r_boom_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_r_lug_b_01",
+   "member_id": "wing_r_lug_b_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_r_lug_s_01",
+   "member_id": "wing_r_lug_s_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "pylon_l_a_01",
+   "member_id": "pylon_l_a_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "pylon_l_b_01",
+   "member_id": "pylon_l_b_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "pylon_r_a_01",
+   "member_id": "pylon_r_a_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "pylon_r_b_01",
+   "member_id": "pylon_r_b_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "dowel_l_01",
+   "member_id": "dowel_l_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "pylon_l_a_lug_01",
+   "member_id": "pylon_l_a_lug_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "pylon_l_b_lug_01",
+   "member_id": "pylon_l_b_lug_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "dowel_r_01",
+   "member_id": "dowel_r_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "pylon_r_a_lug_01",
+   "member_id": "pylon_r_a_lug_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "pylon_r_b_lug_01",
+   "member_id": "pylon_r_b_lug_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "dowel_cl_01",
+   "member_id": "dowel_cl_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "dowel_cr_01",
+   "member_id": "dowel_cr_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "dowel_rl_01",
+   "member_id": "dowel_rl_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "dowel_rr_01",
+   "member_id": "dowel_rr_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "dowel_batt_01",
+   "member_id": "dowel_batt_01",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "dowel_batt_02",
+   "member_id": "dowel_batt_02",
+   "in_run_definition": false,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "gt_bevel_drive_e_01",
+   "member_id": "gt_bevel_drive_e_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "gt_bevel_drive_i_01",
+   "member_id": "gt_bevel_drive_i_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "bevel_e_01",
+   "member_id": "bevel_e_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "bevel_w_01",
+   "member_id": "bevel_w_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "shaft_bevel_i_01",
+   "member_id": "shaft_bevel_i_01",
+   "in_run_definition": true,
+   "kind": "bought/register"
+  },
+  {
+   "part_id": "bevel_mount_01",
+   "member_id": "bevel_mount_01",
+   "in_run_definition": true,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_l_boom_lug_01",
+   "member_id": "wing_l_boom_lug_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "wing_r_boom_lug_01",
+   "member_id": "wing_r_boom_lug_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "bearing_lug_c_a_01",
+   "member_id": "bearing_lug_c_a_01",
+   "in_run_definition": false,
+   "kind": "made"
+  },
+  {
+   "part_id": "bearing_lug_c_b_01",
+   "member_id": "bearing_lug_c_b_01",
+   "in_run_definition": false,
+   "kind": "made"
+  }
+ ],
+ "derived_members_without_parts": [
+  "fc_j_bevel_mount_rail_f1",
+  "fc_j_bevel_mount_rail_f2",
+  "fc_j_deck_rail_l_f1",
+  "fc_j_deck_rail_l_f2",
+  "fc_j_deck_rail_l_f3",
+  "fc_j_deck_rail_l_f7",
+  "fc_j_deck_rail_l_f8",
+  "fc_j_deck_rail_l_f9",
+  "fc_j_deck_rail_r_f1",
+  "fc_j_deck_rail_r_f2",
+  "fc_j_deck_rail_r_f3",
+  "fc_j_deck_rail_r_f4",
+  "fc_j_deck_rail_r_f5",
+  "fc_j_deck_rail_r_f6",
+  "fc_j_deck_rail_r_f7",
+  "fc_j_deck_rail_r_f8",
+  "fc_j_deck_rail_r_f9",
+  "fc_j_mid_wall_rail_l_f1",
+  "fc_j_mid_wall_rail_l_f2",
+  "fc_j_mid_wall_rail_l_f3",
+  "fc_j_mid_wall_rail_r_f1",
+  "fc_j_mid_wall_rail_r_f2",
+  "fc_j_mid_wall_rail_r_f3",
+  "fc_j_motor_mount_rail_l_f1",
+  "fc_j_motor_mount_rail_l_f2",
+  "fc_j_motor_mount_rail_l_f3",
+  "fc_j_motor_mount_rail_r_f1",
+  "fc_j_motor_mount_rail_r_f2",
+  "fc_j_motor_mount_rail_r_f3",
+  "fc_j_nose_beam_rail_l_f1",
+  "fc_j_nose_beam_rail_l_f2",
+  "fc_j_nose_beam_rail_l_f3",
+  "fc_j_nose_beam_rail_r_f1",
+  "fc_j_nose_beam_rail_r_f2",
+  "fc_j_nose_beam_rail_r_f3",
+  "fc_j_pylon_deck_l_a_f1",
+  "fc_j_pylon_deck_l_a_f2",
+  "fc_j_pylon_deck_l_a_f3",
+  "fc_j_pylon_deck_l_b_f1",
+  "fc_j_pylon_deck_l_b_f2",
+  "fc_j_pylon_deck_l_b_f3",
+  "fc_j_pylon_deck_r_a_f1",
+  "fc_j_pylon_deck_r_a_f2",
+  "fc_j_pylon_deck_r_a_f3",
+  "fc_j_pylon_deck_r_b_f1",
+  "fc_j_pylon_deck_r_b_f2",
+  "fc_j_pylon_deck_r_b_f3",
+  "fc_j_tail_beam_rail_l_f1",
+  "fc_j_tail_beam_rail_l_f2",
+  "fc_j_tail_beam_rail_l_f3",
+  "fc_j_tail_beam_rail_r_f1",
+  "fc_j_tail_beam_rail_r_f2",
+  "fc_j_tail_beam_rail_r_f3",
+  "jc_j_axle_l_rail",
+  "jc_j_axle_r_rail",
+  "jc_j_batt_bay_mount",
+  "jc_j_batt_in_bay",
+  "jc_j_batt_strap",
+  "jc_j_bevel_mesh",
+  "jc_j_bevel_mount_bearing",
+  "jc_j_bevel_mount_rail",
+  "jc_j_crank_rod_l",
+  "jc_j_crank_rod_r",
+  "jc_j_deck_rail_l",
+  "jc_j_deck_rail_r",
+  "jc_j_gear_ab",
+  "jc_j_gear_bc",
+  "jc_j_gear_bevel_drive",
+  "jc_j_gear_ce",
+  "jc_j_mid_wall_rail_l",
+  "jc_j_mid_wall_rail_r",
+  "jc_j_motor_mount",
+  "jc_j_motor_mount_rail_l",
+  "jc_j_motor_mount_rail_r",
+  "jc_j_nose_beam_rail_l",
+  "jc_j_nose_beam_rail_r",
+  "jc_j_prop_hub",
+  "jc_j_pylon_deck_l_a",
+  "jc_j_pylon_deck_l_b",
+  "jc_j_pylon_deck_r_a",
+  "jc_j_pylon_deck_r_b",
+  "jc_j_rod_wing_l",
+  "jc_j_rod_wing_r",
+  "jc_j_shaft_b_mid_wall",
+  "jc_j_shaft_b_tail_beam",
+  "jc_j_shaft_c_bearing",
+  "jc_j_shaft_e_mid_wall",
+  "jc_j_shaft_e_nose_beam",
+  "jc_j_tail_beam_rail_l",
+  "jc_j_tail_beam_rail_r",
+  "jc_j_wheel_axle_l",
+  "jc_j_wheel_axle_r",
+  "jc_j_wheel_ground_l",
+  "jc_j_wheel_ground_r",
+  "jc_j_wing_hinge_l",
+  "jc_j_wing_hinge_r"
+ ]
+}

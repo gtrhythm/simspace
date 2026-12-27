@@ -1,0 +1,64 @@
+"""app 清单加载与对账 —— 制造级门禁的「哪几台进门禁」从硬编码改为配置数据(task-60 后续 · 2026-12-27)。
+
+★ **定位(诚实)**:这是**配置数据 + 一个加载函数**,不是系统概念 —— 不新增词汇、不新增 ADR;
+  清单本体 = [`apps.json`](apps.json)。
+★ **对账口径(成败关键,不许静默跳过)**:
+  ① 清单里写了、磁盘上没有(`apps/<app>/` 目录不存在)⇒ **报红**(调用方 `raise SystemExit`);
+  ② 磁盘上有(判定:`apps/<app>/` 下有 `space|catalog|run` 任一子目录;只有 `manufacturing` 的残留目录不算)、清单没列
+     ⇒ **点名**(不判红)—— 否则新 app 会被静默漏掉;
+  ③ 现有四台的行为一字不变(清单内容与旧硬编码逐字相同)。
+★ **ROOT 语义**:清单从**调用方自己的 ROOT** 读(`SIMSPACE_ROOT` 可指向交付演练副本 ⇒ 副本可以有
+  自己的清单),不是写死本仓路径。
+"""
+
+from __future__ import annotations
+
+import json
+import os
+
+MANIFEST = os.path.join("tools", "apps.json")
+_DISK_MARKERS = ("space", "catalog", "run")  # manufacturing 单独出现不算(apps/--help 残留目录只有 manufacturing)
+
+
+def load_app_list(root: str) -> tuple[list[str], dict]:
+    """读 `<root>/tools/apps.json` ⇒ `(apps, audit)`。
+
+    audit 字段(调用方自行决定红/点名):
+      ``missing``  清单里写了但磁盘上没有的 app(⇒ 报红)
+      ``unlisted`` 磁盘上有但清单没列的 app(⇒ 点名)
+      ``path``     清单文件路径(报错时指路)
+    """
+    path = os.path.join(root, MANIFEST)
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    apps = [str(a) for a in data.get("apps") or []]
+    if not apps:
+        raise SystemExit("app 清单为空:%s" % path)
+    apps_dir = os.path.join(root, "apps")
+    disk: set[str] = set()
+    if os.path.isdir(apps_dir):
+        for name in sorted(os.listdir(apps_dir)):
+            d = os.path.join(apps_dir, name)
+            if not os.path.isdir(d):
+                continue
+            if any(os.path.isdir(os.path.join(d, m)) for m in _DISK_MARKERS):
+                disk.add(name)
+    missing = [a for a in apps if a not in disk]
+    unlisted = sorted(disk - set(apps))
+    return apps, {"missing": missing, "unlisted": unlisted, "path": path}
+
+
+def red_line(audit: dict) -> str | None:
+    """audit 里有 missing ⇒ 返回**报红文本**;否则 None。"""
+    if audit.get("missing"):
+        return ("app 清单对账失败:清单里写了但磁盘上没有的 app:%s(清单:%s)"
+                % (", ".join(audit["missing"]), audit["path"]))
+    return None
+
+
+def notice_line(audit: dict) -> str | None:
+    """audit 里有 unlisted ⇒ 返回**点名文本**(不判红);否则 None。"""
+    if audit.get("unlisted"):
+        return ("[app 清单] 磁盘上有但清单未列的 app(点名,不判红):%s —— 要进制造级门禁请加进 %s"
+                % (", ".join(audit["unlisted"]), audit["path"]))
+    return None

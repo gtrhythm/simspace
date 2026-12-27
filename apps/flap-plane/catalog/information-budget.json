@@ -1,0 +1,35 @@
+{
+ "schema": "flap-plane-information-budget/1.0",
+ "generated": "2026-12-27",
+ "source_of_truth": "design/parameters.json(120+ 项参数,逐项带 [出处类别] 标签)",
+ "counts_by_class": {
+  "手册": 48,
+  "估": 34,
+  "推导": 48,
+  "阈值": 19,
+  "材料": 1,
+  "载荷路径": 1,
+  "估(数值化尺度;采纳后建议把理由栏改成『粘-滑过渡滑移速度量级』)": 1
+ },
+ "note": "类别口径与兄弟树一致:手册(可查)/[估](工程量级,建议实测)/③声明(主控裁决,可改但记裁决)/阈值(判据口径);『估』类占比高 ⇒ 本车的动力学结论是**量级结论**,不是实测结论",
+ "biggest_estimates": [
+  {
+   "param": "mu_ground",
+   "value": "0.6",
+   "class": "估",
+   "why": "橡胶-木摩擦系数,无实测"
+  },
+  {
+   "param": "ground_slip_ref_speed_mps",
+   "value": "0.03",
+   "class": "估",
+   "why": "摩擦正则化尺度(数值化,非物理属性;P-G10d)"
+  },
+  {
+   "param": "bevel_vendor_rated_torque_Nm",
+   "value": "0.3",
+   "class": "估",
+   "why": "外购伞齿轮额定扭矩 [目录量级],购入后按铭牌回填"
+  }
+ ]
+}
