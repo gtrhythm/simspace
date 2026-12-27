@@ -327,6 +327,15 @@ B 侧 = **从 CAD(STEP)读回并三角化**后再渲染 ⇒ ⇒ 「CAD 里的形
             if f.endswith(".json") or f.endswith(".md"):
                 add(os.path.join("apps", "benchmark", "experiments", "contact-models", f),
                     os.path.join("view", "examples", "contact-models", f))
+    # ⑦' ★ **飞行推进最小演示**(2026-12-27 · ADR-0075):aero.prop/aero.drive 入库后的
+    #     **全库支撑**最小空间(链式组合:电机-桨积分出 ω ⇒ 桨推力)+ 两条可跑请求
+    #     ⇒ ⇒ 收件人拿到的是「**能自己跑一遍**的新能力」,不只是文档。
+    pr = os.path.join(ROOT, "apps", "benchmark", "experiments", "propulsion")
+    if os.path.isdir(pr):
+        for f in sorted(os.listdir(pr)):
+            if f.endswith(".json") or f.endswith(".md"):
+                add(os.path.join("apps", "benchmark", "experiments", "propulsion", f),
+                    os.path.join("view", "examples", "propulsion", f))
     return plan
 
 
@@ -621,6 +630,7 @@ def main():
             "| `view/views/` | 可直接打开的界面(仿真运行时 / 框架协调机制交互图) | 浏览器 |",
             "| `view/docs/` | 关键文档(发射档现状 · 分段抽象准则 · 框架不足清单 · 台账) | 文本编辑器 |",
             "| `view/examples/contact-models/` | 三个建模实例(螺丝螺母 · 人形海绵 · 磨损副)的空间定义与逐判据请求 | 文本编辑器 / 内核跑 |",
+            "| `view/examples/propulsion/` | ★ **飞行推进最小演示**(2026-12-27 · ADR-0075):`aero.prop`/`aero.drive` 入库后的**全库支撑**最小空间(电机-桨积分出 ω ⇒ 桨推力)+ 两条可跑请求 ⇒ 收件人可自己跑一遍 | 文本编辑器 / 内核跑 |",
             "",
             "> ★ **软链接是「相对」的**(例 `../../../../projects/simspace/docs/design/overview.md`)⇒",
             "> ⇒ 它只依赖**目录层级**⇒ **整棵 `simspace-root` 树在同一根下可见**就成立:",
