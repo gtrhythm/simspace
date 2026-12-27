@@ -220,7 +220,7 @@
   {
    "code": "DYNAMIC-CAD",
    "level": "未交付",
-   "detail": "【几何通道已通】26 个成员件真几何 · mesh-export 实测「成员网格 26 · asset 26 · 非投影 99 · PASS」· 无一件因 sha/路径被剔 ⇒ 【位姿阶段未交付】① 空间成员表只有传动链 38 件,结构件(deck/rails/bay/motor_mount)不是成员 ⇒ 挂接树无根(实测:23/26 件的连接对端不在成员表;可派生的『成员-成员』连接仅 3 件 gear pin 链)② 逐成员运动量未在空间里声明(成员 vars 只有 weight_N / seat_shift)⇒ 即便扩表也只得静态包 ⇒ 真修法 = ① 空间成员表扩结构件(设计真源演进,单独一轮 + D1 复验)② 逐成员运动量按 laser 的 pos_act 体例补 ⇒ 本轮不扩,静态装配交付物 = assembly STEP + exploded + order/fasteners(见 ASSEMBLY-PACKAGE)。E3-car 已落:成员表扩至 159(+34 结构件)、placement 158/159(根=deck_01 唯一,破环 14)、位姿阶段实测跑通(pose_*.step + animation.glb 21.2MB);**仍差**:preview 帧需要 camera 成员(SP-43,空间无 camera ⇒ raster「相机读不出来」)⇒ 五件套不齐 ⇒ 按不交半成品纪律整包不交(相机成员/位姿绑定归下一轮)"
+   "detail": "【几何通道已通】26 个成员件真几何 · mesh-export 实测「成员网格 26 · asset 26 · 非投影 99 · PASS」· 无一件因 sha/路径被剔 ⇒ 【位姿阶段未交付】① 空间成员表只有传动链 38 件,结构件(deck/rails/bay/motor_mount)不是成员 ⇒ 挂接树无根(实测:23/26 件的连接对端不在成员表;可派生的『成员-成员』连接仅 3 件 gear pin 链)② 逐成员运动量未在空间里声明(成员 vars 只有 weight_N / seat_shift)⇒ 即便扩表也只得静态包 ⇒ 真修法 = ① 空间成员表扩结构件(设计真源演进,单独一轮 + D1 复验)② 逐成员运动量按 laser 的 pos_act 体例补 ⇒ 本轮不扩,静态装配交付物 = assembly STEP + exploded + order/fasteners(见 ASSEMBLY-PACKAGE)。E3-car 已落:成员表扩至 159(+34 结构件)、placement 158/159(根=deck_01 唯一,破环 14)、位姿阶段实测跑通(pose_*.step + animation.glb 21.2MB);**仍差(最后一环,tools/kernel 侧)**:preview 帧依赖 raster 内部内核跑批给出快照 —— camera 成员已按 SP-43 体例加入(tools/declare_render_rig.py;上次「相机读不出来」已消失),但 raster 实测「内核没给出任何快照(snapshots 探针为空)」⇒ 预览五件套不齐 ⇒ 按不交半成品纪律整包不交(GLB/位姿 STEP 已产出,暂存 artifacts/flap-plane/dynamic-cad-wip/);快照语义归 tools/kernel 侧拍板"
   },
   {
    "code": "PHYSICAL-CLOSURE",

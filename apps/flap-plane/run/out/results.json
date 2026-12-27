@@ -5,896 +5,896 @@
    {
     "id": "backlash_ok",
     "margin": 0.0001237147289390631,
-    "note": "结论=成立 · 请求=flap-plane-backlash.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=e097d0bbf988…",
+    "note": "结论=成立 · 请求=flap-plane-backlash.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=be74dca67849…",
     "ok": true,
     "value": 0.0003998840466592358
    },
    {
     "id": "battery_cg_ok",
     "margin": 0.254,
-    "note": "结论=成立 · 请求=flap-plane-battery_cg.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=dc2d3857af3d…",
+    "note": "结论=成立 · 请求=flap-plane-battery_cg.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=9d79541e18c9…",
     "ok": true,
     "value": 0.754
    },
    {
     "id": "battery_fit_ok",
     "margin": 0.0075,
-    "note": "结论=成立 · 请求=flap-plane-battery_fit.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=7d5c2aba5c71…",
+    "note": "结论=成立 · 请求=flap-plane-battery_fit.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=1f17f882c608…",
     "ok": true,
     "value": 0.0505
    },
    {
     "id": "battery_supply_ok",
     "margin": 0.030000001,
-    "note": "结论=成立 · 请求=flap-plane-battery_supply.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=e623819d9fdf…",
+    "note": "结论=成立 · 请求=flap-plane-battery_supply.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=758a92692767…",
     "ok": true,
     "value": 3
    },
    {
     "id": "bearing_clearance_ok",
     "margin": 4.9999999999999996e-05,
-    "note": "结论=成立 · 请求=flap-plane-bearing_clearance.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=51059d2539ad…",
+    "note": "结论=成立 · 请求=flap-plane-bearing_clearance.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=054607fa9dd3…",
     "ok": true,
     "value": 0.0002
    },
    {
     "id": "car_moves_ok",
     "margin": 0.314509833903869,
-    "note": "结论=成立 · 请求=flap-plane-car_moves.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=c84c0ee1cc1b…",
+    "note": "结论=成立 · 请求=flap-plane-car_moves.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=505dc9d4fd3a…",
     "ok": true,
     "value": 0.41450983390386903
    },
    {
     "id": "crown_no_slip_ok",
     "margin": 0.05130553237969651,
-    "note": "结论=成立 · 请求=flap-plane-crown_no_slip.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=bacc749bd2a5…",
+    "note": "结论=成立 · 请求=flap-plane-crown_no_slip.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=9fbedb130251…",
     "ok": true,
     "value": -0.0013055323796965065
    },
    {
     "id": "cut_envelope_ok",
     "margin": 0.07699999999999999,
-    "note": "结论=成立 · 请求=flap-plane-cut_envelope.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=48854f1dc766…",
+    "note": "结论=成立 · 请求=flap-plane-cut_envelope.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=912bb148f60a…",
     "ok": true,
     "value": 0.10300000000000001
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_fit_ok",
     "margin": 2.0000000000000025e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel_fit.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=249e40f6fde0…",
+    "note": "结论=成立 · 请求=flap-plane-dowel_fit.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=5acd7d955072…",
     "ok": true,
     "value": 0.00017999999999999998
    },
    {
     "id": "energy_ok",
     "margin": 17274.196353108204,
-    "note": "结论=成立 · 请求=flap-plane-energy.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=e65488cc2aef…",
+    "note": "结论=成立 · 请求=flap-plane-energy.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=7a8e89db8bcf…",
     "ok": true,
     "value": 5.803646891795178
    },
    {
     "id": "flap_amplitude_ok",
     "margin": 2.5700000000000003,
-    "note": "结论=成立 · 请求=flap-plane-flap_amplitude.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=989576a531a6…",
+    "note": "结论=成立 · 请求=flap-plane-flap_amplitude.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=a67e55dc6bd4…",
     "ok": true,
     "value": 27.43
    },
    {
     "id": "gear_mesh_ok",
     "margin": 1994156.1822577645,
-    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=4c699fb78ce3…",
+    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=ed9cbd2549fc…",
     "ok": true,
     "value": 1005843.8177422356
    },
    {
     "id": "gear_mesh_ok",
     "margin": 1301940.1985744776,
-    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=4c699fb78ce3…",
+    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=ed9cbd2549fc…",
     "ok": true,
     "value": 1698059.8014255224
    },
    {
     "id": "gear_mesh_ok",
     "margin": 133345.11943462817,
-    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=4c699fb78ce3…",
+    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=ed9cbd2549fc…",
     "ok": true,
     "value": 2866654.880565372
    },
    {
     "id": "gear_ratio_ok",
     "margin": 0.24597375109716424,
-    "note": "结论=成立 · 请求=flap-plane-gear_ratio.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=e1dd14367e29…",
+    "note": "结论=成立 · 请求=flap-plane-gear_ratio.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=2eea2d28fa1a…",
     "ok": true,
     "value": 27.024026248902835
    },
    {
     "id": "gear_tooth_ok",
     "margin": 0.9100244299678043,
-    "note": "结论=成立 · 请求=flap-plane-gear_tooth.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=bbbe41592bac…",
+    "note": "结论=成立 · 请求=flap-plane-gear_tooth.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=de518e6bcded…",
     "ok": true,
     "value": 0.6499755700321955
    },
    {
     "id": "glue_free_ok",
     "margin": 0,
-    "note": "结论=成立 · 请求=flap-plane-glue_free.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=72d20a53aace…",
+    "note": "结论=成立 · 请求=flap-plane-glue_free.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=f456b6e91d40…",
     "ok": true,
     "value": 0
    },
    {
     "id": "ground_balance_ok",
     "margin": 0.009999999999999886,
-    "note": "结论=成立 · 请求=flap-plane-ground-run.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=41fb2a194c97…",
+    "note": "结论=成立 · 请求=flap-plane-ground-run.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=8d65e7e26c6f…",
     "ok": true,
     "value": 1.1514481863664387e-16
    },
    {
     "id": "ground_balance_ok",
     "margin": 0.009999999999999886,
-    "note": "结论=成立 · 请求=flap-plane-ground_balance.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=3f7498942d4f…",
+    "note": "结论=成立 · 请求=flap-plane-ground_balance.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=8fb0e59ffc63…",
     "ok": true,
     "value": 1.1514481863664387e-16
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.550699705674684,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.550699705674684,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.551267879795174,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.551267879795174,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.537385018577621,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.537385018577621,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.5548084116182235,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.5548084116182235,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.03425553561654516
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.03425553561654516
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0020625217323850756
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0020625217323850756
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.777090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.777090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_fit_ok",
     "margin": 0,
-    "note": "结论=成立 · 请求=flap-plane-joint_fit.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=337300a2702c…",
+    "note": "结论=成立 · 请求=flap-plane-joint_fit.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=2e6fe6abae70…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "knock_ok",
     "margin": 13200.25597143387,
-    "note": "结论=成立 · 请求=flap-plane-knock.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=8d1a54bb883b…",
+    "note": "结论=成立 · 请求=flap-plane-knock.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=9fcab0aa8621…",
     "ok": true,
     "value": 99.33995599707633
    },
    {
     "id": "mass_ok",
     "margin": 0.023400000000000004,
-    "note": "结论=成立 · 请求=flap-plane-mass.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=4891d4d70448…",
+    "note": "结论=成立 · 请求=flap-plane-mass.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=52e454a86372…",
     "ok": true,
     "value": 0.1966
    },
    {
     "id": "motor_margin_ok",
     "margin": 46.5,
-    "note": "结论=成立 · 请求=flap-plane-motor_margin.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=95393efc00c8…",
+    "note": "结论=成立 · 请求=flap-plane-motor_margin.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=aea7e1ac8a85…",
     "ok": true,
     "value": 48
    },
    {
     "id": "nest_area_ok",
     "margin": 0,
-    "note": "结论=成立 · 请求=flap-plane-nest_area.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=a02d7c8c2ebf…",
+    "note": "结论=成立 · 请求=flap-plane-nest_area.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=57cfdf64a3f6…",
     "ok": true,
     "value": 2
    },
    {
     "id": "no_slip_ok",
     "margin": 0.011158079498412169,
-    "note": "结论=成立 · 请求=flap-plane-no_slip.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=79f8e2861cbe…",
+    "note": "结论=成立 · 请求=flap-plane-no_slip.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=38dd072829c7…",
     "ok": true,
     "value": 0.008841920501587832
    },
    {
     "id": "omega_e_steady_ok",
     "margin": 2.2613921357025397,
-    "note": "结论=成立 · 请求=flap-plane-omega_e_steady.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=8c458689be4d…",
+    "note": "结论=成立 · 请求=flap-plane-omega_e_steady.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=bd6e39eb56ec…",
     "ok": true,
     "value": 8.44329394319601
    },
    {
     "id": "prop_clearance_ok",
     "margin": 0.055600000000000004,
-    "note": "结论=成立 · 请求=flap-plane-prop_clearance.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=3a509d1ff7d0…",
+    "note": "结论=成立 · 请求=flap-plane-prop_clearance.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=a28390681dca…",
     "ok": true,
     "value": 0.0606
    },
    {
     "id": "sheet_thickness_ok",
     "margin": 3.0001e-05,
-    "note": "结论=成立 · 请求=flap-plane-sheet_thickness.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=c35bdc91e9ce…",
+    "note": "结论=成立 · 请求=flap-plane-sheet_thickness.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=c93827d63708…",
     "ok": true,
     "value": 0.003
    },
    {
     "id": "stall_ok",
     "margin": 1.7143792469579708,
-    "note": "结论=成立 · 请求=flap-plane-stall.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=d9057e8941a0…",
+    "note": "结论=成立 · 请求=flap-plane-stall.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=2ad25cdaab52…",
     "ok": true,
     "value": 0.2856207530420291
    },
    {
     "id": "tip_ok",
     "margin": 0.013900000000000001,
-    "note": "结论=成立 · 请求=flap-plane-tip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=e952a5c7d592…",
+    "note": "结论=成立 · 请求=flap-plane-tip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=92160f341ed0…",
     "ok": true,
     "value": 0.013900000000000001
    },
    {
     "id": "torque_chain_ok",
     "margin": 0.0199,
-    "note": "结论=成立 · 请求=flap-plane-torque_chain.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=3bde27b42e30…",
+    "note": "结论=成立 · 请求=flap-plane-torque_chain.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=f77c35c3529a…",
     "ok": true,
     "value": 0.0001
    },
    {
     "id": "wheel_load_ok",
     "margin": 0.254,
-    "note": "结论=成立 · 请求=flap-plane-wheel_load.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=892e57466dc3…",
+    "note": "结论=成立 · 请求=flap-plane-wheel_load.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=d3a6950afa52…",
     "ok": true,
     "value": 0.754
    }
@@ -942,7 +942,7 @@
    {
     "id": "backlash_ok",
     "margin": 0.0001237147289390631,
-    "note": "结论=成立 · 请求=flap-plane-backlash.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=e097d0bbf988…",
+    "note": "结论=成立 · 请求=flap-plane-backlash.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=be74dca67849…",
     "ok": true,
     "value": 0.0003998840466592358
    }
@@ -958,7 +958,7 @@
    {
     "id": "battery_cg_ok",
     "margin": 0.254,
-    "note": "结论=成立 · 请求=flap-plane-battery_cg.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=dc2d3857af3d…",
+    "note": "结论=成立 · 请求=flap-plane-battery_cg.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=9d79541e18c9…",
     "ok": true,
     "value": 0.754
    }
@@ -974,7 +974,7 @@
    {
     "id": "battery_fit_ok",
     "margin": 0.0075,
-    "note": "结论=成立 · 请求=flap-plane-battery_fit.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=7d5c2aba5c71…",
+    "note": "结论=成立 · 请求=flap-plane-battery_fit.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=1f17f882c608…",
     "ok": true,
     "value": 0.0505
    }
@@ -990,7 +990,7 @@
    {
     "id": "battery_supply_ok",
     "margin": 0.030000001,
-    "note": "结论=成立 · 请求=flap-plane-battery_supply.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=e623819d9fdf…",
+    "note": "结论=成立 · 请求=flap-plane-battery_supply.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=758a92692767…",
     "ok": true,
     "value": 3
    }
@@ -1006,7 +1006,7 @@
    {
     "id": "bearing_clearance_ok",
     "margin": 4.9999999999999996e-05,
-    "note": "结论=成立 · 请求=flap-plane-bearing_clearance.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=51059d2539ad…",
+    "note": "结论=成立 · 请求=flap-plane-bearing_clearance.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=054607fa9dd3…",
     "ok": true,
     "value": 0.0002
    }
@@ -1022,7 +1022,7 @@
    {
     "id": "car_moves_ok",
     "margin": 0.314509833903869,
-    "note": "结论=成立 · 请求=flap-plane-car_moves.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=c84c0ee1cc1b…",
+    "note": "结论=成立 · 请求=flap-plane-car_moves.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=505dc9d4fd3a…",
     "ok": true,
     "value": 0.41450983390386903
    }
@@ -1038,7 +1038,7 @@
    {
     "id": "crown_no_slip_ok",
     "margin": 0.05130553237969651,
-    "note": "结论=成立 · 请求=flap-plane-crown_no_slip.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=bacc749bd2a5…",
+    "note": "结论=成立 · 请求=flap-plane-crown_no_slip.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=9fbedb130251…",
     "ok": true,
     "value": -0.0013055323796965065
    }
@@ -1054,7 +1054,7 @@
    {
     "id": "cut_envelope_ok",
     "margin": 0.07699999999999999,
-    "note": "结论=成立 · 请求=flap-plane-cut_envelope.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=48854f1dc766…",
+    "note": "结论=成立 · 请求=flap-plane-cut_envelope.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=912bb148f60a…",
     "ok": true,
     "value": 0.10300000000000001
    }
@@ -1070,91 +1070,91 @@
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=6fe928570f66…",
+    "note": "结论=成立 · 请求=flap-plane-dowel-play-ext.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=05c9a1200fa3…",
     "ok": true,
     "value": 0.0001801
    }
@@ -1170,7 +1170,7 @@
    {
     "id": "dowel_fit_ok",
     "margin": 2.0000000000000025e-05,
-    "note": "结论=成立 · 请求=flap-plane-dowel_fit.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=249e40f6fde0…",
+    "note": "结论=成立 · 请求=flap-plane-dowel_fit.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=5acd7d955072…",
     "ok": true,
     "value": 0.00017999999999999998
    }
@@ -1186,7 +1186,7 @@
    {
     "id": "energy_ok",
     "margin": 17274.196353108204,
-    "note": "结论=成立 · 请求=flap-plane-energy.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=e65488cc2aef…",
+    "note": "结论=成立 · 请求=flap-plane-energy.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=7a8e89db8bcf…",
     "ok": true,
     "value": 5.803646891795178
    }
@@ -1202,91 +1202,91 @@
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    },
    {
     "id": "dowel_play_ok",
     "margin": -8.009999999999997e-05,
-    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+    "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
     "ok": false,
     "value": 0.0002801
    }
@@ -1302,91 +1302,91 @@
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    },
    {
     "id": "dowel_play_ok",
     "margin": 1.9900000000000023e-05,
-    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+    "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
     "ok": true,
     "value": 0.0001801
    }
@@ -1402,7 +1402,7 @@
    {
     "id": "flap_amplitude_ok",
     "margin": 2.5700000000000003,
-    "note": "结论=成立 · 请求=flap-plane-flap_amplitude.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=989576a531a6…",
+    "note": "结论=成立 · 请求=flap-plane-flap_amplitude.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=a67e55dc6bd4…",
     "ok": true,
     "value": 27.43
    }
@@ -1418,21 +1418,21 @@
    {
     "id": "gear_mesh_ok",
     "margin": 1994156.1822577645,
-    "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=bf03009dde35…",
+    "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=c38c2a4935ba…",
     "ok": true,
     "value": 1005843.8177422356
    },
    {
     "id": "gear_mesh_ok",
     "margin": 1301940.1985744776,
-    "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=bf03009dde35…",
+    "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=c38c2a4935ba…",
     "ok": true,
     "value": 1698059.8014255224
    },
    {
     "id": "gear_mesh_ok",
     "margin": -844937.8304025568,
-    "note": "结论=不成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=bf03009dde35…",
+    "note": "结论=不成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=c38c2a4935ba…",
     "ok": false,
     "value": 3844937.830402557
    }
@@ -1448,21 +1448,21 @@
    {
     "id": "gear_mesh_ok",
     "margin": 1994156.1822577645,
-    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=4c699fb78ce3…",
+    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=ed9cbd2549fc…",
     "ok": true,
     "value": 1005843.8177422356
    },
    {
     "id": "gear_mesh_ok",
     "margin": 1301940.1985744776,
-    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=4c699fb78ce3…",
+    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=ed9cbd2549fc…",
     "ok": true,
     "value": 1698059.8014255224
    },
    {
     "id": "gear_mesh_ok",
     "margin": 133345.11943462817,
-    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=4c699fb78ce3…",
+    "note": "结论=成立 · 请求=flap-plane-gear_mesh.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=ed9cbd2549fc…",
     "ok": true,
     "value": 2866654.880565372
    }
@@ -1478,7 +1478,7 @@
    {
     "id": "gear_ratio_ok",
     "margin": 0.24597375109716424,
-    "note": "结论=成立 · 请求=flap-plane-gear_ratio.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=e1dd14367e29…",
+    "note": "结论=成立 · 请求=flap-plane-gear_ratio.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=2eea2d28fa1a…",
     "ok": true,
     "value": 27.024026248902835
    }
@@ -1494,7 +1494,7 @@
    {
     "id": "gear_tooth_ok",
     "margin": 0.9100244299678043,
-    "note": "结论=成立 · 请求=flap-plane-gear_tooth.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=bbbe41592bac…",
+    "note": "结论=成立 · 请求=flap-plane-gear_tooth.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=de518e6bcded…",
     "ok": true,
     "value": 0.6499755700321955
    }
@@ -1510,7 +1510,7 @@
    {
     "id": "glue_free_ok",
     "margin": 0,
-    "note": "结论=成立 · 请求=flap-plane-glue_free.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=72d20a53aace…",
+    "note": "结论=成立 · 请求=flap-plane-glue_free.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=f456b6e91d40…",
     "ok": true,
     "value": 0
    }
@@ -1526,7 +1526,7 @@
    {
     "id": "ground_balance_ok",
     "margin": 0.009999999999999886,
-    "note": "结论=成立 · 请求=flap-plane-ground-run.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=41fb2a194c97…",
+    "note": "结论=成立 · 请求=flap-plane-ground-run.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=8d65e7e26c6f…",
     "ok": true,
     "value": 1.1514481863664387e-16
    }
@@ -1542,7 +1542,7 @@
    {
     "id": "ground_balance_ok",
     "margin": 0.009999999999999886,
-    "note": "结论=成立 · 请求=flap-plane-ground_balance.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=3f7498942d4f…",
+    "note": "结论=成立 · 请求=flap-plane-ground_balance.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_balance@1.0 · 全量信封 sha256=8fb0e59ffc63…",
     "ok": true,
     "value": 1.1514481863664387e-16
    }
@@ -1558,105 +1558,105 @@
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=04e35f70bc76…",
+    "note": "结论=成立 · 请求=flap-plane-joint-preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=f63a455cf044…",
     "ok": true,
     "value": -9.99e-05
    }
@@ -1672,371 +1672,371 @@
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": -0.11951490460610983,
-    "note": "结论=不成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=不成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": false,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.550699705674684,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.550699705674684,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.551267879795174,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.551267879795174,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.537385018577621,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.537385018577621,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.5548084116182235,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.5548084116182235,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.03425553561654516
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.03425553561654516
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.0020625217323850756
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0.0020625217323850756
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.777090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.777090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
     "ok": true,
     "value": 0
    }
@@ -2052,371 +2052,371 @@
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.468242368424409,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.11951490460610983
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.550699705674684,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.550699705674684,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.551267879795174,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.551267879795174,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.537385018577621,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.537385018577621,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.528,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.5548084116182235,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.525090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.5548084116182235,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0058180589349514575
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.03425553561654516
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5108722321917276,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.03425553561654516
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0020625217323850756
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.5269687391338076,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 7.56,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0.0020625217323850756
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.777090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    },
    {
     "id": "joint_face_hold_ok",
     "margin": 3.777090970532524,
-    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=ab6329355147…",
+    "note": "结论=成立 · 请求=flap-plane-joint_face_hold.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=db0d6d285f81…",
     "ok": true,
     "value": 0
    }
@@ -2432,7 +2432,7 @@
    {
     "id": "joint_fit_ok",
     "margin": 0,
-    "note": "结论=成立 · 请求=flap-plane-joint_fit.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=337300a2702c…",
+    "note": "结论=成立 · 请求=flap-plane-joint_fit.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=2e6fe6abae70…",
     "ok": true,
     "value": 0
    }
@@ -2448,105 +2448,105 @@
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    },
    {
     "id": "joint_preload_ok",
     "margin": 9.99e-05,
-    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=8e6a1aef348e…",
+    "note": "结论=成立 · 请求=flap-plane-joint_preload.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=858b61aa04e9…",
     "ok": true,
     "value": -9.99e-05
    }
@@ -2562,7 +2562,7 @@
    {
     "id": "knock_ok",
     "margin": 13200.25597143387,
-    "note": "结论=成立 · 请求=flap-plane-knock.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=8d1a54bb883b…",
+    "note": "结论=成立 · 请求=flap-plane-knock.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=9fcab0aa8621…",
     "ok": true,
     "value": 99.33995599707633
    }
@@ -2578,7 +2578,7 @@
    {
     "id": "mass_ok",
     "margin": 0.023400000000000004,
-    "note": "结论=成立 · 请求=flap-plane-mass.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=4891d4d70448…",
+    "note": "结论=成立 · 请求=flap-plane-mass.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=52e454a86372…",
     "ok": true,
     "value": 0.1966
    }
@@ -2594,7 +2594,7 @@
    {
     "id": "motor_margin_ok",
     "margin": 46.5,
-    "note": "结论=成立 · 请求=flap-plane-motor_margin.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=95393efc00c8…",
+    "note": "结论=成立 · 请求=flap-plane-motor_margin.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=aea7e1ac8a85…",
     "ok": true,
     "value": 48
    }
@@ -2610,7 +2610,7 @@
    {
     "id": "nest_area_ok",
     "margin": 0,
-    "note": "结论=成立 · 请求=flap-plane-nest_area.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=a02d7c8c2ebf…",
+    "note": "结论=成立 · 请求=flap-plane-nest_area.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=57cfdf64a3f6…",
     "ok": true,
     "value": 2
    }
@@ -2626,7 +2626,7 @@
    {
     "id": "no_slip_ok",
     "margin": 0.011158079498412169,
-    "note": "结论=成立 · 请求=flap-plane-no_slip.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=79f8e2861cbe…",
+    "note": "结论=成立 · 请求=flap-plane-no_slip.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=38dd072829c7…",
     "ok": true,
     "value": 0.008841920501587832
    }
@@ -2642,7 +2642,7 @@
    {
     "id": "omega_e_steady_ok",
     "margin": 2.2613921357025397,
-    "note": "结论=成立 · 请求=flap-plane-omega_e_steady.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=8c458689be4d…",
+    "note": "结论=成立 · 请求=flap-plane-omega_e_steady.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=bd6e39eb56ec…",
     "ok": true,
     "value": 8.44329394319601
    }
@@ -2658,7 +2658,7 @@
    {
     "id": "prop_clearance_ok",
     "margin": 0.055600000000000004,
-    "note": "结论=成立 · 请求=flap-plane-prop_clearance.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=3a509d1ff7d0…",
+    "note": "结论=成立 · 请求=flap-plane-prop_clearance.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=a28390681dca…",
     "ok": true,
     "value": 0.0606
    }
@@ -2674,7 +2674,7 @@
    {
     "id": "sheet_thickness_ok",
     "margin": 3.0001e-05,
-    "note": "结论=成立 · 请求=flap-plane-sheet_thickness.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=c35bdc91e9ce…",
+    "note": "结论=成立 · 请求=flap-plane-sheet_thickness.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_eq@1.0 · 全量信封 sha256=c93827d63708…",
     "ok": true,
     "value": 0.003
    }
@@ -2690,7 +2690,7 @@
    {
     "id": "stall_ok",
     "margin": 1.7143792469579708,
-    "note": "结论=成立 · 请求=flap-plane-stall.request.json · 内核提交=f60864d18f89 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=d9057e8941a0…",
+    "note": "结论=成立 · 请求=flap-plane-stall.request.json · 内核提交=cbc2e688c380 · 步数=15000 · 扩展=mech.check_le@1.0 · 全量信封 sha256=2ad25cdaab52…",
     "ok": true,
     "value": 0.2856207530420291
    }
@@ -2706,7 +2706,7 @@
    {
     "id": "tip_ok",
     "margin": 0.013900000000000001,
-    "note": "结论=成立 · 请求=flap-plane-tip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=e952a5c7d592…",
+    "note": "结论=成立 · 请求=flap-plane-tip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=92160f341ed0…",
     "ok": true,
     "value": 0.013900000000000001
    }
@@ -2722,7 +2722,7 @@
    {
     "id": "torque_chain_ok",
     "margin": 0.0199,
-    "note": "结论=成立 · 请求=flap-plane-torque_chain.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=3bde27b42e30…",
+    "note": "结论=成立 · 请求=flap-plane-torque_chain.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_le@1.0 · 全量信封 sha256=f77c35c3529a…",
     "ok": true,
     "value": 0.0001
    }
@@ -2738,7 +2738,7 @@
    {
     "id": "wheel_load_ok",
     "margin": 0.254,
-    "note": "结论=成立 · 请求=flap-plane-wheel_load.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=892e57466dc3…",
+    "note": "结论=成立 · 请求=flap-plane-wheel_load.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=mech.check_ge@1.0 · 全量信封 sha256=d3a6950afa52…",
     "ok": true,
     "value": 0.754
    }
@@ -2753,7 +2753,7 @@
   "baseline_family": "models/definition-c.json(34 条整车基线场景;判据并集,每请求一行不去重)",
   "excluded_families": "a=fit-loose(松配合负控)· b=fit(配合基准)· d=gear-mesh-flip(反向)· e=joint_face_hold-flip(反向)—— 负控判据本就不成立 ⇒ 不进 baseline 判据集,避免 C5 假红;证据保留在 negative_controls",
   "generated_by": "apps/flap-plane/tools/make_evidence.sh(幂等;两遍逐字节一致自检见 VERIFY_TWICE)",
-  "kernel_commit": "f60864d18f89",
+  "kernel_commit": "cbc2e688c380",
   "nested_note": "父子相位/判据行不可加总;值全部来自实跑信封的 records(无手抄)"
  },
  "negative_controls": {
@@ -2762,91 +2762,91 @@
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     },
     {
      "id": "dowel_play_ok",
      "margin": 1.9900000000000023e-05,
-     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=c600bf0f8d98…",
+     "note": "结论=成立 · 请求=flap-plane-fit.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=36b96de9c1c2…",
      "ok": true,
      "value": 0.0001801
     }
@@ -2861,91 +2861,91 @@
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     },
     {
      "id": "dowel_play_ok",
      "margin": -8.009999999999997e-05,
-     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=f60864d18f89 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=48030d1d4dae…",
+     "note": "结论=不成立 · 请求=flap-plane-fit-loose.request.json · 内核提交=cbc2e688c380 · 步数=5 · 扩展=asm.gap_criterion@1.0 · 全量信封 sha256=19da98000438…",
      "ok": false,
      "value": 0.0002801
     }
@@ -2960,21 +2960,21 @@
     {
      "id": "gear_mesh_ok",
      "margin": 1994156.1822577645,
-     "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=bf03009dde35…",
+     "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=c38c2a4935ba…",
      "ok": true,
      "value": 1005843.8177422356
     },
     {
      "id": "gear_mesh_ok",
      "margin": 1301940.1985744776,
-     "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=bf03009dde35…",
+     "note": "结论=成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=c38c2a4935ba…",
      "ok": true,
      "value": 1698059.8014255224
     },
     {
      "id": "gear_mesh_ok",
      "margin": -844937.8304025568,
-     "note": "结论=不成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=f60864d18f89 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=bf03009dde35…",
+     "note": "结论=不成立 · 请求=flap-plane-gear-mesh-flip.request.json · 内核提交=cbc2e688c380 · 步数=2 · 扩展=contact.bearing_ok@1.0 · 全量信封 sha256=c38c2a4935ba…",
      "ok": false,
      "value": 3844937.830402557
     }
@@ -2989,371 +2989,371 @@
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": -0.11951490460610983,
-     "note": "结论=不成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=不成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": false,
      "value": 0.11951490460610983
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.11951490460610983
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.11951490460610983
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.11951490460610983
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.468242368424409,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.11951490460610983
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.550699705674684,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.550699705674684,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.0058180589349514575
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.551267879795174,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.551267879795174,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.0058180589349514575
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.537385018577621,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.537385018577621,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.0058180589349514575
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.528,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.5548084116182235,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.525090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.5548084116182235,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.0058180589349514575
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5108722321917276,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5108722321917276,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.03425553561654516
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5108722321917276,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5108722321917276,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.03425553561654516
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5269687391338076,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5269687391338076,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.0020625217323850756
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5269687391338076,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.5269687391338076,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 7.56,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0.0020625217323850756
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.777090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     },
     {
      "id": "joint_face_hold_ok",
      "margin": 3.777090970532524,
-     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=f60864d18f89 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=5af46f2901b3…",
+     "note": "结论=成立 · 请求=flap-plane-joint_face_hold-flip.request.json · 内核提交=cbc2e688c380 · 步数=5000 · 扩展=joint.face_hold@1.0 · 全量信封 sha256=7250b5acb489…",
      "ok": true,
      "value": 0
     }
