@@ -455,7 +455,7 @@ def build_plan():
     #   · 期望表原文与口径对账 · 复跑脚本 ⇒ ⇒ 收件人能看能复跑,但不会被误当成下单包。
     fp = os.path.join(ROOT, "apps", "flap-plane")
     if os.path.isdir(fp):
-        for sub in ("catalog", "design", "docs", "models", "models-ext", "tools"):
+        for sub in ("catalog", "design", "docs", "manufacturing", "models", "models-ext", "tools"):
             p = os.path.join(fp, sub)
             if os.path.isdir(p):
                 plan.append((os.path.join("apps", "flap-plane", sub),
