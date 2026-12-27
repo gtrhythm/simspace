@@ -1649,10 +1649,111 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
   ⇒ **成立**,margin = 0.35 − 0.25 = **0.10**,cg_above_thrust_mm=12。
 - **缺口**:同上(`flight.stability`)。
 
-### §13.3 未入库登记(诚实)
+### §13.3 移植批次登记(诚实,滚动更新)
 
-`joint.face_hold@1.0`(56 面,缺口 `struct.connection_failure`)**本轮没做**:
-接触几何面接口承载(含 `joint.face`/`joint.demand` 两个函数依赖链),工作量与风险显著高于两条判据 ⇒ 按取舍得先把①入库;缺口状态与原型指针在 `physics-gaps.json` 保持登记,下一轮候选。
+- §13.1/§13.2(check_balance / check_cg):2026-12-27 第一批 ✓ 用例齐。
+- §13.4–§13.6(gravity / publish / hertz):2026-12-27 第二批 ✓ 用例齐(生产槽名)。
+- **§13.7–§13.9(joint.demand / joint.face / joint.face_hold):移植已入库;最小用例阻塞于 loader 多 pair 同名属性接线**(face pair 注入 −1 经 read_value 读回 Ok(0.0))—— 场景级对拍在完整 flap-plane 空间上已通过(见下),最小独立用例待 loader 侧确认后补。
+- **mech.dyn(468 行):2026-12-27 第三批移植 ✓,验收 = 场景级跨实现对拍(car_moves 15000 步 ⇒ 一致,见 §13.11)。**
+
+### §13.10 `mech.dyn` 槽名 ↔ 槽序映射表(73 读;L-11 兜底:空间侧改槽名/改序 ⇒ 对账即红)
+
+> ★ 来源:C 原型枚举 D_*(mech_ext.c)↔ 生产 declaration-c 的 mech.dyn 读声明,**逐序 1:1**;
+> 49/73 名字不同但物理量一一对应(如 D_MASSTOT↔body_mass_kg、D_FL_RL↔flapl_r)⇒ 移植按索引取值,本表兜底。
+
+### §13.10 `mech.dyn` 槽名 ↔ 槽序映射表(73 读;L-11 兜底:空间侧改槽名/改序 ⇒ 对账即红)
+
+| 槽序 | C 原型枚举 | 生产声明(declaration-c) |
+|---|---|---|
+| 0 | D_THETA_A | theta_A |
+| 1 | D_OMEGA_A | omega_A |
+| 2 | D_THETA_B | theta_B |
+| 3 | D_OMEGA_B | omega_B |
+| 4 | D_THETA_C | theta_C |
+| 5 | D_OMEGA_C | omega_C |
+| 6 | D_THETA_E | theta_E |
+| 7 | D_OMEGA_E | omega_E |
+| 8 | D_THETA_W | theta_W |
+| 9 | D_OMEGA_W | omega_W |
+| 10 | D_XBODY | x_body |
+| 11 | D_VBODY | v_body |
+| 12 | D_ENERGY | energy_J |
+| 13 | D_VOLT | motor_V_supply |
+| 14 | D_KT | motor_k_t |
+| 15 | D_RW | motor_R_w |
+| 16 | D_GEARHEAD | motor_gearhead |
+| 17 | D_JA | J_A |
+| 18 | D_JB | J_B |
+| 19 | D_JC | J_C |
+| 20 | D_JE | J_E |
+| 21 | D_JW | J_W |
+| 22 | D_TREACT_L | flap_T_react_l |
+| 23 | D_TREACT_R | flap_T_react_r |
+| 24 | D_JBACK | mesh_backlash_j |
+| 25 | D_KSPUR | mesh_k_spur |
+| 26 | D_CSPUR | mesh_c_spur |
+| 27 | D_KCFRIC | mesh_k_crown |
+| 28 | D_CCFRIC | mesh_c_crown |
+| 29 | D_ETAS | mesh_eff_spur |
+| 30 | D_ETAC | mesh_eff_crown |
+| 31 | D_RPIN | mesh_r_pin |
+| 32 | D_RGEAR | mesh_r_gear |
+| 33 | D_RCROWN | mesh_r_crown |
+| 34 | D_RWGEAR | mesh_r_wgear |
+| 35 | D_RWHEEL | wheel_R |
+| 36 | D_MUROLL | mu_roll |
+| 37 | D_MUGROUND | mu_ground |
+| 38 | D_NLEFT | ground_N_left |
+| 39 | D_NRIGHT | ground_N_right |
+| 40 | D_MASSTOT | body_mass_kg |
+| 41 | D_VREF | ground_slip_ref_v |
+| 42 | D_FL_RL | flapl_r |
+| 43 | D_FL_LL | flapl_L |
+| 44 | D_FL_EL | flapl_e |
+| 45 | D_FL_HYL | flapl_hy |
+| 46 | D_FL_HZL | flapl_hz |
+| 47 | D_JWINGL | J_wing_l |
+| 48 | D_FL_RR | flapr_r |
+| 49 | D_FL_LR | flapr_L |
+| 50 | D_FL_ER | flapr_e |
+| 51 | D_FL_HYR | flapr_hy |
+| 52 | D_FL_HZR | flapr_hz |
+| 53 | D_JWINGR | J_wing_r |
+| 54 | D_SLIPABSMAX | slip_abs_max |
+| 55 | D_FORCEPEAK | mesh_force_peak |
+| 56 | D_IPEAK | motor_current_peak |
+| 57 | D_KNOCK | mesh_knock_count |
+| 58 | D_OMEGASTEADY | omega_e_steady |
+| 59 | D_RATIOOBS | gear_ratio_obs |
+| 60 | D_STEADYT | steady_time_s |
+| 61 | D_TGRAV | T_wing_gravity_peak |
+| 62 | D_CONTACT1 | mesh_contact_1 |
+| 63 | D_CONTACT2 | mesh_contact_2 |
+| 64 | D_CONTACT3 | mesh_contact_3 |
+| 65 | D_CONTACT4 | mesh_contact_4 |
+| 66 | D_FORCEPEAK_TOOTH | mesh_tooth_force_peak |
+| 67 | D_BACKLASH_OBS | backlash_obs |
+| 68 | D_KNOCKRATE | mesh_knock_rate |
+| 69 | D_CDEMAND | crown_torque_demand |
+| 70 | D_CSLIP | crown_slip |
+| 71 | D_TMAX | crown_T_max |
+| 72 | D_SLIPABSMAX_STEADY | slip_abs_max_steady |
+
+
+### §13.11 `mech.dyn@1.0` —— 整车涌现动力学(2026-12-27 第三批入库)
+
+- **原型**:mech_ext.c:228–906(468 行;逐行移植)· **scope**:member + predicate in_group massive(单 target:整车成员;5 刚体 = 该成员实例的内部状态)。
+- **结构**:① 电机(V−k_t·ω_rotor)/R_w → ② 四杆翼(两圆求交解 φ;惯性反力矩 + 重力力矩 ±T_peak·sinβ,左右反相)→ ③ 四级柔性啮合(rack 坐标单边带隙 j/2;隐式后向欧拉接触求解,无条件稳定;冠级容量钳位)→ ④ 轮地(正则化库仑摩擦 tanh + 滚阻)→ ⑤ 半隐式积分(先 ω 后 θ)→ ⑥⑦ 电气/观测量 → ⑧ P-G2/P-G10d/P-G1b/P-G6b 累加器(全程运行最大 + 稳态窗 t≥2s 增量均值;起步瞬态伪值剔出判定窗)。
+- **写槽 57**:基线 56 + steady 尾槽(**ABI 兼容逻辑原样移植**:按框架声明与否读/写/置写掩码)。
+- **验收 = 场景级跨实现对拍**(ADR-0074 一等验证):`flap-plane-car_moves`(15000 步)
+  ⇒ A(Rust 主库)vs B(原型 .so,--registry /tmp/fp-registry):
+  **events / execution_order / records / summary 全部逐项一致**(cross_impl_parity,易变锚剔除口径)。
+  关键见证:car_moves_ok 成立 · x_body = 0.41450983390386903(与源树旧信封逐位一致)。
+
+### §13.12 `mech.check_le` / `mech.check_ge` / `mech.check_eq` —— 通用比较判据(2026-12-27 B② 入库)
+
+- **原型**:mech_ext.c:753/769/785 · le:value ≤ threshold(witness sense=−1)· ge:value ≥ threshold(sense=+1)· eq:|value−threshold| ≤ 1%·|threshold|+1e-9(witness tolerance)。
+- ★ **witness 形态差异(如实登记)**:C 原型无 `margin_saturated` 字段(主仓内置判据有)—— 跨实现对拍时该字段为已知差异,不属物理分歧。
 
 ### §13.4 `mech.gravity@1.0` —— 重力(2026-12-27 B② 入库)
 

@@ -2300,6 +2300,20 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             scope: "pair",
             reads: Some(&["face_demand_N", "face_capacity_N", "face_slip_demand_N",
                            "face_slip_capacity_N", "contact_state"]), writes: None, spec: "§13.9" },
+        LibraryEntry { id: "mech.dyn", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "整车涌现动力学:传动链(5 刚体+4 柔性啮合)+ 四杆翼 + 轮地 + 电气(单 target;验收 = 场景级跨实现对拍)",
+            scope: "member",
+            reads: Some(&["theta_A", "omega_A", "theta_B", "omega_B", "theta_C", "omega_C", "theta_E", "omega_E", "theta_W", "omega_W", "x_body", "v_body", "energy_J", "motor_V_supply", "motor_k_t", "motor_R_w", "motor_gearhead", "J_A", "J_B", "J_C", "J_E", "J_W", "flap_T_react_l", "flap_T_react_r", "mesh_backlash_j", "mesh_k_spur", "mesh_c_spur", "mesh_k_crown", "mesh_c_crown", "mesh_eff_spur", "mesh_eff_crown", "mesh_r_pin", "mesh_r_gear", "mesh_r_crown", "mesh_r_wgear", "wheel_R", "mu_roll", "mu_ground", "ground_N_left", "ground_N_right", "body_mass_kg", "ground_slip_ref_v", "flapl_r", "flapl_L", "flapl_e", "flapl_hy", "flapl_hz", "J_wing_l", "flapr_r", "flapr_L", "flapr_e", "flapr_hy", "flapr_hz", "J_wing_r", "slip_abs_max", "mesh_force_peak", "motor_current_peak", "mesh_knock_count", "omega_e_steady", "gear_ratio_obs", "steady_time_s", "T_wing_gravity_peak", "mesh_contact_1", "mesh_contact_2", "mesh_contact_3", "mesh_contact_4", "mesh_tooth_force_peak", "backlash_obs", "mesh_knock_rate", "crown_torque_demand", "crown_slip", "crown_T_max", "slip_abs_max_steady"]),
+            writes: None, spec: "§13.11" },
+        LibraryEntry { id: "mech.check_le", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:value ≤ threshold(witness 带 sense=−1;兄弟树原型 §13.12)",
+            scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.12" },
+        LibraryEntry { id: "mech.check_ge", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:value ≥ threshold(witness 带 sense=+1)",
+            scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.12" },
+        LibraryEntry { id: "mech.check_eq", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:|value − threshold| ≤ 1%·|threshold| + 1e-9(witness 带 tolerance)",
+            scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.12" },
         // ---- `mech.*` 穿戴态运动链(2026-12-26;ADR-0073)------------------------
         LibraryEntry { id: "mech.joint_command", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
@@ -2537,6 +2551,10 @@ pub fn make_registry() -> Registry {
         ("joint.demand", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_joint_demand),
         ("joint.face", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_joint_face),
         ("joint.face_hold", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_joint_face_hold),
+        ("mech.dyn", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_dyn),
+        ("mech.check_le", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_le),
+        ("mech.check_ge", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_ge),
+        ("mech.check_eq", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_eq),
         // ---- 穿戴态运动链(2026-12-26;ADR-0073)--------------------------------
         //   「手怎么动」是**外生输入**(神经肌肉系统不在框架内)⇒ 指令剖面模型;
         //   「手动了设备怎么跟」= 主端指令桥;「功能怎么随动」= 主端载荷链。
@@ -6023,6 +6041,642 @@ pub unsafe extern "C" fn simspace_fx_joint_face_hold(
                 "slip_capacity_N" => Json::from_f64(slip_cap),
                 "contact_state" => Json::from_f64(contact),
                 "sense" => Json::from_f64(-1.0),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+// ===========================================================================
+// ★ `mech.dyn@1.0` —— 传动链 + 四杆翼 + 轮地 + 电气的**涌现动力学**(约束级)
+//    第三轮 B② · 从兄弟树 mech_ext.c:228–906(468 行)**逐行移植**(2026-12-27)。
+//    验收口径 = 场景级跨实现对拍(A=Rust 主库 / B=C 原型 .so;cross_impl_parity)。
+//
+// ★ 架构(照抄原型头注释):ABI 下 member 函数读不到别的成员 ⇒ 跨成员耦合状态
+//   必须同成员承载;作用域 = powertrain 组(只有 judge_01)。内核函数依赖无环
+//   ⇒ 四杆(mech.flap)与传动链合成一个函数。
+// ★ 传动链:5 刚体(A 电机转子/B 中间/C 输出/E 曲柄/W 轮)+ 4 柔性啮合(rack 坐标、
+//   单边带隙 j/2、隐式后向欧拉接触求解、冠级容量钳位);速比**涌现**而非声明
+//   (电机→E = 3³ = 27;电机→W = 27×10/12)。
+// ★ target 语义:scope = member + predicate in_group massive ⇒ **只有整车成员跑 dyn**
+//   (5 刚体是该成员实例的内部状态;单 target 实现)。
+// ===========================================================================
+
+/// C 原型 `fourbar_phi`(mech_ext.c:60):两圆求交解翼臂方向角;z 较大的一支。
+fn fourbar_phi(theta: f64, r: f64, l: f64, e: f64, hy: f64, hz: f64) -> Option<f64> {
+    let (px, pz) = (r * theta.cos(), r * theta.sin());
+    let (dx, dz) = (hy - px, hz - pz);
+    let a2 = dx * dx + dz * dz;
+    if !(a2 > 0.0) { return None; }
+    let len = a2.sqrt();
+    let b = (a2 + l * l - e * e) / (2.0 * len);
+    let h2 = l * l - b * b;
+    if h2 < 0.0 { return None; }
+    let (ux, uz) = (dx / len, dz / len);
+    let h = h2.sqrt();
+    let (q1x, q1z) = (px + b * ux - h * uz, pz + b * uz + h * ux);
+    let (q2x, q2z) = (px + b * ux + h * uz, pz + b * uz - h * ux);
+    let (qx, qz) = if q1z >= q2z { (q1x, q1z) } else { (q2x, q2z) };
+    if !qx.is_finite() || !qz.is_finite() { return None; }
+    Some((qz - hz).atan2(qx - hy))
+}
+
+
+    // ---- mech.dyn 57 写槽序(= C DW_* 序;见 fixtures.md §13.10 表)----
+    const DW_THETA_A: usize = 0;  const DW_OMEGA_A: usize = 1;
+    const DW_THETA_B: usize = 2;  const DW_OMEGA_B: usize = 3;
+    const DW_THETA_C: usize = 4;  const DW_OMEGA_C: usize = 5;
+    const DW_THETA_E: usize = 6;  const DW_OMEGA_E: usize = 7;
+    const DW_THETA_W: usize = 8;  const DW_OMEGA_W: usize = 9;
+    const DW_XBODY: usize = 10;   const DW_VBODY: usize = 11;
+    const DW_ENERGY: usize = 12;  const DW_CURRENT: usize = 13;
+    const DW_TORQUE: usize = 14;  const DW_POWER: usize = 15;
+    const DW_CRANK_L: usize = 16; const DW_CRANK_R: usize = 17;
+    const DW_SLIP: usize = 18;    const DW_NORMAL_L: usize = 19;
+    const DW_NORMAL_R: usize = 20; const DW_FRICTION: usize = 21;
+    const DW_TRACTION: usize = 22;
+    const DW_GAP1: usize = 23; const DW_GAP2: usize = 24;
+    const DW_GAP3: usize = 25; const DW_GAP4: usize = 26;
+    const DW_TAU1: usize = 27; const DW_TAU2: usize = 28;
+    const DW_TAU3: usize = 29; const DW_TAU4: usize = 30;
+    const DW_LOAD: usize = 31;
+    const DW_WTHETA_L: usize = 32; const DW_WOMEGA_L: usize = 33;
+    const DW_TREACT_L2: usize = 34; const DW_MU_L: usize = 35;
+    const DW_WTHETA_R: usize = 36; const DW_WOMEGA_R: usize = 37;
+    const DW_TREACT_R2: usize = 38; const DW_MU_R: usize = 39;
+    const DW_SLIPABSMAX: usize = 40; const DW_FORCEPEAK: usize = 41;
+    const DW_IPEAK: usize = 42; const DW_KNOCK: usize = 43;
+    const DW_OMEGASTEADY: usize = 44; const DW_RATIOOBS: usize = 45;
+    const DW_STEADYT: usize = 46;
+    const DW_CONTACT1: usize = 47; const DW_CONTACT2: usize = 48;
+    const DW_CONTACT3: usize = 49; const DW_CONTACT4: usize = 50;
+    const DW_FORCEPEAK_TOOTH: usize = 51; const DW_BACKLASH_OBS: usize = 52;
+    const DW_KNOCKRATE: usize = 53;
+    const DW_CDEMAND: usize = 54; const DW_CSLIP: usize = 55;
+    const DW_SLIPABSMAX_STEADY: usize = 56; // 尾槽(框架声明后才写;写掩码按声明置位)
+
+/// `mech.dyn@1.0` LibraryEntry(读集 = 生产 declaration-c 73 名,逐序;§13.10 表)
+
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_dyn(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    // ---- 读槽序(= 生产 declaration-c 顺序;与 C 枚举 D_* 逐序 1:1,表见 §13.10)----
+    const D_THETA_A: usize = 0;  const D_OMEGA_A: usize = 1;
+    const D_THETA_B: usize = 2;  const D_OMEGA_B: usize = 3;
+    const D_THETA_C: usize = 4;  const D_OMEGA_C: usize = 5;
+    const D_THETA_E: usize = 6;  const D_OMEGA_E: usize = 7;
+    const D_THETA_W: usize = 8;  const D_OMEGA_W: usize = 9;
+    const D_XBODY: usize = 10;   const D_VBODY: usize = 11;
+    const D_ENERGY: usize = 12;  const D_VOLT: usize = 13;
+    const D_KT: usize = 14;      const D_RW: usize = 15;
+    const D_GEARHEAD: usize = 16;
+    const D_JA: usize = 17;      const D_JB: usize = 18;
+    const D_JC: usize = 19;      const D_JE: usize = 20;
+    const D_JW: usize = 21;
+    const D_TREACT_L: usize = 22; const D_TREACT_R: usize = 23;
+    const D_JBACK: usize = 24;
+    const D_KSPUR: usize = 25;   const D_CSPUR: usize = 26;
+    const D_KCFRIC: usize = 27;  const D_CCFRIC: usize = 28;
+    const D_ETAS: usize = 29;    const D_ETAC: usize = 30;
+    const D_RPIN: usize = 31;    const D_RGEAR: usize = 32;
+    const D_RCROWN: usize = 33;  const D_RWGEAR: usize = 34;
+    const D_RWHEEL: usize = 35;
+    const D_MUROLL: usize = 36;  const D_MUGROUND: usize = 37;
+    const D_NLEFT: usize = 38;   const D_NRIGHT: usize = 39;
+    const D_MASSTOT: usize = 40; const D_VREF: usize = 41;
+    const D_FL_RL: usize = 42;   const D_FL_LL: usize = 43;
+    const D_FL_EL: usize = 44;   const D_FL_HYL: usize = 45;
+    const D_FL_HZL: usize = 46;  const D_JWINGL: usize = 47;
+    const D_FL_RR: usize = 48;   const D_FL_LR: usize = 49;
+    const D_FL_ER: usize = 50;   const D_FL_HYR: usize = 51;
+    const D_FL_HZR: usize = 52;  const D_JWINGR: usize = 53;
+    const D_SLIPABSMAX: usize = 54;   const D_FORCEPEAK: usize = 55;
+    const D_IPEAK: usize = 56;        const D_KNOCK: usize = 57;
+    const D_OMEGASTEADY: usize = 58;  const D_RATIOOBS: usize = 59;
+    const D_STEADYT: usize = 60;      const D_TGRAV: usize = 61;
+    const D_CONTACT1: usize = 62; const D_CONTACT2: usize = 63;
+    const D_CONTACT3: usize = 64; const D_CONTACT4: usize = 65;
+    const D_FORCEPEAK_TOOTH: usize = 66; const D_BACKLASH_OBS: usize = 67;
+    const D_KNOCKRATE: usize = 68;
+    const D_CDEMAND: usize = 69; const D_CSLIP: usize = 70;
+    const D_TMAX: usize = 71;
+    const D_SLIPABSMAX_STEADY: usize = 72;
+    const D_BASE_COUNT: usize = 72; // 框架基线 72;steady 槽 = 73(尾部追加)
+
+    let view = ExtView::new(&*ctx);
+    let dt = if view.step() > 0.0 { view.step() } else { view.macro_step() };
+
+    // ---- ABI 兼容(原样移植):基线读 72;steady 读槽仅在框架声明了(读数 73)才读 ----
+    if view.read_count() < D_BASE_COUNT {
+        mech_error(
+            &mut *outcome,
+            "UNDECLARED_READ",
+            "mech.dyn/reads",
+            "读槽不可用",
+            "检查 73 读声明",
+        );
+        return ext::SIMSPACE_ERR_UNDECLARED_READ;
+    }
+    let has_steady_read = view.read_count() > D_SLIPABSMAX_STEADY;
+    let has_steady_write = view.write_count() > DW_SLIPABSMAX_STEADY;
+    let _ = has_steady_write;
+
+    let mut v = [0.0f64; D_BASE_COUNT];
+    for (i, slot) in v.iter_mut().enumerate() {
+        match view.read_value(i, 0) {
+            Ok(value) => *slot = value,
+            Err(_) => {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_READ",
+                    "mech.dyn/reads",
+                    "读槽不可用",
+                    "检查 73 读声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_READ;
+            }
+        }
+    }
+    let mut slip_abs_max_steady = 0.0f64;
+    if has_steady_read {
+        match view.read_value(D_SLIPABSMAX_STEADY, 0) {
+            Ok(value) => slip_abs_max_steady = value,
+            Err(_) => {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_READ",
+                    "mech.dyn/steady",
+                    "稳态窗滑移累加器读槽不可用",
+                    "框架需声明该成员变量",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_READ;
+            }
+        }
+    }
+
+    // ---- 五个刚体:角度 / 角速度 / 转动惯量 ----
+    let mut th = [v[D_THETA_A], v[D_THETA_B], v[D_THETA_C], v[D_THETA_E], v[D_THETA_W]];
+    let mut om = [v[D_OMEGA_A], v[D_OMEGA_B], v[D_OMEGA_C], v[D_OMEGA_E], v[D_OMEGA_W]];
+    let j = [v[D_JA], v[D_JB], v[D_JC], v[D_JE], v[D_JW]];
+    let mut tau = [0.0f64; 5];
+
+    let volt = v[D_VOLT];
+    let kt = v[D_KT];
+    let rw = v[D_RW];
+    let gh = v[D_GEARHEAD];
+    let j2 = 0.5 * v[D_JBACK];
+    let r_w = v[D_RWHEEL];
+    let mu_r = v[D_MUROLL];
+    let mu_g = v[D_MUGROUND];
+    let n_l = v[D_NLEFT];
+    let n_r = v[D_NRIGHT];
+    let n_tot = n_l + n_r;
+    let m_tot = v[D_MASSTOT];
+    let v_ref = v[D_VREF];
+
+    // ---- P-G2 涌现预测累加器(读回上一拍;本拍更新后写回)----
+    let mut slip_abs_max = v[D_SLIPABSMAX];
+    let mut force_peak = v[D_FORCEPEAK];
+    let mut i_peak = v[D_IPEAK];
+    let mut knock_count = v[D_KNOCK];
+    let mut omega_steady = v[D_OMEGASTEADY];
+    let mut ratio_obs = v[D_RATIOOBS];
+    let mut steady_t = v[D_STEADYT];
+    let t_grav_peak = v[D_TGRAV];
+    let mut force_peak_t = v[D_FORCEPEAK_TOOTH];
+    let mut backlash_obs = v[D_BACKLASH_OBS];
+    let cprev = [v[D_CONTACT1], v[D_CONTACT2], v[D_CONTACT3], v[D_CONTACT4]];
+    let mut crown_demand = v[D_CDEMAND];
+    let mut crown_slip = v[D_CSLIP];
+    let crown_tmax = v[D_TMAX];
+
+    // ---- 输入体检(与原型逐条同)----
+    let finite_ok = th.iter().all(|x| x.is_finite()) && om.iter().all(|x| x.is_finite())
+        && v[D_XBODY].is_finite() && v[D_VBODY].is_finite() && v[D_ENERGY].is_finite()
+        && volt.is_finite() && kt.is_finite() && rw.is_finite() && gh.is_finite()
+        && j.iter().all(|x| x.is_finite()) && v[D_JBACK].is_finite()
+        && v[D_KSPUR].is_finite() && v[D_CSPUR].is_finite()
+        && v[D_KCFRIC].is_finite() && v[D_CCFRIC].is_finite()
+        && v[D_ETAS].is_finite() && v[D_ETAC].is_finite()
+        && v[D_RPIN].is_finite() && v[D_RGEAR].is_finite()
+        && v[D_RCROWN].is_finite() && v[D_RWGEAR].is_finite()
+        && r_w.is_finite() && mu_r.is_finite() && mu_g.is_finite()
+        && n_l.is_finite() && n_r.is_finite() && m_tot.is_finite() && v_ref.is_finite()
+        && slip_abs_max.is_finite() && force_peak.is_finite() && i_peak.is_finite()
+        && knock_count.is_finite() && omega_steady.is_finite() && ratio_obs.is_finite()
+        && steady_t.is_finite() && t_grav_peak.is_finite()
+        && cprev.iter().all(|x| x.is_finite())
+        && crown_demand.is_finite() && crown_slip.is_finite() && crown_tmax.is_finite()
+        && crown_tmax > 0.0 && crown_demand >= 0.0
+        && rw > 0.0 && kt > 0.0 && gh > 0.0 && r_w > 0.0 && m_tot > 0.0 && v_ref > 0.0
+        && v[D_JBACK] >= 0.0 && v[D_ETAS] > 0.0 && v[D_ETAC] > 0.0
+        && v[D_KSPUR] >= 0.0 && v[D_KCFRIC] >= 0.0
+        && slip_abs_max >= 0.0 && force_peak >= 0.0 && i_peak >= 0.0
+        && force_peak_t >= 0.0 && backlash_obs >= 0.0
+        && knock_count >= 0.0 && steady_t >= 0.0 && t_grav_peak >= 0.0
+        && j.iter().all(|x| *x > 0.0);
+    if !finite_ok {
+        mech_error(
+            &mut *outcome,
+            "NON_FINITE_VALUE",
+            "mech.dyn/reads",
+            "输入不是有限数(或惯量/半径/μ 非正、载荷为负)",
+            "检查驱动链参数",
+        );
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+
+    // ---- ① 电机(外购件:电气特性 + 内置减速箱)----
+    let omega_rotor = om[0] / gh;
+    let current = (volt - kt * omega_rotor) / rw;
+    let torque_motor = kt * current;
+    tau[0] += torque_motor;
+
+    // ---- ② 四杆(曲柄-连杆-翼):左右反相 180°;翼的惯性反力矩 ----
+    let mut wtheta = [0.0f64; 2];
+    let mut womega = [0.0f64; 2];
+    let mut wmu = [180.0f64; 2];
+    let mut treact_side = [0.0f64; 2];
+    let (eps, eps2) = (1e-6f64, 1e-4f64);
+    for sd in 0..2usize {
+        let fr = if sd == 0 { v[D_FL_RL] } else { v[D_FL_RR] };
+        let fl = if sd == 0 { v[D_FL_LL] } else { v[D_FL_LR] };
+        let fe = if sd == 0 { v[D_FL_EL] } else { v[D_FL_ER] };
+        let fhy = if sd == 0 { v[D_FL_HYL] } else { v[D_FL_HYR] };
+        let fhz = if sd == 0 { v[D_FL_HZL] } else { v[D_FL_HZR] };
+        let jw = if sd == 0 { v[D_JWINGL] } else { v[D_JWINGR] };
+        let thc = if sd == 0 { th[3] } else { th[3] + std::f64::consts::PI };
+        if !fr.is_finite() || !fl.is_finite() || !fe.is_finite() || !fhy.is_finite()
+            || !fhz.is_finite() || !jw.is_finite() || fr <= 0.0 || fl <= 0.0
+            || fe <= 0.0 || jw < 0.0
+        {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "mech.dyn/fourbar",
+                "四杆参数不是有限数(或 r/L/e 非正)",
+                "检查四杆几何",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        let mut bad = false;
+        let mut phi = 0.0f64;
+        let mut phi0 = 0.0f64;
+        let mut phi_p = 0.0f64;
+        let mut phi_m = 0.0f64;
+        if fourbar_phi(thc, fr, fl, fe, fhy, fhz).is_none()
+            || fourbar_phi(0.0, fr, fl, fe, fhy, fhz).is_none()
+        {
+            bad = true;
+        }
+        if !bad {
+            phi = fourbar_phi(thc, fr, fl, fe, fhy, fhz).unwrap();
+            phi0 = fourbar_phi(0.0, fr, fl, fe, fhy, fhz).unwrap();
+            if fourbar_phi(thc + eps, fr, fl, fe, fhy, fhz).is_none()
+                || fourbar_phi(thc - eps, fr, fl, fe, fhy, fhz).is_none()
+            {
+                bad = true;
+            }
+        }
+        if !bad {
+            phi_p = fourbar_phi(thc + eps, fr, fl, fe, fhy, fhz).unwrap();
+            phi_m = fourbar_phi(thc - eps, fr, fl, fe, fhy, fhz).unwrap();
+            let mut beta = phi - phi0;
+            if beta > std::f64::consts::PI { beta -= 2.0 * std::f64::consts::PI; }
+            if beta < -std::f64::consts::PI { beta += 2.0 * std::f64::consts::PI; }
+            let dbeta = (phi_p - phi_m) / (2.0 * eps);
+            let mut d2beta = 0.0f64;
+            let p2 = fourbar_phi(thc + eps2, fr, fl, fe, fhy, fhz);
+            let m2 = fourbar_phi(thc - eps2, fr, fl, fe, fhy, fhz);
+            if let (Some(p2v), Some(m2v)) = (p2, m2) {
+                let mut b_p = p2v - phi0;
+                let mut b_m = m2v - phi0;
+                if b_p > std::f64::consts::PI { b_p -= 2.0 * std::f64::consts::PI; }
+                if b_p < -std::f64::consts::PI { b_p += 2.0 * std::f64::consts::PI; }
+                if b_m > std::f64::consts::PI { b_m -= 2.0 * std::f64::consts::PI; }
+                if b_m < -std::f64::consts::PI { b_m += 2.0 * std::f64::consts::PI; }
+                d2beta = (b_p - 2.0 * beta + b_m) / (eps2 * eps2);
+            }
+            let beta_ddot = d2beta * om[3] * om[3];
+            let mut tr = -jw * beta_ddot * dbeta;
+            // P-G2 §5.4:重力力矩项 T_grav = ±T_peak·sin(β)(左右反相;∝ 翼质量)
+            tr += if sd == 0 { -1.0 } else { 1.0 } * t_grav_peak * beta.sin();
+            let px = fr * thc.cos();
+            let pz = fr * thc.sin();
+            let qx = fhy + fe * phi.cos();
+            let qz = fhz + fe * phi.sin();
+            let (v1x, v1z) = (px - qx, pz - qz);
+            let (v2x, v2z) = (fhy - qx, fhz - qz);
+            let (n1, n2) = ((v1x * v1x + v1z * v1z).sqrt(), (v2x * v2x + v2z * v2z).sqrt());
+            if n1 > 0.0 && n2 > 0.0 {
+                let mut c = (v1x * v2x + v1z * v2z) / (n1 * n2);
+                if c > 1.0 { c = 1.0; }
+                if c < -1.0 { c = -1.0; }
+                wmu[sd] = c.acos() * 180.0 / std::f64::consts::PI;
+            }
+            wtheta[sd] = beta;
+            womega[sd] = dbeta * om[3];
+            treact_side[sd] = tr;
+            tau[3] += tr; // 翼的惯性反力矩作用在 E 轴(曲柄轴)
+        }
+    }
+    let _ = wmu;
+
+    // ---- ③ 四个柔性啮合(rack 坐标、单边带隙)----
+    let up = [0usize, 1, 2, 3];
+    let dn = [1usize, 2, 3, 4];
+    let mut ru = [0.0f64; 4];
+    let mut rd = [0.0f64; 4];
+    let mut kk = [0.0f64; 4];
+    let mut cc = [0.0f64; 4];
+    let mut ee = [0.0f64; 4];
+    for i in 0..3 {
+        ru[i] = v[D_RPIN];
+        rd[i] = v[D_RGEAR];
+        kk[i] = v[D_KSPUR];
+        cc[i] = v[D_CSPUR];
+        ee[i] = v[D_ETAS];
+    }
+    ru[3] = v[D_RCROWN];
+    rd[3] = v[D_RWGEAR];
+    kk[3] = v[D_KCFRIC];
+    cc[3] = v[D_CCFRIC];
+    ee[3] = v[D_ETAC];
+
+    let mut gapv = [0.0f64; 4];
+    let mut tauv = [0.0f64; 4];
+    let mut uuv = [0.0f64; 4];
+    let mut load_motor = 0.0f64;
+    for i in 0..4usize {
+        let a = up[i];
+        let b = dn[i];
+        let u = th[a] * ru[i] - th[b] * rd[i];
+        let ud = om[a] * ru[i] - om[b] * rd[i];
+        uuv[i] = u;
+        let mut delta = u;
+        let mut f = 0.0f64;
+        // 齿条等效逆质量:K = r₁²/J₁ + η·r₂²/J₂(下游侧带效率)
+        let big_k = ru[i] * ru[i] / j[a] + ee[i] * rd[i] * rd[i] / j[b];
+        if u > j2 || u < -j2 {
+            delta = if u > 0.0 { u - j2 } else { u + j2 };
+            // ★ 隐式(后向欧拉)接触求解:接触模态无条件稳定(P-G1b)
+            let num = kk[i] * delta + (kk[i] * dt + cc[i]) * ud;
+            let den = 1.0 + dt * big_k * (kk[i] * dt + cc[i]);
+            f = num / den;
+            if f * delta < 0.0 { f = 0.0; } // 单边:只能推不能拉
+        }
+        let f_raw = f;
+        if i == 3 {
+            // P-G6b 冠级容量钳位(销-槽承载;保持符号)
+            let f_cap = crown_tmax / rd[3];
+            if f.abs() > f_cap {
+                f = if f > 0.0 { f_cap } else { -f_cap };
+            }
+            let demand = f_raw.abs() * rd[3];
+            if demand > crown_demand {
+                crown_demand = demand;
+            }
+        }
+        gapv[i] = delta;
+        tauv[i] = f;
+        tau[a] -= f * ru[i];
+        tau[b] += f * rd[i] * ee[i];
+        if i == 0 {
+            load_motor = f * ru[i];
+        }
+    }
+
+    // ---- ④ 轮地(正则化库仑摩擦)+ 滚动阻力 ----
+    let v_wheel = om[4] * r_w;
+    let v_body = v[D_VBODY];
+    let v_slip = v_wheel - v_body;
+    let f_ground = -mu_g * n_tot * (v_slip / v_ref).tanh();
+    let t_roll = -mu_r * n_tot * r_w * if om[4] >= 0.0 { 1.0 } else { -1.0 };
+    tau[4] += f_ground * r_w + t_roll;
+
+    // ---- ⑤ 积分(半隐式:先 ω 后 θ)----
+    for i in 0..5usize {
+        om[i] += (tau[i] / j[i]) * dt;
+        th[i] += om[i] * dt;
+    }
+    let a_body = -f_ground / m_tot;
+    let v_body_new = v_body + a_body * dt;
+    let x_body_new = v[D_XBODY] + v_body_new * dt;
+
+    // ---- ⑥ 电气量 ----
+    let power = volt * current;
+    let energy_new = v[D_ENERGY] + power * dt;
+
+    // ---- ⑦ 观测量 ----
+    let v_wheel_new = om[4] * r_w;
+    let v_slip_new = v_wheel_new - v_body_new;
+    let mut denom = v_wheel_new.abs();
+    if v_body_new.abs() > denom { denom = v_body_new.abs(); }
+    if denom < 1e-9 { denom = 1e-9; }
+    let slip = v_slip_new / denom;
+    let traction = mu_g * n_tot;
+    let crank_l = th[3];
+    let crank_r = th[3] + std::f64::consts::PI;
+
+    // ---- ⑧ P-G2 涌现预测累加器 ----
+    if slip.abs() > slip_abs_max {
+        slip_abs_max = slip.abs();
+    }
+    // P-G10d:稳态窗(t ≥ 2 s)|slip| 运行最大(全程值保留并继续发布,诚实上报)
+    if has_steady_read && view.time() >= 2.0 && slip.abs() > slip_abs_max_steady {
+        slip_abs_max_steady = slip.abs();
+    }
+    let mut cnow = [0.0f64; 4];
+    for i in 0..4usize {
+        if tauv[i].abs() > force_peak { force_peak = tauv[i].abs(); }
+        // 三级正齿啮合的接触力峰值 = 齿根弯曲载荷;冠级(摩擦)单列
+        if i < 3 && tauv[i].abs() > force_peak_t { force_peak_t = tauv[i].abs(); }
+        cnow[i] = if uuv[i].abs() > j2 { 1.0 } else { 0.0 };
+        // 观测背隙:脱开态 |u| 最大 ×2(从接触动力学反解)
+        if cnow[i] < 0.5 {
+            let ob = 2.0 * gapv[i].abs();
+            if ob > backlash_obs { backlash_obs = ob; }
+        }
+        if cnow[i] > 0.5 && cprev[i] < 0.5 {
+            knock_count += 1.0;
+        }
+    }
+    let knock_rate = if view.time() > 1e-9 { knock_count / view.time() } else { 0.0 };
+    // 电机电流峰值:稳态窗(t ≥ 2 s;起步堵转电流是定义性伪值 ⇒ 剔出判定窗)
+    if view.time() >= 2.0 && current.abs() > i_peak {
+        i_peak = current.abs();
+    }
+    if view.time() >= 2.0 {
+        let w = dt;
+        let t_new = steady_t + w;
+        let w_e = om[3];
+        // 观测减速比 = ω_A/ω_E(与判据阈值同口径)
+        let ratio = if om[3].abs() > 1e-9 { om[0] / om[3] } else { ratio_obs };
+        omega_steady += (w_e - omega_steady) * (w / t_new);
+        ratio_obs += (ratio - ratio_obs) * (w / t_new);
+        // P-G6b 冠级轮速比亏欠(带符号;理想 = ω_E·ru[3]/rd[3])
+        let w_ideal = om[3] * ru[3] / rd[3];
+        let cdef = if w_ideal.abs() > 1e-9 { (w_ideal - om[4]) / w_ideal } else { 0.0 };
+        crown_slip += (cdef - crown_slip) * (w / t_new);
+        steady_t = t_new;
+    }
+
+    // ---- 出口体检 ----
+    let out_ok = th.iter().all(|x| x.is_finite()) && om.iter().all(|x| x.is_finite())
+        && x_body_new.is_finite() && v_body_new.is_finite() && energy_new.is_finite()
+        && current.is_finite() && torque_motor.is_finite() && power.is_finite()
+        && slip.is_finite() && gapv.iter().all(|x| x.is_finite())
+        && tauv.iter().all(|x| x.is_finite()) && load_motor.is_finite()
+        && crank_l.is_finite() && crank_r.is_finite()
+        && wtheta.iter().all(|x| x.is_finite()) && womega.iter().all(|x| x.is_finite())
+        && treact_side.iter().all(|x| x.is_finite())
+        && [slip_abs_max, force_peak, i_peak, knock_count, knock_rate,
+            force_peak_t, backlash_obs, omega_steady, ratio_obs, steady_t,
+            crown_demand, crown_slip, slip_abs_max_steady].iter().all(|x| x.is_finite());
+    if !out_ok {
+        mech_error(
+            &mut *outcome,
+            "NON_FINITE_VALUE",
+            "mech.dyn/integration",
+            "积分出非有限数",
+            "检查步长与参数量级",
+        );
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+
+    // ---- 57 写槽(ABI 兼容原样:基线 56 + steady 尾槽按框架声明与否)----
+    let outs: [(usize, f64); 56] = [
+        (0, th[0]), (1, om[0]), (2, th[1]), (3, om[1]), (4, th[2]), (5, om[2]),
+        (6, th[3]), (7, om[3]), (8, th[4]), (9, om[4]),
+        (10, x_body_new), (11, v_body_new), (12, energy_new),
+        (13, current), (14, torque_motor), (15, power),
+        (16, crank_l), (17, crank_r), (18, slip),
+        (19, n_l), (20, n_r), (21, f_ground), (22, traction),
+        (23, gapv[0]), (24, gapv[1]), (25, gapv[2]), (26, gapv[3]),
+        (27, tauv[0]), (28, tauv[1]), (29, tauv[2]), (30, tauv[3]),
+        (31, load_motor),
+        (32, wtheta[0]), (33, womega[0]), (34, treact_side[0]), (35, wmu[0]),
+        (36, wtheta[1]), (37, womega[1]), (38, treact_side[1]), (39, wmu[1]),
+        (40, slip_abs_max), (41, force_peak), (42, i_peak), (43, knock_count),
+        (44, omega_steady), (45, ratio_obs), (46, steady_t),
+        (47, cnow[0]), (48, cnow[1]), (49, cnow[2]), (50, cnow[3]),
+        (51, force_peak_t), (52, backlash_obs), (53, knock_rate),
+        (54, crown_demand), (55, crown_slip),
+    ];
+    for (slot, value) in outs.iter() {
+        if view.write_value(*slot, 0, *value).is_err() {
+            mech_error(
+                &mut *outcome,
+                "UNDECLARED_WRITE",
+                "mech.dyn/writes",
+                "写槽不可用",
+                "检查 57 写声明",
+            );
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    // P-G10d steady 写槽(框架声明后才写;未声明跳过 ⇒ 与现框架逐位一致)
+    if has_steady_write {
+        if view.write_value(DW_SLIPABSMAX_STEADY, 0, slip_abs_max_steady).is_err() {
+            mech_error(
+                &mut *outcome,
+                "UNDECLARED_WRITE",
+                "mech.dyn/writes",
+                "稳态窗滑移累加器写槽不可用",
+                "框架需声明该成员变量",
+            );
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `mech.check_le@1.0` —— 判据:value ≤ threshold(原型 mech_ext.c:753;witness 带 sense=−1)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_check_le(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let value = match view.read_value(0, 0) { Ok(v) => v, Err(c) => return c };
+    let threshold = match view.read_value(1, 0) { Ok(v) => v, Err(c) => return c };
+    if !value.is_finite() || !threshold.is_finite() {
+        mech_error(&mut *outcome, "NON_FINITE_VALUE", "mech.check_le/reads", "非有限数", "检查读槽");
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if value <= threshold { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&view.read_ref(0).0),
+                "value" => Json::from_f64(value),
+                "threshold" => Json::from_f64(threshold),
+                "margin" => Json::from_f64(threshold - value),
+                "sense" => Json::from_f64(-1.0),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+/// `mech.check_ge@1.0` —— 判据:value ≥ threshold(原型 mech_ext.c:769;witness 带 sense=+1)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_check_ge(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let value = match view.read_value(0, 0) { Ok(v) => v, Err(c) => return c };
+    let threshold = match view.read_value(1, 0) { Ok(v) => v, Err(c) => return c };
+    if !value.is_finite() || !threshold.is_finite() {
+        mech_error(&mut *outcome, "NON_FINITE_VALUE", "mech.check_ge/reads", "非有限数", "检查读槽");
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if value >= threshold { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&view.read_ref(0).0),
+                "value" => Json::from_f64(value),
+                "threshold" => Json::from_f64(threshold),
+                "margin" => Json::from_f64(value - threshold),
+                "sense" => Json::from_f64(1.0),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+/// `mech.check_eq@1.0` —— 判据:|value − threshold| ≤ 1%·|threshold| + 1e-9
+/// (原型 mech_ext.c:785;witness 带 tolerance)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_check_eq(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let value = match view.read_value(0, 0) { Ok(v) => v, Err(c) => return c };
+    let threshold = match view.read_value(1, 0) { Ok(v) => v, Err(c) => return c };
+    if !value.is_finite() || !threshold.is_finite() {
+        mech_error(&mut *outcome, "NON_FINITE_VALUE", "mech.check_eq/reads", "非有限数", "检查读槽");
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    let tol = threshold.abs() * 0.01 + 1e-9;
+    let diff = value - threshold;
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if diff.abs() <= tol { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&view.read_ref(0).0),
+                "value" => Json::from_f64(value),
+                "threshold" => Json::from_f64(threshold),
+                "margin" => Json::from_f64(tol - diff.abs()),
+                "tolerance" => Json::from_f64(tol),
             },
         },
     );
