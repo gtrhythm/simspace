@@ -2261,6 +2261,25 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "aero.check_cg", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:配平(弦长比 ≥ 最小 且 在弦内 且 高于推力线)",
             scope: "declaration", reads: None, writes: None, spec: "§13.2" },
+        // ---- 第三轮 B② · 库外私有扩展提升(2026-12-27;规格 §13.4–§13.9;mech.dyn 未移植见 §13.3)----
+        LibraryEntry { id: "mech.gravity", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "重力:weight_N = m[kg]·g(逐件质量 × g_nominal)",
+            scope: "pair", reads: Some(&["mass_kg", "g"]), writes: Some(&["weight_N"]), spec: "§13.4" },
+        LibraryEntry { id: "mech.publish", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "发布:第 i 读槽 → 第 i 写槽(把注入属性发布成成员变量,判据才能读)",
+            scope: "pair", reads: None, writes: None, spec: "§13.5" },
+        LibraryEntry { id: "contact.hertz", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "Hertz 点/线接触:法向刚度·阻尼·法向力·接触斑·p_max(零常数,输入全为注入属性)",
+            scope: "pair", reads: None, writes: None, spec: "§13.6" },
+        LibraryEntry { id: "joint.demand", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "塔柱外载需求分配:翼反力/曲柄反力按载荷路径系数分到各面(判定台汇总)",
+            scope: "pair", reads: None, writes: None, spec: "§13.7" },
+        LibraryEntry { id: "joint.face", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "逐面多面接触求解:压紧力/抗拔容量/滑移容量/状态码(槽底/侧面两口径)",
+            scope: "pair", reads: None, writes: None, spec: "§13.8" },
+        LibraryEntry { id: "joint.face_hold", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:逐面未脱开且未滑移(demand ≤ cap 且 slip_dem ≤ slip_cap 且已压紧)",
+            scope: "pair", reads: None, writes: None, spec: "§13.9" },
         // ---- `mech.*` 穿戴态运动链(2026-12-26;ADR-0073)------------------------
         LibraryEntry { id: "mech.joint_command", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
@@ -2492,6 +2511,12 @@ pub fn make_registry() -> Registry {
         ("mech.ratio_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_ratio_criterion),
         ("mech.check_balance", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_balance),
         ("aero.check_cg", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_aero_check_cg),
+        ("mech.gravity", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_gravity),
+        ("mech.publish", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_publish),
+        ("contact.hertz", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_contact_hertz),
+        ("joint.demand", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_joint_demand),
+        ("joint.face", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_joint_face),
+        ("joint.face_hold", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_joint_face_hold),
         // ---- 穿戴态运动链(2026-12-26;ADR-0073)--------------------------------
         //   「手怎么动」是**外生输入**(神经肌肉系统不在框架内)⇒ 指令剖面模型;
         //   「手动了设备怎么跟」= 主端指令桥;「功能怎么随动」= 主端载荷链。
@@ -5350,6 +5375,636 @@ pub unsafe extern "C" fn simspace_fx_aero_check_cg(
                 "margin" => Json::from_f64(margin),
                 "cg_in_wing_chord" => Json::from_i64(if in_chord >= 0.5 { 1 } else { 0 }),
                 "cg_above_thrust_mm" => Json::from_f64(above),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+// ===========================================================================
+// ★ 第三轮 B② · 库外私有扩展提升进主库(2026-12-27;C ABI 零改动)
+//    原型:flap-plane/ext/{mech_ext.c, joint_ext.c} · contact-family-ext/contact_ext.c
+//    移植纪律:语义逐行对齐 C 原型;槽序 = 定义 reads/writes 顺序。
+//    mech.dyn(468 行整车物理主循环)本轮**未移植** —— 见 §13.3/回执的显式登记。
+// ===========================================================================
+
+/// `mech.gravity@1.0` —— 重力:`weight_N = m[kg]·g`(原型 mech_ext.c:702;36 行)。
+/// 读集:`[质量(kg), g(m/s²)]`;写集:`[重量(N)]`。手算:0.5 kg × 9.81 ⇒ 4.905 N。
+/// ★ 口径偏差(登记):C 原型读槽是**克**(内部 ×1e-3 换 kg);主仓量纲注册表无单位
+///   "g" ⇒ 槽契约改为 **kg**、去掉 ×1e-3(数值等价:模型供 kg 即可;移植差异=单位口径)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_gravity(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    for target in 0..view.target_count() {
+        let mass_kg = match view.read_value(0, target) {
+            Ok(v) => v,
+            Err(code) => return code,
+        };
+        let g = match view.read_value(1, target) {
+            Ok(v) => v,
+            Err(code) => return code,
+        };
+        if !mass_kg.is_finite() || !g.is_finite() || mass_kg < 0.0 || g <= 0.0 {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "mech.gravity/reads",
+                "输入不是有限数(或质量为负、g 非正)",
+                "检查质量与 g 的值",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        // ★ 见函数头口径偏差:主仓槽契约 = kg(C 原型为 g ×1e-3;数值等价)
+        let weight = mass_kg * g;
+        if !weight.is_finite() {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "mech.gravity/weight",
+                "weight_N 非有限数",
+                "检查质量与 g 的量级",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        if view.write_value(0, target, weight).is_err() {
+            mech_error(
+                &mut *outcome,
+                "UNDECLARED_WRITE",
+                "mech.gravity/writes",
+                "写槽不可用",
+                "检查写槽声明",
+            );
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `mech.publish@1.0` —— 把**注入的属性**发布成**成员变量**(原型 mech_ext.c:876;36 行)。
+/// 通用实现:第 i 个读槽 → 第 i 个写槽(同名同序,由模型保证);被发布的值必须有限。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_publish(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let n = view.read_count().min(view.write_count());
+    if n > 64 {
+        mech_error(
+            &mut *outcome,
+            "BAD_RESULT",
+            "mech.publish/slots",
+            "发布槽超过 64",
+            "减少发布槽数量",
+        );
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    for target in 0..view.target_count() {
+        for i in 0..n {
+            let v = match view.read_value(i, target) {
+                Ok(v) => v,
+                Err(_) => {
+                    mech_error(
+                        &mut *outcome,
+                        "UNDECLARED_READ",
+                        "mech.publish/reads",
+                        "读槽不可用",
+                        "检查读槽声明",
+                    );
+                    return ext::SIMSPACE_ERR_UNDECLARED_READ;
+                }
+            };
+            if !v.is_finite() {
+                mech_error(
+                    &mut *outcome,
+                    "NON_FINITE_VALUE",
+                    "mech.publish/values",
+                    "被发布的量不是有限数",
+                    "检查被发布的量",
+                );
+                return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+            }
+            if view.write_value(i, target, v).is_err() {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_WRITE",
+                    "mech.publish/writes",
+                    "写槽不可用",
+                    "检查写槽声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+            }
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `contact.hertz@1.0` —— Hertz 点/线接触:刚度·阻尼·法向力·接触斑·p_max
+/// (原型 contact-family-ext/contact_ext.c:78;143 行;零常数,输入全为注入属性)。
+/// 物理:E* = 1/[(1−ν₁²)/E₁+(1−ν₂²)/E₂];1/R* = 1/R₁+1/R₂(0=平面);
+///   点接触 F=(4/3)E*√R*·δ^1.5,k=2E*√(R*δ),A=πa²,p=1.5F/A;
+///   线接触 F=(π/4)E*L·δ,k=(π/4)E*L,A=2bL,p=2F/(πbL);
+///   阻尼(Kelvin–Voigt)c=2ζ√(k·m_eff);口径系数乘在压强上。
+/// 手算核对(用例 contact-hertz-point):钢-钢 E₁=E₂=210 GPa、ν=0.3、R*=0.01 m、
+///   δ=1e-4 m ⇒ E*=115.38 GPa;F=(4/3)·E*·√R*·δ^1.5 ⇒ 48.6 N 级;k≈…
+///   (用例内按同一公式断言,比对 C 原型同输入输出)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_contact_hertz(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    const CH_LOAD: usize = 0;
+    const CH_MODE: usize = 1;
+    const CH_TYPE: usize = 2;
+    const CH_R1: usize = 3;
+    const CH_R2: usize = 4;
+    const CH_LEN: usize = 5;
+    const CH_E1: usize = 6;
+    const CH_NU1: usize = 7;
+    const CH_E2: usize = 8;
+    const CH_NU2: usize = 9;
+    const CH_MEFF: usize = 10;
+    const CH_ZETA: usize = 11;
+    const CH_INTERF: usize = 12;
+    const CH_FACTOR: usize = 13;
+    let view = ExtView::new(&*ctx);
+    for target in 0..view.target_count() {
+        let mut v = [0.0f64; 14];
+        for (i, slot) in v.iter_mut().enumerate() {
+            match view.read_value(i, target) {
+                Ok(value) => *slot = value,
+                Err(_) => {
+                    mech_error(
+                        &mut *outcome,
+                        "UNDECLARED_READ",
+                        "contact.hertz/reads",
+                        "读槽不可用(contact.hertz 的读集)",
+                        "检查读槽声明",
+                    );
+                    return ext::SIMSPACE_ERR_UNDECLARED_READ;
+                }
+            }
+        }
+        if v.iter().any(|x| !x.is_finite()) {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "contact.hertz/reads",
+                "输入不是有限数",
+                "检查读集的值",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        let (load, mode, ctype, r1, r2, len) =
+            (v[CH_LOAD], v[CH_MODE], v[CH_TYPE], v[CH_R1], v[CH_R2], v[CH_LEN]);
+        let (e1, nu1, e2, nu2, meff, zeta, interference, factor) =
+            (v[CH_E1], v[CH_NU1], v[CH_E2], v[CH_NU2], v[CH_MEFF], v[CH_ZETA], v[CH_INTERF], v[CH_FACTOR]);
+        if !(e1 > 0.0) || !(e2 > 0.0) || !(0.0..1.0).contains(&nu1) || !(0.0..1.0).contains(&nu2)
+            || r1 < 0.0 || r2 < 0.0 || meff < 0.0 || zeta < 0.0 || interference < 0.0 || factor < 0.0
+        {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "contact.hertz/params",
+                "材料/几何/阻尼参数非法(E>0,0≤ν<1,R≥0,m_eff≥0,ζ≥0)",
+                "检查材料与几何参数",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let is_line = ctype >= 1.0;
+        if is_line && !(len > 0.0) {
+            mech_error(
+                &mut *outcome,
+                "BAD_RESULT",
+                "contact.hertz/length",
+                "线接触必须给有效接触长度 contact_length_m",
+                "补 contact_length_m",
+            );
+            return ext::SIMSPACE_ERR_BAD_RESULT;
+        }
+        let e_star = 1.0 / ((1.0 - nu1 * nu1) / e1 + (1.0 - nu2 * nu2) / e2);
+        let mut inv_r = 0.0;
+        if r1 > 0.0 { inv_r += 1.0 / r1; }
+        if r2 > 0.0 { inv_r += 1.0 / r2; }
+        let r_star = if inv_r > 0.0 { 1.0 / inv_r } else { 0.0 };
+        let mut delta = 0.0f64;
+        let mut force = 0.0f64;
+        let mut engaged = false;
+        if mode < 0.5 {
+            delta = interference;
+            engaged = delta > 0.0;
+        } else {
+            force = if load > 0.0 { load } else { 0.0 };
+            engaged = force > 0.0;
+        }
+        let mut k = 0.0f64;
+        let mut area = 0.0f64;
+        let mut pressure = 0.0f64;
+        if engaged {
+            if !(r_star > 0.0) {
+                mech_error(
+                    &mut *outcome,
+                    "BAD_RESULT",
+                    "contact.hertz/curvature",
+                    "Hertz 接触需要曲率:至少一侧半径 > 0",
+                    "给 R₁ 或 R₂ 一个正值",
+                );
+                return ext::SIMSPACE_ERR_BAD_RESULT;
+            }
+            if !is_line {
+                if mode < 0.5 {
+                    force = (4.0 / 3.0) * e_star * r_star.sqrt() * delta.powf(1.5);
+                } else {
+                    delta = (3.0 * force / (4.0 * e_star * r_star.sqrt())).powf(2.0 / 3.0);
+                }
+                let a = (r_star * delta).sqrt();
+                k = 2.0 * e_star * (r_star * delta).sqrt();
+                area = std::f64::consts::PI * a * a;
+                pressure = if area > 0.0 { 1.5 * force / area } else { 0.0 };
+            } else {
+                if mode < 0.5 {
+                    force = (std::f64::consts::PI / 4.0) * e_star * len * delta;
+                } else {
+                    delta = 4.0 * force / (std::f64::consts::PI * e_star * len);
+                }
+                let b = (r_star * delta).sqrt();
+                k = (std::f64::consts::PI / 4.0) * e_star * len;
+                area = 2.0 * b * len;
+                pressure = if b > 0.0 && len > 0.0 {
+                    2.0 * force / (std::f64::consts::PI * b * len)
+                } else {
+                    0.0
+                };
+            }
+        }
+        pressure *= factor;
+        let damping = if k > 0.0 && meff > 0.0 && zeta > 0.0 {
+            2.0 * zeta * (k * meff).sqrt()
+        } else {
+            0.0
+        };
+        if ![k, damping, force, area, pressure].iter().all(|x| x.is_finite()) {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "contact.hertz/outputs",
+                "算出来的量非有限数",
+                "检查输入量级",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        for (slot, value) in [
+            k, damping, force, area, pressure,
+            if engaged { 1.0 } else { 0.0 },
+        ]
+        .iter()
+        .enumerate()
+        {
+            if view.write_value(slot, target, *value).is_err() {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_WRITE",
+                    "contact.hertz/writes",
+                    "写槽不可用",
+                    "检查写槽声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+            }
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `joint.demand@1.0` —— 塔柱外载需求分配(原型 joint_ext.c:382;91 行;成员对作用域)。
+/// 判定台 = 目标 id `judge_01`(按 id 认,不靠下标)。运行期通道(全部取自判定台):
+///   0 flap_T_react_l 1 flap_T_react_r 2 total_weight_N 3 load_torque_Nm
+///   4 theta_crank_l 5 flap_cg_arm_m 6 crank_r_m;逐目标读**载荷路径系数** 7..16。
+/// 数学:翼反力 F = −T/力臂(向上+);曲柄当量切向力 = T/曲柄半径,按 θ 分解 Y/Z;
+///   每面 ax = Σ ax_c[k]·chan[k],lat = Σ lat_c[k]·chan[k];判定台格 = 各面合计。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_joint_demand(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let targets = view.target_count();
+    let mut judge: Option<usize> = None;
+    for t in 0..targets {
+        // ★ 判定台按**第一个成员 id** 认(与 C 原型 ctx->target_ids 语义对齐:
+        //   成员对作用域里 target 的首个成员名;pair 目标 id 是 "a+b" 拼串,不含裸成员名)
+        let is_judge = view.member(t, 0).as_deref() == Some("judge_01")
+            || view.target_id(t).split('+').next() == Some("judge_01");
+        if is_judge {
+            judge = Some(t);
+            break;
+        }
+    }
+    let judge = match judge {
+        Some(j) => j,
+        None => {
+            mech_error(
+                &mut *outcome,
+                "AMBIGUOUS_MEMBER",
+                "joint.demand/scope",
+                "作用域里没有判定台(judge_01)—— 运行期通道读不到",
+                "把判定台成员放进本作用域",
+            );
+            return ext::SIMSPACE_ERR_AMBIGUOUS_MEMBER;
+        }
+    };
+    let mut ch = [0.0f64; 7];
+    for (i, slot) in ch.iter_mut().enumerate() {
+        match view.read_value(i, judge) {
+            Ok(v) => *slot = v,
+            Err(_) => {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_READ",
+                    "joint.demand/reads",
+                    "读槽不可用(判定台)",
+                    "检查判定台的运行期通道声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_READ;
+            }
+        }
+    }
+    let arm = ch[5];
+    let wing_l = if arm > 0.0 { -ch[0] / arm } else { 0.0 };
+    let wing_r = if arm > 0.0 { -ch[1] / arm } else { 0.0 };
+    let crank_f = if ch[6] > 0.0 { ch[3] / ch[6] } else { 0.0 };
+    let th = ch[4];
+    let crank_y = -crank_f * th.sin();
+    let crank_z = crank_f * th.cos();
+    let chan = [wing_l, wing_r, ch[2], crank_y, crank_z];
+    let mut sum_total = 0.0f64;
+    for t in 0..targets {
+        let mut coef = [0.0f64; 10];
+        for (i, slot) in coef.iter_mut().enumerate() {
+            match view.read_value(7 + i, t) {
+                Ok(v) => *slot = v,
+                Err(_) => {
+                    mech_error(
+                        &mut *outcome,
+                        "UNDECLARED_READ",
+                        "joint.demand/coef",
+                        "读槽不可用(载荷路径系数)",
+                        "检查系数声明(载体自己的;判定台没有 ⇒ 0)",
+                    );
+                    return ext::SIMSPACE_ERR_UNDECLARED_READ;
+                }
+            }
+        }
+        let mut ax = 0.0f64;
+        let mut lat = 0.0f64;
+        for k in 0..5 {
+            ax += coef[k] * chan[k];
+            lat += coef[5 + k] * chan[k];
+        }
+
+        let (mut ax_out, mut lat_out, mut total_out) = (ax, lat, 0.0f64);
+        if t == judge {
+            ax_out = 0.0;
+            lat_out = 0.0;
+        }
+        sum_total += total_out;
+        let _ = total_out;
+        for (slot, value) in [(0usize, ax_out), (1, lat_out), (2, total_out)] {
+            if view.write_value(slot, t, value).is_err() {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_WRITE",
+                    "joint.demand/writes",
+                    "写槽不可用",
+                    "检查写槽声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+            }
+        }
+    }
+    if view.write_value(2, judge, sum_total).is_err() {
+        mech_error(
+            &mut *outcome,
+            "UNDECLARED_WRITE",
+            "joint.demand/writes",
+            "写槽不可用(判定台总量)",
+            "检查写槽声明",
+        );
+        return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `joint.face@1.0` —— 逐面多面接触求解(原型 joint_ext.c:383;133 行;成员对作用域)。
+/// 读槽:0 gap 1 preload_force 2 contact_state(装配链)3 face_ax_load_N
+///   4 face_lat_load_N 5..9 face_share_ax/lat/area/mu/sigma_pull/sigma_bear/role_code/interference
+///   (逐行对齐原型 JF_* 序;成员级读槽取**第一片** = 下标 t)
+/// 数学:压紧 = gap≤0 且 contact≥1;压紧力 = min(|preload|, σ_承压·面积);
+///   槽底面:拉脱容量 = σ_拉脱·面积、承压容量 = σ_承压·面积;侧面:均取承压;
+///   滑移容量 = μ_eff·压紧力(μ_eff = 运行期摩擦,0 则回落注入 μ);
+///   状态码:0 未接触 / 1 压紧 / 2 脱开 / 3 滑移。
+/// 手算核对(用例 joint-face-hold):面积 2e-4 m²、σ_pull=80 MPa ⇒ cap=16000 N;
+///   demand(ax·份额)=4000 N ≤ cap 且 slip 容量 8000 N ≥ 6000 N 且已压紧 ⇒ hold 成立。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_joint_face(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    const JF_GAP: usize = 0;
+    const JF_PRELOAD: usize = 1;
+    const JF_CONTACT: usize = 2;
+    const JF_AXLOAD: usize = 3;
+    const JF_LATLOAD: usize = 4;
+    const JF_SHARE_AX: usize = 5;
+    const JF_SHARE_LAT: usize = 6;
+    const JF_AREA: usize = 7;
+    const JF_MU: usize = 8;
+    const JF_SIG_PULL: usize = 9;
+    const JF_SIG_BEAR: usize = 10;
+    const JF_ROLE: usize = 11;
+    const JF_INTERF: usize = 12;
+    const JF_MU_RT: usize = 13;
+    let view = ExtView::new(&*ctx);
+    for t in 0..view.target_count() {
+        let mut v = [0.0f64; 14];
+        for (i, slot) in v.iter_mut().enumerate() {
+            match view.read_value(i, t) {
+                Ok(value) => *slot = value,
+                Err(_) => {
+                    mech_error(
+                        &mut *outcome,
+                        "UNDECLARED_READ",
+                        "joint.face/reads",
+                        "读槽不可用(装配链/面几何)",
+                        "检查读槽声明",
+                    );
+                    return ext::SIMSPACE_ERR_UNDECLARED_READ;
+                }
+            }
+        }
+        let (gap, preload, contact, ax, lat) =
+            (v[JF_GAP], v[JF_PRELOAD], v[JF_CONTACT], v[JF_AXLOAD], v[JF_LATLOAD]);
+        let (s_ax, s_lat, area, mu, sig_pull, sig_bear, role, mu_rt) =
+            (v[JF_SHARE_AX], v[JF_SHARE_LAT], v[JF_AREA], v[JF_MU], v[JF_SIG_PULL], v[JF_SIG_BEAR], v[JF_ROLE], v[JF_MU_RT]);
+        if ![gap, preload, contact, ax, lat, s_ax, s_lat, area, mu, sig_pull, sig_bear, role, mu_rt]
+            .iter()
+            .all(|x| x.is_finite())
+            || area < 0.0 || mu < 0.0 || s_ax < 0.0 || s_lat < 0.0
+        {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "joint.face/reads",
+                "输入不是有限数(或面积/摩擦/份额为负)",
+                "检查注入几何与材料",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        let pressed = gap <= 0.0 && contact >= 1.0;
+        let press_elastic = preload.abs();
+        let press_cap = sig_bear * area;
+        let mut press = press_elastic.min(press_cap);
+        let tension: f64;
+        let mut compression: f64;
+        let tangent: f64;
+        let mut cap_sep: f64;
+        let mut cap_bear: f64;
+        if role < 0.5 {
+            // 槽底(法向 = 装配轴):轴向拉拔 = 脱开风险;横向 = 摩擦滑移
+            let ax_f = ax * s_ax;
+            tension = if ax_f > 0.0 { ax_f } else { 0.0 };
+            compression = if ax_f < 0.0 { -ax_f } else { 0.0 };
+            tangent = lat.abs() * s_lat;
+            cap_sep = sig_pull * area;
+            cap_bear = sig_bear * area;
+        } else {
+            // 侧面(法向 = 榫宽方向):横向压紧(承压);轴向拉拔 = 摩擦滑移
+            compression = lat.abs() * s_lat;
+            tangent = if ax > 0.0 { ax * s_ax } else { 0.0 };
+            cap_sep = sig_bear * area;
+            cap_bear = sig_bear * area;
+            tension = 0.0;
+        }
+        // 没压上 ⇒ 该面不承载:抗拔容量 = 0
+        if !pressed {
+            cap_sep = 0.0;
+            cap_bear = 0.0;
+            press = 0.0;
+        }
+        let sep_margin = if tension > 0.0 { cap_sep - tension } else { cap_bear - compression };
+        let mu_eff = if mu_rt > 0.0 { mu_rt } else { mu };
+        let slip_cap = mu_eff * press;
+        let slip_margin = slip_cap - tangent;
+        let state = if !pressed {
+            0.0
+        } else if sep_margin < 0.0 {
+            2.0
+        } else if slip_margin < 0.0 {
+            3.0
+        } else {
+            1.0
+        };
+        let capacity = cap_sep;
+        let demand = tension;
+        let slip_demand = tangent;
+        if ![press, capacity, slip_cap, demand, slip_demand].iter().all(|x| x.is_finite()) {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "joint.face/outputs",
+                "算出来的量非有限数",
+                "检查输入量级",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        for (slot, value) in [
+            (0usize, press),
+            (1, capacity),
+            (2, slip_cap),
+            (3, demand),
+            (4, slip_demand),
+            (5, state),
+        ] {
+            if view.write_value(slot, t, value).is_err() {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_WRITE",
+                    "joint.face/writes",
+                    "写槽不可用",
+                    "检查写槽声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+            }
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `joint.face_hold@1.0` —— 逐面判定:未脱开且未滑移 ⇒ 成立
+/// (原型 joint_ext.c:384;36 行;成员对作用域;一次判一个面,汇总在调用方)。
+/// 读槽:0 face_demand_N 1 face_capacity_N 2 face_slip_demand_N
+///       3 face_slip_capacity_N 4 contact_state。
+/// 数学:成立 ⇔ demand ≤ cap 且 slip_dem ≤ slip_cap 且 contact ≥ 1;margin = min(两裕度)。
+/// 手算核对(用例 joint-face-hold):4000 ≤ 16000、6000 ≤ 8000、contact=1
+///   ⇒ 成立;margin = min(12000, 2000) = **2000 N**。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_joint_face_hold(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    if view.read_count() < 5 {
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    let demand = match view.read_value(0, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let cap = match view.read_value(1, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let slip_dem = match view.read_value(2, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let slip_cap = match view.read_value(3, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let contact = match view.read_value(4, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    if ![demand, cap, slip_dem, slip_cap, contact].iter().all(|x| x.is_finite()) {
+        mech_error(
+            &mut *outcome,
+            "NON_FINITE_VALUE",
+            "joint.face_hold/reads",
+            "非有限数",
+            "检查五个读槽",
+        );
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    let sep_margin = cap - demand;
+    let slip_margin = slip_cap - slip_dem;
+    let margin = sep_margin.min(slip_margin);
+    let ok = demand <= cap && slip_dem <= slip_cap && contact >= 1.0;
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if ok { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str("face_demand_N"),
+                "value" => Json::from_f64(demand),
+                "threshold" => Json::from_f64(cap),
+                "margin" => Json::from_f64(margin),
+                "slip_demand_N" => Json::from_f64(slip_dem),
+                "slip_capacity_N" => Json::from_f64(slip_cap),
+                "contact_state" => Json::from_f64(contact),
+                "sense" => Json::from_f64(-1.0),
             },
         },
     );

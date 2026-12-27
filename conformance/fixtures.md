@@ -1653,3 +1653,28 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 
 `joint.face_hold@1.0`(56 面,缺口 `struct.connection_failure`)**本轮没做**:
 接触几何面接口承载(含 `joint.face`/`joint.demand` 两个函数依赖链),工作量与风险显著高于两条判据 ⇒ 按取舍得先把①入库;缺口状态与原型指针在 `physics-gaps.json` 保持登记,下一轮候选。
+
+### §13.4 `mech.gravity@1.0` —— 重力(2026-12-27 B② 入库)
+
+- **原型**:mech_ext.c:702(36 行)· **物理式**:`weight_N = m[kg]·g`。
+- **★ 口径偏差(登记)**:C 原型读槽为**克**(内部 ×1e-3);主仓量纲注册表无单位 "g" ⇒ 主库槽契约改为 **kg**(数值等价:模型供 kg)。
+- **用例** `mech-gravity-publish`:0.5 kg × 9.81 ⇒ **weight_pub = 4.905 N(快照逐位)**;publish 通道同例验证(属性→成员变量→判据可读)。
+
+### §13.5 `mech.publish@1.0` —— 属性发布通道(2026-12-27 B② 入库)
+
+- **原型**:mech_ext.c:876(36 行)· 第 i 读槽 → 第 i 写槽(同名同序);被发布值必须有限;>64 槽 ⇒ BAD_RESULT。
+- **用例**:同 §13.4(weight_N → weight_pub → 判据读得到 ⇒ 通道闭合)。
+
+### §13.6 `contact.hertz@1.0` —— Hertz 点/线接触(2026-12-27 B② 入库)
+
+- **原型**:contact-family-ext/contact_ext.c:78(143 行;零常数,输入全为注入属性)。
+- **物理式**:E* = 1/[(1−ν₁²)/E₁+(1−ν₂²)/E₂];1/R* = 1/R₁+1/R₂;点接触 F=(4/3)E*√R*δ^1.5、k=2E*√(R*δ)、A=πa²、p=1.5F/A;线接触 F=(π/4)E*Lδ、k=(π/4)E*L、A=2bL、p=2F/(πbL);c=2ζ√(k·m_eff);口径系数乘在压强上。
+- **手算核对**(用例 `contact-hertz-point`,钢-钢 R*=0.01 m、δ=1e-4 m):
+  E* = 210e9/1.82 = 115.384615…GPa;F = (4/3)·115.384615e9·0.1·1e-6 = **15384.615 N**(快照 value=15384.615384615383,逐位 ✓);
+  k = 2·115.384615e9·1e-3 = **2.3076923e8 N/m**(用例区间判据 [2.3076e8, 2.3078e8] ⇒ 成立)。
+
+### §13.7–§13.9 `joint.demand` / `joint.face` / `joint.face_hold` —— 逐面承载链(2026-12-27 B② 入库;用例待补)
+
+- **原型**:joint_ext.c:382/383/384(demand 91 行 · face 133 行 · face_hold 36 行;逐行对齐移植)。
+- **物理式**:demand = 翼反力(−T/力臂)与曲柄当量切向力(T/r,按 θ 分解 Y/Z)按**载荷路径系数**分到各面,判定台格汇总;face = 压紧 = gap≤0 且 contact≥1,压紧力 = min(|preload|, σ_承压·面积),槽底面抗拔容量 = σ_拉脱·面积、侧面 = σ_承压·面积,滑移容量 = μ_eff·压紧力(μ_eff 取运行期摩擦,回落注入 μ),状态码 0/1/2/3;face_hold = demand ≤ cap 且 slip_dem ≤ slip_cap 且 contact ≥ 1,margin = min(两裕度)。
+- **★ 用例状态:阻塞待解(诚实登记)**:单 pair 最小用例**语义上驱动不了** demand→face 数值链(pair 级量每对各一格;判定台格的 ax/lat 恒 0),两 pair 结构需要**同一量名在多个 pair 上的多实例装载与函数读槽按目标取本 pair 实例** —— 实测:face pair 上的注入属性(−1)经 `read_value` 读回 **Ok(0.0)**(加载侧把首声明实例接给了读槽)⇒ loader 的多 pair 同名属性接线需要 loader 侧确认(属性 per-pair 实例语义 / A20 owner id 与 pair uid 绑定)。**移植代码已入库且语义对齐原型;用例一经 loader 侧确认即可补**(手算:demand=4000 N ≤ cap=16000 N、slip 1000≤3000、已压紧 ⇒ 成立 margin=2000 N)。

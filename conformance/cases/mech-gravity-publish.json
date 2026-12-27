@@ -1,0 +1,180 @@
+{
+ "id": "mech-gravity-publish",
+ "title": "B② 入库:`mech.gravity@1.0`(m·g=4.905 N 手算)+ `mech.publish@1.0`(属性→成员变量通道)",
+ "request": {
+  "space_id": "gravity-publish-demo",
+  "definition": {
+   "members": [
+    {
+     "id": "part",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "part"
+     ],
+     "attrs": {
+      "mass_kg": {
+       "dim": "kg",
+       "value": 0.5,
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "g": {
+       "dim": "m/s^2",
+       "value": 9.81,
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      }
+     },
+     "vars": {
+      "weight_N": {
+       "dim": "N",
+       "value": 0.0
+      },
+      "weight_pub": {
+       "dim": "N",
+       "value": 0.0
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "id": "gravity_01",
+     "impl": {
+      "id": "mech.gravity",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "member"
+     },
+     "reads": [
+      {
+       "name": "mass_kg",
+       "mode": "member"
+      },
+      {
+       "name": "g",
+       "mode": "member"
+      }
+     ],
+     "writes": [
+      {
+       "name": "weight_N",
+       "mode": "member"
+      }
+     ]
+    },
+    {
+     "id": "publish_01",
+     "impl": {
+      "id": "mech.publish",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "member"
+     },
+     "reads": [
+      {
+       "name": "weight_N",
+       "mode": "member"
+      }
+     ],
+     "writes": [
+      {
+       "name": "weight_pub",
+       "mode": "member"
+      }
+     ]
+    }
+   ],
+   "criteria": [
+    {
+     "id": "weight_ok",
+     "impl": {
+      "id": "mech.range_criterion",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "weight_pub",
+       "mode": "member"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last",
+     "params": {
+      "min": {
+       "value": 4.9049
+      },
+      "max": {
+       "value": 4.9051
+      }
+     }
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "static",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "静态"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 10
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261227,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "weight_ok",
+   "targets": [
+    "part"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal"
+ }
+}

@@ -1,0 +1,565 @@
+{
+ "id": "contact-hertz-point",
+ "title": "B② 入库:`contact.hertz@1.0` 点接触(过盈驱动;手算 F=15384.615 N · k=2.3076923e8 N/m)",
+ "request": {
+  "space_id": "hertz-point-demo",
+  "definition": {
+   "members": [
+    {
+     "id": "ball",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "ball"
+     ],
+     "vars": {}
+    },
+    {
+     "id": "plate",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "plate"
+     ],
+     "attrs": {
+      "contact_normal_load_N": {
+       "dim": "N",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_mode": {
+       "dim": "1",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_type": {
+       "dim": "1",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "radius_1_m": {
+       "dim": "m",
+       "value": 0.01,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "radius_2_m": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_length_m": {
+       "dim": "m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "E_1_Pa": {
+       "dim": "Pa",
+       "value": 210000000000.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "nu_1": {
+       "dim": "1",
+       "value": 0.3,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "E_2_Pa": {
+       "dim": "Pa",
+       "value": 210000000000.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "nu_2": {
+       "dim": "1",
+       "value": 0.3,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_effective_mass_kg": {
+       "dim": "kg",
+       "value": 1.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_dampratio": {
+       "dim": "1",
+       "value": 0.05,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_interference_m": {
+       "dim": "m",
+       "value": 0.0001,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_stress_factor": {
+       "dim": "1",
+       "value": 1.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "contact_state": {
+       "dim": "1",
+       "value": 1.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "gap": {
+       "dim": "m",
+       "value": -0.0001,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "preload_force": {
+       "dim": "N",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       },
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      }
+     },
+     "vars": {
+      "contact_stiffness_N_per_m": {
+       "dim": "N/m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       }
+      },
+      "contact_damping_Ns_per_m": {
+       "dim": "N*s/m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       }
+      },
+      "contact_normal_force_N": {
+       "dim": "N",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       }
+      },
+      "contact_patch_area_m2": {
+       "dim": "m^2",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       }
+      },
+      "contact_pressure_Pa": {
+       "dim": "Pa",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       }
+      },
+      "contact_engaged": {
+       "dim": "1",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "ball",
+         "plate"
+        ],
+        "id": "ball+plate"
+       }
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "id": "hertz_01",
+     "impl": {
+      "id": "contact.hertz",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "pair"
+     },
+     "reads": [
+      {
+       "name": "contact_normal_load_N",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_mode",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_type",
+       "mode": "pair"
+      },
+      {
+       "name": "radius_1_m",
+       "mode": "pair"
+      },
+      {
+       "name": "radius_2_m",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_length_m",
+       "mode": "pair"
+      },
+      {
+       "name": "E_1_Pa",
+       "mode": "pair"
+      },
+      {
+       "name": "nu_1",
+       "mode": "pair"
+      },
+      {
+       "name": "E_2_Pa",
+       "mode": "pair"
+      },
+      {
+       "name": "nu_2",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_effective_mass_kg",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_dampratio",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_interference_m",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_stress_factor",
+       "mode": "pair"
+      }
+     ],
+     "writes": [
+      {
+       "name": "contact_stiffness_N_per_m",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_damping_Ns_per_m",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_normal_force_N",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_patch_area_m2",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_pressure_Pa",
+       "mode": "pair"
+      },
+      {
+       "name": "contact_engaged",
+       "mode": "pair"
+      }
+     ]
+    }
+   ],
+   "criteria": [
+    {
+     "id": "hertz_force_ok",
+     "impl": {
+      "id": "mech.range_criterion",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "contact_normal_force_N",
+       "mode": "pair"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last",
+     "params": {
+      "min": {
+       "value": 15384.5
+      },
+      "max": {
+       "value": 15384.7
+      }
+     }
+    },
+    {
+     "id": "hertz_stiffness_ok",
+     "impl": {
+      "id": "mech.range_criterion",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "contact_stiffness_N_per_m",
+       "mode": "pair"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last",
+     "params": {
+      "min": {
+       "value": 230760000.0
+      },
+      "max": {
+       "value": 230780000.0
+      }
+     }
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "hertz",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "静态"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 10
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261227,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "hertz_force_ok",
+   "targets": [
+    "ball+plate"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal"
+ }
+}

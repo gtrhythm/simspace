@@ -1,0 +1,185 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "hertz_01",
+        "targets": [
+          "ball+plate"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "hertz_01",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "hertz_force_ok",
+        "target": "ball+plate",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "hertz_01",
+      "target": "ball+plate"
+    }
+  ],
+  "exit_code": 0,
+  "kernel_issued": "4408081643525600195c50470c5d5c490d42154703494057165041575314460b5d5c1d525f091442580942435150041e5901410c5c5c1550154310061e14054e",
+  "probes": {},
+  "provenance": {
+    "definition_id": "hertz-point-demo",
+    "extensions": [
+      {
+        "id": "contact.hertz",
+        "version": "1.0"
+      },
+      {
+        "id": "mech.range_criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "6e92e87704d0d9f6c7863e804aabe6ffcb91e4b01d06a769d684f2e9c280ddc0",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261227,
+    "space_id": "hertz-point-demo",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "ball+plate",
+        "quantity": "contact_normal_force_N",
+        "mode": "pair",
+        "value": 15384.615384615383,
+        "threshold": 15384.7,
+        "margin": 0.08461538461779128,
+        "margin_saturated": false,
+        "dimension": "N"
+      },
+      "dependency": {
+        "definition": "hertz_force_ok",
+        "parameters": {
+          "min": {
+            "value": 15384.5
+          },
+          "max": {
+            "value": 15384.7
+          }
+        },
+        "extension": {
+          "id": "mech.range_criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "contact_normal_force_N@pair": {
+            "mode": "pair",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 15384.615384615383
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [
+          "hertz_stiffness_ok"
+        ],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "hertz-point-demo",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 10
+    },
+    "budget_used": {
+      "extension_calls": 1,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.001127
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "hertz_force_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 1
+  },
+  "time": 0.1
+}
