@@ -76,6 +76,12 @@ run "粒度覆盖守卫 G1–G9"        python3 tools/validate/fidelity_guard.py
 # ★ R9 运行产物可复现：重跑代表场景 ⇒ 与已落盘的判据产物**逐字段一致**
 #   (门禁读的是落盘产物 ⇒ 产物过期就等于"证据失效";这条把"可复现"变成每次都要验的事实)
 run "运行产物可复现 R9"           python3 tools/validate/check_run_reproducible.py
+# ★ **证据信封有效性**(2026-12-28 新增):① 每份判据信封 status 必须 normal
+#   ② results.json 的判据行必须与仓内精简信封**同源**(不许手抄)
+#   ⇒ 起因:flap-plane 改造过程中 38 条信封全 invalid,而证据脚本**照样**把「判不了」
+#   写进 results.json ⇒ ⇒ **失败是静默的** ⇒ ⇒ 当时只有「所选变体判据 C5」偶然把它报红
+#   ⇒ ⇒ ⇒ 把「信封有效性」变成**显式的一条**(别指望运气)。
+run "证据信封有效性(有效+同源)"   python3 tools/validate/check_envelope_validity.py
 # ★ 帧交接面(F1–F5)：仿真的帧必须落成 L1 形状(列式帧体 + 全局索引 + 量字典随文件走)
 #   ⇒ 单帧体积降一个量级(实测 14.7 KB ⇒ 1,156 B)、可逆、可随机访问、sidecar 带关系表
 run "帧交接面 F1–F5"                bash -c 'python3 tools/validate/check_frame_store.py --envelope apps/laser-engraver/run/out/small.envelope.json'

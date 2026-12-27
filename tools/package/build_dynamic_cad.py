@@ -120,6 +120,42 @@ def envelope_has_snapshots(path):
     return bool(probes.get("snapshots"))
 
 
+def _record_policy(req, request_path):
+    """取这份请求的 `record_policy`(快照采样口径)⇒ 内联定义优先,否则按 `definition_ref` 读文件。
+
+    ★ 为什么要两种来源(2026-12-28 实测):请求有两种形态 ——
+      **装配请求**(顶层内联 `definition`·仓里 `run/out/*.request.json` 与交付包里的那份)
+      与 **薄覆盖请求**(`definition_ref` 指向 app 内的定义文件)
+      ⇒ ⇒ 两边都要能读到 `settings/record_policy` ⇒ ⇒ 抽帧的步数才对得上采样口径。
+    """
+    d = req.get("definition")
+    if isinstance(d, dict):
+        pol = ((d.get("settings") or {}).get("record_policy"))
+        if isinstance(pol, dict):
+            return pol
+    ref = req.get("definition_ref")
+    if ref:
+        # 请求在 `apps/<app>/…` ⇒ ref 相对 **app 目录** ⇒ 从路径里取出 app 名
+        parts = os.path.abspath(request_path).split(os.sep)
+        app = ""
+        for i, seg in enumerate(parts):
+            if seg == "apps" and i + 1 < len(parts):
+                app = parts[i + 1]
+                break
+        if app:
+            cand = os.path.join(ROOT, "apps", app, ref)
+            if os.path.exists(cand):
+                try:
+                    with open(cand, encoding="utf-8") as fh:
+                        dd = json.load(fh)
+                    pol = ((dd.get("settings") or {}).get("record_policy"))
+                    if isinstance(pol, dict):
+                        return pol
+                except Exception:
+                    pass
+    return {}
+
+
 def ensure_snapshot_envelope(envelope, request, work):
     """★ 位姿表要的是**逐帧快照** ⇒ 信封里没有 snapshots 探针就**用请求重跑一份**。
 
@@ -143,6 +179,21 @@ def ensure_snapshot_envelope(envelope, request, work):
     if "snapshots" not in probes:
         probes.append("snapshots")
     req["probes"] = probes
+    # ★★ **步数必须与 `record_policy` 的采样口径对齐**(2026-12-28 实测撞到 ⇒ flap-plane 的预览帧出不来):
+    #   内核的快照是**按 record_policy 采样**的 ⇒ `mode:"sampled"` + `sample_every:N`
+    #   ⇒ ⇒ **只在 `step % N == 0` 的那一步**产快照 ⇒ ⇒ 请求步数 < N ⇒ ⇒ **一条快照都没有**
+    #   (实测:flap-plane 的定义 `record_policy={mode:sampled, sample_every:32}`;预览跑 3 步 ⇒ 快照为空)
+    #   ⇒ ⇒ 四台的定义是 `mode:"full"`(每步都产)⇒ ⇒ **它们的步数不需要动** ⇒ ⇒ 行为不变。
+    #   ⇒ ⇒ 这里把**这份「抽帧专用」的重跑**的步数提到采样周期的整数倍。
+    #   ⇒ ⇒ ★ 只影响**抽帧副本**(判定用的是原信封 ⇒ 判定结论不受影响)。
+    _pol = _record_policy(req, request)
+    if _pol.get("mode") == "sampled":
+        _every = int(_pol.get("sample_every") or 0)
+        _steps = int(req.get("steps") or 0)
+        if _every > 0 and _steps < _every:
+            req["steps"] = _every
+            print("  · 快照重跑:步数 %d → %d(对齐 record_policy.sample_every=%d ⇒"
+                  "否则内核**不产快照**,抽不出位姿)" % (_steps, _every, _every))
     snap_req = os.path.join(work, "snapshot.request.json")
     snap_env = os.path.join(work, "snapshot.envelope.json")
     with open(snap_req, "w", encoding="utf-8") as f:
