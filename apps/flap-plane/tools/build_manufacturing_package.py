@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""build_manufacturing_package.py —— 生成 flap-plane 的制造包(package.json / readiness.json /
-process-cards/ / sheets/ / assumptions.json / gaps.md / material_gaps.md)。
+"""build_manufacturing_package.py —— 生成 flap-plane 的制造包(package.json / assumptions.json /
+gaps.md / process-cards/ / sheets/)。
+
+★ 写者口径(2026-12-27 实测收口):**readiness.json 与 material_gaps.md 的唯一写者 =
+  tools/package/order_readiness.py**(它每次运行按门禁七项重写 ⇒ 本生成器不写,避免双写者互相覆盖)。
 
 真源:design/{parts,parameters}.json + manufacturing/{bom,cut-list,dxf,geom-gate}(冻结副本,哈希在册)
 体例:照 apps/telehand/manufacturing/(simspace-manufacturing-package/1.0 · simspace-order-readiness/1.0 ·

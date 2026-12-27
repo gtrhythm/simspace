@@ -416,8 +416,11 @@ def main():
             if not same:
                 print("[DRIFT] %s" % p["id"])
             continue
+        # ★ 序列化与四台逐字同构:紧凑 + 键排序 + 无缩进 + 末尾换行(Lead 实测 telehand 反算)
+        text = json.dumps(mesh, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":")) + "\n"
         with open(out, "w", encoding="utf-8") as fh:
-            json.dump(mesh, fh, ensure_ascii=False, indent=1)
+            fh.write(text)
         rec = mesh["provenance"]["generation"]["reconciliation"]
         print("  OK %-16s vol=%10.3f mm³ bom_area×t 对账 Δ=%.4f%% %s tri=%d"
               % (p["id"], vol, rec["delta_percent"], "PASS" if ok else "OVER", len(mesh["triangles"])))
