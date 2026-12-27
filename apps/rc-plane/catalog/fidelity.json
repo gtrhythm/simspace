@@ -44,5 +44,22 @@
    "delivered": false,
    "reason": "DYNAMIC-CAD 全量 CAD 未交付(46/65 同族豁免逻辑;fin_v/htail/fuse 板件无独立成员 ⇒ 无几何通道,如实登记)"
   }
+ ],
+ "known_boundaries": [
+  {
+   "code": "DYNAMIC-CAD",
+   "level": "未交付",
+   "detail": "动态 CAD 交付包未交付(E3);fin_v/htail/fuse 板件无独立空间成员 ⇒ 无几何通道;复合件 fuse_01(6 张机身板)与外购件(motor/servo/shaft)如实无网格"
+  },
+  {
+   "code": "PHYSICAL-CLOSURE",
+   "level": "缺口",
+   "detail": "实物闭环 C1–C4 本门禁的实现覆盖集当前只有四台 ⇒ rc-plane 未被覆盖;即便覆盖,C2 也会红(制造包 14 件 ↔ 空间成员 12 个,数量不等)⇒ 真修法 = 补装配挂接关系"
+  },
+  {
+   "code": "ORDER-CAD",
+   "level": "未交付",
+   "detail": "总装 CAD 未产出(E3;源树 artifacts/step/rc-plane-assembly.step 为源树产物,未迁入)⇒ 本包无 CAD 档 ⇒ order.json = blocked,不假下单"
+  }
  ]
 }
