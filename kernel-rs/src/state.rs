@@ -430,8 +430,9 @@ impl StateStore {
 
     pub fn records(&self, space: &Space, only_changed: bool) -> Vec<Json> {
         let mut out: Vec<Json> = Vec::new();
-        let member_names = Self::record_catalogue(space, Mode::Member);
-        let pair_names = Self::record_catalogue(space, Mode::Pair);
+        let (member_names, pair_names) = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
+            (Self::record_catalogue(space, Mode::Member), Self::record_catalogue(space, Mode::Pair))
+        });
         let mut member_ids: Vec<&str> = space.members.iter().map(|m| m.id.as_str()).collect();
         member_ids.sort();
         for member_id in member_ids {
@@ -449,13 +450,16 @@ impl StateStore {
                 out.push(self.record(space, &owner, name, *qid as usize, value));
             }
         }
-        let mut pair_ids: Vec<(String, u32)> = space
-            .pair_order
-            .iter()
-            .enumerate()
-            .map(|(index, owner)| (space.owner_text(owner), index as u32))
-            .collect();
-        pair_ids.sort_by(|a, b| a.0.cmp(&b.0));
+        let pair_ids: Vec<(String, u32)> = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
+            let mut pair_ids: Vec<(String, u32)> = space
+                .pair_order
+                .iter()
+                .enumerate()
+                .map(|(index, owner)| (space.owner_text(owner), index as u32))
+                .collect();
+            pair_ids.sort_by(|a, b| a.0.cmp(&b.0));
+            pair_ids
+        });
         for (_, pair_index) in pair_ids {
             let owner = OwnerKey::pair(pair_index);
             for (name, qid) in &pair_names {
@@ -480,8 +484,9 @@ impl StateStore {
         let mut blocks: Vec<String> = Vec::new();
         let mut block = String::with_capacity(block_size * 160);
         let mut count = 0usize;
-        let member_names = Self::record_catalogue(space, Mode::Member);
-        let pair_names = Self::record_catalogue(space, Mode::Pair);
+        let (member_names, pair_names) = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
+            (Self::record_catalogue(space, Mode::Member), Self::record_catalogue(space, Mode::Pair))
+        });
         let mut owner_text = String::with_capacity(64);
         let mut member_ids: Vec<&str> = space.members.iter().map(|m| m.id.as_str()).collect();
         member_ids.sort();
@@ -518,13 +523,16 @@ impl StateStore {
                 }
             }
         }
-        let mut pair_ids: Vec<(String, u32)> = space
-            .pair_order
-            .iter()
-            .enumerate()
-            .map(|(index, owner)| (space.owner_text(owner), index as u32))
-            .collect();
-        pair_ids.sort_by(|a, b| a.0.cmp(&b.0));
+        let pair_ids: Vec<(String, u32)> = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
+            let mut pair_ids: Vec<(String, u32)> = space
+                .pair_order
+                .iter()
+                .enumerate()
+                .map(|(index, owner)| (space.owner_text(owner), index as u32))
+                .collect();
+            pair_ids.sort_by(|a, b| a.0.cmp(&b.0));
+            pair_ids
+        });
         for (_, pair_index) in pair_ids {
             let owner = OwnerKey::pair(pair_index);
             let (a, b) = space.pair_members[pair_index as usize];
