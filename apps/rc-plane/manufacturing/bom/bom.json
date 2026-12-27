@@ -1,0 +1,322 @@
+{
+ "schema": "rc-plane-bom-json/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物,勿手改;--check 重组装对账)",
+ "rows": [
+  {
+   "part_id": "prop_01",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "prop_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/prop_01.mesh.json",
+    "sha256": "sha256:605ea5de738e3577d8724e34effcf412c2fbc73cc1522d7d36cdca28b2e897a9",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fuse_bulkhead",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "fuse_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fuse_bulkhead.mesh.json",
+    "sha256": "sha256:8c7da509bbade5372e5150c4a1bfa64f37feb07668144303e4293fbe597a7572",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fuse_keel",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "fuse_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fuse_keel.mesh.json",
+    "sha256": "sha256:49aa55c22e79ff57b5e7f894b2a90354b49358fa0820c466867eb8e0d4c1bbb2",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fuse_spar",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "fuse_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fuse_spar.mesh.json",
+    "sha256": "sha256:64e7a8b5be2a58126cffd602807083c52d7e76a9f44aba31c2a21596d3abba3b",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fuse_side_l",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "fuse_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fuse_side_l.mesh.json",
+    "sha256": "sha256:7f177d99b3907c5a4753123388bf24b6e71a563e954b81d87c89ecc4b28cd600",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fuse_side_r",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "fuse_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fuse_side_r.mesh.json",
+    "sha256": "sha256:6517ae76d74a00ba8109a1c198ea6d6affaf97f3be5a07124dd12fa1ef629c77",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fuse_rail",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "fuse_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fuse_rail.mesh.json",
+    "sha256": "sha256:90e2958ec298e3a3ed99ca0cda9be47f4dac26d7c31cf7a8b8ccd14bc5346738",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "wing_l",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "wing_l_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/wing_l.mesh.json",
+    "sha256": "sha256:1e6611dabebc182fd87240d616e46ea1abc2ec281b5177e529554025d457b31d",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "wing_r",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "wing_r_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/wing_r.mesh.json",
+    "sha256": "sha256:3faa4581fe24463ba153bf5ee9f9d558aafc84da5c9a42b08271b2605de5365b",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "htail",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": null,
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/htail.mesh.json",
+    "sha256": "sha256:3bd49d1749d14bf7bd267a56f0a22f922d94a52366ddaad91815b7c53be4ab59",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "fin_v",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": null,
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/fin_v.mesh.json",
+    "sha256": "sha256:d9d83dc2e15dd1e1559bd32e8c0b470ef3918f732390b467bbcb4d9bc4379cfd",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "elev_l",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "elev_l_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/elev_l.mesh.json",
+    "sha256": "sha256:fca1a0548dd13129e1e79ba2df68e0501317488e8a23152313b8bc5923babc6a",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "elev_r",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "elev_r_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/elev_r.mesh.json",
+    "sha256": "sha256:4d35b5be7f2dcf784b8f714b501bed5b66ce62cfca75e64faeeecb26a6b42c58",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "rud_01",
+   "make_buy": "自制·激光切割",
+   "qty": 1,
+   "category": "板件(balsa)",
+   "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
+   "member_id": "rud_01",
+   "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
+   "source_geometry": {
+    "kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
+    "path": "apps/rc-plane/assets/meshes/rud_01.mesh.json",
+    "sha256": "sha256:af7d2988e053e26cb129ee92c2c5a9964af563da4083064615143d4f4aaf2f11",
+    "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"
+   }
+  },
+  {
+   "part_id": "motor",
+   "make_buy": "外购·标准件",
+   "qty": 1,
+   "category": "motor",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": "motor_01",
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  },
+  {
+   "part_id": "servo_elev",
+   "make_buy": "外购·标准件",
+   "qty": 1,
+   "category": "servo",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": "servo_l_01",
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  },
+  {
+   "part_id": "servo_rud",
+   "make_buy": "外购·标准件",
+   "qty": 1,
+   "category": "servo",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": "servo_r_01",
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  },
+  {
+   "part_id": "prop_shaft",
+   "make_buy": "外购·标准件",
+   "qty": 1,
+   "category": "shaft",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": "shaft_prop_01",
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  },
+  {
+   "part_id": "hinge_pin_d3_h7",
+   "make_buy": "外购·标准件",
+   "qty": 4,
+   "category": "fastener",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": null,
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  },
+  {
+   "part_id": "battery",
+   "make_buy": "外购·标准件",
+   "qty": 1,
+   "category": "battery",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": null,
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  },
+  {
+   "part_id": "receiver",
+   "make_buy": "外购·标准件",
+   "qty": 1,
+   "category": "receiver",
+   "material": "按厂商规格 · 未给 ⇒ 缺口",
+   "member_id": null,
+   "process_card": null,
+   "source_geometry": {
+    "kind": "purchased(整机/标准件)",
+    "path": null,
+    "sha256": null,
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+   }
+  }
+ ]
+}

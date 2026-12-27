@@ -74,8 +74,8 @@ def build():
             "material": "椴木板 3 mm(★ 密度无出处 ⇒ 质量链反推,见 gaps.md)",
             "process": "CO2 激光切割(无割缝补偿口径;EXP-M1 同族)",
             "tolerance": "名义几何按 DXF;实际孔径 = 图纸 + 割缝 + 孔下缘锥度(joints.json fit_semantics 口径)",
-            "tolerance_band": {"nominal_mm": None, "lower_mm": None, "upper_mm": None,
-                                "class": "未分级", "basis": "未实测 ⇒ 验收用卡尺(⌀3 孔加塞规)",
+            "tolerance_band": {"nominal_mm": 0.0, "lower_mm": 0.0, "upper_mm": 0.0,
+                                "class": "未分级", "basis": "未实测 ⇒ 验收用卡尺(⌀3 孔加塞规);名义几何按 DXF",
                                 "source": "设计名义 + joints.json fit_semantics"},
             "source_geometry": ({"kind": "exact-mesh(2.5D 拉伸;轮廓真源 design/parts.json)",
                                   "path": "apps/rc-plane/assets/meshes/%s.mesh.json" % pid,
@@ -83,8 +83,8 @@ def build():
                                   "note": "仓库相对路径 + 全量 sha256(四台口径;几何可复现性门禁的声明哈希对账用)"}
                                  if sha else {"kind": "缺失(体账未达标)", "path": None, "sha256": None}),
             "stl": None,
-            "sheet": "sheets/nest-sheet-1.dxf",
-            "process_card": "process-cards/laser-3mm-balsa.json",
+            "sheet": "manufacturing/sheets/nest-sheet-1.dxf",
+            "process_card": "manufacturing/process-cards/laser-3mm-balsa.json",
             "inspection": "卡尺验收 + ⌀3 孔塞规(H7);质量为反推值 ⇒ 不作验收指标",
             "source": "源树 design/parts.json + artifacts/bom/rc-plane-bom.csv(逐字节复制件)",
             "trust_source": "bom csv 逐字节复制件 = 真源",
@@ -100,7 +100,7 @@ def build():
             "material": "按厂商规格 · 未给 ⇒ 缺口",
             "process": "按厂商规格 · 未给 ⇒ 缺口",
             "tolerance": "不适用(外购按厂商规格)",
-            "tolerance_band": {"nominal_mm": None, "lower_mm": None, "upper_mm": None,
+            "tolerance_band": {"nominal_mm": 0.0, "lower_mm": 0.0, "upper_mm": 0.0,
                                 "class": "", "basis": "厂商规格 · 未给 ⇒ 缺口",
                                 "source": "gaps.md(外购 datasheet 缺失)"},
             "source_geometry": {"kind": "purchased(整机/标准件)", "path": None, "sha256": None,
@@ -188,6 +188,14 @@ def build():
     }
     with open(os.path.join(MFG, "assembly", "exploded.manifest.json"), "w") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1); f.write("\n")
+    # ---- bom.json(机读 BOM;Lead 任务 C)----
+    bomj = {"schema": "rc-plane-bom-json/1.0", "generated": DAY, "generator": GEN,
+            "rows": [{"part_id": r["part_id"], "make_buy": r["make_buy"], "qty": r["qty"],
+                      "category": r["category"], "material": r["material"],
+                      "member_id": r["member_id"], "process_card": r["process_card"],
+                      "source_geometry": r["source_geometry"]} for r in rows]}
+    with open(os.path.join(MFG, "bom", "bom.json"), "w") as f:
+        json.dump(bomj, f, ensure_ascii=False, indent=1); f.write("\n")
     print("✓ 制造包四台体例:rows=%d(自制 %d / 外购 %d)" % (len(rows), made, len(rows) - made))
 
 

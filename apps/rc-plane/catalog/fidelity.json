@@ -61,5 +61,307 @@
    "level": "未交付",
    "detail": "总装 CAD 未产出(E3;源树 artifacts/step/rc-plane-assembly.step 为源树产物,未迁入)⇒ 本包无 CAD 档 ⇒ order.json = blocked,不假下单"
   }
+ ],
+ "levels": {
+  "L0": "机构级:整体工作正常(全假定)",
+  "L1": "尺寸级:尺寸/包络/集中参数;接触与细节为假定",
+  "L2": "几何级:真几何面;接触仍为假定",
+  "L3": "接触级:接触/流场力学为结果",
+  "L4": "制造级:公差/配合/表面进入模型"
+ },
+ "model_level": "L1",
+ "model_level_reason": "rc-plane = 2.5D 椴木板 + 集中参数动力学(mech.dyn/aero 面族已入主库);真几何为 2.5D 拉伸网格(几何通道已接)但接触/公差细节未进模型 ⇒ L1",
+ "coverage": {
+  "thrust": "L1+",
+  "gravity_weight": "L1+",
+  "cg_trim": "L1+",
+  "surface_1dof": "L1+",
+  "servo_load": "L1+",
+  "hinge_play": "L4+",
+  "hertz_contact": "L3+",
+  "nest_cut": "L1+"
+ },
+ "criteria_requirements": {
+  "balance_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "gravity_weight",
+    "cg_trim"
+   ],
+   "scope_units": [
+    "judge_01"
+   ],
+   "reason": "ΣN vs 总重的集中参数比较,L1 可判"
+  },
+  "cg_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "cg_trim"
+   ],
+   "scope_units": [
+    "judge_01"
+   ],
+   "reason": "弦长比/弦内/推力线三条件为几何+质量分布,L1 可判"
+  },
+  "thrust_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "thrust"
+   ],
+   "scope_units": [
+    "prop_01"
+   ],
+   "reason": "巡航推力 = aero.prop 涌现输出,L1 可判"
+  },
+  "power_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "thrust"
+   ],
+   "scope_units": [
+    "motor_01"
+   ],
+   "reason": "电功率 V×I,L1 可判"
+  },
+  "mass_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "gravity_weight"
+   ],
+   "scope_units": [
+    "judge_01"
+   ],
+   "reason": "起飞总质量 153≤180 g,bom 反推链(密度)见 gaps"
+  },
+  "nest_area_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "nest_cut"
+   ],
+   "scope_units": [],
+   "reason": "拼版面积和,bom 口径"
+  },
+  "sheet_thickness_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "nest_cut"
+   ],
+   "scope_units": [],
+   "reason": "板厚一致性 3 mm"
+  },
+  "cut_envelope_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "nest_cut"
+   ],
+   "scope_units": [],
+   "reason": "切件包络 ≤ 幅面"
+  },
+  "prop_clearance_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "thrust"
+   ],
+   "scope_units": [
+    "prop_01"
+   ],
+   "reason": "桨尖回转直径 60 mm 包络"
+  },
+  "prop_twist_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "thrust"
+   ],
+   "scope_units": [
+    "prop_01"
+   ],
+   "reason": "桨距角口径(设计名义)"
+  },
+  "servo_margin_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "servo_load"
+   ],
+   "scope_units": [
+    "servo_l_01"
+   ],
+   "reason": "舵机负载链 = aero.surface/surface_peak 涌现输出,L1 可判;额定为外购 datasheet(缺口)"
+  },
+  "rudder_margin_ok": {
+   "requires_level": "L1",
+   "base_level": "L1",
+   "phenomena": [
+    "servo_load"
+   ],
+   "scope_units": [
+    "servo_r_01"
+   ],
+   "reason": "同上(方向舵)"
+  },
+  "hinge_play_ok": {
+   "requires_level": "L4",
+   "base_level": "L1",
+   "phenomena": [
+    "hinge_play"
+   ],
+   "scope_units": [],
+   "reason": "★ 铰链自由量 = 公差/割缝/锥度链 ⇒ **L4 制造级**;当前 L1 模型用 derived 0.230 常量代答 ⇒ 结论只覆盖模型给定参数(known_uncovered 同步)"
+  },
+  "servo_horn_play_ok": {
+   "requires_level": "L4",
+   "base_level": "L1",
+   "phenomena": [
+    "hinge_play"
+   ],
+   "scope_units": [],
+   "reason": "同 hinge_play(摇臂槽配合)"
+  }
+ },
+ "members": {
+  "judge_01": {
+   "level": "L1",
+   "projection": "整车集中参数(质量/惯量/重心承载)",
+   "assumes": [
+    "五刚体驱动链为集中参数",
+    "轮地摩擦 tanh 正则化"
+   ],
+   "coverage": [
+    "gravity_weight",
+    "cg_trim",
+    "thrust"
+   ]
+  },
+  "prop_01": {
+   "level": "L1",
+   "projection": "2.5D 板件网格(几何通道已接)",
+   "assumes": [
+    "桨叶刚性",
+    "推力沿轴"
+   ],
+   "coverage": [
+    "thrust"
+   ]
+  },
+  "wing_l_01": {
+   "level": "L1",
+   "projection": "2.5D 板件网格",
+   "assumes": [
+    "翼板刚性(挠曲未建模)"
+   ],
+   "coverage": [
+    "cg_trim"
+   ]
+  },
+  "wing_r_01": {
+   "level": "L1",
+   "projection": "2.5D 板件网格(镜像)",
+   "assumes": [
+    "同 wing_l"
+   ],
+   "coverage": [
+    "cg_trim"
+   ]
+  },
+  "elev_l_01": {
+   "level": "L1",
+   "projection": "2.5D 板件网格 + aero.surface 1 自由度偏转",
+   "assumes": [
+    "伺服=位置弹簧"
+   ],
+   "coverage": [
+    "surface_1dof",
+    "servo_load"
+   ]
+  },
+  "elev_r_01": {
+   "level": "L1",
+   "projection": "同 elev_l(镜像)",
+   "assumes": [
+    "同 elev_l"
+   ],
+   "coverage": [
+    "surface_1dof",
+    "servo_load"
+   ]
+  },
+  "rud_01": {
+   "level": "L1",
+   "projection": "2.5D 板件网格 + aero.rudder(同实现)",
+   "assumes": [
+    "伺服=位置弹簧"
+   ],
+   "coverage": [
+    "surface_1dof",
+    "servo_load"
+   ]
+  },
+  "fuse_01": {
+   "level": "L1",
+   "projection": "6 张机身板复合成员(几何通道未接,无单网格 ⇒ gaps)",
+   "assumes": [
+    "板间胶接为刚性"
+   ],
+   "coverage": [
+    "gravity_weight",
+    "cg_trim"
+   ]
+  },
+  "motor_01": {
+   "level": "L1",
+   "projection": "外购件(电气特性进 mech.dyn:V/k_t/R)",
+   "assumes": [
+    "厂商参数真源未给 ⇒ derived 推导口径"
+   ],
+   "coverage": [
+    "thrust"
+   ]
+  },
+  "servo_l_01": {
+   "level": "L1",
+   "projection": "外购件(额定力矩 ⇒ check_servo)",
+   "assumes": [
+    "datasheet 缺口 ⇒ 额定值引用 derived"
+   ],
+   "coverage": [
+    "servo_load"
+   ]
+  },
+  "servo_r_01": {
+   "level": "L1",
+   "projection": "同 servo_l",
+   "assumes": [
+    "同 servo_l"
+   ],
+   "coverage": [
+    "servo_load"
+   ]
+  },
+  "shaft_prop_01": {
+   "level": "L1",
+   "projection": "外购件(桨轴 ⌀3)",
+   "assumes": [
+    "刚性轴"
+   ],
+   "coverage": [
+    "thrust"
+   ]
+  }
+ },
+ "known_uncovered": [
+  "闭环飞控(扰动后姿态不发散):框架 T3 拒绝外部求解器 ⇒ 显式判不了(motion-expectations.uncovered 同步)",
+  "hinge_play/servo_horn_play 的**制造公差链**:L4 未建模(割缝/锥度/孔位公差叠加)⇒ 当前用 derived 0.230 常量代答 ⇒ geom-gate GG1 在制品侧核对",
+  "配平判据的质量链:bom 质量 = 面积×厚×密度,**密度无出处(反推)** ⇒ 验收卡尺实测回填后才闭环(gaps.md)",
+  "外购 7 行 datasheet 未给 ⇒ 舵机额定/电机规格为 derived 推导口径(真源待补)"
  ]
 }

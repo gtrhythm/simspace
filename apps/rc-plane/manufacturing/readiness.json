@@ -1,47 +1,181 @@
 {
- "schema": "rc-plane-manufacturing-readiness/1.0",
- "generated": "2026-12-28",
- "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
- "checks": [
+ "schema": "simspace-order-readiness/1.0",
+ "app": "rc-plane",
+ "rows": [
   {
-   "id": "R1-bom",
-   "ok": true,
-   "note": "bom/rc-plane-bom.csv = 源树逐字节复制(14 件,净面积/质量/孔数/装配位置)"
+   "part_id": "prop_01",
+   "member_id": "prop_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R2-dxf",
-   "ok": true,
-   "note": "源树 artifacts/dxf/ 15 个 DXF(14 件 + 拼版);E2 暂存引用,未逐字节复制(15×体积,待 E2 第二步迁入)"
+   "part_id": "fuse_bulkhead",
+   "member_id": "fuse_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R3-nest",
-   "ok": true,
-   "note": "拼版 1 张 180×180 利用率 72.5%(源树 derived 口径);nest-sheet DXF 已复制"
+   "part_id": "fuse_keel",
+   "member_id": "fuse_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R4-material",
-   "ok": false,
-   "note": "★ 缺口:椴木 3 mm 密度无出处(material_gaps.md);bom 质量列按面积×密度反推 ⇒ 密度真源待登记"
+   "part_id": "fuse_spar",
+   "member_id": "fuse_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R5-fasteners",
-   "ok": false,
-   "note": "★ 缺口:⌀3 H7 销钉/电机螺钉的采购规格(fasteners.json 骨架)与外购 datasheet"
+   "part_id": "fuse_side_l",
+   "member_id": "fuse_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R6-electronics",
-   "ok": false,
-   "note": "★ 缺口:电池/接收机源树未列细目(gaps.md)"
+   "part_id": "fuse_side_r",
+   "member_id": "fuse_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R7-mesh-fidelity",
-   "ok": false,
-   "note": "★ 缺口:网格体账 Δ 超差(12/14 件 >1%;build_meshes.py 扫描带分解尚有定向/差分问题)⇒ 几何通道声明未接入空间(等对账达标)"
+   "part_id": "fuse_rail",
+   "member_id": "fuse_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
   },
   {
-   "id": "R8-order",
-   "ok": false,
-   "note": "order.json 骨架;下单动作等 R4–R7 全绿"
+   "part_id": "wing_l",
+   "member_id": "wing_l_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "wing_r",
+   "member_id": "wing_r_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "htail",
+   "member_id": null,
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "fin_v",
+   "member_id": null,
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "elev_l",
+   "member_id": "elev_l_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "elev_r",
+   "member_id": "elev_r_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "rud_01",
+   "member_id": "rud_01",
+   "make_buy": "自制·激光切割",
+   "ready": true,
+   "gaps": []
+  },
+  {
+   "part_id": "motor",
+   "member_id": "motor_01",
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
+  },
+  {
+   "part_id": "servo_elev",
+   "member_id": "servo_l_01",
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
+  },
+  {
+   "part_id": "servo_rud",
+   "member_id": "servo_r_01",
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
+  },
+  {
+   "part_id": "prop_shaft",
+   "member_id": "shaft_prop_01",
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
+  },
+  {
+   "part_id": "hinge_pin_d3_h7",
+   "member_id": null,
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
+  },
+  {
+   "part_id": "battery",
+   "member_id": null,
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
+  },
+  {
+   "part_id": "receiver",
+   "member_id": null,
+   "make_buy": "外购·标准件",
+   "ready": false,
+   "gaps": [
+    "外购件缺订购链接/型号",
+    "材料未声明",
+    "出处未声明"
+   ]
   }
  ]
 }

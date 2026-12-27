@@ -1,4 +1,16 @@
-# rc-plane 材料缺口(E2 · 2026-12-28 · 如实登记,不许编)
+# rc-plane · 补料清单（订单就绪度未过的件）
 
-- **椴木板 3 mm 密度**:无出处。bom 的质量列(合计 42.29 g 木重)按「净面积 × 厚 × 密度」反推 ⇒ 密度数值待设计侧给出(不许拿 0.68 g/cm³ 之类常用值当事实)。
-- **表面工艺**:激光切割切缘(无割缝补偿口径)之外的处理(打磨/覆膜)源树未列 ⇒ 待登记。
+> 由 `tools/package/order_readiness.py` 自动生成：**缺什么就填什么**。
+> 填完重跑该工具即可看到就绪率变化。
+
+| part_id | 自制/外购 | 类别 | 成员 | 缺项 | 现材料 | 现工艺 | 现出处 |
+|---|---|---|---|---|---|---|---|
+| motor | 外购·标准件 | motor | motor_01 | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+| servo_elev | 外购·标准件 | servo | servo_l_01 | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+| servo_rud | 外购·标准件 | servo | servo_r_01 | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+| prop_shaft | 外购·标准件 | shaft | shaft_prop_01 | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+| hinge_pin_d3_h7 | 外购·标准件 | fastener | - | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+| battery | 外购·标准件 | battery | - | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+| receiver | 外购·标准件 | receiver | - | 外购件缺订购链接/型号; 材料未声明; 出处未声明 | 按厂商规格 · 未给 ⇒ 缺口 | 按厂商规格 · 未给 ⇒ 缺口 | design/derived.json(引用;datasheet 未给) |
+
+**共 7 件待补**

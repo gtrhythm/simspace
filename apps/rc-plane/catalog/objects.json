@@ -2,55 +2,151 @@
  "schema": "rc-plane-objects/1.0",
  "generated": "2026-12-28",
  "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
- "note": "E1 无网格 ⇒ 几何 null(如实;见 fidelity)",
+ "note": "E2:6 个 1:1 板件成员带真几何(2.5D);复合件 fuse_01/外购件/判定台如实 geometry=null(见 fidelity)",
  "objects": [
   {
-   "id": "motor_01",
-   "geometry": null
+   "object_id": "prop_01",
+   "member_id": "prop_01",
+   "part_ref": "prop_01",
+   "geometry": "assets/meshes/prop_01.mesh.json",
+   "geometry_sha256": "sha256:605ea5de738e3577d8724e34effcf412c2fbc73cc1522d7d36cdca28b2e897a9",
+   "size_m": [
+    0.01,
+    0.06,
+    0.003
+   ],
+   "world_position_m": [
+    -0.0125,
+    0.0,
+    -0.0065
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchor": "base",
+   "note": "真几何包围盒(2.5D 拉伸;轮廓真源 design/parts.json)"
   },
   {
-   "id": "shaft_prop_01",
-   "geometry": null
+   "object_id": "wing_l_01",
+   "member_id": "wing_l_01",
+   "part_ref": "wing_l",
+   "geometry": "assets/meshes/wing_l.mesh.json",
+   "geometry_sha256": "sha256:1e6611dabebc182fd87240d616e46ea1abc2ec281b5177e529554025d457b31d",
+   "size_m": [
+    0.041692564,
+    0.077846282,
+    0.003
+   ],
+   "world_position_m": [
+    0.0470007,
+    -0.0530017,
+    -0.011
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchor": "base",
+   "note": "真几何包围盒(2.5D 拉伸;轮廓真源 design/parts.json)"
   },
   {
-   "id": "prop_01",
-   "geometry": null
+   "object_id": "wing_r_01",
+   "member_id": "wing_r_01",
+   "part_ref": "wing_r",
+   "geometry": "assets/meshes/wing_r.mesh.json",
+   "geometry_sha256": "sha256:3faa4581fe24463ba153bf5ee9f9d558aafc84da5c9a42b08271b2605de5365b",
+   "size_m": [
+    0.041692564,
+    0.077846282,
+    0.003
+   ],
+   "world_position_m": [
+    0.0470007,
+    0.0530017,
+    -0.011
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchor": "base",
+   "note": "真几何包围盒(2.5D 拉伸;轮廓真源 design/parts.json)"
   },
   {
-   "id": "fuse_01",
-   "geometry": null
+   "object_id": "elev_l_01",
+   "member_id": "elev_l_01",
+   "part_ref": "elev_l",
+   "geometry": "assets/meshes/elev_l.mesh.json",
+   "geometry_sha256": "sha256:fca1a0548dd13129e1e79ba2df68e0501317488e8a23152313b8bc5923babc6a",
+   "size_m": [
+    0.035923141,
+    0.017846282,
+    0.003
+   ],
+   "world_position_m": [
+    0.1561213,
+    -0.003,
+    0.0234927
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchor": "base",
+   "note": "真几何包围盒(2.5D 拉伸;轮廓真源 design/parts.json)"
   },
   {
-   "id": "wing_l_01",
-   "geometry": null
+   "object_id": "elev_r_01",
+   "member_id": "elev_r_01",
+   "part_ref": "elev_r",
+   "geometry": "assets/meshes/elev_r.mesh.json",
+   "geometry_sha256": "sha256:4d35b5be7f2dcf784b8f714b501bed5b66ce62cfca75e64faeeecb26a6b42c58",
+   "size_m": [
+    0.035923141,
+    0.017846282,
+    0.003
+   ],
+   "world_position_m": [
+    0.1561213,
+    0.003,
+    0.0234927
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchor": "base",
+   "note": "真几何包围盒(2.5D 拉伸;轮廓真源 design/parts.json)"
   },
   {
-   "id": "wing_r_01",
-   "geometry": null
-  },
-  {
-   "id": "elev_l_01",
-   "geometry": null
-  },
-  {
-   "id": "elev_r_01",
-   "geometry": null
-  },
-  {
-   "id": "rud_01",
-   "geometry": null
-  },
-  {
-   "id": "servo_l_01",
-   "geometry": null
-  },
-  {
-   "id": "servo_r_01",
-   "geometry": null
-  },
-  {
-   "id": "judge_01",
-   "geometry": null
+   "object_id": "rud_01",
+   "member_id": "rud_01",
+   "part_ref": "rud_01",
+   "geometry": "assets/meshes/rud_01.mesh.json",
+   "geometry_sha256": "sha256:af7d2988e053e26cb129ee92c2c5a9964af563da4083064615143d4f4aaf2f11",
+   "size_m": [
+    0.017923141,
+    0.047846282,
+    0.003
+   ],
+   "world_position_m": [
+    0.1530356,
+    0.0,
+    0.016
+   ],
+   "offset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anchor": "base",
+   "note": "真几何包围盒(2.5D 拉伸;轮廓真源 design/parts.json)"
   }
  ]
 }

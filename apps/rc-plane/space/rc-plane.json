@@ -1,0 +1,129 @@
+{
+ "schema": "rc-plane-space/1.0",
+ "app": "rc-plane",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "source": "models-ext/rc-plane-balance.request.json#definition(源树真源;非软链:定义内联无单文件,理由已登记)",
+ "members": [
+  {
+   "id": "motor_01",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "shaft_prop_01",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "prop_01",
+   "pose": {
+    "position": [
+     -0.0125,
+     0.0,
+     -0.008
+    ]
+   }
+  },
+  {
+   "id": "fuse_01",
+   "pose": {
+    "position": [
+     0.07387950640856945,
+     0.0,
+     -0.004225211494513637
+    ]
+   }
+  },
+  {
+   "id": "wing_l_01",
+   "pose": {
+    "position": [
+     0.047000700000000006,
+     -0.0530017,
+     -0.012500000000000002
+    ]
+   }
+  },
+  {
+   "id": "wing_r_01",
+   "pose": {
+    "position": [
+     0.047000700000000006,
+     0.0530017,
+     -0.012500000000000002
+    ]
+   }
+  },
+  {
+   "id": "elev_l_01",
+   "pose": {
+    "position": [
+     0.1561213,
+     -0.003,
+     0.0219927
+    ]
+   }
+  },
+  {
+   "id": "elev_r_01",
+   "pose": {
+    "position": [
+     0.1561213,
+     0.003,
+     0.0219927
+    ]
+   }
+  },
+  {
+   "id": "rud_01",
+   "pose": {
+    "position": [
+     0.1530356,
+     0.0,
+     0.0145
+    ]
+   }
+  },
+  {
+   "id": "servo_l_01",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "servo_r_01",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "id": "judge_01",
+   "pose": {
+    "position": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ ]
+}
