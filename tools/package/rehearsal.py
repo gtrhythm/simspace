@@ -442,7 +442,7 @@ def write_report(before, after, steps_before, steps_after, logs, delta):
             L.append("")
     L.append("## ⑥ 实测结论")
     L.append("")
-    L.append("**① 三个决策对『逐件就绪度』完全无影响**（四台前后一致）：就绪度问的是"
+    L.append("**① 三个决策对『逐件就绪度』完全无影响**（各台前后一致）：就绪度问的是"
              "「这一件能不能造」,选型/签字/采购数据**不进入**这条判据 ⇒ "
              "「就绪度满」与「能下单」是两件事,别把前者当后者的信号。")
     L.append("")
@@ -460,7 +460,7 @@ def write_report(before, after, steps_before, steps_after, logs, delta):
     L.append("**⑤ laser 的 16 个变体全是参数改动、没有基线条目** ⇒ 「所选变体」这一格"
              "对它**无从填写** ⇒ 需要先给变体表补一条基线(default)条目。")
     L.append("")
-    L.append("**⑥ 「装配步骤工具/扭矩已确认」不在紧固件签字的覆盖范围内**(四台仍 0/N):"
+    L.append("**⑥ 「装配步骤工具/扭矩已确认」不在紧固件签字的覆盖范围内**(各台仍 0/N):"
              "紧固件绑定了 ≠ 装配步骤有工具与扭矩 ⇒ 还要人确认一步。")
     L.append("")
     L.append("**⑦ 检验量具在目录里买不到**(0/4 · 0/3 · 0/1)⇒ 量具必须**外购并单独登记**,"

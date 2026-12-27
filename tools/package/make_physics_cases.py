@@ -120,7 +120,7 @@ CASES = [
               [], ["beam_power", "feed_rate", "absorbance", "thickness"],
               ["engrave_res", "kerf", "mark_depth"], "L1", "T1",
               ["le.laser_cut", "law.material_energy"], "covered",
-              "★ 已覆盖:能量→刻深/线宽/分辨率 ⇒ 四台里最成熟的一条"),
+              "★ 已覆盖:能量→刻深/线宽/分辨率 ⇒ 各台里最成熟的一条"),
             P("motion_accuracy", "定位精度(进给跟随)",
               ["pos_act"], ["backlash_err", "lost_err", "cal_corr"],
               ["err_abs"], "L1", "T2", ["le.axis_closed_loop"], "covered",

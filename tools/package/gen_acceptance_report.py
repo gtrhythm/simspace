@@ -114,6 +114,24 @@ def app_facts(app):
     return f
 
 
+
+def unrecorded_variants(root, apps):
+    """还没记录所选变体的 app 列表(★ 从产物读,不写死台数)
+    ⇒ 生成器不许写死「四台都还没记」—— 清单加了 app,这句话就假了。
+    """
+    out = []
+    for a in apps:
+        p = os.path.join(root, "apps", a, "catalog", "selected_variant.json")
+        sel = ""
+        try:
+            with open(p, encoding="utf-8") as fh:
+                sel = (json.load(fh) or {}).get("selected") or ""
+        except Exception:
+            sel = ""
+        if not sel:
+            out.append(a)
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
@@ -133,7 +151,7 @@ def main():
     bad_apps = [a for a in APPS if facts[a].get("judge_bad")]
     L.append("## 1 · 一句话结论")
     L.append("")
-    L.append("**逐件就绪 %d/%d**；四台各有可机检的制造包与下单包（逐件哈希核验一致）。" % (tot_ready, tot_rows))
+    L.append("**逐件就绪 %d/%d**；各台各有可机检的制造包与下单包（逐件哈希核验一致）。" % (tot_ready, tot_rows))
     if bad_apps:
         L.append("")
         L.append("**%d 台设备的\"造的那台\"还有判据不成立**（见 §3）⇒ 这几台**在设计改掉之前不可下单**："
@@ -142,7 +160,7 @@ def main():
             L.append("- **%s**：%s" % (NAME.get(a, a), "、".join(facts[a]["judge_bad"])))
     else:
         L.append("")
-        L.append("**四台的判据都成立** ⇒ 只差人的数据与实测。")
+        L.append("**各台的判据都成立** ⇒ 只差人的数据与实测。")
     L.append("")
     # 2 逐台事实
     L.append("## 2 · 逐台事实（全部读自产物）")
@@ -194,7 +212,9 @@ def main():
     if bad_apps:
         L.append("| **用户** | %s 的判据缺口：见 §3 的可算修法 | %d 台 |" % ("、".join(NAME.get(a, a) for a in bad_apps), len(bad_apps)))
     L.append("| **用户** | 激光雕刻机传动（基线 `screw` 可过；`belt` 漂移超预算） | 1 项 |")
-    L.append("| **用户/工程** | 记录四台的所选变体 | 4 项 |")
+    _uv = unrecorded_variants(ROOT, APPS)
+    L.append("| **用户/工程** | 记录所选变体（%d 台已记 · %d 台还没记:%s） | %d 项 |"
+             % (len(APPS) - len(_uv), len(_uv), "、".join(NAME.get(a, a) for a in _uv) or "无", len(_uv)))
     L.append("| **工程** | 紧固件签字（类级开关，覆盖 %d 条连接） | %d 个开关 |"
              % (sum(facts[a]["fb_total"] for a in APPS), sum(1 for a in APPS for _ in [0]) or 9))
     L.append("| **工程** | 装配步骤工具/扭矩确认（紧固件签字后自动推出 ⇒ 每台 1 个开关） | 4 个开关 |")

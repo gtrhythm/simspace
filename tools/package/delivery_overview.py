@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""四台设备**总览**（一页看完：各到哪一步 · 还差什么 · 谁来做）。
+"""各台设备**总览**(页数 = 清单里的 app 数 ⇒ 不写死台数)(一页看完：各到哪一步 · 还差什么 · 谁要做)。
 
 > 数据全部来自产物（就绪度/绑定/采购/几何档/闭环/粒度）⇒ 不手工叙述 ⇒ 不会与实物漂移。
 
@@ -118,13 +118,31 @@ def judge_state(app, sel):
                                           ",".join(sys_bad or own_bad))
 
 
+
+def unrecorded_variants(root, apps):
+    """还没记录所选变体的 app 列表(★ 从产物读,不写死台数)
+    ⇒ 生成器不许写死「四台都还没记」—— 清单加了 app,这句话就假了。
+    """
+    out = []
+    for a in apps:
+        p = os.path.join(root, "apps", a, "catalog", "selected_variant.json")
+        sel = ""
+        try:
+            with open(p, encoding="utf-8") as fh:
+                sel = (json.load(fh) or {}).get("selected") or ""
+        except Exception:
+            sel = ""
+        if not sel:
+            out.append(a)
+    return out
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out")
     args = ap.parse_args()
     out = args.out or os.path.join(ROOT, "docs", "design", "delivery", "overview.md")
     L = []
-    L.append("# 四台设备 · 可产出实物总览")
+    L.append("# %d 台设备 · 可产出实物总览" % len(APPS))
     L.append("")
     L.append("> 一页看完：**到哪一步 · 还差什么 · 谁来做**。数据来自产物（就绪度/装配绑定/采购/几何档/粒度）⇒ 不会与实物漂移。")
     L.append("")
@@ -198,9 +216,9 @@ def main():
         _fd = os.path.join(ROOT, "apps", app, "catalog", "fills")
         if os.path.isdir(_fd):
             _fills += len([f for f in os.listdir(_fd) if f.endswith(".json")])
-    L.append("| 按类补录模板 | 四台合计 **%d 份**模板(填 defaults ⇒ `batch_fill.py --apply` 整类生效) | "
-             "`apps/<app>/catalog/fills/*.json` |" % _fills)
-    L.append("| 诚实边界登记 | 四台的 `manufacturing/gaps.md` **逐台重算**（G1–G7 数字来自产物）+ 保留人工条目 | "
+    L.append("| 按类补录模板 | 全部 %d 台合计 **%d 份**模板(填 defaults ⇒ `batch_fill.py --apply` 整类生效) | "
+             "`apps/<app>/catalog/fills/*.json` |" % (len(APPS), _fills))
+    L.append("| 诚实边界登记 | 各台的 `manufacturing/gaps.md` **逐台重算**（G1–G7 数字来自产物）+ 保留人工条目 | "
              "`tools/package/gen_gaps.py` |")
     _po = []
     for app in APPS:
@@ -251,7 +269,11 @@ def main():
     L.append("| **工程** | 紧固件选型（目录无候选 ⇒ 按规格建议采购） | %d 条 | 同上（`procurement_spec` 给规格与检索提示） |" % t_buy)
     L.append("| **工程/采购** | 检验量具采购登记（目录里买不到 ⇒ 必须外购登记） | 4 类 | 采购清单 §② |")
     L.append("| **工程** | 装配步骤**工具/扭矩**确认 —— ★ **它依赖紧固件签字**：工具跟着该连接的紧固件走 ⇒ 签完紧固件，`tools/package/derive_step_tools.py` 自动推出 ⇒ **每台只需 1 个 `confirm_all` 开关**（不是逐步签 %d 步） | 4 个开关 | `manufacturing/assembly/step_tool_confirmations.json`（`confirm_all: true`） |" % t_steps)
-    L.append("| **用户/工程** | **记录所选变体**（四台都还没记） | 4 项 | `catalog/selected_variant.json`（工具 `tools/package/select_variant.py set --app <app> --variant <id> --decided-by \"<谁>\"`）· 机检 `tools/validate/check_selected_variant.py`：**造的那台判据不过 ⇒ 门禁红** |")
+    _uv = unrecorded_variants(ROOT, APPS)
+    L.append("| **用户/工程** | **记录所选变体**（%d 台已记 · %d 台还没记:%s） | %d 项 | `catalog/selected_variant.json`"
+             % (len(APPS) - len(_uv), len(_uv), "、".join(NAME.get(a, a) for a in _uv) or "无", len(_uv))
+             + "（工具 `tools/package/select_variant.py set --app <app> --variant <id> --decided-by \"<谁>\"`）"
+             "· 机检 `tools/validate/check_selected_variant.py`：**造的那台判据不过 ⇒ 门禁红** |")
     # ★ 变体归属的**人工确认量**(共享件只确认一次 + 各变体专属)⇒ 从产物读
     _own_rows = 0
     _own_naive = 0

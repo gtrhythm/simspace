@@ -82,7 +82,7 @@ def main():
         L.append("")
         total_classes += len(fills)
         total_items += n_items
-    L.insert(4, "> 合计 **%d 个类 / %d 件**（四台）" % (total_classes, total_items))
+    L.insert(4, "> 合计 **%d 个类 / %d 件**（全部 %d 台）" % (total_classes, total_items, len(APPS)))
     L.append("## 已填好的类（不用管）")
     L.append("")
     done = 0

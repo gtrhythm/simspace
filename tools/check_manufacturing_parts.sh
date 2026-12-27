@@ -44,7 +44,15 @@ for app in "${APPS[@]}"; do
   M="$ROOT/apps/$app/manufacturing"
   PKG="$M/package.json"
   [[ -s "$PKG" ]] || { fail "缺 $PKG"; continue; }
-  RES=$(python3 - "$PKG" "$ROOT/apps/$app" "$ROOT/artifacts/$app/bom.json" <<'PY'
+  # ★ **BOM 位置有两个**(2026-12-28 补):四台在 `artifacts/<app>/bom.json`(F_bom 投影产出);
+  #   rc-plane 的 BOM 在 app 内(`apps/<app>/manufacturing/bom/bom.json`,源树迁移件)⇒ ⇒ 两个位置都认,
+  #   先找到的算 ⇒ ⇒ 工具里**不写死 app 名** ⇒ ⇒ 新 app 用哪种体例都能进这道门禁。
+  BOM=""
+  for _cand in "$ROOT/artifacts/$app/bom.json" "$M/bom/bom.json"; do
+    [[ -s "$_cand" ]] && { BOM="$_cand"; break; }
+  done
+  [[ -n "$BOM" ]] || { fail "缺 BOM(试过 artifacts/$app/bom.json 与 manufacturing/bom/bom.json)"; continue; }
+  RES=$(python3 - "$PKG" "$ROOT/apps/$app" "$BOM" <<'PY'
 import json,os,sys
 pkg=json.load(open(sys.argv[1])); app=sys.argv[2]; bom=json.load(open(sys.argv[3]))
 rows=pkg["rows"]
@@ -67,7 +75,10 @@ for r in rows:
         if not pa.get("orientation") or not pa.get("support"):
             errs.append("%s 打印方向/支撑为空"%r["part_id"])
 # C5 三方集合一致
-bom_ids={x["part_id"] for x in bom["rows"]["rows"]}
+# ★ BOM 的行有两种体例:四台 `{"rows": {"rows": [...]}}` · rc-plane `{"rows": [...]}` ⇒ 两个都认
+_br=bom.get("rows")
+_bom_rows=_br.get("rows") if isinstance(_br,dict) else _br
+bom_ids={x["part_id"] for x in (_bom_rows or [])}
 pkg_ids={x["part_id"] for x in rows}
 if bom_ids!=pkg_ids: errs.append("BOM∩包 集合不一致:缺%s 多%s"%(sorted(bom_ids-pkg_ids)[:4],sorted(pkg_ids-bom_ids)[:4]))
 geom=set()

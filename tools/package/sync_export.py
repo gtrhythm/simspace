@@ -628,7 +628,7 @@ def main():
              "（同空间 / 同视觉映射表 / 同确定性种子 ⇒ 可对齐，但**不是同一份信封**）⇒ **不能拿它判断 CAD 对不对**。",
              "2. **`animation.glb` 也不是从 STEP 转出来的** ⇒ 它由 `pose_glb.py` 从**同一套网格 + 位姿表**独立生成"
              "⇒ 几何与位姿同源，但**渲染路径不同**（GLB 带 PBR 与细节；STEP 只有几何 + 颜色）。",
-             "3. **四台里只有 laser-engraver 的几何在动** ⇒ lab-thermal 的「动」是**状态量**（热/流/力，逐帧在 `manifest.json` 的 state 表里）；"
+             "3. **只有 laser-engraver 的几何在动** ⇒ lab-thermal 的「动」是**状态量**（热/流/力，逐帧在 `manifest.json` 的 state 表里）；"
              "telehand 基线工况 20 步内 418 个量全不变；coffee 是**外部闭式算式**（无逐帧演化）"
              "⇒ 每个包的 `manifest.json` 里 `motion.expected` + `motion.why` 都逐字写明了原因。",
              "", "## 怎么核验", "",

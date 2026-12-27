@@ -140,7 +140,7 @@ def figure_profiles(profiles, out_png):
             ax.set_xticklabels(labels, fontsize=8)
         ax.grid(axis="y", alpha=0.25)
 
-    fig.suptitle("发射档产物现状(telehand 逐档 + 四台覆盖缺口)· 实测数据 · 2026-12-18",
+    fig.suptitle("发射档产物现状(telehand 逐档 + 各台覆盖缺口)· 实测数据 · 2026-12-18",
                  fontsize=13, y=1.02)
     fig.tight_layout(rect=[0, 0, 1, 0.88])
     fig.savefig(out_png, dpi=110)
