@@ -47,10 +47,18 @@ pub const PH_CONTACT_INVOKE: u8 = 8;   // L3:挂载扩展 invoke(含模型读槽
 #[cfg(feature = "profiling")]
 pub const PH_CONTACT_RESULT: u8 = 9;
 #[cfg(feature = "profiling")]
-pub const PH_SNAPSHOT_CATALOGUE: u8 = 10; // 快照:目录构建与排序(record_catalogue ×2 + pair_ids sort)   // L3:结果 JSON 构建 + 写值收集
+pub const PH_SNAPSHOT_CATALOGUE: u8 = 10; // 快照:目录构建与排序(record_catalogue ×2 + pair_ids sort)
+#[cfg(feature = "profiling")]
+pub const PH_GLOBAL_SLOT_PREP: u8 = 11;
+#[cfg(feature = "profiling")]
+pub const PH_FREEZE: u8 = 12;       // 作用域冻结整体(含谓词求值与目标集比较)
+#[cfg(feature = "profiling")]
+pub const PH_PREDICATE: u8 = 13;    // 谓词求值(逐候选;含每次读的 to_json)
+#[cfg(feature = "profiling")]
+pub const PH_CONTACT_RUNTIME: u8 = 14; // record_contacts 整体(runtime 侧接触路径总账) // ★ 全局:每步槽位准备/gather(refresh + build_prepared;对账 no_l3 的 47.7%)   // L3:结果 JSON 构建 + 写值收集
 
 #[cfg(feature = "profiling")]
-pub const PHASE_NAMES: [&str; 11] = [
+pub const PHASE_NAMES: [&str; 15] = [
     "接触候选",
     "接触求解(Hertz+VM)",
     "接触事件",
@@ -62,10 +70,18 @@ pub const PHASE_NAMES: [&str; 11] = [
     "L3:扩展invoke",
     "L3:结果JSON",
     "快照:目录构建/排序",
+    "★全局槽位准备/gather(refresh+build_prepared)",
+    "作用域冻结(整体)",
+    "谓词求值(逐候选)",
+    "record_contacts(runtime 接触路径总账)",
 ];
 
 #[cfg(feature = "profiling")]
-static NS: [std::sync::atomic::AtomicU64; 11] = [
+static NS: [std::sync::atomic::AtomicU64; 15] = [
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
@@ -82,14 +98,27 @@ static NS: [std::sync::atomic::AtomicU64; 11] = [
 #[cfg(feature = "profiling")]
 pub fn record(phase: u8, d: std::time::Duration) {
     use std::sync::atomic::Ordering::Relaxed;
+    static SEEN: [std::sync::atomic::AtomicBool; 15] = [
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
+        std::sync::atomic::AtomicBool::new(false),
+    ];
+    if !SEEN[phase as usize].swap(true, std::sync::atomic::Ordering::Relaxed) {
+        eprintln!("[profiling-debug] phase={phase} 首次 record");
+    }
     NS[phase as usize].fetch_add(d.as_nanos() as u64, Relaxed);
 }
 
 /// 取六相累计纳秒并**清零**(perf_probe 每个 repeat 之间调用 ⇒ 各轮不串账)。
 #[cfg(feature = "profiling")]
-pub fn take_report() -> [u64; 11] {
+pub fn take_report() -> [u64; 15] {
     use std::sync::atomic::Ordering::Relaxed;
-    let mut out = [0u64; 11];
+    let mut out = [0u64; 15];
     for (i, cell) in NS.iter().enumerate() {
         out[i] = cell.swap(0, Relaxed);
     }
@@ -97,8 +126,8 @@ pub fn take_report() -> [u64; 11] {
 }
 
 #[cfg(not(feature = "profiling"))]
-pub fn take_report() -> [u64; 11] {
-    [0; 11]
+pub fn take_report() -> [u64; 15] {
+    [0; 14]
 }
 
 /// 计时宏:**默认构建 = 只执行 body**(宏体退化为 body 本身 ⇒ 连 Instant::now 都没有);
