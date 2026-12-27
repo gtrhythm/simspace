@@ -1,20 +1,22 @@
 {
-  "apps": ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver", "flap-plane"],
+  "apps": ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver", "flap-plane", "rc-plane"],
   "names": {
     "telehand": "遥操作手",
     "coffee-switch-actuator": "咖啡机开关执行器",
     "lab-thermal": "热学实验台",
     "laser-engraver": "激光雕刻机",
-    "flap-plane": "扑翼轮式小车"
+    "flap-plane": "扑翼轮式小车",
+    "rc-plane": "遥控飞机"
   },
   "manufacturing_generator": {
     "telehand": ["python3", "tools/gen_manufacturing_package.py", "telehand"],
     "coffee-switch-actuator": ["python3", "tools/gen_manufacturing_package.py", "coffee-switch-actuator"],
     "lab-thermal": ["python3", "tools/gen_manufacturing_package.py", "lab-thermal"],
-    "laser-engraver": ["python3", "tools/gen_manufacturing_package.py", "laser-engraver"]
+    "laser-engraver": ["python3", "tools/gen_manufacturing_package.py", "laser-engraver"],
+    "rc-plane": ["python3", "apps/rc-plane/tools/build_manufacturing.py"]
   },
   "names_note": "★ 设备名(短名)也从清单里读 ⇒ 六个工具(sync_export / delivery_overview / gen_acceptance_report / gen_fill_checklist / gen_gaps / build_purchase_order)不再各自硬编码一张 NAME 表 ⇒ 新 app 入列时只改这一处。**delivery_sheet.py 例外**:它要的是带括注的长名(「遥操作手（穿戴式主从手）」)⇒ 那是**文案选择**不是**清单数据**⇒ 仍留在该工具里。",
-  "manufacturing_generator_note": "★ 每台 app 的**制造包生成器命令**(配置数据)⇒ 派生刷新可以按清单跑,而不是写死四台。★ **flap-plane 故意不在这张表里**:它的制造包是**源树冻结副本**(BOM/DXF/工艺卡来自源树,仓内再生成会把人工写的 gaps.md 冲掉)⇒ ⇒ 它**不参加**派生刷新,但**参加**下单包重建(下单包是纯派生产物)。⇒ 清单里**没有**这一项 ⇒ 派生刷新就跳过它 ⇒ 不是漏项。",
+  "manufacturing_generator_note": "★ 每台 app 的**制造包生成器命令**(配置数据)⇒ 派生刷新可以按清单跑,而不是写死四台。★ **flap-plane 故意不在这张表里**:它的制造包是**源树冻结副本**(BOM/DXF/工艺卡来自源树,仓内再生成会把人工写的 gaps.md 冲掉)⇒ ⇒ 它**不参加**派生刷新,但**参加**下单包重建(下单包是纯派生产物)。⇒ 清单里**没有**这一项 ⇒ 派生刷新就跳过它 ⇒ 不是漏项。★ **rc-plane 在这张表里**(2026-12-28):它的制造包由 `apps/rc-plane/tools/build_manufacturing.py` 生成(E3 转成四台体例:package.json rows[] 21 行 = 自制 14 + 外购 7 · source_geometry 用仓库相对路径 + 全量 sha256)⇒ ⇒ **它的 order 是 blocked**(材料密度无出处 / 外购 datasheet 缺失 / 电子件细目缺 ⇒ **不假下单**)⇒ ⇒ 生成器只产出「下单前的准备件」,下单动作由 order.json 的 status=blocked 封锁。",
   "order_package": {
     "default": {
       "cad": [
@@ -30,8 +32,13 @@
       ],
       "required_cad": ["assembly.step"],
       "cad_note": "解析档 v2 / 第二模型 **未产出** ⇒ 该 app 只有**一份**真几何总装 ⇒ 登记在 apps/flap-plane/catalog/fidelity.json 的 known_boundaries(ADR-0076 显式豁免口径)⇒ **不许**假装有两档。"
+    },
+    "rc-plane": {
+      "cad": [],
+      "required_cad": [],
+      "cad_note": "总装 CAD **未产出**(E3 之后)⇒ 本包**无 CAD 档** ⇒ 已登记 ORDER-CAD(apps/rc-plane/catalog/fidelity.json · ADR-0076 显式豁免)⇒ **不判红、也不算通过**;源树 artifacts/step/rc-plane-assembly.step 是**源树产物**,未迁入本仓。"
     }
   },
   "order_package_note": "★ 下单包要带哪些 CAD、每档 CAD **从哪儿来**、在 README 里**怎么描述**,按 app 声明(配置数据)⇒ 工具里**不写死 app 名**。`default` 段是四台的通用声明(逐字节不变);某 app 有特殊档位就自己写一段覆盖。★ `required_cad` = O6 门禁要求**必须在包里**的文件(缺 ⇒ 红);声明了但没产出的档位要在 README 与 gaps 里如实写出来。",
-  "note": "制造级门禁的 app 清单(配置数据,不是系统概念):把「哪几台进制造级门禁」从各门禁脚本里的硬编码清单改成这一份数据 ⇒ 达标的新 app 一键入列(改这一行即可)。对账口径:清单里写了但磁盘上没有的 app ⇒ 门禁报红(缺 app 不许静默跳过);磁盘上有 app(space/catalog/run/manufacturing 任一目录)但清单没列 ⇒ 门禁点名(不判红,防新 app 被静默漏掉)。加载方 = tools/app_registry.py 的 load_app_list(逐门禁调用);本轮接线范围见 goal-ledger-3.md §3bq。★ 2026-12-27:第五台 app「flap-plane」(扑翼轮式小车)入列 ⇒ ⇒ 清单化门禁组 9 道自动带上它 ⇒ 四台的逐 app 输出**逐字节不变**(只有「合计」与全局标题因多了一台而变)。★ 该 app 的空间真源 = apps/flap-plane/models/definition-c.json(用 space/flap-plane.json 软链接指过去 ⇒ 单一 inode)。★ 该 app 的未交付项按 ADR-0076 在**它自己的** catalog/fidelity.json 里显式登记(门禁打「未交付」而不是「✓」)。★ 2026-12-27(本轮):清单再加两段配置数据 —— `names`(设备短名,给六个报告/清单工具共用)与 `manufacturing_generator`(每台的制造包生成器命令,给 check_all.sh 的派生刷新按清单跑)。"
+  "note": "制造级门禁的 app 清单(配置数据,不是系统概念):把「哪几台进制造级门禁」从各门禁脚本里的硬编码清单改成这一份数据 ⇒ 达标的新 app 一键入列(改这一行即可)。对账口径:清单里写了但磁盘上没有的 app ⇒ 门禁报红(缺 app 不许静默跳过);磁盘上有 app(space/catalog/run/manufacturing 任一目录)但清单没列 ⇒ 门禁点名(不判红,防新 app 被静默漏掉)。加载方 = tools/app_registry.py 的 load_app_list(逐门禁调用);本轮接线范围见 goal-ledger-3.md §3bq。★ 2026-12-27:第五台 app「flap-plane」(扑翼轮式小车)入列 ⇒ ⇒ 清单化门禁组 9 道自动带上它 ⇒ 四台的逐 app 输出**逐字节不变**(只有「合计」与全局标题因多了一台而变)。★ 该 app 的空间真源 = apps/flap-plane/models/definition-c.json(用 space/flap-plane.json 软链接指过去 ⇒ 单一 inode)。★ 该 app 的未交付项按 ADR-0076 在**它自己的** catalog/fidelity.json 里显式登记(门禁打「未交付」而不是「✓」)。★ 2026-12-27(本轮):清单再加两段配置数据 —— `names`(设备短名,给六个报告/清单工具共用)与 `manufacturing_generator`(每台的制造包生成器命令,给 check_all.sh 的派生刷新按清单跑)。★ 2026-12-28:**第六台 app「rc-plane」(遥控飞机)入列**(E1+E2+E3:9 个 aero.* 入主库 · 15 场景零外部 .so · 真几何 2.5D 体账 14/14 ≤0.32% · geom-gate PASS · 制造包转四台体例)⇒ ⇒ 它的**未交付项**按 ADR-0076 在**它自己的** catalog/fidelity.json 里登记(DYNAMIC-CAD / PHYSICAL-CLOSURE / ORDER-CAD 三条)⇒ ⇒ 门禁打「未交付」而不是「✓」。"
 }

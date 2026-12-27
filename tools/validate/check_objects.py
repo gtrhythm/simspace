@@ -46,11 +46,6 @@ if _notice:
 # ★ 逐 app 的空间真源文件名(app 目录下的 space/<名>)。
 #   flap-plane 的空间真源 = apps/flap-plane/models/definition-c.json ⇒ 用**软链接**
 #   apps/flap-plane/space/flap-plane.json 指向它(同一 inode ⇒ 不产生第二份真源)。
-SPACE_FILE = {"telehand": "telehand.json", "coffee-switch-actuator": "cs-actuator.json",
-              "lab-thermal": "lab-thermal.json", "laser-engraver": "le-engraver.json",
-              "flap-plane": "flap-plane.json"}
-
-
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as fh:
@@ -88,11 +83,34 @@ def mesh_shape_ok(d):
     return errs
 
 
+def space_file(app):
+    """空间定义文件 = **按约定找**(2026-12-28 清单化)⇒ 工具里不写死 app 名。
+
+    约定:`apps/<app>/space/<app>.json` 优先;没有就取 `space/` 目录里唯一的 `*.json`
+    (四台与 flap-plane 都是「一个空间文件 + 若干变体」;flap-plane 的 space/flap-plane.json
+    是指向 models/definition-c.json 的软链 ⇒ 单一 inode)。
+    ⇒ ⇒ **找不到** ⇒ 返回 None(调用方按「该 app 还没有空间定义」显式跳过,不判红)。
+    """
+    d = os.path.join(ROOT, "apps", app, "space")
+    if not os.path.isdir(d):
+        return None
+    cand = os.path.join(d, "%s.json" % app)
+    if os.path.exists(cand):
+        return cand
+    js = sorted(f for f in os.listdir(d) if f.endswith(".json"))
+    if len(js) == 1:
+        return os.path.join(d, js[0])
+    return None
+
+
 def check_app(app):
     base = os.path.join(ROOT, "apps", app)
     objs_p = os.path.join(base, "catalog", "objects.json")
     vm_p = os.path.join(base, "catalog", "visual-map.json")
-    sp_p = os.path.join(base, "space", SPACE_FILE[app])
+    sp_p = space_file(app)
+    if sp_p is None:
+        # ★ 没有空间定义 ⇒ 这台 app 还没到「对象层对账」这一步 ⇒ **显式跳过**(不判红)
+        return {"app": app, "skip": "没有 space/<app>.json(该 app 尚未声明空间定义 ⇒ 跳过对象层对账)"}
     for p in (objs_p, vm_p, sp_p):
         if not os.path.exists(p):
             return {"app": app, "missing": p}
@@ -173,6 +191,9 @@ def main():
         if r.get("missing"):
             print("  [FAIL] %s 缺 %s" % (app, r["missing"]))
             all_red += 1
+            continue
+        if r.get("skip"):
+            print("  %-24s — %s" % (app, r["skip"]))
             continue
         total += r["objects"]
         n = len(r["red"])

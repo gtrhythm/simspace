@@ -1748,3 +1748,37 @@
 | 5 | **本轮进闸的四件事** | ① 性能第四轮 Opt A(快照常量串缓存 · telehand 快照成本 −19%)② 第六台 app rc-plane 的 E1(9 个 aero.* 入主库 + 骨架)与 E2(真几何 2.5D + geom-gate + 制造骨架)③ 两处门禁修复(实物闭环的「恒 0 / 静默漏检」+ 几何可复现性门禁清单化)④ 小车几何通道(26 成员 asset-mesh) |
 | 6 | **未进闸/未落地(如实)** | rc-plane **未入制造级门禁**(制造包体例未统一 ⇒ 接进去会假红)· 小车**动态 CAD 未交付**(挂接树无根 + 逐成员运动量未声明)· 小车 11 件外购钢种 + 电池/接收机细目 + 椴木密度出处(**要人补**) |
 
+### §3cn · 2026-12-28:★★ **第六台 app(rc-plane)接进清单 + 两处「静默漏检」修复**(清单化 · **不新增系统概念**)
+
+#### 1 · 本轮改了什么(全部在 `tools/`,Lead 独占写域)
+
+| # | 改动 | 出处 / 实测 |
+|---|---|---|
+| 1 | `tools/apps.json` 加 rc-plane:`apps` 加名 · `names` 加 `"rc-plane": "遥控飞机"` · `manufacturing_generator` 加 `["python3","apps/rc-plane/tools/build_manufacturing.py"]` · `order_package` 加 rc-plane 段(`cad: []` / `required_cad: []` + `cad_note` 说明**总装 CAD 未产出** ⇒ 走 ADR-0076 的 `ORDER-CAD` 登记)⇒ ⇒ **清单是配置数据,不是新系统概念** ⇒ ⇒ 工具里**不写死 app 名** | `tools/apps.json` diff(外科式文本编辑 ⇒ 四台段**逐字节不变**) |
+| 2 | BOM 取源加**第二个位置**:app 自带 `manufacturing/bom/*.csv` ⇒ ⇒ 四台走上一条分支 ⇒ **逐字节不变**;rc-plane 的 BOM 在 app 内 ⇒ 没有它包里就少一份 BOM ⇒ 那是「漏收」不是「不交付」 | `tools/package/build_order_package.py:113-124` · 实测 rc-plane 包 **13 文件 · 14/14 哈希一致** |
+| 3 | `fidelity_guard`:**「有 fidelity.json」≠「声明了粒度」** ⇒ 无 `levels`/`model_level` ⇒ 视为**尚未声明** ⇒ **显式跳过 + 点名**(不判红);**声明了却不合法**(levels 乱序 / model_level 不在 levels 里)⇒ **照旧判红** | `tools/validate/fidelity_guard.py:117-130` |
+| 4 | `check_objects`:**删掉硬编码 `SPACE_FILE` 表** ⇒ 改约定查找(`space/<app>.json` 优先 → 否则 `space/` 里唯一的 `*.json`)⇒ ⇒ 都���有 ⇒ 返回 None ⇒ 调用方**显式 skip 不判红** ⇒ ⇒ rc-plane 不再 `KeyError: 'rc-plane'` | `tools/validate/check_objects.py`(`space_file(app)` + `check_app` 的 skip 分支) |
+
+#### 2 · 门禁实测(rc-plane 视角)
+
+| 门禁 | 结果 |
+|---|---|
+| `check_order_package` | **六台全绿**(rc-plane **13 文件**) |
+| `check_geometry_determinism` | **六台全绿**(rc-plane **14 meshes**) |
+| `fidelity_guard` | **全绿**(rc-plane = 未声明粒度 ⇒ 点名跳过) |
+| `check_dynamic_cad_delivery` | **exit 0**(rc-plane 打印「未交付·已登记」;**输出行不许显示 ✓**) |
+| `check_request_schema` | **全绿**(rc-plane **15 请求**) |
+| `order_readiness` | **exit 0**(rc-plane **0/21** ⇒ ★ **未深查** ⇒ 已回执 p3-dxf 查成因:是「真缺口」还是「登记缺失」) |
+
+#### 3 · ★ 新纪律(本轮撞出来的)
+
+**「这台 app 有没有这一层」与「这一层声明得对不对」是两个不同的问题。**
+⇒ ⇒ 工具必须能区分 **「尚未声明」**(跳过 **且点名**,让缺口可见)与 **「声明了但非法」**(判红)⇒ ⇒ 否则两种坏处同时发生:**新 app 一入列就假红**(被误当成缺陷)**,而真缺陷被「跳过」二字掩盖**(变成静默漏检)。
+⇒ ⇒ 落法统一成:**缺声明 ⇒ 打印一句「未声明/未交付 ⇒ 跳过」并继续;声明了但内容不合法 ⇒ 判红**。
+
+#### 4 · ★ 在飞 / 未落账(如实登记)
+
+| 项 | 状态 |
+|---|---|
+| flap-plane `catalog/objects.json` 与现算不一致 | `python3 apps/flap-plane/tools/build_objects_flap.py --check` → `[FAIL] objects.json 与现算不一致`;现象 = 成员位姿 **0 个变**但 **attrs 变了 57 个成员** ⇒ 根因在 g4-libs 工作树 ⇒ **已回执重生成** ⇒ **本条不落账,待回执后另写 §3co** |
+| 刚结束的那次总闸后台 run | 打印 `PASS=69 FAIL=0`(= r94,已在 §3cm 落账)⇒ ★ **但它与 g4-libs 的在飞改动并发** ⇒ ⇒ 该数字**不是干净快照** ⇒ ⇒ **两队收工后必须重跑 r95** ⇒ ⇒ r95 期间**不改仓库** |

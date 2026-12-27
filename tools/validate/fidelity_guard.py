@@ -117,6 +117,17 @@ def main():
         if not decl:
             print("  [%s] - 无 catalog/fidelity.json(该 app 尚未声明粒度 => 显式跳过)" % app)
             continue
+        # ★ **有文件 ≠ 声明了粒度**(2026-12-28 · 第六台 app 接线时撞到):
+        #   粒度声明是一套**独立体例**(levels/model_level/coverage/criteria_requirements/…);
+        #   有些 app 的 fidelity.json 装的是**别的内容**(如保真度登记册 + ADR-0076 豁免登记)
+        #   ⇒ ⇒ 那台 app **尚未声明粒度** ⇒ ⇒ 与「没有 fidelity.json」同义 ⇒ **显式跳过**,不判红。
+        #   ⇒ ★ 但「声明了却不合法」(levels 乱序 / model_level 不在 levels 里 / coverage 为空)⇒ **照旧判红**
+        #     ⇒ ⇒ 区别只在**「有没有声明」**,不在「文件在不在」⇒ ⇒ 漏声明**会被点名**,不会被静默吞掉。
+        if not decl.get("model_level") and not decl.get("levels"):
+            print("  [%s] - catalog/fidelity.json **未声明粒度**(无 levels/model_level 段 ⇒ 该文件装的是别的东西)"
+                  "⇒ 尚未声明粒度 => 显式跳过(不判红)⇒ ★ 真要纳入粒度守卫 ⇒ 需按体例补 levels/model_level/coverage"
+                  % app)
+            continue
         errs = []
         levels = decl.get("levels") or {}
         order = order_of(decl)

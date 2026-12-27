@@ -113,6 +113,15 @@ def build(app: str, out_root: str):
     add(f"artifacts/{app}/bom.json", "bom.json", "BOM(制造信息 + 几何关联)")
     if os.path.exists(os.path.join(art, "bom.csv")):
         add(f"artifacts/{app}/bom.csv", "bom.csv", "BOM(CSV)")
+    # ★ **BOM 的第二个位置**(2026-12-28 · 第六台 app 入列时补):app 自带的 `manufacturing/bom/*.csv`
+    #   (与「装配三件」同体例:两个位置都认 ⇒ 先找到的算)⇒ ⇒ 四台**逐字节不变**(它们走上一条分支)
+    #   ⇒ ⇒ rc-plane 的 BOM 在 app 内(源树迁移件)⇒ ⇒ 没有它 ⇒ 包里就少一份 BOM ⇒ ⇒ 那不是「不交付」而是「漏收」。
+    _bom_dir = os.path.join(app_dir, "manufacturing", "bom")
+    if os.path.isdir(_bom_dir):
+        for f in sorted(os.listdir(_bom_dir)):
+            if f.endswith(".csv"):
+                add(f"apps/{app}/manufacturing/bom/{f}", f"bom.csv" if f.endswith("bom.csv") else f"bom/{f}",
+                    "BOM(CSV · app 自带)")
     cards = os.path.join(app_dir, "manufacturing", "process-cards")
     if os.path.isdir(cards):
         for f in sorted(os.listdir(cards)):
