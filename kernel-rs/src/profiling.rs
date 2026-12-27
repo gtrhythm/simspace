@@ -127,7 +127,7 @@ pub fn take_report() -> [u64; 15] {
 
 #[cfg(not(feature = "profiling"))]
 pub fn take_report() -> [u64; 15] {
-    [0; 14]
+    [0; 15]
 }
 
 /// 计时宏:**默认构建 = 只执行 body**(宏体退化为 body 本身 ⇒ 连 Instant::now 都没有);
