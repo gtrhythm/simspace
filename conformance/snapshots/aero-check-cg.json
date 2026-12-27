@@ -1,0 +1,177 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "trim_ok",
+        "target": "fuselage",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 0,
+  "kernel_issued": "4b5c0b44415500001f08044356560e1a0a4544445d1c45004d504a5d5b17475b5e581d54580947105c0f4647045504145b03465d0155485e4544405449130716",
+  "probes": {},
+  "provenance": {
+    "definition_id": "check-cg-demo",
+    "extensions": [
+      {
+        "id": "aero.check_cg",
+        "version": "1.0"
+      }
+    ],
+    "hash": "113577919e9b2c94eff082303fcbff65cb2eceebef114b858b404adab3f10d85",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261227,
+    "space_id": "check-cg-demo",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "fuselage",
+        "quantity": "cg_frac",
+        "mode": "member",
+        "value": 0.35,
+        "threshold": 0.25,
+        "margin": 0.09999999999999998,
+        "margin_saturated": false,
+        "dimension": "1"
+      },
+      "dependency": {
+        "definition": "trim_ok",
+        "parameters": {},
+        "extension": {
+          "id": "aero.check_cg",
+          "version": "1.0"
+        },
+        "window": {
+          "cg_above_thrust_mm@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 12.0
+              }
+            ],
+            "count": 1
+          },
+          "cg_frac@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.35
+              }
+            ],
+            "count": 1
+          },
+          "cg_in_chord@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 1.0
+              }
+            ],
+            "count": 1
+          },
+          "cg_min_frac@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.25
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "check-cg-demo",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 10
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.000503
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "trim_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.1
+}

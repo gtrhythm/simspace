@@ -1623,3 +1623,33 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 > [`../kernel-rs/src/bin/gen_cases.rs`](../kernel-rs/src/bin/gen_cases.rs) ⇒ **登记为偏差**,
 > 待 Lead 决定是否把它们并进生成器。
 
+
+## §13 判据类入库(2026-12-27 · 第三轮 B 项;兄弟树原型提升进主仓)
+
+> ★ **判据类 vs 函数类分体例**:本节两条都是**判据**(判某个量/组条件合不合格:
+> 读集 + 阈值口径 + 聚合),不是 `aero.prop` 那种函数。C ABI 零改动。
+
+### §13.1 `mech.check_balance@1.0` —— 静力平衡判据
+
+- **原型**:`/simspace-root/projects/simspace-apps/flap-plane/ext/mech_ext.c:821`(逐行对齐移植)。
+- **物理式**:`rel = |ΣN − W| / W;成立 ⇔ rel ≤ tol`;裕度 = tol − rel。
+- **读集**:`[Σ法向力(N), 总重(N), 容差(1)]` —— 都是成员变量(外部算好/publish 后判)。
+- **手算核对**(用例 `mech-check-balance`):ΣN=980 N、W=1000 N、tol=0.05
+  ⇒ rel = 20/1000 = **0.02** ≤ 0.05 ⇒ **成立**,margin = 0.05 − 0.02 = **0.03**;
+  witness 附 sum_normal_N=980、total_weight_N=1000。
+- **缺口**:对应 `physics-gaps.json` 的 `flight.stability`(「配平点存在」一半)。
+
+### §13.2 `aero.check_cg@1.0` —— 配平判据
+
+- **原型**:`/simspace-root/projects/simspace-apps/rc-plane/ext/aero_ext.c:375`(逐行对齐移植)。
+- **物理式**:成立 ⇔ `frac ≥ min_frac` **且** `in_chord ≥ 0.5` **且** `above > 0`;
+  见证裕度取**最紧**一项(在弦外 ⇒ −1;低于推力线 ⇒ −|above|)。
+- **读集**:`[重心弦长比(1), 最小弦长比(1), 在弦内(1), 高于推力线(mm)]`。
+- **手算核对**(用例 `aero-check-cg`):frac=0.35、min=0.25、in_chord=1、above=12 mm
+  ⇒ **成立**,margin = 0.35 − 0.25 = **0.10**,cg_above_thrust_mm=12。
+- **缺口**:同上(`flight.stability`)。
+
+### §13.3 未入库登记(诚实)
+
+`joint.face_hold@1.0`(56 面,缺口 `struct.connection_failure`)**本轮没做**:
+接触几何面接口承载(含 `joint.face`/`joint.demand` 两个函数依赖链),工作量与风险显著高于两条判据 ⇒ 按取舍得先把①入库;缺口状态与原型指针在 `physics-gaps.json` 保持登记,下一轮候选。

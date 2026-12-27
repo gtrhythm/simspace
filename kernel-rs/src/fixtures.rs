@@ -2254,6 +2254,13 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "mech.ratio_criterion", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:助力增益(增益 ≥ 阈值)",
             scope: "declaration", reads: None, writes: None, spec: "§11.12" },
+        // ---- 判据类入库(2026-12-27 · 第三轮 B 项;兄弟树原型,规格 §13.1/§13.2)----
+        LibraryEntry { id: "mech.check_balance", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:静力平衡(|Σ法向力 − 总重|/总重 ≤ 容差)",
+            scope: "declaration", reads: None, writes: None, spec: "§13.1" },
+        LibraryEntry { id: "aero.check_cg", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:配平(弦长比 ≥ 最小 且 在弦内 且 高于推力线)",
+            scope: "declaration", reads: None, writes: None, spec: "§13.2" },
         // ---- `mech.*` 穿戴态运动链(2026-12-26;ADR-0073)------------------------
         LibraryEntry { id: "mech.joint_command", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
@@ -2483,6 +2490,8 @@ pub fn make_registry() -> Registry {
         ("mech.range_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_range_criterion),
         ("mech.fidelity_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_fidelity_criterion),
         ("mech.ratio_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_ratio_criterion),
+        ("mech.check_balance", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_balance),
+        ("aero.check_cg", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_aero_check_cg),
         // ---- 穿戴态运动链(2026-12-26;ADR-0073)--------------------------------
         //   「手怎么动」是**外生输入**(神经肌肉系统不在框架内)⇒ 指令剖面模型;
         //   「手动了设备怎么跟」= 主端指令桥;「功能怎么随动」= 主端载荷链。
@@ -5215,6 +5224,132 @@ pub unsafe extern "C" fn simspace_fx_mech_ratio_criterion(
                 "threshold" => Json::from_f64(threshold),
                 "margin" => Json::from_f64(value - threshold),
                 "margin_saturated" => Json::Bool(false),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+/// `mech.check_balance@1.0` —— 地面法向力之和 vs 总重(相对残差 ≤ 容差)。
+///
+/// ★ 兄弟树原型:flap-plane/ext/mech_ext.c:821(2026-12-27 入库;语义逐行对齐)。
+/// 读集:`[Σ法向力, 总重, 容差]`(都是**成员变量**,由外部算好/publish)。
+/// 数学:`rel = |ΣN − W| / W;成立 ⇔ rel ≤ tol`;裕度 = tol − rel。
+/// 手算核对:ΣN=980 N,W=1000 N,tol=0.05 ⇒ rel=0.02 ⇒ 成立,margin=0.03。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_mech_check_balance(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    if view.read_count() < 3 {
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    let (name, _) = view.read_ref(0);
+    let sum_n = match view.read_value(0, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let w_tot = match view.read_value(1, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let tol = match view.read_value(2, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    if !sum_n.is_finite() || !w_tot.is_finite() || !tol.is_finite() || w_tot <= 0.0 || tol < 0.0 {
+        mech_error(
+            &mut *outcome,
+            "NON_FINITE_VALUE",
+            "check_balance/reads",
+            "输入非有限数(或总重非正、容差为负)",
+            "检查 ΣN / 总重 / 容差的值",
+        );
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    let rel = (sum_n - w_tot).abs() / w_tot;
+    let margin = tol - rel;
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if rel <= tol { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&name),
+                "value" => Json::from_f64(rel),
+                "threshold" => Json::from_f64(tol),
+                "margin" => Json::from_f64(margin),
+                "tolerance_rel" => Json::from_f64(tol),
+                "sum_normal_N" => Json::from_f64(sum_n),
+                "total_weight_N" => Json::from_f64(w_tot),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+/// `aero.check_cg@1.0` —— 配平判据(三个条件同时成立:弦长比 + 在弦内 + 高于推力线)。
+///
+/// ★ 兄弟树原型:rc-plane/ext/aero_ext.c:375(2026-12-27 入库;语义逐行对齐)。
+/// 读集:`[重心弦长比, 最小弦长比, 在弦内(0/1), 高于推力线(mm)]`。
+/// 数学:`成立 ⇔ frac ≥ min_frac 且 in_chord ≥ 0.5 且 above > 0`;
+/// 见证裕度取**最紧**的一项(在弦内不成立 ⇒ −1;高于推力线不成立 ⇒ −|above|)。
+/// 手算核对:frac=0.35,min=0.25,in=1,above=12 ⇒ 成立,margin=0.10。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_aero_check_cg(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    if view.read_count() < 4 {
+        return ext::SIMSPACE_ERR_BAD_RESULT;
+    }
+    let (name, _) = view.read_ref(0);
+    let frac = match view.read_value(0, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let min_frac = match view.read_value(1, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let in_chord = match view.read_value(2, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    let above = match view.read_value(3, 0) {
+        Ok(value) => value,
+        Err(code) => return code,
+    };
+    if ![frac, min_frac, in_chord, above].iter().all(|v| v.is_finite()) {
+        mech_error(
+            &mut *outcome,
+            "NON_FINITE_VALUE",
+            "check_cg/reads",
+            "输入非有限数",
+            "检查四个读槽的值",
+        );
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    let ok = (frac >= min_frac) && (in_chord >= 0.5) && (above > 0.0);
+    let mut margin = frac - min_frac;
+    if in_chord < 0.5 {
+        margin = -1.0;
+    }
+    if above <= 0.0 && margin > -1.0 {
+        margin = -above.abs();
+    }
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if ok { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&name),
+                "value" => Json::from_f64(frac),
+                "threshold" => Json::from_f64(min_frac),
+                "margin" => Json::from_f64(margin),
+                "cg_in_wing_chord" => Json::from_i64(if in_chord >= 0.5 { 1 } else { 0 }),
+                "cg_above_thrust_mm" => Json::from_f64(above),
             },
         },
     );

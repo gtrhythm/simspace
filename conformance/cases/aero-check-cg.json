@@ -1,0 +1,157 @@
+{
+ "id": "aero-check-cg",
+ "title": "判据类入库 B①:`aero.check_cg@1.0` 配平判据(兄弟树原型 §13.2;手算:frac=0.35 ≥ 0.25 且在弦内且高于推力线 ⇒ 成立,margin=0.10)",
+ "request": {
+  "space_id": "check-cg-demo",
+  "definition": {
+   "members": [
+    {
+     "id": "wing",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "wing"
+     ]
+    },
+    {
+     "id": "fuselage",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "fuselage"
+     ],
+     "attrs": {
+      "cg_frac": {
+       "dim": "1",
+       "value": 0.35,
+       "source": {
+        "id": "ext.cg_calc",
+        "version": "1.0"
+       }
+      },
+      "cg_min_frac": {
+       "dim": "1",
+       "value": 0.25,
+       "source": {
+        "id": "ext.cg_calc",
+        "version": "1.0"
+       }
+      },
+      "cg_in_chord": {
+       "dim": "1",
+       "value": 1.0,
+       "source": {
+        "id": "ext.cg_calc",
+        "version": "1.0"
+       }
+      },
+      "cg_above_thrust_mm": {
+       "dim": "mm",
+       "value": 12.0,
+       "source": {
+        "id": "ext.cg_calc",
+        "version": "1.0"
+       }
+      }
+     }
+    }
+   ],
+   "functions": [],
+   "criteria": [
+    {
+     "id": "trim_ok",
+     "impl": {
+      "id": "aero.check_cg",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "cg_frac",
+       "mode": "member"
+      },
+      {
+       "name": "cg_min_frac",
+       "mode": "member"
+      },
+      {
+       "name": "cg_in_chord",
+       "mode": "member"
+      },
+      {
+       "name": "cg_above_thrust_mm",
+       "mode": "member"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last"
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "static_balance",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "静态判据:第 0 步判一次"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 10
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261227,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "trim_ok",
+   "targets": [
+    "fuselage"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal"
+ }
+}

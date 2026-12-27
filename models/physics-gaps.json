@@ -803,8 +803,8 @@
      "mech.check_balance@1.0"
     ],
     "form": "配平 / 静力判据",
-    "status": "原型在兄弟树(未入库) · 未进 L-11 · 无 conformance 用例(aero.thrust 已于 2026-12-27 由 ADR-0075 入库,本条不受影响)",
-    "note": "★ 覆盖「配平点存在」;「闭环飞控」部分仍缺 ⇒ 缺口状态不变"
+    "status": "已入库(2026-12-27 判据类 §13.1/§13.2;conformance 用例 mech-check-balance / aero-check-cg,手算逐位核对)",
+    "note": "★ 覆盖「配平点存在」(mech.check_balance + aero.check_cg);「扰动后姿态不发散」(闭环飞控)仍缺 ⇒ 缺口状态 partial"
    },
    "grain": "L2",
    "id": "flight.stability",
@@ -816,7 +816,7 @@
     "moment_arm"
    ],
    "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
-   "status": "已登记规格",
+   "status": "部分实现(配平判据已入库;闭环飞控仍缺)",
    "tier": "T3",
    "type": "mechanism",
    "why": "★ 闭环飞控 ⇒ 项目政策不引入外部求解器 ⇒ 显式拒绝(与 T3 挂载点同口径) ⇒ ⇒ ★ **兄弟树有配平判据**(`aero.check_cg`:弦长比 + 在弦内 + 高于推力线;`mech.check_balance`)⇒ ⇒ **「配平点存在」有实现**;但「扰动后姿态不发散」(闭环飞控)仍缺",

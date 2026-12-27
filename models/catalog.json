@@ -2790,6 +2790,50 @@
    "depends": [
     "aero.prop"
    ]
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "mechanism",
+   "id": "mech.check_balance",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§13.1",
+   "summary": "判据:静力平衡(|Σ法向力 − 总重|/总重 ≤ 容差)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "ingested-2026-12-27"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "aero",
+   "id": "aero.check_cg",
+   "kind": "criterion",
+   "reads": [],
+   "scope": "declaration",
+   "spec": "§13.2",
+   "summary": "判据:配平(弦长比 ≥ 最小 且 在弦内 且 高于推力线)",
+   "supported": true,
+   "supported_reason": null,
+   "tags": [
+    "criterion",
+    "ingested-2026-12-27"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
   }
  ],
  "gaps": [

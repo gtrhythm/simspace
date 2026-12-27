@@ -1,0 +1,167 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "balance_ok",
+        "target": "ground",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 0,
+  "kernel_issued": "105d5911130702574f0850465e550a1c0d4a4b110418460849061d010013150f5b0f4f03090d44420c5b4245505b034c58571608070f1b5a4712145d4f430419",
+  "probes": {},
+  "provenance": {
+    "definition_id": "check-balance-demo",
+    "extensions": [
+      {
+        "id": "mech.check_balance",
+        "version": "1.0"
+      }
+    ],
+    "hash": "05b2b320c7bdd065a8788fe8e6371fb9d3c8fcf759ff5562d24a82871cf02a16",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261227,
+    "space_id": "check-balance-demo",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "ground",
+        "quantity": "sum_normal_N",
+        "mode": "member",
+        "value": 0.02,
+        "threshold": 0.05,
+        "margin": 0.030000000000000002,
+        "margin_saturated": false,
+        "dimension": "N"
+      },
+      "dependency": {
+        "definition": "balance_ok",
+        "parameters": {},
+        "extension": {
+          "id": "mech.check_balance",
+          "version": "1.0"
+        },
+        "window": {
+          "balance_tol@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.05
+              }
+            ],
+            "count": 1
+          },
+          "sum_normal_N@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 980.0
+              }
+            ],
+            "count": 1
+          },
+          "total_weight_N@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 1000.0
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "check-balance-demo",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 10
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.000499
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "balance_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.1
+}
