@@ -118,6 +118,47 @@
       "id": "flap_plane.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/motor_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -230,6 +271,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_in_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.01399847,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01399847,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -346,6 +428,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_mid_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.037999172,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.037999172,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -458,6 +581,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_mid_pin_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.01399847,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01399847,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -574,6 +738,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_out_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.037999172,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.037999172,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -686,6 +891,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_d_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.01399847,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.01399847,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -802,6 +1048,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_e_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.037999172,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.037999172,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -913,6 +1200,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/prop_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.011,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.036,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -1037,6 +1365,47 @@
       "id": "flap_plane.derived",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/shaft_prop_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1151,6 +1520,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/wing_l_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0431,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1263,6 +1673,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/wing_r_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0431,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -1386,6 +1837,47 @@
       "id": "flap_plane.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/crank_l_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1507,6 +1999,47 @@
       "id": "flap_plane.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/crank_r_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.018,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1619,6 +2152,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/rod_l_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -1735,6 +2309,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/rod_r_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.025,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1849,6 +2464,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_bevel_drive_e_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.035999136,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.035907716,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -1961,6 +2617,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/gt_bevel_drive_i_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.035999136,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.035907716,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -2191,6 +2888,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/bevel_e_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.00434,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -2305,6 +3043,47 @@
       "id": "flap_plane.cad",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/bevel_w_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.00434,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -2416,6 +3195,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/bevel_mount_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0299,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -2539,6 +3359,47 @@
       "id": "flap_plane.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/wheel_l_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -2660,6 +3521,47 @@
       "id": "flap_plane.scenario",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/wheel_r_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.044,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -2772,6 +3674,47 @@
      "value": 0.058,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/axle_l_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.058,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -2952,6 +3895,47 @@
       "id": "flap_plane.derived",
       "version": "1.0"
      }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/fuse_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.01,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.005,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
     }
    }
   },
@@ -3064,6 +4048,47 @@
      "value": 0.003,
      "source": {
       "id": "flap_plane.cad",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/bay_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.034,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.058,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.003,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
@@ -3194,6 +4219,47 @@
      "value": 17280.0,
      "source": {
       "id": "flap_plane.derived",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/batt_01.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.0145,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.0505,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.0145,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
       "version": "1.0"
      }
     }
