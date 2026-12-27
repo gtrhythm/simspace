@@ -1608,3 +1608,37 @@
 | # | 项 | 说明 |
 |---|---|---|
 | 1 | ★ **硬编码 app 表**又确认一条:`check_physical_closure.py:24` 的 `APPS` 四台 ⇒ ⇒ 归入「清单化那 15 条」⇒ 本轮**只让它可见**(不改覆盖范围 ⇒ 因为小车覆盖后会红)⇒ ⇒ 真正接上要等小车的**装配挂接关系**补齐(否则 C2 红) | 本节第 1·2 条 |
+
+### §3cf · 2026-12-28:★★ **第六台 app 开张** —— rc-plane(遥控飞机)入列第一片(E1)· 含一条**框架级教训**:「已入库」≠「多应用可用」
+
+> **一句话**:E1 把 rc-plane 从「兄弟树的一棵源码树」变成「主仓里一个能装载、能跑判据、有目录、有运动期望的 app」⇒
+> ⇒ **9 个 aero.\* id 入主库** ⇒ ⇒ rc-plane 的 15 组场景**零外部 .so** 全部跑通 ⇒
+> ⇒ 并且在过程中撞出并修掉了一个**框架级缺陷**:主库里已入库的模型**槽名硬编码** ⇒ **换个 app 就读不到量**。
+
+#### 1 · E1 交付(Lead 已复核)
+
+| # | 交付 | 验收实测 | 出处 |
+|---|---|---|---|
+| 1 | **9 个 aero.\* id 入主库**:真实现 4(`aero.surface` 舵面 1 自由度动力学→舵机负载 · `aero.surface_peak` 峰值通道 · `aero.check_servo` 负载×SF≤额定 · `aero.publish`)⇒ ★ **别名注册 5**(`aero.rudder`/`rudder_peak`/`publish`/`check_le|ge|eq`)**同函数指针 ⇒ 零复制** | 目录 **107 条** · `model_catalog --validate` **0 失败** · L-11 **三方一致 ✓** | `kernel-rs/src/fixtures.rs` · `models/catalog.json` |
+| 2 | **3 条 conformance 用例(手算逐位)**:`aero-surface-servo`(α=(0.5·0.2−0.002−0.005)/1e-4=930 ⇒ load=**0.006 N·m**)· `aero-surface-peak`(max(0.02,0)=0.02 · margin 0.0002)· ★ **`aero-servo-negative`**(0.02×2=0.04 > 0.015 ⇒ **不成立** margin=−0.025 ⇒ 负控:超载工况判据本就不成立) | **169/169 通过** · stability 全绿 · selfcheck **421/421** · 走查手册行 167–169 | `conformance/cases/aero-*.json` · `docs/WALKTHROUGH.md` |
+| 3 | **app 骨架**:`apps/rc-plane/` = 15 条请求(源树 `models-ext` **逐字节复制**)· catalog 11 件(parts-made / parts-mechanics / part_members / visual-map / objects / fidelity / information-budget / selected_variant / variant_usage / motion-expectations / artifact-provenance)· `tools/build_catalog.py`(+`--check` 守卫) | 15/15 请求 **status normal** · `results.json` **21 判据全成立** | `apps/rc-plane/` |
+| 4 | **运动期望(会飞的期望集)**:5 条可证伪三件套(推重比 / 配平 / 不滚 / 铰链自由量 0.230≤0.30 / 舵机余量)⇒ ★ 另有一条 **uncovered**:「闭环飞控」在主仓框架里**显式判不了** ⇒ 如实登记 | `apps/rc-plane/catalog/motion-expectations.json` | 同上 |
+| 5 | **场景级跨实现对拍**:`rc-plane-balance` 全链 11 函数(A=Rust 主库 / B=`libaero_ext.so`)⇒ **一致** | `cross_impl_parity` 报告 | `artifacts/benchmark/` |
+
+#### 2 · ★★ 框架级教训:**「已入库」≠「多应用可用」**
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | ★★ 冒烟首轮 **0/15** —— 根因:ADR-0075 已入主库的 `aero.drive` / `aero.prop` 是**测试空间槽名硬编码**(`prop_theta` / `J_total` / `electrical_power`)⇒ 而 rc-plane 生产空间用的是 `theta_prop` / `J_total_kgm2` / `elec_power_W` ⇒ ⇒ **同一个模型在另一个 app 的空间里读不到量** ⇒ ⇒ 「入主库」这件事**本身不保证可用** | p3-dxf 冒烟实测 · fixtures.md §13.13 |
+| 2 | ⇒ ⇒ 修法:`need_read_any` / `need_write_any` **按候选名序解析**(库条目读集 = 并集口径的运行期对应)⇒ ★ **只是槽解析,零语义**(不碰数值域契约、不碰写侧对账)⇒ ⇒ 修后 15/15 normal + 对拍一致 | 同上 |
+| 3 | ⇒ ⇒ **落成一条纪律**(写进 §13.13):★ **模型入库的验收必须包含「换一个生产空间还能用」这一项** —— 光有 conformance 用例(测试空间)**不足以**证明多应用可用 ⇒ ⇒ 判据 = **换一个 app 的真实场景冒烟**(B② 的「读集声明是真关口」是**必要条件**,不是充分条件) | 本节 · fixtures.md §13.13 |
+| 4 | ⇒ ⇒ 同时也是对**已有 6 条 B② 提升**的提醒:它们都只在自己的测试空间里被验过 ⇒ ⇒ **下一轮给它们各找一个异名生产空间做冒烟**(候选:小车的 26 成员空间槽名与四台不同) | 本节 |
+
+#### 3 · ★ Lead 复核时抓到并修掉的四处
+
+| # | 事项 | 处置 |
+|---|---|---|
+| 1 | §13.13 里比较判据写成 `aero.check_le` / `check_ge` / `check_eq` ⇒ 内核的**规格查不到** `aero.check_ge` ⇒ L-11 报红 | 改写为**全 id** ⇒ L-11 **三方一致 ✓** |
+| 2 | §13.13 把 `aero.surface` 的实现行号写成 187(那是段注释行) | 改成 **195**(实现函数行) |
+| 3 | ★ 我给目录写的 `source:` 行号用了 p3-dxf 回执里的值(262 等)⇒ 与**目录既有约定**(实现函数行,如 `mech.gravity` → `mech_ext.c:702`)不一致 | 9 条全部改成**实现函数行**(surface 195 · surface_peak 262 · check_le 314 · check_ge 333 · check_eq 352 · check_servo 418 · publish 456)⇒ ★ 历史条目(`joint.*` 那几条写的是**注册面行**)⇒ **本轮不动**(避免改既有条目) |
+| 4 | ★ **`aero_ext.c` 是两棵树**逐字节相同**的文件**(flap-plane 与 rc-plane,sha256 `2c58fc19…`)⇒ ⇒ 外部库登记册里那 22 个 id **同时覆盖 rc-plane** ⇒ ⇒ 登记 `shared_with` 字段写清 ⇒ ⇒ 避免将来有人以为"rc-plane 的扩展没登记" | `models/external-libraries.json` |
