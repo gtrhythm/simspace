@@ -203,7 +203,9 @@ run "高速基线自洽"              bash tools/perf_gate.sh
 #   ⇒ ⚠ **只打印、不判红**:账单是**度量底座**,共享机慢/抖动不该把门禁跑红
 #     (判"基线自洽"的红由上面的 perf_gate.sh(S1–S7)守;正式红项不含本条)
 BILL_LOG="$LOGDIR/每步成本账单.log"
-if python3 tools/validate/perf_bill.py --only laser --rounds 1 --repeats 3 > "$BILL_LOG" 2>&1; then
+# ★ **两个负载都测**(2026-12-27):telehand 是记账病(上一轮 −57.6%)· laser 是数值病
+#   ⇒ 只测 laser 看不出大头在哪儿 ⇒ ⇒ 两个都打(只打印、不判红 ⇒ 慢也不影响门禁成败)
+if python3 tools/validate/perf_bill.py --rounds 1 --repeats 3 > "$BILL_LOG" 2>&1; then
   printf "  ✓ %-38s     (只打印不判红 · 日志:%s)\n" "每步成本账单" "$BILL_LOG"
 else
   printf "  ⚠ %-38s     (账单跑失败,不计 FAIL;日志:%s)\n" "每步成本账单" "$BILL_LOG"
