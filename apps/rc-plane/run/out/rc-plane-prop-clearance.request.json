@@ -1,0 +1,4116 @@
+{
+ "space_id": "rc-plane-prop-clearance-v1",
+ "definition": {
+  "members": [
+   {
+    "id": "motor_01",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "motor"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "motor_01",
+        "shaft_prop_01"
+       ],
+       "id": "motor_shaft"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 500000.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "motor",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "电机(外购件)",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.032,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "motor_T_stall_Nm": {
+      "dim": "N*m",
+      "value": 0.0073999999999999995,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     }
+    }
+   },
+   {
+    "id": "shaft_prop_01",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "propulsion"
+    ],
+    "vars": {
+     "theta_prop": {
+      "dim": null,
+      "value": 0.0
+     },
+     "omega_prop": {
+      "dim": "s^-1",
+      "value": 0.0
+     },
+     "motor_current_A": {
+      "dim": "A",
+      "value": 0.0
+     },
+     "motor_torque_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "elec_power_W": {
+      "dim": "W",
+      "value": 0.0
+     },
+     "energy_J": {
+      "dim": "J",
+      "value": 0.0
+     },
+     "thrust_N": {
+      "dim": "N",
+      "value": 0.0
+     },
+     "prop_torque_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "桨轴(⌀3 钢)—— 角位移/角速度住在这里",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0011097676048805944,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "J_total_kgm2": {
+      "dim": "kg*m^2",
+      "value": 1.2909754285554906e-06,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "motor_V_supply": {
+      "dim": null,
+      "value": 7.4,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "motor_k_t": {
+      "dim": "N*m",
+      "value": 0.0012,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "motor_R_w": {
+      "dim": null,
+      "value": 1.2,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "prop_K_T": {
+      "dim": "N*s^2",
+      "value": 6.434300446023017e-08,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "prop_K_Q": {
+      "dim": "N*m*s^2",
+      "value": 1.3440665717363724e-10,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "prop_D_m": {
+      "dim": "m",
+      "value": 0.06,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     }
+    }
+   },
+   {
+    "id": "prop_01",
+    "pose": {
+     "position": [
+      -0.0125,
+      0.0,
+      -0.008
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "prop"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "prop_01",
+        "shaft_prop_01"
+       ],
+       "id": "prop_hub"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "prop_01",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "螺旋桨",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0005982,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       -0.0125,
+       0.0,
+       -0.008
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.01,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "prop_tip_clearance_mm": {
+      "dim": "m",
+      "value": 0.045498460374174834,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "balance_residual_g_mm": {
+      "dim": "kg*m",
+      "value": 9.969660000000002e-05,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "value": "asset-mesh",
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "渲染/导出层几何通道(E2;kernel 物理不读)"
+      }
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "value": "assets/meshes/prop_01.mesh.json",
+      "source": {
+       "id": "apps/rc-plane/assets/meshes(源树 design/parts.json 2.5D 真源)",
+       "version": "1.0"
+      }
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "value": 0.01,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "value": 0.06,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     }
+    }
+   },
+   {
+    "id": "fuse_01",
+    "pose": {
+     "position": [
+      0.07387950640856945,
+      0.0,
+      -0.004225211494513637
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "structure"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 500000.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "frame",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "fuse_bulkhead,fuse_keel,fuse_spar,fuse_side_l,fuse_side_r,fuse_rail,htail,fin_v",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "机身(含尾翼)",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.026447400000000006,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       0.07387950640856945,
+       0.0,
+       -0.004225211494513637
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.124,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "mass_breakdown": {
+      "dim": null,
+      "value": "wood:elev_l=1.1g;wood:elev_r=1.1g;wood:fin_v=1.6g;wood:fuse_bulkhead=1.2g;wood:fuse_keel=5.7g;wood:fuse_rail=3.0g;wood:fuse_side_l=3.2g;wood:fuse_side_r=3.2g;wood:fuse_spar=5.0g;wood:htail=3.7g;wood:prop_01=0.6g;wood:rud_01=1.5g;wood:wing_l=5.7g;wood:wing_r=5.7g;motor=32.0g;shaft=1.1g;prop=0.2g;servo_l=9.2g;servo_r=9.2g;battery=45.0g;receiver=6.0g;esc=8.0g",
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     }
+    }
+   },
+   {
+    "id": "wing_l_01",
+    "pose": {
+     "position": [
+      0.047000700000000006,
+      -0.0530017,
+      -0.012500000000000002
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "wing"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_l_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_l"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "wing_l",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "左主翼",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0057447999999999996,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       0.047000700000000006,
+       -0.0530017,
+       -0.012500000000000002
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.077846,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "value": "asset-mesh",
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "渲染/导出层几何通道(E2;kernel 物理不读)"
+      }
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "value": "assets/meshes/wing_l_01.mesh.json",
+      "source": {
+       "id": "apps/rc-plane/assets/meshes(源树 design/parts.json 2.5D 真源)",
+       "version": "1.0"
+      }
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "value": 0.041692564,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "value": 0.077846282,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     }
+    }
+   },
+   {
+    "id": "wing_r_01",
+    "pose": {
+     "position": [
+      0.047000700000000006,
+      0.0530017,
+      -0.012500000000000002
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "wing"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "wing_r_01",
+        "fuse_01"
+       ],
+       "id": "wing_hinge_r"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "wing_r",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "右主翼",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0057447999999999996,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       0.047000700000000006,
+       0.0530017,
+       -0.012500000000000002
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.077846,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "value": "asset-mesh",
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "渲染/导出层几何通道(E2;kernel 物理不读)"
+      }
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "value": "assets/meshes/wing_r_01.mesh.json",
+      "source": {
+       "id": "apps/rc-plane/assets/meshes(源树 design/parts.json 2.5D 真源)",
+       "version": "1.0"
+      }
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "value": 0.041692564,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "value": 0.077846282,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     }
+    }
+   },
+   {
+    "id": "elev_l_01",
+    "pose": {
+     "position": [
+      0.1561213,
+      -0.003,
+      0.0219927
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "surfaces",
+     "elevators"
+    ],
+    "vars": {
+     "theta_elev": {
+      "dim": null,
+      "value": 0.0
+     },
+     "omega_elev": {
+      "dim": "s^-1",
+      "value": 0.0
+     },
+     "servo_load_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "servo_load_peak_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_l_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_l"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "elev_l",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "左升降舵",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0011224000000000002,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       0.1561213,
+       -0.003,
+       0.0219927
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.035923000000000004,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "elev_cmd_rad": {
+      "dim": null,
+      "value": 0.3839724354387525,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_J_kgm2": {
+      "dim": "kg*m^2",
+      "value": 1.6e-05,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_k_servo": {
+      "dim": "N*m",
+      "value": 0.28,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_c_damp": {
+      "dim": "N*m*s",
+      "value": 0.02,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_moment_coeff": {
+      "dim": "N*m",
+      "value": 0.00289454173235856,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "elev_hinge_friction_Nm": {
+      "dim": "N*m",
+      "value": 0.01125,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "elev_horn_ratio": {
+      "dim": null,
+      "value": 1.6,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_T_rated_Nm": {
+      "dim": "N*m",
+      "value": 1.8,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_safety_factor": {
+      "dim": null,
+      "value": 2.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "value": "asset-mesh",
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "渲染/导出层几何通道(E2;kernel 物理不读)"
+      }
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "value": "assets/meshes/elev_l_01.mesh.json",
+      "source": {
+       "id": "apps/rc-plane/assets/meshes(源树 design/parts.json 2.5D 真源)",
+       "version": "1.0"
+      }
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "value": 0.035923141,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "value": 0.017846282,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     }
+    }
+   },
+   {
+    "id": "elev_r_01",
+    "pose": {
+     "position": [
+      0.1561213,
+      0.003,
+      0.0219927
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "surfaces",
+     "elevators"
+    ],
+    "vars": {
+     "theta_elev": {
+      "dim": null,
+      "value": 0.0
+     },
+     "omega_elev": {
+      "dim": "s^-1",
+      "value": 0.0
+     },
+     "servo_load_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "servo_load_peak_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "elev_r_01",
+        "fuse_01"
+       ],
+       "id": "elev_hinge_r"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "elev_r",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "右升降舵",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0011224000000000002,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       0.1561213,
+       0.003,
+       0.0219927
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.035923000000000004,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "elev_cmd_rad": {
+      "dim": null,
+      "value": 0.3839724354387525,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_J_kgm2": {
+      "dim": "kg*m^2",
+      "value": 1.6e-05,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_k_servo": {
+      "dim": "N*m",
+      "value": 0.28,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_c_damp": {
+      "dim": "N*m*s",
+      "value": 0.02,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "elev_moment_coeff": {
+      "dim": "N*m",
+      "value": 0.00289454173235856,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "elev_hinge_friction_Nm": {
+      "dim": "N*m",
+      "value": 0.01125,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "elev_horn_ratio": {
+      "dim": null,
+      "value": 1.6,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_T_rated_Nm": {
+      "dim": "N*m",
+      "value": 1.8,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_safety_factor": {
+      "dim": null,
+      "value": 2.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "value": "asset-mesh",
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "渲染/导出层几何通道(E2;kernel 物理不读)"
+      }
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "value": "assets/meshes/elev_r_01.mesh.json",
+      "source": {
+       "id": "apps/rc-plane/assets/meshes(源树 design/parts.json 2.5D 真源)",
+       "version": "1.0"
+      }
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "value": 0.035923141,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "value": 0.017846282,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     }
+    }
+   },
+   {
+    "id": "rud_01",
+    "pose": {
+     "position": [
+      0.1530356,
+      0.0,
+      0.0145
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "surfaces",
+     "rudders"
+    ],
+    "vars": {
+     "theta_rud": {
+      "dim": null,
+      "value": 0.0
+     },
+     "omega_rud": {
+      "dim": "s^-1",
+      "value": 0.0
+     },
+     "rud_load_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "rud_load_peak_Nm": {
+      "dim": "N*m",
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "rud_01",
+        "fuse_01"
+       ],
+       "id": "rud_hinge"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 217391.3,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "plate",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "rud_01",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "方向舵",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0015092,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "cg_mm": {
+      "dim": null,
+      "value": [
+       0.1530356,
+       0.0,
+       0.0145
+      ],
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "envelope_max_mm": {
+      "dim": "m",
+      "value": 0.047846,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "sheet_thickness_mm": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.cad",
+       "version": "1.0"
+      }
+     },
+     "rud_cmd_rad": {
+      "dim": null,
+      "value": 0.3490658503988659,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "rud_J_kgm2": {
+      "dim": "kg*m^2",
+      "value": 1.6e-05,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "rud_k_servo": {
+      "dim": "N*m",
+      "value": 0.28,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "rud_c_damp": {
+      "dim": "N*m*s",
+      "value": 0.02,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "rud_moment_coeff": {
+      "dim": "N*m",
+      "value": 0.005156962453663956,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "rud_hinge_friction_Nm": {
+      "dim": "N*m",
+      "value": 0.01125,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "rud_horn_ratio": {
+      "dim": null,
+      "value": 1.6,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_T_rated_Nm": {
+      "dim": "N*m",
+      "value": 1.8,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_safety_factor": {
+      "dim": null,
+      "value": 2.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "geometry.mapping": {
+      "dim": null,
+      "value": "asset-mesh",
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "渲染/导出层几何通道(E2;kernel 物理不读)"
+      }
+     },
+     "geometry.asset_mesh": {
+      "dim": null,
+      "value": "assets/meshes/rud_01.mesh.json",
+      "source": {
+       "id": "apps/rc-plane/assets/meshes(源树 design/parts.json 2.5D 真源)",
+       "version": "1.0"
+      }
+     },
+     "geom_size_x": {
+      "dim": "m",
+      "value": 0.017923141,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_y": {
+      "dim": "m",
+      "value": 0.047846282,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     },
+     "geom_size_z": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.geometry_channel",
+       "version": "1.0",
+       "note": "真几何包围盒(mesh bbox;与网格/渲染一致;coffee drive 先例体例)"
+      }
+     }
+    }
+   },
+   {
+    "id": "servo_l_01",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "servo"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_l_01",
+        "elev_l_01"
+       ],
+       "id": "servo_horn_l"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 500000.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "servo",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "左舵机(SG90)",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0092,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "servo_T_rated_Nm": {
+      "dim": "N*m",
+      "value": 1.8,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_safety_factor": {
+      "dim": null,
+      "value": 2.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "horn_len_mm": {
+      "dim": "m",
+      "value": 0.02,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_angle_range_deg": {
+      "dim": null,
+      "value": 50.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     }
+    }
+   },
+   {
+    "id": "servo_r_01",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "servo"
+    ],
+    "vars": {
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "gap": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     },
+     "preload_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     },
+     "contact_state": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     },
+     "contact_area": {
+      "dim": "m^2",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     },
+     "normal_force": {
+      "dim": "N",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     },
+     "friction_coeff": {
+      "dim": null,
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     },
+     "slip": {
+      "dim": "m",
+      "value": 0.0,
+      "owner": {
+       "pair": [
+        "servo_r_01",
+        "elev_r_01"
+       ],
+       "id": "servo_horn_r"
+      }
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 500000.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "servo",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "右舵机(SG90)",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "mass_g": {
+      "dim": "kg",
+      "value": 0.0092,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "servo_T_rated_Nm": {
+      "dim": "N*m",
+      "value": 1.8,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_safety_factor": {
+      "dim": null,
+      "value": 2.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "horn_len_mm": {
+      "dim": "m",
+      "value": 0.02,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "servo_angle_range_deg": {
+      "dim": null,
+      "value": 50.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     }
+    }
+   },
+   {
+    "id": "judge_01",
+    "pose": {
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "env_accept": [
+     "inertial"
+    ],
+    "groups": [
+     "judge"
+    ],
+    "vars": {
+     "cut_env_max_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "cut_env_limit_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "sheet_th_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "sheet_th_limit_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "nest_ratio": {
+      "dim": null,
+      "value": 0.0
+     },
+     "nest_ratio_min": {
+      "dim": null,
+      "value": 0.0
+     },
+     "total_mass_kg": {
+      "dim": "kg",
+      "value": 0.0
+     },
+     "mass_limit_kg": {
+      "dim": "kg",
+      "value": 0.0
+     },
+     "cg_frac": {
+      "dim": null,
+      "value": 0.0
+     },
+     "cg_frac_min": {
+      "dim": null,
+      "value": 0.0
+     },
+     "cg_in_chord": {
+      "dim": null,
+      "value": 0.0
+     },
+     "cg_above_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "prop_clear_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "prop_clear_min_m": {
+      "dim": "m",
+      "value": 0.0
+     },
+     "prop_twist_deg": {
+      "dim": null,
+      "value": 0.0
+     },
+     "prop_twist_min_deg": {
+      "dim": null,
+      "value": 0.0
+     },
+     "cruise_thrust_N": {
+      "dim": "N",
+      "value": 0.0
+     },
+     "thrust_min_N": {
+      "dim": "N",
+      "value": 0.0
+     },
+     "balance_kgm": {
+      "dim": "kg*m",
+      "value": 0.0
+     },
+     "balance_limit_kgm": {
+      "dim": "kg*m",
+      "value": 0.0
+     },
+     "flight_energy_J": {
+      "dim": "J",
+      "value": 0.0
+     },
+     "energy_limit_J": {
+      "dim": "J",
+      "value": 0.0
+     },
+     "seat_shift": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "attrs": {
+     "stiffness": {
+      "dim": "N/m",
+      "value": 500000.0,
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_role": {
+      "dim": null,
+      "value": "frame",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "part_ids": {
+      "dim": null,
+      "value": "",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "note": {
+      "dim": null,
+      "value": "判定台:外部算好的量在这里发布成成员变量",
+      "source": {
+       "id": "rc_plane.scenario",
+       "version": "1.0"
+      }
+     },
+     "in_cut_env_max_m": {
+      "dim": "m",
+      "value": 0.124,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_cut_env_limit_m": {
+      "dim": "m",
+      "value": 0.18,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_sheet_th_m": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_sheet_th_limit_m": {
+      "dim": "m",
+      "value": 0.003,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_nest_ratio": {
+      "dim": null,
+      "value": 0.72512,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_nest_ratio_min": {
+      "dim": null,
+      "value": 0.7,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_total_mass_kg": {
+      "dim": "kg",
+      "value": 0.15299836080488058,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_mass_limit_kg": {
+      "dim": "kg",
+      "value": 0.18,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_cg_frac": {
+      "dim": null,
+      "value": 0.8536902211621968,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_cg_frac_min": {
+      "dim": null,
+      "value": 0.15,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_cg_in_chord": {
+      "dim": null,
+      "value": 1.0,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_cg_above_m": {
+      "dim": "m",
+      "value": 0.0036720312003635414,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_prop_clear_m": {
+      "dim": "m",
+      "value": 0.045498460374174834,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_prop_clear_min_m": {
+      "dim": "m",
+      "value": 0.005,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_prop_twist_deg": {
+      "dim": null,
+      "value": 9.0,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_prop_twist_min_deg": {
+      "dim": null,
+      "value": 5.0,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_cruise_thrust_N": {
+      "dim": "N",
+      "value": 1.1324740712966415,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_thrust_min_N": {
+      "dim": "N",
+      "value": 1.12,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_balance_kgm": {
+      "dim": "kg*m",
+      "value": 9.969660000000002e-05,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_balance_limit_kgm": {
+      "dim": "kg*m",
+      "value": 0.012,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_flight_energy_J": {
+      "dim": "J",
+      "value": 656.4636732641964,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     },
+     "in_energy_limit_J": {
+      "dim": "J",
+      "value": 59616.0,
+      "source": {
+       "id": "rc_plane.derived",
+       "version": "1.0"
+      }
+     }
+    }
+   }
+  ],
+  "functions": [
+   {
+    "id": "seat_shift",
+    "impl": {
+     "id": "asm.seat_shift",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "reads": [
+     {
+      "name": "stiffness",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "seat_shift",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "preload",
+    "impl": {
+     "id": "asm.preload",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "reads": [
+     {
+      "name": "nominal_gap",
+      "mode": "pair"
+     },
+     {
+      "name": "stiffness",
+      "mode": "member"
+     },
+     {
+      "name": "seat_shift",
+      "mode": "member"
+     },
+     {
+      "name": "part_role",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "gap",
+      "mode": "pair"
+     },
+     {
+      "name": "preload_force",
+      "mode": "pair"
+     }
+    ],
+    "time_scope": "always",
+    "step_req": {
+     "from": 0.0,
+     "to": 2.0,
+     "max_step": 0.01,
+     "reason": "预紧需要更细的子步"
+    },
+    "failure_policy": "abort"
+   },
+   {
+    "id": "contact_eval",
+    "impl": {
+     "id": "asm.contact_eval",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "reads": [
+     {
+      "name": "gap",
+      "mode": "pair"
+     },
+     {
+      "name": "preload_force",
+      "mode": "pair"
+     },
+     {
+      "name": "contact_limit",
+      "mode": "pair"
+     }
+    ],
+    "writes": [
+     {
+      "name": "contact_state",
+      "mode": "pair"
+     },
+     {
+      "name": "contact_area",
+      "mode": "pair"
+     },
+     {
+      "name": "normal_force",
+      "mode": "pair"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "friction",
+    "impl": {
+     "id": "asm.friction",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "pair",
+     "predicate": {
+      "op": "always"
+     }
+    },
+    "reads": [
+     {
+      "name": "contact_state",
+      "mode": "pair"
+     },
+     {
+      "name": "target_friction",
+      "mode": "pair"
+     },
+     {
+      "name": "slip",
+      "mode": "pair"
+     }
+    ],
+    "writes": [
+     {
+      "name": "friction_coeff",
+      "mode": "pair"
+     },
+     {
+      "name": "slip",
+      "mode": "pair"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_drive",
+    "impl": {
+     "id": "aero.drive",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "propulsion"
+     }
+    },
+    "reads": [
+     {
+      "name": "theta_prop",
+      "mode": "member"
+     },
+     {
+      "name": "omega_prop",
+      "mode": "member"
+     },
+     {
+      "name": "motor_V_supply",
+      "mode": "member"
+     },
+     {
+      "name": "motor_k_t",
+      "mode": "member"
+     },
+     {
+      "name": "motor_R_w",
+      "mode": "member"
+     },
+     {
+      "name": "J_total_kgm2",
+      "mode": "member"
+     },
+     {
+      "name": "prop_K_Q",
+      "mode": "member"
+     },
+     {
+      "name": "energy_J",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "theta_prop",
+      "mode": "member"
+     },
+     {
+      "name": "omega_prop",
+      "mode": "member"
+     },
+     {
+      "name": "motor_current_A",
+      "mode": "member"
+     },
+     {
+      "name": "motor_torque_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "elec_power_W",
+      "mode": "member"
+     },
+     {
+      "name": "energy_J",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "step_req": {
+     "from": 0.0,
+     "to": 2.0,
+     "max_step": 0.001,
+     "reason": "桨叶通过频率(ω/2π≈667 Hz)⇒ 步长要细"
+    },
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_prop",
+    "impl": {
+     "id": "aero.prop",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "propulsion"
+     }
+    },
+    "reads": [
+     {
+      "name": "omega_prop",
+      "mode": "member"
+     },
+     {
+      "name": "prop_K_T",
+      "mode": "member"
+     },
+     {
+      "name": "prop_K_Q",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "thrust_N",
+      "mode": "member"
+     },
+     {
+      "name": "prop_torque_Nm",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_surface",
+    "impl": {
+     "id": "aero.surface",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "elevators"
+     }
+    },
+    "reads": [
+     {
+      "name": "theta_elev",
+      "mode": "member"
+     },
+     {
+      "name": "omega_elev",
+      "mode": "member"
+     },
+     {
+      "name": "elev_cmd_rad",
+      "mode": "member"
+     },
+     {
+      "name": "elev_J_kgm2",
+      "mode": "member"
+     },
+     {
+      "name": "elev_k_servo",
+      "mode": "member"
+     },
+     {
+      "name": "elev_c_damp",
+      "mode": "member"
+     },
+     {
+      "name": "elev_moment_coeff",
+      "mode": "member"
+     },
+     {
+      "name": "elev_hinge_friction_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "elev_horn_ratio",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "theta_elev",
+      "mode": "member"
+     },
+     {
+      "name": "omega_elev",
+      "mode": "member"
+     },
+     {
+      "name": "servo_load_Nm",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_rudder",
+    "impl": {
+     "id": "aero.rudder",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "rudders"
+     }
+    },
+    "reads": [
+     {
+      "name": "theta_rud",
+      "mode": "member"
+     },
+     {
+      "name": "omega_rud",
+      "mode": "member"
+     },
+     {
+      "name": "rud_cmd_rad",
+      "mode": "member"
+     },
+     {
+      "name": "rud_J_kgm2",
+      "mode": "member"
+     },
+     {
+      "name": "rud_k_servo",
+      "mode": "member"
+     },
+     {
+      "name": "rud_c_damp",
+      "mode": "member"
+     },
+     {
+      "name": "rud_moment_coeff",
+      "mode": "member"
+     },
+     {
+      "name": "rud_hinge_friction_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "rud_horn_ratio",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "theta_rud",
+      "mode": "member"
+     },
+     {
+      "name": "omega_rud",
+      "mode": "member"
+     },
+     {
+      "name": "rud_load_Nm",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_surface_peak",
+    "impl": {
+     "id": "aero.surface_peak",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "elevators"
+     }
+    },
+    "reads": [
+     {
+      "name": "servo_load_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "servo_load_peak_Nm",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "servo_load_peak_Nm",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_rudder_peak",
+    "impl": {
+     "id": "aero.rudder_peak",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "rudders"
+     }
+    },
+    "reads": [
+     {
+      "name": "rud_load_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "rud_load_peak_Nm",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "rud_load_peak_Nm",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   },
+   {
+    "id": "aero_publish",
+    "impl": {
+     "id": "aero.publish",
+     "version": "1.0"
+    },
+    "scope": {
+     "kind": "member",
+     "predicate": {
+      "op": "in_group",
+      "group": "judge"
+     }
+    },
+    "reads": [
+     {
+      "name": "in_cut_env_max_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_cut_env_limit_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_sheet_th_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_sheet_th_limit_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_nest_ratio",
+      "mode": "member"
+     },
+     {
+      "name": "in_nest_ratio_min",
+      "mode": "member"
+     },
+     {
+      "name": "in_total_mass_kg",
+      "mode": "member"
+     },
+     {
+      "name": "in_mass_limit_kg",
+      "mode": "member"
+     },
+     {
+      "name": "in_cg_frac",
+      "mode": "member"
+     },
+     {
+      "name": "in_cg_frac_min",
+      "mode": "member"
+     },
+     {
+      "name": "in_cg_in_chord",
+      "mode": "member"
+     },
+     {
+      "name": "in_cg_above_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_prop_clear_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_prop_clear_min_m",
+      "mode": "member"
+     },
+     {
+      "name": "in_prop_twist_deg",
+      "mode": "member"
+     },
+     {
+      "name": "in_prop_twist_min_deg",
+      "mode": "member"
+     },
+     {
+      "name": "in_cruise_thrust_N",
+      "mode": "member"
+     },
+     {
+      "name": "in_thrust_min_N",
+      "mode": "member"
+     },
+     {
+      "name": "in_balance_kgm",
+      "mode": "member"
+     },
+     {
+      "name": "in_balance_limit_kgm",
+      "mode": "member"
+     },
+     {
+      "name": "in_flight_energy_J",
+      "mode": "member"
+     },
+     {
+      "name": "in_energy_limit_J",
+      "mode": "member"
+     }
+    ],
+    "writes": [
+     {
+      "name": "cut_env_max_m",
+      "mode": "member"
+     },
+     {
+      "name": "cut_env_limit_m",
+      "mode": "member"
+     },
+     {
+      "name": "sheet_th_m",
+      "mode": "member"
+     },
+     {
+      "name": "sheet_th_limit_m",
+      "mode": "member"
+     },
+     {
+      "name": "nest_ratio",
+      "mode": "member"
+     },
+     {
+      "name": "nest_ratio_min",
+      "mode": "member"
+     },
+     {
+      "name": "total_mass_kg",
+      "mode": "member"
+     },
+     {
+      "name": "mass_limit_kg",
+      "mode": "member"
+     },
+     {
+      "name": "cg_frac",
+      "mode": "member"
+     },
+     {
+      "name": "cg_frac_min",
+      "mode": "member"
+     },
+     {
+      "name": "cg_in_chord",
+      "mode": "member"
+     },
+     {
+      "name": "cg_above_m",
+      "mode": "member"
+     },
+     {
+      "name": "prop_clear_m",
+      "mode": "member"
+     },
+     {
+      "name": "prop_clear_min_m",
+      "mode": "member"
+     },
+     {
+      "name": "prop_twist_deg",
+      "mode": "member"
+     },
+     {
+      "name": "prop_twist_min_deg",
+      "mode": "member"
+     },
+     {
+      "name": "cruise_thrust_N",
+      "mode": "member"
+     },
+     {
+      "name": "thrust_min_N",
+      "mode": "member"
+     },
+     {
+      "name": "balance_kgm",
+      "mode": "member"
+     },
+     {
+      "name": "balance_limit_kgm",
+      "mode": "member"
+     },
+     {
+      "name": "flight_energy_J",
+      "mode": "member"
+     },
+     {
+      "name": "energy_limit_J",
+      "mode": "member"
+     }
+    ],
+    "time_scope": "always",
+    "failure_policy": "abort"
+   }
+  ],
+  "attributes": [
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "wing_l_01",
+      "fuse_01"
+     ],
+     "id": "wing_hinge_l"
+    },
+    "dim": "m",
+    "value": 0.00023,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "wing_l_01",
+      "fuse_01"
+     ],
+     "id": "wing_hinge_l"
+    },
+    "dim": "m",
+    "value": 0.0005,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "wing_l_01",
+      "fuse_01"
+     ],
+     "id": "wing_hinge_l"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "wing_r_01",
+      "fuse_01"
+     ],
+     "id": "wing_hinge_r"
+    },
+    "dim": "m",
+    "value": 0.00023,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "wing_r_01",
+      "fuse_01"
+     ],
+     "id": "wing_hinge_r"
+    },
+    "dim": "m",
+    "value": 0.0005,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "wing_r_01",
+      "fuse_01"
+     ],
+     "id": "wing_hinge_r"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "elev_l_01",
+      "fuse_01"
+     ],
+     "id": "elev_hinge_l"
+    },
+    "dim": "m",
+    "value": 0.00023,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "elev_l_01",
+      "fuse_01"
+     ],
+     "id": "elev_hinge_l"
+    },
+    "dim": "m",
+    "value": 0.0005,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "elev_l_01",
+      "fuse_01"
+     ],
+     "id": "elev_hinge_l"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "elev_r_01",
+      "fuse_01"
+     ],
+     "id": "elev_hinge_r"
+    },
+    "dim": "m",
+    "value": 0.00023,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "elev_r_01",
+      "fuse_01"
+     ],
+     "id": "elev_hinge_r"
+    },
+    "dim": "m",
+    "value": 0.0005,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "elev_r_01",
+      "fuse_01"
+     ],
+     "id": "elev_hinge_r"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "rud_01",
+      "fuse_01"
+     ],
+     "id": "rud_hinge"
+    },
+    "dim": "m",
+    "value": 0.00023,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "rud_01",
+      "fuse_01"
+     ],
+     "id": "rud_hinge"
+    },
+    "dim": "m",
+    "value": 0.0005,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "rud_01",
+      "fuse_01"
+     ],
+     "id": "rud_hinge"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "servo_l_01",
+      "elev_l_01"
+     ],
+     "id": "servo_horn_l"
+    },
+    "dim": "m",
+    "value": 0.00043,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "servo_l_01",
+      "elev_l_01"
+     ],
+     "id": "servo_horn_l"
+    },
+    "dim": "m",
+    "value": 0.0008,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "servo_l_01",
+      "elev_l_01"
+     ],
+     "id": "servo_horn_l"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "servo_r_01",
+      "elev_r_01"
+     ],
+     "id": "servo_horn_r"
+    },
+    "dim": "m",
+    "value": 0.00043,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "servo_r_01",
+      "elev_r_01"
+     ],
+     "id": "servo_horn_r"
+    },
+    "dim": "m",
+    "value": 0.0008,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "servo_r_01",
+      "elev_r_01"
+     ],
+     "id": "servo_horn_r"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "prop_01",
+      "shaft_prop_01"
+     ],
+     "id": "prop_hub"
+    },
+    "dim": "m",
+    "value": 0.0,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "prop_01",
+      "shaft_prop_01"
+     ],
+     "id": "prop_hub"
+    },
+    "dim": "m",
+    "value": 0.0,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "prop_01",
+      "shaft_prop_01"
+     ],
+     "id": "prop_hub"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "nominal_gap",
+    "owner": {
+     "pair": [
+      "motor_01",
+      "shaft_prop_01"
+     ],
+     "id": "motor_shaft"
+    },
+    "dim": "m",
+    "value": 0.00023,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "contact_limit",
+    "owner": {
+     "pair": [
+      "motor_01",
+      "shaft_prop_01"
+     ],
+     "id": "motor_shaft"
+    },
+    "dim": "m",
+    "value": 0.0,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   },
+   {
+    "name": "target_friction",
+    "owner": {
+     "pair": [
+      "motor_01",
+      "shaft_prop_01"
+     ],
+     "id": "motor_shaft"
+    },
+    "dim": null,
+    "value": 0.15,
+    "source": {
+     "id": "rc_plane.derived",
+     "version": "1.0"
+    }
+   }
+  ],
+  "criteria": [
+   {
+    "id": "hinge_play_ok",
+    "impl": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "gap",
+      "mode": "pair"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "max",
+    "params": {
+     "threshold": {
+      "value": 0.0003,
+      "dim": "m"
+     }
+    }
+   },
+   {
+    "id": "servo_horn_play_ok",
+    "impl": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "gap",
+      "mode": "pair"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "max",
+    "params": {
+     "threshold": {
+      "value": 0.0007,
+      "dim": "m"
+     }
+    }
+   },
+   {
+    "id": "cut_envelope_ok",
+    "impl": {
+     "id": "aero.check_le",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "cut_env_max_m",
+      "mode": "member"
+     },
+     {
+      "name": "cut_env_limit_m",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "nest_area_ok",
+    "impl": {
+     "id": "aero.check_ge",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "nest_ratio",
+      "mode": "member"
+     },
+     {
+      "name": "nest_ratio_min",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "sheet_thickness_ok",
+    "impl": {
+     "id": "aero.check_eq",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "sheet_th_m",
+      "mode": "member"
+     },
+     {
+      "name": "sheet_th_limit_m",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "prop_clearance_ok",
+    "impl": {
+     "id": "aero.check_ge",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "prop_clear_m",
+      "mode": "member"
+     },
+     {
+      "name": "prop_clear_min_m",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "servo_margin_ok",
+    "impl": {
+     "id": "aero.check_servo",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "servo_load_peak_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "servo_T_rated_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "servo_safety_factor",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "rudder_margin_ok",
+    "impl": {
+     "id": "aero.check_servo",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "rud_load_peak_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "servo_T_rated_Nm",
+      "mode": "member"
+     },
+     {
+      "name": "servo_safety_factor",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "cg_ok",
+    "impl": {
+     "id": "aero.check_cg",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "cg_frac",
+      "mode": "member"
+     },
+     {
+      "name": "cg_frac_min",
+      "mode": "member"
+     },
+     {
+      "name": "cg_in_chord",
+      "mode": "member"
+     },
+     {
+      "name": "cg_above_m",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "mass_ok",
+    "impl": {
+     "id": "aero.check_le",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "total_mass_kg",
+      "mode": "member"
+     },
+     {
+      "name": "mass_limit_kg",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "power_ok",
+    "impl": {
+     "id": "aero.check_le",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "flight_energy_J",
+      "mode": "member"
+     },
+     {
+      "name": "energy_limit_J",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "balance_ok",
+    "impl": {
+     "id": "aero.check_le",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "balance_kgm",
+      "mode": "member"
+     },
+     {
+      "name": "balance_limit_kgm",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "prop_twist_ok",
+    "impl": {
+     "id": "aero.check_ge",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "prop_twist_deg",
+      "mode": "member"
+     },
+     {
+      "name": "prop_twist_min_deg",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   },
+   {
+    "id": "thrust_ok",
+    "impl": {
+     "id": "aero.check_ge",
+     "version": "1.0"
+    },
+    "reads": [
+     {
+      "name": "cruise_thrust_N",
+      "mode": "member"
+     },
+     {
+      "name": "thrust_min_N",
+      "mode": "member"
+     }
+    ],
+    "window": {
+     "kind": "final"
+    },
+    "agg": "last"
+   }
+  ],
+  "settings": {
+   "frame": {
+    "name": "rc_plane_frame",
+    "units": {
+     "length": "m",
+     "time": "s",
+     "mass": "kg"
+    }
+   },
+   "env_assumptions": [
+    {
+     "id": "inertial",
+     "description": "牛顿惯性系"
+    }
+   ],
+   "step_requests": [
+    {
+     "from": 0.0,
+     "to": 2.0,
+     "max_step": 0.001,
+     "reason": "桨叶通过频率与舵面动态(施工单 §3.2)"
+    }
+   ],
+   "budget": {
+    "max_steps": 2400,
+    "max_substeps": 100
+   },
+   "record_policy": {
+    "mode": "full",
+    "block_size": 16
+   },
+   "read_ledger": {
+    "max_entries": 256
+   },
+   "seed": 20261107,
+   "parallel": {
+    "units": 1
+   }
+  }
+ },
+ "steps": 2,
+ "judge": {
+  "criterion": "prop_clearance_ok",
+  "targets": [
+   "judge_01"
+  ]
+ },
+ "probes": [
+  "state_records",
+  "snapshots",
+  "step_plan"
+ ],
+ "params": {},
+ "_needs_registry": true
+}

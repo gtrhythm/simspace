@@ -1,0 +1,32 @@
+{
+ "schema": "rc-plane-geom-gate-report/1.0",
+ "generated": "2026-12-28",
+ "tool": "apps/rc-plane/tools/geom_gate.py(几何对账工具;不进内核/不入主库)",
+ "checks": [
+  {
+   "id": "GG1-hinge-hole-h7",
+   "expectation": "EXP-RC4-hinge-free-play",
+   "holes_checked": 6,
+   "band_mm": [
+    3.0,
+    3.012
+   ],
+   "ok": true,
+   "note": "⌀3 H7(+0.010/0)公差带;设计真源直径逐孔核对;铰链自由量 0.230 ≤ 0.30(design/derived)"
+  },
+  {
+   "id": "GG2-cg-vs-thrust-line",
+   "expectation": "EXP-RC2-trim",
+   "cg_mm": [
+    61.74625235403225,
+    0.0,
+    -4.327968799636459
+   ],
+   "thrust_line_z": -8.0,
+   "height_mm": 3.672,
+   "ok": true,
+   "note": "CG 高于推力线(derived 真源;配平关注点 ⇒ 期望 EXP-RC2 的制造侧几何核对)"
+  }
+ ],
+ "verdict": "PASS"
+}

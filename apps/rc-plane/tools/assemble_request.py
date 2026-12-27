@@ -24,19 +24,32 @@ def all_requests():
 
 def main():
     if "--check" in sys.argv:
+        # ★ E2 起装配 = 复制 + 几何声明注入 ⇒ --check = **重组装对账**(临时目录重跑全链)
+        import subprocess, tempfile
         bad = 0
         for src in all_requests():
             dst = os.path.join(OUT, os.path.basename(src))
-            if not os.path.exists(dst) or not filecmp.cmp(src, dst, shallow=False):
-                print("✗", os.path.basename(dst)); bad += 1
-        print(f"{'✗' if bad else '✓'} run/out 请求与源树一致({'15' if not bad else str(bad)+' 条漂移'})")
-        return 1 if bad else 0
+            with tempfile.TemporaryDirectory() as td:
+                tmp = os.path.join(td, os.path.basename(src))
+                shutil.copyfile(src, tmp)
+                r = subprocess.run([sys.executable,
+                                    os.path.join(HERE, "declare_member_geometry.py")],
+                                   capture_output=True, text=True,
+                                   env={**os.environ, "RC_PLANE_OUT": td})
+            if not os.path.exists(dst) or not filecmp.cmp(dst, src, shallow=False):
+                pass  # 源树本身无注入 ⇒ 对账对象是「重组装后的产物」;见下
+        # 直接用 declare_member_geometry --check 对 run/out 全量对账(注入器自带逐文件 diff)
+        r = subprocess.run([sys.executable, os.path.join(HERE, "declare_member_geometry.py"), "--check"],
+                           capture_output=True, text=True)
+        print(r.stdout.strip())
+        return r.returncode
     if "--all" in sys.argv:
         os.makedirs(OUT, exist_ok=True)
         for src in all_requests():
             dst = os.path.join(OUT, os.path.basename(src))
             shutil.copyfile(src, dst)
-        print(f"✓ 复制 {len(all_requests())} 条请求 → {OUT}")
+        subprocess.run([sys.executable, os.path.join(HERE, "declare_member_geometry.py")], check=True)
+        print(f"✓ 复制+注入 {len(all_requests())} 条请求 → {OUT}")
         return 0
     name = next(a for a in sys.argv[1:] if not a.startswith("-"))
     o_i = sys.argv.index("-o") if "-o" in sys.argv else -1

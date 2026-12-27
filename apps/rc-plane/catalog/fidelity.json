@@ -28,6 +28,21 @@
    "channel": "criteria",
    "delivered": true,
    "reason": "15 场景判据全量在主库(aero.check_* 9 id + asm.* 内置)"
+  },
+  {
+   "channel": "geometry-2.5d",
+   "delivered": true,
+   "reason": "E2:mesh-reconciliation 14/14 件 Δ≤0.32%(≤1% 红线)⇒ geometry.mapping/asset_mesh/geom_size 已接入 15 请求(90 成员注入,6 个 1:1 板件成员);复合件 fuse_01 与外购件(motor/servo/shaft)如实无网格"
+  },
+  {
+   "channel": "manufacturing",
+   "delivered": true,
+   "reason": "E2 骨架:bom/cut-list/nest-sheet/process-card 逐字节或生成;order=blocked(R4 密度/R5 datasheet/R6 电子件缺口)—— 如实封锁,不假下单"
+  },
+  {
+   "channel": "dynamic-cad-full",
+   "delivered": false,
+   "reason": "DYNAMIC-CAD 全量 CAD 未交付(46/65 同族豁免逻辑;fin_v/htail/fuse 板件无独立成员 ⇒ 无几何通道,如实登记)"
   }
  ]
 }

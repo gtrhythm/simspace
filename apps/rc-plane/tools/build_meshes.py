@@ -190,53 +190,27 @@ def build_mesh(part_raw):
         verts.append(p)
         return len(verts) - 1
 
-    def quad_wall(p0, p1, p2, p3):
-        """四边形两面片:p0→p1 方向 × +z ⇒ 外法向。"""
-        a, b, c, d = vi(p0), vi(p1), vi(p2), vi(p3)
-        tris.append((a, b, c))
-        tris.append((a, c, d))
-
-    def y_face(y, xa, xb, outward_down):
-        """y 向外表面:outward_down=True ⇒ 外法向 −y;False ⇒ +y。"""
+    def prism(xa, xb, ya, yb):
+        """一个带×区域的**封闭**小棱柱(12 tri,独立外向定向)。
+        ★ 相邻棱柱的公共面在求和口径里成对反相 ⇒ 全局散度体积 = Σ 棱柱体积 ⇒ 恒精确。"""
         XA, XB = xa / 1000.0, xb / 1000.0
-        Y = y / 1000.0
-        if outward_down:
-            quad_wall((XA, Y, z0), (XB, Y, z0), (XB, Y, z1), (XA, Y, z1))
-        else:
-            quad_wall((XB, Y, z0), (XA, Y, z0), (XA, Y, z1), (XB, Y, z1))
+        YA, YB = ya / 1000.0, yb / 1000.0
+        bot = [(XA, YA, z0), (XB, YA, z0), (XB, YB, z0), (XA, YB, z0)]
+        top = [(XA, YA, z1), (XB, YA, z1), (XB, YB, z1), (XA, YB, z1)]
+        for k in range(4):
+            a, b, c, d = vi(bot[k]), vi(bot[(k + 1) % 4]), vi(top[(k + 1) % 4]), vi(top[k])
+            tris.append((a, b, c)); tris.append((a, c, d))
+        a, b, c, d = vi(bot[0]), vi(bot[1]), vi(bot[2]), vi(bot[3])
+        tris.append((a, c, b)); tris.append((a, d, c))   # 底面(−z,反向)
+        a, b, c, d = vi(top[0]), vi(top[1]), vi(top[2]), vi(top[3])
+        tris.append((a, b, c)); tris.append((a, c, d))   # 顶面(+z)
 
     for k in range(len(ys) - 1):
         ya, yb = ys[k], ys[k + 1]
         if yb - ya <= 1e-12:
             continue
-        ym = (ya + yb) / 2.0
-        regions = band_regions[k]
-        below = band_regions[k - 1] if k > 0 else []
-        above = band_regions[k + 1] if k + 1 < len(ys) - 1 else []
-        # ★ 带间差分定 y 向外表面:本带有、下带没有 ⇒ 材料在上 ⇒ 外法向 −y;
-        #   本带有、上带没有 ⇒ 材料在下 ⇒ 外法向 +y;反差(下有上无/上有下无)同理。
-        for (a, b) in subtract(regions, below):
-            y_face(ya, a, b, True)
-        for (a, b) in subtract(below, regions):
-            y_face(ya, a, b, False)
-        for (a, b) in subtract(regions, above):
-            y_face(yb, a, b, False)
-        for (a, b) in subtract(above, regions):
-            y_face(yb, a, b, True)
-        for (xa, xb) in regions:
-            XA, XB = xa / 1000.0, xb / 1000.0   # mm → m
-            YA, YB = ya / 1000.0, yb / 1000.0
-            A0 = (XA, YA, z0); B0 = (XB, YA, z0)
-            A1 = (XA, YB, z1); B1 = (XB, YB, z1)
-            A0t = (XA, YA, z1); B0t = (XB, YA, z1)
-            # 端盖(上 +z:CCW;下 −z:反向)
-            a, b, c, d = vi(A0t), vi(B0t), vi(B1), vi(A1)
-            tris.append((a, b, c)); tris.append((a, c, d))
-            a, b, c, d = vi(A0), vi(B0), vi((XB, YB, z0)), vi((XA, YB, z0))
-            tris.append((a, c, b)); tris.append((a, d, c))
-            # 侧壁:x=xb(+x 出面)与 x=xa(−x 出面)
-            quad_wall((XB, YA, z0), (XB, YB, z0), (XB, YB, z1), (XB, YA, z1))
-            quad_wall((XA, YB, z0), (XA, YA, z0), (XA, YA, z1), (XA, YB, z1))
+        for (xa, xb) in band_regions[k]:
+            prism(xa, xb, ya, yb)
     # 法线(逐面累加)
     normals = [[0.0, 0.0, 0.0] for _ in verts]
     for (a, b, c) in tris:
