@@ -1347,3 +1347,56 @@
 | 4 | B② 七个库外扩展提升入库(含 `joint.face_hold` 56 面) | p3-dxf | 进行中 |
 | 5 | D 性能第四轮(快照序列化 / L3 调用框架 / 谓词走表) | p3-dxf | 待做 |
 | 6 | 11 件外购缺钢种 + 18 件材料未声明 | 需人 | 真缺口 |
+
+### §3by · 2026-12-27:★★ B② 第一批入主库(6/7)· ★ **「读集声明」是迁移的真关口** · L-11 从 7 处红降到 1 处点名
+
+> **一句话**:p3-dxf 把 6 个库外私有扩展移植进了主库 ⇒ 但 Lead 复核时**发现「已入库」不等于「迁移完成」** ⇒
+> ⇒ 真关口是**读集声明必须按生产空间逐名对齐** ⇒ ⇒ 对齐之后 `model_catalog --validate` **0 失败** · **L-11「一致(无漂移)」** ⇒
+> ⇒ 且顺手**推翻**了一条会引入 1000× 错的口径(「槽契约改 kg」)。
+
+#### 1 · ★ 「读集声明」这条关口是怎么被抓住的(可复用)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | 移植后的 6 条 LibraryEntry 里,`reads` 大多写成 `[]`;`mech.gravity` 写成 `["mass_kg","g"]` | p3-dxf 的 `kernel-rs/src/fixtures.rs` 六条新条目 |
+| 2 | ★ Lead 把这 6 条并进 `models/catalog.json` 试跑 ⇒ **`check_space_library_reads.py` 红 8 处**(空间 6 处 + 用例 2 处),每处都写着「多读(非谓词): …」 | Lead 实测(并入 → 跑 L-11) |
+| 3 | ★ **真源是空间**:生产空间 `apps/flap-plane/models/definition-c.json` 的 `functions[].reads` 才是**槽绑定**的来源(内核 `runtime.rs::build_prepared` 拿 `function.reads` 建槽计划)⇒ ⇒ 库清单里的 `reads` 是**能力面描述** ⇒ ⇒ 描述必须与空间声明**逐名对齐**,否则 L-11 判「清单漏声明 ⇒ 不是描述真源」 | Lead 读 `kernel-rs/src/runtime.rs` + `kernel-rs/src/ext.rs` |
+| 4 | ⇒ **正解**:以生产声明为源**机械提取** ⇒ p3-dxf 已改(gravity=`mass_g_raw`+`g_nominal`;publish=两处声明的并集 61;hertz=15;joint.demand=**member**(不是 pair!);joint.face=15(补 `face_flag`、去掉误加的 `mu_rt`);face_hold=5) | p3-dxf 回执 · 真仓 `b2c3b967` |
+| 5 | ⇒ **终态**:`model_catalog --validate` **0 失败**(fixtures.rs 90 ↔ 目录 94 逐条一致)· **L-11「一致(无漂移)」** ⇒ ⇒ 库外点名从 **7 处降到 1 处**(只剩 `mech.dyn`) | Lead 实测 |
+| 6 | ⇒ 六个条目的 **domain 重映射**(★ 不新增词汇,照 ADR-0075 先例):`mech.gravity`→**kinematics** · `mech.publish`→**fixtures**(与 `conf.setter`/`conf.toggle` 同族:通用通道机制)· `contact.hertz`/`joint.*`→**contact** | Lead 裁决 · `models/catalog.json` |
+
+#### 2 · ★ 被推翻的一条口径(会引入 1000× 错)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | p3-dxf 原稿写:「★ 口径偏差:C 原型槽为克,主仓量纲注册表无 "g" ⇒ **槽契约改 kg**」 | p3-dxf 回执 |
+| 2 | ★ **Lead 实测推翻**:生产空间的读槽是 **`mass_g_raw`(克)** + **`g_nominal`** ⇒ 原型 C `mech_ext.c:720` 的 `weight = (mass_g * 1e-3) * g` 读的就是**克** ⇒ ⇒ **原型与移植同口径,移植里的 `×1e-3` 是对的** ⇒ ⇒ 「改成 kg」不但不必要,还会引入 **1000× 错** | Lead 实测(空间声明 + `ext/mech_ext.c:702–720`) |
+| 3 | ⇒ ⇒ 成员属性里 `mass_g`(kg 表述)与 `mass_g_raw`(克)并存,别混 | 同上 |
+
+#### 3 · ★ 一个「恒 0」的变种(可复用教训)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | 新用例 `mech-gravity-publish` 证的是 **0.5 kg → 4.905 N 的算术** ⇒ ⇒ **不证「槽名绑定」** ⇒ ⇒ 一个「读集声明写错 + 用例仍绿」的组合可以静静过去 | Lead 分析 |
+| 2 | ⇒ ⇒ **正解**:用例的合成空间**改用生产槽名**(`mass_g_raw`=500 克 + `g_nominal`=9.81;publish 用 `total_weight_N_src`→`total_weight_N`;hertz 用 15 个生产槽名)⇒ ⇒ 用例现在**同时**证算术与绑定 ⇒ ⇒ 能力面清单也不用被合成槽名污染 | p3-dxf 回执 |
+| 3 | ⇒ ⇒ **纪律升级**:每个入库模型都要问一句 ——「**这个用例跑的是不是生产槽名?**」 | Lead |
+
+#### 4 · ★ 验收口径拍板:**场景级跨实现对拍**(替代「手算逐位」)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | `mech.dyn`(468 行整车主循环 / 73 读 57 写)的「手算逐位核对」**不可行** ⇒ ⇒ 「核不动」不等于「不能移」⇒ ⇒ 只要验收口径是**机械可跑**的,468 行就不是拒绝的理由 | Lead 裁决 |
+| 2 | ⇒ ⇒ **口径 = 场景级跨实现对拍**(ADR-0074 已立「跨实现对拍」为一等验证):**同一请求** ⇒ (A) 主库实现 vs (B) **原型 ext**(`--registry /tmp/fp-registry`,两源只读)⇒ ⇒ 比 **events / execution_order / summary(除墙钟)/ records(逐字段)** ⇒ ⇒ 唯一应然差异 = `probes.external_extensions`(B 记录了装载的 .so 清单) | p3-dxf 回执(已跑通) |
+| 3 | ⇒ ⇒ 已跑通的三条:**gravity / publish / hertz 逐位一致** ⇒ ⇒ `mech.dyn` 按同口径移植中 | 同上 |
+| 4 | ⚠ **对拍若出数值差异 ⇒ 那是真发现**(哪个量、差多少、谁的物理更合理)⇒ ⇒ **不许**为了让对拍过而改口径 | Lead 纪律 |
+
+#### 5 · 本轮**还没做完**的
+
+| # | 项 | 谁在做 | 状态 |
+|---|---|---|---|
+| 1 | `mech.dyn` 移植(468 行) | p3-dxf | 进行中(验收口径已定) |
+| 2 | joint 链的 per-pair 实例语义(loader 能力缺口)⇒ 三条用例待补 | p3-dxf | 如实登记(不判红) |
+| 3 | D 性能第四轮 | p3-dxf | 待做(建议在 `mech.dyn` 入主库之后做 ⇒ 才有真对象) |
+| 4 | 网格文件的序列化体例(紧凑 + 键排序)与四台逐字同构 | g4-libs | 进行中(29.4 MB → 19.5 MB) |
+| 5 | 爆炸图 `exploded.step`(下单包三件里最后一件) | g4-libs | 已登记缺口 |
+| 6 | 11 件外购缺钢种 + 18 件材料未声明 | 需人 | 真缺口 |
