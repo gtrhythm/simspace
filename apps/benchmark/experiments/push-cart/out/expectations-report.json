@@ -53,6 +53,20 @@
      },
      "note": "前提不成立 ⇒ 这条期望**不适用于本工况** ⇒ 归因「期望错」(适用条件写窄了)"
     },
+    "quantity_production": {
+     "quantity": "moved",
+     "judged_targets": [
+      "cart_0"
+     ],
+     "untouched_on_judged": [],
+     "nonzero_elsewhere_sample": [
+      [
+       "cart_0",
+       1.0
+      ]
+     ],
+     "note": "ok"
+    },
     "attribution_reason": "成立 ⇒ 无需归因"
    }
   },
@@ -109,6 +123,15 @@
      },
      "note": "前提不成立 ⇒ 这条期望**不适用于本工况** ⇒ 归因「期望错」(适用条件写窄了)"
     },
+    "quantity_production": {
+     "quantity": "moved",
+     "judged_targets": [
+      "cart_0"
+     ],
+     "untouched_on_judged": [],
+     "nonzero_elsewhere_sample": [],
+     "note": "ok"
+    },
     "attribution_reason": "期望自己声明的**适用前提**不成立(push_force = 20.0 不满足 > 30.0)⇒ 这条期望不适用于本工况 ⇒ **适用条件写窄了**(不是设计没做到)"
    }
   },
@@ -159,6 +182,15 @@
      "declared": 0,
      "failed": [],
      "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "moved",
+     "judged_targets": [
+      "cart_0"
+     ],
+     "untouched_on_judged": [],
+     "nonzero_elsewhere_sample": [],
+     "note": "ok"
     },
     "attribution_reason": "成立 ⇒ 无需归因"
    }

@@ -1310,6 +1310,50 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 落地说明:[`../docs/design/model-library/gravity-and-planar-motion.md`](../docs/design/model-library/gravity-and-planar-motion.md) ·
 [`../docs/adr/0074-gravity-and-planar-motion.md`](../docs/adr/0074-gravity-and-planar-motion.md)。
 
+### §11.21 飞行推进两原语(`aero.prop@1.0` / `aero.drive@1.0`)
+
+> **一句话**:桨的推力与扭矩(闭式)+ 电机-桨转速积分(半隐式欧拉)—— 兄弟树 flap-plane
+> `ext/aero_ext.c` 的原型**逐字同源**入库(ADR-0075);**飞行推进第一次进主仓能力清单**。
+
+**§11.21.1 `aero.prop@1.0`(T1 · member · 纯闭式)**
+
+- 物理式:推力 `T = K_T·ω²`;负载扭矩 `τ = K_Q·ω²`。
+  桨系数模型 `T = C_T·ρ·n²·D⁴`、`τ = C_Q·ρ·n²·D⁵/(2π)`(n = ω/2π)⇒ 折成 ω 的二次式;
+  **`K_T = C_T·ρ·D⁴/(2π)²`、`K_Q = C_Q·ρ·D⁵/(2π)³` ⇒ ρ(空气密度)与 D(桨径)已被吸收进系数**。
+- 读集(member):`prop_omega` [s^-1] `prop_K_T` [N·s²] `prop_K_Q` [N·m·s²];
+  写集(member):`prop_thrust` [N] `prop_torque` [N·m]。
+- ★ **口径**:`K_T`/`K_Q` 是**外注的数值化系数,不是物理属性** —— 换桨(换 D/C_T)或换气压
+  (换 ρ)必须**重注系数**;条目本身不携带 ρ/D。失败:任一输入非有限 ⇒ 红。
+- 用例 `aero-prop-thrust`(**人工手算核对**):ω = 200 s^-1、K_T = 1.25e-5 N·s²、K_Q = 2.5e-7 N·m·s²
+  ⇒ ω² = 4.0e4 ⇒ **推力 T = 1.25e-5 × 4.0e4 = 0.5 N**、**扭矩 τ = 2.5e-7 × 4.0e4 = 0.01 N·m**;
+  判据 `prop_thrust ≤ 0.5`(margin = 0.0)⇒ 成立。
+
+**§11.21.2 `aero.drive@1.0`(T2 · member · 半隐式欧拉)**
+
+- 物理式(逐步,dt = `view.step()`):
+  ① 电机稳态转矩-转速直线:`I = (V − k_t·ω)/R`,`T_m = k_t·I`(标准直流电机稳态特性;
+     **不是瞬态模型**:电感暂态/换向损失/温升降额都不在);
+  ② 桨负载扭矩:`τ = K_Q·ω²`(与 §11.21.1 同口径);
+  ③ 转动方程 + **半隐式欧拉**(ω 先更新、θ 用**新** ω):`α = (T_m − τ)/J`,
+     `ω' = ω + α·dt`,`θ' = θ + ω'·dt`;
+  ④ 能量累积:`P = V·I`,`E' = E + P·dt`。
+- 读集(member):`prop_theta` [1](框架词表无弧度 ⇒ 无量纲)· `prop_omega` [s^-1] ·
+  `motor_V_supply` [V] · `motor_k_t` [N·m/A] · `motor_R_w` [Ω] · `J_total` [kg·m²] ·
+  `prop_K_Q` [N·m·s²] · `energy_J` [J];
+  写集(member):`prop_theta` · `prop_omega` · `motor_current` [A] · `motor_torque` [N·m] ·
+  `electrical_power` [W] · `energy_J` [J]。
+- 失败:任一输入非有限,**或 `J ≤ 0` / `R ≤ 0` / `k_t ≤ 0`** ⇒ 红(与原型逐字同源)。
+- ★ T2 ⇒ **ω/θ/E 依赖步长**(一阶)⇒ 判据须写明步长。
+- 用例 `aero-drive-spinup`(**人工手算核对**,1 步 · dt = 0.1 s):
+  初态 θ=0、ω=0、E=0;V = 6 V、k_t = 0.01 N·m/A、R = 3 Ω、J = 2e-4 kg·m²、K_Q = 2.5e-7 N·m·s²
+  ⇒ ① `I = (6 − 0)/3 = 2 A`、`T_m = 0.01 × 2 = 0.02 N·m`;
+  ② `τ = 2.5e-7 × 0² = 0`;
+  ③ `α = 0.02 / 2e-4 = 100 s^-2` ⇒ **ω₁ = 0 + 100 × 0.1 = 10 s^-1**、**θ₁ = 0 + 10 × 0.1 = 1.0**;
+  ④ `P = 6 × 2 = 12 W` ⇒ **E₁ = 0 + 12 × 0.1 = 1.2 J**;
+  判据 `prop_theta ≥ 0.9`(margin = 0.1)⇒ 成立。
+
+落地说明:[`../docs/adr/0075-aero-propulsion.md`](../docs/adr/0075-aero-propulsion.md)(来源 · 备选 · 不做什么)。
+
 ## §12 行为库 `cs-v1`(咖啡机开关执行器)
 
 > **一句话**:这一节是**咖啡机开关执行器**三个行为(`cs.actuate@2.0` / `cs.mount@2.0` /

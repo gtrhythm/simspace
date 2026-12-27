@@ -682,7 +682,7 @@
      "joint.demand@1.0"
     ],
     "form": "面接口承载 / 脱开判定",
-    "status": "未入主仓库 · 未进 L-11 · 无 conformance 用例",
+    "status": "原型在兄弟树(未入库) · 未进 L-11 · 无 conformance 用例(aero.thrust 已于 2026-12-27 由 ADR-0075 入库,本条不受影响)",
     "note": "★ 覆盖「某个面脱开/滑移」;「整体散架(intact / failure_force)」仍缺 ⇒ 缺口状态不变"
    },
    "grain": "L2",
@@ -765,14 +765,14 @@
     "推力 ≥ 阻力 + 剩余推力"
    ],
    "existing_implementation": {
-    "where": "simspace-apps/flap-plane/ext/aero_ext.c",
+    "where": "kernel-rs/src/fixtures.rs(simspace_fx_aero_prop / simspace_fx_aero_drive)",
     "model_ids": [
      "aero.prop@1.0",
      "aero.drive@1.0"
     ],
     "form": "代理式(桨系数外注 · 电机-桨转速积分)",
-    "status": "未入主仓库 · 未进 L-11 · 无 conformance 用例",
-    "note": "★ 物理与出处见该文件头注释;主仓仍无该条目 ⇒ 缺口状态不变"
+    "status": "已入主仓 · 已进 catalog(86 条)· 有 conformance 用例(aero-prop-thrust / aero-drive-spinup)",
+    "note": "★ 2026-12-27 ADR-0075 关闭;原型出处 /simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c(只读来源);★ 升力/阻力仍缺 ⇒ 「飞起来」未解决"
    },
    "grain": "L1",
    "id": "aero.thrust",
@@ -783,10 +783,10 @@
     "airspeed"
    ],
    "spec": "docs/design/model-library/segmented-abstraction.md §4.5;docs/design/adr/0074-gravity-and-planar-motion.md",
-   "status": "已登记规格",
+   "status": "已实现",
    "tier": "T2",
    "type": "model",
-   "why": "★ 与水推进 `hyd.propulsion` 同族 ⇒ 飞行推进未建模 ⇒ ⇒ ★ **兄弟树已有代理式实现**(`/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c`):`aero.prop@1.0`(桨推力/扭矩 `T=K_T·ω²` / `τ=K_Q·ω²`,系数由 `design/derived.json` 注入)+ `aero.drive@1.0`(电机-桨转速积分,直流电机 `T_m(ω)=k_t·(V−k_t·ω)/R`)⇒ ⇒ **不是「零能力」,是「未入主仓库」**",
+   "why": "★ **已实现**(2026-12-27 · ADR-0075):`aero.prop@1.0`(T=K_T·ω²、τ=K_Q·ω²,闭式)+ `aero.drive@1.0`(直流电机稳态直线 + 半隐式欧拉);用例数值人工手算逐位核对(0.5 N / θ₁=1.0);**剩余缺口**:升力(aero.lift)/阻力(aero.drag)仍缺 ⇒ 飞行器离「能判一架飞机」还差机翼气动",
    "writes": [
     "thrust_force"
    ]
@@ -803,7 +803,7 @@
      "mech.check_balance@1.0"
     ],
     "form": "配平 / 静力判据",
-    "status": "未入主仓库 · 未进 L-11 · 无 conformance 用例",
+    "status": "原型在兄弟树(未入库) · 未进 L-11 · 无 conformance 用例(aero.thrust 已于 2026-12-27 由 ADR-0075 入库,本条不受影响)",
     "note": "★ 覆盖「配平点存在」;「闭环飞控」部分仍缺 ⇒ 缺口状态不变"
    },
    "grain": "L2",

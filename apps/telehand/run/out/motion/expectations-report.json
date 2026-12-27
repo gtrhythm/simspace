@@ -56,6 +56,33 @@
      "failed": [],
      "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
     },
+    "quantity_production": {
+     "quantity": "motion_ratio",
+     "judged_targets": [
+      "wrist_joint",
+      "master_drive_thumb",
+      "master_drive_index",
+      "master_drive_middle",
+      "master_drive_ring",
+      "master_drive_pinky"
+     ],
+     "untouched_on_judged": [],
+     "nonzero_elsewhere_sample": [
+      [
+       "wrist_joint",
+       1.0
+      ],
+      [
+       "master_drive_thumb",
+       1.0
+      ],
+      [
+       "master_drive_middle",
+       1.0
+      ]
+     ],
+     "note": "ok"
+    },
     "attribution_reason": "成立 ⇒ 无需归因"
    }
   },
@@ -113,6 +140,32 @@
      "failed": [],
      "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
     },
+    "quantity_production": {
+     "quantity": "tip_force_ratio",
+     "judged_targets": [
+      "master_drive_thumb",
+      "master_drive_index",
+      "master_drive_middle",
+      "master_drive_ring",
+      "master_drive_pinky"
+     ],
+     "untouched_on_judged": [],
+     "nonzero_elsewhere_sample": [
+      [
+       "master_drive_thumb",
+       2.880055642944342
+      ],
+      [
+       "master_drive_middle",
+       1.219763877028298
+      ],
+      [
+       "master_drive_index",
+       1.5359710290041066
+      ]
+     ],
+     "note": "ok"
+    },
     "attribution_reason": "成立 ⇒ 无需归因"
    }
   },
@@ -153,10 +206,589 @@
      "what_would_make_it_discriminating": "人手模型换成『力由人给定、角度由动力学积分』(mech.revolute 积分人的关节)或接入外部求解器(T3)。"
     }
    }
+  },
+  {
+   "id": "E5.backlash-within-target",
+   "layer": "L2",
+   "title": "运动链回差在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4;这 7 个量按运动链广播,freeze 预算口径下只有这四条关节对可写)的回差 backlash_deg 应在 [0.0, 0.6] deg 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/backlash_max_deg = 0.6 deg;设计值(优化前口径)是 hand/shaft/backlash_deg = 0.25 deg(棘爪间隙 0.20° + 卷筒槽隙 0.05°,provenance level C,待装配后回差实测)⇒ 期望判的是\"实测回差不超过设计目标 0.6\",不是\"等于设计值 0.25\"。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "5464192c4c8100cea718b6072a5aba07ac50dff7f17248e3dc7d6237b18a33cc",
+      "digest_2": "5464192c4c8100cea718b6072a5aba07ac50dff7f17248e3dc7d6237b18a33cc",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "arm_joint_1": "成立",
+     "arm_joint_2": "成立",
+     "arm_joint_3": "成立",
+     "arm_joint_4": "成立"
+    },
+    "observed_quantities": [
+     "backlash_deg"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "backlash_deg",
+     "judged_targets": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "untouched_on_judged": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "nonzero_elsewhere_sample": [
+      [
+       "master_drive_thumb",
+       0.25094128780628633
+      ],
+      [
+       "master_drive_middle",
+       0.25094128780628633
+      ],
+      [
+       "master_drive_index",
+       0.25094128780628633
+      ]
+     ],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E6.cable-loss-within-target",
+   "layer": "L2",
+   "title": "绳传动沿程损耗在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4)的沿程损耗 loss_frac 应在 [0.0, 0.25] 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/cable_loss_max_frac = 0.25;相关设计口径:arm/cable/pre_tension 的注释\"T_nom ≥ ΔT/0.15\"(弓形效应判据按 15% 损耗反解预紧)⇒ 判据的 0.25 比 15% 反解口径更宽松,是**安全上限**而非设计点。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "5c3c648f4e9327429a0b538807401dbfb982c748536b5c76d470fd570cc97988",
+      "digest_2": "5c3c648f4e9327429a0b538807401dbfb982c748536b5c76d470fd570cc97988",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "arm_joint_1": "成立",
+     "arm_joint_2": "成立",
+     "arm_joint_3": "成立",
+     "arm_joint_4": "成立"
+    },
+    "observed_quantities": [
+     "loss_frac"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "loss_frac",
+     "judged_targets": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "untouched_on_judged": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "nonzero_elsewhere_sample": [
+      [
+       "remote_tendon_index",
+       0.23033458750676017
+      ],
+      [
+       "bowden_thumb",
+       0.23033458750676017
+      ],
+      [
+       "remote_tendon_thumb",
+       0.23033458750676017
+      ]
+     ],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E7.tension-variation-within-target",
+   "layer": "L2",
+   "title": "索张力波动在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4)的张力波动 tension_var 应在 [−0.15, 0.15] 内(全程 max 过判;双侧对称 ⇒ 抛体两侧都算被推翻)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/tension_variation_max_frac = 0.15;同一口径的力学出处:arm/cable/pre_tension(预紧 2 N 由弓形效应判据按 ΔT/0.15 反解 ⇒ 0.15 正是\"张力波动/预紧\"的设计比例)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "72fa45fa7aca90de397025d3bafe5fe149b0c0240bd4fbfa532883b66c5c0ec6",
+      "digest_2": "72fa45fa7aca90de397025d3bafe5fe149b0c0240bd4fbfa532883b66c5c0ec6",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "arm_joint_1": "成立",
+     "arm_joint_2": "成立",
+     "arm_joint_3": "成立",
+     "arm_joint_4": "成立"
+    },
+    "observed_quantities": [
+     "tension_var"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "tension_var",
+     "judged_targets": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "untouched_on_judged": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "nonzero_elsewhere_sample": [],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E8.assist-gain-at-least-2",
+   "layer": "L2",
+   "title": "助力增益达到设计目标(人机增益 ≥ 2)",
+   "statement": "G-worn-motion 工况全程,在**助力离合级**(助力弹簧作用处,五条 master_clutch_* 对)读的助力增益 assist_gain 应 ≥ 2.0(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "下限来自设计目标真源 params.json#/targets/assist_gain_min = 2.0;可达成性出处:assist/clutch_capacity = 3.0 N·m(每指超越离合轮,对最大助力力矩 1.2 N·m 有 2.5× 裕度,provenance level B)⇒ 2.0 的目标在助力硬件能力之内。★ 作用对象口径:assist_gain 的源头是预算轨属性 assist_gain_in(=3.255,只放在 5 个 master_clutch_* 对上)⇒ 增益必须在助力离合级读;臂关节上框架没有这个量(独立覆盖缺口,见台账 §3bp)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "7f79b5b66524489eb360f7f9b91c9900cac999a69197d2643d7ed4b1f4879208",
+      "digest_2": "7f79b5b66524489eb360f7f9b91c9900cac999a69197d2643d7ed4b1f4879208",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "master_clutch_thumb": "成立",
+     "master_clutch_index": "成立",
+     "master_clutch_middle": "成立",
+     "master_clutch_ring": "成立",
+     "master_clutch_pinky": "成立"
+    },
+    "observed_quantities": [
+     "assist_gain"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "assist_gain",
+     "judged_targets": [
+      "master_clutch_thumb",
+      "master_clutch_index",
+      "master_clutch_middle",
+      "master_clutch_ring",
+      "master_clutch_pinky"
+     ],
+     "untouched_on_judged": [],
+     "nonzero_elsewhere_sample": [
+      [
+       "master_clutch_middle",
+       3.255274705682466
+      ],
+      [
+       "master_clutch_thumb",
+       3.255274705682466
+      ],
+      [
+       "master_clutch_index",
+       3.255274705682466
+      ]
+     ],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E9.tip-force-within-envelope",
+   "layer": "L2",
+   "title": "远端指尖力在安全包络内",
+   "statement": "G-worn-motion 工况全程,五指远端指尖力 tip_force_N 应在 [0.0, 1000.0] N 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限 1000.0 N 是**空间判据自带的安全上限**(声明值:空间 criteria tip_force_ok params.max;params.json 的 targets 只给了**下限** tip_force_min_N micro 8 N / force 50 N ⇒ 下限归 E2 判,本条只判安全包络)。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "9fdec69a66cdf1dfaa26acc32dc67644affaf71f11cdb11a43ce65fc95de9c10",
+      "digest_2": "9fdec69a66cdf1dfaa26acc32dc67644affaf71f11cdb11a43ce65fc95de9c10",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "arm_joint_1": "成立",
+     "arm_joint_2": "成立",
+     "arm_joint_3": "成立",
+     "arm_joint_4": "成立"
+    },
+    "observed_quantities": [
+     "tip_force_N"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "tip_force_N",
+     "judged_targets": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "untouched_on_judged": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "nonzero_elsewhere_sample": [
+      [
+       "remote_drive_index",
+       10.0
+      ],
+      [
+       "pad_contact_index",
+       10.0
+      ],
+      [
+       "remote_drive_thumb",
+       10.0
+      ]
+     ],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E10.energy-within-target",
+   "layer": "L2",
+   "title": "单次握合能耗在设计目标内",
+   "statement": "G-worn-motion 工况全程,传动链能耗 energy_J 应在 [0.0, 120.0] J 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/energy_max_J = 120.0 J。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "d68667ac994f39886a41ff953c4fb4e0b59839adc720968a326cf9855936b69f",
+      "digest_2": "d68667ac994f39886a41ff953c4fb4e0b59839adc720968a326cf9855936b69f",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "arm_joint_1": "成立",
+     "arm_joint_2": "成立",
+     "arm_joint_3": "成立",
+     "arm_joint_4": "成立"
+    },
+    "observed_quantities": [
+     "energy_J"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "energy_J",
+     "judged_targets": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "untouched_on_judged": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "nonzero_elsewhere_sample": [
+      [
+       "remote_drive_index",
+       0.32
+      ],
+      [
+       "remote_drive_thumb",
+       0.32
+      ],
+      [
+       "remote_drive_middle",
+       0.32
+      ]
+     ],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
+  },
+  {
+   "id": "E11.fidelity-within-target",
+   "layer": "L2",
+   "title": "主端-远端角度保真在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4)的角度误差 angle_err_deg 应 ≤ 2.0 deg(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/fidelity_max_deg = 2.0 deg。"
+   },
+   "conclusion": "成立",
+   "attribution": null,
+   "evidence": {
+    "soundness": {
+     "determinism": {
+      "ok": true,
+      "digest": "a0826c2063a716caef743728e4a1a6b3cbc66484abdaf02d98a3a5024c66f1de",
+      "digest_2": "a0826c2063a716caef743728e4a1a6b3cbc66484abdaf02d98a3a5024c66f1de",
+      "reason": ""
+     },
+     "dimension-sanity": {
+      "ok": true,
+      "problems": [],
+      "note": "期望声明的物理边界也在这一步查(超界 ⇒ 期望错)"
+     },
+     "baseline-regression": {
+      "ok": true,
+      "returncode": 0,
+      "stdout_tail": "一致 ✓(7 个变体)\n",
+      "stderr_tail": ""
+     },
+     "cross-implementation": {
+      "ok": true,
+      "problems": [],
+      "note": "这条期望不读指尖力比值 ⇒ 无跨实现对拍点"
+     }
+    },
+    "per_target": {
+     "arm_joint_1": "成立",
+     "arm_joint_2": "成立",
+     "arm_joint_3": "成立",
+     "arm_joint_4": "成立"
+    },
+    "observed_quantities": [
+     "angle_err_deg"
+    ],
+    "preconditions": {
+     "ok": true,
+     "declared": 0,
+     "failed": [],
+     "note": "这条期望没声明适用前提 ⇒ 前提恒成立"
+    },
+    "quantity_production": {
+     "quantity": "angle_err_deg",
+     "judged_targets": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "untouched_on_judged": [
+      "arm_joint_1",
+      "arm_joint_2",
+      "arm_joint_3",
+      "arm_joint_4"
+     ],
+     "nonzero_elsewhere_sample": [
+      [
+       "master_drive_thumb",
+       0.25
+      ],
+      [
+       "master_drive_middle",
+       0.25
+      ],
+      [
+       "master_drive_index",
+       0.25
+      ]
+     ],
+     "note": "ok"
+    },
+    "attribution_reason": "成立 ⇒ 无需归因"
+   }
   }
  ],
  "counts": {
-  "成立": 2,
+  "成立": 9,
   "不成立": 0,
   "判不了": 2
  },
@@ -165,21 +797,13 @@
   "note": "★ 兄弟树 H02–H04 口径;本轮**只报告不判红**(--strict-discipline 才判红)",
   "H02_reverse_reconciliation": {
    "criteria_total": 9,
-   "criteria_covered_by_expectation": 2,
-   "orphan_criteria": [
-    "fidelity_ok",
-    "backlash_ok",
-    "cable_loss_ok",
-    "tension_variation_ok",
-    "assist_gain_ok",
-    "tip_force_ok",
-    "energy_ok"
-   ],
-   "ok": false,
+   "criteria_covered_by_expectation": 9,
+   "orphan_criteria": [],
+   "ok": true,
    "detail": "每条判据都该有期望出处(无主判据 = 红)"
   },
   "H03_unique_writer": {
-   "observed_quantities": 2,
+   "observed_quantities": 9,
    "no_writer": [],
    "multi_writer": [],
    "injected_attribute": [],
@@ -187,15 +811,10 @@
    "detail": "观测量必须有**唯一写者**;属性(运行期只读)不能冒充观测量"
   },
   "H04_criterion_basis_declared": {
-   "expectations_without_basis": [
-    "E1.motion-realized",
-    "E2.tip-force-delivered",
-    "E3.wrist-carrying",
-    "E4.master-effort-within-human-limit"
-   ],
-   "ok": false,
+   "expectations_without_basis": [],
+   "ok": true,
    "detail": "判定窗口与标准步长必须写在期望里(先声明后仿真)"
   },
-  "ok": false
+  "ok": true
  }
 }

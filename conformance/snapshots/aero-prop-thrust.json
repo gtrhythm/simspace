@@ -1,0 +1,181 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "scope_enter",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "function": "prop_load",
+        "targets": [
+          "prop"
+        ]
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "scope_exit",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "function": "prop_load",
+        "count": 1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "prop_thrust_ok",
+        "target": "prop",
+        "conclusion": "成立"
+      }
+    }
+  ],
+  "execution_order": [
+    {
+      "function": "prop_load",
+      "target": "prop"
+    }
+  ],
+  "exit_code": 0,
+  "kernel_issued": "420d5816150756004e0803110d520a1551124441531a45001706405c5710170b5a0c18530a574f4a0a084741580054155b014459035c4f514a4317064c425516",
+  "probes": {},
+  "provenance": {
+    "definition_id": "aero-prop",
+    "extensions": [
+      {
+        "id": "aero.prop",
+        "version": "1.0"
+      },
+      {
+        "id": "conf.criterion",
+        "version": "1.0"
+      }
+    ],
+    "hash": "96937009f5ab90f59f94afe8046e731c71007dbd0808ccd226e1a5b01abade43",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 16
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261227,
+    "space_id": "aero-prop",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "成立",
+      "witness": {
+        "time": 0.1,
+        "target": "prop",
+        "quantity": "prop_thrust",
+        "mode": "member",
+        "value": 0.5,
+        "threshold": 0.5,
+        "margin": 0.0,
+        "margin_saturated": false,
+        "dimension": "N"
+      },
+      "dependency": {
+        "definition": "prop_thrust_ok",
+        "parameters": {
+          "threshold": {
+            "value": 0.5,
+            "dim": "N"
+          }
+        },
+        "extension": {
+          "id": "conf.criterion",
+          "version": "1.0"
+        },
+        "window": {
+          "prop_thrust@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.5
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "aero-prop",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 100
+    },
+    "budget_used": {
+      "extension_calls": 1,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.000646
+    },
+    "conclusion_counts": {
+      "不成立": 0,
+      "判不了": 0,
+      "成立": 1
+    },
+    "conclusion_counts_by_criterion": {
+      "prop_thrust_ok": {
+        "不成立": 0,
+        "判不了": 0,
+        "成立": 1
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.1
+}

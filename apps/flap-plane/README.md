@@ -125,6 +125,12 @@ ADR-0071 可证伪三件套：source / applies_if / falsifiers；原表语义·�
 | `mech_ext.c` | **7** | `mech.dyn` · `mech.gravity` · `mech.publish` · `mech.check_le` · `mech.check_ge` · `mech.check_eq` · `mech.check_balance` |
 | **并集** | **22** | 12 + 3 + 7,无跨文件重复 |
 
+★ **已入库的开头两个**（2026-12-27 · ADR-0075，"22 个"路线图的第一次兑现）：`aero.prop@1.0` +
+`aero.drive@1.0` 已进 `models/catalog.json`（86 条）与 conformance（§11.21 · 用例
+aero-prop-thrust / aero-drive-spinup），`aero.thrust` 缺口关闭；它们的 **app 级 L-11 读集对账**
+由全库演示空间 [`../benchmark/experiments/propulsion/`](../../benchmark/experiments/propulsion/README.md)
+承载（propulsion.space.json · 负向测试已证 L-11 能抓它的读集漂移）。
+
 ★ **文档与实现对不上时,以实现为准、并把差异写下来**（源树只读 ⇒ 只登记、不改它）：
 两条头注释都是**陈旧的** —— `aero_ext.c:15` 写"注册项(8 个)"但 `entries[]` 实注册 **12** 个
 （多出 `aero.publish` · `aero.rudder` · `aero.rudder_peak` · `aero.surface_peak`）；
@@ -137,9 +143,15 @@ ADR-0071 可证伪三件套：source / applies_if / falsifiers；原表语义·�
 
 ## 7 · 诚实边界（★ 尚未升为第五台 app 的三条）
 
+0. ★ **它飞不起来** —— **升力与阻力仍缺**（`aero.lift` / `aero.drag` 经核兄弟树也无实现 ⇒ 缺口成立），
+   桨推力/扭矩（`aero.prop`/`aero.drive`，ADR-0075 已入库）只解决"推进"，不解决"机翼气动" ⇒
+   「能判一架飞机」的物理**没有解决**，这条是本 app 所有结论的**第一前提**。
 1. **模型仍是私有扩展，未入主仓库** ⇒ `tools/validate/check_space_library_reads.py`（L-11）不覆盖它
    —— 这也是本 app **不放 `space/` 目录**的原因（放进被扫目录会 `impl_not_in_catalog` 判红）；
    空间定义以 `models/definition-*.json` 形态住在 app 内（Lead 2026-12-26 落位规格）。
+   ★ 例外：已入库的 `aero.prop` / `aero.drive` 的 app 级读集对账由
+   [`../benchmark/experiments/propulsion/`](../../benchmark/experiments/propulsion/README.md)
+   （全库演示空间）承载 —— **库级覆盖已闭合**，但那是库的演示，不是这台车的场景。
 2. **八道按 `apps/*` 硬编码清单扫的门禁不审它**（缺 `catalog` 制造真源 / `visual-map` /
    `manufacturing` / `run/out`）⇒ 它现在**不是可下单制造包**。
 3. **静态几何/降维类期望（EXP-G*/S*/J*）在主仓框架里没有对应判据** ⇒ 只登记在

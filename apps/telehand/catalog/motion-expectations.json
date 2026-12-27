@@ -1,10 +1,23 @@
 {
  "schema": "simspace-motion-expectations/1.0",
- "note": "运动期望声明(ADR-0071 的**可证伪三件套**:source / applies_if / falsifiers)。每条期望:①说的是什么(source 出处)②在什么工况下适用(applies_if)③什么情况算它被推翻(falsifiers)④不成立时怎么归因。★ 归因**四分类**:仿真错 / 期望错 / 设计缺口 / 未覆盖 —— 由 tools/validate/check_motion_expectations.py 按 ADR-0071 的仲裁程序执行(**先查仿真,后查期望**)。",
+ "note": "运动期望声明(ADR-0071 的**可证伪三件套**:source / applies_if / falsifiers)。每条期望:①说的是什么(source 出处)②在什么工况下适用(applies_if)③什么情况算它被推翻(falsifiers)④不成立时怎么归因。★ 归因**四分类**:仿真错 / 期望错 / 设计缺口 / 未覆盖 —— 由 tools/validate/check_motion_expectations.py 按 ADR-0071 的仲裁程序执行(**先查仿真,后查期望**)。 2026-12-27:E5–E11 七条补齐(判据↔期望双向对账 H02 归零),E1–E4 补 criterion_basis(H04 归零)。★ 判定目标口径:这 7 个量按运动链广播,写者 freeze_budget(谓词 freeze_role=freeze)只在 arm_joint_1–4 四条关节对上可写 ⇒ 判定目标 = arm_joint_1–4(不是五指 master_shaft 对)。",
  "arbitration": {
-  "order": ["simulation-soundness", "expectation-falsifier", "attribution"],
-  "soundness_checks": ["determinism", "dimension-sanity", "baseline-regression"],
-  "attribution_classes": ["仿真错", "期望错", "设计缺口", "未覆盖"],
+  "order": [
+   "simulation-soundness",
+   "expectation-falsifier",
+   "attribution"
+  ],
+  "soundness_checks": [
+   "determinism",
+   "dimension-sanity",
+   "baseline-regression"
+  ],
+  "attribution_classes": [
+   "仿真错",
+   "期望错",
+   "设计缺口",
+   "未覆盖"
+  ],
   "note": "★ 先查仿真:确定性/量纲/基线任一不过 ⇒ 结论归『仿真错』,**不许**先去怀疑期望。★ 期望自身与声明的物理边界冲突 ⇒ 归『期望错』。★ 仿真与期望都没问题而设计没做到 ⇒ 归『设计缺口』。★ 框架根本没有这个能力(重力/接触/姿态)⇒ 归『未覆盖』。"
  },
  "expectations": [
@@ -21,13 +34,29 @@
    "applies_if": {
     "variant": "G-worn-motion",
     "criterion": "motion_ok",
-    "targets": ["wrist_joint", "master_drive_thumb", "master_drive_index", "master_drive_middle", "master_drive_ring", "master_drive_pinky"]
+    "targets": [
+     "wrist_joint",
+     "master_drive_thumb",
+     "master_drive_index",
+     "master_drive_middle",
+     "master_drive_ring",
+     "master_drive_pinky"
+    ]
    },
    "falsifiers": [
-    {"kind": "criterion-not成立", "criterion": "motion_ok", "detail": "任一作用对象的 motion_ratio 窗口最大值 < 0.99 ⇒ 指令没被执行到位。"}
+    {
+     "kind": "criterion-not成立",
+     "criterion": "motion_ok",
+     "detail": "任一作用对象的 motion_ratio 窗口最大值 < 0.99 ⇒ 指令没被执行到位。"
+    }
    ],
    "consistency": [],
-   "attribution_hint": "这条判的是**仿真自己的执行** ⇒ 不成立 ⇒ 『仿真错』,不关设计。"
+   "attribution_hint": "这条判的是**仿真自己的执行** ⇒ 不成立 ⇒ 『仿真错』,不关设计。",
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   }
   },
   {
    "id": "E2.tip-force-delivered",
@@ -42,10 +71,20 @@
    "applies_if": {
     "variant": "G-worn-motion",
     "criterion": "tip_force_ratio_ok",
-    "targets": ["master_drive_thumb", "master_drive_index", "master_drive_middle", "master_drive_ring", "master_drive_pinky"]
+    "targets": [
+     "master_drive_thumb",
+     "master_drive_index",
+     "master_drive_middle",
+     "master_drive_ring",
+     "master_drive_pinky"
+    ]
    },
    "falsifiers": [
-    {"kind": "criterion-not成立", "criterion": "tip_force_ratio_ok", "detail": "窗口内最大比值 < 0.9 ⇒ 设计没把力送到远端。"}
+    {
+     "kind": "criterion-not成立",
+     "criterion": "tip_force_ratio_ok",
+     "detail": "窗口内最大比值 < 0.9 ⇒ 设计没把力送到远端。"
+    }
    ],
    "consistency": [
     {
@@ -56,7 +95,12 @@
      "note": "★ 期望自身的一致性边界:指尖力若超过索的破断载荷 ⇒ 这条期望的要求**物理上不可能** ⇒ 归『期望错』而不是『设计缺口』。"
     }
    ],
-   "attribution_hint": "仿真与期望都没问题而力不够 ⇒ 『设计缺口』(力级/增力级/传动比不够)。"
+   "attribution_hint": "仿真与期望都没问题而力不够 ⇒ 『设计缺口』(力级/增力级/传动比不够)。",
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   }
   },
   {
    "id": "E3.wrist-carrying",
@@ -71,7 +115,9 @@
    "applies_if": {
     "variant": "G-worn-motion",
     "criterion": null,
-    "targets": ["wrist_joint"]
+    "targets": [
+     "wrist_joint"
+    ]
    },
    "falsifiers": [],
    "uncovered_reason": {
@@ -80,7 +126,12 @@
     "registration": "docs/design/library-gap-ledger.md"
    },
    "consistency": [],
-   "attribution_hint": "判不了 ⇒ 归『未覆盖』(第四槽的正当用途),不许塞进第四槽当归因。"
+   "attribution_hint": "判不了 ⇒ 归『未覆盖』(第四槽的正当用途),不许塞进第四槽当归因。",
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   }
   },
   {
    "id": "E4.master-effort-within-human-limit",
@@ -94,7 +145,13 @@
    "applies_if": {
     "variant": "G-worn-motion",
     "criterion": null,
-    "targets": ["master_drive_thumb", "master_drive_index", "master_drive_middle", "master_drive_ring", "master_drive_pinky"]
+    "targets": [
+     "master_drive_thumb",
+     "master_drive_index",
+     "master_drive_middle",
+     "master_drive_ring",
+     "master_drive_pinky"
+    ]
    },
    "falsifiers": [],
    "vacuous_reason": {
@@ -102,7 +159,314 @@
     "what_would_make_it_discriminating": "人手模型换成『力由人给定、角度由动力学积分』(mech.revolute 积分人的关节)或接入外部求解器(T3)。"
    },
    "consistency": [],
-   "attribution_hint": "恒真 ⇒ 不产出归因(登记为『无鉴别力的期望』)。"
+   "attribution_hint": "恒真 ⇒ 不产出归因(登记为『无鉴别力的期望』)。",
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   }
+  },
+  {
+   "id": "E5.backlash-within-target",
+   "layer": "L2",
+   "title": "运动链回差在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4;这 7 个量按运动链广播,freeze 预算口径下只有这四条关节对可写)的回差 backlash_deg 应在 [0.0, 0.6] deg 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/backlash_max_deg = 0.6 deg;设计值(优化前口径)是 hand/shaft/backlash_deg = 0.25 deg(棘爪间隙 0.20° + 卷筒槽隙 0.05°,provenance level C,待装配后回差实测)⇒ 期望判的是\"实测回差不超过设计目标 0.6\",不是\"等于设计值 0.25\"。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "backlash_ok",
+    "targets": [
+     "arm_joint_1",
+     "arm_joint_2",
+     "arm_joint_3",
+     "arm_joint_4"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "backlash_ok",
+     "detail": "窗口最大值 > 0.6 deg ⇒ 回差超出设计目标(间隙放大或张紧失效)。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "backlash_deg",
+     "max": 0.6,
+     "unit": "deg",
+     "source": "apps/telehand/catalog/params.json#/targets/backlash_max_deg",
+     "note": "回差若超上限,与 hand/shaft/tensioner(恒力张紧 2 N,作用=消除绳松弛)矛盾 ⇒ 优先怀疑张紧/装配,归『设计缺口』而不是『仿真错』。"
+    }
+   ],
+   "attribution_hint": "不成立 ⇒ 『设计缺口』(间隙链/恒力张紧器没把回差压住)。"
+  },
+  {
+   "id": "E6.cable-loss-within-target",
+   "layer": "L2",
+   "title": "绳传动沿程损耗在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4)的沿程损耗 loss_frac 应在 [0.0, 0.25] 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/cable_loss_max_frac = 0.25;相关设计口径:arm/cable/pre_tension 的注释\"T_nom ≥ ΔT/0.15\"(弓形效应判据按 15% 损耗反解预紧)⇒ 判据的 0.25 比 15% 反解口径更宽松,是**安全上限**而非设计点。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "cable_loss_ok",
+    "targets": [
+     "arm_joint_1",
+     "arm_joint_2",
+     "arm_joint_3",
+     "arm_joint_4"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "cable_loss_ok",
+     "detail": "窗口最大值 > 0.25 ⇒ 沿程损耗超出安全上限(弓形效应/导轮摩擦失控)。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "loss_frac",
+     "max": 0.25,
+     "unit": "1",
+     "source": "apps/telehand/catalog/params.json#/targets/cable_loss_max_frac",
+     "note": "与 arm/cable/pre_tension(预紧按 15% 损耗反解)自洽:损耗超 25% ⇒ 预紧设计点已不成立。"
+    }
+   ],
+   "attribution_hint": "不成立 ⇒ 『设计缺口』(绳传动沿程损耗:弓形/导轮/包角)。"
+  },
+  {
+   "id": "E7.tension-variation-within-target",
+   "layer": "L2",
+   "title": "索张力波动在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4)的张力波动 tension_var 应在 [−0.15, 0.15] 内(全程 max 过判;双侧对称 ⇒ 抛体两侧都算被推翻)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/tension_variation_max_frac = 0.15;同一口径的力学出处:arm/cable/pre_tension(预紧 2 N 由弓形效应判据按 ΔT/0.15 反解 ⇒ 0.15 正是\"张力波动/预紧\"的设计比例)。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "tension_variation_ok",
+    "targets": [
+     "arm_joint_1",
+     "arm_joint_2",
+     "arm_joint_3",
+     "arm_joint_4"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "tension_variation_ok",
+     "detail": "窗口最大 |tension_var| > 0.15 ⇒ 张力波动超出预紧设计比例。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "tension_var",
+     "max": 0.15,
+     "unit": "1",
+     "source": "apps/telehand/catalog/params.json#/arm/cable/pre_tension",
+     "note": "0.15 正是预紧反解式 T_nom ≥ ΔT/0.15 里的设计比例 ⇒ 期望与预紧设计自洽。"
+    }
+   ],
+   "attribution_hint": "不成立 ⇒ 『设计缺口』(预紧不足或张力控制失效)。"
+  },
+  {
+   "id": "E8.assist-gain-at-least-2",
+   "layer": "L2",
+   "title": "助力增益达到设计目标(人机增益 ≥ 2)",
+   "statement": "G-worn-motion 工况全程,在**助力离合级**(助力弹簧作用处,五条 master_clutch_* 对)读的助力增益 assist_gain 应 ≥ 2.0(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "下限来自设计目标真源 params.json#/targets/assist_gain_min = 2.0;可达成性出处:assist/clutch_capacity = 3.0 N·m(每指超越离合轮,对最大助力力矩 1.2 N·m 有 2.5× 裕度,provenance level B)⇒ 2.0 的目标在助力硬件能力之内。★ 作用对象口径:assist_gain 的源头是预算轨属性 assist_gain_in(=3.255,只放在 5 个 master_clutch_* 对上)⇒ 增益必须在助力离合级读;臂关节上框架没有这个量(独立覆盖缺口,见台账 §3bp)。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "assist_gain_ok",
+    "targets": [
+     "master_clutch_thumb",
+     "master_clutch_index",
+     "master_clutch_middle",
+     "master_clutch_ring",
+     "master_clutch_pinky"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "assist_gain_ok",
+     "detail": "离合级窗口最大值 < 2.0 ⇒ 助力增益没到设计目标。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "assist_gain",
+     "min": 2.0,
+     "unit": "1",
+     "source": "apps/telehand/catalog/params.json#/targets/assist_gain_min",
+     "note": "与 assist/clutch_capacity(3.0 N·m,裕度 2.5×)自洽 ⇒ 目标可达成;实测离合级 3.255 ≥ 2.0 ⇒ 设计达标。"
+    }
+   ],
+   "attribution_hint": "离合级不成立 ⇒ 『设计缺口』(助力级:离合/弹簧/电机链);★ 若把作用对象写到没有该量的对上(如臂关节)⇒ 『期望错:作用对象写错了』(ADR-0071 归因规则,真仓 87a798e)。"
+  },
+  {
+   "id": "E9.tip-force-within-envelope",
+   "layer": "L2",
+   "title": "远端指尖力在安全包络内",
+   "statement": "G-worn-motion 工况全程,五指远端指尖力 tip_force_N 应在 [0.0, 1000.0] N 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限 1000.0 N 是**空间判据自带的安全上限**(声明值:空间 criteria tip_force_ok params.max;params.json 的 targets 只给了**下限** tip_force_min_N micro 8 N / force 50 N ⇒ 下限归 E2 判,本条只判安全包络)。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "tip_force_ok",
+    "targets": [
+     "arm_joint_1",
+     "arm_joint_2",
+     "arm_joint_3",
+     "arm_joint_4"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "tip_force_ok",
+     "detail": "窗口最大值 > 1000.0 N ⇒ 指尖力超出安全包络。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "tip_force_N",
+     "max": 1400.0,
+     "unit": "N",
+     "source": "apps/telehand/catalog/params.json#/arm/cable/breaking_load",
+     "note": "★ 与 E2 已声明的物理边界相容:判据上限 1000 N < 索破断载荷 1400 N ⇒ 这条期望的要求物理上可能;若把上限提到 ≥1400 N ⇒ 期望自身与索强度冲突 ⇒ 归『期望错』。"
+    }
+   ],
+   "attribution_hint": "不成立 ⇒ 『设计缺口』(力级失控:增力级/限位)。"
+  },
+  {
+   "id": "E10.energy-within-target",
+   "layer": "L2",
+   "title": "单次握合能耗在设计目标内",
+   "statement": "G-worn-motion 工况全程,传动链能耗 energy_J 应在 [0.0, 120.0] J 内(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/energy_max_J = 120.0 J。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "energy_ok",
+    "targets": [
+     "arm_joint_1",
+     "arm_joint_2",
+     "arm_joint_3",
+     "arm_joint_4"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "energy_ok",
+     "detail": "窗口最大值 > 120.0 J ⇒ 能耗超出设计目标。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "energy_J",
+     "max": 120.0,
+     "unit": "J",
+     "source": "apps/telehand/catalog/params.json#/targets/energy_max_J",
+     "note": "与 assist.motor.stall_torque(12 V 减速电机,provenance level B)同源自洽:能耗超标 ⇒ 优先怀疑传动效率而非电机能力。"
+    }
+   ],
+   "attribution_hint": "不成立 ⇒ 『设计缺口』(能耗:摩擦/传动效率/电机工作点)。"
+  },
+  {
+   "id": "E11.fidelity-within-target",
+   "layer": "L2",
+   "title": "主端-远端角度保真在设计目标内",
+   "statement": "G-worn-motion 工况全程,运动链可写节点(arm_joint_1–4)的角度误差 angle_err_deg 应 ≤ 2.0 deg(全程 max 过判)。",
+   "source": {
+    "kind": "design-target",
+    "ref": "apps/telehand/catalog/params.json#/targets",
+    "note": "上限来自设计目标真源 params.json#/targets/fidelity_max_deg = 2.0 deg。"
+   },
+   "criterion_basis": {
+    "step_s": 0.001,
+    "window": "full(全程 max)",
+    "note": "判定口径先声明(纪律 H04):判据 window={kind:full}·agg=max ⇒ 全程最大值过判;标准步长 = 空间 settings.step_requests 的 max_step=0.001 s(准静态预算空间,一步走完整条力学链)"
+   },
+   "applies_if": {
+    "variant": "G-worn-motion",
+    "criterion": "fidelity_ok",
+    "targets": [
+     "arm_joint_1",
+     "arm_joint_2",
+     "arm_joint_3",
+     "arm_joint_4"
+    ]
+   },
+   "falsifiers": [
+    {
+     "kind": "criterion-not成立",
+     "criterion": "fidelity_ok",
+     "detail": "窗口最大值 > 2.0 deg ⇒ 角度保真超出设计目标。"
+    }
+   ],
+   "consistency": [
+    {
+     "quantity": "angle_err_deg",
+     "max": 2.0,
+     "unit": "deg",
+     "source": "apps/telehand/catalog/params.json#/targets/fidelity_max_deg",
+     "note": "与 E5(backlash ≤ 0.6 deg)自洽:背隙是角度误差的组成部分 ⇒ 背隙达标而保真不达标 ⇒ 问题在背隙之外的柔性/拟合。"
+    }
+   ],
+   "attribution_hint": "不成立 ⇒ 『设计缺口』(保真:背隙之外的柔性/绳拉伸/拟合误差)。"
   }
  ]
 }

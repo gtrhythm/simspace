@@ -1,0 +1,205 @@
+{
+  "id": "aero-prop-thrust",
+  "title": "**桨推力/扭矩**(闭式):ω = 200 s^-1、K_T = 1.25e-5 N·s²、K_Q = 2.5e-7 N·m·s² ⇒ T = 0.5 N、τ = 0.01 N·m(ADR-0075 §规格,人工手算核对)",
+  "covers": {
+    "acceptance": [
+      "ADR-0075"
+    ],
+    "invariant": [
+      6,
+      7,
+      8
+    ]
+  },
+  "request": {
+    "space_id": "aero-prop",
+    "definition": {
+      "members": [
+        {
+          "id": "prop",
+          "pose": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "env_accept": [
+            "inertial"
+          ],
+          "groups": [
+            "drive"
+          ],
+          "vars": {
+            "prop_thrust": {
+              "dim": "N",
+              "value": 0.0
+            },
+            "prop_torque": {
+              "dim": "N*m",
+              "value": 0.0
+            }
+          },
+          "attrs": {
+            "prop_omega": {
+              "dim": "s^-1",
+              "value": 200.0,
+              "source": {
+                "id": "conformance.aero-cases",
+                "version": "1.0"
+              }
+            },
+            "prop_K_T": {
+              "dim": "N*s^2",
+              "value": 1.25e-05,
+              "source": {
+                "id": "conformance.aero-cases",
+                "version": "1.0"
+              }
+            },
+            "prop_K_Q": {
+              "dim": "N*m*s^2",
+              "value": 2.5e-07,
+              "source": {
+                "id": "conformance.aero-cases",
+                "version": "1.0"
+              }
+            }
+          }
+        }
+      ],
+      "functions": [
+        {
+          "id": "prop_load",
+          "impl": {
+            "id": "aero.prop",
+            "version": "1.0"
+          },
+          "scope": {
+            "kind": "member",
+            "predicate": {
+              "op": "always"
+            }
+          },
+          "reads": [
+            {
+              "name": "prop_omega",
+              "mode": "member"
+            },
+            {
+              "name": "prop_K_T",
+              "mode": "member"
+            },
+            {
+              "name": "prop_K_Q",
+              "mode": "member"
+            }
+          ],
+          "writes": [
+            {
+              "name": "prop_thrust",
+              "mode": "member"
+            },
+            {
+              "name": "prop_torque",
+              "mode": "member"
+            }
+          ],
+          "time_scope": "always",
+          "failure_policy": "abort"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "prop_thrust_ok",
+          "impl": {
+            "id": "conf.criterion",
+            "version": "1.0"
+          },
+          "reads": [
+            {
+              "name": "prop_thrust",
+              "mode": "member"
+            }
+          ],
+          "window": {
+            "kind": "final"
+          },
+          "agg": "last",
+          "params": {
+            "threshold": {
+              "value": 0.5,
+              "dim": "N"
+            }
+          }
+        }
+      ],
+      "settings": {
+        "frame": {
+          "name": "aero_prop",
+          "units": {
+            "length": "m",
+            "time": "s"
+          }
+        },
+        "env_assumptions": [
+          {
+            "id": "inertial",
+            "description": "牛顿惯性系"
+          }
+        ],
+        "step_requests": [
+          {
+            "from": 0.0,
+            "to": 1.0,
+            "max_step": 0.1,
+            "reason": "调用方:一次运行的时间轴"
+          }
+        ],
+        "budget": {
+          "max_steps": 10,
+          "max_substeps": 100
+        },
+        "record_policy": {
+          "mode": "full",
+          "block_size": 16
+        },
+        "read_ledger": {
+          "max_entries": 16
+        },
+        "seed": 20261227,
+        "parallel": {
+          "units": 1
+        }
+      }
+    },
+    "steps": 1,
+    "judge": {
+      "criterion": "prop_thrust_ok",
+      "targets": [
+        "prop"
+      ]
+    }
+  },
+  "expect": {
+    "exit_code": 0,
+    "status": "normal",
+    "records_count": 1,
+    "conclusion_counts": {
+      "成立": 1,
+      "不成立": 0,
+      "判不了": 0
+    },
+    "records": [
+      {
+        "conclusion": "成立",
+        "witness": {
+          "quantity": "prop_thrust",
+          "value": 0.5,
+          "threshold": 0.5,
+          "margin": 0.0
+        }
+      }
+    ]
+  }
+}

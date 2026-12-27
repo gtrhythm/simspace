@@ -905,8 +905,11 @@
      "tier": "T1"
     },
     {
-     "covered_by": [],
-     "gap": "model:aero.thrust",
+     "covered_by": [
+      "aero.prop",
+      "aero.drive"
+     ],
+     "gap": "covered",
      "grain": "L1",
      "id": "aero_thrust",
      "inputs": [
@@ -915,7 +918,7 @@
      ],
      "layer": null,
      "name": "推进(螺旋桨/喷气)",
-     "note": "★ 与 `hyd.propulsion` 同族 ⇒ 飞行推进未建模",
+     "note": "★ 已由 `aero.prop@1.0`(桨推力/扭矩 T=K_T·ω²、τ=K_Q·ω²,闭式)+ `aero.drive@1.0`(电机-桨转速积分,半隐式欧拉)覆盖(2026-12-27 · ADR-0075,兄弟树 aero_ext.c 原型逐字同源入库);★ 口径:K_T/K_Q 是外注数值化系数(已吸收 ρ/D);**升力/阻力仍缺**(aero_lift / aero_drag 缺口保持)⇒ 「飞起来」的物理还没解决",
      "outputs": [
       "thrust_force"
      ],

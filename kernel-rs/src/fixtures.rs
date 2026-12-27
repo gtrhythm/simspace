@@ -2314,6 +2314,14 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
             summary: "接触刚度原语(库内纯函数 + C-ABI 入口):Hertz 线接触 ⇒ δ=b²/(2R′)=2F/(πE′L) ⇒ k=F/δ=πE′L/2(N/m);口径逐函数复用 kernel-rs/src/hertz.rs",
             scope: "pair", reads: Some(&["contact_force", "contact_length", "curvature_a", "curvature_b", "modulus_a", "poisson_a", "modulus_b", "poisson_b"]),
             writes: Some(&["contact_stiffness"]), spec: "docs/design/model-library/contact-stiffness.md" },
+        LibraryEntry { id: "aero.prop", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "桨推力/扭矩(闭式 T1):T=K_T·ω²、τ=K_Q·ω²(桨系数外注,K_T/K_Q 已吸收 ρ/D;ADR-0075)",
+            scope: "member", reads: Some(&["prop_omega", "prop_K_T", "prop_K_Q"]),
+            writes: Some(&["prop_thrust", "prop_torque"]), spec: "docs/adr/0075-aero-propulsion.md" },
+        LibraryEntry { id: "aero.drive", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "电机-桨转速积分(T2 半隐式欧拉):T_m(ω)=k_t(V−k_t·ω)/R ⇒ J·α=T_m−K_Q·ω²(ADR-0075)",
+            scope: "member", reads: Some(&["prop_theta", "prop_omega", "motor_V_supply", "motor_k_t", "motor_R_w", "J_total", "prop_K_Q", "energy_J"]),
+            writes: Some(&["prop_theta", "prop_omega", "motor_current", "motor_torque", "electrical_power", "energy_J"]), spec: "docs/adr/0075-aero-propulsion.md" },
         LibraryEntry { id: "law.material_energy", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "声明式公式律(库内纯函数 + C-ABI 入口):公式串(空间声明)+ 参数表(带量纲属性)⇒ 求值(零 loader 改动)",
             scope: "member", reads: Some(&["beam_power", "absorbance", "feed_rate", "beam_dia", "thickness", "engrave_energy", "cut_energy", "kerf_factor"]),
@@ -2453,6 +2461,8 @@ pub fn make_registry() -> Registry {
         // ★ 两条**库原语**的 C-ABI 入口(2026-12-12 补)—— 原先 `kind=primitive`(调不到);
         //   算法内核仍在 `kernel-rs/src/models/`,这里只加**入口**。
         ("contact.stiffness", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::contact_stiffness::simspace_fx_contact_stiffness),
+        ("aero.prop", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_aero_prop),
+        ("aero.drive", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_aero_drive),
         ("law.material_energy", "1.0", ext::SIMSPACE_CALL_FUNCTION, crate::models::declared_law::simspace_fx_law_material_energy),
         ("le.abs_criterion", "1.0", ext::SIMSPACE_CALL_CRITERION, crate::le_v1::simspace_fx_le_abs_criterion),
         // ---- 行为库 `mech-v1`(TeleHand 穿戴式操纵端;§11)-------------------
@@ -4756,6 +4766,243 @@ pub unsafe extern "C" fn simspace_fx_mech_push_slide(
             || write_finite(&view, w_norm, target, normal).is_err()
         {
             return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---------------------------------------------------------------------------
+// `aero.prop@1.0` —— 桨的推力与扭矩(**纯闭式**,T1;ADR-0075)
+// ---------------------------------------------------------------------------
+//
+// 来源:兄弟树 `/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c`
+// 的 `aero_prop`(注册项 `aero.prop@1.0`,aero_ext.c:497;实现 :146-186)。
+// 物理式(逐字同源):
+//   推力 `T = K_T·ω²`、负载扭矩 `τ = K_Q·ω²`(桨系数模型
+//   `T = C_T·ρ·n²·D⁴`、`τ = C_Q·ρ·n²·D⁵/(2π)`,n = ω/2π ⇒ 折成 ω 的二次式,
+//   **K_T/K_Q 已把 ρ(空气密度)与 D(桨径)吸收进系数** ⇒ 是**外注的数值化
+//   系数,不是物理属性** —— 口径在 ADR-0075 与 fixtures.md §11.21 声明)。
+// 量纲:ω [s^-1] ⇒ K_T = N/(s^-1)² = N·s²(kg·m);K_Q = N·m·s²(kg·m²)。
+//
+// 读集(member):`prop_omega` `prop_K_T` `prop_K_Q`;
+// 写集(member):`prop_thrust` [N] `prop_torque` [N·m]。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_aero_prop(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let omega_slot = match need_read(&view, "prop_omega") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let kt_slot = match need_read(&view, "prop_K_T") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let kq_slot = match need_read(&view, "prop_K_Q") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_thrust = match need_write(&view, "prop_thrust") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "prop_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    for target in 0..view.target_count() {
+        let omega = match view.read_value(omega_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let kt = match view.read_value(kt_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let kq = match view.read_value(kq_slot, target) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if !omega.is_finite() || !kt.is_finite() || !kq.is_finite() {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        let thrust = kt * omega * omega;
+        let torque = kq * omega * omega;
+        if !thrust.is_finite() || !torque.is_finite() {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        if view.write_value(w_thrust, target, thrust).is_err()
+            || view.write_value(w_torque, target, torque).is_err()
+        {
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    set_result(&mut *outcome, &Json::obj());
+    ext::SIMSPACE_OK
+}
+
+// ---------------------------------------------------------------------------
+// `aero.drive@1.0` —— 电机-桨转速积分(**有状态累积**,T2;ADR-0075)
+// ---------------------------------------------------------------------------
+//
+// 来源:兄弟树 `aero_ext.c` 的 `aero_drive`(注册项 `aero.drive@1.0`,aero_ext.c:496;
+// 实现 :69-137)。体例先例:`gear.rotary_drive@1.0`(θ/ω 状态累积)与
+// `mech.motor@1.0`(直流电机转矩-转速),**不构成新系统概念**。
+// 物理式(逐字同源):
+//   ① 电机稳态转矩-转速直线:`I = (V − k_t·ω)/R`,`T_m = k_t·I`
+//      (标准直流电机稳态特性,V [V] · k_t [N·m/A] · R [Ω]);
+//   ② 桨负载扭矩:`τ = K_Q·ω²`(与 aero.prop 同口径);
+//   ③ 转动方程 + **半隐式欧拉**(ω 先更新、θ 用**新** ω):
+//      `α = (T_m − τ)/J`,`ω' = ω + α·dt`,`θ' = θ + ω'·dt`;
+//   ④ 能量累积:`P = V·I`,`E' = E + P·dt`。
+// 失败:任一输入非有限,或 `J ≤ 0` / `R ≤ 0` / `k_t ≤ 0` ⇒ NON_FINITE_VALUE。
+//
+// 读集(member):`prop_theta` `prop_omega` `motor_V_supply` `motor_k_t`
+//   `motor_R_w` `J_total` `prop_K_Q` `energy_J`;
+// 写集(member):`prop_theta` `prop_omega` `motor_current` [A] `motor_torque` [N·m]
+//   `electrical_power` [W] `energy_J` [J]。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_aero_drive(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let theta_slot = match need_read(&view, "prop_theta") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let omega_slot = match need_read(&view, "prop_omega") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let volt_slot = match need_read(&view, "motor_V_supply") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let kt_slot = match need_read(&view, "motor_k_t") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let rw_slot = match need_read(&view, "motor_R_w") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let inertia_slot = match need_read(&view, "J_total") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let kq_slot = match need_read(&view, "prop_K_Q") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let energy_slot = match need_read(&view, "energy_J") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_theta = match need_write(&view, "prop_theta") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_omega = match need_write(&view, "prop_omega") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_current = match need_write(&view, "motor_current") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_torque = match need_write(&view, "motor_torque") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_power = match need_write(&view, "electrical_power") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let w_energy = match need_write(&view, "energy_J") {
+        Ok(slot) => slot,
+        Err(code) => return code,
+    };
+    let dt = view.step();
+    for target in 0..view.target_count() {
+        let read = |slot: usize| -> Result<f64, i32> { view.read_value(slot, target) };
+        let theta = match read(theta_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let omega = match read(omega_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let volt = match read(volt_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let kt = match read(kt_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let rw = match read(rw_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let inertia = match read(inertia_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let kq = match read(kq_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        let energy = match read(energy_slot) {
+            Ok(value) => value,
+            Err(code) => return code,
+        };
+        if !theta.is_finite()
+            || !omega.is_finite()
+            || !volt.is_finite()
+            || !kt.is_finite()
+            || !rw.is_finite()
+            || !inertia.is_finite()
+            || !kq.is_finite()
+            || !energy.is_finite()
+            || inertia <= 0.0
+            || rw <= 0.0
+            || kt <= 0.0
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        // ① 电机稳态转矩-转速直线
+        let current = (volt - kt * omega) / rw;
+        let torque_motor = kt * current;
+        // ② 桨负载扭矩
+        let torque_prop = kq * omega * omega;
+        // ③ 半隐式欧拉(ω 先更新、θ 用新 ω)
+        let alpha = (torque_motor - torque_prop) / inertia;
+        let omega_new = omega + alpha * dt;
+        let theta_new = theta + omega_new * dt;
+        // ④ 能量累积
+        let power = volt * current;
+        let energy_new = energy + power * dt;
+        if !omega_new.is_finite()
+            || !theta_new.is_finite()
+            || !current.is_finite()
+            || !power.is_finite()
+            || !energy_new.is_finite()
+        {
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        if view.write_value(w_theta, target, theta_new).is_err()
+            || view.write_value(w_omega, target, omega_new).is_err()
+            || view.write_value(w_current, target, current).is_err()
+            || view.write_value(w_torque, target, torque_motor).is_err()
+            || view.write_value(w_power, target, power).is_err()
+            || view.write_value(w_energy, target, energy_new).is_err()
+        {
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
         }
     }
     set_result(&mut *outcome, &Json::obj());
