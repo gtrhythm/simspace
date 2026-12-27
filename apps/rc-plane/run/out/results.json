@@ -322,5 +322,197 @@
    "不成立": 0,
    "判不了": 0
   }
+ },
+ "baseline": {
+  "criteria": [
+   {
+    "id": "cg_ok",
+    "variant": "baseline",
+    "value": 0.8536902211621968,
+    "ok": true,
+    "margin": 0.7036902211621968,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "mass_ok",
+    "variant": "baseline",
+    "value": 0.15299836080488058,
+    "ok": true,
+    "margin": 0.027001639195119415,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "balance_ok",
+    "variant": "baseline",
+    "value": 9.969660000000002e-05,
+    "ok": true,
+    "margin": 0.0119003034,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "prop_twist_ok",
+    "variant": "baseline",
+    "value": 9.0,
+    "ok": true,
+    "margin": 4.0,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "variant": "baseline",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "variant": "baseline",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "variant": "baseline",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "variant": "baseline",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "variant": "baseline",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "nest_area_ok",
+    "variant": "baseline",
+    "value": 0.72512,
+    "ok": true,
+    "margin": 0.02512000000000003,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "power_ok",
+    "variant": "baseline",
+    "value": 656.4636732641964,
+    "ok": true,
+    "margin": 58959.536326735804,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "cut_envelope_ok",
+    "variant": "baseline",
+    "value": 0.124,
+    "ok": true,
+    "margin": 0.055999999999999994,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "thrust_ok",
+    "variant": "baseline",
+    "value": 1.1324740712966415,
+    "ok": true,
+    "margin": 0.012474071296641354,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "servo_margin_ok",
+    "variant": "baseline",
+    "value": 0.011865589802854076,
+    "ok": true,
+    "margin": 1.7762688203942918,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "servo_margin_ok",
+    "variant": "baseline",
+    "value": 0.011865589802854076,
+    "ok": true,
+    "margin": 1.7762688203942918,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "sheet_thickness_ok",
+    "variant": "baseline",
+    "value": 0.003,
+    "ok": true,
+    "margin": 3.0001e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "rudder_margin_ok",
+    "variant": "baseline",
+    "value": 0.012227570440898613,
+    "ok": true,
+    "margin": 1.7755448591182028,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "thrust_ok",
+    "variant": "baseline",
+    "value": 1.1324740712966415,
+    "ok": true,
+    "margin": 0.012474071296641354,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "prop_clearance_ok",
+    "variant": "baseline",
+    "value": 0.045498460374174834,
+    "ok": true,
+    "margin": 0.04049846037417484,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "servo_horn_play_ok",
+    "variant": "baseline",
+    "value": 0.0004301,
+    "ok": true,
+    "margin": 0.0002699,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "servo_horn_play_ok",
+    "variant": "baseline",
+    "value": 0.0004301,
+    "ok": true,
+    "margin": 0.0002699,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "requests": {
+   "cg": "normal",
+   "mass": "normal",
+   "balance": "normal",
+   "prop-twist": "normal",
+   "hinge-ext": "normal",
+   "nest-area": "normal",
+   "power": "normal",
+   "cut-envelope": "normal",
+   "thrust": "normal",
+   "servo-margin": "normal",
+   "sheet-thickness": "normal",
+   "rudder-margin": "normal",
+   "flight": "normal",
+   "prop-clearance": "normal",
+   "servo-horn-play-ext": "normal"
+  },
+  "meta": {
+   "note": "E1 冒烟归到 baseline 变体(15 请求 · 21 判据全成立);零外部 .so"
+  }
  }
 }

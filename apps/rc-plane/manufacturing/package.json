@@ -4,9 +4,14 @@
  "created": "2026-12-28",
  "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物,勿手改;--check 重组装对账)",
  "counts": {
-  "made": 14,
-  "buy": 7,
-  "total": 21
+  "bom_rows": 21,
+  "rows": 21,
+  "self_made": 14,
+  "purchased": 7,
+  "stl": 0,
+  "sheets": 1,
+  "self_made_without_geometry": 0,
+  "note": "stl=0:自制件几何为 2.5D mesh.json(非 STL;四台口径字段保留并如实计 0)"
  },
  "rows": [
   {
@@ -481,7 +486,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -495,14 +500,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "derived 推导口径;datasheet 未给 ⇒ 缺口"
   },
   {
@@ -515,7 +521,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -529,14 +535,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "datasheet 未给 ⇒ 缺口"
   },
   {
@@ -549,7 +556,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -563,14 +570,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "datasheet 未给 ⇒ 缺口"
   },
   {
@@ -583,7 +591,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -597,14 +605,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "口径出处 bom"
   },
   {
@@ -617,7 +626,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -631,14 +640,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "joints.json dowel/slot_pin"
   },
   {
@@ -651,7 +661,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -665,14 +675,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "★ 源树未列 ⇒ 缺口"
   },
   {
@@ -685,7 +696,7 @@
    "vendor_model": null,
    "order_url": null,
    "material": "按厂商规格 · 未给 ⇒ 缺口",
-   "process": "按厂商规格 · 未给 ⇒ 缺口",
+   "process": "按厂商规格",
    "tolerance": "不适用(外购按厂商规格)",
    "tolerance_band": {
     "nominal_mm": 0.0,
@@ -699,14 +710,15 @@
     "kind": "purchased(整机/标准件)",
     "path": null,
     "sha256": null,
-    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"
+    "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+    "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"
    },
    "stl": null,
    "sheet": null,
-   "process_card": null,
-   "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-   "source": "design/derived.json(引用;datasheet 未给)",
-   "trust_source": "缺口(未给)",
+   "process_card": "按厂商规格页验收(外购;无工艺卡)",
+   "inspection": "按厂商规格页来料检验",
+   "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+   "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
    "note": "★ 源树未列 ⇒ 缺口"
   }
  ],

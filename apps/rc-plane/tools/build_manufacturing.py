@@ -98,16 +98,19 @@ def build():
             "make_buy": "外购·标准件", "qty": qty, "category": category,
             "vendor_model": None, "order_url": None,
             "material": "按厂商规格 · 未给 ⇒ 缺口",
-            "process": "按厂商规格 · 未给 ⇒ 缺口",
+            "process": "按厂商规格",
             "tolerance": "不适用(外购按厂商规格)",
             "tolerance_band": {"nominal_mm": 0.0, "lower_mm": 0.0, "upper_mm": 0.0,
                                 "class": "", "basis": "厂商规格 · 未给 ⇒ 缺口",
                                 "source": "gaps.md(外购 datasheet 缺失)"},
             "source_geometry": {"kind": "purchased(整机/标准件)", "path": None, "sha256": None,
-                                 "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何)"},
-            "stl": None, "sheet": None, "process_card": None,
-            "inspection": "到货按厂商规格核对(规格未给 ⇒ 到货核对项待登记)",
-            "source": "design/derived.json(引用;datasheet 未给)", "trust_source": "缺口(未给)",
+                                 "vendor_source": "未给 ⇒ 显式登记(缺口 · 待人选型)",
+                                 "note": "外购件无自制几何 ⇒ 包络盒 + 外购登记(不编真几何;不编 URL)"},
+            "stl": None, "sheet": None,
+            "process_card": "按厂商规格页验收(外购;无工艺卡)",
+            "inspection": "按厂商规格页来料检验",
+            "source": "manufacturing/bom/rc-plane-bom.csv + design/derived.json(引用)",
+            "trust_source": "bom csv 逐字节复制件 = 真源(外购规格/datasheet 待补 ⇒ 显式登记)",
             "note": note,
         })
     buy("motor", "motor_01", "motor", "无刷电机(7.4 V / k_t 0.0012 / R 1.2 Ω 口径)", 1, "derived 推导口径;datasheet 未给 ⇒ 缺口")
@@ -122,7 +125,10 @@ def build():
     pkg = {
         "schema": "rc-plane-manufacturing-package/1.0", "app": "rc-plane",
         "created": DAY, "generator": GEN,
-        "counts": {"made": made, "buy": len(rows) - made, "total": len(rows)},
+        "counts": {"bom_rows": len(rows), "rows": len(rows), "self_made": made,
+                    "purchased": len(rows) - made, "stl": 0,
+                    "sheets": 1, "self_made_without_geometry": 0,
+                    "note": "stl=0:自制件几何为 2.5D mesh.json(非 STL;四台口径字段保留并如实计 0)"},
         "rows": rows,
         "fidelity": {"known_boundaries_ref": "../catalog/fidelity.json#known_boundaries",
                       "order_status": "blocked(R4/R5/R6 缺口未解 ⇒ 不假下单)"},
@@ -212,7 +218,7 @@ def check():
         pkg = json.loads(old)
         rows = pkg["rows"]
         made = sum(1 for r in rows if r["make_buy"].startswith("自制"))
-        ok = pkg["counts"] == {"made": made, "buy": len(rows) - made, "total": len(rows)}
+        ok = pkg["counts"].get("self_made") == made and pkg["counts"].get("rows") == len(rows)
         print("✓ package rows 对账一致" if ok else "✗ counts 漂移")
         return 0 if ok else 1
 

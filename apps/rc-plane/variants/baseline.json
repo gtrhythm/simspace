@@ -1,0 +1,14 @@
+{
+ "_note": "基线变体 = E1 入列基线(rc-plane 15 条完整请求单一真源;定义内联于请求,无成员级覆盖切片 ⇒ 覆盖表为空)。变体轴候选:换桨/换舵机/电池规格(EXP-RC1/RC5 的选型轴)。判据行(run/out/results.json 的 baseline 键)由内核跑出(p3-dxf),本文件只声明变体身份。",
+ "selected_note": "catalog/selected_variant.json 的 selected='baseline' 指向本变体表(2026-12-28 建,E3)",
+ "id": "baseline",
+ "title": "rc-plane 基线(14 件椴木板 + ⌀3 H7 销铰链 + 电机/双舵机,起飞 153 g)",
+ "requests": [
+  "rc-plane-balance", "rc-plane-cg", "rc-plane-cut-envelope", "rc-plane-flight",
+  "rc-plane-hinge-ext", "rc-plane-mass", "rc-plane-nest-area", "rc-plane-power",
+  "rc-plane-prop-clearance", "rc-plane-prop-twist", "rc-plane-rudder-margin",
+  "rc-plane-servo-horn-play-ext", "rc-plane-servo-margin", "rc-plane-sheet-thickness",
+  "rc-plane-thrust"
+ ],
+ "space": "space/rc-plane.json(生成器 emit_space;定义内联于请求 ⇒ 非软链,理由见文件 source 字段)"
+}
