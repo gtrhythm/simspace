@@ -1,272 +1,272 @@
 {
-  "id": "aero-drive-spinup",
-  "title": "**电机-桨转速积分**(单步 dt=0.1 s):V=6 V、k_t=0.01 N·m/A、R=3 Ω、J=2e-4 kg·m²、K_Q=2.5e-7 ⇒ I=2 A、T_m=0.02 N·m、ω₁=10 s^-1、θ₁=1.0、P=12 W、E₁=1.2 J(ADR-0075 §规格,人工手算核对)",
-  "covers": {
-    "acceptance": [
-      "ADR-0075"
-    ],
-    "invariant": [
-      6,
-      7,
-      8
-    ]
-  },
-  "request": {
-    "space_id": "aero-drive",
-    "definition": {
-      "members": [
-        {
-          "id": "prop_shaft",
-          "pose": {
-            "position": [
-              0.0,
-              0.0,
-              0.0
-            ]
-          },
-          "env_accept": [
-            "inertial"
-          ],
-          "groups": [
-            "drive"
-          ],
-          "vars": {
-            "prop_theta": {
-              "dim": "1",
-              "value": 0.0
-            },
-            "prop_omega": {
-              "dim": "s^-1",
-              "value": 0.0
-            },
-            "energy_J": {
-              "dim": "J",
-              "value": 0.0
-            },
-            "motor_current": {
-              "dim": "A",
-              "value": 0.0
-            },
-            "motor_torque": {
-              "dim": "N*m",
-              "value": 0.0
-            },
-            "electrical_power": {
-              "dim": "W",
-              "value": 0.0
-            }
-          },
-          "attrs": {
-            "motor_V_supply": {
-              "dim": "kg*m^2/(A*s^3)",
-              "value": 6.0,
-              "source": {
-                "id": "conformance.aero-cases",
-                "version": "1.0"
-              }
-            },
-            "motor_k_t": {
-              "dim": "kg*m^2/(A*s^2)",
-              "value": 0.01,
-              "source": {
-                "id": "conformance.aero-cases",
-                "version": "1.0"
-              }
-            },
-            "motor_R_w": {
-              "dim": "kg*m^2/(A^2*s^3)",
-              "value": 3.0,
-              "source": {
-                "id": "conformance.aero-cases",
-                "version": "1.0"
-              }
-            },
-            "J_total": {
-              "dim": "kg*m^2",
-              "value": 0.0002,
-              "source": {
-                "id": "conformance.aero-cases",
-                "version": "1.0"
-              }
-            },
-            "prop_K_Q": {
-              "dim": "kg*m^2",
-              "value": 2.5e-07,
-              "source": {
-                "id": "conformance.aero-cases",
-                "version": "1.0"
-              }
-            }
-          }
-        }
-      ],
-      "functions": [
-        {
-          "id": "drive_step",
-          "impl": {
-            "id": "aero.drive",
-            "version": "1.0"
-          },
-          "scope": {
-            "kind": "member",
-            "predicate": {
-              "op": "always"
-            }
-          },
-          "reads": [
-            {
-              "name": "prop_theta",
-              "mode": "member"
-            },
-            {
-              "name": "prop_omega",
-              "mode": "member"
-            },
-            {
-              "name": "motor_V_supply",
-              "mode": "member"
-            },
-            {
-              "name": "motor_k_t",
-              "mode": "member"
-            },
-            {
-              "name": "motor_R_w",
-              "mode": "member"
-            },
-            {
-              "name": "J_total",
-              "mode": "member"
-            },
-            {
-              "name": "prop_K_Q",
-              "mode": "member"
-            },
-            {
-              "name": "energy_J",
-              "mode": "member"
-            }
-          ],
-          "writes": [
-            {
-              "name": "prop_theta",
-              "mode": "member"
-            },
-            {
-              "name": "prop_omega",
-              "mode": "member"
-            },
-            {
-              "name": "motor_current",
-              "mode": "member"
-            },
-            {
-              "name": "motor_torque",
-              "mode": "member"
-            },
-            {
-              "name": "electrical_power",
-              "mode": "member"
-            },
-            {
-              "name": "energy_J",
-              "mode": "member"
-            }
-          ],
-          "time_scope": "always",
-          "failure_policy": "abort"
-        }
-      ],
-      "criteria": [
-        {
-          "id": "spinup_ok",
-          "impl": {
-            "id": "conf.min_criterion",
-            "version": "1.0"
-          },
-          "reads": [
-            {
-              "name": "prop_theta",
-              "mode": "member"
-            }
-          ],
-          "window": {
-            "kind": "final"
-          },
-          "agg": "last",
-          "params": {
-            "threshold": {
-              "value": 0.9,
-              "dim": "1"
-            }
-          }
-        }
-      ],
-      "settings": {
-        "frame": {
-          "name": "aero_drive",
-          "units": {
-            "length": "m",
-            "time": "s"
-          }
-        },
-        "env_assumptions": [
-          {
-            "id": "inertial"
-          }
-        ],
-        "step_requests": [
-          {
-            "from": 0.0,
-            "to": 0.1,
-            "max_step": 0.1,
-            "reason": "单步积分对账:dt = 0.1 s(判据数值钉死在这一步长;T2 ⇒ 换步长数值必变,规格里写明)"
-          }
-        ],
-        "budget": {
-          "max_steps": 10,
-          "max_substeps": 100
-        },
-        "record_policy": {
-          "mode": "full",
-          "block_size": 16
-        },
-        "read_ledger": {
-          "max_entries": 32
-        },
-        "seed": 20261227,
-        "parallel": {
-          "units": 1
-        }
-      }
-    },
-    "steps": 1,
-    "judge": {
-      "criterion": "spinup_ok",
-      "targets": [
-        "prop_shaft"
+ "id": "aero-drive-spinup",
+ "title": "**电机-桨转速积分**(单步 dt=0.1 s):V=6 V、k_t=0.01 N·m/A、R=3 Ω、J=2e-4 kg·m²、K_Q=2.5e-7 ⇒ I=2 A、T_m=0.02 N·m、ω₁=10 s^-1、θ₁=1.0、P=12 W、E₁=1.2 J(ADR-0075 §规格,人工手算核对)",
+ "covers": {
+  "acceptance": [
+   "ADR-0075"
+  ],
+  "invariant": [
+   6,
+   7,
+   8
+  ]
+ },
+ "request": {
+  "space_id": "aero-drive",
+  "definition": {
+   "members": [
+    {
+     "id": "prop_shaft",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
       ]
-    }
-  },
-  "expect": {
-    "exit_code": 0,
-    "status": "normal",
-    "records_count": 1,
-    "conclusion_counts": {
-      "成立": 1,
-      "不成立": 0,
-      "判不了": 0
-    },
-    "records": [
-      {
-        "conclusion": "成立",
-        "witness": {
-          "quantity": "prop_theta",
-          "value": 1.0,
-          "threshold": 0.9,
-          "margin": 0.09999999999999998
-        }
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "drive"
+     ],
+     "vars": {
+      "prop_theta": {
+       "dim": "1",
+       "value": 0.0
+      },
+      "prop_omega": {
+       "dim": "s^-1",
+       "value": 0.0
+      },
+      "energy_J": {
+       "dim": "J",
+       "value": 0.0
+      },
+      "motor_current": {
+       "dim": "A",
+       "value": 0.0
+      },
+      "motor_torque": {
+       "dim": "N*m",
+       "value": 0.0
+      },
+      "electrical_power": {
+       "dim": "W",
+       "value": 0.0
       }
-    ]
+     },
+     "attrs": {
+      "motor_V_supply": {
+       "dim": "kg*m^2/(A*s^3)",
+       "value": 6.0,
+       "source": {
+        "id": "conformance.aero-cases",
+        "version": "1.0"
+       }
+      },
+      "motor_k_t": {
+       "dim": "kg*m^2/(A*s^2)",
+       "value": 0.01,
+       "source": {
+        "id": "conformance.aero-cases",
+        "version": "1.0"
+       }
+      },
+      "motor_R_w": {
+       "dim": "kg*m^2/(A^2*s^3)",
+       "value": 3.0,
+       "source": {
+        "id": "conformance.aero-cases",
+        "version": "1.0"
+       }
+      },
+      "J_total": {
+       "dim": "kg*m^2",
+       "value": 0.0002,
+       "source": {
+        "id": "conformance.aero-cases",
+        "version": "1.0"
+       }
+      },
+      "prop_K_Q": {
+       "dim": "kg*m^2",
+       "value": 2.5e-07,
+       "source": {
+        "id": "conformance.aero-cases",
+        "version": "1.0"
+       }
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "id": "drive_step",
+     "impl": {
+      "id": "aero.drive",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "member",
+      "predicate": {
+       "op": "always"
+      }
+     },
+     "reads": [
+      {
+       "name": "prop_theta",
+       "mode": "member"
+      },
+      {
+       "name": "prop_omega",
+       "mode": "member"
+      },
+      {
+       "name": "motor_V_supply",
+       "mode": "member"
+      },
+      {
+       "name": "motor_k_t",
+       "mode": "member"
+      },
+      {
+       "name": "motor_R_w",
+       "mode": "member"
+      },
+      {
+       "name": "J_total",
+       "mode": "member"
+      },
+      {
+       "name": "prop_K_Q",
+       "mode": "member"
+      },
+      {
+       "name": "energy_J",
+       "mode": "member"
+      }
+     ],
+     "writes": [
+      {
+       "name": "prop_theta",
+       "mode": "member"
+      },
+      {
+       "name": "prop_omega",
+       "mode": "member"
+      },
+      {
+       "name": "motor_current",
+       "mode": "member"
+      },
+      {
+       "name": "motor_torque",
+       "mode": "member"
+      },
+      {
+       "name": "electrical_power",
+       "mode": "member"
+      },
+      {
+       "name": "energy_J",
+       "mode": "member"
+      }
+     ],
+     "time_scope": "always",
+     "failure_policy": "abort"
+    }
+   ],
+   "criteria": [
+    {
+     "id": "spinup_ok",
+     "impl": {
+      "id": "conf.min_criterion",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "prop_theta",
+       "mode": "member"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last",
+     "params": {
+      "threshold": {
+       "value": 0.9,
+       "dim": "1"
+      }
+     }
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "aero_drive",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "单步积分对账:dt = 0.1 s(判据数值钉死在这一步长;T2 ⇒ 换步长数值必变,规格里写明)"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 100
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261227,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "spinup_ok",
+   "targets": [
+    "prop_shaft"
+   ]
   }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal",
+  "records_count": 1,
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  },
+  "records": [
+   {
+    "conclusion": "成立",
+    "witness": {
+     "quantity": "prop_theta",
+     "value": 1.0,
+     "threshold": 0.9,
+     "margin": 0.09999999999999998
+    }
+   }
+  ]
+ }
 }

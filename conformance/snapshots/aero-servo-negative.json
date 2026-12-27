@@ -1,0 +1,167 @@
+{
+  "envelope_version": "1.0",
+  "error": null,
+  "events": [
+    {
+      "kind": "step_begin",
+      "time": 0.0,
+      "step": 0,
+      "payload": {
+        "macro_step": 0.1,
+        "substeps": 1
+      }
+    },
+    {
+      "kind": "step_end",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "macro_step": 0.1
+      }
+    },
+    {
+      "kind": "judgement",
+      "time": 0.1,
+      "step": 1,
+      "payload": {
+        "criterion": "servo_overload",
+        "target": "servo_rig",
+        "conclusion": "不成立"
+      }
+    }
+  ],
+  "execution_order": [],
+  "exit_code": 1,
+  "kernel_issued": "100d5c40400753571a585d430f500d1b504b4517541a44064a574a52561015590d5915575b5b454b0b5e1249035707490a5d165753541a5c114b1357194f5716",
+  "probes": {},
+  "provenance": {
+    "definition_id": "servo-negative-demo",
+    "extensions": [
+      {
+        "id": "aero.check_servo",
+        "version": "1.0"
+      }
+    ],
+    "hash": "c1ca491732f83ea97423e62334c9e02986844c9ea26e8b38d04903d5af09b123",
+    "parallel": {
+      "units": 1
+    },
+    "params": {},
+    "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "read_ledger": {
+      "max_entries": 32
+    },
+    "record_policy": {
+      "block_size": 16,
+      "mode": "full"
+    },
+    "seed": 20261228,
+    "space_id": "servo-negative-demo",
+    "step_sequence": [
+      0.1
+    ]
+  },
+  "records": [
+    {
+      "conclusion": "不成立",
+      "witness": {
+        "time": 0.1,
+        "target": "servo_rig",
+        "quantity": "servo_load_peak_Nm",
+        "mode": "member",
+        "value": 0.02,
+        "threshold": 0.04,
+        "margin": -0.025,
+        "margin_saturated": false,
+        "dimension": "N*m"
+      },
+      "dependency": {
+        "definition": "servo_overload",
+        "parameters": {},
+        "extension": {
+          "id": "aero.check_servo",
+          "version": "1.0"
+        },
+        "window": {
+          "servo_T_rated_Nm@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.015
+              }
+            ],
+            "count": 1
+          },
+          "servo_load_peak_Nm@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 0.02
+              }
+            ],
+            "count": 1
+          },
+          "servo_safety_factor@member": {
+            "mode": "member",
+            "entries": [
+              {
+                "time": 0.1,
+                "value": 2.0
+              }
+            ],
+            "count": 1
+          }
+        }
+      },
+      "uncovered": {
+        "boundary": [
+          "系统不核验物理正确性:物理模型的正确性由外部承担",
+          "系统不核验连续性与逼近误差(那是外部函数的性质)",
+          "系统不为第三方几何的正确性背书,只记录它是谁写的",
+          "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+          "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+          "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+        ],
+        "unevaluated_criteria": [],
+        "unsatisfied_step_requests": [],
+        "unresolved_contact_events": []
+      }
+    }
+  ],
+  "space_id": "servo-negative-demo",
+  "status": "normal",
+  "step": 1,
+  "summary": {
+    "budget_limits": {
+      "max_steps": 10,
+      "max_substeps": 10
+    },
+    "budget_used": {
+      "extension_calls": 0,
+      "steps": 1,
+      "time": 0.1,
+      "wall_seconds": 0.000241
+    },
+    "conclusion_counts": {
+      "不成立": 1,
+      "判不了": 0,
+      "成立": 0
+    },
+    "conclusion_counts_by_criterion": {
+      "servo_overload": {
+        "不成立": 1,
+        "判不了": 0,
+        "成立": 0
+      }
+    },
+    "degradations": [],
+    "failure_classes": {},
+    "failures": [],
+    "next_hint": "有 1 条不成立:按见证点定位到具体作用对象",
+    "status": "normal",
+    "uncovered_count": 0
+  },
+  "time": 0.1
+}

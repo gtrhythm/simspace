@@ -1,0 +1,188 @@
+{
+ "id": "aero-surface-peak",
+ "title": "E1:`aero.surface_peak@1.0` 轨迹峰值(手算:max(0.02, 0.0)=0.02 ⇒ 写回峰值)",
+ "request": {
+  "space_id": "surface-peak-demo",
+  "definition": {
+   "members": [
+    {
+     "id": "horn",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "horn"
+     ],
+     "vars": {},
+     "attrs": {
+      "servo_load_Nm": {
+       "dim": "N*m",
+       "value": 0.02,
+       "owner": {
+        "pair": [
+         "horn",
+         "servo"
+        ],
+        "id": "horn+servo"
+       },
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "servo_load_thr": {
+       "dim": "N*m",
+       "value": 0.02,
+       "owner": {
+        "pair": [
+         "horn",
+         "servo"
+        ],
+        "id": "horn+servo"
+       },
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      }
+     }
+    },
+    {
+     "id": "servo",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "servo"
+     ],
+     "vars": {
+      "servo_load_peak_Nm": {
+       "dim": "N*m",
+       "value": 0.0,
+       "owner": {
+        "pair": [
+         "horn",
+         "servo"
+        ],
+        "id": "horn+servo"
+       }
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "id": "peak_01",
+     "impl": {
+      "id": "aero.surface_peak",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "pair"
+     },
+     "reads": [
+      {
+       "name": "servo_load_Nm",
+       "mode": "pair"
+      },
+      {
+       "name": "servo_load_peak_Nm",
+       "mode": "pair"
+      }
+     ],
+     "writes": [
+      {
+       "name": "servo_load_peak_Nm",
+       "mode": "pair"
+      }
+     ]
+    }
+   ],
+   "criteria": [
+    {
+     "id": "peak_ok",
+     "impl": {
+      "id": "aero.check_eq",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "servo_load_peak_Nm",
+       "mode": "pair"
+      },
+      {
+       "name": "servo_load_thr",
+       "mode": "pair"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last"
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "peak",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "单步"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 10
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261228,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "peak_ok",
+   "targets": [
+    "horn+servo"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal"
+ }
+}

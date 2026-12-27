@@ -1,234 +1,235 @@
 {
- "schema": "simspace-external-model-libraries/1.0",
- "note": "**主库之外的模型**登记册。★ 为什么需要:扩展 C ABI + `simspace-kernel --registry <目录>` **本来就是既有机制** ⇒ 空间**可以**用主库以外的模型(兄弟树的私有扩展 / 接触家族库就是这种)⇒ ⇒ 但「哪些是库外的、来自哪一行、是否已入主库」必须**有册可查** ⇒ ⇒ 否则 L-11 会把「空间用了库外模型」误报成「清单不是全集」⇒ ⇒ 空间真源一进仓(apps/<app>/space/*.json)就会撞上。★ 本文件**只登记事实**(来源·行号·是否已入主库)⇒ **不改任何门禁判据**:L-11 对**已登记**的库外模型**点名不判红**(读集无法对账,一并点名)⇒ **未登记**的库外 id 仍然**判红**(那才是真问题)。★ 两个源都**只读**。",
  "libraries": [
   {
+   "build": "ext/libs/*.so(2026-11-23 编;头文件取自主仓 kernel-rs/include/simspace_ext.h ⇒ ABI 未变 ⇒ 不重编)",
    "id": "flap-plane-ext",
    "kind": "兄弟树私有扩展(C · 扩展 ABI v1 · 只读源树)",
-   "source": "/simspace-root/projects/simspace-apps/flap-plane/ext",
-   "build": "ext/libs/*.so(2026-11-23 编;头文件取自主仓 kernel-rs/include/simspace_ext.h ⇒ ABI 未变 ⇒ 不重编)",
    "load": "simspace-kernel --request <r> --envelope --registry <目录>(目录里放这些 .so 的软链)",
-   "status": "共 22 个 id;其中 4 个**已入主库**(见 promoted);其余**未入库** ⇒ 缺口台账另记",
    "model_ids": {
     "aero.check_cg": {
-     "source": "aero_ext.c:506",
-     "promoted": "2026-12-27 入主库(catalog kind=criterion;p3-dxf B①)"
+     "promoted": "2026-12-27 入主库(catalog kind=criterion;p3-dxf B①)",
+     "source": "aero_ext.c:506"
     },
     "aero.check_eq": {
-     "source": "aero_ext.c:505",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=criterion;**mech.check_eq 同实现别名注册**)",
+     "source": "aero_ext.c:505"
     },
     "aero.check_ge": {
-     "source": "aero_ext.c:504",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=criterion;**mech.check_ge 同实现别名注册**)",
+     "source": "aero_ext.c:504"
     },
     "aero.check_le": {
-     "source": "aero_ext.c:503",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=criterion;**mech.check_le 同实现别名注册**)",
+     "source": "aero_ext.c:503"
     },
     "aero.check_servo": {
-     "source": "aero_ext.c:507",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=criterion scope=pair;p3-dxf E1 · 真实现;conformance 负控用例 aero-servo-negative(超载 ⇒ 判据不成立,设计意图)手算逐位)",
+     "source": "aero_ext.c:507"
     },
     "aero.drive": {
-     "source": "aero_ext.c:496",
-     "promoted": "2026-12-27 入主库(ADR-0075)"
+     "promoted": "2026-12-27 入主库(ADR-0075)",
+     "source": "aero_ext.c:496"
     },
     "aero.prop": {
-     "source": "aero_ext.c:497",
-     "promoted": "2026-12-27 入主库(ADR-0075)"
+     "promoted": "2026-12-27 入主库(ADR-0075)",
+     "source": "aero_ext.c:497"
     },
     "aero.publish": {
-     "source": "aero_ext.c:502",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=function;**mech.publish 同实现别名注册**)",
+     "source": "aero_ext.c:502"
     },
     "aero.rudder": {
-     "source": "aero_ext.c:499",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=function;**aero.surface 同实现别名注册** ⇒ 同函数指针 · 零复制)",
+     "source": "aero_ext.c:499"
     },
     "aero.rudder_peak": {
-     "source": "aero_ext.c:501",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=function;**aero.surface_peak 同实现别名注册**)",
+     "source": "aero_ext.c:501"
     },
     "aero.surface": {
-     "source": "aero_ext.c:498",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=function scope=member;p3-dxf E1 · 真实现;conformance 用例 aero-surface-servo 手算逐位;rc-plane 15 场景零 .so 冒烟 15/15;场景级对拍一致)",
+     "source": "aero_ext.c:498"
     },
     "aero.surface_peak": {
-     "source": "aero_ext.c:500",
-     "promoted": null
+     "promoted": "2026-12-28 入主库(catalog kind=function scope=pair;p3-dxf E1 · 真实现;conformance 用例 aero-surface-peak 手算逐位)",
+     "source": "aero_ext.c:500"
     },
     "joint.demand": {
-     "source": "joint_ext.c:382",
-     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_demand · ★ 用例待补(阻塞:loader 多 pair 同名属性的 per-pair 实例接线,conformance/fixtures.md §13.9)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.7"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_demand · ★ 用例待补(阻塞:loader 多 pair 同名属性的 per-pair 实例接线,conformance/fixtures.md §13.9)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.7",
+     "source": "joint_ext.c:382"
     },
     "joint.face": {
-     "source": "joint_ext.c:383",
-     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_face · ★ 用例待补(阻塞同 joint.demand)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.8"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_face · ★ 用例待补(阻塞同 joint.demand)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.8",
+     "source": "joint_ext.c:383"
     },
     "joint.face_hold": {
-     "source": "joint_ext.c:384",
-     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_face_hold · ★ 用例待补(阻塞同 joint.demand)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.9"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_face_hold · ★ 用例待补(阻塞同 joint.demand)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.9",
+     "source": "joint_ext.c:384"
     },
     "mech.check_balance": {
-     "source": "mech_ext.c:913",
-     "promoted": "2026-12-27 入主库(catalog kind=criterion;p3-dxf B①)"
+     "promoted": "2026-12-27 入主库(catalog kind=criterion;p3-dxf B①)",
+     "source": "mech_ext.c:913"
     },
     "mech.check_eq": {
-     "source": "mech_ext.c:912",
-     "promoted": null
+     "promoted": null,
+     "source": "mech_ext.c:912"
     },
     "mech.check_ge": {
-     "source": "mech_ext.c:911",
-     "promoted": null
+     "promoted": null,
+     "source": "mech_ext.c:911"
     },
     "mech.check_le": {
-     "source": "mech_ext.c:910",
-     "promoted": null
+     "promoted": null,
+     "source": "mech_ext.c:910"
     },
     "mech.dyn": {
-     "source": "mech_ext.c:907",
-     "promoted": "未移植(2026-12-27 登记:468 行整车主循环;★ 验收口径已拍板 = **场景级跨实现对拍**(同请求:主库实现 vs 原型 ext(--registry)⇒ 比 events/execution_order/records 逐项),不做手算逐位)· 规格 §13.3"
+     "promoted": "未移植(2026-12-27 登记:468 行整车主循环;★ 验收口径已拍板 = **场景级跨实现对拍**(同请求:主库实现 vs 原型 ext(--registry)⇒ 比 events/execution_order/records 逐项),不做手算逐位)· 规格 §13.3",
+     "source": "mech_ext.c:907"
     },
     "mech.gravity": {
-     "source": "mech_ext.c:908",
-     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_mech_gravity · 用例 mech-gravity-publish(500 克 → 4.905 N 逐位;★ 用例已改用生产槽名)· 场景级跨实现对拍(主库实现 vs C 原型 .so)events/execution_order 逐位一致 · 规格 §13.4"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_mech_gravity · 用例 mech-gravity-publish(500 克 → 4.905 N 逐位;★ 用例已改用生产槽名)· 场景级跨实现对拍(主库实现 vs C 原型 .so)events/execution_order 逐位一致 · 规格 §13.4",
+     "source": "mech_ext.c:908"
     },
     "mech.publish": {
-     "source": "mech_ext.c:909",
-     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_mech_publish · 用例 mech-gravity-publish(发布通道闭合)· 场景级跨实现对拍逐位一致 · 规格 §13.5"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_mech_publish · 用例 mech-gravity-publish(发布通道闭合)· 场景级跨实现对拍逐位一致 · 规格 §13.5",
+     "source": "mech_ext.c:909"
     }
-   }
+   },
+   "shared_with": "rc-plane/ext/aero_ext.c 与 flap-plane/ext/aero_ext.c **逐字节相同**(sha256 2c58fc19faff36020d08bd9ec6e5976d3bda88cd9125deaf53e352639e0e2612)⇒ ⇒ 本条登记的 aero.* id **同时覆盖 rc-plane 兄弟树** ⇒ ⇒ 2026-12-28 的 9 条提升(aero.surface / rudder / surface_peak / rudder_peak / publish / check_le|ge|eq / check_servo)**两个 app 都用得上**(rc-plane 的 15 场景已零外部 .so 跑通)",
+   "source": "/simspace-root/projects/simspace-apps/flap-plane/ext",
+   "status": "共 22 个 id;其中 19 个**已入主库**(见 promoted);其余**未入库** ⇒ 缺口台账另记"
   },
   {
+   "build": "libs/libcontact_ext.so",
    "id": "contact-family-ext",
    "kind": "接触家族扩展库(C · 扩展 ABI v1 · 只读)",
-   "source": "/simspace-root/lib/library/contact/ext",
-   "build": "libs/libcontact_ext.so",
    "load": "simspace-kernel --request <r> --envelope --registry <目录>(与 flap-plane-ext 的 .so 放同一目录)",
-   "status": "共 30 个 id;其中 0 个**已入主库**(contact.stiffness 等);其余**未入库**",
    "model_ids": {
     "contact.adhesion": {
-     "source": "contact_ext.c:2773",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2773"
     },
     "contact.adhesion_ellipse": {
-     "source": "contact_ext.c:2776",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2776"
     },
     "contact.adhesion_ellipse_ok": {
-     "source": "contact_ext.c:2777",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2777"
     },
     "contact.adhesion_ellipse_pressure": {
-     "source": "contact_ext.c:2782",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2782"
     },
     "contact.adhesion_ellipse_pressure_ok": {
-     "source": "contact_ext.c:2783",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2783"
     },
     "contact.adhesion_ellipse_size": {
-     "source": "contact_ext.c:2779",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2779"
     },
     "contact.adhesion_ellipse_size_ok": {
-     "source": "contact_ext.c:2780",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2780"
     },
     "contact.adhesion_ok": {
-     "source": "contact_ext.c:2774",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2774"
     },
     "contact.bearing_ok": {
-     "source": "contact_ext.c:2741",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2741"
     },
     "contact.damping": {
-     "source": "contact_ext.c:2764",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2764"
     },
     "contact.damping_ok": {
-     "source": "contact_ext.c:2765",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2765"
     },
     "contact.elastoplastic": {
-     "source": "contact_ext.c:2761",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2761"
     },
     "contact.elastoplastic_ok": {
-     "source": "contact_ext.c:2762",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2762"
     },
     "contact.face_bearing": {
-     "source": "contact_ext.c:2749",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2749"
     },
     "contact.face_bearing_ok": {
-     "source": "contact_ext.c:2750",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2750"
     },
     "contact.fatigue": {
-     "source": "contact_ext.c:2743",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2743"
     },
     "contact.fatigue_crack": {
-     "source": "contact_ext.c:2767",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2767"
     },
     "contact.fatigue_crack_ok": {
-     "source": "contact_ext.c:2768",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2768"
     },
     "contact.fatigue_ok": {
-     "source": "contact_ext.c:2744",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2744"
     },
     "contact.friction": {
-     "source": "contact_ext.c:2770",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2770"
     },
     "contact.friction_ok": {
-     "source": "contact_ext.c:2771",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2771"
     },
     "contact.hertz": {
-     "source": "contact_ext.c:2740",
-     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_contact_hertz · 用例 contact-hertz-point(F=15384.615384615383 N 与手算逐位;k=2.3076923e8;★ 已改生产槽名)· 场景级跨实现对拍逐位一致 · 规格 §13.6"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_contact_hertz · 用例 contact-hertz-point(F=15384.615384615383 N 与手算逐位;k=2.3076923e8;★ 已改生产槽名)· 场景级跨实现对拍逐位一致 · 规格 §13.6",
+     "source": "contact_ext.c:2740"
     },
     "contact.plastic": {
-     "source": "contact_ext.c:2752",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2752"
     },
     "contact.plastic_line": {
-     "source": "contact_ext.c:2755",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2755"
     },
     "contact.plastic_line_ok": {
-     "source": "contact_ext.c:2756",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2756"
     },
     "contact.plastic_ok": {
-     "source": "contact_ext.c:2753",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2753"
     },
     "contact.rainflow": {
-     "source": "contact_ext.c:2758",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2758"
     },
     "contact.spectrum_ok": {
-     "source": "contact_ext.c:2759",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2759"
     },
     "contact.wear": {
-     "source": "contact_ext.c:2746",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2746"
     },
     "contact.wear_ok": {
-     "source": "contact_ext.c:2747",
-     "promoted": null
+     "promoted": null,
+     "source": "contact_ext.c:2747"
     }
-   }
+   },
+   "source": "/simspace-root/lib/library/contact/ext",
+   "status": "共 30 个 id;其中 0 个**已入主库**(contact.stiffness 等);其余**未入库**"
   }
- ]
+ ],
+ "note": "**主库之外的模型**登记册。★ 为什么需要:扩展 C ABI + `simspace-kernel --registry <目录>` **本来就是既有机制** ⇒ 空间**可以**用主库以外的模型(兄弟树的私有扩展 / 接触家族库就是这种)⇒ ⇒ 但「哪些是库外的、来自哪一行、是否已入主库」必须**有册可查** ⇒ ⇒ 否则 L-11 会把「空间用了库外模型」误报成「清单不是全集」⇒ ⇒ 空间真源一进仓(apps/<app>/space/*.json)就会撞上。★ 本文件**只登记事实**(来源·行号·是否已入主库)⇒ **不改任何门禁判据**:L-11 对**已登记**的库外模型**点名不判红**(读集无法对账,一并点名)⇒ **未登记**的库外 id 仍然**判红**(那才是真问题)。★ 两个源都**只读**。",
+ "schema": "simspace-external-model-libraries/1.0"
 }

@@ -1,0 +1,129 @@
+{
+ "id": "aero-servo-negative",
+ "title": "E1 负控:`aero.check_servo@1.0` 载荷×SF > 额定 ⇒ **不成立**(手算:0.02×2=0.04 > 0.015 ⇒ margin=−0.025;设计意图:超载工况判据本就不成立)",
+ "request": {
+  "space_id": "servo-negative-demo",
+  "definition": {
+   "members": [
+    {
+     "id": "servo_rig",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "rig"
+     ],
+     "attrs": {
+      "servo_load_peak_Nm": {
+       "dim": "N*m",
+       "value": 0.02,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "servo_T_rated_Nm": {
+       "dim": "N*m",
+       "value": 0.015,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "servo_safety_factor": {
+       "dim": "1",
+       "value": 2.0,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      }
+     }
+    }
+   ],
+   "functions": [],
+   "criteria": [
+    {
+     "id": "servo_overload",
+     "impl": {
+      "id": "aero.check_servo",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "servo_load_peak_Nm",
+       "mode": "member"
+      },
+      {
+       "name": "servo_T_rated_Nm",
+       "mode": "member"
+      },
+      {
+       "name": "servo_safety_factor",
+       "mode": "member"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last"
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "servo_rig",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "静态判据"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 10
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261228,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "servo_overload",
+   "targets": [
+    "servo_rig"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 1,
+  "status": "normal"
+ }
+}

@@ -13,6 +13,16 @@
      ⇒ 机器照着做 ⇒ 做的是模型里的那个东西。
 
 用法: python3 tools/validate/check_physical_closure.py [--app <dir>]
+
+★ **覆盖范围要说清楚(2026-12-28 改)**:
+  本工具的 C1–C4 实现**只覆盖这四台**(下面 `APPS` 是**实现覆盖集**,不是"只有这四台存在")。
+  ⇒ 清单里其它 app(现在:flap-plane)**不被本门禁覆盖** ⇒ ⇒ **不许静默**:
+  ① 被覆盖的 app ⇒ 判红就**真红**(退出码 1)—— ★ 此前本工具**恒返回 0**
+     ⇒ 也就是"C1/C2/C3 红了也拦不住总闸"⇒ ⇒ 那是「恒 0」家族的缺陷,已改;
+  ② 未被覆盖的 app ⇒ 按 **ADR-0076 显式豁免**口径处理:
+     该 app 自己的 `catalog/fidelity.json` 登记了 `PHYSICAL-CLOSURE` ⇒ 打印「**未覆盖(已登记)**」**不判红**;
+     **没登记 ⇒ 判红**(缺登记 = 缺说明)。
+  ⇒ 「设计侧待拍板」(已登记 gaps.md)的失败项**不计红**(与既有口径一致)⇒ 只有**几何侧不合格**才红。
 """
 import json
 import os
@@ -22,6 +32,10 @@ import hashlib
 
 ROOT = "/opt/simspace"
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ 清单化(2026-12-28):本工具的实现覆盖集仍是四台(硬编码)⇒ 清单里其它 app 的覆盖情况
+#   必须**被看见**(不许静默漏检)⇒ 读 tools/apps.json。
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from app_registry import load_app_list, explicit_exemption  # noqa: E402
 
 
 def sha256_file(p):
@@ -430,8 +444,20 @@ def main():
         if n:
             bad += 1
         print(f"  [{app}] {flag} {pid}: {msg}")
+    # ---- ★ 覆盖缺口必须**可见**(2026-12-28):清单里没被本工具覆盖的 app ----
+    apps, _audit = load_app_list(ROOT)
+    uncovered = [a for a in apps if a not in APPS]
+    for app in uncovered:
+        reg = explicit_exemption(ROOT, app, "PHYSICAL-CLOSURE")
+        if reg:
+            print(f"  [{app}] ⚠ 本门禁**未覆盖**(已登记:PHYSICAL-CLOSURE · {reg})⇒ 不判红(≠ 通过)")
+        else:
+            bad += 1
+            print(f"  [{app}] ✗ 本门禁**未覆盖**,且该 app 的 catalog/fidelity.json **没登记**"
+                  f"PHYSICAL-CLOSURE ⇒ 缺说明 ⇒ 判红(ADR-0076 口径)")
     print(f"\n结果:{'全绿(制造包与仿真同源、判据通过)' if bad == 0 else '有红项(闭环未成立,已量化)'}")
-    return 0
+    # ★ 退出码:**有红就非零**(此前恒 0 ⇒ C1/C2/C3 红了也拦不住总闸)
+    return 0 if bad == 0 else 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,271 @@
+{
+ "id": "aero-surface-servo",
+ "title": "E1:`aero.surface@1.0` 舵面 1 自由度动力学(生产槽名 elev_*;手算 α=930 ⇒ ω₁=93、θ₁=9.4、load=0.006 N·m)",
+ "request": {
+  "space_id": "aero-surface-demo",
+  "definition": {
+   "members": [
+    {
+     "id": "elevon",
+     "pose": {
+      "position": [
+       0.0,
+       0.0,
+       0.0
+      ]
+     },
+     "env_accept": [
+      "inertial"
+     ],
+     "groups": [
+      "elevators"
+     ],
+     "attrs": {
+      "elev_J_kgm2": {
+       "dim": "kg*m^2",
+       "value": 0.0001,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "elev_k_servo": {
+       "dim": "N*m",
+       "value": 0.5,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "elev_c_damp": {
+       "dim": "N*m*s",
+       "value": 0.02,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "elev_moment_coeff": {
+       "dim": "N*m",
+       "value": 0.02,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "elev_hinge_friction_Nm": {
+       "dim": "N*m",
+       "value": 0.005,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "elev_horn_ratio": {
+       "dim": "1",
+       "value": 2.0,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "servo_load_thr": {
+       "dim": "N*m",
+       "value": 0.0059,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "omega_thr": {
+       "dim": "1",
+       "value": 92.9,
+       "source": {
+        "id": "lib.rc-plane-e1",
+        "version": "1.0"
+       }
+      },
+      "elev_cmd_rad": {
+       "dim": "1",
+       "value": 0.3,
+       "source": {
+        "id": "rc_plane.command",
+        "version": "1.0"
+       }
+      }
+     },
+     "vars": {
+      "theta_elev": {
+       "dim": "1",
+       "value": 0.1
+      },
+      "omega_elev": {
+       "dim": "1",
+       "value": 0.0
+      },
+      "servo_load_Nm": {
+       "dim": "N*m",
+       "value": 0.0
+      }
+     }
+    }
+   ],
+   "functions": [
+    {
+     "id": "surface_01",
+     "impl": {
+      "id": "aero.surface",
+      "version": "1.0"
+     },
+     "scope": {
+      "kind": "member"
+     },
+     "reads": [
+      {
+       "name": "theta_elev",
+       "mode": "member"
+      },
+      {
+       "name": "omega_elev",
+       "mode": "member"
+      },
+      {
+       "name": "elev_cmd_rad",
+       "mode": "member"
+      },
+      {
+       "name": "elev_J_kgm2",
+       "mode": "member"
+      },
+      {
+       "name": "elev_k_servo",
+       "mode": "member"
+      },
+      {
+       "name": "elev_c_damp",
+       "mode": "member"
+      },
+      {
+       "name": "elev_moment_coeff",
+       "mode": "member"
+      },
+      {
+       "name": "elev_hinge_friction_Nm",
+       "mode": "member"
+      },
+      {
+       "name": "elev_horn_ratio",
+       "mode": "member"
+      }
+     ],
+     "writes": [
+      {
+       "name": "theta_elev",
+       "mode": "member"
+      },
+      {
+       "name": "omega_elev",
+       "mode": "member"
+      },
+      {
+       "name": "servo_load_Nm",
+       "mode": "member"
+      }
+     ]
+    }
+   ],
+   "criteria": [
+    {
+     "id": "servo_load_ok",
+     "impl": {
+      "id": "aero.check_ge",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "servo_load_Nm",
+       "mode": "member"
+      },
+      {
+       "name": "servo_load_thr",
+       "mode": "member"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last"
+    },
+    {
+     "id": "omega_ok",
+     "impl": {
+      "id": "aero.check_ge",
+      "version": "1.0"
+     },
+     "reads": [
+      {
+       "name": "omega_elev",
+       "mode": "member"
+      },
+      {
+       "name": "omega_thr",
+       "mode": "member"
+      }
+     ],
+     "window": {
+      "kind": "final"
+     },
+     "agg": "last"
+    }
+   ],
+   "settings": {
+    "frame": {
+     "name": "aero_surface",
+     "units": {
+      "length": "m",
+      "time": "s"
+     }
+    },
+    "env_assumptions": [
+     {
+      "id": "inertial"
+     }
+    ],
+    "step_requests": [
+     {
+      "from": 0.0,
+      "to": 0.1,
+      "max_step": 0.1,
+      "reason": "单步;判据数值钉死步长"
+     }
+    ],
+    "budget": {
+     "max_steps": 10,
+     "max_substeps": 10
+    },
+    "record_policy": {
+     "mode": "full",
+     "block_size": 16
+    },
+    "read_ledger": {
+     "max_entries": 32
+    },
+    "seed": 20261228,
+    "parallel": {
+     "units": 1
+    }
+   }
+  },
+  "steps": 1,
+  "judge": {
+   "criterion": "servo_load_ok",
+   "targets": [
+    "elevon"
+   ]
+  }
+ },
+ "expect": {
+  "exit_code": 0,
+  "status": "normal"
+ }
+}

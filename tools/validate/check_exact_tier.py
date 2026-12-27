@@ -112,7 +112,8 @@ def main():
         if not ok1 or not ok3:
             bad += 1
     print(f"\n结果:{'全绿' if bad == 0 else '有红项'}")
-    return 0
+    # ★ 退出码:**有红就非零**(2026-12-28 改;此前恒 0 ⇒ 打印红却拦不住调用方)
+    return 0 if bad == 0 else 1
 
 
 if __name__ == "__main__":

@@ -1783,12 +1783,12 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 ### §13.13 rc-plane 面族(2026-12-28 · E1 第六台入列)
 
 - **原型**:rc-plane/ext/aero_ext.c。真实现 4 + 别名注册 5(**同函数指针 ⇒ 共用实现可见,零复制**):
-  · `aero.surface`(aero_ext.c:187;读 9 写 3;生产槽名 elev_*;scope=member + predicate in_group elevators)
+  · `aero.surface`(aero_ext.c:195;读 9 写 3;生产槽名 elev_*;scope=member + predicate in_group elevators)
     数学:伺服=位置弹簧 ⇒ α=[k(cmd−θ)−cω−cm·θ−fric]/J;半隐式积分;舵机负载=|cm·θ|/摇臂比+摩擦。
     `aero.rudder` = 同实现别名(生产槽名 rudder_*)。
   · `aero.surface_peak`(aero_ext.c:262;读 2 写 1):next = max(load, peak) —— 动态判据的最坏值。`aero.rudder_peak` = 同实现别名。
   · `aero.publish`(aero_ext.c:502)= mech.publish 同函数指针(i→i 发布通道)。
-  · `aero.check_le` / `check_ge` / `check_eq`(aero_ext.c:503–505)= mech.check_le/ge/eq 同函数指针。
+  · `aero.check_le`(aero_ext.c:314)/ `aero.check_ge`(:333)/ `aero.check_eq`(:352)= `mech.check_le`/`mech.check_ge`/`mech.check_eq` **同函数指针**。
   · `aero.check_servo`(aero_ext.c:507):判据 load×SF ≤ 额定;witness 带 safety_factor。
 - **用例(3 条,手算逐位)**:`aero-surface-servo`(α=930 ⇒ load=0.006 N·m)· `aero-surface-peak`(max=0.02)· `aero-servo-negative`(**负控**:0.02×2=0.04>0.015 ⇒ 不成立 margin=−0.025;expect exit 1/normal)。
 - **★ 多应用同名异槽解析(本节最重要的教训)**:ADR-0075 已入主库的 aero.drive/prop 用**测试空间槽名硬编码**(prop_theta/J_total/electrical_power),rc-plane 生产空间是 theta_prop/J_total_kgm2/elec_power_W ⇒ 冒烟首轮 **0/15**。修法:`need_read_any/need_write_any` 按候选名序解析(库条目读集 = 并集口径的运行期对应;**只是槽解析,零语义**)⇒ 修后 15/15 normal + 场景级对拍(rc-plane-balance vs libaero_ext.so)**一致**。

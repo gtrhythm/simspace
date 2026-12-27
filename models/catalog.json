@@ -69,6 +69,124 @@
    "writes": []
   },
   {
+   "authority": null,
+   "depends": [
+    "mech.check_eq"
+   ],
+   "domain": "sensing",
+   "id": "aero.check_eq",
+   "kind": "criterion",
+   "reads": [
+    "value",
+    "threshold"
+   ],
+   "scope": "pair",
+   "spec": "§13.13",
+   "summary": "判据:≈(= mech.check_eq 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "criterion",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:352",
+    "alias:mech.check_eq"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [
+    "mech.check_ge"
+   ],
+   "domain": "sensing",
+   "id": "aero.check_ge",
+   "kind": "criterion",
+   "reads": [
+    "value",
+    "threshold"
+   ],
+   "scope": "pair",
+   "spec": "§13.13",
+   "summary": "判据:≥(= mech.check_ge 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "criterion",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:333",
+    "alias:mech.check_ge"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [
+    "mech.check_le"
+   ],
+   "domain": "sensing",
+   "id": "aero.check_le",
+   "kind": "criterion",
+   "reads": [
+    "value",
+    "threshold"
+   ],
+   "scope": "pair",
+   "spec": "§13.13",
+   "summary": "判据:≤(= mech.check_le 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "criterion",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:314",
+    "alias:mech.check_le"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [
+    "aero.surface_peak"
+   ],
+   "domain": "fluid",
+   "id": "aero.check_servo",
+   "kind": "criterion",
+   "reads": [
+    "servo_load_peak_Nm",
+    "servo_T_rated_Nm",
+    "servo_safety_factor"
+   ],
+   "scope": "pair",
+   "spec": "§13.13",
+   "summary": "判据:舵机负载 load×SF ≤ 额定(witness 带 safety_factor)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "criterion",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:418",
+    "servo",
+    "negative-control"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
    "authority": {
     "note": "兄弟树原型逐字同源移植;电机直线 T_m(ω)=k_t(V−k_t·ω)/R 是标准直流电机稳态特性(无电感暂态/换向损失/温升降额);体例先例 gear.rotary_drive(θ/ω 状态)与 mech.motor(电机直线)",
     "source": "/simspace-root/projects/simspace-apps/flap-plane/ext/aero_ext.c aero_drive(:69-137;注册 :496)"
@@ -147,6 +265,154 @@
    "writes": [
     "prop_thrust",
     "prop_torque"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "mech.publish"
+   ],
+   "domain": "fixtures",
+   "id": "aero.publish",
+   "kind": "function",
+   "reads": [],
+   "scope": "member",
+   "spec": "§13.13",
+   "summary": "发布通道(= mech.publish 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "aero",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:456",
+    "alias:mech.publish"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "1",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [
+    "aero.surface"
+   ],
+   "domain": "kinematics",
+   "id": "aero.rudder",
+   "kind": "function",
+   "reads": [],
+   "scope": "member",
+   "spec": "§13.13",
+   "summary": "方向舵(= aero.surface 同实现别名;读集同名 rudder_*)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "aero",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:195",
+    "alias:aero.surface"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [
+    "aero.surface_peak"
+   ],
+   "domain": "kinematics",
+   "id": "aero.rudder_peak",
+   "kind": "function",
+   "reads": [],
+   "scope": "pair",
+   "spec": "§13.13",
+   "summary": "方向舵峰值(= aero.surface_peak 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "aero",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:262",
+    "alias:aero.surface_peak"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": []
+  },
+  {
+   "authority": null,
+   "depends": [],
+   "domain": "kinematics",
+   "id": "aero.surface",
+   "kind": "function",
+   "reads": [
+    "theta_elev",
+    "omega_elev",
+    "elev_cmd_rad",
+    "elev_J_kgm2",
+    "elev_k_servo",
+    "elev_c_damp",
+    "elev_moment_coeff",
+    "elev_hinge_friction_Nm",
+    "elev_horn_ratio"
+   ],
+   "scope": "member",
+   "spec": "§13.13",
+   "summary": "舵面 1 自由度动力学 → 舵机负载(伺服=位置弹簧;aero.rudder 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "aero",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:195",
+    "servo-load",
+    "1-dof"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": [
+    "theta_elev",
+    "omega_elev",
+    "servo_load_Nm"
+   ]
+  },
+  {
+   "authority": null,
+   "depends": [
+    "aero.surface"
+   ],
+   "domain": "kinematics",
+   "id": "aero.surface_peak",
+   "kind": "function",
+   "reads": [
+    "servo_load_Nm",
+    "servo_load_peak_Nm"
+   ],
+   "scope": "pair",
+   "spec": "§13.13",
+   "summary": "舵机负载轨迹峰值 next = max(load, peak)(aero.rudder_peak 同实现别名)",
+   "supported": true,
+   "supported_reason": "移植已入库(源 ext/aero_ext.c 逐行移植为 Rust;4 个真实现 + 5 个**别名注册同函数指针** ⇒ 零复制);验收 = ① conformance 用例 aero-surface-servo / aero-surface-peak / aero-servo-negative(手算逐位)② rc-plane 15 场景**零外部 .so** 冒烟 15/15 ③ 场景级跨实现对拍(rc-plane-balance,11 函数全链)一致",
+   "tags": [
+    "aero",
+    "ingested-2026-12-28",
+    "source:aero_ext.c:262",
+    "peak-tracker"
+   ],
+   "tier": "T1",
+   "time_scope": null,
+   "unit": "N·m",
+   "version": "1.0",
+   "writes": [
+    "servo_load_peak_Nm"
    ]
   },
   {
