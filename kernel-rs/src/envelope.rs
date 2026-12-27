@@ -482,15 +482,17 @@ const KERNEL_ISSUE_SALT: &[u8] = b"simspace-kernel-issue-v1/execution-flow";
 /// 签发 = canonical_hash(去掉 kernel_issued 字段后的信封) ⊕ 盐(逐字节轮转)。
 /// 只由内核在信封构造完成时调用(envelope.rs 唯一构造点)。
 fn kernel_issue(envelope: &Json) -> String {
-    let mut body = envelope.clone();
-    strip_issued(&mut body);
+    // ★ 第二轮优化:不再 `envelope.clone()`(深克隆整信封,含 MB 级 Raw 串)——
+    //   改为渲染时跳过顶层 kernel_issued 键(canonical_hash_skipping_top),
+    //   哈希字节与"strip 后再 canonical"**逐字相同**。
+    let body = envelope;
     // ★ P5:canonical_json 现在对 `Json::Raw` **就地解析并按规范形写出**(canonical.rs),
     //   与"先 normalize 再 canonical"**逐字节等价** ⇒ 这里**不再需要把整信封归一化重写一遍**
     //   (省掉一次全量 parse+中间树+再序列化)。深克隆与 Raw 块的解析**仍在**
     //   —— 归一形态的定义就是 parse,"完全不 parse"在保持签发语义的前提下不可行
     //   (工单 §3 P5 的原始表述按此口径更正)。签发与验签都在**归一形态的字节**上算
     //   ⇒ 落盘读回(普通树)与进程内(Raw)的哈希一致。
-    let h = crate::canonical::canonical_hash(&body);
+    let h = crate::canonical::canonical_hash_skipping_top(body, "kernel_issued");
     xor_salt(&h)
 }
 
@@ -502,10 +504,8 @@ pub fn kernel_verify(envelope: &Json) -> Result<(), String> {
         .get("kernel_issued")
         .and_then(|v| v.as_str())
         .ok_or_else(|| "信封缺 kernel_issued 字段(未经内核签发)".to_string())?;
-    let mut body = envelope.clone();
-    strip_issued(&mut body);
-    // ★ 与 kernel_issue 同口径:归一形态上重算(Raw 快照块落盘重解析后哈希才对得上)
-    let h = crate::canonical::canonical_hash(&body);
+    // ★ 与 kernel_issue 同口径(跳键渲染;Raw 仍按规范形就地解析 ⇒ 归一形态上重算)
+    let h = crate::canonical::canonical_hash_skipping_top(envelope, "kernel_issued");
     let expect = xor_salt(&h);
     if claimed == expect {
         Ok(())

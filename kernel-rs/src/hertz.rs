@@ -110,55 +110,6 @@ pub fn max_shear_depth(p_max: f64, nu: f64, b: f64) -> (f64, f64) {
     best
 }
 
-/// 体内**最大 von Mises** 及其深度。
-pub fn max_von_mises_depth(p_max: f64, nu: f64, b: f64) -> (f64, f64) {
-    let n = 4001usize;
-    let z_max = 4.0 * b;
-    let step = z_max / (n - 1) as f64;
-    let mut best_v = -1.0f64;
-    let mut best_z = 0.0f64;
-    for i in 0..n {
-        let z = i as f64 * step;
-        let (sx, sy, sz) = contact_stress_at_depth(p_max, nu, z, b);
-        let v = von_mises(sx, sy, sz);
-        if v > best_v {
-            best_v = v;
-            best_z = z;
-        }
-    }
-    refine_max(p_max, nu, b, best_z, step, false)
-}
-
-/// 黄金分割细化（与 tools 层参考实现 `tools/cam_contact.py::_refine_max` 同算法）。
-fn refine_max(p_max: f64, nu: f64, b: f64, z0: f64, step: f64, shear: bool) -> (f64, f64) {
-    let f = |z: f64| -> f64 {
-        let (sx, sy, sz) = contact_stress_at_depth(p_max, nu, z, b);
-        if shear {
-            ((sx - sz).abs()).max((sy - sz).abs()) / 2.0
-        } else {
-            von_mises(sx, sy, sz)
-        }
-    };
-    let mut lo = (z0 - step).max(0.0);
-    let mut hi = z0 + step;
-    let gr = (5.0f64.sqrt() - 1.0) / 2.0;
-    let mut c = hi - gr * (hi - lo);
-    let mut d = lo + gr * (hi - lo);
-    for _ in 0..80 {
-        if f(c) > f(d) {
-            hi = d;
-            d = c;
-            c = hi - gr * (hi - lo);
-        } else {
-            lo = c;
-            c = d;
-            d = lo + gr * (hi - lo);
-        }
-    }
-    let z = 0.5 * (lo + hi);
-    (f(z), z)
-}
-
 /// 一条 Hertz 线接触的**结果**（全部 SI）。
 #[derive(Debug, Clone, Copy)]
 pub struct ContactPoint {

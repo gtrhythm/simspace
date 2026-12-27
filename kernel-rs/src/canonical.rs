@@ -19,6 +19,39 @@ pub fn canonical_hash(value: &Json) -> String {
     sha256_hex(canonical_json(value).as_bytes())
 }
 
+/// 与 [`canonical_hash`] 同口径,但渲染时**跳过顶层指定键**
+/// (信封签发:先去 `kernel_issued` 再哈希 ⇒ 不需要为此深克隆整信封)。
+pub fn canonical_hash_skipping_top(value: &Json, skip_key: &str) -> String {
+    sha256_hex(canonical_json_skipping_top(value, skip_key).as_bytes())
+}
+
+fn canonical_json_skipping_top(value: &Json, skip_key: &str) -> String {
+    let mut out = String::new();
+    match value {
+        Json::Obj(items) => {
+            let mut sorted: Vec<&(String, Json)> = items.iter().collect();
+            sorted.sort_by(|a, b| a.0.cmp(&b.0));
+            out.push('{');
+            let mut emitted = 0usize; // ★ 按实际写出数计逗号(跳过首个键不能留前导逗号)
+            for (key, item) in sorted {
+                if key == skip_key {
+                    continue;
+                }
+                if emitted > 0 {
+                    out.push(',');
+                }
+                emitted += 1;
+                write_string(key, &mut out);
+                out.push(':');
+                write_value(item, &mut out);
+            }
+            out.push('}');
+        }
+        _ => write_value(value, &mut out),
+    }
+    out
+}
+
 fn write_value(value: &Json, out: &mut String) {
     match value {
         Json::Null => out.push_str("null"),
