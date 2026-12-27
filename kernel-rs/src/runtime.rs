@@ -254,7 +254,9 @@ impl<'a> Run<'a> {
         // 作用域冻结:步初求值一次,步内不再求值(拓扑变化下一步才生效)
         // 作用域表**跨步复用**:目标没变 ⇒ 预备好的调用不重建
         let mut scopes = std::mem::take(&mut self.scopes);
-        self.freeze_scopes(self.time, &mut scopes)?;
+        crate::phase_time!(crate::profiling::PH_FREEZE, {
+            self.freeze_scopes(self.time, &mut scopes)?
+        });
         let mut scope_ids: Vec<usize> = scopes.keys().copied().collect();
         scope_ids.sort_by(|a, b| self.space.functions[*a].id.cmp(&self.space.functions[*b].id));
         for fid in &scope_ids {
@@ -375,7 +377,9 @@ impl<'a> Run<'a> {
     pub fn hot_loop(&mut self, dt: Option<f64>) -> Result<Json> {
         let plan = self.plan_step(dt)?;
         let mut scopes = std::mem::take(&mut self.scopes);
-        self.freeze_scopes(self.time, &mut scopes)?;
+        crate::phase_time!(crate::profiling::PH_FREEZE, {
+            self.freeze_scopes(self.time, &mut scopes)?
+        });
         let mut scope_ids: Vec<usize> = scopes.keys().copied().collect();
         scope_ids.sort_by(|a, b| self.space.functions[*a].id.cmp(&self.space.functions[*b].id));
         let (executed, _truncated) = self.run_substeps(&plan, &mut scopes, &scope_ids);
@@ -512,7 +516,9 @@ impl<'a> Run<'a> {
             };
             let mut selected: Vec<OwnerKey> = Vec::new();
             for owner in candidates {
-                match self.predicate_holds(function, &owner) {
+                match crate::phase_time!(crate::profiling::PH_PREDICATE, {
+                    self.predicate_holds(function, &owner)
+                }) {
                     (true, _) => selected.push(owner),
                     (false, Some(reason)) => {
                         // ★ P1b:**只在进入跳过集时发一次**(理由变了 ⇒ 视为重新进入)。
@@ -553,7 +559,9 @@ impl<'a> Run<'a> {
                 //   而 `invoke_batch` 在调用前**无条件再 refresh 一次**并写满每一个位置,
                 //   冻结时的这份结果根本没人读。删掉(工单 §3 P3)。
             } else {
-                let call = self.build_prepared(function, &selected)?;
+                let call = crate::phase_time!(crate::profiling::PH_GLOBAL_SLOT_PREP, {
+                    self.build_prepared(function, &selected)?
+                });
                 scopes.insert(fid, ScopeEntry { targets: selected, call });
             }
         }
@@ -709,7 +717,9 @@ impl<'a> Run<'a> {
         sub_size: f64,
     ) -> Result<()> {
         // 刷新槽里的值(**就地改写;零分配**)
-        entry.call.refresh(&self.state);
+        crate::phase_time!(crate::profiling::PH_GLOBAL_SLOT_PREP, {
+            entry.call.refresh(&self.state)
+        });
         entry.call.set_time(t, sub_size, sub_size);
         let result = ext::invoke(registration, &mut entry.call);
         if result.status != ext::SIMSPACE_OK {
@@ -1137,6 +1147,7 @@ impl<'a> Run<'a> {
     // -- 接触 ---------------------------------------------------------------
 
     fn record_contacts(&mut self) {
+        crate::phase_time!(crate::profiling::PH_CONTACT_RUNTIME, {
         if self.space.settings.contact.is_none() {
             return;
         }
@@ -1252,6 +1263,7 @@ impl<'a> Run<'a> {
         }
         });
         self.last_contacts = current;
+        })
     }
 
     /// **求接触**:只读、幂等、不写状态。
