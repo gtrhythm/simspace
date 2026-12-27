@@ -487,6 +487,9 @@ fn evaluate_contacts_core(
         ));
     }
 
+    // ★ 相位计时:槽准备(读槽收集 + CString + CallInput 构建)—— feature 关闭时宏退化为只执行 body
+    //   ★ 块必须把后面还要用的 `write_qids` / `owners` **一起带出来**(否则它们被关在块里 ⇒ 编译不过)
+    let (input, write_qids, owners) = crate::phase_time!(crate::profiling::PH_CONTACT_PREPARE, {
     // 收集每个候选对的读槽
     let mut read_values: Vec<Vec<f64>> = vec![Vec::new(); contact_spec.reads.len()];
     let mut target_ids: Vec<std::ffi::CString> = Vec::new();
@@ -583,8 +586,14 @@ fn evaluate_contacts_core(
         write_slots,
         params: None,
     };
+    (input, write_qids, owners)
+    });
+
     let mut call = ext::PreparedCall::from_input(input);
-    let result = ext::invoke(&registration, &mut call);
+    // ★ 相位计时:挂载扩展 invoke(含模型读槽/写槽)
+    let result = crate::phase_time!(crate::profiling::PH_CONTACT_INVOKE, {
+        ext::invoke(&registration, &mut call)
+    });
     if result.status != ext::SIMSPACE_OK {
         return Err(crate::loader::extension_status_error(
             result.status,
@@ -594,7 +603,10 @@ fn evaluate_contacts_core(
         ));
     }
     let raw = result.result.unwrap_or(Json::obj());
-    // ---- 收集扩展写进写槽的值（⇒ 由调用方落成状态量） ----
+    // ★ 相位计时:结果 JSON 构建 + 写值收集
+    //   ★ `result` 已被 `raw` 消费 ⇒ 块里不再带它;块返回 (最终 JSON, 写值)
+    let (json, writes) = crate::phase_time!(crate::profiling::PH_CONTACT_RESULT, {
+    // [t61] 收集扩展写进写槽的值（⇒ 由调用方落成状态量） ----
     let mut writes: Vec<ContactWrite> = Vec::new();
     for (index, qkey) in contact_spec.writes.iter().enumerate() {
         let qid = write_qids[index];
@@ -651,7 +663,7 @@ fn evaluate_contacts_core(
         }
     }
 
-    Ok((
+    (
         jobj! {
             "pairs" => Json::Arr(pairs.clone()),
             "witnesses" => Json::Arr(pairs),
@@ -660,5 +672,7 @@ fn evaluate_contacts_core(
             "candidates_skipped" => Json::from_i64(candidates.skipped as i64),
         },
         writes,
-    ))
+    )
+    });
+    Ok((json, writes))
 }
