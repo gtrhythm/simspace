@@ -1,0 +1,312 @@
+{
+ "schema": "flap-plane-exploded-manifest/1.0",
+ "app": "flap-plane",
+ "generated": "2026-12-27",
+ "generator": "apps/flap-plane/tools/build_step_flap.py --exploded",
+ "rule": "按 manufacturing/order.json 的 5 阶段分组;组间外移 ∝ stage 序号(每阶段 +30 mm,+Z 向上,地面 Z=0);组内同向同量;每件装配位姿取自空间成员 pose/design origin(唯一真源)",
+ "disclaimer": "★ 散开距离是**示意**,不是真实装配轨迹 ⇒ 不许当工艺依据(四台同条款)",
+ "solids": 60,
+ "stage_step_mm": 30.0,
+ "rows": [
+  {
+   "part_id": "deck_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "rail_l_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "rail_r_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "nose_beam_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "tail_beam_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "mid_wall_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "fuse_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "wing_l_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "wing_l_boom_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "wing_l_lug_s_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "wing_r_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "wing_r_boom_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "wing_r_lug_s_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "dowel_l_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "pylon_l_b_lug_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "dowel_r_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "pylon_r_b_lug_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "dowel_batt_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "dowel_batt_02",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "bearing_lug_c_a_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "bearing_lug_c_b_01",
+   "stage": 1,
+   "explode_z_m": 0.03
+  },
+  {
+   "part_id": "motor_mount",
+   "stage": 2,
+   "explode_z_m": 0.06
+  },
+  {
+   "part_id": "pylon_l_a_01",
+   "stage": 2,
+   "explode_z_m": 0.06
+  },
+  {
+   "part_id": "pylon_l_b_01",
+   "stage": 2,
+   "explode_z_m": 0.06
+  },
+  {
+   "part_id": "pylon_r_a_01",
+   "stage": 2,
+   "explode_z_m": 0.06
+  },
+  {
+   "part_id": "pylon_r_b_01",
+   "stage": 2,
+   "explode_z_m": 0.06
+  },
+  {
+   "part_id": "bevel_mount_01",
+   "stage": 2,
+   "explode_z_m": 0.06
+  },
+  {
+   "part_id": "bay_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "bay_strap_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "batt_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "batt_02",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_in_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_mid_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_mid_pin_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_out_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_d_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_e_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "prop_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "wheel_l_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "wheel_r_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "shaft_prop_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "shaft_b_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "shaft_c_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "shaft_e_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "axle_l_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "crank_l_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "crank_r_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "rod_l_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "rod_r_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "wing_l_lug_b_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "wing_r_lug_b_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "pylon_l_a_lug_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "pylon_r_a_lug_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_bevel_drive_e_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "gt_bevel_drive_i_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "bevel_e_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "bevel_w_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "wing_l_boom_lug_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "wing_r_boom_lug_01",
+   "stage": 4,
+   "explode_z_m": 0.12
+  },
+  {
+   "part_id": "motor_01",
+   "stage": 5,
+   "explode_z_m": 0.15
+  }
+ ]
+}

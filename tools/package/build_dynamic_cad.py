@@ -397,7 +397,10 @@ def main():
         "--map %s" % args.map,
         "--envelope %s" % args.envelope,
         "--request %s" % args.request,
-        "--out %s" % os.path.relpath(out, ROOT),
+        # 路径一律按**实路径**算相对路径:ROOT 与 out 可能一个走软链一个走真路径
+        # ⇒ 直接 relpath 会写出「../../simspace-root/...」这种**换台机器就失效**的相对路径
+        # ⇒ 落盘产物里的重建命令必须开箱可跑(纪律: 派生产物不许混进运行机的相对路径)
+        "--out %s" % os.path.relpath(os.path.realpath(out), os.path.realpath(ROOT)),
         "--poses %d" % args.poses,
         "--frames %d" % args.frames,
     ] + (["--motion-expected %s" % args.motion_expected] if args.motion_expected else [])

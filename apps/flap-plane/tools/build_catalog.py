@@ -187,6 +187,7 @@ def build():
             {"code": "GENERATOR", "level": "冻结副本", "detail": "制造产物与运行定义是源树 lib/build_models.py 工具链的派生产物冻结副本(生成器未迁);守卫 = catalog/artifact-provenance.json + tools/verify_frozen_artifacts.py + 各生成器 --check"},
             {"code": "AERO-CHECK-FAMILY", "level": "登记", "detail": "兄弟树 aero.check_* 判据族未入库(ADR-0075 显式不做)"},
             {"code": "EXPECT-STATIC", "level": "登记", "detail": "EXP-G*/S*/J* 静态几何/降维类期望在主仓框架里没有对应判据 ⇒ 只登记(docs/运动模式期望表.md),不硬凑;H02 的无主判据即此"},
+            {"code": "NON-MEMBER-PARTS", "level": "结构登记", "detail": "34 件网格件不在 definition-c 的成员表(衍生耳片/二级销/二级轴等)⇒ 无成员位姿 ⇒ 视觉/对象层按**该件真几何中心**摆位(offset = 网格中心 − 有效 pose(缺省[0,0,0]) ⇒ 偏差 0)⇒ ★ **真缺口 = 装配挂接关系对这 34 件无声明**(它们装在哪、随谁动,真源没写)⇒ 已登记,补挂接关系归设计真源下一轮"},
             {"code": "DYNAMIC-CAD", "level": "未交付(缺口已收窄)", "detail": "网格真值已齐(60/65 = 45 自制真几何 + 15 外购代理;5 件按体例不建模)且装配 STEP 已试产(manufacturing/step/flap-plane-assembly.step,60 实体,45.9 MB);**剩余** = 按统一交付包体例(motion.expected + run/out/dynamic-cad 工具链)产出 ⇒ 在该工具链跑出前保持未交付(ADR-0076 口径:门禁打印未交付,不判红也不算 ✓)"},
             {"code": "ASSEMBLY-PACKAGE", "level": "未交付", "detail": "装配层级变换/爆炸图/装配顺序未产出(四台的 manufacturing/assembly/ 体例):本车只有 geom-gate 静态干涉账(manufacturing/geom-gate/report.json,B18 同口径)⇒ 件级装配次序需人工排;按 ADR-0076 显式登记为缺口,不交半成品"},
             {"code": "PHYSICAL-CLOSURE", "level": "未交付", "detail": "实物闭环对账(制造包喂回仿真的 C1–C4)未产出:本车的仿真↔制造同源性目前靠 design 真源单向派生(冻结副本哈希守卫)⇒ 按 ADR-0076 显式登记为缺口,补齐制造信息(外购厂商规格/实测质量)后做"}

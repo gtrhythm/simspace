@@ -1,6 +1,6 @@
 {
  "schema": "flap-plane-frozen-artifacts/1.0",
- "note": "制造产物 = 源树 lib/build_models.py + lib/ 工具链的**派生产物冻结副本**(生成器未迁);逐文件 sha256 在册 ⇒ 核对口径 = apps/flap-plane/tools/verify_frozen_artifacts.py(现算 vs 在册,不一致即红);设计真源 SHA 见 design_truth_sha256(与 runs/feasibility-digest.json 同一批)。",
+ "note": "制造产物 = 源树 lib/build_models.py + lib/ 工具链的**派生产物冻结副本**(生成器未迁);逐文件 sha256 在册 ⇒ 核对口径 = apps/flap-plane/tools/verify_frozen_artifacts.py(现算 vs 在册,不一致即红);设计真源 SHA 见 design_truth_sha256(与 runs/feasibility-digest.json 同一批)。 | 2026-12-27:cad-manifest.json 的 step 段经登记缺口修复后重算哈希(登记修正见该文件 step.note);冻结副本其余 127 文件未动",
  "copied": "2026-12-27",
  "source_root": "/simspace-root/projects/simspace-apps/flap-plane/artifacts",
  "generator": "源树 lib/build_models.py(W4)+ lib/build_cad.py(W6)+ lib/build_anim.py(W7)+ lib/dxf_gate.py(W6.5)——未迁入主仓 ⇒ 副本不自动跟随源树重生成",
@@ -653,8 +653,8 @@
   "catalog/cad-manifest.json": [
    {
     "path": "catalog/cad-manifest.json",
-    "sha256": "e9482ccd4fd7fb33409dcd09044d26fa34273f1ab645ac1a7224a629f20047ca",
-    "bytes": 40624
+    "sha256": "331f07c47826e50f393b39329610659f0ae2c9c48a2f57d0afbe96483f598e80",
+    "bytes": 41410
    }
   ],
   "catalog/anim-registry.json": [

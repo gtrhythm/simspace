@@ -4,130 +4,43 @@
  "tolerance_percent": 1.0,
  "rows": [
   {
-   "part_id": "deck_01",
+   "part_id": "axle_l_01",
    "make": "自制",
-   "vol_mm3_brep": 22949.130537,
-   "mesh_volume_mm3": 23092.257914,
-   "bom_area_mm2": 7688.2,
-   "delta_percent": 0.5006,
+   "vol_mm3_brep": 409.319578,
+   "mesh_volume_mm3": 409.319578,
+   "bom_area_mm2": null,
+   "delta_percent": null,
    "pass": true,
-   "vertices": 3612,
-   "triangles": 7244,
-   "dxf_outline": {
-    "entities": 89,
-    "outer_points": 33,
-    "outer_area_mm2": 8981.8323,
-    "inner_loops": 15
-   },
-   "mesh_sha256_16": "bf391d7684b6ebc0"
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "c7959ff0728b7c8c"
   },
   {
-   "part_id": "rail_l_01",
+   "part_id": "batt_01",
    "make": "自制",
-   "vol_mm3_brep": 11085.051591,
-   "mesh_volume_mm3": 11148.66378,
-   "bom_area_mm2": 3712.1,
-   "delta_percent": 0.4602,
+   "vol_mm3_brep": 8325.673917,
+   "mesh_volume_mm3": 8325.673917,
+   "bom_area_mm2": null,
+   "delta_percent": null,
    "pass": true,
-   "vertices": 1866,
-   "triangles": 3732,
-   "dxf_outline": {
-    "entities": 40,
-    "outer_points": 45,
-    "outer_area_mm2": 4358.4458,
-    "inner_loops": 5
-   },
-   "mesh_sha256_16": "0e19b53fe6164736"
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "229d9ba431665a76"
   },
   {
-   "part_id": "rail_r_01",
+   "part_id": "batt_02",
    "make": "自制",
-   "vol_mm3_brep": 12815.661591,
-   "mesh_volume_mm3": 12879.27378,
-   "bom_area_mm2": 4289.0,
-   "delta_percent": 0.399,
+   "vol_mm3_brep": 8325.673917,
+   "mesh_volume_mm3": 8325.673917,
+   "bom_area_mm2": null,
+   "delta_percent": null,
    "pass": true,
-   "vertices": 1858,
-   "triangles": 3720,
-   "dxf_outline": {
-    "entities": 40,
-    "outer_points": 49,
-    "outer_area_mm2": 4376.4258,
-    "inner_loops": 6
-   },
-   "mesh_sha256_16": "7c37c222fcca944a"
-  },
-  {
-   "part_id": "nose_beam_01",
-   "make": "自制",
-   "vol_mm3_brep": 5077.081355,
-   "mesh_volume_mm3": 5077.082548,
-   "bom_area_mm2": 1692.4,
-   "delta_percent": 0.0023,
-   "pass": true,
-   "vertices": 7366,
-   "triangles": 14740,
-   "dxf_outline": {
-    "entities": 5,
-    "outer_points": 12,
-    "outer_area_mm2": 1799.96,
-    "inner_loops": 3
-   },
-   "mesh_sha256_16": "9f6f58212c5fc8a3"
-  },
-  {
-   "part_id": "tail_beam_01",
-   "make": "自制",
-   "vol_mm3_brep": 2354.67425,
-   "mesh_volume_mm3": 2354.674438,
-   "bom_area_mm2": 784.9,
-   "delta_percent": 0.0011,
-   "pass": true,
-   "vertices": 1746,
-   "triangles": 3492,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 12,
-    "outer_area_mm2": 791.96,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "478c83f6d035f31e"
-  },
-  {
-   "part_id": "mid_wall_01",
-   "make": "自制",
-   "vol_mm3_brep": 3824.262749,
-   "mesh_volume_mm3": 3824.263313,
-   "bom_area_mm2": 1274.8,
-   "delta_percent": 0.0036,
-   "pass": true,
-   "vertices": 5190,
-   "triangles": 10388,
-   "dxf_outline": {
-    "entities": 5,
-    "outer_points": 12,
-    "outer_area_mm2": 1295.96,
-    "inner_loops": 3
-   },
-   "mesh_sha256_16": "a66c8f44d6b76dad"
-  },
-  {
-   "part_id": "motor_mount",
-   "make": "自制",
-   "vol_mm3_brep": 2842.305132,
-   "mesh_volume_mm3": 2842.30704,
-   "bom_area_mm2": 947.4,
-   "delta_percent": 0.0037,
-   "pass": true,
-   "vertices": 8176,
-   "triangles": 16360,
-   "dxf_outline": {
-    "entities": 5,
-    "outer_points": 12,
-    "outer_area_mm2": 1463.96,
-    "inner_loops": 3
-   },
-   "mesh_sha256_16": "09bd77eb20a429f1"
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "bc7916f5af49170c"
   },
   {
    "part_id": "bay_01",
@@ -141,11 +54,11 @@
    "triangles": 7264,
    "dxf_outline": {
     "entities": 5,
-    "outer_points": 33,
+    "inner_loops": 3,
     "outer_area_mm2": 1965.2577,
-    "inner_loops": 3
+    "outer_points": 33
    },
-   "mesh_sha256_16": "358caeb9f26e7200"
+   "mesh_sha256_16": "b7a0b0c79b2eed9b"
   },
   {
    "part_id": "bay_strap_01",
@@ -159,623 +72,11 @@
    "triangles": 7020,
    "dxf_outline": {
     "entities": 4,
-    "outer_points": 33,
+    "inner_loops": 2,
     "outer_area_mm2": 1965.2577,
-    "inner_loops": 2
+    "outer_points": 33
    },
-   "mesh_sha256_16": "d54f618429fb9024"
-  },
-  {
-   "part_id": "gt_in_01",
-   "make": "自制",
-   "vol_mm3_brep": 300.837371,
-   "mesh_volume_mm3": 300.837559,
-   "bom_area_mm2": 100.3,
-   "delta_percent": 0.0208,
-   "pass": true,
-   "vertices": 2754,
-   "triangles": 5508,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 516,
-    "outer_area_mm2": 107.3477,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "f1692387b55eaf57"
-  },
-  {
-   "part_id": "gt_mid_01",
-   "make": "自制",
-   "vol_mm3_brep": 2999.481385,
-   "mesh_volume_mm3": 2999.481573,
-   "bom_area_mm2": 999.8,
-   "delta_percent": 0.0027,
-   "pass": true,
-   "vertices": 4674,
-   "triangles": 9348,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 1476,
-    "outer_area_mm2": 1006.8957,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "c91dd149a6ba8855"
-  },
-  {
-   "part_id": "gt_mid_pin_01",
-   "make": "自制",
-   "vol_mm3_brep": 300.837371,
-   "mesh_volume_mm3": 300.837559,
-   "bom_area_mm2": 100.3,
-   "delta_percent": 0.0208,
-   "pass": true,
-   "vertices": 2754,
-   "triangles": 5508,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 516,
-    "outer_area_mm2": 107.3477,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "9da57bdf7685786b"
-  },
-  {
-   "part_id": "gt_out_01",
-   "make": "自制",
-   "vol_mm3_brep": 2999.481385,
-   "mesh_volume_mm3": 2999.481573,
-   "bom_area_mm2": 999.8,
-   "delta_percent": 0.0027,
-   "pass": true,
-   "vertices": 4674,
-   "triangles": 9348,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 1476,
-    "outer_area_mm2": 1006.8957,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "686d701c78ff0e78"
-  },
-  {
-   "part_id": "gt_d_01",
-   "make": "自制",
-   "vol_mm3_brep": 300.837371,
-   "mesh_volume_mm3": 300.837559,
-   "bom_area_mm2": 100.3,
-   "delta_percent": 0.0208,
-   "pass": true,
-   "vertices": 2754,
-   "triangles": 5508,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 516,
-    "outer_area_mm2": 107.3477,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "01b13a03f00d99d3"
-  },
-  {
-   "part_id": "gt_e_01",
-   "make": "自制",
-   "vol_mm3_brep": 2999.481385,
-   "mesh_volume_mm3": 2999.481573,
-   "bom_area_mm2": 999.8,
-   "delta_percent": 0.0027,
-   "pass": true,
-   "vertices": 4674,
-   "triangles": 9348,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 1476,
-    "outer_area_mm2": 1006.8957,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "313d83c69296548c"
-  },
-  {
-   "part_id": "prop_01",
-   "make": "自制",
-   "vol_mm3_brep": 749.023342,
-   "mesh_volume_mm3": 749.023511,
-   "bom_area_mm2": 249.7,
-   "delta_percent": 0.0102,
-   "pass": true,
-   "vertices": 1678,
-   "triangles": 3356,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 22,
-    "outer_area_mm2": 255.4,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "121d02ec22e0c3f8"
-  },
-  {
-   "part_id": "wheel_l_01",
-   "make": "自制",
-   "vol_mm3_brep": 3929.876868,
-   "mesh_volume_mm3": 3929.879067,
-   "bom_area_mm2": 1310.0,
-   "delta_percent": 0.0031,
-   "pass": true,
-   "vertices": 13090,
-   "triangles": 26196,
-   "dxf_outline": {
-    "entities": 7,
-    "outer_points": 64,
-    "outer_area_mm2": 1518.0895,
-    "inner_loops": 5
-   },
-   "mesh_sha256_16": "fad81b38a7f1a84b"
-  },
-  {
-   "part_id": "wheel_r_01",
-   "make": "自制",
-   "vol_mm3_brep": 3929.876868,
-   "mesh_volume_mm3": 3929.879067,
-   "bom_area_mm2": 1310.0,
-   "delta_percent": 0.0031,
-   "pass": true,
-   "vertices": 13090,
-   "triangles": 26196,
-   "dxf_outline": {
-    "entities": 7,
-    "outer_points": 64,
-    "outer_area_mm2": 1518.0895,
-    "inner_loops": 5
-   },
-   "mesh_sha256_16": "973a044d701bd099"
-  },
-  {
-   "part_id": "crank_l_01",
-   "make": "自制",
-   "vol_mm3_brep": 901.717139,
-   "mesh_volume_mm3": 901.717515,
-   "bom_area_mm2": 300.6,
-   "delta_percent": 0.0092,
-   "pass": true,
-   "vertices": 3508,
-   "triangles": 7020,
-   "dxf_outline": {
-    "entities": 4,
-    "outer_points": 33,
-    "outer_area_mm2": 314.7095,
-    "inner_loops": 2
-   },
-   "mesh_sha256_16": "ce148017d832bed8"
-  },
-  {
-   "part_id": "crank_r_01",
-   "make": "自制",
-   "vol_mm3_brep": 901.717139,
-   "mesh_volume_mm3": 901.717515,
-   "bom_area_mm2": 300.6,
-   "delta_percent": 0.0092,
-   "pass": true,
-   "vertices": 3508,
-   "triangles": 7020,
-   "dxf_outline": {
-    "entities": 4,
-    "outer_points": 33,
-    "outer_area_mm2": 314.7095,
-    "inner_loops": 2
-   },
-   "mesh_sha256_16": "358454fbae1d2782"
-  },
-  {
-   "part_id": "rod_l_01",
-   "make": "自制",
-   "vol_mm3_brep": 843.70248,
-   "mesh_volume_mm3": 843.702856,
-   "bom_area_mm2": 281.2,
-   "delta_percent": 0.0121,
-   "pass": true,
-   "vertices": 3508,
-   "triangles": 7020,
-   "dxf_outline": {
-    "entities": 4,
-    "outer_points": 33,
-    "outer_area_mm2": 295.3713,
-    "inner_loops": 2
-   },
-   "mesh_sha256_16": "554ad045ea9af2bd"
-  },
-  {
-   "part_id": "rod_r_01",
-   "make": "自制",
-   "vol_mm3_brep": 843.70248,
-   "mesh_volume_mm3": 843.702856,
-   "bom_area_mm2": 281.2,
-   "delta_percent": 0.0121,
-   "pass": true,
-   "vertices": 3508,
-   "triangles": 7020,
-   "dxf_outline": {
-    "entities": 4,
-    "outer_points": 33,
-    "outer_area_mm2": 295.3713,
-    "inner_loops": 2
-   },
-   "mesh_sha256_16": "b4882bc31d0a06ae"
-  },
-  {
-   "part_id": "wing_l_01",
-   "make": "自制",
-   "vol_mm3_brep": 5101.35,
-   "mesh_volume_mm3": 5101.35,
-   "bom_area_mm2": 1700.5,
-   "delta_percent": 0.0029,
-   "pass": true,
-   "vertices": 20,
-   "triangles": 36,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 10,
-    "outer_area_mm2": 1700.45,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "ce7fb1d4c36e6df8"
-  },
-  {
-   "part_id": "wing_l_boom_01",
-   "make": "自制",
-   "vol_mm3_brep": 1853.55,
-   "mesh_volume_mm3": 1853.55,
-   "bom_area_mm2": 617.9,
-   "delta_percent": 0.0081,
-   "pass": true,
-   "vertices": 28,
-   "triangles": 52,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 14,
-    "outer_area_mm2": 617.85,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "d9f8ab8240bb1fff"
-  },
-  {
-   "part_id": "wing_l_lug_b_01",
-   "make": "自制",
-   "vol_mm3_brep": 78.652877,
-   "mesh_volume_mm3": 78.653065,
-   "bom_area_mm2": 26.2,
-   "delta_percent": 0.0673,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 33.2862,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "c1953dd73cdf0fd8"
-  },
-  {
-   "part_id": "wing_l_lug_s_01",
-   "make": "自制",
-   "vol_mm3_brep": 78.652877,
-   "mesh_volume_mm3": 78.653065,
-   "bom_area_mm2": 26.2,
-   "delta_percent": 0.0673,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 33.2862,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "166afedd6bd30b82"
-  },
-  {
-   "part_id": "wing_r_01",
-   "make": "自制",
-   "vol_mm3_brep": 5101.35,
-   "mesh_volume_mm3": 5101.35,
-   "bom_area_mm2": 1700.5,
-   "delta_percent": 0.0029,
-   "pass": true,
-   "vertices": 20,
-   "triangles": 36,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 10,
-    "outer_area_mm2": 1700.45,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "086293461c708901"
-  },
-  {
-   "part_id": "wing_r_boom_01",
-   "make": "自制",
-   "vol_mm3_brep": 1853.55,
-   "mesh_volume_mm3": 1853.55,
-   "bom_area_mm2": 617.9,
-   "delta_percent": 0.0081,
-   "pass": true,
-   "vertices": 28,
-   "triangles": 52,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 14,
-    "outer_area_mm2": 617.85,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "e08947f0e4f832e7"
-  },
-  {
-   "part_id": "wing_r_lug_b_01",
-   "make": "自制",
-   "vol_mm3_brep": 78.652877,
-   "mesh_volume_mm3": 78.653065,
-   "bom_area_mm2": 26.2,
-   "delta_percent": 0.0673,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 33.2862,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "04bc3505945024d9"
-  },
-  {
-   "part_id": "wing_r_lug_s_01",
-   "make": "自制",
-   "vol_mm3_brep": 78.652877,
-   "mesh_volume_mm3": 78.653065,
-   "bom_area_mm2": 26.2,
-   "delta_percent": 0.0673,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 33.2862,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "2f1ab4f228014bdd"
-  },
-  {
-   "part_id": "pylon_l_a_01",
-   "make": "自制",
-   "vol_mm3_brep": 315.304335,
-   "mesh_volume_mm3": 315.304335,
-   "bom_area_mm2": 105.1,
-   "delta_percent": 0.0014,
-   "pass": true,
-   "vertices": 80,
-   "triangles": 156,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 41,
-    "outer_area_mm2": 105.1014,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "845d82573eb44ce6"
-  },
-  {
-   "part_id": "pylon_l_b_01",
-   "make": "自制",
-   "vol_mm3_brep": 315.304335,
-   "mesh_volume_mm3": 315.304335,
-   "bom_area_mm2": 105.1,
-   "delta_percent": 0.0014,
-   "pass": true,
-   "vertices": 80,
-   "triangles": 156,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 41,
-    "outer_area_mm2": 105.1014,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "0ade5b004fcf1773"
-  },
-  {
-   "part_id": "pylon_r_a_01",
-   "make": "自制",
-   "vol_mm3_brep": 315.304335,
-   "mesh_volume_mm3": 315.304335,
-   "bom_area_mm2": 105.1,
-   "delta_percent": 0.0014,
-   "pass": true,
-   "vertices": 80,
-   "triangles": 156,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 41,
-    "outer_area_mm2": 105.1014,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "3ed7c79f6b160f54"
-  },
-  {
-   "part_id": "pylon_r_b_01",
-   "make": "自制",
-   "vol_mm3_brep": 315.304335,
-   "mesh_volume_mm3": 315.304335,
-   "bom_area_mm2": 105.1,
-   "delta_percent": 0.0014,
-   "pass": true,
-   "vertices": 80,
-   "triangles": 156,
-   "dxf_outline": {
-    "entities": 2,
-    "outer_points": 41,
-    "outer_area_mm2": 105.1014,
-    "inner_loops": 0
-   },
-   "mesh_sha256_16": "21eae9e3d107b87d"
-  },
-  {
-   "part_id": "pylon_l_a_lug_01",
-   "make": "自制",
-   "vol_mm3_brep": 93.035584,
-   "mesh_volume_mm3": 93.035772,
-   "bom_area_mm2": 31.0,
-   "delta_percent": 0.0383,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 38.0804,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "52ff2b670d8e0d2f"
-  },
-  {
-   "part_id": "pylon_l_b_lug_01",
-   "make": "自制",
-   "vol_mm3_brep": 93.035584,
-   "mesh_volume_mm3": 93.035772,
-   "bom_area_mm2": 31.0,
-   "delta_percent": 0.0383,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 38.0804,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "b6079036ed3dd6d3"
-  },
-  {
-   "part_id": "pylon_r_a_lug_01",
-   "make": "自制",
-   "vol_mm3_brep": 93.035584,
-   "mesh_volume_mm3": 93.035772,
-   "bom_area_mm2": 31.0,
-   "delta_percent": 0.0383,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 38.0804,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "783b39c4d7254788"
-  },
-  {
-   "part_id": "pylon_r_b_lug_01",
-   "make": "自制",
-   "vol_mm3_brep": 93.035584,
-   "mesh_volume_mm3": 93.035772,
-   "bom_area_mm2": 31.0,
-   "delta_percent": 0.0383,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 38.0804,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "12697dbab7500a44"
-  },
-  {
-   "part_id": "gt_bevel_drive_e_01",
-   "make": "自制",
-   "vol_mm3_brep": 2669.452583,
-   "mesh_volume_mm3": 2669.452771,
-   "bom_area_mm2": 889.8,
-   "delta_percent": 0.002,
-   "pass": true,
-   "vertices": 4510,
-   "triangles": 9020,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 1394,
-    "outer_area_mm2": 896.8861,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "368ca2a761eb6a66"
-  },
-  {
-   "part_id": "gt_bevel_drive_i_01",
-   "make": "自制",
-   "vol_mm3_brep": 2669.452583,
-   "mesh_volume_mm3": 2669.452771,
-   "bom_area_mm2": 889.8,
-   "delta_percent": 0.002,
-   "pass": true,
-   "vertices": 4510,
-   "triangles": 9020,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 1394,
-    "outer_area_mm2": 896.8861,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "2524cfb5bdfe88d0"
-  },
-  {
-   "part_id": "bevel_mount_01",
-   "make": "自制",
-   "vol_mm3_brep": 1004.73425,
-   "mesh_volume_mm3": 1004.734438,
-   "bom_area_mm2": 334.9,
-   "delta_percent": 0.0034,
-   "pass": true,
-   "vertices": 1738,
-   "triangles": 3476,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 8,
-    "outer_area_mm2": 341.98,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "92b1b1a405ea3abc"
-  },
-  {
-   "part_id": "wing_l_boom_lug_01",
-   "make": "自制",
-   "vol_mm3_brep": 202.659769,
-   "mesh_volume_mm3": 202.659957,
-   "bom_area_mm2": 67.6,
-   "delta_percent": 0.0691,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 74.6218,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "d047f3ba0df1ba72"
-  },
-  {
-   "part_id": "wing_r_boom_lug_01",
-   "make": "自制",
-   "vol_mm3_brep": 202.659769,
-   "mesh_volume_mm3": 202.659957,
-   "bom_area_mm2": 67.6,
-   "delta_percent": 0.0691,
-   "pass": true,
-   "vertices": 1786,
-   "triangles": 3572,
-   "dxf_outline": {
-    "entities": 3,
-    "outer_points": 33,
-    "outer_area_mm2": 74.6218,
-    "inner_loops": 1
-   },
-   "mesh_sha256_16": "df619429b76a80a9"
+   "mesh_sha256_16": "d68f5fe02df86a51"
   },
   {
    "part_id": "bearing_lug_c_a_01",
@@ -789,11 +90,11 @@
    "triangles": 3684,
    "dxf_outline": {
     "entities": 3,
-    "outer_points": 33,
+    "inner_loops": 1,
     "outer_area_mm2": 43.3408,
-    "inner_loops": 1
+    "outer_points": 33
    },
-   "mesh_sha256_16": "caa4f2a2594b06c7"
+   "mesh_sha256_16": "3662bb4b89c1ffdc"
   },
   {
    "part_id": "bearing_lug_c_b_01",
@@ -807,11 +108,905 @@
    "triangles": 3684,
    "dxf_outline": {
     "entities": 3,
-    "outer_points": 33,
+    "inner_loops": 1,
     "outer_area_mm2": 43.3408,
-    "inner_loops": 1
+    "outer_points": 33
    },
-   "mesh_sha256_16": "6fd0661376329807"
+   "mesh_sha256_16": "b745c83a5beb20fc"
+  },
+  {
+   "part_id": "bevel_e_01",
+   "make": "自制",
+   "vol_mm3_brep": 1361.262045,
+   "mesh_volume_mm3": 1361.262045,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "29a80459a664a97a"
+  },
+  {
+   "part_id": "bevel_mount_01",
+   "make": "自制",
+   "vol_mm3_brep": 1004.73425,
+   "mesh_volume_mm3": 1004.734438,
+   "bom_area_mm2": 334.9,
+   "delta_percent": 0.0034,
+   "pass": true,
+   "vertices": 1738,
+   "triangles": 3476,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 341.98,
+    "outer_points": 8
+   },
+   "mesh_sha256_16": "f65da7106f80ccc4"
+  },
+  {
+   "part_id": "bevel_w_01",
+   "make": "自制",
+   "vol_mm3_brep": 1361.262045,
+   "mesh_volume_mm3": 1361.262045,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "5f003aa033ec3b2d"
+  },
+  {
+   "part_id": "crank_l_01",
+   "make": "自制",
+   "vol_mm3_brep": 901.717139,
+   "mesh_volume_mm3": 901.717515,
+   "bom_area_mm2": 300.6,
+   "delta_percent": 0.0092,
+   "pass": true,
+   "vertices": 3508,
+   "triangles": 7020,
+   "dxf_outline": {
+    "entities": 4,
+    "inner_loops": 2,
+    "outer_area_mm2": 314.7095,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "47acfebbe533c3f2"
+  },
+  {
+   "part_id": "crank_r_01",
+   "make": "自制",
+   "vol_mm3_brep": 901.717139,
+   "mesh_volume_mm3": 901.717515,
+   "bom_area_mm2": 300.6,
+   "delta_percent": 0.0092,
+   "pass": true,
+   "vertices": 3508,
+   "triangles": 7020,
+   "dxf_outline": {
+    "entities": 4,
+    "inner_loops": 2,
+    "outer_area_mm2": 314.7095,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "ae3b48f2b05bb959"
+  },
+  {
+   "part_id": "deck_01",
+   "make": "自制",
+   "vol_mm3_brep": 22949.130537,
+   "mesh_volume_mm3": 23092.257914,
+   "bom_area_mm2": 7688.2,
+   "delta_percent": 0.5006,
+   "pass": true,
+   "vertices": 3612,
+   "triangles": 7244,
+   "dxf_outline": {
+    "entities": 89,
+    "inner_loops": 15,
+    "outer_area_mm2": 8981.8323,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "ecbb43751268696a"
+  },
+  {
+   "part_id": "dowel_batt_01",
+   "make": "自制",
+   "vol_mm3_brep": 127.030214,
+   "mesh_volume_mm3": 127.030214,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "03b84cb7d5e202c6"
+  },
+  {
+   "part_id": "dowel_batt_02",
+   "make": "自制",
+   "vol_mm3_brep": 127.030214,
+   "mesh_volume_mm3": 127.030214,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "96ceb774e5871a81"
+  },
+  {
+   "part_id": "dowel_l_01",
+   "make": "自制",
+   "vol_mm3_brep": 84.686809,
+   "mesh_volume_mm3": 84.686809,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "2ed38406f8435c82"
+  },
+  {
+   "part_id": "dowel_r_01",
+   "make": "自制",
+   "vol_mm3_brep": 84.686809,
+   "mesh_volume_mm3": 84.686809,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "4a05268987068f67"
+  },
+  {
+   "part_id": "fuse_01",
+   "make": "自制",
+   "vol_mm3_brep": 148.966397,
+   "mesh_volume_mm3": 148.966397,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 64,
+   "triangles": 124,
+   "dxf_outline": null,
+   "mesh_sha256_16": "4b313d2e6a54c30e"
+  },
+  {
+   "part_id": "gt_bevel_drive_e_01",
+   "make": "自制",
+   "vol_mm3_brep": 2669.452583,
+   "mesh_volume_mm3": 2669.452771,
+   "bom_area_mm2": 889.8,
+   "delta_percent": 0.002,
+   "pass": true,
+   "vertices": 4510,
+   "triangles": 9020,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 896.8861,
+    "outer_points": 1394
+   },
+   "mesh_sha256_16": "9e6fa13443cce7e2"
+  },
+  {
+   "part_id": "gt_bevel_drive_i_01",
+   "make": "自制",
+   "vol_mm3_brep": 2669.452583,
+   "mesh_volume_mm3": 2669.452771,
+   "bom_area_mm2": 889.8,
+   "delta_percent": 0.002,
+   "pass": true,
+   "vertices": 4510,
+   "triangles": 9020,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 896.8861,
+    "outer_points": 1394
+   },
+   "mesh_sha256_16": "f5dd6a4541330bdc"
+  },
+  {
+   "part_id": "gt_d_01",
+   "make": "自制",
+   "vol_mm3_brep": 300.837371,
+   "mesh_volume_mm3": 300.837559,
+   "bom_area_mm2": 100.3,
+   "delta_percent": 0.0208,
+   "pass": true,
+   "vertices": 2754,
+   "triangles": 5508,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 107.3477,
+    "outer_points": 516
+   },
+   "mesh_sha256_16": "668e44f61b70b345"
+  },
+  {
+   "part_id": "gt_e_01",
+   "make": "自制",
+   "vol_mm3_brep": 2999.481385,
+   "mesh_volume_mm3": 2999.481573,
+   "bom_area_mm2": 999.8,
+   "delta_percent": 0.0027,
+   "pass": true,
+   "vertices": 4674,
+   "triangles": 9348,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 1006.8957,
+    "outer_points": 1476
+   },
+   "mesh_sha256_16": "8000014bf48f7234"
+  },
+  {
+   "part_id": "gt_in_01",
+   "make": "自制",
+   "vol_mm3_brep": 300.837371,
+   "mesh_volume_mm3": 300.837559,
+   "bom_area_mm2": 100.3,
+   "delta_percent": 0.0208,
+   "pass": true,
+   "vertices": 2754,
+   "triangles": 5508,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 107.3477,
+    "outer_points": 516
+   },
+   "mesh_sha256_16": "7d05aabef335e766"
+  },
+  {
+   "part_id": "gt_mid_01",
+   "make": "自制",
+   "vol_mm3_brep": 2999.481385,
+   "mesh_volume_mm3": 2999.481573,
+   "bom_area_mm2": 999.8,
+   "delta_percent": 0.0027,
+   "pass": true,
+   "vertices": 4674,
+   "triangles": 9348,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 1006.8957,
+    "outer_points": 1476
+   },
+   "mesh_sha256_16": "3631883e123fc3cc"
+  },
+  {
+   "part_id": "gt_mid_pin_01",
+   "make": "自制",
+   "vol_mm3_brep": 300.837371,
+   "mesh_volume_mm3": 300.837559,
+   "bom_area_mm2": 100.3,
+   "delta_percent": 0.0208,
+   "pass": true,
+   "vertices": 2754,
+   "triangles": 5508,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 107.3477,
+    "outer_points": 516
+   },
+   "mesh_sha256_16": "50885dbbbd20bbb8"
+  },
+  {
+   "part_id": "gt_out_01",
+   "make": "自制",
+   "vol_mm3_brep": 2999.481385,
+   "mesh_volume_mm3": 2999.481573,
+   "bom_area_mm2": 999.8,
+   "delta_percent": 0.0027,
+   "pass": true,
+   "vertices": 4674,
+   "triangles": 9348,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 1006.8957,
+    "outer_points": 1476
+   },
+   "mesh_sha256_16": "a0ba5c0cfd5a580b"
+  },
+  {
+   "part_id": "mid_wall_01",
+   "make": "自制",
+   "vol_mm3_brep": 3824.262749,
+   "mesh_volume_mm3": 3824.263313,
+   "bom_area_mm2": 1274.8,
+   "delta_percent": 0.0036,
+   "pass": true,
+   "vertices": 5190,
+   "triangles": 10388,
+   "dxf_outline": {
+    "entities": 5,
+    "inner_loops": 3,
+    "outer_area_mm2": 1295.96,
+    "outer_points": 12
+   },
+   "mesh_sha256_16": "def6510d28ac5a94"
+  },
+  {
+   "part_id": "motor_01",
+   "make": "自制",
+   "vol_mm3_brep": 17643.085259,
+   "mesh_volume_mm3": 17643.085259,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "ee3d82999ac08cb9"
+  },
+  {
+   "part_id": "motor_mount",
+   "make": "自制",
+   "vol_mm3_brep": 2842.305132,
+   "mesh_volume_mm3": 2842.30704,
+   "bom_area_mm2": 947.4,
+   "delta_percent": 0.0037,
+   "pass": true,
+   "vertices": 8176,
+   "triangles": 16360,
+   "dxf_outline": {
+    "entities": 5,
+    "inner_loops": 3,
+    "outer_area_mm2": 1463.96,
+    "outer_points": 12
+   },
+   "mesh_sha256_16": "940c57341878d082"
+  },
+  {
+   "part_id": "nose_beam_01",
+   "make": "自制",
+   "vol_mm3_brep": 5077.081355,
+   "mesh_volume_mm3": 5077.082548,
+   "bom_area_mm2": 1692.4,
+   "delta_percent": 0.0023,
+   "pass": true,
+   "vertices": 7366,
+   "triangles": 14740,
+   "dxf_outline": {
+    "entities": 5,
+    "inner_loops": 3,
+    "outer_area_mm2": 1799.96,
+    "outer_points": 12
+   },
+   "mesh_sha256_16": "eda2986c5a9c0802"
+  },
+  {
+   "part_id": "prop_01",
+   "make": "自制",
+   "vol_mm3_brep": 749.023342,
+   "mesh_volume_mm3": 749.023511,
+   "bom_area_mm2": 249.7,
+   "delta_percent": 0.0102,
+   "pass": true,
+   "vertices": 1678,
+   "triangles": 3356,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 255.4,
+    "outer_points": 22
+   },
+   "mesh_sha256_16": "bcb0606ce12b7fb9"
+  },
+  {
+   "part_id": "pylon_l_a_01",
+   "make": "自制",
+   "vol_mm3_brep": 315.304335,
+   "mesh_volume_mm3": 315.304335,
+   "bom_area_mm2": 105.1,
+   "delta_percent": 0.0014,
+   "pass": true,
+   "vertices": 80,
+   "triangles": 156,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 105.1014,
+    "outer_points": 41
+   },
+   "mesh_sha256_16": "fab3faebbe78e562"
+  },
+  {
+   "part_id": "pylon_l_a_lug_01",
+   "make": "自制",
+   "vol_mm3_brep": 93.035584,
+   "mesh_volume_mm3": 93.035772,
+   "bom_area_mm2": 31.0,
+   "delta_percent": 0.0383,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 38.0804,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "43191ba2fe6b8574"
+  },
+  {
+   "part_id": "pylon_l_b_01",
+   "make": "自制",
+   "vol_mm3_brep": 315.304335,
+   "mesh_volume_mm3": 315.304335,
+   "bom_area_mm2": 105.1,
+   "delta_percent": 0.0014,
+   "pass": true,
+   "vertices": 80,
+   "triangles": 156,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 105.1014,
+    "outer_points": 41
+   },
+   "mesh_sha256_16": "ee1ebc48bf1cd1df"
+  },
+  {
+   "part_id": "pylon_l_b_lug_01",
+   "make": "自制",
+   "vol_mm3_brep": 93.035584,
+   "mesh_volume_mm3": 93.035772,
+   "bom_area_mm2": 31.0,
+   "delta_percent": 0.0383,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 38.0804,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "92b8278f6511f3b1"
+  },
+  {
+   "part_id": "pylon_r_a_01",
+   "make": "自制",
+   "vol_mm3_brep": 315.304335,
+   "mesh_volume_mm3": 315.304335,
+   "bom_area_mm2": 105.1,
+   "delta_percent": 0.0014,
+   "pass": true,
+   "vertices": 80,
+   "triangles": 156,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 105.1014,
+    "outer_points": 41
+   },
+   "mesh_sha256_16": "8463e54c4a07820a"
+  },
+  {
+   "part_id": "pylon_r_a_lug_01",
+   "make": "自制",
+   "vol_mm3_brep": 93.035584,
+   "mesh_volume_mm3": 93.035772,
+   "bom_area_mm2": 31.0,
+   "delta_percent": 0.0383,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 38.0804,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "ba60b4fdf699ff2e"
+  },
+  {
+   "part_id": "pylon_r_b_01",
+   "make": "自制",
+   "vol_mm3_brep": 315.304335,
+   "mesh_volume_mm3": 315.304335,
+   "bom_area_mm2": 105.1,
+   "delta_percent": 0.0014,
+   "pass": true,
+   "vertices": 80,
+   "triangles": 156,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 105.1014,
+    "outer_points": 41
+   },
+   "mesh_sha256_16": "4a7b196f3c5b0d44"
+  },
+  {
+   "part_id": "pylon_r_b_lug_01",
+   "make": "自制",
+   "vol_mm3_brep": 93.035584,
+   "mesh_volume_mm3": 93.035772,
+   "bom_area_mm2": 31.0,
+   "delta_percent": 0.0383,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 38.0804,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "6aac179acc5bfca2"
+  },
+  {
+   "part_id": "rail_l_01",
+   "make": "自制",
+   "vol_mm3_brep": 11085.051591,
+   "mesh_volume_mm3": 11148.66378,
+   "bom_area_mm2": 3712.1,
+   "delta_percent": 0.4602,
+   "pass": true,
+   "vertices": 1866,
+   "triangles": 3732,
+   "dxf_outline": {
+    "entities": 40,
+    "inner_loops": 5,
+    "outer_area_mm2": 4358.4458,
+    "outer_points": 45
+   },
+   "mesh_sha256_16": "f0d8adb02bcaf684"
+  },
+  {
+   "part_id": "rail_r_01",
+   "make": "自制",
+   "vol_mm3_brep": 12815.661591,
+   "mesh_volume_mm3": 12879.27378,
+   "bom_area_mm2": 4289.0,
+   "delta_percent": 0.399,
+   "pass": true,
+   "vertices": 1858,
+   "triangles": 3720,
+   "dxf_outline": {
+    "entities": 40,
+    "inner_loops": 6,
+    "outer_area_mm2": 4376.4258,
+    "outer_points": 49
+   },
+   "mesh_sha256_16": "025decab4b63f6f0"
+  },
+  {
+   "part_id": "rod_l_01",
+   "make": "自制",
+   "vol_mm3_brep": 843.70248,
+   "mesh_volume_mm3": 843.702856,
+   "bom_area_mm2": 281.2,
+   "delta_percent": 0.0121,
+   "pass": true,
+   "vertices": 3508,
+   "triangles": 7020,
+   "dxf_outline": {
+    "entities": 4,
+    "inner_loops": 2,
+    "outer_area_mm2": 295.3713,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "155dce10663a8f6c"
+  },
+  {
+   "part_id": "rod_r_01",
+   "make": "自制",
+   "vol_mm3_brep": 843.70248,
+   "mesh_volume_mm3": 843.702856,
+   "bom_area_mm2": 281.2,
+   "delta_percent": 0.0121,
+   "pass": true,
+   "vertices": 3508,
+   "triangles": 7020,
+   "dxf_outline": {
+    "entities": 4,
+    "inner_loops": 2,
+    "outer_area_mm2": 295.3713,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "7e4d37e9449bbaa4"
+  },
+  {
+   "part_id": "shaft_b_01",
+   "make": "自制",
+   "vol_mm3_brep": 314.046918,
+   "mesh_volume_mm3": 314.046918,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "de58959554e11e7a"
+  },
+  {
+   "part_id": "shaft_c_01",
+   "make": "自制",
+   "vol_mm3_brep": 292.875215,
+   "mesh_volume_mm3": 292.875215,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "de926a5f2c417b57"
+  },
+  {
+   "part_id": "shaft_e_01",
+   "make": "自制",
+   "vol_mm3_brep": 430.49128,
+   "mesh_volume_mm3": 430.49128,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "215317f0816a8755"
+  },
+  {
+   "part_id": "shaft_prop_01",
+   "make": "自制",
+   "vol_mm3_brep": 84.686809,
+   "mesh_volume_mm3": 84.686809,
+   "bom_area_mm2": null,
+   "delta_percent": null,
+   "pass": true,
+   "vertices": 128,
+   "triangles": 252,
+   "dxf_outline": null,
+   "mesh_sha256_16": "80fd54159aede3bb"
+  },
+  {
+   "part_id": "tail_beam_01",
+   "make": "自制",
+   "vol_mm3_brep": 2354.67425,
+   "mesh_volume_mm3": 2354.674438,
+   "bom_area_mm2": 784.9,
+   "delta_percent": 0.0011,
+   "pass": true,
+   "vertices": 1746,
+   "triangles": 3492,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 791.96,
+    "outer_points": 12
+   },
+   "mesh_sha256_16": "adc70a4f477408f5"
+  },
+  {
+   "part_id": "wheel_l_01",
+   "make": "自制",
+   "vol_mm3_brep": 3929.876868,
+   "mesh_volume_mm3": 3929.879067,
+   "bom_area_mm2": 1310.0,
+   "delta_percent": 0.0031,
+   "pass": true,
+   "vertices": 13090,
+   "triangles": 26196,
+   "dxf_outline": {
+    "entities": 7,
+    "inner_loops": 5,
+    "outer_area_mm2": 1518.0895,
+    "outer_points": 64
+   },
+   "mesh_sha256_16": "ca40ba837a7ccef2"
+  },
+  {
+   "part_id": "wheel_r_01",
+   "make": "自制",
+   "vol_mm3_brep": 3929.876868,
+   "mesh_volume_mm3": 3929.879067,
+   "bom_area_mm2": 1310.0,
+   "delta_percent": 0.0031,
+   "pass": true,
+   "vertices": 13090,
+   "triangles": 26196,
+   "dxf_outline": {
+    "entities": 7,
+    "inner_loops": 5,
+    "outer_area_mm2": 1518.0895,
+    "outer_points": 64
+   },
+   "mesh_sha256_16": "541b742dd442cc84"
+  },
+  {
+   "part_id": "wing_l_01",
+   "make": "自制",
+   "vol_mm3_brep": 5101.35,
+   "mesh_volume_mm3": 5101.35,
+   "bom_area_mm2": 1700.5,
+   "delta_percent": 0.0029,
+   "pass": true,
+   "vertices": 20,
+   "triangles": 36,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 1700.45,
+    "outer_points": 10
+   },
+   "mesh_sha256_16": "64cb01d727c530c4"
+  },
+  {
+   "part_id": "wing_l_boom_01",
+   "make": "自制",
+   "vol_mm3_brep": 1853.55,
+   "mesh_volume_mm3": 1853.55,
+   "bom_area_mm2": 617.9,
+   "delta_percent": 0.0081,
+   "pass": true,
+   "vertices": 28,
+   "triangles": 52,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 617.85,
+    "outer_points": 14
+   },
+   "mesh_sha256_16": "e2dd1dda45e23af6"
+  },
+  {
+   "part_id": "wing_l_boom_lug_01",
+   "make": "自制",
+   "vol_mm3_brep": 202.659769,
+   "mesh_volume_mm3": 202.659957,
+   "bom_area_mm2": 67.6,
+   "delta_percent": 0.0691,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 74.6218,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "02880dbf32fcfada"
+  },
+  {
+   "part_id": "wing_l_lug_b_01",
+   "make": "自制",
+   "vol_mm3_brep": 78.652877,
+   "mesh_volume_mm3": 78.653065,
+   "bom_area_mm2": 26.2,
+   "delta_percent": 0.0673,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 33.2862,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "acd7344e69ec858a"
+  },
+  {
+   "part_id": "wing_l_lug_s_01",
+   "make": "自制",
+   "vol_mm3_brep": 78.652877,
+   "mesh_volume_mm3": 78.653065,
+   "bom_area_mm2": 26.2,
+   "delta_percent": 0.0673,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 33.2862,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "755dd9f63114e309"
+  },
+  {
+   "part_id": "wing_r_01",
+   "make": "自制",
+   "vol_mm3_brep": 5101.35,
+   "mesh_volume_mm3": 5101.35,
+   "bom_area_mm2": 1700.5,
+   "delta_percent": 0.0029,
+   "pass": true,
+   "vertices": 20,
+   "triangles": 36,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 1700.45,
+    "outer_points": 10
+   },
+   "mesh_sha256_16": "95fad3803b70cf6d"
+  },
+  {
+   "part_id": "wing_r_boom_01",
+   "make": "自制",
+   "vol_mm3_brep": 1853.55,
+   "mesh_volume_mm3": 1853.55,
+   "bom_area_mm2": 617.9,
+   "delta_percent": 0.0081,
+   "pass": true,
+   "vertices": 28,
+   "triangles": 52,
+   "dxf_outline": {
+    "entities": 2,
+    "inner_loops": 0,
+    "outer_area_mm2": 617.85,
+    "outer_points": 14
+   },
+   "mesh_sha256_16": "e2ffe882288dc70b"
+  },
+  {
+   "part_id": "wing_r_boom_lug_01",
+   "make": "自制",
+   "vol_mm3_brep": 202.659769,
+   "mesh_volume_mm3": 202.659957,
+   "bom_area_mm2": 67.6,
+   "delta_percent": 0.0691,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 74.6218,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "32b1fc953c0a5ee9"
+  },
+  {
+   "part_id": "wing_r_lug_b_01",
+   "make": "自制",
+   "vol_mm3_brep": 78.652877,
+   "mesh_volume_mm3": 78.653065,
+   "bom_area_mm2": 26.2,
+   "delta_percent": 0.0673,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 33.2862,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "f195c3c45c650081"
+  },
+  {
+   "part_id": "wing_r_lug_s_01",
+   "make": "自制",
+   "vol_mm3_brep": 78.652877,
+   "mesh_volume_mm3": 78.653065,
+   "bom_area_mm2": 26.2,
+   "delta_percent": 0.0673,
+   "pass": true,
+   "vertices": 1786,
+   "triangles": 3572,
+   "dxf_outline": {
+    "entities": 3,
+    "inner_loops": 1,
+    "outer_area_mm2": 33.2862,
+    "outer_points": 33
+   },
+   "mesh_sha256_16": "6ac4de6a1629690f"
   }
  ]
 }

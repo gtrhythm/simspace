@@ -14,6 +14,7 @@
 | `tools/package/build_purchase_order.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/check_order_package.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/delivery_overview.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/delivery_sheet.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/gen_acceptance_report.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/gen_fill_checklist.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/gen_gaps.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -72,7 +73,6 @@
 | `tools/package/build_telehand_worn.py` | 硬编码 | ✓ | – | – | – | – |
 | `tools/package/calibrate_shots.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/compare_evaluators.py` | 硬编码 | ✓ | ✓ | – | – | – |
-| `tools/package/delivery_sheet.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/derive_step_tools.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/derive_variant_parts.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/estimate_print_time.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
@@ -161,4 +161,4 @@
 - **coffee-switch-actuator**:覆盖 97 道门禁
 - **lab-thermal**:覆盖 86 道门禁
 - **laser-engraver**:覆盖 129 道门禁
-- **flap-plane**:覆盖 21 道门禁
+- **flap-plane**:覆盖 22 道门禁

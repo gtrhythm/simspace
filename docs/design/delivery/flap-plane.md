@@ -84,7 +84,7 @@
 - struct.connection_failure(整体散架:面级承载有原型但未入库)
 - aero.check_* 判据族(ADR-0075 显式不做)
 - EXP-G*/S*/J* 静态几何/降维类期望(主仓无对应判据 ⇒ 只登记,见 docs/运动模式期望表.md)
--  wheels_mesh(46/65 件无网格:assets/manifest.json gaps)
+- mesh 缺口 = 0(真几何链路后;外购代理 15 件显式标注,5 件按体例不建模)
 
 ## 还没定的
 

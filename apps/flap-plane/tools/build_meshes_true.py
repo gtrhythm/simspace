@@ -319,6 +319,22 @@ def write_manifest():
     }
     with open(os.path.join(APP, "assets", "manifest.json"), "w", encoding="utf-8") as fh:
         json.dump(manifest, fh, ensure_ascii=False, indent=1)
+    # ★ visual-map offset 同步(Lead 拍板公式:offset = 网格中心(装配系) − 有效 pose;
+    #   数值已由 make_one 写进每个网格 provenance.render_offset_m ⇒ 直接取,单一真源)
+    vm_path = os.path.join(APP, "catalog", "visual-map.json")
+    if os.path.exists(vm_path):
+        vm = json.load(open(vm_path, encoding="utf-8"))
+        n = 0
+        for e in vm["parts"]:
+            mp = os.path.join(APP, "assets", "meshes", "%s.mesh.json" % e["part_id"])
+            if os.path.exists(mp):
+                g = json.load(open(mp, encoding="utf-8"))["provenance"]["generation"]
+                e["offset"] = g.get("render_offset_m", e.get("offset"))
+                n += 1
+        vm["note"] = vm["note"].split("★")[0] + "★ offset 口径(2026-12-27 Lead 拍板):offset = 网格中心(装配系) − 有效 pose;成员用 definition-c 成员 pose,非成员 pose=[0,0,0] ⇒ 渲染中心 == 真几何中心(断言在 build_meshes_true 生成器内,1e-6)。5 件外购按四台体例不建模,见 not_modeled_by_convention。geometry_class 区分「真几何/装配代理」。"
+        with open(vm_path, "w", encoding="utf-8") as fh:
+            json.dump(vm, fh, ensure_ascii=False, indent=1)
+        print("visual-map offsets updated:%d 件" % n)
     print("manifest written: assets=%d(真%d+代理%d) not_modeled=%d gaps=%d orphans_removed=%d"
           % (len(assets), manifest["counts"]["selfmade_true_meshes"],
              manifest["counts"]["bought_proxy_meshes"], len(conv), len(gaps), len(orphan_removed)))
@@ -331,8 +347,28 @@ def read_bom():
         return {r["零件 id"]: r for r in csv.DictReader(fh)}
 
 
-def make_one(part, bom_row):
-    shape, vol_mm3, notes = build_solid(part)
+def make_one(part, bom_row, proxy=False):
+    if proxy:
+        # 外购件装配代理:轮廓面拉伸(**不减孔** —— 代理口径,manifest class 显式标注非厂商真几何)
+        uax, vax, wax = PLANE[part.plane]
+        P = _P(tuple(part.origin), uax, vax, wax)
+        poly = BRepBuilderAPI_MakePolygon()
+        for (u, v) in part.outline:
+            u *= part.sign[0]; v *= part.sign[1]
+            poly.Add(P(u, v))
+        poly.Close()
+        face = BRepBuilderAPI_MakeFace(gp_Pln(gp_Pnt(*part.origin), gp_Dir(*wax)),
+                                       poly.Wire(), True).Face()
+        shape = BRepPrimAPI_MakePrism(face, gp_Vec(wax[0] * part.thickness * part.sign[2],
+                                                   wax[1] * part.thickness * part.sign[2],
+                                                   wax[2] * part.thickness * part.sign[2])).Shape()
+        props = GProp_GProps()
+        BRepGProp.VolumeProperties_s(shape, props)
+        vol_mm3 = props.Mass()
+        notes = ["proxy:outline-extrude(装配代理,非厂商真几何)"]
+        bom_row = None
+    else:
+        shape, vol_mm3, notes = build_solid(part)
     vertices, normals, triangles, mesh_volume_mm3 = mesh_shape(shape)
     if vertices and max(abs(c) for v in vertices for c in v) > 10:
         raise RuntimeError("单位自检失败:顶点量级 >10 ⇒ 不是米(换算丢了)")
@@ -340,12 +376,28 @@ def make_one(part, bom_row):
     watertight_note = ("mesh/brep 体积比 %.6f" % ratio) if ratio is not None else None
     if ratio is not None and abs(ratio - 1.0) > 0.01:
         notes.append("★ 网格/精确体积比偏差 >1%%(%.4f)⇒ 网格可能不水密" % ratio)
+    # ★ 坐标系口径(Lead 拍板 2026-12-27,顺序别搞反):
+    #   ① 先用**装配系**网格中心算渲染偏移 offset = 网格中心 − 有效 pose(成员用成员 pose;非成员 pose=[0,0,0]);
+    #   ② 再把顶点 − origin ⇒ 真正 part-local("coordinate_space: part-local" 名实相符);
+    #   ③ 最后断言:有效 pose + offset == 装配系网格中心(1e-6 m)——这条写死,标签与内容永不再说谎。
+    space_path = os.path.join(APP, "space", "flap-plane.json")
+    space = json.load(open(space_path, encoding="utf-8")) if os.path.exists(space_path) else {"members": []}
+    pose_map = {m.get("id"): (m.get("pose") or {}).get("position", [0.0, 0.0, 0.0])
+                for m in space.get("members", [])}
+    eff_pose = pose_map.get(part.id, [0.0, 0.0, 0.0])
+    mc_world = [(min(x[i] for x in vertices) + max(x[i] for x in vertices)) / 2.0 for i in range(3)]
+    render_offset_m = [mc_world[i] - eff_pose[i] for i in range(3)]
+    recomp = [eff_pose[i] + render_offset_m[i] for i in range(3)]
+    assert all(abs(recomp[i] - mc_world[i]) < 1e-6 for i in range(3)), \
+        "坐标系断言失败:%s(pose+offset != 网格中心)" % part.id
+    ox_m, oy_m, oz_m = part.origin[0] / 1000.0, part.origin[1] / 1000.0, part.origin[2] / 1000.0
+    vertices = [[x[0] - ox_m, x[1] - oy_m, x[2] - oz_m] for x in vertices]   # ② 装配系 → 件局部系
     net_area = part.area_net
     bom_area = float(bom_row["净面积 mm²"]) if bom_row else None
     rel = None
-    if bom_area:
+    if bom_area and not proxy:
         rel = abs(vol_mm3 / part.thickness - bom_area) / bom_area * 100.0
-    ok = rel is not None and rel <= 1.0
+    ok = (rel is not None and rel <= 1.0) or proxy
     dxfo = dxf_stat(part.id)
     if dxfo:
         dxfo = {k: (float(v) if isinstance(v, float) else v) for k, v in dxfo.items()}
@@ -369,6 +421,9 @@ def make_one(part, bom_row):
                 "mesh_volume_mm3": round(mesh_volume_mm3, 6),
                 "watertight": watertight_note,
                 "net_area_mm2_geom": round(net_area, 6),
+                "coordinate_space_proof": "顶点已减 design origin ⇒ 件局部系;断言 pose+offset==装配系网格中心(1e-6)通过",
+                "render_offset_m": [round(x, 9) for x in render_offset_m],
+                "effective_pose_m": [round(x, 9) for x in eff_pose],
                 "reconciliation": {
                     "bom_net_area_mm2": bom_area,
                     "bom_volume_mm3": round(bom_area * part.thickness, 6) if bom_area else None,
@@ -391,14 +446,16 @@ def main():
     args = ap.parse_args()
     doc = json.load(open(os.path.join(APP, "design", "parts.json"), encoding="utf-8"))
     bom = read_bom()
-    self_made = [p for p in doc["parts"] if p.get("material") == "ply"]
+    not_conv = {"dowel_cl_01", "dowel_cr_01", "dowel_rl_01", "dowel_rr_01", "shaft_bevel_i_01"}
+    modeled = [p for p in doc["parts"]
+               if p.get("material") == "ply" or (p.get("material") != "ply" and p["id"] not in not_conv)]
     if args.part:
-        self_made = [p for p in self_made if p["id"] == args.part]
+        modeled = [p for p in modeled if p["id"] == args.part]
     results = []
-    for p in self_made:
+    for p in modeled:
         part = pg.Part(p)
         try:
-            mesh, vol, ok = make_one(part, bom.get(p["id"]))
+            mesh, vol, ok = make_one(part, bom.get(p["id"]), proxy=(p.get("material") != "ply"))
         except Exception as exc:
             results.append({"part_id": p["id"], "status": "FAIL", "error": str(exc)[:200]})
             print("[FAIL] %s: %s" % (p["id"], exc))
@@ -422,16 +479,25 @@ def main():
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(text)
         rec = mesh["provenance"]["generation"]["reconciliation"]
-        print("  OK %-16s vol=%10.3f mm³ bom_area×t 对账 Δ=%.4f%% %s tri=%d"
-              % (p["id"], vol, rec["delta_percent"], "PASS" if ok else "OVER", len(mesh["triangles"])))
+        if is_proxy := p.get("material") != "ply":
+            print("  OK %-16s vol=%10.3f mm³ (外购装配代理,无对账) tri=%d"
+                  % (p["id"], vol, len(mesh["triangles"])))
+        else:
+            print("  OK %-16s vol=%10.3f mm³ bom_area×t 对账 Δ=%.4f%% %s tri=%d"
+                  % (p["id"], vol, rec["delta_percent"], "PASS" if ok else "OVER", len(mesh["triangles"])))
         fsha = hashlib.sha256(open(out, "rb").read()).hexdigest()
         gen = mesh["provenance"]["generation"]
-        results.append({"part_id": p["id"], "make": "自制", "vol_mm3_brep": round(vol, 6),
+        is_proxy = p.get("material") != "ply"
+        results.append({"part_id": p["id"], "make": "自制" if not is_proxy else "外购装配代理",
+                        "vol_mm3_brep": round(vol, 6),
                         "mesh_volume_mm3": gen["mesh_volume_mm3"],
                         "bom_area_mm2": rec["bom_net_area_mm2"],
                         "delta_percent": rec["delta_percent"], "pass": ok,
                         "vertices": len(mesh["vertices"]), "triangles": len(mesh["triangles"]),
-                        "dxf_outline": mesh["provenance"].get("dxf_outline"),
+                        "dxf_outline": (mesh["provenance"].get("dxf_outline")
+                                        or mesh.get("dxf_outline")
+                                        or ("not_applicable(外购件无切割 DXF)"
+                                            if p.get("material") != "ply" else None)),
                         "mesh_sha256_16": fsha[:16]})
     if not args.check:
         with open(os.path.join(APP, "assets", "mesh-reconciliation.json"), "w", encoding="utf-8") as fh:

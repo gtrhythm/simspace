@@ -1439,3 +1439,49 @@
 | 6 | 走查手册补 2 条用例(总闸的唯一未收红项) | p3-dxf | 待补 |
 | 7 | D 性能第四轮(快照序列化 / L3 调用框架 / 谓词走表) | p3-dxf | 待做(建议在 `mech.dyn` 入主库之后) |
 | 8 | 11 件外购缺钢种 + 18 件材料未声明 | 需人 | 真缺口 |
+
+### §3ca · 2026-12-27:★★ 「下单包哈希跨跑批变化」**定性完成** ⇒ 根因 = **OCC STEP 写出器的实体 id 分配随进程变** ⇒ ⇒ ★ **总装 STEP 档不是逐字节可复现的** ⇒ ⇒ 替代口径 = **几何指纹**(已落工具 + 已证判别力)
+
+> **一句话**:上一轮自查发现「四台 order-package 的 `package_sha256` 在总闸前后变了」⇒ ⇒ 本轮**把它查到底**:
+> ⇒ **不是我们的代码 bug,也不是制造包内容变了** ⇒ 是 **OCC 的 STEP 写出器**在同一模型、不同进程里
+> **实体 id 分配不同**(内部对形状/样式用基于指针的哈希表)⇒ ⇒ **文件长度相同、内容语义相同、字节不同** ⇒
+> ⇒ ⇒ 诚实处置:**「逐字节可复现」这条纪律只覆盖零件级几何文件**(STL/DXF/工艺卡)—— 那条**照旧成立且有门禁守**;
+> **总装 STEP 档不在其内**,它的可比口径改为**几何指纹**。
+
+#### 1 · 实测证据(全部可复跑)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | 同一生成器**连跑两次** ⇒ 文件大小**完全相同**(3 454 321 B)· 字节差异 **37 233** 处 | `python3 tools/validate/step_exact.py --app telehand --out /tmp/a1.step` ⇒ 再 `--out /tmp/a2.step`;`cmp -l \| wc -l` |
+| 2 | 差异**只在两处**:① 头部 `FILE_NAME(...,'<时间戳>',...)`(6 B)② 文件末尾约 42 KB 的**颜色/样式/装配呈现子图** | `cmp -l` 的偏移分布(桶 0 = 6 B · 桶 34 = 39 544 B)⇒ 其余 3.41 MB **逐字节相同** |
+| 3 | 末尾子图的**实体类型**只有: `MECHANICAL_DESIGN_GEOMETRIC_PRESENTATION_REPRESENTATION` · `STYLED_ITEM` · `PRESENTATION_STYLE_*` · `SURFACE_STYLE_*` · `FILL_AREA_STYLE*` · `COLOUR_RGB` · `OVER_RIDING_STYLED_ITEM` ⇒ **切点之后没有任何几何实体** | `tools/validate/step_fingerprint.py` 的切点类型普查(实测 `assembly-exact.step` 与 `assembly.step` 两个尺度) |
+| 4 | ★★ **几何本体完全一致**:切点之前那 3.41 MB / 119.7 MB **逐字节相同** ⇒ ⇒ 差异**只是 id 标签的重排**,不是几何变了 | 同上 |
+| 5 | ★★ **导出区基线 vs 今天当前**:telehand 三档 CAD(`assembly.step` / `assembly-exact.step` / `assembly-tree.step`)⇒ **字节全不同 · 几何指纹全相同 · 颜色集全相同** ⇒ ⇒ **制造包的内容没有变,变的只是字节** | `python3 tools/validate/step_fingerprint.py --fast --compare <导出基线> artifacts/telehand/<档>` |
+| 6 | `PYTHONHASHSEED=0` **不能**消除差异(实测仍 39 619 B)⇒ ⇒ **不是 Python 哈希随机化** ⇒ ⇒ 是 C++ 侧的指针哈希 | 同上(A/B 两跑对比) |
+
+#### 2 · ★ 落地的替代口径:`tools/validate/step_fingerprint.py`(几何指纹)
+
+| # | 设计 | 为什么这样算 |
+|---|---|---|
+| 1 | 把 STEP 的 DATA 段解析成**实体有向图**(节点=实体 · 边=`#id` 引用)⇒ 做 **Weisfeiler-Leman 迭代标注**(WL 标注在同构图上必然相同 ⇒ **指纹同构不变**)⇒ 跑 4 轮 | ①「同构不变」是**可证的**(不是" hope 一下")② 第 0 轮标注含**全部非引用记号** ⇒ **坐标值/颜色值进标注** ⇒ 几何真变 ⇒ 指纹必变 |
+| 2 | **快口径**(`--fast`):纯字节扫描,取「颜色/样式子图切点之前」的字节摘要 ⇒ 119 MB 文件 **<1 s** | WL 全量要 2 min 10 s(实测)⇒ 太慢,不能进总闸;快口径在「切点后只含颜色/样式类实体」时有效(工具**自检并如实报 valid/reason**) |
+| 3 | ★ **判别力自测(负向)**:把一个 `CARTESIAN_POINT` 的坐标从 `0.` 改成 `0.5` ⇒ ⇒ **两个指纹都变** ⇒ ⇒ 指纹不是恒等的假绿 | Lead 实测 |
+| 4 | ★ **同构不变性自测**:同模型两跑 ⇒ 字节不同 ⇒ **几何指纹与全图指纹都相同** ⇒ ⇒ 指纹抓的正是"语义相同" | Lead 实测 |
+
+#### 3 · ★★ 诚实处置(边界写清楚)
+
+| # | 结论 | 处置 |
+|---|---|---|
+| 1 | **「几何文件逐字节可复现」这条纪律(STL/DXF)照旧成立** —— 它的门禁 `tools/validate/check_geometry_determinism.py` 只扫 `media/stl` 与 `assets/meshes` 的 `*.stl` / `*.mesh.json`,**不扫 STEP** ⇒ ⇒ **不是"纪律失效",是纪律的适用范围本来就不含总装档** | `docs/design/manufacturing-package-spec.md` §1e 增补第 ③ 条(把适用范围写死) |
+| 2 | ⇒ ⇒ **总装 STEP 档的可比口径 = 几何指纹**,不是字节哈希 ⇒ ⇒ 「这次交付的 CAD 和上次是不是同一台机器」这个问题**有答案了** | `tools/validate/step_fingerprint.py --compare a.step b.step` |
+| 3 | ⇒ ⇒ **总装 STEP 档**进不了"逐字节可复现"的承诺 ⇒ ⇒ **CHECKSUMS 仍逐文件记字节哈希**(它证的是"这个包里这些文件是一套")⇒ ⇒ **两件事别混**:包内自洽 ≠ 跨跑批同字节 | 台账 + §1e ③ |
+| 4 | ★ **两个"看起来能修"的修法,本轮都不做(自己否决)**:**① 剥掉头部时间戳** ⇒ 只消掉 6 B 差异,主体 37 KB 仍在 ⇒ **不解决问题**;**② 写"规范化改号器"**(把实体 id 按 WL 标注重排后重写文件)⇒ ⇒ 理论上能让 STEP 逐字节可复现 ⇒ ⇒ **本轮不做**:① 要动 OCC 产物的**交付字节**(改错了 ⇒ 买家的 CAD 导入炸)② 要处理 id 全局重写的**碰撞与自引用**③ 收益只是"哈希好看",而**几何指纹已经把"变了没有"这个问题答了** ⇒ ⇒ **登记为候选**,将来若真的有人要求"跨跑批同字节",再做 | 本节 |
+| 5 | ★ **四台 order-package 的内容没有变**(几何指纹逐档相同 ⇒ 上一轮怀疑的"制造包漂移"排除)⇒ ⇒ **不需要重建制造包内容**,只需把**承诺口径**改准 | 本节第 1·5 条 |
+
+#### 4 · 顺带查实的**另一个口径事实**
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | `check_geometry_determinism.py` 的扫描范围是 `media/stl` + `assets/meshes` 的 `*.stl`/`*.mesh.json`,**不含 STEP**,也**不含 flap-plane**(该工具的 `APPS` 仍是四台硬编码)⇒ ⇒ 属于**清单化**(15 条硬编码 app 表)那条待办,本轮**不扩**(扩它会改既有门禁行为 ⇒ 违反"不改既有口径") | `tools/validate/check_geometry_determinism.py:25,45-56` |
+| 2 | ★ **同族的第二个例子**:`manufacturing/assembly/exploded.svg`(四台)**也不是逐字节可复现的** —— ① `<dc:date>` 写生成时间;② `clip-path="url(#p<hash>)"` 的 **id 每次跑都变**(导出器的随机 id)⇒ ⇒ **图形内容不变(路径数据逐行相同)**,变的只有这两处 ⇒ ⇒ 它是**渲染图**,不在"几何文件"纪律内 ⇒ **同一条边界**(要不要比,比什么) | `git diff apps/lab-thermal/manufacturing/assembly/exploded.svg`(776 增 / 776 删,全是日期与 clip-path id) |
+| 3 | ★★ **本轮顺手修掉一个真缺陷(与主题同族)**:`apps/telehand/run/out/dynamic-cad/README.md` 里那条**重建命令**的 `--out` 被写成 `../../simspace-root/projects/simspace/apps/...` ⇒ ⇒ **换台机器就失效**(根因:`os.path.relpath(out, ROOT)` 一个走软链一个走真路径)⇒ ⇒ 修法:两边都取 `realpath` 再算相对路径 ⇒ ⇒ **派生产物不许混进运行机的相对路径** | `tools/package/build_dynamic_cad.py:400`(已修) |
