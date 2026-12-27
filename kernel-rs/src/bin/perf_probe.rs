@@ -183,7 +183,7 @@ fn main() {
     let mut advance_steps = 0usize;
     let mut advance_calls = 0i64;
     #[cfg(feature = "profiling")]
-    let mut phase_ns = [0u64; 15];
+    let mut phase_ns = [0u64; 16];
     for _ in 0..repeats {
         #[cfg(feature = "profiling")]
         simspace_kernel::profiling::take_report(); // 清零 ⇒ 各轮不串账
@@ -196,8 +196,8 @@ fn main() {
         #[cfg(feature = "profiling")]
         {
             let rep = simspace_kernel::profiling::take_report();
-            for i in 0..6 {
-                phase_ns[i] += rep[i];
+            for (i, v) in rep.iter().enumerate() {
+                phase_ns[i] += *v;
             }
         }
     }
@@ -211,11 +211,12 @@ fn main() {
         for (i, name) in simspace_kernel::profiling::PHASE_NAMES.iter().enumerate() {
             let share = 100.0 * phase_ns[i] as f64 / run_ns;
             println!(
-                "  {:<2} {}  占整步 {:.1}%  ({:.4} ms/步)",
+                "  {:<2} {}  占整步 {:.1}%  ({:.6} ms/步)  [ns={}]",
                 i,
                 name,
                 share,
-                per_step_ns(phase_ns[i])
+                per_step_ns(phase_ns[i]),
+                phase_ns[i]
             );
         }
         println!(
