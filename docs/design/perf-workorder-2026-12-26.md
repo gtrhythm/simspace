@@ -403,3 +403,14 @@ P1 <一句话> —— 证据:...
 
 ★ **一句话**:**先把账算准(P0),再把"记账"消掉(P1–P5)。这七项没有一项需要碰物理语义或扩展 ABI。**
 ★ **注意 P1 与 P7 的量级**:telehand 是记账病(P1),laser 是数值病(P7)—— **两个负载的最优解不同**。
+
+## §D4 · 性能第四轮收尾(2026-12-28 · p3-dxf)
+
+- **before**(§D3 后基线):laser advance 0.1926/no_snapshot Δ0.0613(31.8%)· telehand advance 0.4717/no_snapshot Δ0.2454(52.0%)。
+- **Opt A(快照序列化 · 渲染更省,字节不变)**:snapshot_blocks 把**逐记录重复的常量串**(量名 / dim / writer / keep 的 JSON 转义形)提升为每次快照一次性的缓存(state.rs;record_text_cached 只拼缓存串+写数值)。
+  · telehand:no_snapshot Δ 0.2454 → **0.192/0.199/0.205(三轮中位 0.199,−19%)**;advance 0.4717→0.42~0.43(−9~11%);
+  · laser:Δ 0.0613 → 0.0788/0.0788 —— **噪声量级、方向不明**(advance 同步抬升 ⇒ 共享机负载干扰),按纪律不立论,待两会话复现;
+  · 字节零变化:conformance 166/166 未重生成即绿 · stability 全绿。
+- **Opt B(谓词同次求值 memo)未做**:逐候选 owner 各有各的值 ⇒ 同次求值内可复用的只有"同一候选重复读同一量"(原型谓词无此形态)⇒ 预期收益 ≈0,不硬凑。
+- **Opt C(L3 PreparedCall 跨步复用)未做**:需确认 from_input 保留 plans + per-target pair 槽 gather 语义,涉及装配链读槽契约 ⇒ 留下一轮,先量(PREPARE 3.2% 是它)。
+- **诚实边界**:共享机噪声 ±8% ⇒ laser 侧结论不立;telehand 三轮趋势一致但最终数字以统一跑批为准。

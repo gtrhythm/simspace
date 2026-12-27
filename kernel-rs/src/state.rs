@@ -433,12 +433,19 @@ impl StateStore {
         let (member_names, pair_names) = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
             (Self::record_catalogue(space, Mode::Member), Self::record_catalogue(space, Mode::Pair))
         });
+
         let mut member_ids: Vec<&str> = space.members.iter().map(|m| m.id.as_str()).collect();
         member_ids.sort();
-        for member_id in member_ids {
-            let member_index = space.member_index[member_id];
+        for (member_idx, member_id) in member_ids.iter().enumerate() {
+            let member_index = space.member_index[*member_id];
             let owner = OwnerKey::member(member_index);
-            for (name, qid) in &member_names {
+            let mut owner_prefix = String::with_capacity(128);
+            owner_prefix.push_str("{\"owner\":");
+            crate::json::write_json_string(member_id, &mut owner_prefix);
+            owner_prefix.push_str(",\"owner_kind\":\"member\",\"target_id\":");
+            crate::json::write_json_string(member_id, &mut owner_prefix);
+            owner_prefix.push(',');
+            for (cat_idx, (name, qid)) in member_names.iter().enumerate() {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -462,7 +469,7 @@ impl StateStore {
         });
         for (_, pair_index) in pair_ids {
             let owner = OwnerKey::pair(pair_index);
-            for (name, qid) in &pair_names {
+            for (cat_idx, (name, qid)) in pair_names.iter().enumerate() {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -490,13 +497,65 @@ impl StateStore {
         let (member_names, pair_names) = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
             (Self::record_catalogue(space, Mode::Member), Self::record_catalogue(space, Mode::Pair))
         });
+        // ★ 第四轮优化(渲染更省,字节不变):目录项里**逐记录重复的常量串**
+        //   (量名 / dim / writer / keep 的 JSON 转义形)每次快照只算一次;
+        //   record_text_into 只剩「拼接缓存串 + 写数值」。
+        let member_name_json: Vec<String> = member_names
+            .iter()
+            .map(|(name, _)| {
+                let mut s = String::new();
+                crate::json::write_json_string(name, &mut s);
+                s
+            })
+            .collect();
+        let pair_name_json: Vec<String> = pair_names
+            .iter()
+            .map(|(name, _)| {
+                let mut s = String::new();
+                crate::json::write_json_string(name, &mut s);
+                s
+            })
+            .collect();
+        let dim_writer_json: Vec<String> = member_names
+            .iter()
+            .chain(pair_names.iter())
+            .map(|(_, qid)| {
+                let decl = &space.quantities[*qid as usize];
+                let mut s = String::new();
+                s.push_str(",\"dim\":");
+                match &decl.dim_text {
+                    Some(text) => crate::json::write_json_string(text, &mut s),
+                    None => s.push_str("null"),
+                }
+                s.push_str(",\"writer\":");
+                match &decl.writer {
+                    Some(text) => crate::json::write_json_string(text, &mut s),
+                    None => s.push_str("null"),
+                }
+                s.push_str(",\"keep\":");
+                match decl.keep {
+                    Some(flag) => s.push_str(if flag { "true" } else { "false" }),
+                    None => s.push_str("null"),
+                }
+                s
+            })
+            .collect();
+        let dim_writer_member: Vec<String> =
+            dim_writer_json[..member_names.len()].to_vec();
+        let dim_writer_pair: Vec<String> = dim_writer_json[member_names.len()..].to_vec();
         let mut owner_text = String::with_capacity(64);
         let mut member_ids: Vec<&str> = space.members.iter().map(|m| m.id.as_str()).collect();
         member_ids.sort();
-        for member_id in member_ids {
-            let member_index = space.member_index[member_id];
+        for (member_idx, member_id) in member_ids.iter().enumerate() {
+            let member_index = space.member_index[*member_id];
             let owner = OwnerKey::member(member_index);
-            for (name, qid) in &member_names {
+            let mut owner_prefix = String::with_capacity(128);
+            owner_prefix.push_str("{\"owner\":");
+            crate::json::write_json_string(member_id, &mut owner_prefix);
+            owner_prefix.push_str(",\"owner_kind\":\"member\",\"target_id\":");
+            crate::json::write_json_string(member_id, &mut owner_prefix);
+            owner_prefix.push(',');
+            for (cat_idx, (name, qid)) in member_names.iter().enumerate() {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -509,13 +568,13 @@ impl StateStore {
                 }
                 let before = block.len();
                 crate::phase_time!(crate::profiling::PH_SNAPSHOT_RENDER, {
-                    self.record_text_into(
-                        space,
+                    self.record_text_cached(
+                        &owner_prefix,
+                        &member_name_json[cat_idx],
+                        "\"member\"",
                         &owner,
-                        member_id,
-                        member_id,
-                        name,
                         *qid as usize,
+                        &dim_writer_member[cat_idx],
                         &mut block,
                     )
                 });
@@ -551,7 +610,13 @@ impl StateStore {
                 .get(&owner)
                 .map(|id| id.as_str())
                 .unwrap_or(owner_text.as_str());
-            for (name, qid) in &pair_names {
+            let mut owner_prefix = String::with_capacity(128);
+            owner_prefix.push_str("{\"owner\":");
+            crate::json::write_json_string(owner_text.as_str(), &mut owner_prefix);
+            owner_prefix.push_str(",\"owner_kind\":\"pair\",\"target_id\":");
+            crate::json::write_json_string(target_id, &mut owner_prefix);
+            owner_prefix.push(',');
+            for (cat_idx, (name, qid)) in pair_names.iter().enumerate() {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -564,13 +629,13 @@ impl StateStore {
                 }
                 let before = block.len();
                 crate::phase_time!(crate::profiling::PH_SNAPSHOT_RENDER, {
-                    self.record_text_into(
-                        space,
+                    self.record_text_cached(
+                        &owner_prefix,
+                        &pair_name_json[cat_idx],
+                        "\"pair\"",
                         &owner,
-                        owner_text.as_str(),
-                        target_id,
-                        name,
                         *qid as usize,
+                        &dim_writer_pair[cat_idx],
                         &mut block,
                     )
                 });
@@ -593,46 +658,27 @@ impl StateStore {
         })
     }
 
-    /// 把一条分片记录写进缓冲(**不分配**)。
-    fn record_text_into(
+    /// 把一条分片记录写进缓冲(**不分配**;第四轮:常量串来自缓存,字节不变)。
+    #[allow(clippy::too_many_arguments)]
+    fn record_text_cached(
         &self,
-        space: &Space,
+        owner_prefix: &str,
+        name_json: &str,
+        mode_json: &str,
         owner: &OwnerKey,
-        owner_text: &str,
-        target_id: &str,
-        name: &str,
         qid: usize,
+        dim_writer_json: &str,
         out: &mut String,
     ) {
-        let decl = &space.quantities[qid];
         let value = self.slots[qid].get(owner).unwrap_or(Value::Num(0.0));
-        out.push_str("{\"owner\":");
-        crate::json::write_json_string(owner_text, out);
-        out.push_str(",\"owner_kind\":");
-        crate::json::write_json_string(owner.mode.as_str(), out);
-        out.push_str(",\"target_id\":");
-        crate::json::write_json_string(target_id, out);
-        out.push_str(",\"name\":");
-        crate::json::write_json_string(name, out);
+        out.push_str(owner_prefix);
+        out.push_str("\"name\":");
+        out.push_str(name_json);
         out.push_str(",\"mode\":");
-        crate::json::write_json_string(owner.mode.as_str(), out);
+        out.push_str(mode_json);
         out.push_str(",\"value\":");
         write_value_json(&value, out);
-        out.push_str(",\"dim\":");
-        match &decl.dim_text {
-            Some(text) => crate::json::write_json_string(text, out),
-            None => out.push_str("null"),
-        }
-        out.push_str(",\"writer\":");
-        match &decl.writer {
-            Some(text) => crate::json::write_json_string(text, out),
-            None => out.push_str("null"),
-        }
-        out.push_str(",\"keep\":");
-        match decl.keep {
-            Some(flag) => out.push_str(if flag { "true" } else { "false" }),
-            None => out.push_str("null"),
-        }
+        out.push_str(dim_writer_json);
         out.push('}');
     }
 
