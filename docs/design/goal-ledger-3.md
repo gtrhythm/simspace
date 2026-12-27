@@ -1295,3 +1295,55 @@
 | 5 | ★★ **两遍对拍的自检口径已修正并落进脚本**(同事回报 + Lead 独立复核一致):对拍**剔除三类易变锚**(`wall_seconds` 墙钟 · `kernel_git_commit` 提交位移 · 由二者派生的 `full_envelope_sha256` 与 note 内嵌锚)⇒ 其余**逐位** ⇒ 第二遍报「✓ 剔除易变锚后,38 份精简信封 + results.json 逐位一致 ⇒ **判定确定性成立**」⇒ ⇒ **Lead 的独立实测同向**:同请求两遍 `records` **逐字段完全一致**(结论/value/margin/witness) | p3-dxf 回执 · Lead 独立复算 |
 | 6 | ★★ **顺带修掉两个「自检机制」的真 bug**(同事如实报):① `VERIFY_TWICE` 经环境变量**递归传染**给内层重跑 ⇒ **2ⁿ 层跑批** ⇒ 这才是第一轮「跑不完」的真根因 ⇒ 修法:内层显式 `VERIFY_TWICE=0`;② 两份对拍快照原放在 `$WORK` 之下 ⇒ 被内层 `rm -rf` **连锅端** ⇒ 修法:移到 `$WORK` 外 ⇒ ⇒ ★ **教训(通用)**:**自测的「第二遍」极易变成「第二遍的第一遍」** ⇒ ⇒ 自测要么显式断掉环境变量,要么把快照放到工作区之外 | p3-dxf 回执 |
 | 7 | ★ **38 份精简信封(合计 3.2 MB)强制入库**(`git add -f`):`.gitignore` 的 `apps/*/run/out/*.envelope.json` 本意是挡 **286 MB 的全量件**,而精简件(records + provenance)是**可核证据本体** ⇒ ⇒ 逐条登记:这是**有意的例外**,不是绕过忽略规则 | p3-dxf 回执 · 真仓 `eac6f64f` |
+
+### §3bx · 2026-12-27:★★ 「46/65 无网格」是**高估** ⇒ 真值 **41 件自制件** · 真几何路线解锁(OCP)· **第五台的下单包已出且门禁全绿**
+
+> **一句话**:上一节 §3bw 的头号阻塞项写的是「46/65 件无网格」⇒ **Lead 复核后判定这个数是高估**:
+> 真缺口 = **41 件自制件**(45 自制里只有 4 件有网格)⇒ 而且这 41 件**全部可出网格**(不需要补真源)⇒
+> ⇒ 同时把**下单包通路**从「硬编码四台」改成**清单驱动** ⇒ **flap-plane 的下单包当场就出来了**(45/45 哈希一致 · O1–O7 全绿)。
+
+#### 1 · ★ 口径更正:「46」怎么来的,真值是多少(逐条有出处)
+
+| # | 事实 | 出处(Lead 实测) |
+|---|---|---|
+| 1 | 小车 65 件 = **45 自制 + 20 外购** | `apps/flap-plane/manufacturing/package.json` 的 65 行 `make_buy` |
+| 2 | `assets/manifest.json` 的 19 条资产 = **4 自制**(`wing_l_01`/`wing_l_boom_01`/`wing_r_01`/`wing_r_boom_01`)+ **15 外购** | 同上 · 交叉统计 |
+| 3 | `gaps` 的 46 条 = **41 自制 + 5 外购** | 同上 · 交叉统计 |
+| 4 | 那 **5 件外购**(`dowel_cl_01`/`dowel_cr_01`/`dowel_rl_01`/`dowel_rr_01`/`shaft_bevel_i_01`)= ⌀3 圆杆的 **rect 装配代理** ⇒ 按**四台体例**(外购件不出投影几何)**本来就不需要网格** ⇒ 是**过报**,不是缺口 | 四台体例(见 §3bt 第 4 项:四台的网格只覆盖自制件) |
+| 5 | ⇒ **「46/65 无网格」是高估**;真缺口 = **41/45 自制件无网格** | 1–4 相加 |
+| 6 | ★★ 而且**这 4 件「口径缺口(拼版搭头)」根本不是缺口**:`design/parts.json` 的 `pylon_l_a_01` = `tabbed_rect w8.0 h11.0` + `tabs[{tw:6.2, out:2.9}]`;BOM 行净面积 **105.1 mm²**、尺寸列 `8.0×13.9`、备注「面积 100.8→**88.0 mm²**」⇒ **105.1 = 88.0(本体)+ 17.1(榫舌)** ⇒ 那 17.1 是**真实榫舌几何**,不是「拼版工艺搭头」 ⇒ ⇒ 老 `build_assets.py` **不展开 `tabs`** 才算出 88.0 并误判成口径缺口 | `design/parts.json` · `manufacturing/bom/flap-plane-bom.csv` |
+| 7 | ⇒ 41 件的分类:**27 圆孔布尔 + 8 渐开线齿形 + 2 多孔盘(轮)+ 4 榫舌件** ⇒ **全部可由真几何解释器算出** ⇒ ⇒ **自制件侧真缺口 = 0** | 1–6 |
+
+#### 2 · ★★ 真几何路线**解锁**(本轮最大的一次认知修正)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **网格真源不是 DXF,是源树的「零件级唯一几何解释器」** `/simspace-root/projects/simspace-apps/flap-plane/lib/parts_geom.py`(1033 行)+ `gear_math.py`(538 行)⇒ 轮廓类型 `rect/poly/disc/spur_gear/tabbed_rect/crown`,孔 `circle/rect/slot`,`rect` 孔带 `depth_mm` ⇒ **盲槽(卯槽)** | 源树 `lib/parts_geom.py` |
+| 2 | ★★★ **仓里的输入已经和源树逐字节相同** ⇒ 真源**不必**从只读树读,只要把解释器**移植进仓** | Lead 实测:`design/{parts,parameters,cad-derived,derived,joints}.json` 五个文件 sha256 **same=YES** |
+| 3 | ★★ **源树早就有装配 STEP**:`artifacts/step/flap-plane-assembly.step`(**46.6 MB · 65 实体**)与 `artifacts/geom-gate/report.json`(**verdict=pass · violations=0 · 2080 对件间交集**)⇒ 而**仓里的 `catalog/cad-manifest.json` 早就登记了一个仓内并不存在的 `artifacts/step/flap-plane-assembly.step`** ⇒ 那是**登记指向不存在文件**的真缺口 | Lead 实测 + `catalog/cad-manifest.json` 的 `step` 段 |
+| 4 | ★★ **环境有真 B-rep 内核**:`OCP` 可用(`BRepPrimAPI/BRepMesh/BRepBuilderAPI/BRepAlgoAPI/BRepGProp/GProp/BRepTools/TopExp/TopAbs`)**全部 import 成功**;`ezdxf`/`numpy`/`trimesh`/`manifold3d`/`scipy` 可用;**`shapely`/`triangle`/`mapbox_earcut`/`build123d` 全缺** ⇒ ⇒ **不写耳切+孔桥接**(自研三角化),**直接用 OCP** 做面/布尔/网格化(仓库先例 `tools/package/occt_solid.py`) | Lead 实测(逐个 import) |
+| 5 | ★★ **源树 `build_cad.py:build_step()` 就是真体构造法**(轮廓→拉伸→通孔圆柱/棱柱减→盲槽从 n=thickness+0.1 往里挖 depth+0.1)⇒ 它用 build123d(我们没有)⇒ ⇒ **照它的语义用 OCP 重写**即可 | 源树 `lib/build_cad.py` 第 324 行起 |
+| 6 | ★ **单件已打通**(g4-libs · Lead 复核):`gt_mid_01`(z36 · m1.0 · 桦木 3 mm · 平面 yz)⇒ 轮廓 **1476 点**(与源树 DXF 外轮廓点数一致)· 精确体积 **2999.481 mm³** vs BOM 999.8271×3 = 2999.4 ⇒ **Δ 0.0027%** · 网格 4674 顶点 / 9348 三角面 · 带符号体积 **+2999.482 mm³**(面朝外) | g4-libs 回执 · Lead 复核 |
+| 7 | ★ **一个单位陷阱(可复用)**:网格文件 `unit:"m"` ⇒ **顶点必须换算成米**,而 `provenance.generation.volume_mm3` 保持**立方毫米**;`BRepGProp` 的 `Mass()` 在 mm 坐标下**已经是 mm³** ⇒ **不许乘 1e9** | g4-libs 实测推翻 Lead 的预期(Lead 原本以为要 ×1e9) |
+
+#### 3 · ★★ 下单包通路**清单化** ⇒ 第五台当场拿到下单包
+
+| # | 改动 | 口径 |
+|---|---|---|
+| 1 | `tools/apps.json` 加两段**配置数据**:`names`(设备短名 · 六个报告工具共用)与 `order_package`(每台的 **CAD 档位声明**:要带哪几档 / 从哪来 / README 怎么写 / 哪几档是必交) | 「工具里不写死 app 名」;四台用 `default` 段 ⇒ 不用逐台重写 |
+| 2 | `build_order_package.py` / `check_order_package.py` / `build_purchase_order.py` 的 app 清单 ← `tools/apps.json` | ⇒ 第五台自动入列 |
+| 3 | ★★ **四台的下单包**重建后 **逐字节不变**(目录哈希:telehand `162922642e99884d` · coffee `0c2fa6d0117fd5e6` · lab `c7399c56e2a56cfc` · laser `790711349243c651`,与改前一致) | ⇒ 「加第五台」没有偷偷改变四台的交付物 |
+| 4 | ★★ **flap-plane 的下单包已出**:`artifacts/order-packages/flap-plane/` = **97 文件**(45 张钣金 DXF + 45 张工艺卡 + BOM + 采购清单 + 真几何总装 STEP + gaps.md + fidelity + CHECKSUMS + verify)⇒ **逐件哈希 45/45 一致** · **声明源核验 45/45 一致**(补了 `trust_source.geometry_sha256` 兜底 + app 相对路径兜底)⇒ **O1–O7 全绿** | `python3 tools/package/build_order_package.py --app flap-plane` · `check_order_package.py` |
+| 5 | ★ **诚实项**:flap-plane 的下单包**不含** `assembly-exact.step` / `assembly-exact-v2.step`(它只有**一份**真几何总装)⇒ 在清单里**如实声明**并**点名**(门禁输出「⚠ 未产出的档位」)⇒ **不许假装有两档** | `tools/apps.json` 的 `order_package.flap-plane` |
+| 6 | ★ **三件仍未产出**(包里如实登记):装配顺序 `order.json` · 紧固件清单 `fasteners.json` · 爆炸图 `exploded.step` | 下单包 README 的「还没定的」段 |
+
+#### 4 · 本轮**还没做完**的(诚实登记)
+
+| # | 项 | 谁在做 | 状态 |
+|---|---|---|---|
+| 1 | 41 件自制件网格批量 + 逐件体积对账表 | g4-libs | 进行中(单件已打通) |
+| 2 | 装配 STEP:体积先报告再决定入不入 git(源树那份 46.6 MB ⇒ 争取用 OCP 产**紧凑 B-rep 版**) | g4-libs | 待报体积 |
+| 3 | `visual-map` / `objects` / `fidelity` / `README` / `gaps.md` 的口径随网格同步(46 → 41 → 0) | g4-libs | 待做 |
+| 4 | B② 七个库外扩展提升入库(含 `joint.face_hold` 56 面) | p3-dxf | 进行中 |
+| 5 | D 性能第四轮(快照序列化 / L3 调用框架 / 谓词走表) | p3-dxf | 待做 |
+| 6 | 11 件外购缺钢种 + 18 件材料未声明 | 需人 | 真缺口 |

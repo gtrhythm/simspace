@@ -28,9 +28,15 @@ import os
 import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
-NAME = {"telehand": "遥操作手", "coffee-switch-actuator": "咖啡机开关执行器",
-        "lab-thermal": "热学实验台", "laser-engraver": "激光雕刻机"}
+# ★ app 清单与设备名都从 tools/apps.json 读(配置数据)⇒ 不再硬编码四台
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from app_registry import load_app_list, load_app_names, red_line as _red_line
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+# ★ 名字清单里没有的 app ⇒ 退回 app id 本身(可见、可查)⇒ 不编名字
+NAME = load_app_names(ROOT)
 
 
 def load(p):

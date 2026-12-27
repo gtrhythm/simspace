@@ -8,7 +8,15 @@
 | `tools/check_asset_layer.sh` | glob 覆盖 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_space_library_reads.py` | glob 覆盖 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/app_registry.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/check_all.sh` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/check_manufacturing_parts.sh` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/build_order_package.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/build_purchase_order.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/check_order_package.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/delivery_overview.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/gen_acceptance_report.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/gen_fill_checklist.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/package/gen_gaps.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/order_readiness.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/sync_export.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_dynamic_cad_delivery.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -20,7 +28,6 @@
 | `tools/authoring/attach_trees.py` | 硬编码 | – | – | ✓ | ✓ | – |
 | `tools/bom-projection/p3-check.sh` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/build_asset_manifest.py` | 硬编码 | – | – | – | ✓ | – |
-| `tools/check_all.sh` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/check_asset_health.py` | 硬编码 | – | – | – | ✓ | – |
 | `tools/check_asset_manifest.py` | 硬编码 | – | – | – | ✓ | – |
 | `tools/check_backends.sh` | 硬编码 | – | – | – | ✓ | – |
@@ -61,14 +68,10 @@
 | `tools/package/apply_part_members.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/batch_fill.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/build_objects.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/package/build_order_package.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/package/build_purchase_order.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/build_telehand_hand.py` | 硬编码 | ✓ | – | – | – | – |
 | `tools/package/build_telehand_worn.py` | 硬编码 | ✓ | – | – | – | – |
 | `tools/package/calibrate_shots.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/package/check_order_package.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/compare_evaluators.py` | 硬编码 | ✓ | ✓ | – | – | – |
-| `tools/package/delivery_overview.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/delivery_sheet.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/derive_step_tools.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/derive_variant_parts.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
@@ -78,9 +81,6 @@
 | `tools/package/export_pipeline.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/fastener_decision_table.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/fix_material_from_vendor_model.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/package/gen_acceptance_report.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/package/gen_fill_checklist.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/package/gen_gaps.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/gen_part_member_table.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/package/make_catalog_from_package.py` | 硬编码 | – | – | ✓ | – | – |
 | `tools/package/make_figures.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
@@ -161,4 +161,4 @@
 - **coffee-switch-actuator**:覆盖 97 道门禁
 - **lab-thermal**:覆盖 86 道门禁
 - **laser-engraver**:覆盖 129 道门禁
-- **flap-plane**:覆盖 13 道门禁
+- **flap-plane**:覆盖 21 道门禁

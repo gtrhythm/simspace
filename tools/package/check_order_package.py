@@ -19,7 +19,15 @@ import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
 PKG_ROOT = os.path.join(ROOT, "artifacts", "order-packages")
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ app 清单 + 每台的 CAD 档位要求都从 tools/apps.json 读(配置数据)⇒ 工具里不写死 app 名
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from app_registry import (load_app_list, load_order_package_spec, explicit_exemption,
+                          red_line as _red_line)
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+ORDER_SPEC = load_order_package_spec(ROOT)
 REQUIRED = ["package.json", "CHECKSUMS.sha256", "verify.json", "README.md", "gaps.md"]
 
 
@@ -56,10 +64,28 @@ def main():
                     errs.append(f"紧固件清单 {e} 条 与拍板表 {g} 行 不一致")
             except Exception as ex:
                 errs.append(f"紧固件表解析失败:{ex}")
-        # O6 CAD
-        for f in ["cad/assembly.step", "cad/assembly-exact.step"]:
-            if not os.path.exists(os.path.join(d, f)):
-                errs.append(f"缺 {f}")
+        # O6 CAD(要求哪些档位 = **app 自己的声明** ⇒ 工具里不写死 app 名)
+        #   ★ ADR-0076 显式豁免:app 在**自己的** fidelity.json 里登记了「未交付 + 原因」
+        #     ⇒ 打印「未交付」**不判红**(但输出行**不许**显示 ✓)⇒ 判据/哈希/几何照旧红。
+        _spec = ORDER_SPEC.get(app) or {}
+        _missing_cad = []
+        for _k in (_spec.get("required_cad") or []):
+            _f = "cad/%s" % _k
+            if not os.path.exists(os.path.join(d, _f)):
+                _missing_cad.append(_f)
+        _declared_cad = [c.get("key") for c in (_spec.get("cad") or []) if c.get("key")]
+        _declared_missing = [k for k in _declared_cad
+                             if not os.path.exists(os.path.join(d, "cad", str(k)))]
+        cad_note = ""
+        if _missing_cad:
+            _ex = explicit_exemption(ROOT, app, "ORDER-CAD")
+            if _ex:
+                cad_note = " · ⚠ ORDER-CAD 未交付(%s)" % _ex
+            else:
+                errs.append("缺 CAD %s" % ", ".join(_missing_cad))
+        elif _declared_missing:
+            # 声明了、但**不在必交清单**里 ⇒ 不判红,但要点名(不许静默)
+            cad_note = " · ⚠ 未产出的档位:%s" % ",".join(_declared_missing)
         # O2 逐件哈希核验 —— **两条口径都要查**:
         #   O2a 包内副本 == **当前真源**(重算真源文件哈希 ⇒ 抓"包已陈旧")
         #   O2b 清单声明的**几何源文件**哈希 == 该文件当前值(抓"声明漂移")
@@ -157,7 +183,7 @@ def main():
             print(f"  [{app}] ✗ " + "; ".join(errs[:5]))
         else:
             n_files = sum(len(fs) for _, _, fs in os.walk(d))
-            print(f"  [{app}] ✓ 包完整 · 逐件核验一致 · 校验和可复核 · {n_files} 个文件")
+            print(f"  [{app}] ✓ 包完整 · 逐件核验一致 · 校验和可复核 · {n_files} 个文件{cad_note}")
     print(f"\n结果:{'全绿' if bad == 0 else f'{bad} 台有红项'}")
     return 0 if bad == 0 else 1
 
@@ -175,13 +201,20 @@ def check_freshness(app_dir):
         return []
     doc = json.load(open(vp, encoding="utf-8"))
     bad = []
+    # ★ 声明路径有两种口径:相对**仓库根** 或 相对 **app 根** ⇒ 两个都试
+    #   (app 目录名 = 包目录名 ⇒ 四台走仓库根口径 ⇒ 第一个候选命中 ⇒ 行为不变)
+    app_root = os.path.join(ROOT, "apps", os.path.basename(os.path.normpath(app_dir)))
     for row in (doc.get("rows") or []):
         dp = row.get("declared_path")
         want = row.get("declared") or row.get("declared_sha256")
         if not dp or not want:
             continue
-        src = dp if os.path.isabs(dp) else os.path.join(ROOT, dp)
-        if not os.path.exists(src):
+        if os.path.isabs(dp):
+            cands = [dp]
+        else:
+            cands = [os.path.join(ROOT, dp), os.path.join(app_root, dp)]
+        src = next((c for c in cands if os.path.exists(c)), None)
+        if src is None:
             bad.append("%s: 上游 %s 不存在" % (row.get("file"), dp))
             continue
         got = sha256_file(src)[:len(want)]

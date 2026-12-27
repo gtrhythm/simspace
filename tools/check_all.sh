@@ -18,7 +18,7 @@ mkdir -p "$LOGDIR"
 # ★ 门禁把报告写在 artifacts/ 下 ⇒ **目录必须先在** ⇒ 否则真源/对账类机检会
 #   因"目录不存在"报假红(实测:换一条工作区路径跑 ⇒ 12 项红,全是 FileNotFoundError)
 #   ⇒ artifacts/ 是**派生产物目录**(不入版本库)⇒ 谁在哪个路径跑闸都先把它建出来
-mkdir -p "$ROOT"/artifacts/{benchmark,audit,delivery,order-packages,telehand,lab-thermal,laser-engraver,coffee-switch-actuator} \
+mkdir -p "$ROOT"/artifacts/{benchmark,audit,delivery,order-packages,telehand,lab-thermal,laser-engraver,coffee-switch-actuator,flap-plane} \
          "$ROOT"/artifacts/gear-design-A/profiles "$ROOT"/artifacts/laser-engraver/gear-train-A
 run() { # run <名称> <命令...>
   local name="$1"; shift
@@ -157,7 +157,16 @@ run "真源一致性 P7(双真源对账)"    python3 tools/validate/check_source
 run "派生刷新:DXF 展开 + 制造清单 + 下单包(哈希跟着精确档重算)" bash -c '
   kernel-rs/target/release/dxf-export --app telehand --catalog apps/telehand/catalog/parts-made.json --params apps/telehand/catalog/params.json --space apps/telehand/space/telehand.json --old-dir apps/telehand/media/dxf --out artifacts/telehand/dxf >/dev/null 2>&1
   kernel-rs/target/release/dxf-export --app coffee-switch-actuator --catalog apps/coffee-switch-actuator/catalog/parts-made.json --space apps/coffee-switch-actuator/space/cs-actuator.json --old-dir apps/coffee-switch-actuator/media/dxf --out artifacts/coffee-switch-actuator/dxf >/dev/null 2>&1
-  for a in telehand coffee-switch-actuator lab-thermal laser-engraver; do python3 tools/gen_manufacturing_package.py "$a" >/dev/null 2>&1; python3 tools/package/build_order_package.py --app "$a" >/dev/null 2>&1; done
+  # ★ 制造清单:按**清单**里声明的生成器命令跑(配置数据)⇒ 新 app 入列只改 tools/apps.json
+  #   ⇒ 清单里没有生成器的 app(如 flap-plane:制造包是源树冻结副本)⇒ 跳过,不是漏跑
+  for a in $(python3 -c "import json;print(\" \".join(json.load(open(\"tools/apps.json\"))[\"apps\"]))"); do
+    cmd=$(python3 -c "import json,sys;g=json.load(open(\"tools/apps.json\")).get(\"manufacturing_generator\",{}).get(sys.argv[1]);print(\" \".join(g) if g else \"\")" "$a")
+    [ -n "$cmd" ] && $cmd >/dev/null 2>&1
+  done
+  # ★ 下单包:**所有**在清单里的 app 都重建(纯派生产物)⇒ 新 app 自动入列
+  for a in $(python3 -c "import json;print(\" \".join(json.load(open(\"tools/apps.json\"))[\"apps\"]))"); do
+    python3 tools/package/build_order_package.py --app "$a" >/dev/null 2>&1
+  done
 '
 run "下单包 O1–O7"             python3 tools/package/check_order_package.py
 # ★ **建模假定台账**(L-12)：交付报告里的「成立」必须是「**在这些前提下成立**」

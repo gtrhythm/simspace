@@ -36,8 +36,10 @@ if _red:
 _notice = _notice_line(_APP_AUDIT)
 if _notice:
     print(_notice, file=sys.stderr)
-NAME = {"telehand": "遥操作手", "coffee-switch-actuator": "咖啡机开关执行器",
-        "lab-thermal": "热学实验台", "laser-engraver": "激光雕刻机"}
+# ★ 设备名从 tools/apps.json 读(配置数据)⇒ 新 app 入列只改那一处
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from app_registry import load_app_names
+NAME = load_app_names(ROOT)
 
 
 def sha(p):
@@ -451,8 +453,11 @@ def build_plan():
     # ★ **flap-plane**(第五台 app):扑翼轮式小车
     #   —— ★ **制造包已补齐**(65 行 package.json · 45 张工艺卡 · 45 张钣金 DXF · 逐件 make/buy 判定)
     #   ⇒ ⇒ **`apps-manufacturing/flap-plane/` 也自动带上**(上面的 app 循环按 manifest 走)
-    #   —— ★ **但它还不是可下单包**:46/65 件无网格(圆孔布尔/齿形/体积口径)⇒ 装配 STEP 不完整
-    #   ⇒ ⇒ **不出下单包**(出了就是半成品)⇒ 缺口登记在 apps/flap-plane/manufacturing/gaps.md
+    #   —— ★★ **下单包已出**(2026-12-27):`artifacts/order-packages/flap-plane/` = 97 文件
+    #      (45 张钣金 DXF + 45 张工艺卡 + BOM + 采购清单 + **真几何总装 STEP** + gaps.md
+    #      + fidelity + CHECKSUMS + verify)⇒ 逐件哈希 45/45 一致 · 声明源 45/45 一致
+    #      ⇒ O1–O7 全绿 ⇒ **第五台进入交付目录的 order-packages/**
+    #      ⇒ ★ 仍缺的三件在包内如实登记:装配顺序 / 紧固件清单 / 爆炸图
     #   ⇒ ⇒ 单独一个区:设计真源 · 运行定义 · 运动期望(统一格式)· 期望表原文与口径对账 · 复跑脚本
     fp = os.path.join(ROOT, "apps", "flap-plane")
     if os.path.isdir(fp):
@@ -591,13 +596,14 @@ def main():
             for rel, tgt, h in lrows:
                 fh.write("%s  ->  %s  [%s]\n" % (rel, tgt, h))
         L = ["# 交付目录 · simspace-deliverables", "",
-             "四台设备（遥操作手 / 咖啡机开关执行器 / 热学实验台 / 激光雕刻机）的**可下单制造包**与配套源码。",
+             "%d 台设备（%s）的**可下单制造包**与配套源码。"
+             % (len(APPS), " / ".join(NAME.get(a, a) for a in APPS)),
              "", "## 目录地图", "",
              "| 路径 | 是什么 |", "|---|---|",
              "| `order-packages/<app>/` | **下单包**：逐件 STL/DXF + BOM + 采购清单 + 工艺卡 + 装配速查 + `verify.json` 逐件哈希核验 |",
              "| `purchase-orders/<app>/` | 采购清单（逐件状态：可下单 / 缺什么） |",
              "| `apps-manufacturing/<app>/` | 制造信息（package.json / gaps.md / 目录快照） |",
-             "| `apps-manufacturing/flap-plane/` | ★ **第五台 app：扑翼轮式小车**的制造信息（65 行 package.json · 45 张工艺卡 · 45 张钣金 DXF · 逐件 make/buy 判定）—— ⚠ **还不是可下单包**：46/65 件无网格 ⇒ 装配 STEP 不完整 ⇒ **不出下单包**（缺口见 `apps-flap-plane/manufacturing/gaps.md`） |",
+             "| `apps-manufacturing/flap-plane/` | ★ **第五台 app：扑翼轮式小车**的制造信息（65 行 package.json · 45 张工艺卡 · 45 张钣金 DXF · 逐件 make/buy 判定）—— ★ **下单包已出**：`order-packages/flap-plane/`（45/45 逐件哈希一致 · O1–O7 全绿）；仍缺：装配顺序 / 紧固件清单 / 爆炸图（包内如实登记） |",
              "| `apps-manufacturing/<app>/catalog/part_members.json` | **件→装配成员归属表**（逐件一行 · `confirmed:true` 才生效） |",
              "| `apps-flap-plane/` | ★ **第五台 app：扑翼轮式小车**（能站地面的扑翼轮式模型）—— 设计真源 `design/` · 运行定义 `models/`（带内容哈希守卫）· **运动期望** `catalog/motion-expectations.json`（统一格式）· 期望表原文与口径对账 `docs/` · 视觉资产 `assets/`（19/65 件精确网格 + 46 件显式缺口，**不造假几何**）· 复跑脚本 `tools/` |",
              "| `docs-design/m7-acceptance-report.md` | **验收报告**（从产物生成，数字权威） |",

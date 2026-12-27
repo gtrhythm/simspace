@@ -65,6 +65,118 @@ def load_app_list(root: str) -> tuple[list[str], dict]:
                   "no_manifest": no_manifest}
 
 
+def load_app_manifest(root: str) -> dict:
+    """读 `<root>/tools/apps.json` 的**完整**内容(缺文件 ⇒ 空字典)。
+
+    ★ 为什么要「完整」而不是只用 `load_app_list`:
+      清单里除了 app 名单,还有**配置数据段**(`names` 设备短名 · `manufacturing_generator`
+      每台的制造包生成器命令)⇒ ⇒ 报告/清单类工具不许各自硬编码一张 NAME 表
+      ⇒ ⇒ 读清单本体。★ 清单文件缺失 ⇒ 返回 {} ⇒ 调用方**不许**因此崩:
+      名字缺失时退回 app id 本身(可见、不撒谎)。
+    """
+    path = os.path.join(root, MANIFEST)
+    if not os.path.exists(path):
+        return {}
+    try:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def load_app_names(root: str) -> dict:
+    """清单里的**设备短名**映射(`names` 段)。缺 ⇒ 空字典。
+
+    ★ 用法:`NAME.get(app, app)` ⇒ 清单里没有的名字**退回 app id 本身**
+      ⇒ 宁可显示 id(可见、可查),也不显示一个编出来的名字。
+    """
+    doc = load_app_manifest(root)
+    names = doc.get("names")
+    if not isinstance(names, dict):
+        return {}
+    return {str(k): str(v) for k, v in names.items()}
+
+
+def load_manufacturing_generators(root: str) -> dict:
+    """清单里的**每台制造包生成器命令**(`manufacturing_generator` 段)。缺 ⇒ 空字典。"""
+    doc = load_app_manifest(root)
+    gens = doc.get("manufacturing_generator")
+    if not isinstance(gens, dict):
+        return {}
+    out = {}
+    for k, v in gens.items():
+        if isinstance(v, (list, tuple)) and v:
+            out[str(k)] = [str(x) for x in v]
+    return out
+
+
+def load_order_package_spec(root: str) -> dict:
+    """清单里的**下单包 CAD 声明**(`order_package` 段)⇒ 按 app 解析。
+
+    ★ 返回 `{app: spec}`:`spec` = `{"cad": [{"key","src","row"}, …], "required_cad": [...], "cad_note": "..."}`。
+    ★ app 没有自己的段 ⇒ 用 `default` 段 ⇒ ⇒ **四台不用在清单里逐台重写**。
+    ★ 清单里没有 `order_package` 段 ⇒ 返回 `{}` ⇒ 调用方**不许**因此崩:
+      拿不到声明 ⇒ 就没有 CAD 要带(而不是"带四台那三档")⇒ 缺件由调用方按未交付登记。
+    """
+    doc = load_app_manifest(root)
+    block = doc.get("order_package")
+    if not isinstance(block, dict):
+        return {}
+    default = block.get("default")
+    default = default if isinstance(default, dict) else {}
+    out: dict[str, dict] = {}
+    for app in doc.get("apps") or []:
+        spec = block.get(str(app))
+        spec = spec if isinstance(spec, dict) else default
+        if not isinstance(spec, dict):
+            continue
+        cad = []
+        for c in spec.get("cad") or []:
+            if isinstance(c, dict) and c.get("key"):
+                cad.append({str(k): v for k, v in c.items()})
+        req = spec.get("required_cad")
+        out[str(app)] = {
+            "cad": cad,
+            "required_cad": [str(x) for x in req] if isinstance(req, list) else [c["key"] for c in cad],
+            "cad_note": str(spec.get("cad_note") or ""),
+        }
+    return out
+
+
+def explicit_exemption(root: str, app: str, code: str) -> str | None:
+    """**显式豁免**(ADR-0076):该 app 是否在**自己的** `catalog/fidelity.json` 里登记了
+    「这件交付物还没交 + 为什么」。
+
+    ★ 口径(见 docs/adr/0076-gate-explicit-exemption.md):
+      ① 登记写在 `apps/<app>/catalog/fidelity.json` 的 `known_boundaries` 里,
+         条目 `{"code": "<交付物>", "level": "缺口"|"未交付", "detail": "<原因>"}`;
+      ② **原因不许为空**(空的等于没登记);
+      ③ 有登记 ⇒ 打印「未交付」(**不判红**)⇒ ⚠ **豁免 ≠ 通过**:输出行不许显示 ✓;
+      ④ 没有登记 ⇒ **判红**;
+      ⑤ 豁免只对「**交付物是否存在**」这一层有效 ⇒ 判据/哈希/几何 一律照旧红。
+    ★ 返回 `"<detail>(<level>)"`;没有登记 ⇒ None。
+    """
+    p = os.path.join(root, "apps", str(app), "catalog", "fidelity.json")
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except (OSError, ValueError):
+        return None
+    for b in (doc.get("known_boundaries") or []):
+        if not isinstance(b, dict):
+            continue
+        if str(b.get("code") or "").strip() != str(code):
+            continue
+        detail = str(b.get("detail") or "").strip()
+        if not detail:
+            continue
+        return "%s(%s)" % (detail, b.get("level") or "缺口")
+    return None
+
+
 def red_line(audit: dict) -> str | None:
     """audit 里有 missing ⇒ 返回**报红文本**;否则 None。"""
     if audit.get("missing"):

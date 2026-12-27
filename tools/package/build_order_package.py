@@ -19,7 +19,15 @@ import sys
 import time
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ app 清单与 CAD 档位声明都从 tools/apps.json 读(配置数据)⇒ 工具里不写死 app 名
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from app_registry import (load_app_list, load_order_package_spec,
+                          red_line as _red_line)
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+ORDER_SPEC = load_order_package_spec(ROOT)
 
 
 def sha256_file(p):
@@ -75,17 +83,30 @@ def build(app: str, out_root: str):
         if f.endswith(".stl"):
             add(f"apps/{app}/manufacturing/parts/{f}", f"parts/{f}", "可打印件(精确档解析几何)")
             n_parts += 1
+    # ★ **不**为「0 件打印件」加提示行 ⇒ 四台里 laser 本来就是 0 件(全外购)
+    #   ⇒ 加了会让四台的 README 逐字节变化 ⇒ 提示由「目录」表的 0 件本身承担。
     for f in sorted(os.listdir(os.path.join(app_dir, "manufacturing", "sheets"))) \
             if os.path.isdir(os.path.join(app_dir, "manufacturing", "sheets")) else []:
         if f.endswith(".dxf"):
             add(f"apps/{app}/manufacturing/sheets/{f}", f"sheets/{f}", "钣金下料图")
             n_sheets += 1
-    # ③ 装配 CAD（总装带名带色 + 解析档）
-    add(f"artifacts/{app}/assembly.step", "cad/assembly.step", "总装(逐成员颜色 + 装配树)")
-    add(f"artifacts/{app}/assembly-exact-v2.step", "cad/assembly-exact-v2.step",
-        "解析档装配 v2(★ 丙路线 · 与对象层同源 · 逐件解析 B-rep)")
-    add(f"artifacts/{app}/assembly-exact.step", "cad/assembly-exact.step",
-        "解析档装配(⚠ 第二模型 · 成员包络 · 不与 v2 混当同一档)")
+    # ③ 装配 CAD（档位按 **app 自己的声明** ⇒ 工具里不写死 app 名）
+    #    声明在 tools/apps.json 的 `order_package` 段(每 app 一段,缺省用 default)。
+    cad_rows = []          # README 的「目录」表里要印的行(只印真在包里的)
+    cad_missing = []       # 声明了但没产出的档位(README 要如实写出来)
+    _spec = ORDER_SPEC.get(app) or {}
+    for _c in _spec.get("cad") or []:
+        _key = _c.get("key")
+        _src = str(_c.get("src") or "").replace("{app}", app)
+        if not _key or not _src:
+            continue
+        _ok = add(_src, "cad/%s" % _key, "装配 CAD 档位:%s" % _key)
+        if _ok:
+            cad_rows.append(_c.get("row") or "| 装配 CAD | `cad/%s` | |" % _key)
+        else:
+            cad_missing.append(_key)
+    if cad_missing:
+        notes.append("装配 CAD 档位未产出:%s(见 README「装配 CAD」段与 gaps.md)" % ",".join(cad_missing))
     if os.path.exists(os.path.join(art, "assembly-tree.step")):
         add(f"artifacts/{app}/assembly-tree.step", "cad/assembly-tree.step", "层级装配(父动子随)")
     # ④ BOM / 工艺卡 / 缺口
@@ -100,13 +121,16 @@ def build(app: str, out_root: str):
     add(f"apps/{app}/manufacturing/gaps.md", "gaps.md", "缺口如实在册(未定的部分)")
     add(f"apps/{app}/catalog/fidelity.json", "model_fidelity.json", "模型粒度声明(现象覆盖/假定/不变量)")
     # ⑤ 装配顺序 / 紧固件（若已产出）
-    for rel, why in [
-        (f"apps/{app}/manufacturing/assembly/order.json", "装配顺序"),
-        (f"apps/{app}/manufacturing/assembly/fasteners.json", "紧固件清单"),
-        (f"apps/{app}/manufacturing/assembly/exploded.step", "爆炸图"),
+    #    ★ 体例有两个位置都认:`manufacturing/assembly/<f>`(四台)与 `manufacturing/<f>`(flap-plane)
+    #      ⇒ 取**先找到的那个** ⇒ 四台逐字节不变。
+    for _f, why in [
+        ("order.json", "装配顺序"),
+        ("fasteners.json", "紧固件清单"),
+        ("exploded.step", "爆炸图"),
     ]:
-        if not add(rel, rel.replace(f"apps/{app}/manufacturing/", ""), why):
-            pass  # add() 已记录缺失原因(去重在最后统一做)
+        _cands = [f"apps/{app}/manufacturing/assembly/{_f}", f"apps/{app}/manufacturing/{_f}"]
+        _src = next((c for c in _cands if os.path.exists(os.path.join(ROOT, c))), _cands[0])
+        add(_src, "assembly/%s" % _f, why)   # add() 已记录缺失原因(去重在最后统一做)
 
     # ⑤' 采购清单(**"到底买什么"** ⇒ 按所选变体裁剪 + 缺什么逐件列清)
     n_purchase = 0
@@ -153,6 +177,11 @@ def build(app: str, out_root: str):
                 continue
             sg = r.get("source_geometry") or {}
             declared = sg.get("sha256") or ""
+            if not declared:
+                # ★ 有些 app 的制造清单把几何哈希记在 `trust_source.geometry_sha256`
+                #   (flap-plane 就是这样:它的 source_geometry 只带 path + sha256_16 截断值)
+                #   ⇒ ⇒ 认这两个位置(**只加兜底**:四台走的是 source_geometry.sha256 ⇒ 行为不变)
+                declared = (r.get("trust_source") or {}).get("geometry_sha256") or ""
             if declared.startswith("sha256:"):
                 declared = declared[len("sha256:"):]
             declared_path = sg.get("path") or ""
@@ -172,11 +201,16 @@ def build(app: str, out_root: str):
             src_sha = sha256_file(src_abs) if os.path.exists(src_abs) else None
             dec_file_sha = None
             if declared_path:
-                # ★ 声明路径是**相对仓库根**的(如 artifacts/<app>/exact-mesh/x.stl · apps/<app>/assets/...)
-                _dp_abs = (declared_path if os.path.isabs(declared_path)
-                           else os.path.join(ROOT, declared_path))
-                if os.path.exists(_dp_abs):
-                    dec_file_sha = sha256_file(_dp_abs)
+                # ★ 声明路径有两种口径:相对**仓库根**(artifacts/<app>/… · apps/<app>/…)
+                #   或相对 **app 根**(manufacturing/dxf/x.dxf)⇒ 两个都试 ⇒ 谁存在用谁
+                #   (四台的路径是仓库根口径 ⇒ 第一个候选命中 ⇒ 行为不变)
+                _cands = ([declared_path] if os.path.isabs(declared_path)
+                          else [os.path.join(ROOT, declared_path),
+                                os.path.join(app_dir, declared_path)])
+                for _dp_abs in _cands:
+                    if os.path.exists(_dp_abs):
+                        dec_file_sha = sha256_file(_dp_abs)
+                        break
             verify["checked"] += 1
             same = (src_sha is None) or (src_sha == actual)
             if same:
@@ -218,10 +252,12 @@ def build(app: str, out_root: str):
         f"| 制造清单 | `package.json` | 逐件:几何来源+哈希/材料/工艺/公差/数量/检验/trust_source |",
         f"| 可打印件 | `parts/*.stl` | {n_parts} 件（**精确档解析几何** ⇒ 真圆柱等） |",
         f"| 钣金展开 | `sheets/*.dxf` | {n_sheets} 件（下料用） |",
-        "| 装配 CAD | `cad/assembly.step` | 总装（逐成员颜色 + 装配树） |",
-        "| 装配 CAD（解析 v2） | `cad/assembly-exact-v2.step` | ★ 与对象层同源（逐件解析 B-rep · 位置差 0.00 mm） |",
-        "| 装配 CAD（解析 · 第二模型） | `cad/assembly-exact.step` | ⚠ 成员包络派生（位置差 197 mm · 不与 v2 混当同一档） |",
-        "| BOM | `bom.json` / `bom.csv` | 自制件与外购件分开 |",
+        *cad_rows,
+        *([] if not cad_missing else ["| 装配 CAD（未产出的档位） | — | ⚠ %s —— **本包不含这些档位**(原因见 `gaps.md` 与该 app 的 `catalog/fidelity.json`) |"
+                                   % " · ".join("`cad/%s`" % k for k in cad_missing)]),
+        "| BOM | %s | 自制件与外购件分开 |" % (
+            "`bom.json` / `bom.csv`" if os.path.exists(os.path.join(out, "bom.csv"))
+            else ("`bom.json`" if os.path.exists(os.path.join(out, "bom.json")) else "⚠ 无 BOM 文件")),
         f"| 采购清单 | `purchase-order.md` / `.csv` | **按所选变体裁剪**的外购件:数量/型号/单价/交期/来源 + 缺什么(共 {n_purchase} 件) |",
         "| 工艺卡 | `process-cards/*.md` | 逐件工序/参数/关键尺寸/检验方法 |",
         "| 缺口 | `gaps.md` | **还没定的部分（如实在册）** |",

@@ -12,14 +12,22 @@ import argparse
 import importlib.util
 import json
 import os
+import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ app 清单从 tools/apps.json 读(配置数据)⇒ 新 app 入列只改那一处
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from app_registry import load_app_list, red_line as _red_line
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
 DEVICE_NAME = {
     "telehand": "遥操作手（穿戴式主从手）",
     "coffee-switch-actuator": "咖啡机开关执行器（拨动式）",
     "lab-thermal": "热学实验台（局部热测试）",
     "laser-engraver": "激光雕刻机（龙门式）",
+    "flap-plane": "扑翼轮式小车（扑翼驱动 · 可站地面）",
 }
 
 
