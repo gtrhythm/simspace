@@ -190,6 +190,20 @@ def ab_no_skip(req: dict):
                  "角色属性名样本": sorted(src_of)[:3]}
 
 
+def ab_no_criteria(req: dict):
+    """去掉全部判据 ⇒ 单独量「**判据求值 + judgement 记录**」(诊断臂)。
+
+    ★ 口径:判据属于**判定**不属于**物理** —— 这是"物理 vs 记账"主线的一刀。
+    ★ 这是**诊断臂**:它改信封(judgement 记录消失),只用于测成本,
+      **不参与** no_skip 那样的等价性核对。effect 自检同款:一条都没去掉 ⇒ 变体无效。
+    """
+    out = copy.deepcopy(req)
+    space = out["definition"]
+    before = len(space.get("criteria", []))
+    space["criteria"] = []
+    return out, {"判据移除条数": before}
+
+
 def ab_no_l3(req: dict):
     """去掉整个 L3 接触子系统。
 
@@ -222,6 +236,7 @@ ABLATIONS = {
     "no_snapshot": ab_no_snapshot,
     "no_skip": ab_no_skip,
     "no_l3": ab_no_l3,
+    "no_criteria": ab_no_criteria,
 }
 
 # 每个消融归因出哪一笔(用于打印账单)
@@ -231,6 +246,7 @@ ATTR = {
     "no_snapshot": ("快照与记录(渲染+落账)", "固定开销"),
     "no_skip": ("scope_skip 事件流", "hot_loop 内"),
     "no_l3": ("整个 L3 接触子系统", "固定开销"),
+    "no_criteria": ("判据求值 + judgement 记录", "固定开销(诊断臂:改信封,只测成本)"),
 }
 
 
@@ -436,6 +452,7 @@ def run_load(name: str, path: str, steps: int, repeats: int, rounds: int, work: 
                 "no_snapshot": "definition.settings 里原本没有 record_policy ⇒ 替换无从谈起",
                 "no_skip": "没有 pair 作用域对象或没有可补的 *_role 属性 ⇒ 一个角色属性都没补上",
                 "no_l3": "settings.contact / 判据 / 4 个 var 一个都没命中 ⇒ L3 消融没改到任何东西",
+                "no_criteria": "空间里本来就没有 criteria ⇒ 没东西可去",
             }
             results["variants"][key] = {"invalid": True, "effect": effect, "reason": reasons[key]}
             continue
