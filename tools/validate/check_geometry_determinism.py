@@ -22,7 +22,19 @@ import re
 import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ 清单化(2026-12-28):app 清单从硬编码改为**配置数据**(tools/apps.json)。
+#   ⇒ 此前本门禁**只查四台** ⇒ 第五台(flap-plane)的 60 份网格**不在检查范围内**
+#   ⇒ ⇒ 「头部不许带日期」这条纪律对新 app **没人守** ⇒ 现在按清单走(缺 app 报红 · 磁盘上有但清单没列 ⇒ 点名)。
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from app_registry import load_app_list, red_line as _red_line, notice_line as _notice_line
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+_notice = _notice_line(_APP_AUDIT)
+if _notice:
+    print(_notice, file=sys.stderr)
 DATE_RE = re.compile(rb"(19|20)\d{2}[-/]\d{2}[-/]\d{2}")   # ASCII 日期(年-月-日)
 
 

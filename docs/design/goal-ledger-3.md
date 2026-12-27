@@ -1642,3 +1642,12 @@
 | 2 | §13.13 把 `aero.surface` 的实现行号写成 187(那是段注释行) | 改成 **195**(实现函数行) |
 | 3 | ★ 我给目录写的 `source:` 行号用了 p3-dxf 回执里的值(262 等)⇒ 与**目录既有约定**(实现函数行,如 `mech.gravity` → `mech_ext.c:702`)不一致 | 9 条全部改成**实现函数行**(surface 195 · surface_peak 262 · check_le 314 · check_ge 333 · check_eq 352 · check_servo 418 · publish 456)⇒ ★ 历史条目(`joint.*` 那几条写的是**注册面行**)⇒ **本轮不动**(避免改既有条目) |
 | 4 | ★ **`aero_ext.c` 是两棵树**逐字节相同**的文件**(flap-plane 与 rc-plane,sha256 `2c58fc19…`)⇒ ⇒ 外部库登记册里那 22 个 id **同时覆盖 rc-plane** ⇒ ⇒ 登记 `shared_with` 字段写清 ⇒ ⇒ 避免将来有人以为"rc-plane 的扩展没登记" | `models/external-libraries.json` |
+
+### §3cg · 2026-12-28:★★ Lead 把「几何可复现性」门禁**清单化**(此前只查四台 ⇒ 小车的 60 份网格**没人守**)· 并查实**该门禁的另一半对小车是空的**
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | ★★ `tools/validate/check_geometry_determinism.py` 的 `APPS` 此前**硬编码四台** ⇒ ⇒ 「几何文件头里不许带日期」这条纪律(制造包规范 §1e①)对**第五台是无人守的** ⇒ ⇒ 现在改为**读 `tools/apps.json`**(缺 app 报红 · 磁盘上有但清单没列 ⇒ 点名)⇒ ⇒ 实测:五台全绿,小车 **60 份网格头部无日期 ✓** ⇒ ⇒ **新 app 的几何从此进门禁** | `tools/validate/check_geometry_determinism.py:25-36` · 实测输出 `[flap-plane] ✓ 几何文件头部无日期(60 个文件)` |
+| 2 | ★★ 但**同一个门禁的另一半(「声明哈希对账」)对小车是空的** —— 实测:小车的 `manufacturing/package.json` 65 行里,**声明了 `path`+`sha256` 的是 0 行** ⇒ ⇒ 小车用的是**另一套体例**:`source_geometry.sha256_16`(16 位前缀)+ **app 相对路径**(`manufacturing/dxf/bay_01.dxf`)⇒ ⇒ 门禁读 `sg.get("sha256")`(全量)且按**仓库根**解析路径 ⇒ ⇒ 两处都对不上 ⇒ ⇒ **静默跳过**(这正是「恒 0 / 没采到」家族) | Lead 实测(逐行统计)· 对照 telehand 一行:`{"path":"artifacts/telehand/exact-mesh/…","sha256":"sha256:591b…"}` |
+| 3 | ⇒ ⇒ 小车的声明哈希**不是没人守** —— 它由**另一条守卫**管:`catalog/cad-manifest.json`(源树清单原样)+ `tools/verify_frozen_artifacts.py`(逐个 sha256 + 设计五件真源 SHA)⇒ ⇒ **这是"体例分叉",不是"漏守"** ⇒ ⇒ 但**两套口径同时存在**这件事必须登记(否则将来的人会以为"小车没声明哈希 = 没守") | `apps/flap-plane/catalog/cad-manifest.json` · `apps/flap-plane/tools/verify_frozen_artifacts.py` |
+| 4 | ⇒ ⇒ **处置**:本轮**不改小车的 package.json**(g4-libs 在那边写,且这是"四台体例 ↔ 第五台体例"的收敛问题,不是 bug)⇒ ⇒ **登记为待办**:要么把小车的 `source_geometry` 收敛到四台体例(**仓库相对路径 + 全量 sha256**)⇒ 要么让门禁**同时认** 16 位前缀 + app 相对路径(两套都认)⇒ ⇒ **二选一,拍板再动**(不许两套并存又不写明) | 本节 |
