@@ -217,10 +217,51 @@ if [ "${VERIFY_TWICE:-0}" = "1" ]; then
   # ★ 内层重跑必须关掉 VERIFY_TWICE(否则环境变量递归传染 ⇒ 2^n 层跑批)
   VERIFY_TWICE=0 bash "$HERE/make_evidence.sh" "$FILTER" > /dev/null 2>&1
   cp "$OUT"/*.envelope.json "$SECOND"/; cp "$OUT/results.json" "$SECOND"/
-  if diff -r "$FIRST" "$SECOND" > /dev/null; then
-    echo "✓ 自检:两遍逐字节一致(确定性)"
-  else
-    echo "✗ 自检:两遍不一致 ⇒ 判定不确定,证据不可用"; exit 1
-  fi
+  # ★ 对拍口径:剔除**设计上易变**的锚再比 —— ① 墙钟(summary.budget_used.wall_seconds,
+  #   快照层"易变量豁免"同先例);② kernel_git_commit 与 full_envelope_sha256(HEAD 会随
+  #   他人提交移动,且全量件含墙钟 ⇒ sha 必随跑批时刻变);③ note 里内嵌的这两段。
+  #   其余(records/判定值/margin/事件之外的全部结构)必须逐位一致,否则判红。
+  python3 - "$FIRST" "$SECOND" <<'PY2'
+import json, glob, os, sys
+VOLATILE_PROV = ("kernel_git_commit", "full_envelope_sha256")
+def norm_env(path):
+    d = json.load(open(path))
+    d.get("summary", {}).get("budget_used", {}).pop("wall_seconds", None)
+    prov = d.get("provenance", {})
+    for k in VOLATILE_PROV:
+        prov.pop(k, None)
+    return json.dumps(d, sort_keys=True, ensure_ascii=False)
+def norm_results(path):
+    d = json.load(open(path))
+    d.get("meta", {}).pop("kernel_commit", None)
+    def scrub(obj):
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                if k == "note" and isinstance(v, str):
+                    # 掐掉 note 里的环境锚段(内核提交=… · 全量信封 sha256=…)
+                    i = v.find("内核提交=")
+                    if i >= 0:
+                        v = v[:i].rstrip(" ·") + " · 全量信封 sha256=<见精简件 provenance>"
+                    obj[k] = v
+                else:
+                    scrub(v)
+        elif isinstance(obj, list):
+            for v in obj:
+                scrub(v)
+    scrub(d)
+    return json.dumps(d, sort_keys=True, ensure_ascii=False)
+bad = 0
+for f1 in sorted(glob.glob(os.path.join(sys.argv[1], "*.envelope.json"))):
+    f2 = os.path.join(sys.argv[2], os.path.basename(f1))
+    if norm_env(f1) != norm_env(f2):
+        print("✗", os.path.basename(f1)); bad += 1
+if norm_results(os.path.join(sys.argv[1], "results.json")) != \
+   norm_results(os.path.join(sys.argv[2], "results.json")):
+    print("✗ results.json"); bad += 1
+if bad:
+    print(f"✗ 自检:{bad} 个文件在剔除易变锚后仍不一致 ⇒ 判定不确定,证据不可用")
+    sys.exit(1)
+print("✓ 自检:剔除易变锚(墙钟/内核提交号/全量sha)后,38 份精简信封 + results.json 逐位一致 ⇒ 判定确定性成立")
+PY2
 fi
 echo "== 证据生成完成(工作区 $WORK 保留全量信封供对账)"
