@@ -1779,3 +1779,17 @@ primary := number | ident | ident '(' expr (',' expr)* ')' | '(' expr ')'
 - **原型**:joint_ext.c:382/383/384(demand 91 行 · face 133 行 · face_hold 36 行;逐行对齐移植)。
 - **物理式**:demand = 翼反力(−T/力臂)与曲柄当量切向力(T/r,按 θ 分解 Y/Z)按**载荷路径系数**分到各面,判定台格汇总;face = 压紧 = gap≤0 且 contact≥1,压紧力 = min(|preload|, σ_承压·面积),槽底面抗拔容量 = σ_拉脱·面积、侧面 = σ_承压·面积,滑移容量 = μ_eff·压紧力(μ_eff 取运行期摩擦,回落注入 μ),状态码 0/1/2/3;face_hold = demand ≤ cap 且 slip_dem ≤ slip_cap 且 contact ≥ 1,margin = min(两裕度)。
 - **★ 用例状态:阻塞待解(诚实登记)**:单 pair 最小用例**语义上驱动不了** demand→face 数值链(pair 级量每对各一格;判定台格的 ax/lat 恒 0),两 pair 结构需要**同一量名在多个 pair 上的多实例装载与函数读槽按目标取本 pair 实例** —— 实测:face pair 上的注入属性(−1)经 `read_value` 读回 **Ok(0.0)**(加载侧把首声明实例接给了读槽)⇒ loader 的多 pair 同名属性接线需要 loader 侧确认(属性 per-pair 实例语义 / A20 owner id 与 pair uid 绑定)。**移植代码已入库且语义对齐原型;用例一经 loader 侧确认即可补**(手算:demand=4000 N ≤ cap=16000 N、slip 1000≤3000、已压紧 ⇒ 成立 margin=2000 N)。
+
+### §13.13 rc-plane 面族(2026-12-28 · E1 第六台入列)
+
+- **原型**:rc-plane/ext/aero_ext.c。真实现 4 + 别名注册 5(**同函数指针 ⇒ 共用实现可见,零复制**):
+  · `aero.surface`(aero_ext.c:187;读 9 写 3;生产槽名 elev_*;scope=member + predicate in_group elevators)
+    数学:伺服=位置弹簧 ⇒ α=[k(cmd−θ)−cω−cm·θ−fric]/J;半隐式积分;舵机负载=|cm·θ|/摇臂比+摩擦。
+    `aero.rudder` = 同实现别名(生产槽名 rudder_*)。
+  · `aero.surface_peak`(aero_ext.c:262;读 2 写 1):next = max(load, peak) —— 动态判据的最坏值。`aero.rudder_peak` = 同实现别名。
+  · `aero.publish`(aero_ext.c:502)= mech.publish 同函数指针(i→i 发布通道)。
+  · `aero.check_le` / `check_ge` / `check_eq`(aero_ext.c:503–505)= mech.check_le/ge/eq 同函数指针。
+  · `aero.check_servo`(aero_ext.c:507):判据 load×SF ≤ 额定;witness 带 safety_factor。
+- **用例(3 条,手算逐位)**:`aero-surface-servo`(α=930 ⇒ load=0.006 N·m)· `aero-surface-peak`(max=0.02)· `aero-servo-negative`(**负控**:0.02×2=0.04>0.015 ⇒ 不成立 margin=−0.025;expect exit 1/normal)。
+- **★ 多应用同名异槽解析(本节最重要的教训)**:ADR-0075 已入主库的 aero.drive/prop 用**测试空间槽名硬编码**(prop_theta/J_total/electrical_power),rc-plane 生产空间是 theta_prop/J_total_kgm2/elec_power_W ⇒ 冒烟首轮 **0/15**。修法:`need_read_any/need_write_any` 按候选名序解析(库条目读集 = 并集口径的运行期对应;**只是槽解析,零语义**)⇒ 修后 15/15 normal + 场景级对拍(rc-plane-balance vs libaero_ext.so)**一致**。
+- **验收**:rc-plane 15 场景**零外部 .so** 全跑通(results.json 21 判据全成立)+ balance 全链跨实现对拍一致。
