@@ -2,6 +2,8 @@
 
 > 生成:`python3 tools/validate/check_app_gate_coverage.py --md <本文件>`
 > ✓ = 该门禁覆盖这台 app · – = 不覆盖 · 来源:清单化 = 读 tools/apps.json;硬编码 = 脚本里写死
+>
+> ★ **「来源」列说的是「app 清单从哪来」,不是「真跑了没有」** —— 一道门禁可以是「清单化」却**只覆盖清单里的一部分**(例:`tools/validate/check_physical_closure.py` 的**实现覆盖集仍是四台**(它的 `APPS` 是硬编码的),只是**额外**读了清单来把「没覆盖」显示出来 ⇒ ⇒ **真实覆盖情况由各门禁自己打印**(实物闭环对 flap-plane 会打印「⚠ 本门禁**未覆盖**(已登记…)⇒ 不判红」)⇒ ⇒ **矩阵的 ✓ 只表示「清单里含这台 app」** ⇒ ⇒ 真要确认某一台被哪几道门禁管 ⇒ **跑那几道门禁看它自己的输出**。
 
 | 门禁 | 来源 | telehand | coffee-switch-actuator | lab-thermal | laser-engraver | flap-plane |
 |---|---|---|---|---|---|---|
@@ -21,8 +23,10 @@
 | `tools/package/order_readiness.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/package/sync_export.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_dynamic_cad_delivery.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/validate/check_geometry_determinism.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_multi_model.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_objects.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/validate/check_physical_closure.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_request_schema.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_selected_variant.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/fidelity_guard.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -124,7 +128,6 @@
 | `tools/validate/check_delivery_assumptions.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_exact_tier.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_exchange_formats.py` | 硬编码 | – | ✓ | – | – | – |
-| `tools/validate/check_geometry_determinism.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_information_budget.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_interfaces.py` | 硬编码 | – | – | – | ✓ | – |
 | `tools/validate/check_l3_contact.py` | 硬编码 | – | – | – | ✓ | – |
@@ -133,7 +136,6 @@
 | `tools/validate/check_mesh_props.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_motion_expectations.py` | 硬编码 | ✓ | – | – | – | ✓ |
 | `tools/validate/check_part_ownership.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
-| `tools/validate/check_physical_closure.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_pose_world.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_run_reproducible.py` | 硬编码 | – | ✓ | ✓ | ✓ | – |
 | `tools/validate/check_source_agreement.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – |
@@ -162,4 +164,4 @@
 - **coffee-switch-actuator**:覆盖 97 道门禁
 - **lab-thermal**:覆盖 86 道门禁
 - **laser-engraver**:覆盖 129 道门禁
-- **flap-plane**:覆盖 22 道门禁
+- **flap-plane**:覆盖 24 道门禁

@@ -236,7 +236,13 @@ def main():
     if args.md:
         lines = ["# app × 门禁 覆盖矩阵", "",
                  "> 生成:`python3 tools/validate/check_app_gate_coverage.py --md <本文件>`",
-                 "> ✓ = 该门禁覆盖这台 app · – = 不覆盖 · 来源:清单化 = 读 tools/apps.json;硬编码 = 脚本里写死", "",
+                 "> ✓ = 该门禁覆盖这台 app · – = 不覆盖 · 来源:清单化 = 读 tools/apps.json;硬编码 = 脚本里写死",
+                 ">",
+                 "> ★ **「来源」列说的是「app 清单从哪来」,不是「真跑了没有」** —— 一道门禁可以是「清单化」"
+                 "却**只覆盖清单里的一部分**(例:`tools/validate/check_physical_closure.py` 的**实现覆盖集仍是四台**"
+                 "(它的 `APPS` 是硬编码的),只是**额外**读了清单来把「没覆盖」显示出来 ⇒ ⇒ "
+                 "**真实覆盖情况由各门禁自己打印**(实物闭环对 flap-plane 会打印「⚠ 本门禁**未覆盖**(已登记…)⇒ 不判红」)"
+                 "⇒ ⇒ **矩阵的 ✓ 只表示「清单里含这台 app」** ⇒ ⇒ 真要确认某一台被哪几道门禁管 ⇒ **跑那几道门禁看它自己的输出**。", "",
                  "| 门禁 | 来源 | " + " | ".join(manifest) + " |",
                  "|---|---|" + "---|" * len(manifest)]
         for r in sorted(rows, key=lambda x: (x["source"], x["gate"])):
