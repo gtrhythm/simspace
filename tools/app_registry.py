@@ -27,13 +27,26 @@ def load_app_list(root: str) -> tuple[list[str], dict]:
       ``missing``  清单里写了但磁盘上没有的 app(⇒ 报红)
       ``unlisted`` 磁盘上有但清单没列的 app(⇒ 点名)
       ``path``     清单文件路径(报错时指路)
+      ``no_manifest`` 清单文件**不存在** ⇒ 本次按磁盘发现兜底(见下)
+
+    ★ **清单文件不存在时的兜底(2026-12-27 修)**:
+      门禁的**负向自测**会在**临时目录**里造一份副本再跑 ⇒ 副本里没有 `tools/apps.json`
+      ⇒ ⇒ 原实现直接 FileNotFoundError ⇒ ⇒ **自测里的"应绿"用例被当成红** ⇒ ⇒
+      ⇒ 现在:清单文件缺失 ⇒ **按磁盘发现兜底**(同样的 `space|catalog|run` 判定),
+      ⇒ 并在 audit 里带 `no_manifest=True` ⇒ ⇒ 调用方可**点名**「本次无清单文件、按磁盘发现」
+      ⇒ ⇒ **不许静默**:真仓里清单文件永远在 ⇒ ⇒ 它若消失 ⇒ ⇒ 调用方会看到这条点名。
     """
+
     path = os.path.join(root, MANIFEST)
-    with open(path, encoding="utf-8") as fh:
-        data = json.load(fh)
-    apps = [str(a) for a in data.get("apps") or []]
-    if not apps:
-        raise SystemExit("app 清单为空:%s" % path)
+    no_manifest = not os.path.exists(path)
+    if no_manifest:
+        apps: list[str] = []
+    else:
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        apps = [str(a) for a in data.get("apps") or []]
+        if not apps:
+            raise SystemExit("app 清单为空:%s" % path)
     apps_dir = os.path.join(root, "apps")
     disk: set[str] = set()
     if os.path.isdir(apps_dir):
@@ -43,9 +56,13 @@ def load_app_list(root: str) -> tuple[list[str], dict]:
                 continue
             if any(os.path.isdir(os.path.join(d, m)) for m in _DISK_MARKERS):
                 disk.add(name)
+    if no_manifest:
+        # ★ 兜底:按磁盘发现(= 清单该有的样子)⇒ ⇒ 副本/演练目录没有清单时也能跑
+        apps = sorted(disk)
     missing = [a for a in apps if a not in disk]
     unlisted = sorted(disk - set(apps))
-    return apps, {"missing": missing, "unlisted": unlisted, "path": path}
+    return apps, {"missing": missing, "unlisted": unlisted, "path": path,
+                  "no_manifest": no_manifest}
 
 
 def red_line(audit: dict) -> str | None:

@@ -113,6 +113,21 @@ def selftest():
         # 工具源码也复制过去(⇒ 自测跑的是与生产同一份代码)
         shutil.copytree(os.path.join(ROOT, "tools", "package"),
                         os.path.join(tmp, "tools", "package"), dirs_exist_ok=True)
+        # ★ **app 清单:临时副本要配一份「与副本相符」的清单**(2026-12-27 修)
+        #   清单化之后,加载器有「清单里写了但磁盘上没有 ⇒ 报红」的对账规则 ⇒
+        #   而临时副本**只拷了一台** ⇒ 若照抄真仓清单(四台)⇒ ⇒ 对账必然报红 ⇒ ⇒
+        #   ⇒ 「判据全过的变体 J 应绿」被误判成红 ⇒ ⇒ **自测场景与清单规则天然冲突**。
+        #   ⇒ 正确做法:临时副本就是一个小仓 ⇒ ⇒ **给它写一份只列这一台的清单**
+        #   ⇒ ⇒ 于是它跑的仍然是**生产同一条路径**(读清单 + 磁盘扫描 + 对账)。
+        os.makedirs(os.path.join(tmp, "tools"), exist_ok=True)
+        with open(os.path.join(tmp, "tools", "apps.json"), "w", encoding="utf-8") as fh:
+            json.dump({"apps": [app],
+                       "note": "C5 负向自测的临时副本清单(只列被拷贝的那台)"},
+                      fh, ensure_ascii=False, indent=1)
+        # 同理:app_registry.py 本身
+        _reg = os.path.join(ROOT, "tools", "app_registry.py")
+        if os.path.exists(_reg):
+            shutil.copy2(_reg, os.path.join(tmp, "tools", "app_registry.py"))
         sel = os.path.join(tmp, "apps", app, "catalog", "selected_variant.json")
 
         def run_with(vid):
@@ -128,6 +143,10 @@ def selftest():
             import subprocess
             p = subprocess.run([sys.executable, os.path.abspath(__file__)],
                                capture_output=True, text=True, env=env)
+            # ★ **stderr 也要带回来**(2026-12-27 修):失败时把原因打印出来
+            #   ⇒ 上一轮「J 应绿却红了」就是**因为 stderr 被吞** ⇒ ⇒ 查了半小时。
+            if p.returncode != 0 and p.stderr.strip():
+                print("    (stderr)%s" % p.stderr.strip()[:600])
             return p.returncode, p.stdout
 
         rc_bad, out_bad = run_with("K-belt2to1-screw-stepper")   # 判据不成立
