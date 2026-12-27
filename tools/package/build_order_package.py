@@ -122,6 +122,13 @@ def build(app: str, out_root: str):
             if f.endswith(".csv"):
                 add(f"apps/{app}/manufacturing/bom/{f}", f"bom.csv" if f.endswith("bom.csv") else f"bom/{f}",
                     "BOM(CSV · app 自带)")
+            # ★ **机读 BOM(json)也收**(2026-12-28 补):app 自带的 `manufacturing/bom/bom.json`
+            #   是**机器可读**的 BOM(逐件 part_id/make_buy/qty/category/material/member_id/…)
+            #   ⇒ ⇒ 只收 CSV 就等于**把机读那份留在仓里不下单** ⇒ ⇒ 包里少一份可机读的 BOM
+            #   ⇒ ⇒ 四台没有这个文件 ⇒ ⇒ **逐字节不变**;rc-plane 有 ⇒ ⇒ 包里多一份。
+            if f.endswith(".json"):
+                add(f"apps/{app}/manufacturing/bom/{f}", f"bom.json" if f == "bom.json" else f"bom/{f}",
+                    "BOM(JSON · 机读 · app 自带)")
     cards = os.path.join(app_dir, "manufacturing", "process-cards")
     if os.path.isdir(cards):
         for f in sorted(os.listdir(cards)):
