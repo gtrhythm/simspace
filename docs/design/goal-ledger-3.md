@@ -1525,3 +1525,12 @@
 | 1 | **没有重跑全闸**(只复跑了 3 个红项 + 5 个受影响的目录类门禁) | 改动面**只有两处登记**(目录 +4 条 · 契约 +1 键)+ 一处路径口径修 ⇒ 影响面已逐条列出并逐条复跑 ⇒ ⇒ **下一轮全闸会覆盖**;本轮**不假装"全闸重跑过"** |
 | 2 | **STEP 档的规范化改号器**(让总装 STEP 跨跑批同字节)**没做** | 见 §3ca 第 3 节(两个"看起来能修"的修法都被自己否决并登记) |
 | 3 | **D 性能第四轮**还没开始 | `mech.dyn` 已入主库 ⇒ 有了真对象 ⇒ 但**改 `kernel-rs/` 要在仓里静默时做** ⇒ 排在总闸之后 |
+
+### §3cc · 2026-12-28:★ 小车下单包 **99 → 103 文件**(爆炸图 STEP 进包)· 交付目录同步完成(五台下单包 + 60 份网格)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | ★ 小车下单包从 **99 文件 → 103 文件**:爆炸图交付件进包(`assembly/exploded.step` 44 MB + `assembly/exploded.manifest.json`)⇒ ⇒ **下单包三件(装配顺序 / 紧固件清单 / 爆炸图)齐了** ⇒ ⇒ 「下单包最后一件」的缺口**关闭** | `artifacts/order-packages/flap-plane/` 实测 103 文件 · `python3 tools/package/check_order_package.py` ⇒ **五台全绿**(168 / 53 / 28 / 22 / 103) |
+| 2 | ★ `exploded.step` **不入 git**(`.gitignore` 第 55 条 `apps/*/manufacturing/assembly/exploded.step`)⇒ 与四台**同例**(四台的爆炸 STEP 也是本地产物、不入库)⇒ ⇒ 换机器要重建时用 `apps/flap-plane/tools/build_step_flap.py --exploded`(**独立进程**:同进程二次 STEP 会话段错误) | `git check-ignore -v` + 四台对照 |
+| 3 | ★ 交付目录同步完成:`/simspace-root/export/simspace-deliverables-20261127/` ⇒ **一致 233 · 不一致 0** · 软链接映射 1638 条 · 五台下单包在位 · **小车的 60 份网格在位** · 交付区总计 4.6 GB | `python3 tools/package/sync_export.py` 实测 + 文件清单逐条比对(仓内 vs 交付区 **一致**) |
+| 4 | ⇒ ⇒ 文档里的「99 文件」已改成 **103 文件**(§3bz 里 r92 的 **99** 是那次跑批的**历史记录** ⇒ 保留不改) | `docs/design/README.md` 文档地图行 |
