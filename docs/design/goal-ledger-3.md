@@ -1085,3 +1085,42 @@
 | 6 | ★ **全仓扫描清单(硬编码四台的其余站点,本轮未改、留待后续按需清单化)**:除上面 9 处外,`grep telehand+coffee+laser` 同现的**清单类常量**还有 **73 个文件**——大头在 `tools/package/`(torque_plan · build_purchase_order · preorder_audit · check_order_package · gen_acceptance_report · export_pipeline · delivery_* 等 22 个)与 `tools/validate/`(check_manufacturing · check_pose_world · check_step_assembly · validate_external · tolerance_stackup · exact-check.sh · m5-check.sh 等 26 个)· 另有 `tools/check_all.sh`(逐门禁行)· `tools/check_asset_layer.sh` · `tools/registry/*` · `tools/process-cards/*` 等;**这些都是"逐 app 推导"型门禁,多数天然按 apps/ 目录遍历也可改造** ⇒ 本轮只动指派的 9 处(写域),其余留清单待派 | `grep -rl 'coffee-switch-actuator' tools \| xargs grep -l laser-engraver`(82 文件,减本轮 9 个)· 清单全文见本轮回报 |
 | 7 | ★ **登记与自检**:`tools/apps.json` + `tools/app_registry.py` 已登记进 `docs/design/README.md` §2 工具表(数据 + 加载器一行);**未新增 .md、未新增 selfcheck 检查项** ⇒ 自检项数不变(420)⇒ selfcheck **420/420**;**sync_export --check-only 当前红(一致 170 · 不一致 6)是预期的** —— 本轮新增/改动的 `tools/apps.json`·`app_registry.py` 与三个门禁文件比导出副本新,等 Lead 重跑 sync_export(写模式)即收口;其中 flap-plane 两行的不一致属 g4-libs 的并行改动,不归本轮 | `docs/design/README.md` §2 工具表 · `docs/design/selfcheck.py`(420/420)· `sync_export.py --check-only` 实测 |
 | 15 | ★★★ **布局级纪律(Lead 立账):共享 inode ⇒ git stash / checkout / restore 会静默回写另一仓的在途编辑** —— **这是布局隐患,不是某个人的疏忽**(措辞按 Lead 要求,不点名):p3-dxf 在 `kernel-rs/src/contact.rs` 遇到**在途编辑被回写**(同进程写成功、数百毫秒后内容回退到提交态);查证:两仓无 stash/checkout 记录、无可疑进程 ⇒ 回写发生在**会话之间**;根子 = **农场仓与真仓的共享路径是同一 inode**(实测 `kernel-rs/src/contact.rs` 两边 inode 均 **158009427**)⇒ 任何一仓对共享路径(`kernel-rs/**` `docs/**` `conformance/**` `models/**` `apps/**`)跑 `git stash` / `git checkout --` / `git restore`,都会静默把另一仓的在途编辑回退掉 ⇒ ⇒ **三条纪律(照 Lead 口径)**:① **在制品只在一个仓里改**(统一:农场仓 `/opt/simspace`);另一仓**只读、只提交**;② **任何仓不得对共享路径用 `git stash` / `git checkout --` / `git restore`** ⇒ 需要"改前状态"做对比 ⇒ 一律用 **`git show HEAD:<path>`(读,不写)** 或 `git diff`(本轮就发生过一次:同事用 `git stash` 做"预先存在"的对照 ⇒ **对照不用写操作也能做** ⇒ 这条纪律是踩出来的);③ 共享路径的写操作一律"**写完立刻回读校验**"(被回写时能立刻发现,而不是几分钟后才发现数字对不上) | `stat -c %i kernel-rs/src/contact.rs /simspace-root/projects/simspace/kernel-rs/src/contact.rs`(均 158009427,本轮复测)· Lead 事故报告(2026-12-27) |
+
+### §3br · 2026-12-27:小车制造侧补齐 + L3 十相结论改写下一轮目标 + 三条过程账 + 一件拍板
+
+| # | 结论 | 出处(实测/真仓) |
+|---|---|---|
+| 1 | ★★★ **小车制造侧补齐(g4-libs)**:迁入源树制造产物**逐字节核对一致**(dxf **108 张 6.9 MB** · bom **67 行** · cut-list **16 张** + 榫头模板 · geom-gate)· catalog 补 **7 件**(parts-made 45 件 · parts-mechanics 20 件 · part_members **65↔成员 1:1** · fidelity · information-budget · selected_variant + variant_usage)· **冻结副本守卫**(**128 文件**逐个 sha256 + design 五件真源 SHA + 交付区 STEP SHA;现算 vs 在册 **0 漂移**)· 大件(STEP 44.4 MB + 视频 72 MB)不入 git ⇒ 顶层 `artifacts/flap-plane/` 由导出整目录带走(Lead 实测交付目录里确有 **116 MB**;★ 出处纠正:这句最初是 **g4-libs** 说的,Lead 一度误记成 p3-dxf ⇒ **内容为真、归属纠正**) | g4-libs 回执 · Lead 复核(2026-12-27)· `apps/flap-plane/`(本轮未动,归 g4-libs) |
+| 2 | ★★ **诚实边界(照写,不造假)**:视觉映射/网格真值**未做**;`readiness.json` / `gaps.md` / `material_gaps.md` / `assumptions.json` / `process-cards` / `sheets` **未补 ⇒ 还不是可下单制造包**;生成器未迁(冻结副本);静态类期望无主仓判据 ⇒ **小车仍进不了制造级门禁**(`tools/apps.json` 未加它;清单化机制见 §3bq,达标后一键入列) | 本行 · §3bq 第 5 行 |
+| 3 | ★ **交付目录**:现为**一致 177 · 不一致 0**(上一轮 176 ⇒ **+1 = 小车制造真值那区**)· 软链接 **1637 条**(§3bp(续) 第 5 行的 176 → 177) | Lead 复跑 `sync_export.py` + `--check-only`(2026-12-27) |
+| 4 | ★★★ **L3 相位计时结论(★ 本轮最重要的账)**:十相实测(laser)—— **L3 的三段(槽准备 / 扩展 invoke / 结果 JSON)全部 0.0%**,而消融臂说"整个 L3 接触子系统"占 **47.7%** ⇒ ⇒ **那 47.7% 不是接触路径自己干的**,是「**接触被启用 ⇒ 全局槽位变多 ⇒ 每步的公共路径变贵**」⇒ ⇒ **下一层要测"每步的全局槽位准备",不是接触路径** ⇒ ⇒ **下一轮的目标据此改写**(替换 §3bp(续) 第 11 行"快照块渲染 + 扩展调用框架成本"里的"扩展调用框架成本"项:它已被十相实测**排除**) | Lead 十相实测(2026-12-27,laser)· `perf_probe --phases` |
+| 5 | ★★ **快照大头的定位**:快照整体 **30.3%**(laser),而它的两个子相(记录序列化 / 目录构建排序)都 **≈0** ⇒ ⇒ **成本在「逐条走表」的遍历骨架**,不在格式化 ⇒ **优化方向 = 按目录批量走槽**(消掉每条两次查表)⇒ **条件:落盘字节逐字不变** | 同上(十相实测) |
+| 6 | ★ **过程教训(contact.rs 补丁的 scope 修正)**:同袍提交的相位包裹补丁有**三处 scope 错**(PREPARE 块没带出后面还要用的 `write_qids`/`owners`;`result` 已被消费不该再返回;RESULT 块没含最终 JSON 构建)⇒ **Lead 手工落地时 build 出来才发现** ⇒ ⇒ 教训:**"补丁写好"不等于"能编译" ⇒ 落地者必须自己 build 一遍**;且**块边界要按语义划**(相位名要对应真实的语义段) | Lead 手工落地记录(2026-12-27)· `kernel-rs/src/contact.rs` |
+| 7 | ★★★ **拍板(Lead):总闸编排 `tools/check_all.sh` **不纳入清单化**:**理由:它写"总闸跑哪几台"是**编排意图**,不是"系统里有哪些 app" ⇒ 总闸自己读自己的配置 = **自我指涉**风险 ⇒ **决定:不纳入**;但**点名**其中 app 清单的位置(等小车达标后由 Lead **一次性**改,不逐处提前改):① `tools/check_all.sh:21`(artifacts 目录枚举:benchmark/audit/delivery/order-packages/telehand/lab-thermal/laser-engraver/coffee-switch-actuator)② **:160**(`for a in telehand coffee-switch-actuator lab-thermal laser-engraver` —— 制造包/下单包的派生刷新循环)③ 其余散点为**单台专用门禁的入参**(如 :86/:145 telehand 判据信封、:158 dxf-export --app telehand、:227–234 动态 CAD 派生),那些是"这一项就测这台"的编排,不是"系统里有哪些 app"的清单 ⇒ 不在清单化语义内 | Lead 拍板(2026-12-27)· `tools/check_all.sh` :21/:86/:145/:158/:160/:227–234 |
+
+### §3bs · 2026-12-27:★ 方法论两条(仪表自证 · 零语义优化的界线)+ 十六相定稿(性能收口)
+
+> ★ **先作废一条旧账**:§3br 第 4 行"『L3 三段全 0 ⇒ 47.7% 不是接触干的』"——**作废**(见下 A 节:
+> 六相装表的采集循环写死 `for i in 0..6`,新增子相位从未被采集 ⇒ 那些恒 0 全是假象;原文留痕不改,
+> 以本节十六相定稿为准)。
+
+#### A · ★ 方法论/纪律:仪表自证(本轮最重要的工程产出,正面样本)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **事实**:同事上一轮加的"六相装表"在 `perf_probe` 里的**采集循环写死了 `for i in 0..6`** ⇒ 新增的子相位**从未被采集** ⇒ 输出里那些"恒 0"**全是假象** ⇒ ⇒ **Lead 据此下的推断也作废**(写了「L3 三段全 0 ⇒ 那 47.7% 不是接触干的」——**推理建立在坏仪表上** ⇒ 结论碰巧对了一半,推理是错的)⇒ ⇒ **同事自己把这个 bug 首了出来** ⇒ ⇒ 记成**正面样本**:**做仪表的人和用仪表的人都会被骗 ⇒ 仪表必须自证** | 同事(修仪表者)回执 · Lead 复核(2026-12-27) |
+| 2 | ★★★ **纪律(原样入账,所有仪表的通用要求,不只相位表)**:**「恒 0」必须与「没采到」可区分** ⇒ 新加的相位必须自证"注册了几个就采到几个";少采 ⇒ **直接报错退出** ⇒ 输出里要列出每个相位的**采样次数**,采样数为 0 的相位**显式标「未采集」**而不是显示 0.0% | 同条 |
+
+#### B · ★ 零语义优化的界线(Lead 裁决,供以后引用)
+
+> **同一次求值内部**的查表消除 / 数据复用 ⇒ **可以做**(语义零变化);
+> **跨步缓存结论 / 谓词结果 = 改语义** ⇒ **不许做**。
+> 依据:P1b 明确保留「变量谓词仍每步重算」——那是**作用域冻结的故意设计**。
+> ⇒ **「零语义优化」的界线画在这里:同一次求值内可改 · 跨步结论不可缓存。**
+
+#### C · 十六相定稿(数字以修好仪表后的版本为准;§3.1c 由 p3-dxf 重刷)
+
+| # | 结论 | 出处(实测) |
+|---|---|---|
+| 1 | ★★★ **主线:接触求解(P7 闭式后)两台 0.0% ⇒ 「物理不是瓶颈」至此账算完了**;剩下的三个工作量化的病:① **telehand**:谓词逐候选走表 **27.0%** + 快照记录序列化 **28.5%** + 作用域冻结整体 **34.0%**;② **laser**:快照序列化 **17.0%** + **L3 扩展调用框架 21.8%**(invoke 11.7% + 结果 JSON 6.9% + 槽准备 3.2%)· 全局槽位准备仅 1.1%/0.6%;③ **共同大头 = 快照记录序列化**(两台都第一档) | 同事修好仪表后的十六相实测(2026-12-27)· Lead 复核 |
+| 2 | ★★★ **下一轮三条目标(都先量再削)**:① 快照记录序列化(跨负载)· ② L3 调用框架(laser)· ③ 谓词走表(telehand,**按 B 节的界线**:同一次求值内可改,跨步结论不可缓存) | 本行 |
