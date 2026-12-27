@@ -316,6 +316,11 @@ def main():
     # 预览(SVG 矢量 + PNG 位图;包围盒示意,不是渲染 —— 诚实登记)
     try:
         import matplotlib
+        # ★ SVG 的 clip-path id 由它派生 ⇒ 固定它 ⇒ 同一输入的 SVG 逐字节相同
+        try:
+            matplotlib.rcParams["svg.hashsalt"] = "simspace-exploded"
+        except Exception:
+            pass
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
         from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
@@ -353,7 +358,14 @@ def main():
         ax.set_zlim(min(zs) - 40, max(zs) + 40)
         ax.set_title(f"{app} exploded view (schematic bbox preview; mm)")
         for path in (os.path.join(out_dir, "exploded.png"), os.path.join(out_dir, "exploded.svg")):
-            fig.savefig(path, dpi=150 if path.endswith(".png") else None)
+            if path.endswith(".svg"):
+                # ★ **SVG 必须逐字节可复现**(2026-12-28 实测撞到):matplotlib 默认会写
+                #   ① `<dc:date>`(生成时间戳)② **随机 clip-path id**(`url(#p…)` 每次进程都不同)
+                #   ⇒ ⇒ 同输入重出**字节不同** ⇒ ⇒ 工作树每跑一次闸门就脏一次
+                #   ⇒ ⇒ 修法两条:`metadata={"Date": None}`(不写时间)+ `svg.hashsalt` 固定(⇒ id 稳定)
+                fig.savefig(path, format="svg", metadata={"Date": None})
+            else:
+                fig.savefig(path, dpi=150)
         plt.close(fig)
         preview = True
     except Exception as exc:  # 预览失败不拦产物,显式登记
