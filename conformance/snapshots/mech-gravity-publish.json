@@ -81,7 +81,7 @@
     }
   ],
   "exit_code": 0,
-  "kernel_issued": "47585a40490053071d5c53100a0354190c15154d544b1009165c1a5c0542455b5f081400585a424a5a0845150356571c5d00465b525914581517145d1d4f5318",
+  "kernel_issued": "175d591116525207155b01450851094e0c11124d06154f084c544101514044080d0a49565b0b12125c0c4a42020607145207415b56084f5b404a40011c41084a",
   "probes": {},
   "provenance": {
     "definition_id": "gravity-publish-demo",
@@ -124,7 +124,7 @@
       "witness": {
         "time": 0.1,
         "target": "part",
-        "quantity": "weight_pub",
+        "quantity": "total_weight_N",
         "mode": "member",
         "value": 4.905,
         "threshold": 4.9051,
@@ -147,7 +147,7 @@
           "version": "1.0"
         },
         "window": {
-          "weight_pub@member": {
+          "total_weight_N@member": {
             "mode": "member",
             "entries": [
               {
@@ -186,7 +186,7 @@
       "extension_calls": 2,
       "steps": 1,
       "time": 0.1,
-      "wall_seconds": 0.000634
+      "wall_seconds": 0.000671
     },
     "conclusion_counts": {
       "不成立": 0,

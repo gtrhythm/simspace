@@ -21,17 +21,25 @@
       "part"
      ],
      "attrs": {
-      "mass_kg": {
-       "dim": "kg",
-       "value": 0.5,
+      "mass_g_raw": {
+       "dim": null,
+       "value": 500.0,
        "source": {
         "id": "lib.port-2026-12-27",
         "version": "1.0"
        }
       },
-      "g": {
+      "g_nominal": {
        "dim": "m/s^2",
        "value": 9.81,
+       "source": {
+        "id": "lib.port-2026-12-27",
+        "version": "1.0"
+       }
+      },
+      "total_weight_N_src": {
+       "dim": "N",
+       "value": 4.905,
        "source": {
         "id": "lib.port-2026-12-27",
         "version": "1.0"
@@ -43,7 +51,7 @@
        "dim": "N",
        "value": 0.0
       },
-      "weight_pub": {
+      "total_weight_N": {
        "dim": "N",
        "value": 0.0
       }
@@ -62,11 +70,11 @@
      },
      "reads": [
       {
-       "name": "mass_kg",
+       "name": "mass_g_raw",
        "mode": "member"
       },
       {
-       "name": "g",
+       "name": "g_nominal",
        "mode": "member"
       }
      ],
@@ -88,13 +96,13 @@
      },
      "reads": [
       {
-       "name": "weight_N",
+       "name": "total_weight_N_src",
        "mode": "member"
       }
      ],
      "writes": [
       {
-       "name": "weight_pub",
+       "name": "total_weight_N",
        "mode": "member"
       }
      ]
@@ -109,7 +117,7 @@
      },
      "reads": [
       {
-       "name": "weight_pub",
+       "name": "total_weight_N",
        "mode": "member"
       }
      ],

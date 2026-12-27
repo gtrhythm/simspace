@@ -2264,22 +2264,42 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         // ---- 第三轮 B② · 库外私有扩展提升(2026-12-27;规格 §13.4–§13.9;mech.dyn 未移植见 §13.3)----
         LibraryEntry { id: "mech.gravity", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "重力:weight_N = m[kg]·g(逐件质量 × g_nominal)",
-            scope: "pair", reads: Some(&["mass_kg", "g"]), writes: Some(&["weight_N"]), spec: "§13.4" },
+            scope: "member", reads: Some(&["mass_g_raw", "g_nominal"]), writes: Some(&["weight_N"]), spec: "§13.4" },
         LibraryEntry { id: "mech.publish", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
-            summary: "发布:第 i 读槽 → 第 i 写槽(把注入属性发布成成员变量,判据才能读)",
-            scope: "pair", reads: None, writes: None, spec: "§13.5" },
+            summary: "发布:第 i 读槽 → 第 i 写槽(把注入属性发布成成员变量,判据才能读;槽数无关;读集 = 生产两处声明并集 61)",
+            scope: "member", reads: Some(&["total_weight_N_src", "cg_x_mm_src", "cg_y_mm_src", "cg_z_mm_src", "in_torque_chain_ok_value", "in_torque_chain_ok_limit", "in_motor_margin_ok_value", "in_motor_margin_ok_limit", "in_flap_amplitude_ok_value", "in_flap_amplitude_ok_lo", "in_flap_amplitude_ok_hi", "in_flap_amplitude_ok_limit", "in_prop_clearance_ok_value", "in_prop_clearance_ok_limit", "in_ground_balance_ok_value", "in_sum_normal_N", "in_ground_total_weight_N", "in_balance_tol", "in_wheel_load_ok_value", "in_wheel_load_ok_limit", "in_tip_ok_value", "in_tip_ok_limit", "in_battery_fit_ok_value", "in_battery_fit_ok_limit", "in_battery_supply_ok_value", "in_battery_supply_ok_limit", "in_battery_cg_ok_value", "in_battery_cg_ok_limit", "in_mass_ok_value", "in_mass_ok_limit", "in_gear_mesh_ok_value", "in_gear_ratio_obs_limit", "in_gear_tooth_force_limit_N", "in_no_slip_max_ratio", "in_battery_usable_J", "in_motor_current_limit_A", "in_mesh_knock_rate_max", "in_backlash_limit_m", "in_crank_rate_limit", "in_crown_slip_tol", "in_car_moves_min_m", "in_cut_env_max_m", "in_cut_env_limit_m", "in_nest_sheet_count", "in_nest_sheet_count_max", "in_nest_ratio", "in_nest_ratio_min", "in_sheet_th_m", "in_sheet_th_limit_m", "in_glue_mismatch_count", "in_glue_mismatch_limit", "in_glue_count", "in_joint_fit_worst_excess_m", "in_joint_fit_limit_m", "in_flap_cg_arm_m", "in_crank_r_m", "in_joint_total_weight_N", "in_dowel_worst_play_m", "in_dowel_play_limit_m", "in_bearing_max_gap_m", "in_bearing_gap_limit_m"]), writes: Some(&["total_weight_N", "cg_x_mm", "cg_y_mm", "cg_z_mm", "torque_chain_ok_value", "torque_chain_ok_limit", "motor_margin_ok_value", "motor_margin_ok_limit", "flap_amplitude_ok_value", "flap_amplitude_ok_lo", "flap_amplitude_ok_hi", "flap_amplitude_ok_limit", "prop_clearance_ok_value", "prop_clearance_ok_limit", "ground_balance_ok_value", "sum_normal_N", "ground_total_weight_N", "balance_tol", "wheel_load_ok_value", "wheel_load_ok_limit", "tip_ok_value", "tip_ok_limit", "battery_fit_ok_value", "battery_fit_ok_limit", "battery_supply_ok_value", "battery_supply_ok_limit", "battery_cg_ok_value", "battery_cg_ok_limit", "mass_ok_value", "mass_ok_limit", "gear_mesh_ok_value", "gear_ratio_obs_limit", "gear_tooth_force_limit_N", "no_slip_max_ratio", "battery_usable_J", "motor_current_limit_A", "mesh_knock_rate_max", "backlash_limit_m", "crank_rate_limit", "crown_slip_tol", "car_moves_min_m", "cut_env_max_m", "cut_env_limit_m", "nest_sheet_count", "nest_sheet_count_max", "nest_ratio", "nest_ratio_min", "sheet_th_m", "sheet_th_limit_m", "glue_mismatch_count", "glue_mismatch_limit", "glue_count", "joint_fit_worst_excess_m", "joint_fit_limit_m", "flap_cg_arm_m", "crank_r_m", "joint_total_weight_N", "dowel_worst_play_m", "dowel_play_limit_m", "bearing_max_gap_m", "bearing_gap_limit_m"]), spec: "§13.5" },
         LibraryEntry { id: "contact.hertz", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "Hertz 点/线接触:法向刚度·阻尼·法向力·接触斑·p_max(零常数,输入全为注入属性)",
-            scope: "pair", reads: None, writes: None, spec: "§13.6" },
+            scope: "pair",
+            reads: Some(&["contact_normal_load_N", "contact_mode", "contact_type", "radius_1_m",
+                           "radius_2_m", "contact_length_m", "E_1_Pa", "nu_1", "E_2_Pa", "nu_2",
+                           "contact_effective_mass_kg", "contact_dampratio", "contact_interference_m",
+                           "contact_stress_factor", "mesh_face_flag"]),
+            writes: Some(&["contact_stiffness_N_per_m", "contact_damping_Ns_per_m",
+                            "contact_normal_force_N", "contact_patch_area_m2",
+                            "contact_pressure_Pa", "contact_engaged"]), spec: "§13.6" },
         LibraryEntry { id: "joint.demand", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
-            summary: "塔柱外载需求分配:翼反力/曲柄反力按载荷路径系数分到各面(判定台汇总)",
-            scope: "pair", reads: None, writes: None, spec: "§13.7" },
+            summary: "塔柱外载需求分配:翼反力/曲柄反力按载荷路径系数分到各面(判定台格汇总)",
+            scope: "member",
+            reads: Some(&["flap_T_react_l", "flap_T_react_r", "joint_total_weight_N",
+                           "load_torque_Nm", "theta_crank_l", "flap_cg_arm_m", "crank_r_m",
+                           "face_ax_c_wl", "face_ax_c_wr", "face_ax_c_w", "face_ax_c_cy", "face_ax_c_cz",
+                           "face_lat_c_wl", "face_lat_c_wr", "face_lat_c_w", "face_lat_c_cy", "face_lat_c_cz"]),
+            writes: Some(&["face_ax_load_N", "face_lat_load_N", "face_total_load_N"]), spec: "§13.7" },
         LibraryEntry { id: "joint.face", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
-            summary: "逐面多面接触求解:压紧力/抗拔容量/滑移容量/状态码(槽底/侧面两口径)",
-            scope: "pair", reads: None, writes: None, spec: "§13.8" },
+            summary: "逐面多面接触求解:压紧力/抗拔容量/滑移容量/需求/状态码(槽底/侧面两口径)",
+            scope: "pair",
+            reads: Some(&["gap", "preload_force", "contact_state", "face_ax_load_N", "face_lat_load_N",
+                           "face_share_ax", "face_share_lat", "face_area_m2", "face_mu",
+                           "face_sigma_pull_Pa", "face_sigma_bear_Pa", "face_role_code",
+                           "face_interference_m", "friction_coeff", "face_flag"]),
+            writes: Some(&["face_press_N", "face_capacity_N", "face_slip_capacity_N",
+                            "face_demand_N", "face_slip_demand_N", "face_state"]), spec: "§13.8" },
         LibraryEntry { id: "joint.face_hold", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:逐面未脱开且未滑移(demand ≤ cap 且 slip_dem ≤ slip_cap 且已压紧)",
-            scope: "pair", reads: None, writes: None, spec: "§13.9" },
+            scope: "pair",
+            reads: Some(&["face_demand_N", "face_capacity_N", "face_slip_demand_N",
+                           "face_slip_capacity_N", "contact_state"]), writes: None, spec: "§13.9" },
         // ---- `mech.*` 穿戴态运动链(2026-12-26;ADR-0073)------------------------
         LibraryEntry { id: "mech.joint_command", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
@@ -5389,9 +5409,8 @@ pub unsafe extern "C" fn simspace_fx_aero_check_cg(
 // ===========================================================================
 
 /// `mech.gravity@1.0` —— 重力:`weight_N = m[kg]·g`(原型 mech_ext.c:702;36 行)。
-/// 读集:`[质量(kg), g(m/s²)]`;写集:`[重量(N)]`。手算:0.5 kg × 9.81 ⇒ 4.905 N。
-/// ★ 口径偏差(登记):C 原型读槽是**克**(内部 ×1e-3 换 kg);主仓量纲注册表无单位
-///   "g" ⇒ 槽契约改为 **kg**、去掉 ×1e-3(数值等价:模型供 kg 即可;移植差异=单位口径)。
+/// 读集:`[mass_g_raw(克), g_nominal(m/s²)]`;写集:`[weight_N]`(与生产空间 declaration-c 逐名对齐)。
+/// 数学:`weight = (mass_g_raw × 1e-3)·g_nominal`。手算:500 克 × 9.81 ⇒ 4.905 N。
 #[no_mangle]
 pub unsafe extern "C" fn simspace_fx_mech_gravity(
     ctx: *const SimspaceCallCtx,
@@ -5399,7 +5418,7 @@ pub unsafe extern "C" fn simspace_fx_mech_gravity(
 ) -> i32 {
     let view = ExtView::new(&*ctx);
     for target in 0..view.target_count() {
-        let mass_kg = match view.read_value(0, target) {
+        let mass_g_raw = match view.read_value(0, target) {
             Ok(v) => v,
             Err(code) => return code,
         };
@@ -5407,7 +5426,7 @@ pub unsafe extern "C" fn simspace_fx_mech_gravity(
             Ok(v) => v,
             Err(code) => return code,
         };
-        if !mass_kg.is_finite() || !g.is_finite() || mass_kg < 0.0 || g <= 0.0 {
+        if !mass_g_raw.is_finite() || !g.is_finite() || mass_g_raw < 0.0 || g <= 0.0 {
             mech_error(
                 &mut *outcome,
                 "NON_FINITE_VALUE",
@@ -5417,8 +5436,7 @@ pub unsafe extern "C" fn simspace_fx_mech_gravity(
             );
             return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
         }
-        // ★ 见函数头口径偏差:主仓槽契约 = kg(C 原型为 g ×1e-3;数值等价)
-        let weight = mass_kg * g;
+        let weight = (mass_g_raw * 1e-3) * g;
         if !weight.is_finite() {
             mech_error(
                 &mut *outcome,
