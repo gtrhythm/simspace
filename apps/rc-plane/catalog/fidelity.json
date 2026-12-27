@@ -360,8 +360,8 @@
  },
  "known_uncovered": [
   "闭环飞控(扰动后姿态不发散):框架 T3 拒绝外部求解器 ⇒ 显式判不了(motion-expectations.uncovered 同步)",
-  "hinge_play/servo_horn_play 的**制造公差链**:L4 未建模(割缝/锥度/孔位公差叠加)⇒ 当前用 derived 0.230 常量代答 ⇒ geom-gate GG1 在制品侧核对",
   "配平判据的质量链:bom 质量 = 面积×厚×密度,**密度无出处(反推)** ⇒ 验收卡尺实测回填后才闭环(gaps.md)",
-  "外购 7 行 datasheet 未给 ⇒ 舵机额定/电机规格为 derived 推导口径(真源待补)"
+  "外购 7 行 datasheet 未给 ⇒ 舵机额定/电机规格为 derived 推导口径(真源待补)",
+  "hinge_play_ok / servo_horn_play_ok 两个判据在当前粒度(L1)不可判:L4 制造公差链未建模(割缝/锥度/孔位公差叠加)⇒ 当前用 derived 0.230 常量代答 ⇒ geom-gate GG1 在制品侧核对"
  ]
 }
