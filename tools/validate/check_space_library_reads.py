@@ -8,6 +8,7 @@
 |---|---|---|
 | ① **模型库清单** | `models/catalog.json` | 每个模型的**读集**(`reads`)：模型实现真正触及的量（能力面） |
 | ② **空间声明** | `apps/*/space/*.json` 的 `functions[].reads` | 本次**用法**的读集：`{name, mode}` 逐条声明（含本 app 的**作用域谓词读**） |
+| ②' **用例声明** | `conformance/cases/*.json` 的 `request.definition` | ★ **2026-12-27 起**：160 条 conformance 用例各自带一份 definition ⇒ 它们也是**真实用法** ⇒ 清单的每一项都被用例验证过（以前只算 apps 下的空间） |
 
 ⇒ ⇒ 之前**没有任何机检**把 ① 和 ② 对上 ⇒ ⇒ 清单写错、空间写错、两边漂移都**不会变红**
 ⇒ ⇒ ⇒ 空间一旦声明了一个模型没读过的量（读集过宽）⇒ 内核按 ADR-0061 的读侧对账
@@ -55,6 +56,24 @@ CATALOG = os.path.join(ROOT, "models", "catalog.json")
 SPACE_GLOB = os.path.join(ROOT, "apps", "*", "space", "*.json")
 # ★ 基准实验的空间也算「用法」(2026-12-26 · ADR-0074):否则新模型的使用验证不被门禁覆盖
 EXPERIMENT_GLOB = os.path.join(ROOT, "apps", "benchmark", "experiments", "*", "*.space.json")
+# ★ **conformance 的 160 条用例也算「用法」**(2026-12-27):每条用例自带一份 `request.definition`
+#   ⇒ 它们声明的读集同样要与库清单对上 ⇒ ⇒ 「清单漏声明」「清单漂移」两类红项现在也覆盖用例
+#   ⇒ ⇒ 库清单的每一项都被**真实用法**验证过(以前只有 apps 下的空间算用法)。
+CASE_GLOB = os.path.join(ROOT, "conformance", "cases", "*.json")
+
+# ★ **故意的负向用例**(2026-12-27):conformance 里有几条用例**故意**声明
+#   「读了不该读的量 / 跨作用对象读 / 依赖成环 / 读模式不匹配 / 层冲突」⇒ 它们的读集
+#   **故意**对不上库清单(它们要的就是内核在这些地方报错)⇒ ⇒ L-11 的读集对账**不判它们**。
+#   ⇒ ★ **不许静默**:名单写在这里(每条带「为什么它是负向用例」)⇒ 且每轮报告里**点名**
+#   「跳过了哪几条」⇒ ⇒ 口径可审、名单可被质疑(谁新增负向用例都得往这里加一条理由)。
+NEGATIVE_CASES = {
+    "load-dependency-cycle": "故意造依赖环 ⇒ 装载期必须报错",
+    "load-function-read-mode-mismatch": "故意造读模式不匹配 ⇒ 装载期必须报错",
+    "load-layer-conflict": "故意造层冲突 ⇒ 装载期必须报错",
+    "load-undeclared-read": "故意读未声明的量 ⇒ 装载期必须报错",
+    "runtime-capability-cross-target-read": "故意跨作用对象读 ⇒ 运行期必须拿不到",
+    "runtime-read-not-performed": "故意声明读却不取 ⇒ 读侧对账必须报错",
+}
 
 
 def read_json(path: str) -> Any:
@@ -119,6 +138,33 @@ def collect_spaces() -> List[Tuple[str, Dict[str, Any]]]:
             out.append((path, {"__load_error__": str(exc)}))
             continue
         out.append((path, space))
+    # ★ **conformance 用例**(2026-12-27):每条用例的 `request.definition` 是一份**真实用法**
+    #   ⇒ 它声明的读集也要与库清单对上 ⇒ 标签用 `case:<用例 id>` 区分。
+    #   ⚠ 只有**空间型**用例(带 definition)参与读集对账;没有 definition 的用例跳过
+    #     (它们不是「空间用法」,而是别的形状的用例)—— ★ 跳过要**计数并打印**,不许静默。
+    skipped_cases = 0
+    negative_skipped: List[str] = []
+    for path in sorted(glob.glob(CASE_GLOB)):
+        try:
+            case = read_json(path)
+        except Exception as exc:
+            out.append((path, {"__load_error__": str(exc)}))
+            continue
+        cid = case.get("id") or os.path.basename(path)
+        if cid in NEGATIVE_CASES:
+            # ★ 负向用例:读集**故意**对不上 ⇒ 不参与对账(但要点名)
+            negative_skipped.append(cid)
+            continue
+        defn = (case.get("request") or {}).get("definition")
+        if not isinstance(defn, dict):
+            skipped_cases += 1
+            continue
+        out.append(("case:%s" % cid, defn))
+    if skipped_cases:
+        out.append(("#cases-skipped:%d" % skipped_cases, {"__case_skip__": True}))
+    if negative_skipped:
+        out.append(("#negative-skipped:%s" % ",".join(sorted(negative_skipped)),
+                    {"__negative_skip__": True}))
     return out
 
 
@@ -131,12 +177,24 @@ def compare(catalog: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, An
     used_by: Dict[str, List[str]] = {}  # 模型 id → 用到它的空间/函数(报告用)
 
     for path, space in collect_spaces():
+        if space.get("__case_skip__"):
+            # 跳过计数(非空间型用例)⇒ 记进统计并**打印**,不许静默
+            stats["cases_skipped"] = int(path.split(":")[-1])
+            continue
+        if space.get("__negative_skip__"):
+            # ★ 负向用例名单 ⇒ 记进统计并**打印**(口径可审:谁在名单里、为什么)
+            stats["negative_skipped"] = path.split(":", 1)[1].split(",")
+            continue
         if "__load_error__" in space:
             problems.append({"kind": "space_load_error", "space": path,
                              "detail": space["__load_error__"]})
             continue
         stats["spaces"] += 1
-        app = path.split(os.sep)[-3] if os.sep in path else path
+        # 标签:`case:<用例 id>` 原样;空间路径取 apps/<app> 那一级(旧口径不变)
+        app = path if path.startswith("case:") else (
+            path.split(os.sep)[-3] if os.sep in path else path)
+        if path.startswith("case:"):
+            stats["cases"] = stats.get("cases", 0) + 1
         for fn in (space.get("functions") or []):
             impl = fn.get("impl") or {}
             mid = impl.get("id")
@@ -202,6 +260,15 @@ def render(problems: List[Dict[str, Any]], stats: Dict[str, Any]) -> str:
     lines.append("  空间 %d 个 · 函数 %d 个 · 对账 %d 个 · 谓词读豁免 %d 个"
                  % (stats.get("spaces", 0), stats.get("functions", 0),
                     stats.get("checked", 0), stats.get("predicate_exempt", 0)))
+    if stats.get("cases"):
+        lines.append("  ★ 含 **conformance 用例** %d 条(每条用例的 `request.definition` 也算「用法」)"
+                     % stats["cases"])
+    neg = stats.get("negative_skipped")
+    if neg:
+        lines.append("  ★ 负向用例跳过 %d 条(读集**故意**对不上 ⇒ 不判;名单与理由在工具里登记):%s"
+                     % (len(neg), ", ".join(neg)))
+    if stats.get("cases_skipped"):
+        lines.append("  · 非空间型用例(无 definition)跳过 %d 条" % stats["cases_skipped"])
     lines.append("  · 读集由空间给定(清单记 null,显式登记):%d 个 · 空间没用满模型能力(观察):%d 个"
                  % (stats.get("space_defined", 0), stats.get("partial_use", 0)))
     if not problems:
