@@ -372,12 +372,13 @@ def write_card(p, row, path):
 def main():
     check = "--check" in sys.argv
     package, readiness, assumptions, gaps_md, material_gaps_md = build()
+    # ★ 写者口径(2026-12-27 实测冲突后收口):readiness.json 与 material_gaps.md 的**写者 =
+    #   tools/package/order_readiness.py**(它每次运行会按门禁七项重写这两件,实测 20:58 两次覆写);
+    #   本生成器**不再写它们**(两个写者会互相打架)⇒ readiness 的"45→54/65"数字以门禁工具实测为准。
     outs = {
         "manufacturing/package.json": json.dumps(package, ensure_ascii=False, indent=1) + "\n",
-        "manufacturing/readiness.json": json.dumps(readiness, ensure_ascii=False, indent=1) + "\n",
         "manufacturing/assumptions.json": json.dumps(assumptions, ensure_ascii=False, indent=1) + "\n",
         "manufacturing/gaps.md": gaps_md,
-        "manufacturing/material_gaps.md": material_gaps_md,
     }
     bad = 0
     for rel, text in outs.items():

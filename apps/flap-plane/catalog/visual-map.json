@@ -3,27 +3,29 @@
  "app": "flap-plane",
  "created": "2026-12-27",
  "source_of_truth": "design/parts.json origin(→成员 pose,mm→m)· catalog/part_members.json(件↔成员 1:1)· assets/manifest.json(有真网格的件)",
- "note": "★ 手写真源(数据逐件取自真源;件 id == 成员 id ⇒ offset = origin/1000,与成员 pose 同值 ⇒ 渲染/门禁位置真源唯一)。**只列 19 件有真网格的件**;46 件无网格件不进 visual-map(不造假几何;缺口逐件在 assets/manifest.json gaps)",
+ "note": "★ 手写真源(数据逐件取自真源)。2026-12-27 起扩到 60 件(45 自制真几何 + 15 外购装配代理);5 件外购按四台体例不建模,逐件见 assets/manifest.json not_modeled_by_convention。geometry_class 区分「真几何/装配代理」——不许把代理当厂商真几何。",
  "counts": {
-  "parts": 19,
-  "gap_parts": 46
+  "parts": 60,
+  "gap_parts": 5,
+  "note": "60 = 45 自制真几何 + 15 外购装配代理;5 件外购按体例不建模(not_modeled_by_convention)"
  },
  "parts": [
   {
-   "part_id": "motor_01",
-   "member_id": "motor_01",
+   "part_id": "axle_l_01",
+   "member_id": "axle_l_01",
    "offset": [
-    -0.076,
-    0.0,
-    0.025
+    0.015,
+    -0.029,
+    0.022
    ],
    "anchor": "center",
    "color": [
-    0.35,
-    0.55,
-    0.75
+    0.75,
+    0.75,
+    0.78
    ],
-   "role": "payload"
+   "role": "shaft",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
   },
   {
    "part_id": "batt_01",
@@ -39,7 +41,8 @@
     0.55,
     0.75
    ],
-   "role": "payload"
+   "role": "payload",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
   },
   {
    "part_id": "batt_02",
@@ -55,231 +58,76 @@
     0.55,
     0.75
    ],
-   "role": "payload"
+   "role": "payload",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
   },
   {
-   "part_id": "fuse_01",
-   "member_id": "fuse_01",
+   "part_id": "bay_01",
+   "member_id": "bay_01",
    "offset": [
-    0.002,
-    -0.04,
-    0.066
+    -0.034,
+    -0.05,
+    0.063
    ],
    "anchor": "center",
    "color": [
-    0.35,
     0.55,
-    0.75
+    0.45,
+    0.35
    ],
-   "role": "payload"
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
   },
   {
-   "part_id": "shaft_prop_01",
-   "member_id": "shaft_prop_01",
+   "part_id": "bay_strap_01",
+   "member_id": "bay_strap_01",
    "offset": [
-    -0.04,
-    0.0,
-    0.025
+    -0.034,
+    -0.05,
+    0.0775
    ],
    "anchor": "center",
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.55,
+    0.45,
+    0.35
    ],
-   "role": "shaft"
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
   },
   {
-   "part_id": "shaft_b_01",
-   "member_id": "shaft_b_01",
-   "offset": [
-    -0.044,
-    0.0,
-    0.049
-   ],
-   "anchor": "center",
-   "color": [
-    0.75,
-    0.75,
-    0.78
-   ],
-   "role": "shaft"
-  },
-  {
-   "part_id": "shaft_c_01",
-   "member_id": "shaft_c_01",
+   "part_id": "bearing_lug_c_a_01",
+   "member_id": "bearing_lug_c_a_01",
    "offset": [
     -0.016,
-    0.0237432,
-    0.0525
+    0.021,
+    0.0496
    ],
    "anchor": "center",
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.55,
+    0.45,
+    0.35
    ],
-   "role": "shaft"
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
   },
   {
-   "part_id": "shaft_e_01",
-   "member_id": "shaft_e_01",
+   "part_id": "bearing_lug_c_b_01",
+   "member_id": "bearing_lug_c_b_01",
    "offset": [
-    -0.003,
-    0.0,
-    0.056
+    0.012,
+    0.021,
+    0.0496
    ],
    "anchor": "center",
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.55,
+    0.45,
+    0.35
    ],
-   "role": "shaft"
-  },
-  {
-   "part_id": "axle_l_01",
-   "member_id": "axle_l_01",
-   "offset": [
-    0.015,
-    -0.029,
-    0.022
-   ],
-   "anchor": "center",
-   "color": [
-    0.75,
-    0.75,
-    0.78
-   ],
-   "role": "shaft"
-  },
-  {
-   "part_id": "wing_l_01",
-   "member_id": "wing_l_01",
-   "offset": [
-    0.031,
-    0.04,
-    0.0765
-   ],
-   "anchor": "center",
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "role": "wing"
-  },
-  {
-   "part_id": "wing_l_boom_01",
-   "member_id": "wing_l_boom_01",
-   "offset": [
-    0.031,
-    0.04,
-    0.0765
-   ],
-   "anchor": "center",
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "role": "wing"
-  },
-  {
-   "part_id": "wing_r_01",
-   "member_id": "wing_r_01",
-   "offset": [
-    0.031,
-    -0.04,
-    0.0765
-   ],
-   "anchor": "center",
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "role": "wing"
-  },
-  {
-   "part_id": "wing_r_boom_01",
-   "member_id": "wing_r_boom_01",
-   "offset": [
-    0.031,
-    -0.04,
-    0.0765
-   ],
-   "anchor": "center",
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "role": "wing"
-  },
-  {
-   "part_id": "dowel_l_01",
-   "member_id": "dowel_l_01",
-   "offset": [
-    0.0295,
-    0.04,
-    0.078
-   ],
-   "anchor": "center",
-   "color": [
-    0.7,
-    0.7,
-    0.72
-   ],
-   "role": "pin"
-  },
-  {
-   "part_id": "dowel_r_01",
-   "member_id": "dowel_r_01",
-   "offset": [
-    0.0295,
-    -0.04,
-    0.078
-   ],
-   "anchor": "center",
-   "color": [
-    0.7,
-    0.7,
-    0.72
-   ],
-   "role": "pin"
-  },
-  {
-   "part_id": "dowel_batt_01",
-   "member_id": "dowel_batt_01",
-   "offset": [
-    -0.03,
-    0.0045,
-    0.063
-   ],
-   "anchor": "center",
-   "color": [
-    0.7,
-    0.7,
-    0.72
-   ],
-   "role": "pin"
-  },
-  {
-   "part_id": "dowel_batt_02",
-   "member_id": "dowel_batt_02",
-   "offset": [
-    -0.017,
-    0.0045,
-    0.063
-   ],
-   "anchor": "center",
-   "color": [
-    0.7,
-    0.7,
-    0.72
-   ],
-   "role": "pin"
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
   },
   {
    "part_id": "bevel_e_01",
@@ -295,7 +143,25 @@
     0.45,
     0.48
    ],
-   "role": "gear"
+   "role": "gear",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "bevel_mount_01",
+   "member_id": "bevel_mount_01",
+   "offset": [
+    0.026,
+    -0.021,
+    0.016
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
   },
   {
    "part_id": "bevel_w_01",
@@ -311,7 +177,858 @@
     0.45,
     0.48
    ],
-   "role": "gear"
+   "role": "gear",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "crank_l_01",
+   "member_id": "crank_l_01",
+   "offset": [
+    0.045,
+    -0.009,
+    0.047
+   ],
+   "anchor": "center",
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "role": "linkage",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "crank_r_01",
+   "member_id": "crank_r_01",
+   "offset": [
+    0.054,
+    -0.009,
+    0.047
+   ],
+   "anchor": "center",
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "role": "linkage",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "deck_01",
+   "member_id": "deck_01",
+   "offset": [
+    -0.045,
+    -0.05,
+    0.06
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "dowel_batt_01",
+   "member_id": "dowel_batt_01",
+   "offset": [
+    -0.03,
+    0.0045,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "dowel_batt_02",
+   "member_id": "dowel_batt_02",
+   "offset": [
+    -0.017,
+    0.0045,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "dowel_l_01",
+   "member_id": "dowel_l_01",
+   "offset": [
+    0.0295,
+    0.04,
+    0.078
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "dowel_r_01",
+   "member_id": "dowel_r_01",
+   "offset": [
+    0.0295,
+    -0.04,
+    0.078
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "fuse_01",
+   "member_id": "fuse_01",
+   "offset": [
+    0.002,
+    -0.04,
+    0.066
+   ],
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "role": "payload",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "gt_bevel_drive_e_01",
+   "member_id": "gt_bevel_drive_e_01",
+   "offset": [
+    0.033,
+    0.0,
+    0.056
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_bevel_drive_i_01",
+   "member_id": "gt_bevel_drive_i_01",
+   "offset": [
+    0.033,
+    0.0,
+    0.022
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_d_01",
+   "member_id": "gt_d_01",
+   "offset": [
+    0.02,
+    0.0237432,
+    0.0525
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_e_01",
+   "member_id": "gt_e_01",
+   "offset": [
+    0.02,
+    0.0,
+    0.056
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_in_01",
+   "member_id": "gt_in_01",
+   "offset": [
+    -0.04,
+    0.0,
+    0.025
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_mid_01",
+   "member_id": "gt_mid_01",
+   "offset": [
+    -0.04,
+    0.0,
+    0.049
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_mid_pin_01",
+   "member_id": "gt_mid_pin_01",
+   "offset": [
+    -0.01,
+    0.0,
+    0.049
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "gt_out_01",
+   "member_id": "gt_out_01",
+   "offset": [
+    -0.01,
+    0.0237432,
+    0.0525
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "mid_wall_01",
+   "member_id": "mid_wall_01",
+   "offset": [
+    -0.003,
+    -0.021,
+    0.03
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "motor_01",
+   "member_id": "motor_01",
+   "offset": [
+    -0.076,
+    0.0,
+    0.025
+   ],
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "role": "payload",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "motor_mount",
+   "member_id": "motor_mount",
+   "offset": [
+    -0.043,
+    -0.021,
+    0.008
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "nose_beam_01",
+   "member_id": "nose_beam_01",
+   "offset": [
+    0.042,
+    -0.021,
+    0.018
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "prop_01",
+   "member_id": "prop_01",
+   "offset": [
+    -0.0335,
+    0.0,
+    0.025
+   ],
+   "anchor": "center",
+   "color": [
+    0.4,
+    0.42,
+    0.45
+   ],
+   "role": "prop",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_l_a_01",
+   "member_id": "pylon_l_a_01",
+   "offset": [
+    0.027,
+    0.0385,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_l_a_lug_01",
+   "member_id": "pylon_l_a_lug_01",
+   "offset": [
+    0.0295,
+    0.037,
+    0.074
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_l_b_01",
+   "member_id": "pylon_l_b_01",
+   "offset": [
+    0.036,
+    0.0385,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_l_b_lug_01",
+   "member_id": "pylon_l_b_lug_01",
+   "offset": [
+    0.0385,
+    0.037,
+    0.074
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_r_a_01",
+   "member_id": "pylon_r_a_01",
+   "offset": [
+    0.027,
+    -0.0415,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_r_a_lug_01",
+   "member_id": "pylon_r_a_lug_01",
+   "offset": [
+    0.0295,
+    -0.043,
+    0.074
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_r_b_01",
+   "member_id": "pylon_r_b_01",
+   "offset": [
+    0.036,
+    -0.0415,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "pylon_r_b_lug_01",
+   "member_id": "pylon_r_b_lug_01",
+   "offset": [
+    0.0385,
+    -0.043,
+    0.074
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "rail_l_01",
+   "member_id": "rail_l_01",
+   "offset": [
+    -0.045,
+    0.021,
+    0.06
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "rail_r_01",
+   "member_id": "rail_r_01",
+   "offset": [
+    -0.045,
+    -0.024,
+    0.06
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "rod_l_01",
+   "member_id": "rod_l_01",
+   "offset": [
+    0.0495,
+    0.002,
+    0.0535
+   ],
+   "anchor": "center",
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "role": "linkage",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "rod_r_01",
+   "member_id": "rod_r_01",
+   "offset": [
+    0.0495,
+    -0.014,
+    0.0535
+   ],
+   "anchor": "center",
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "role": "linkage",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "shaft_b_01",
+   "member_id": "shaft_b_01",
+   "offset": [
+    -0.044,
+    0.0,
+    0.049
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "shaft_c_01",
+   "member_id": "shaft_c_01",
+   "offset": [
+    -0.016,
+    0.0237432,
+    0.0525
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "shaft_e_01",
+   "member_id": "shaft_e_01",
+   "offset": [
+    -0.003,
+    0.0,
+    0.056
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "shaft_prop_01",
+   "member_id": "shaft_prop_01",
+   "offset": [
+    -0.04,
+    0.0,
+    0.025
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft",
+   "geometry_class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "part_id": "tail_beam_01",
+   "member_id": "tail_beam_01",
+   "offset": [
+    -0.0445,
+    -0.021,
+    0.042
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wheel_l_01",
+   "member_id": "wheel_l_01",
+   "offset": [
+    0.015,
+    0.0245,
+    0.022
+   ],
+   "anchor": "center",
+   "color": [
+    0.3,
+    0.3,
+    0.32
+   ],
+   "role": "wheel",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wheel_r_01",
+   "member_id": "wheel_r_01",
+   "offset": [
+    0.015,
+    -0.0275,
+    0.022
+   ],
+   "anchor": "center",
+   "color": [
+    0.3,
+    0.3,
+    0.32
+   ],
+   "role": "wheel",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_l_01",
+   "member_id": "wing_l_01",
+   "offset": [
+    0.031,
+    0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_l_boom_01",
+   "member_id": "wing_l_boom_01",
+   "offset": [
+    0.031,
+    0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_l_boom_lug_01",
+   "member_id": "wing_l_boom_lug_01",
+   "offset": [
+    0.0464,
+    0.007,
+    0.073
+   ],
+   "anchor": "center",
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_l_lug_b_01",
+   "member_id": "wing_l_lug_b_01",
+   "offset": [
+    0.0325,
+    0.037,
+    0.0756
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_l_lug_s_01",
+   "member_id": "wing_l_lug_s_01",
+   "offset": [
+    0.0355,
+    0.037,
+    0.0756
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_r_01",
+   "member_id": "wing_r_01",
+   "offset": [
+    0.031,
+    -0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_r_boom_01",
+   "member_id": "wing_r_boom_01",
+   "offset": [
+    0.031,
+    -0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_r_boom_lug_01",
+   "member_id": "wing_r_boom_lug_01",
+   "offset": [
+    0.0464,
+    -0.007,
+    0.073
+   ],
+   "anchor": "center",
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_r_lug_b_01",
+   "member_id": "wing_r_lug_b_01",
+   "offset": [
+    0.0325,
+    -0.044,
+    0.0756
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
+  },
+  {
+   "part_id": "wing_r_lug_s_01",
+   "member_id": "wing_r_lug_s_01",
+   "offset": [
+    0.0355,
+    -0.044,
+    0.0756
+   ],
+   "anchor": "center",
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "role": "structure",
+   "geometry_class": "selfmade-true-geometry"
   }
  ]
 }

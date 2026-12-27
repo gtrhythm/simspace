@@ -1400,9 +1400,17 @@
   }
  },
  "step": {
-  "file": "artifacts/step/flap-plane-assembly.step",
-  "solids": 65,
-  "scope": "全部零件(ply + steel)"
+  "file": "artifacts/flap-plane/step/flap-plane-assembly.step",
+  "solids": 60,
+  "sha256": "c4e03313678085228bd9cb87d9ffc1328e062ac32a2920811d07b1bf2d9a03ec",
+  "note": "★ 2026-12-27 修正登记:原条目 file=artifacts/step/flap-plane-assembly.step(solids=65)是源树相对路径,本仓不存在 ⇒ 登记指向不存在的文件(真缺口)。现指向主仓可复现生成的装配 STEP(tools/build_step_flap.py:60 实体 = 45 自制真几何 + 15 外购装配代理;5 件外购按体例不建模,口径见 assets/manifest.json not_modeled_by_convention)。大文件不入 git(顶层 artifacts/ 忽略),随导出交付",
+  "generator": "apps/flap-plane/tools/build_step_flap.py",
+  "size_mb": 45.9,
+  "source_tree_original": {
+   "file": "artifacts/step/flap-plane-assembly.step",
+   "solids": 65,
+   "status": "源树冻结副本已被本仓再生成版覆盖(交付区同路径)"
+  }
  },
  "meta": {
   "project": "flap-plane",

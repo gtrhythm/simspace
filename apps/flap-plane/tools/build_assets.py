@@ -344,29 +344,24 @@ MANU_PATH = os.path.join(APP, "manufacturing")
 
 
 def main():
+    """★ 已退役为『外购件装配代理网格』生成器:只产 assets/meshes 里 15 件外购代理,
+    **不写 assets/manifest.json**(清单真源 = build_meshes_true.py::write_manifest)。"""
     check = "--check" in sys.argv
-    manifest = build()
-    path = os.path.join(ASSETS, "manifest.json")
-    new = json.dumps(manifest, ensure_ascii=False, indent=1) + "\n"
-    if check:
-        old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
-        if old != new:
-            print("[FAIL] manifest 与现算不一致(真源变了 ⇒ 重跑生成器)")
-            return 1
-        # 逐资产哈希核对
-        bad = 0
-        for a in manifest["assets"]:
-            p = os.path.join(APP, a["path"])
-            if not os.path.exists(p) or sha256_file(p) != a["sha256"]:
-                bad += 1
-                print("[FAIL]", a["path"])
-        print("== build_assets --check: %d 资产, %d 漂移, %d 缺口件(显式登记)" %
-              (len(manifest["assets"]), bad, len(manifest["gaps"])))
-        return 1 if (bad or old != new) else 0
-    os.makedirs(ASSETS, exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        fh.write(new)
-    print("written manifest: %d 资产 · %d 缺口件" % (len(manifest["assets"]), len(manifest["gaps"])))
+    doc = load_parts()
+    bought = [p for p in doc["parts"] if p.get("material") != "ply"]
+    bom = {r["零件 id"]: r for r in read_bom()}
+    meshes_dir = os.path.join(APP, "assets", "meshes")
+    os.makedirs(meshes_dir, exist_ok=True)
+    n = 0
+    for p in bought:
+        mesh, reason = part_mesh(p, None)
+        if mesh is None:
+            continue  # 5 件 rect 代理按体例不建模
+        out = os.path.join(meshes_dir, "%s.mesh.json" % p["id"])
+        with open(out, "w", encoding="utf-8") as fh:
+            json.dump(mesh, fh, ensure_ascii=False, indent=1)
+        n += 1
+    print("== build_assets(退役版):外购装配代理网格 %d 件已就位;清单真源 = build_meshes_true.py::write_manifest" % n)
     return 0
 
 

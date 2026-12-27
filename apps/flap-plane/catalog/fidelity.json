@@ -29,7 +29,7 @@
   "struct.connection_failure(整体散架:面级承载有原型但未入库)",
   "aero.check_* 判据族(ADR-0075 显式不做)",
   "EXP-G*/S*/J* 静态几何/降维类期望(主仓无对应判据 ⇒ 只登记,见 docs/运动模式期望表.md)",
-  " wheels_mesh(46/65 件无网格:assets/manifest.json gaps)"
+  "mesh 缺口 = 0(真几何链路后;外购代理 15 件显式标注,5 件按体例不建模)"
  ],
  "members": {},
  "relations": {},
@@ -184,8 +184,8 @@
   },
   {
    "code": "VISUAL-MAP",
-   "level": "部分收口(2026-12-27)",
-   "detail": "19/65 件有精确网格 + visual-map/objects 清单(生成器+哈希守卫);46 件无网格(圆孔布尔 28 · 渐开线齿形 8 · 体积对账超 1% 10)⇒ **不造假几何**,逐件原因在 assets/manifest.json gaps;造资产(含渐开线求值)归下一轮"
+   "level": "已收口(2026-12-27 · 真几何链路)",
+   "detail": "60/65 件有网格:45 件自制 = OCCT 真几何(解释器+OCP 实体+布尔,体积对账 ≤1% 逐件 PASS,见 assets/mesh-reconciliation.json);15 件外购 = **装配代理几何**(显式标注);5 件外购 rect 代理按四台体例不建模(not_modeled_by_convention)。生成器 = tools/build_meshes_true.py + build_objects_flap.py(--check 哈希守卫)"
   },
   {
    "code": "GENERATOR",
@@ -204,8 +204,8 @@
   },
   {
    "code": "DYNAMIC-CAD",
-   "level": "未交付",
-   "detail": "动态 CAD 交付包未产出:46/65 件无网格(圆孔布尔 28 · 渐开线齿形 8 · 体积口径 10,见 assets/manifest.json gaps)⇒ 装配几何不完整 ⇒ **不出半成品**(门禁只查文件在不在 ⇒ 半成品会静默通过)⇒ 本轮登记为缺口,网格真值补齐后再产出(ADR-0076 显式豁免)"
+   "level": "未交付(缺口已收窄)",
+   "detail": "网格真值已齐(60/65 = 45 自制真几何 + 15 外购代理;5 件按体例不建模)且装配 STEP 已试产(manufacturing/step/flap-plane-assembly.step,60 实体,45.9 MB);**剩余** = 按统一交付包体例(motion.expected + run/out/dynamic-cad 工具链)产出 ⇒ 在该工具链跑出前保持未交付(ADR-0076 口径:门禁打印未交付,不判红也不算 ✓)"
   },
   {
    "code": "ASSEMBLY-PACKAGE",

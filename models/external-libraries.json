@@ -60,15 +60,15 @@
     },
     "joint.demand": {
      "source": "joint_ext.c:382",
-     "promoted": "已移植入主库 2026-12-27(fixtures.rs simspace_fx_joint_demand)· 用例待补(阻塞:loader 多 pair 同名属性接线,§13.9)· ★ 读集声明待修(17 槽;L-11 对账未过)· 规格 §13.7"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_demand · ★ 用例待补(阻塞:loader 多 pair 同名属性的 per-pair 实例接线,conformance/fixtures.md §13.9)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.7"
     },
     "joint.face": {
      "source": "joint_ext.c:383",
-     "promoted": "已移植入主库 2026-12-27(fixtures.rs simspace_fx_joint_face)· 用例待补(阻塞同 joint.demand,§13.9)· ★ 读集声明待修(15 槽;L-11 对账未过)· 规格 §13.8"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_face · ★ 用例待补(阻塞同 joint.demand)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.8"
     },
     "joint.face_hold": {
      "source": "joint_ext.c:384",
-     "promoted": "已移植入主库 2026-12-27(fixtures.rs simspace_fx_joint_face_hold)· 用例待补(阻塞同 joint.demand,§13.9)· ★ 读集声明待修(5 槽;L-11 对账未过)· 规格 §13.9"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_joint_face_hold · ★ 用例待补(阻塞同 joint.demand)· 读集已按生产声明逐名对齐(L-11 对账通过)· 规格 §13.9"
     },
     "mech.check_balance": {
      "source": "mech_ext.c:913",
@@ -88,15 +88,15 @@
     },
     "mech.dyn": {
      "source": "mech_ext.c:907",
-     "promoted": "未移植(2026-12-27 登记:468 行整车主循环;验收口径已拍板 = **场景级跨实现对拍**(同请求:主库实现 vs 原型 ext(--registry)⇒ 比 records 逐字段 + 逐观测量),不做手算逐位)· 规格 §13.3"
+     "promoted": "未移植(2026-12-27 登记:468 行整车主循环;★ 验收口径已拍板 = **场景级跨实现对拍**(同请求:主库实现 vs 原型 ext(--registry)⇒ 比 events/execution_order/records 逐项),不做手算逐位)· 规格 §13.3"
     },
     "mech.gravity": {
      "source": "mech_ext.c:908",
-     "promoted": "已移植入主库 2026-12-27(fixtures.rs simspace_fx_mech_gravity)· 用例 mech-gravity-publish(0.5 kg → 4.905 N 算术逐位)· ★ 读集声明待修:应为 mass_g_raw/g_nominal(空间声明口径;L-11 对账未过)· 规格 §13.4"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_mech_gravity · 用例 mech-gravity-publish(500 克 → 4.905 N 逐位;★ 用例已改用生产槽名)· 场景级跨实现对拍(主库实现 vs C 原型 .so)events/execution_order 逐位一致 · 规格 §13.4"
     },
     "mech.publish": {
      "source": "mech_ext.c:909",
-     "promoted": "已移植入主库 2026-12-27(fixtures.rs simspace_fx_mech_publish)· 用例 mech-gravity-publish(发布通道闭合)· ★ 读集声明待修(空间两处声明的并集 61 槽;L-11 对账未过)· 规格 §13.5"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_mech_publish · 用例 mech-gravity-publish(发布通道闭合)· 场景级跨实现对拍逐位一致 · 规格 §13.5"
     }
    }
   },
@@ -194,7 +194,7 @@
     },
     "contact.hertz": {
      "source": "contact_ext.c:2740",
-     "promoted": "已移植入主库 2026-12-27(fixtures.rs simspace_fx_contact_hertz)· 用例 contact-hertz-point(F=15384.615384615383 N 与手算逐位;k=2.3076923e8)· ★ 读集声明待修(15 槽;L-11 对账未过)· 规格 §13.6"
+     "promoted": "已入主库 2026-12-27 · fixtures.rs simspace_fx_contact_hertz · 用例 contact-hertz-point(F=15384.615384615383 N 与手算逐位;k=2.3076923e8;★ 已改生产槽名)· 场景级跨实现对拍逐位一致 · 规格 §13.6"
     },
     "contact.plastic": {
      "source": "contact_ext.c:2752",

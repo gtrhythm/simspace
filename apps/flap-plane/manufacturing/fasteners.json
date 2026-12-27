@@ -1,0 +1,27 @@
+{
+ "schema": "flap-plane-fasteners/1.0",
+ "app": "flap-plane",
+ "generated": "2026-12-27",
+ "generator": "apps/flap-plane/tools/build_assembly_docs.py(--check 守卫)",
+ "threaded_fasteners": [],
+ "threaded_count": 0,
+ "alternative_positioning": {
+  "pin_joints": 26,
+  "pin_spec": "⌀3 定位销(ISO 2338 / DIN 6325 m6;压条销 ×2、铰销 ×2、曲柄销 ×2、连杆销 ×4、其余为轴承/齿轮定位)",
+  "tongue_mortise": "榫卯 53 + 卯槽 15(木作主体连接)",
+  "glue_whitelist": 2,
+  "glue_note": "白名单胶 2/2:电机座 + 电池仓(joints.json kind=glue);其余全系统零胶"
+ },
+ "evidence": {
+  "kinds_in_joints_json": {
+   "glue": 2,
+   "pin": 26,
+   "mortise": 15,
+   "tongue_slot": 53
+  },
+  "screw_history": "M2.5 螺钉孔 ×2 曾登记于电池仓,已在 P-G11a 删除(螺钉在电池槽空腔无立足材料 ⇒ 改由 2×⌀3 压条销承担;出处 design/parts.json bay_01 备注原文)",
+  "conclusion": "全系统 **0 件螺纹紧固件**(零胶白名单 2 处除外的一切固定 = 榫卯 + ⌀3 销)⇒ 无扭矩表需求"
+ },
+ "torque_plan": null,
+ "torque_plan_note": "无螺纹紧固件 ⇒ 无扭矩计划(order_readiness/torque_plan.py 若要求,按 0 件登记)"
+}

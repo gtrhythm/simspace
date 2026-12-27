@@ -200,7 +200,7 @@ python3 tools/validate/check_motion_expectations.py \
 
 **C · 视觉资产**(生成器 `tools/build_assets.py --check` 内容哈希守卫;体例照 telehand simspace-asset-manifest/1.0 + simspace-mesh/1.0):
 - **19/65 件精确网格**(矩形/圆环/无孔多边形的外轮廓精确挤出,mm→m 件局部;**体积对账**:网格面积 vs bom 净面积 ≤1%);
-- **46/65 件显式缺口不出文件**(★ 不造假几何):圆孔需布尔/带孔三角化(28)· 渐开线齿形(8)· 体积对账超 1%(10:车轮/吊耳/销,口径待核)——逐件原因在 assets/manifest.json `gaps`;
+- **网格真值已收口(2026-12-27 · 真几何链路)**:45/45 自制件全有 OCCT 真几何网格;15 件外购 = **装配代理几何**(显式标注);5 件外购按四台体例不建模(not_modeled_by_convention)。旧口径"46/65 无网格"为高估(已废;
 - 内容守卫:manifest 记 design/*.json 逐件 SHA + 逐资产 sha256;真源变 ⇒ 重跑生成器(AS_OF=2026-12-27)。
 
 
@@ -210,3 +210,22 @@ python3 tools/validate/check_motion_expectations.py \
 34/36 薄覆盖都指向 definition-c ⇒ 它就是空间真源)。这是为了让既有门禁的 `apps/<app>/space/*.json`
 口径成立(Lead 拍板);definition-c/d/e 保持现状不动。check_objects/fidelity_guard/multi_model 等门禁
 读的就是这一个文件(六层重算/粒度声明/函数 11 个均按它)。
+
+
+## 12 · 网格真值与装配 STEP(2026-12-27 · Round 1:"最关键路径"收口)
+
+- **几何解释器进仓**:`tools/geom/parts_geom.py` + `gear_math.py`(自源树 lib/ 逐行移植,零逻辑改写,
+  上游 sha256 见 `tools/geom/UPSTREAM.sha256`;真源 design/*.json 与源树逐字节相同已核)。
+- **真几何网格链路**:`tools/build_meshes_true.py`(解释器 → OCP 实体:轮廓面拉伸+通孔减+盲槽挖 →
+  BRepMesh 三角化 ⇒ simspace-mesh/1.0)。**45/45 自制件全有真几何网格,体积对账逐件 PASS(≤1%,
+  最大 Δ=0.5%,中位 0.008%)**;对账表 = `assets/mesh-reconciliation.json`(含 B-rep 体积/网格体积/
+  DXF 统计/sha256)。修掉两个真 bug:① xz 平面 sign[1]=−1 的件孔位翻转(rail_l_01 曾 Δ=15.6% ⇒ 修后
+  PASS);② 网格有符号体积为负 ⇒ 生成器自动翻转绕向(A9)。
+- **清单口径改真**:assets/manifest.json = **60/65 有网格**(45 自制真几何 + 15 外购**装配代理几何**
+  显式标注 + 5 件外购按四台体例不建模 = not_modeled_by_convention);gaps=0;逐件对账 = 
+  assets/mesh-reconciliation.json。旧口径"46/65 无网格"为高估(外购代理被误记缺口)。
+- **catalog 扩张**:visual-map/objects 19 → **60**(geometry_class 区分真几何/装配代理);
+  check_objects:对象 60 · 红项 0。fidelity VISUAL-MAP → 已收口;gaps.md G6 → 已收口(真口径)。
+- **装配 STEP 试产**:`tools/build_step_flap.py` ⇒ `manufacturing/step/flap-plane-assembly.step`
+  (**60 实体 = 45 自制真几何 + 15 外购代理;5 件按体例不建模;45.9 MB** vs 源树 46.6 MB 同量级)
+  —— 入不入 git 由 Lead 按体量拍板(未提交)。

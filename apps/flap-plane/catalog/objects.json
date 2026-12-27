@@ -4,20 +4,20 @@
  "generated": "2026-12-27",
  "note": "对象清单(生成式):只含 visual-map 列出的 19 件(有真网格);46 件无网格件**不进清单**(不造假几何;缺口 = assets/manifest.json gaps + README §10)",
  "counts": {
-  "objects": 19,
-  "gap_parts": 46
+  "objects": 60,
+  "gap_parts": 5
  },
  "objects": [
   {
-   "object_id": "motor_01",
-   "part_id": "motor_01",
-   "member_id": "motor_01",
-   "geometry": "assets/meshes/motor_01.mesh.json",
-   "geometry_sha256": "sha256:cbfe27c8d4e3eb2e5bbf11fa71c135c24c5e92e18ef635ee62acaa4bce295bee",
+   "object_id": "axle_l_01",
+   "part_id": "axle_l_01",
+   "member_id": "axle_l_01",
+   "geometry": "assets/meshes/axle_l_01.mesh.json",
+   "geometry_sha256": "sha256:0d1f98dc578762fdf064b4c268f74d8f6a54845384983e176743413837ac351a",
    "size_m": [
+    0.003,
     0.0,
-    0.025,
-    0.025
+    0.003
    ],
    "local_center_m": [
     0.0,
@@ -25,18 +25,18 @@
     0.0
    ],
    "world_position_m": [
-    -0.134,
-    0.0,
-    0.05
+    0.03,
+    -0.029,
+    0.044
    ],
    "mesh_stats": {
     "vertices": 194,
     "triangles": 386
    },
    "color": [
-    0.35,
-    0.55,
-    0.75
+    0.75,
+    0.75,
+    0.78
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -50,7 +50,7 @@
    "part_id": "batt_01",
    "member_id": "batt_01",
    "geometry": "assets/meshes/batt_01.mesh.json",
-   "geometry_sha256": "sha256:0131d698ff732dcce896715f5c7bea6e7a9d6e2a90b6f751b7775b5599227940",
+   "geometry_sha256": "sha256:b49db5f4a4049e956b59ad0e02f95d7b674fcc588439b63a409a6735f477d99d",
    "size_m": [
     0.0145,
     0.0,
@@ -87,7 +87,7 @@
    "part_id": "batt_02",
    "member_id": "batt_02",
    "geometry": "assets/meshes/batt_02.mesh.json",
-   "geometry_sha256": "sha256:82130de7336812d513d0fb47c34c70c935ec3cf15ec973c069182d5f0394d892",
+   "geometry_sha256": "sha256:7a0bd39ddc70744c77055613fe9e7c099b3b5e622431706958cc2616fa9b9f25",
    "size_m": [
     0.0145,
     0.0,
@@ -120,14 +120,14 @@
    }
   },
   {
-   "object_id": "fuse_01",
-   "part_id": "fuse_01",
-   "member_id": "fuse_01",
-   "geometry": "assets/meshes/fuse_01.mesh.json",
-   "geometry_sha256": "sha256:268d2e9c200a4b58a1736f593b9f854fd4941e3cd552f1d627fa21cbaebd498e",
+   "object_id": "bay_01",
+   "part_id": "bay_01",
+   "member_id": "bay_01",
+   "geometry": "assets/meshes/bay_01.mesh.json",
+   "geometry_sha256": "sha256:5b7bcada891998ce06b4b3d94e844f0eca5248e032012590cab9f6ca3e128c9c",
    "size_m": [
-    0.013,
-    0.008,
+    0.034,
+    0.058,
     0.003
    ],
    "local_center_m": [
@@ -136,18 +136,18 @@
     0.0
    ],
    "world_position_m": [
-    -0.002110972,
-    -0.045658451,
-    0.114593244
+    -0.0476186,
+    -0.0639791,
+    0.1275
    ],
    "mesh_stats": {
-    "vertices": 8,
-    "triangles": 12
+    "vertices": 3628,
+    "triangles": 7264
    },
    "color": [
-    0.35,
     0.55,
-    0.75
+    0.45,
+    0.35
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -157,14 +157,14 @@
    }
   },
   {
-   "object_id": "shaft_prop_01",
-   "part_id": "shaft_prop_01",
-   "member_id": "shaft_prop_01",
-   "geometry": "assets/meshes/shaft_prop_01.mesh.json",
-   "geometry_sha256": "sha256:c7132fe4761ebead72510650e9616ea593bf16986cda1833c14cbc384bd16c5d",
+   "object_id": "bay_strap_01",
+   "part_id": "bay_strap_01",
+   "member_id": "bay_strap_01",
+   "geometry": "assets/meshes/bay_strap_01.mesh.json",
+   "geometry_sha256": "sha256:83884044d98a3a429a0940efa21f54f2f1d891144d2f058ca757530e78daa82b",
    "size_m": [
-    0.0,
-    0.003,
+    0.034,
+    0.058,
     0.003
    ],
    "local_center_m": [
@@ -173,18 +173,18 @@
     0.0
    ],
    "world_position_m": [
-    -0.074,
-    0.0,
-    0.05
+    -0.034,
+    -0.05,
+    0.0775
    ],
    "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
+    "vertices": 3508,
+    "triangles": 7020
    },
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.55,
+    0.45,
+    0.35
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -194,52 +194,15 @@
    }
   },
   {
-   "object_id": "shaft_b_01",
-   "part_id": "shaft_b_01",
-   "member_id": "shaft_b_01",
-   "geometry": "assets/meshes/shaft_b_01.mesh.json",
-   "geometry_sha256": "sha256:4cebec7444b7a081fa7a3659766e935873bdc281cf30a42955fe66582fd33f5b",
+   "object_id": "bearing_lug_c_a_01",
+   "part_id": "bearing_lug_c_a_01",
+   "member_id": "bearing_lug_c_a_01",
+   "geometry": "assets/meshes/bearing_lug_c_a_01.mesh.json",
+   "geometry_sha256": "sha256:c5ad6963d7d6f29e9dcf3a5aa8102d43e128352f06ea7b0bf9cd196a8bc9099c",
    "size_m": [
-    0.0,
     0.003,
-    0.003
-   ],
-   "local_center_m": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "world_position_m": [
-    -0.044,
-    0.0,
-    0.049
-   ],
-   "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
-   },
-   "color": [
-    0.75,
-    0.75,
-    0.78
-   ],
-   "provenance": {
-    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
-    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
-    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
-    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
-   }
-  },
-  {
-   "object_id": "shaft_c_01",
-   "part_id": "shaft_c_01",
-   "member_id": "shaft_c_01",
-   "geometry": "assets/meshes/shaft_c_01.mesh.json",
-   "geometry_sha256": "sha256:218241a04261553061ed20e30c4fb7266bdd4304eb827d64dddba1bf6380b46a",
-   "size_m": [
-    0.0,
-    0.003,
-    0.003
+    0.006,
+    0.0074
    ],
    "local_center_m": [
     0.0,
@@ -248,17 +211,17 @@
    ],
    "world_position_m": [
     -0.016,
-    0.0237432,
-    0.0525
+    0.021,
+    0.0496
    ],
    "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
+    "vertices": 1842,
+    "triangles": 3684
    },
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.55,
+    0.45,
+    0.35
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -268,15 +231,15 @@
    }
   },
   {
-   "object_id": "shaft_e_01",
-   "part_id": "shaft_e_01",
-   "member_id": "shaft_e_01",
-   "geometry": "assets/meshes/shaft_e_01.mesh.json",
-   "geometry_sha256": "sha256:873520d9e9c9088479d210ebc14689784e0c15b937989c29048efe80926d1249",
+   "object_id": "bearing_lug_c_b_01",
+   "part_id": "bearing_lug_c_b_01",
+   "member_id": "bearing_lug_c_b_01",
+   "geometry": "assets/meshes/bearing_lug_c_b_01.mesh.json",
+   "geometry_sha256": "sha256:7519420870753f284538b2137e2b80dbced8921e23f19c5d649abb6e8a3afd7c",
    "size_m": [
-    0.0,
     0.003,
-    0.003
+    0.006,
+    0.0074
    ],
    "local_center_m": [
     0.0,
@@ -284,18 +247,18 @@
     0.0
    ],
    "world_position_m": [
-    -0.003,
-    0.0,
-    0.056
+    0.012,
+    0.021,
+    0.0496
    ],
    "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
+    "vertices": 1842,
+    "triangles": 3684
    },
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.55,
+    0.45,
+    0.35
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -305,15 +268,89 @@
    }
   },
   {
-   "object_id": "axle_l_01",
-   "part_id": "axle_l_01",
-   "member_id": "axle_l_01",
-   "geometry": "assets/meshes/axle_l_01.mesh.json",
-   "geometry_sha256": "sha256:f94211414228dd9fb990d95f1f65b64cb87124e6a50c8234065fcfd84d14b6f6",
+   "object_id": "bevel_e_01",
+   "part_id": "bevel_e_01",
+   "member_id": "bevel_e_01",
+   "geometry": "assets/meshes/bevel_e_01.mesh.json",
+   "geometry_sha256": "sha256:bf67b67bd64435c16bc569fee067f3846cc8a493837778a4d967557da418ac8e",
+   "size_m": [
+    0.0,
+    0.02,
+    0.02
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.04349,
+    0.0,
+    0.044
+   ],
+   "mesh_stats": {
+    "vertices": 384,
+    "triangles": 768
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "bevel_mount_01",
+   "part_id": "bevel_mount_01",
+   "member_id": "bevel_mount_01",
+   "geometry": "assets/meshes/bevel_mount_01.mesh.json",
+   "geometry_sha256": "sha256:41f90a7c9b415f39b78b34f677b99a859e3fdf27ad694da9cf64a05fdaa75b28",
    "size_m": [
     0.003,
+    0.0299,
+    0.012
+   ],
+   "local_center_m": [
     0.0,
-    0.003
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0535,
+    -0.0294609,
+    0.038
+   ],
+   "mesh_stats": {
+    "vertices": 1738,
+    "triangles": 3476
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "bevel_w_01",
+   "part_id": "bevel_w_01",
+   "member_id": "bevel_w_01",
+   "geometry": "assets/meshes/bevel_w_01.mesh.json",
+   "geometry_sha256": "sha256:9d886791a2efc3d8c7edffff994699208add878ad600da29d2f7a947623cc1a2",
+   "size_m": [
+    0.02,
+    0.0,
+    0.02
    ],
    "local_center_m": [
     0.0,
@@ -322,17 +359,17 @@
    ],
    "world_position_m": [
     0.03,
-    -0.029,
+    0.01349,
     0.044
    ],
    "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
+    "vertices": 384,
+    "triangles": 768
    },
    "color": [
-    0.75,
-    0.75,
-    0.78
+    0.45,
+    0.45,
+    0.48
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -342,163 +379,15 @@
    }
   },
   {
-   "object_id": "wing_l_01",
-   "part_id": "wing_l_01",
-   "member_id": "wing_l_01",
-   "geometry": "assets/meshes/wing_l_01.mesh.json",
-   "geometry_sha256": "sha256:b9d3fe28b6fb7f2d9c96f4487c540db9543e056079157d1313b2fdd124ee60b5",
+   "object_id": "crank_l_01",
+   "part_id": "crank_l_01",
+   "member_id": "crank_l_01",
+   "geometry": "assets/meshes/crank_l_01.mesh.json",
+   "geometry_sha256": "sha256:bab96631c260254e02ff31c07bcf09cffcb0184efd4c5d22611c17321f1034ac",
    "size_m": [
-    0.043,
-    0.0461,
-    0.003
-   ],
-   "local_center_m": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "world_position_m": [
-    0.0789,
-    0.0535856,
-    0.1524597
-   ],
-   "mesh_stats": {
-    "vertices": 20,
-    "triangles": 36
-   },
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "provenance": {
-    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
-    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
-    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
-    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
-   }
-  },
-  {
-   "object_id": "wing_l_boom_01",
-   "part_id": "wing_l_boom_01",
-   "member_id": "wing_l_boom_01",
-   "geometry": "assets/meshes/wing_l_boom_01.mesh.json",
-   "geometry_sha256": "sha256:e9becdef5ff6cc6d2a9322186e296b3df0a34f1fa00447592fbcc1c34002e064",
-   "size_m": [
-    0.0265,
-    0.0343,
-    0.003
-   ],
-   "local_center_m": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "world_position_m": [
-    0.031,
-    0.04,
-    0.0765
-   ],
-   "mesh_stats": {
-    "vertices": 28,
-    "triangles": 52
-   },
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "provenance": {
-    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
-    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
-    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
-    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
-   }
-  },
-  {
-   "object_id": "wing_r_01",
-   "part_id": "wing_r_01",
-   "member_id": "wing_r_01",
-   "geometry": "assets/meshes/wing_r_01.mesh.json",
-   "geometry_sha256": "sha256:6938bff75b862051239f3e4122df10c7e70a6f725041289dc15a95833db4294c",
-   "size_m": [
-    0.043,
-    0.0461,
-    0.003
-   ],
-   "local_center_m": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "world_position_m": [
-    0.0789,
-    -0.0535856,
-    0.1524597
-   ],
-   "mesh_stats": {
-    "vertices": 20,
-    "triangles": 36
-   },
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "provenance": {
-    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
-    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
-    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
-    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
-   }
-  },
-  {
-   "object_id": "wing_r_boom_01",
-   "part_id": "wing_r_boom_01",
-   "member_id": "wing_r_boom_01",
-   "geometry": "assets/meshes/wing_r_boom_01.mesh.json",
-   "geometry_sha256": "sha256:a347daa2f113a998032f004ade9b7002cbeb7f8b570555ab9e57897ca5efa94a",
-   "size_m": [
-    0.0265,
-    0.0343,
-    0.003
-   ],
-   "local_center_m": [
-    0.0,
-    0.0,
-    0.0
-   ],
-   "world_position_m": [
-    0.031,
-    -0.04,
-    0.0765
-   ],
-   "mesh_stats": {
-    "vertices": 28,
-    "triangles": 52
-   },
-   "color": [
-    0.65,
-    0.72,
-    0.8
-   ],
-   "provenance": {
-    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
-    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
-    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
-    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
-   }
-  },
-  {
-   "object_id": "dowel_l_01",
-   "part_id": "dowel_l_01",
-   "member_id": "dowel_l_01",
-   "geometry": "assets/meshes/dowel_l_01.mesh.json",
-   "geometry_sha256": "sha256:bc760c55994901301ebf9d923c7552e708d38e2b7aa337534b46ed553e6cbf56",
-   "size_m": [
-    0.0,
     0.003,
-    0.003
+    0.018,
+    0.018
    ],
    "local_center_m": [
     0.0,
@@ -506,18 +395,18 @@
     0.0
    ],
    "world_position_m": [
-    0.0295,
-    0.04,
-    0.078
+    0.0915,
+    -0.0091176,
+    0.103
    ],
    "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
+    "vertices": 3508,
+    "triangles": 7020
    },
    "color": [
-    0.7,
-    0.7,
-    0.72
+    0.6,
+    0.5,
+    0.4
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -527,14 +416,51 @@
    }
   },
   {
-   "object_id": "dowel_r_01",
-   "part_id": "dowel_r_01",
-   "member_id": "dowel_r_01",
-   "geometry": "assets/meshes/dowel_r_01.mesh.json",
-   "geometry_sha256": "sha256:6ee0b826963529d444f787baf3230e049e21a5b3c7f820e7ae2747cd66110a07",
+   "object_id": "crank_r_01",
+   "part_id": "crank_r_01",
+   "member_id": "crank_r_01",
+   "geometry": "assets/meshes/crank_r_01.mesh.json",
+   "geometry_sha256": "sha256:0543fffc178bae24641c2898e1c497aa74d1ae134acc0754eb34a90ee604ee1f",
    "size_m": [
-    0.0,
     0.003,
+    0.018,
+    0.018
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.1095,
+    -0.0088824,
+    0.103
+   ],
+   "mesh_stats": {
+    "vertices": 3508,
+    "triangles": 7020
+   },
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "deck_01",
+   "part_id": "deck_01",
+   "member_id": "deck_01",
+   "geometry": "assets/meshes/deck_01.mesh.json",
+   "geometry_sha256": "sha256:38c14992e01c339da7e986dc4bd4d808abe65b92a8d3c6780021022ef76d0b36",
+   "size_m": [
+    0.09,
+    0.1,
     0.003
    ],
    "local_center_m": [
@@ -543,18 +469,18 @@
     0.0
    ],
    "world_position_m": [
-    0.0295,
-    -0.04,
-    0.078
+    -0.045,
+    -0.05,
+    0.06
    ],
    "mesh_stats": {
-    "vertices": 194,
-    "triangles": 386
+    "vertices": 3612,
+    "triangles": 7244
    },
    "color": [
-    0.7,
-    0.7,
-    0.72
+    0.55,
+    0.45,
+    0.35
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
@@ -568,7 +494,7 @@
    "part_id": "dowel_batt_01",
    "member_id": "dowel_batt_01",
    "geometry": "assets/meshes/dowel_batt_01.mesh.json",
-   "geometry_sha256": "sha256:6603b2a6b9f379daa7770f27994a32847ebb34998ed0866aeade22476f1e7b80",
+   "geometry_sha256": "sha256:ba7865ca62dab18b0fb0de0b28511747e87458c19a508c7dc9eaf6c83aaec1aa",
    "size_m": [
     0.021,
     0.021,
@@ -605,7 +531,7 @@
    "part_id": "dowel_batt_02",
    "member_id": "dowel_batt_02",
    "geometry": "assets/meshes/dowel_batt_02.mesh.json",
-   "geometry_sha256": "sha256:a329257287055494515ea56a6df766ce2719793f92db1aba7e451e676573cb0c",
+   "geometry_sha256": "sha256:5c90ae6702a3c555abb2461fcf1926c7241e13fa55a50fcc6f5fcf66df905192",
    "size_m": [
     0.021,
     0.021,
@@ -638,15 +564,15 @@
    }
   },
   {
-   "object_id": "bevel_e_01",
-   "part_id": "bevel_e_01",
-   "member_id": "bevel_e_01",
-   "geometry": "assets/meshes/bevel_e_01.mesh.json",
-   "geometry_sha256": "sha256:527f1985690fa1bc8d435ac610dfccce159c35618f07b5f9046554b7e1223726",
+   "object_id": "dowel_l_01",
+   "part_id": "dowel_l_01",
+   "member_id": "dowel_l_01",
+   "geometry": "assets/meshes/dowel_l_01.mesh.json",
+   "geometry_sha256": "sha256:a91caa28855c47cbc0b3683e511a81983319834276711e771b8f002ecfbec8e8",
    "size_m": [
     0.0,
-    0.02,
-    0.02
+    0.003,
+    0.003
    ],
    "local_center_m": [
     0.0,
@@ -654,13 +580,124 @@
     0.0
    ],
    "world_position_m": [
-    0.04349,
-    0.0,
-    0.044
+    0.0295,
+    0.04,
+    0.078
    ],
    "mesh_stats": {
-    "vertices": 384,
-    "triangles": 768
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "dowel_r_01",
+   "part_id": "dowel_r_01",
+   "member_id": "dowel_r_01",
+   "geometry": "assets/meshes/dowel_r_01.mesh.json",
+   "geometry_sha256": "sha256:5cc7c0c68c15969e340682893b9015e334cf2afe8db7fd13eb8c7ea9cab02811",
+   "size_m": [
+    0.0,
+    0.003,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0295,
+    -0.04,
+    0.078
+   ],
+   "mesh_stats": {
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "fuse_01",
+   "part_id": "fuse_01",
+   "member_id": "fuse_01",
+   "geometry": "assets/meshes/fuse_01.mesh.json",
+   "geometry_sha256": "sha256:46e6ca17f2a99b21fe6619afa3be5c3691833e4b430e0c4730d94d7055dad5aa",
+   "size_m": [
+    0.013,
+    0.008,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.002110972,
+    -0.045658451,
+    0.114593244
+   ],
+   "mesh_stats": {
+    "vertices": 8,
+    "triangles": 12
+   },
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_bevel_drive_e_01",
+   "part_id": "gt_bevel_drive_e_01",
+   "member_id": "gt_bevel_drive_e_01",
+   "geometry": "assets/meshes/gt_bevel_drive_e_01.mesh.json",
+   "geometry_sha256": "sha256:63cb6d51eba8f99714efe2e6e04c7fdf38724283c81b84105affad0d27df5738",
+   "size_m": [
+    0.003,
+    0.035999136,
+    0.035907716
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0675,
+    0.0,
+    0.112
+   ],
+   "mesh_stats": {
+    "vertices": 4510,
+    "triangles": 9020
    },
    "color": [
     0.45,
@@ -675,15 +712,1088 @@
    }
   },
   {
-   "object_id": "bevel_w_01",
-   "part_id": "bevel_w_01",
-   "member_id": "bevel_w_01",
-   "geometry": "assets/meshes/bevel_w_01.mesh.json",
-   "geometry_sha256": "sha256:36a1d0337300b2d2e69d2dd2ae46d11e17f75f4d89b9ec308c95b4a2aae8b75a",
+   "object_id": "gt_bevel_drive_i_01",
+   "part_id": "gt_bevel_drive_i_01",
+   "member_id": "gt_bevel_drive_i_01",
+   "geometry": "assets/meshes/gt_bevel_drive_i_01.mesh.json",
+   "geometry_sha256": "sha256:d443b57cf7622a9ae6a848573ca5e9e1cb3ade356945ca064a4106a8e796174c",
    "size_m": [
-    0.02,
+    0.003,
+    0.035999136,
+    0.035907716
+   ],
+   "local_center_m": [
     0.0,
-    0.02
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0675,
+    0.0,
+    0.044
+   ],
+   "mesh_stats": {
+    "vertices": 4510,
+    "triangles": 9020
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_d_01",
+   "part_id": "gt_d_01",
+   "member_id": "gt_d_01",
+   "geometry": "assets/meshes/gt_d_01.mesh.json",
+   "geometry_sha256": "sha256:0f9824e438ab2e55cb40b9a89252b8a8d004c137873d8fdf572490fd2e886f16",
+   "size_m": [
+    0.003,
+    0.01399847,
+    0.01399847
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0415,
+    0.0474864,
+    0.105
+   ],
+   "mesh_stats": {
+    "vertices": 2754,
+    "triangles": 5508
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_e_01",
+   "part_id": "gt_e_01",
+   "member_id": "gt_e_01",
+   "geometry": "assets/meshes/gt_e_01.mesh.json",
+   "geometry_sha256": "sha256:3bf142d766ba166e4be1b0952a4ebb343b1728f67eda1fdc2197d81336d95115",
+   "size_m": [
+    0.003,
+    0.037999172,
+    0.037999172
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0415,
+    0.0,
+    0.112
+   ],
+   "mesh_stats": {
+    "vertices": 4674,
+    "triangles": 9348
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_in_01",
+   "part_id": "gt_in_01",
+   "member_id": "gt_in_01",
+   "geometry": "assets/meshes/gt_in_01.mesh.json",
+   "geometry_sha256": "sha256:33145e0413c676f131e25021bbe3070243accc3b55d01f589b50348165a94ef3",
+   "size_m": [
+    0.003,
+    0.01399847,
+    0.01399847
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.0785,
+    0.0,
+    0.05
+   ],
+   "mesh_stats": {
+    "vertices": 2754,
+    "triangles": 5508
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_mid_01",
+   "part_id": "gt_mid_01",
+   "member_id": "gt_mid_01",
+   "geometry": "assets/meshes/gt_mid_01.mesh.json",
+   "geometry_sha256": "sha256:56f506e63fdcd03ae5ba508c3d27534ea183271ec023d150b875c1b8681d16ed",
+   "size_m": [
+    0.003,
+    0.037999172,
+    0.037999172
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.0785,
+    0.0,
+    0.098
+   ],
+   "mesh_stats": {
+    "vertices": 4674,
+    "triangles": 9348
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_mid_pin_01",
+   "part_id": "gt_mid_pin_01",
+   "member_id": "gt_mid_pin_01",
+   "geometry": "assets/meshes/gt_mid_pin_01.mesh.json",
+   "geometry_sha256": "sha256:43d62bb2054c01906fb60814c61b7db18bb2b747f37a28597278791349c5fab4",
+   "size_m": [
+    0.003,
+    0.01399847,
+    0.01399847
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.0185,
+    0.0,
+    0.098
+   ],
+   "mesh_stats": {
+    "vertices": 2754,
+    "triangles": 5508
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "gt_out_01",
+   "part_id": "gt_out_01",
+   "member_id": "gt_out_01",
+   "geometry": "assets/meshes/gt_out_01.mesh.json",
+   "geometry_sha256": "sha256:aa1dbc1348ec13c4062f5290a6f29e85d6cb5cce4b049b0a9a79c72a7f3c55f8",
+   "size_m": [
+    0.003,
+    0.037999172,
+    0.037999172
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.0185,
+    0.0474864,
+    0.105
+   ],
+   "mesh_stats": {
+    "vertices": 4674,
+    "triangles": 9348
+   },
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "mid_wall_01",
+   "part_id": "mid_wall_01",
+   "member_id": "mid_wall_01",
+   "geometry": "assets/meshes/mid_wall_01.mesh.json",
+   "geometry_sha256": "sha256:ebe9614e89c6da013868a54b5ff6465aeb3eaa72456c8730120e860c525bbd9d",
+   "size_m": [
+    0.003,
+    0.0478,
+    0.03
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.003,
+    -0.021,
+    0.03
+   ],
+   "mesh_stats": {
+    "vertices": 5190,
+    "triangles": 10388
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "motor_01",
+   "part_id": "motor_01",
+   "member_id": "motor_01",
+   "geometry": "assets/meshes/motor_01.mesh.json",
+   "geometry_sha256": "sha256:2493a79b720eeebe15d04dc7ac2e260b26805fe98d1369bda25d508e6c8167cf",
+   "size_m": [
+    0.0,
+    0.025,
+    0.025
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.134,
+    0.0,
+    0.05
+   ],
+   "mesh_stats": {
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "motor_mount",
+   "part_id": "motor_mount",
+   "member_id": "motor_mount",
+   "geometry": "assets/meshes/motor_mount.mesh.json",
+   "geometry_sha256": "sha256:7f2a155bf21a28baa0410bc28570d3a4131986472553439d5e321e8894eb10fd",
+   "size_m": [
+    0.003,
+    0.0478,
+    0.034
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.043,
+    -0.021,
+    0.008
+   ],
+   "mesh_stats": {
+    "vertices": 8176,
+    "triangles": 16360
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "nose_beam_01",
+   "part_id": "nose_beam_01",
+   "member_id": "nose_beam_01",
+   "geometry": "assets/meshes/nose_beam_01.mesh.json",
+   "geometry_sha256": "sha256:1f9ca232c1514dec9cb096ef6140111f2bedcbc7c045c20f0daf77a738ce6051",
+   "size_m": [
+    0.003,
+    0.0478,
+    0.042
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.042,
+    -0.021,
+    0.018
+   ],
+   "mesh_stats": {
+    "vertices": 7366,
+    "triangles": 14740
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "prop_01",
+   "part_id": "prop_01",
+   "member_id": "prop_01",
+   "geometry": "assets/meshes/prop_01.mesh.json",
+   "geometry_sha256": "sha256:2dd1e90c6f474c0aa245a4ce29df02fe078e972a78aefd8c6d9fa6cfc0a81b4d",
+   "size_m": [
+    0.003,
+    0.011,
+    0.036
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.0655,
+    0.0,
+    0.05
+   ],
+   "mesh_stats": {
+    "vertices": 1678,
+    "triangles": 3356
+   },
+   "color": [
+    0.4,
+    0.42,
+    0.45
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_l_a_01",
+   "part_id": "pylon_l_a_01",
+   "member_id": "pylon_l_a_01",
+   "geometry": "assets/meshes/pylon_l_a_01.mesh.json",
+   "geometry_sha256": "sha256:c49fa5f9479347bef2fde7aad79996dda76fdf6ba99c668a1d3b336ac35bf526",
+   "size_m": [
+    0.008,
+    0.003,
+    0.0139
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.027,
+    0.0385,
+    0.063
+   ],
+   "mesh_stats": {
+    "vertices": 80,
+    "triangles": 156
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_l_a_lug_01",
+   "part_id": "pylon_l_a_lug_01",
+   "member_id": "pylon_l_a_lug_01",
+   "geometry": "assets/meshes/pylon_l_a_lug_01.mesh.json",
+   "geometry_sha256": "sha256:ec5edf8c71c1d969e76763907b0a3ea36e94b2ab74dfbecbbc5bf71dd2eb25c7",
+   "size_m": [
+    0.003,
+    0.006,
+    0.0064
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0295,
+    0.037,
+    0.074
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_l_b_01",
+   "part_id": "pylon_l_b_01",
+   "member_id": "pylon_l_b_01",
+   "geometry": "assets/meshes/pylon_l_b_01.mesh.json",
+   "geometry_sha256": "sha256:b6d2eca810cebb7320196fd95bf1f2eba4cfee8b69b1c30ab8cbbfe5e1f20f93",
+   "size_m": [
+    0.008,
+    0.003,
+    0.0139
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.036,
+    0.0385,
+    0.063
+   ],
+   "mesh_stats": {
+    "vertices": 80,
+    "triangles": 156
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_l_b_lug_01",
+   "part_id": "pylon_l_b_lug_01",
+   "member_id": "pylon_l_b_lug_01",
+   "geometry": "assets/meshes/pylon_l_b_lug_01.mesh.json",
+   "geometry_sha256": "sha256:766d24688f5af8c3e6d35741ec0950bcf18fa3b8611cb0e9c03721703269dbbe",
+   "size_m": [
+    0.003,
+    0.006,
+    0.0064
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0385,
+    0.037,
+    0.074
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_r_a_01",
+   "part_id": "pylon_r_a_01",
+   "member_id": "pylon_r_a_01",
+   "geometry": "assets/meshes/pylon_r_a_01.mesh.json",
+   "geometry_sha256": "sha256:bc7bf3919012daf60045e7b57009a1156c27dd49f94233dd85aeb326c7b99f89",
+   "size_m": [
+    0.008,
+    0.003,
+    0.0139
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.027,
+    -0.0415,
+    0.063
+   ],
+   "mesh_stats": {
+    "vertices": 80,
+    "triangles": 156
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_r_a_lug_01",
+   "part_id": "pylon_r_a_lug_01",
+   "member_id": "pylon_r_a_lug_01",
+   "geometry": "assets/meshes/pylon_r_a_lug_01.mesh.json",
+   "geometry_sha256": "sha256:adf6cf8c7dc4855b70ccc7ef9a2e3a038cba486b14317d70697420167b718763",
+   "size_m": [
+    0.003,
+    0.006,
+    0.0064
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0295,
+    -0.043,
+    0.074
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_r_b_01",
+   "part_id": "pylon_r_b_01",
+   "member_id": "pylon_r_b_01",
+   "geometry": "assets/meshes/pylon_r_b_01.mesh.json",
+   "geometry_sha256": "sha256:d53aaa04532a25ad34fdb27d4d4f385e9e782a62c8a779dfb1e3133cad7143fd",
+   "size_m": [
+    0.008,
+    0.003,
+    0.0139
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.036,
+    -0.0415,
+    0.063
+   ],
+   "mesh_stats": {
+    "vertices": 80,
+    "triangles": 156
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "pylon_r_b_lug_01",
+   "part_id": "pylon_r_b_lug_01",
+   "member_id": "pylon_r_b_lug_01",
+   "geometry": "assets/meshes/pylon_r_b_lug_01.mesh.json",
+   "geometry_sha256": "sha256:be05a252b7878d483a5b21e1a1918891e237e2b37e3cbde7310468079dafd41e",
+   "size_m": [
+    0.003,
+    0.006,
+    0.0064
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0385,
+    -0.043,
+    0.074
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "rail_l_01",
+   "part_id": "rail_l_01",
+   "member_id": "rail_l_01",
+   "geometry": "assets/meshes/rail_l_01.mesh.json",
+   "geometry_sha256": "sha256:1608521f0550d70cddf91aa277d38b402c84e72f57fe836ffe74c8390eb4f704",
+   "size_m": [
+    0.103,
+    0.003,
+    0.0449
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.045,
+    0.021,
+    0.06
+   ],
+   "mesh_stats": {
+    "vertices": 1866,
+    "triangles": 3732
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "rail_r_01",
+   "part_id": "rail_r_01",
+   "member_id": "rail_r_01",
+   "geometry": "assets/meshes/rail_r_01.mesh.json",
+   "geometry_sha256": "sha256:f13cc4c3bc88f28c88c924dc905906becdd3f35ecd8b7f094bfce8953e4cbfdc",
+   "size_m": [
+    0.103,
+    0.003,
+    0.0449
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.045,
+    -0.024,
+    0.06
+   ],
+   "mesh_stats": {
+    "vertices": 1858,
+    "triangles": 3720
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "rod_l_01",
+   "part_id": "rod_l_01",
+   "member_id": "rod_l_01",
+   "geometry": "assets/meshes/rod_l_01.mesh.json",
+   "geometry_sha256": "sha256:3430e7a860ab36b80ac85d154b4c27bf95bbedc3444f56a8c14e691da0ae4bb5",
+   "size_m": [
+    0.003,
+    0.012,
+    0.025
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.1005,
+    0.0100241,
+    0.1194903
+   ],
+   "mesh_stats": {
+    "vertices": 3508,
+    "triangles": 7020
+   },
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "rod_r_01",
+   "part_id": "rod_r_01",
+   "member_id": "rod_r_01",
+   "geometry": "assets/meshes/rod_r_01.mesh.json",
+   "geometry_sha256": "sha256:b1d6f11ea3dd1fc32078712f20c53c9f0e07576b5c399f7509b941e27cbf0755",
+   "size_m": [
+    0.003,
+    0.012,
+    0.025
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.1005,
+    -0.0220241,
+    0.1194903
+   ],
+   "mesh_stats": {
+    "vertices": 3508,
+    "triangles": 7020
+   },
+   "color": [
+    0.6,
+    0.5,
+    0.4
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "shaft_b_01",
+   "part_id": "shaft_b_01",
+   "member_id": "shaft_b_01",
+   "geometry": "assets/meshes/shaft_b_01.mesh.json",
+   "geometry_sha256": "sha256:23ea3a944a3191f974b11d07d65afacf3bbbb8ce2384a05a06cb83117c3d5a77",
+   "size_m": [
+    0.0,
+    0.003,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.044,
+    0.0,
+    0.049
+   ],
+   "mesh_stats": {
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "shaft_c_01",
+   "part_id": "shaft_c_01",
+   "member_id": "shaft_c_01",
+   "geometry": "assets/meshes/shaft_c_01.mesh.json",
+   "geometry_sha256": "sha256:de9e5a095fcd5074e5f670a1148f4b2230d8b9e363d43bb6a97d5b6961934646",
+   "size_m": [
+    0.0,
+    0.003,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.016,
+    0.0237432,
+    0.0525
+   ],
+   "mesh_stats": {
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "shaft_e_01",
+   "part_id": "shaft_e_01",
+   "member_id": "shaft_e_01",
+   "geometry": "assets/meshes/shaft_e_01.mesh.json",
+   "geometry_sha256": "sha256:4c822c3d6f65096cc5fdb7bf32a447d0664fd4988a657f516728069b19525327",
+   "size_m": [
+    0.0,
+    0.003,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.003,
+    0.0,
+    0.056
+   ],
+   "mesh_stats": {
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "shaft_prop_01",
+   "part_id": "shaft_prop_01",
+   "member_id": "shaft_prop_01",
+   "geometry": "assets/meshes/shaft_prop_01.mesh.json",
+   "geometry_sha256": "sha256:41ce78971de26ff8778591b177b6f5faddc4c2d9e4b1757ab06e37b16bedc8a4",
+   "size_m": [
+    0.0,
+    0.003,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.074,
+    0.0,
+    0.05
+   ],
+   "mesh_stats": {
+    "vertices": 194,
+    "triangles": 386
+   },
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "tail_beam_01",
+   "part_id": "tail_beam_01",
+   "member_id": "tail_beam_01",
+   "geometry": "assets/meshes/tail_beam_01.mesh.json",
+   "geometry_sha256": "sha256:23da010c4e6c0276b58a562ae75cbf517630dd4df96626fb09505f2f48a28c90",
+   "size_m": [
+    0.003,
+    0.0478,
+    0.018
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    -0.0445,
+    -0.021,
+    0.042
+   ],
+   "mesh_stats": {
+    "vertices": 1746,
+    "triangles": 3492
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wheel_l_01",
+   "part_id": "wheel_l_01",
+   "member_id": "wheel_l_01",
+   "geometry": "assets/meshes/wheel_l_01.mesh.json",
+   "geometry_sha256": "sha256:8b2a8b1fd6d42d80a4110e5b4c8294de424dcd2fb38e4a3dda69999b8f3c6814",
+   "size_m": [
+    0.044,
+    0.003,
+    0.044
    ],
    "local_center_m": [
     0.0,
@@ -692,17 +1802,424 @@
    ],
    "world_position_m": [
     0.03,
-    0.01349,
+    0.0505,
     0.044
    ],
    "mesh_stats": {
-    "vertices": 384,
-    "triangles": 768
+    "vertices": 13090,
+    "triangles": 26196
    },
    "color": [
+    0.3,
+    0.3,
+    0.32
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wheel_r_01",
+   "part_id": "wheel_r_01",
+   "member_id": "wheel_r_01",
+   "geometry": "assets/meshes/wheel_r_01.mesh.json",
+   "geometry_sha256": "sha256:9388d67dc9aa007d92c1f150e8de282f809452747d656bc44ef9b63ed43ce236",
+   "size_m": [
+    0.044,
+    0.003,
+    0.044
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.03,
+    -0.0535,
+    0.044
+   ],
+   "mesh_stats": {
+    "vertices": 13090,
+    "triangles": 26196
+   },
+   "color": [
+    0.3,
+    0.3,
+    0.32
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_l_01",
+   "part_id": "wing_l_01",
+   "member_id": "wing_l_01",
+   "geometry": "assets/meshes/wing_l_01.mesh.json",
+   "geometry_sha256": "sha256:7a81f437e311a3153fb654402bb9fb6e9033867384960c9f3929e3cfd5c8c8df",
+   "size_m": [
+    0.04,
+    0.0431,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0789,
+    0.0535856,
+    0.1524597
+   ],
+   "mesh_stats": {
+    "vertices": 20,
+    "triangles": 36
+   },
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_l_boom_01",
+   "part_id": "wing_l_boom_01",
+   "member_id": "wing_l_boom_01",
+   "geometry": "assets/meshes/wing_l_boom_01.mesh.json",
+   "geometry_sha256": "sha256:f2fc8a15b462b29acecb8e50bdecb1ea2677175bee31df560a1841f81d1cc616",
+   "size_m": [
+    0.0235,
+    0.0313,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.031,
+    0.04,
+    0.0765
+   ],
+   "mesh_stats": {
+    "vertices": 28,
+    "triangles": 52
+   },
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_l_boom_lug_01",
+   "part_id": "wing_l_boom_lug_01",
+   "member_id": "wing_l_boom_lug_01",
+   "geometry": "assets/meshes/wing_l_boom_lug_01.mesh.json",
+   "geometry_sha256": "sha256:0e96d3f171082c66f27060b0f89c41fcf5ae679ea832bf37bbced153a93f9503",
+   "size_m": [
+    0.003,
+    0.0125,
+    0.006
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0464,
+    0.007,
+    0.073
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_l_lug_b_01",
+   "part_id": "wing_l_lug_b_01",
+   "member_id": "wing_l_lug_b_01",
+   "geometry": "assets/meshes/wing_l_lug_b_01.mesh.json",
+   "geometry_sha256": "sha256:1af06eccf92be3b8d1cdb94b610c3e632c09045176004732e3e67371c336d3d4",
+   "size_m": [
+    0.003,
+    0.007,
+    0.0048
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0325,
+    0.037,
+    0.0756
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
     0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_l_lug_s_01",
+   "part_id": "wing_l_lug_s_01",
+   "member_id": "wing_l_lug_s_01",
+   "geometry": "assets/meshes/wing_l_lug_s_01.mesh.json",
+   "geometry_sha256": "sha256:2d4b3902f33cc7fae07e073e57773a6818f08f4af92ab32805f52edd3d1a6507",
+   "size_m": [
+    0.003,
+    0.007,
+    0.0048
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0355,
+    0.037,
+    0.0756
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
     0.45,
-    0.48
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_r_01",
+   "part_id": "wing_r_01",
+   "member_id": "wing_r_01",
+   "geometry": "assets/meshes/wing_r_01.mesh.json",
+   "geometry_sha256": "sha256:42233821295edeaba098f488284a6990e45fba496be1288a1be34d3f9465736d",
+   "size_m": [
+    0.04,
+    0.0431,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0789,
+    -0.0535856,
+    0.1524597
+   ],
+   "mesh_stats": {
+    "vertices": 20,
+    "triangles": 36
+   },
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_r_boom_01",
+   "part_id": "wing_r_boom_01",
+   "member_id": "wing_r_boom_01",
+   "geometry": "assets/meshes/wing_r_boom_01.mesh.json",
+   "geometry_sha256": "sha256:7ca6deb3ba666d63da18bb91e7301052cc41f7b131edd56e31cd4f41fa5681ff",
+   "size_m": [
+    0.0235,
+    0.0313,
+    0.003
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.031,
+    -0.04,
+    0.0765
+   ],
+   "mesh_stats": {
+    "vertices": 28,
+    "triangles": 52
+   },
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_r_boom_lug_01",
+   "part_id": "wing_r_boom_lug_01",
+   "member_id": "wing_r_boom_lug_01",
+   "geometry": "assets/meshes/wing_r_boom_lug_01.mesh.json",
+   "geometry_sha256": "sha256:558a6669d23d3486ba35b8cfec7519bba101705848660282223c821bc894fc57",
+   "size_m": [
+    0.003,
+    0.0125,
+    0.006
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0464,
+    -0.007,
+    0.073
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.6,
+    0.6,
+    0.6
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_r_lug_b_01",
+   "part_id": "wing_r_lug_b_01",
+   "member_id": "wing_r_lug_b_01",
+   "geometry": "assets/meshes/wing_r_lug_b_01.mesh.json",
+   "geometry_sha256": "sha256:8e33a4350a3f9e70bf269f8f7a31d2738671bc1726c6db7958939049fd5d39e9",
+   "size_m": [
+    0.003,
+    0.007,
+    0.0048
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0325,
+    -0.044,
+    0.0756
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "wing_r_lug_s_01",
+   "part_id": "wing_r_lug_s_01",
+   "member_id": "wing_r_lug_s_01",
+   "geometry": "assets/meshes/wing_r_lug_s_01.mesh.json",
+   "geometry_sha256": "sha256:9af4c248732c02aaec8472b633408983e2dfe6113a31c077dca68670c54422ca",
+   "size_m": [
+    0.003,
+    0.007,
+    0.0048
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.0355,
+    -0.044,
+    0.0756
+   ],
+   "mesh_stats": {
+    "vertices": 1786,
+    "triangles": 3572
+   },
+   "color": [
+    0.55,
+    0.45,
+    0.35
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
