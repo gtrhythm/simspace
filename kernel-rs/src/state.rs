@@ -436,16 +436,10 @@ impl StateStore {
 
         let mut member_ids: Vec<&str> = space.members.iter().map(|m| m.id.as_str()).collect();
         member_ids.sort();
-        for (member_idx, member_id) in member_ids.iter().enumerate() {
+        for member_id in member_ids.iter() {
             let member_index = space.member_index[*member_id];
             let owner = OwnerKey::member(member_index);
-            let mut owner_prefix = String::with_capacity(128);
-            owner_prefix.push_str("{\"owner\":");
-            crate::json::write_json_string(member_id, &mut owner_prefix);
-            owner_prefix.push_str(",\"owner_kind\":\"member\",\"target_id\":");
-            crate::json::write_json_string(member_id, &mut owner_prefix);
-            owner_prefix.push(',');
-            for (cat_idx, (name, qid)) in member_names.iter().enumerate() {
+            for (name, qid) in &member_names {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -469,7 +463,7 @@ impl StateStore {
         });
         for (_, pair_index) in pair_ids {
             let owner = OwnerKey::pair(pair_index);
-            for (cat_idx, (name, qid)) in pair_names.iter().enumerate() {
+            for (name, qid) in &pair_names {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -546,7 +540,7 @@ impl StateStore {
         let mut owner_text = String::with_capacity(64);
         let mut member_ids: Vec<&str> = space.members.iter().map(|m| m.id.as_str()).collect();
         member_ids.sort();
-        for (member_idx, member_id) in member_ids.iter().enumerate() {
+        for member_id in member_ids.iter() {
             let member_index = space.member_index[*member_id];
             let owner = OwnerKey::member(member_index);
             let mut owner_prefix = String::with_capacity(128);
@@ -555,7 +549,7 @@ impl StateStore {
             owner_prefix.push_str(",\"owner_kind\":\"member\",\"target_id\":");
             crate::json::write_json_string(member_id, &mut owner_prefix);
             owner_prefix.push(',');
-            for (cat_idx, (name, qid)) in member_names.iter().enumerate() {
+            for (cat_idx, (_name, qid)) in member_names.iter().enumerate() {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;
@@ -616,7 +610,7 @@ impl StateStore {
             owner_prefix.push_str(",\"owner_kind\":\"pair\",\"target_id\":");
             crate::json::write_json_string(target_id, &mut owner_prefix);
             owner_prefix.push(',');
-            for (cat_idx, (name, qid)) in pair_names.iter().enumerate() {
+            for (cat_idx, (_name, qid)) in pair_names.iter().enumerate() {
                 let slot_index = self.slots[*qid as usize].slot_index(&owner);
                 if slot_index == NONE {
                     continue;

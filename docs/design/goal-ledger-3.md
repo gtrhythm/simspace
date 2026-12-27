@@ -1534,3 +1534,43 @@
 | 2 | ★ `exploded.step` **不入 git**(`.gitignore` 第 55 条 `apps/*/manufacturing/assembly/exploded.step`)⇒ 与四台**同例**(四台的爆炸 STEP 也是本地产物、不入库)⇒ ⇒ 换机器要重建时用 `apps/flap-plane/tools/build_step_flap.py --exploded`(**独立进程**:同进程二次 STEP 会话段错误) | `git check-ignore -v` + 四台对照 |
 | 3 | ★ 交付目录同步完成:`/simspace-root/export/simspace-deliverables-20261127/` ⇒ **一致 233 · 不一致 0** · 软链接映射 1638 条 · 五台下单包在位 · **小车的 60 份网格在位** · 交付区总计 4.6 GB | `python3 tools/package/sync_export.py` 实测 + 文件清单逐条比对(仓内 vs 交付区 **一致**) |
 | 4 | ⇒ ⇒ 文档里的「99 文件」已改成 **103 文件**(§3bz 里 r92 的 **99** 是那次跑批的**历史记录** ⇒ 保留不改) | `docs/design/README.md` 文档地图行 |
+
+### §3cd · 2026-12-28:D 性能第四轮(Opt A 落地)+ ★★ Lead 独立复核(**两会话复现成立**)+ ★ **复核抓到一处死代码并修掉**
+
+> **一句话**:p3-dxf 落了一条**零语义**的优化(快照渲染把逐记录重复的常量串提升为每快照一次的缓存)⇒
+> ⇒ **字节零变化**(conformance 166/166 未重生成即绿)· telehand 的快照成本降了两成 ⇒
+> ⇒ **Lead 在独立会话复现了它** ⇒ ⇒ 同时 **Lead 的代码复核抓到一处它自己引入的死代码**(在要省的那条路上多分配 + 多转义)⇒ ⇒ 已删。
+
+#### 1 · 本轮做了什么(p3-dxf · 照工单 §7 回执)
+
+| # | 项 | 结论 | 出处 |
+|---|---|---|---|
+| 1 | **Opt A 落地**:`snapshot_blocks` 把**逐记录重复的常量串**(量名 / dim / writer / keep 的 JSON 转义形)提升为**每次快照一次**的缓存;`record_text_cached` 只剩「拼缓存串 + 写数值」 | ✅ **字节零变化**(改的是**怎么算**,不是**算成什么**) | `kernel-rs/src/state.rs` · 工单 §D4 |
+| 2 | **Opt B(谓词同次求值 memo)未做** | ★ **如实登记,不硬凑**:逐候选 owner 各有各的属性值 ⇒ 同次求值内可复用的只有「同一候选重复读同一量」,原型谓词**没有该形态** ⇒ 预期收益 ≈0 | 工单 §D4 · Lead 复核:判断成立 |
+| 3 | **Opt C(L3 PreparedCall 跨步复用 · 削槽准备 3.2%)未做** | 需要先确认 `from_input` 的 plans 保留语义 + per-target pair 槽 gather 语义(装配链读槽契约)⇒ 留下一轮,**先量** | 工单 §D4 · Lead 复核:理由成立(它是契约问题不是性能问题) |
+
+#### 2 · ★★ Lead 独立复核(不采信回执 · 自己跑)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | ★★ **第二会话复现成立**:telehand advance **0.4717 → 0.4203 ms/步(−10.9%)** · no_snapshot Δ **0.2454 → 0.1951(−20.5%)** ⇒ 与 p3-dxf 报的 −19% / −9~11% **同向同量级** ⇒ ⇒ 工单纪律「Δ 必须在两个独立会话复现才算数」**满足** | Lead 独立会话:`python3 tools/validate/perf_bill.py --rounds 4 --repeats 4 --only telehand` |
+| 2 | ★ **laser 侧「不立论」有了定量依据**(不是一句"感觉是噪声"):laser advance 0.1926 → 0.1982(+2.9%)· no_snapshot Δ 0.0613 → 0.0709 ⇒ ⇒ 但 **Δ = 两个 0.19 量级数之差** ⇒ ±8% 噪声带(±0.015 ms)经差分放大 ⇒ 观测到的 +0.009 ms **落在 1σ 内** ⇒ ⇒ 与 p3-dxf 的判断一致:**不立论** | 同上(`--only laser`) |
+| 3 | ★ **改动方向与观测方向的一致性检查**:Opt A **只可能让快照更便宜** ⇒ telehand 的 no_snapshot Δ **降**了(−20%)**符合预期**;laser 侧的 Δ **升**了 ⇒ ⇒ 只能解释为噪声 ⇒ ⇒ **不是"优化反而变慢"** | 同上 |
+| 4 | ★ **字节零变化的强证据**:conformance **166/166 未重生成即绿**(`git status conformance/` **空**)⇒ ⇒ 优化确实只改「怎么算」 | `./kernel-rs/target/release/conformance` ⇒ `Rust 内核:166/166 通过` |
+| 5 | ★ **selfcheck 421/421** · 扩展 C ABI 零改动 · `Cargo.toml` 的 `[dependencies]` 仍为空 | 同上 |
+
+#### 3 · ★★ Lead 复核**抓到的一处真缺陷**(已修)
+
+| # | 事实 | 出处 / 修法 |
+|---|---|---|
+| 1 | ★★ **优化在 `records()` 里留下了死代码**:该函数新增了「每个成员分配一个 `String` + 做一遍 JSON 转义拼 `owner_prefix`」,**但函数体根本不用它**(仍走 `self.record(...)` 的对象路径)⇒ ⇒ **每次调用按成员数白分配白转义** ⇒ ⇒ **正是这一轮要省的那条路上多出来的开销** | `kernel-rs/src/state.rs:439-447`(改前)· 编译器**不报**这个警告(变量「被用过」,只是结果被丢)⇒ **只能靠人读** |
+| 2 | ⇒ ⇒ **已删**(连同 3 个新引入的 unused 变量警告:`member_idx` / `cat_idx` / `name`)⇒ ⇒ `cargo build --release` 里 state.rs **不再有本轮新增的警告**(剩余 `key` / `strip_issued` 是**既有**的) | `kernel-rs/src/state.rs`(Lead 修 · 真仓 `4a6f…` / 农场同内容) |
+| 3 | ⇒ ⇒ **修完复跑**:conformance **166/166 未重生成仍绿**(`git status conformance/` 空)· selfcheck **421/421** · telehand 账单(上面第 1 条)**含这次修** | 同上 |
+
+#### 4 · 下一轮的账(已登记,不在本轮做)
+
+| # | 项 | 谁 | 状态 |
+|---|---|---|---|
+| 1 | **Opt C**(L3 PreparedCall 跨步复用 · 槽准备 3.2%)—— 先把 `from_input` plans 保留 + per-target pair 槽 gather 语义**确认清楚**(这是契约问题,不是性能问题) | p3-dxf | 下一轮 |
+| 2 | **谓词 27% 那条**(telehand 逐候选走表)—— 真削法需要 **loader 的多 pair 同名属性 per-pair 实例接线**(已在台账登记为**能力缺口**)⇒ 在那之前**不许靠跨步缓存硬凑**(那是改语义) | 需 Lead 拍板 | 挂着 |
+| 3 | **`filter_map` 静默丢读**(L-11 读集对账盲区)—— 本轮未扩范围修 | 挂着 | 已登记 |
