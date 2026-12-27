@@ -1,4 +1,4 @@
 {
- "apps": ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"],
- "note": "制造级门禁的 app 清单(配置数据,不是系统概念):把「哪几台进制造级门禁」从各门禁脚本里的硬编码清单改成这一份数据 ⇒ 达标的新 app 一键入列(改这一行即可)。对账口径:清单里写了但磁盘上没有的 app ⇒ 门禁报红(缺 app 不许静默跳过);磁盘上有 app(space/catalog/run/manufacturing 任一目录)但清单没列 ⇒ 门禁点名(不判红,防新 app 被静默漏掉)。加载方 = tools/app_registry.py 的 load_app_list(逐门禁调用);本轮接线范围见 goal-ledger-3.md §3bq。"
+ "apps": ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver", "flap-plane"],
+ "note": "制造级门禁的 app 清单(配置数据,不是系统概念):把「哪几台进制造级门禁」从各门禁脚本里的硬编码清单改成这一份数据 ⇒ 达标的新 app 一键入列(改这一行即可)。对账口径:清单里写了但磁盘上没有的 app ⇒ 门禁报红(缺 app 不许静默跳过);磁盘上有 app(space/catalog/run/manufacturing 任一目录)但清单没列 ⇒ 门禁点名(不判红,防新 app 被静默漏掉)。加载方 = tools/app_registry.py 的 load_app_list(逐门禁调用);本轮接线范围见 goal-ledger-3.md §3bq。★ 2026-12-27:第五台 app「flap-plane」(扑翼轮式小车)入列 ⇒ ⇒ 清单化门禁组 9 道自动带上它 ⇒ 四台的逐 app 输出**逐字节不变**(只有「合计」与全局标题因多了一台而变)。★ 该 app 的空间真源 = apps/flap-plane/models/definition-c.json(用 space/flap-plane.json 软链接指过去 ⇒ 单一 inode)。★ 该 app 的未交付项按 ADR-0076 在**它自己的** catalog/fidelity.json 里显式登记(门禁打「未交付」而不是「✓」)。"
 }

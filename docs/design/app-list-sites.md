@@ -2,13 +2,19 @@
 
 > **状态**:登记稿(2026-12-27 · task-60 续)。**本文是清单,不是决策**——哪些站点值得清单化、
 > 什么顺序,待派工时再定。
+> ★ **2026-12-27 起,这份清单有了机器可查的版本**:`tools/validate/check_app_gate_coverage.py`
+>   扫全仓**按 app 跑**的脚本 ⇒ 判每个脚本的 app 来源(清单化 / 硬编码)⇒ 输出 **app × 脚本 覆盖矩阵**
+>   (✓/–)⇒ 两条硬红:① manifest 里的 app **一道门禁都没覆盖** ⇒ 清单在骗人;
+>   ② 硬编码门禁列了 **manifest 里没有的 app** ⇒ 两套清单漂移;
+>   另**点名(不判红)**:逐 app **字典表**缺 manifest 里的 app ⇒ 「若把它加进这道门禁,运行时会 KeyError」。
+>   ⇒ 表落 `docs/design/app-gate-coverage.md`(由总闸刷新)⇒ **本文的人工清单与机器表对照着看**。
 > **一句话**:全仓 `grep` "telehand 与 coffee-switch-actuator(与 laser-engraver)同现"的**清单类常量**
 > 共 **82 个文件**;其中 **9 处已于 2026-12-27 清单化**(改读 `tools/apps.json`,见
 > [goal-ledger-3.md](./goal-ledger-3.md) §3bq),本文登记**其余 73 处**(逐文件 + 示例行号),
 > 下一轮按此开工 ⇒ 可检索、不重扫。
 > 扫描口径:`grep -rl 'coffee-switch-actuator' tools | xargs grep -l laser-engraver`(2026-12-27 实测)。
 
-## 1 · 已清单化的 9 处(本轮,勿重复改)
+## 1 · 已清单化的 9 处(2026-12-27,勿重复改)
 
 `tools/package/order_readiness.py` · `tools/check_manufacturing_parts.sh` ·
 `tools/validate/{check_objects,check_dynamic_cad_delivery,fidelity_guard,check_selected_variant,check_request_schema,check_multi_model}.py` ·

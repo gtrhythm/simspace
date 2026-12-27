@@ -1,0 +1,317 @@
+{
+ "schema": "flap-plane-visual-map/1.0",
+ "app": "flap-plane",
+ "created": "2026-12-27",
+ "source_of_truth": "design/parts.json origin(→成员 pose,mm→m)· catalog/part_members.json(件↔成员 1:1)· assets/manifest.json(有真网格的件)",
+ "note": "★ 手写真源(数据逐件取自真源;件 id == 成员 id ⇒ offset = origin/1000,与成员 pose 同值 ⇒ 渲染/门禁位置真源唯一)。**只列 19 件有真网格的件**;46 件无网格件不进 visual-map(不造假几何;缺口逐件在 assets/manifest.json gaps)",
+ "counts": {
+  "parts": 19,
+  "gap_parts": 46
+ },
+ "parts": [
+  {
+   "part_id": "motor_01",
+   "member_id": "motor_01",
+   "offset": [
+    -0.076,
+    0.0,
+    0.025
+   ],
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "role": "payload"
+  },
+  {
+   "part_id": "batt_01",
+   "member_id": "batt_01",
+   "offset": [
+    -0.02525,
+    -0.04875,
+    0.07025
+   ],
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "role": "payload"
+  },
+  {
+   "part_id": "batt_02",
+   "member_id": "batt_02",
+   "offset": [
+    -0.01075,
+    -0.04875,
+    0.07025
+   ],
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "role": "payload"
+  },
+  {
+   "part_id": "fuse_01",
+   "member_id": "fuse_01",
+   "offset": [
+    0.002,
+    -0.04,
+    0.066
+   ],
+   "anchor": "center",
+   "color": [
+    0.35,
+    0.55,
+    0.75
+   ],
+   "role": "payload"
+  },
+  {
+   "part_id": "shaft_prop_01",
+   "member_id": "shaft_prop_01",
+   "offset": [
+    -0.04,
+    0.0,
+    0.025
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft"
+  },
+  {
+   "part_id": "shaft_b_01",
+   "member_id": "shaft_b_01",
+   "offset": [
+    -0.044,
+    0.0,
+    0.049
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft"
+  },
+  {
+   "part_id": "shaft_c_01",
+   "member_id": "shaft_c_01",
+   "offset": [
+    -0.016,
+    0.0237432,
+    0.0525
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft"
+  },
+  {
+   "part_id": "shaft_e_01",
+   "member_id": "shaft_e_01",
+   "offset": [
+    -0.003,
+    0.0,
+    0.056
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft"
+  },
+  {
+   "part_id": "axle_l_01",
+   "member_id": "axle_l_01",
+   "offset": [
+    0.015,
+    -0.029,
+    0.022
+   ],
+   "anchor": "center",
+   "color": [
+    0.75,
+    0.75,
+    0.78
+   ],
+   "role": "shaft"
+  },
+  {
+   "part_id": "wing_l_01",
+   "member_id": "wing_l_01",
+   "offset": [
+    0.031,
+    0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing"
+  },
+  {
+   "part_id": "wing_l_boom_01",
+   "member_id": "wing_l_boom_01",
+   "offset": [
+    0.031,
+    0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing"
+  },
+  {
+   "part_id": "wing_r_01",
+   "member_id": "wing_r_01",
+   "offset": [
+    0.031,
+    -0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing"
+  },
+  {
+   "part_id": "wing_r_boom_01",
+   "member_id": "wing_r_boom_01",
+   "offset": [
+    0.031,
+    -0.04,
+    0.0765
+   ],
+   "anchor": "center",
+   "color": [
+    0.65,
+    0.72,
+    0.8
+   ],
+   "role": "wing"
+  },
+  {
+   "part_id": "dowel_l_01",
+   "member_id": "dowel_l_01",
+   "offset": [
+    0.0295,
+    0.04,
+    0.078
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin"
+  },
+  {
+   "part_id": "dowel_r_01",
+   "member_id": "dowel_r_01",
+   "offset": [
+    0.0295,
+    -0.04,
+    0.078
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin"
+  },
+  {
+   "part_id": "dowel_batt_01",
+   "member_id": "dowel_batt_01",
+   "offset": [
+    -0.03,
+    0.0045,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin"
+  },
+  {
+   "part_id": "dowel_batt_02",
+   "member_id": "dowel_batt_02",
+   "offset": [
+    -0.017,
+    0.0045,
+    0.063
+   ],
+   "anchor": "center",
+   "color": [
+    0.7,
+    0.7,
+    0.72
+   ],
+   "role": "pin"
+  },
+  {
+   "part_id": "bevel_e_01",
+   "member_id": "bevel_e_01",
+   "offset": [
+    0.02066,
+    0.0,
+    0.022
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear"
+  },
+  {
+   "part_id": "bevel_w_01",
+   "member_id": "bevel_w_01",
+   "offset": [
+    0.015,
+    0.00566,
+    0.022
+   ],
+   "anchor": "center",
+   "color": [
+    0.45,
+    0.45,
+    0.48
+   ],
+   "role": "gear"
+  }
+ ]
+}

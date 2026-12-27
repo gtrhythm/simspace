@@ -188,3 +188,25 @@ python3 tools/validate/check_motion_expectations.py \
 > （P1b scope_skip 改变不触及本 app 的信封）；运动期望仲裁同内核复跑 **10 成立 / 1 未覆盖，无漂移**
 > （D1 红线过）。基线摘要 = [`runs/feasibility-digest.json`](./runs/feasibility-digest.json)
 > （含每条新旧 SHA-256 与 kernel 版本注记）；全量信封（96 MB/条）仍不入仓。
+
+
+## 10 · 制造包补齐 + 视觉资产(2026-12-27 · 第二轮:"可下单的第五台 app")
+
+**A · 制造包**(生成器 `tools/build_manufacturing_package.py --check` 幂等守卫;体例照 telehand 同 schema):
+- `package.json`(simspace-manufacturing-package/1.0,**65 行 = bom 67 行账逐件对账**:自制 45 / 外购 20,逐件 出处/材料/工艺/公差带/检验/trust_source);
+- `readiness.json`(simspace-order-readiness/1.0,**54/65 就绪**;★ 11 件外购(dowel 销/fuse/轴)厂商规格目录没给 ⇒ **未就绪**,真缺口不凑数,见 material_gaps.md);
+- `process-cards/` 45 张(含**关键尺寸**与**检验方法**必备节)· `sheets/` 45 张逐件切割 DXF(ezdxf 可解析)· `parts/` 空(本车无打印件 ⇒ 无 STL,几何=DXF)· `assumptions.json`(A-1…A-5 建模假定,方向图例)· `gaps.md`(G1–G6 人工登记)· `material_gaps.md`(11 件待补);
+- 门禁镜像核对(C1–C5,与 tools/check_manufacturing_parts.sh 同款逻辑):**OK self=45 stl=0 sheet=45 buy=20**;BOM∩包 集合一致 · 无孤儿几何 · ezdxf 全过。门禁输入 `artifacts/flap-plane/bom.json` 已生成(交付区,不入 git)。
+
+**C · 视觉资产**(生成器 `tools/build_assets.py --check` 内容哈希守卫;体例照 telehand simspace-asset-manifest/1.0 + simspace-mesh/1.0):
+- **19/65 件精确网格**(矩形/圆环/无孔多边形的外轮廓精确挤出,mm→m 件局部;**体积对账**:网格面积 vs bom 净面积 ≤1%);
+- **46/65 件显式缺口不出文件**(★ 不造假几何):圆孔需布尔/带孔三角化(28)· 渐开线齿形(8)· 体积对账超 1%(10:车轮/吊耳/销,口径待核)——逐件原因在 assets/manifest.json `gaps`;
+- 内容守卫:manifest 记 design/*.json 逐件 SHA + 逐资产 sha256;真源变 ⇒ 重跑生成器(AS_OF=2026-12-27)。
+
+
+## 11 · 空间真源软链口径(2026-12-27 · A2)
+
+`space/flap-plane.json` → `../models/definition-c.json`(**软链接,单一 inode ⇒ 不产生第二份真源**;
+34/36 薄覆盖都指向 definition-c ⇒ 它就是空间真源)。这是为了让既有门禁的 `apps/<app>/space/*.json`
+口径成立(Lead 拍板);definition-c/d/e 保持现状不动。check_objects/fidelity_guard/multi_model 等门禁
+读的就是这一个文件(六层重算/粒度声明/函数 11 个均按它)。

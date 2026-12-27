@@ -926,7 +926,10 @@
      "tier": "T2"
     },
     {
-     "covered_by": [],
+     "covered_by": [
+      "mech.check_balance",
+      "aero.check_cg"
+     ],
      "gap": "mechanism:flight.stability",
      "grain": "L2",
      "id": "flight_stability",
@@ -937,10 +940,11 @@
      ],
      "layer": null,
      "name": "姿态配平与稳定",
-     "note": "★ 闭环飞控 ⇒ 框架 T3 明确拒绝外部求解器 ⇒ 显式判不了",
+     "note": "★ 2026-12-27 第三轮 B 项:兄弟树配平/静力判据入库(§13.1 mech.check_balance · §13.2 aero.check_cg;conformance 用例 mech-check-balance / aero-check-cg,手算逐位核对)⇒ 「配平点存在」这一半**已覆盖**;「扰动后姿态不发散」(闭环飞控,T3 拒外部求解器)**仍缺** ⇒ gap=partial 如实记",
      "outputs": [
       "control_surrogate"
      ],
+     "partial": true,
      "state": [],
      "tier": "T3"
     }

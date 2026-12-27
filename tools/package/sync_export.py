@@ -413,7 +413,7 @@ def build_plan():
               # ★ 本轮的框架侧成果(标杆对拍/台账/公差累积/事件存储)也要进交付目录
               #   ⇒ 外部拿到的不只是"机器"，还有"我们凭什么这么算"。
               "benchmark-cases.md", "event-store.md", "tolerance-stackup.md",
-              "goal-ledger-2.md", "framework-improvement-roadmap.md"):
+              "goal-ledger-2.md", "goal-ledger-3.md", "framework-improvement-roadmap.md"):
         p = os.path.join(ROOT, "docs", "design", f)
         if os.path.exists(p):
             plan.append((os.path.join("docs", "design", f), os.path.join("docs-design", f)))
@@ -448,18 +448,31 @@ def build_plan():
         p = os.path.join(ROOT, sub)
         if os.path.isdir(p):
             plan.append((sub, dst))
-    # ★ **flap-plane**(第五台 app 的**第一阶段**):扑翼轮式小车(能站地面的扑翼轮式模型)
-    #   —— ★ **它还不是可下单制造包** ⇒ ⇒ **不进 `apps-manufacturing/` 的四台清单**
-    #   (那个清单里每个 app 都要 `manufacturing/gaps.md` + `package.json` + 订单包 ⇒ 它没有)
-    #   ⇒ 单独一个区,只带**现在就是真的**东西:设计真源 · 运行定义 · 运动期望(统一格式)
-    #   · 期望表原文与口径对账 · 复跑脚本 ⇒ ⇒ 收件人能看能复跑,但不会被误当成下单包。
+    # ★ **flap-plane**(第五台 app):扑翼轮式小车
+    #   —— ★ **制造包已补齐**(65 行 package.json · 45 张工艺卡 · 45 张钣金 DXF · 逐件 make/buy 判定)
+    #   ⇒ ⇒ **`apps-manufacturing/flap-plane/` 也自动带上**(上面的 app 循环按 manifest 走)
+    #   —— ★ **但它还不是可下单包**:46/65 件无网格(圆孔布尔/齿形/体积口径)⇒ 装配 STEP 不完整
+    #   ⇒ ⇒ **不出下单包**(出了就是半成品)⇒ 缺口登记在 apps/flap-plane/manufacturing/gaps.md
+    #   ⇒ ⇒ 单独一个区:设计真源 · 运行定义 · 运动期望(统一格式)· 期望表原文与口径对账 · 复跑脚本
     fp = os.path.join(ROOT, "apps", "flap-plane")
     if os.path.isdir(fp):
-        for sub in ("catalog", "design", "docs", "manufacturing", "models", "models-ext", "tools"):
+        for sub in ("assets", "catalog", "design", "docs", "manufacturing", "models",
+                    "models-ext", "space", "tools"):
             p = os.path.join(fp, sub)
             if os.path.isdir(p):
                 plan.append((os.path.join("apps", "flap-plane", sub),
                              os.path.join("apps-flap-plane", sub)))
+        # ★ 证据(判据摘要 + 请求)—— **只带摘要与请求,不带 286 MB/条的全量信封**
+        #   (全量信封在 .gitignore 里 ⇒ 不入库 ⇒ 交付目录也不带;重跑命令在 README)
+        run_out = os.path.join(fp, "run", "out")
+        if os.path.isdir(run_out):
+            for f in sorted(os.listdir(run_out)):
+                # ★ 装配请求 · 判据摘要 · **精简信封**(证据本体)· 全量信封哈希清单
+                #   ⇒ 精简信封几 KB 到几百 KB ⇒ 值得进交付目录(收件人不用重跑就能看见证值)
+                if (f.endswith(".request.json") or f == "results.json"
+                        or f.endswith(".envelope.json") or f.endswith("-sha256s.txt")):
+                    plan.append((os.path.join("apps", "flap-plane", "run", "out", f),
+                                 os.path.join("apps-flap-plane", "run", "out", f)))
         if os.path.exists(os.path.join(fp, "README.md")):
             plan.append((os.path.join("apps", "flap-plane", "README.md"),
                          os.path.join("apps-flap-plane", "README.md")))
@@ -584,8 +597,9 @@ def main():
              "| `order-packages/<app>/` | **下单包**：逐件 STL/DXF + BOM + 采购清单 + 工艺卡 + 装配速查 + `verify.json` 逐件哈希核验 |",
              "| `purchase-orders/<app>/` | 采购清单（逐件状态：可下单 / 缺什么） |",
              "| `apps-manufacturing/<app>/` | 制造信息（package.json / gaps.md / 目录快照） |",
+             "| `apps-manufacturing/flap-plane/` | ★ **第五台 app：扑翼轮式小车**的制造信息（65 行 package.json · 45 张工艺卡 · 45 张钣金 DXF · 逐件 make/buy 判定）—— ⚠ **还不是可下单包**：46/65 件无网格 ⇒ 装配 STEP 不完整 ⇒ **不出下单包**（缺口见 `apps-flap-plane/manufacturing/gaps.md`） |",
              "| `apps-manufacturing/<app>/catalog/part_members.json` | **件→装配成员归属表**（逐件一行 · `confirmed:true` 才生效） |",
-             "| `apps-flap-plane/` | ★ **第五台 app 的第一阶段：扑翼轮式小车**（能站地面的扑翼轮式模型）—— ⚠ **还不是可下单制造包**（缺制造真源 / 视觉映射 / 订单包 ⇒ 不在四台制造包清单里）⇒ 单独成区：设计真源 `design/` · 运行定义 `models/`（带内容哈希守卫）· **运动期望** `catalog/motion-expectations.json`（统一格式）· 期望表原文与口径对账 `docs/` · 复跑脚本 `tools/` |",
+             "| `apps-flap-plane/` | ★ **第五台 app：扑翼轮式小车**（能站地面的扑翼轮式模型）—— 设计真源 `design/` · 运行定义 `models/`（带内容哈希守卫）· **运动期望** `catalog/motion-expectations.json`（统一格式）· 期望表原文与口径对账 `docs/` · 视觉资产 `assets/`（19/65 件精确网格 + 46 件显式缺口，**不造假几何**）· 复跑脚本 `tools/` |",
              "| `docs-design/m7-acceptance-report.md` | **验收报告**（从产物生成，数字权威） |",
              "| `docs-design/delivery/current-state.md` | **续跑入口**：当前状态 · 待办 · 工具地图 · 纪律 |",
              "| `docs-design/manufacturing-package-spec.md` | 制造包规范与 M 链 |",

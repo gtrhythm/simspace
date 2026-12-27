@@ -168,11 +168,36 @@ def collect_spaces() -> List[Tuple[str, Dict[str, Any]]]:
     return out
 
 
+def load_external() -> Dict[str, Dict[str, Any]]:
+    """**主库之外**的模型登记册(`models/external-libraries.json`)⇒ {模型 id: 登记信息}。
+
+    ★ 扩展 C ABI + `--registry` **本来就是既有机制** ⇒ 空间可以用主库以外的模型
+      (兄弟树 flap-plane 的私有扩展就是这种)⇒ ⇒ 但「哪些是库外的、来自哪」必须**有册可查**
+      ⇒ ⇒ 已登记的 ⇒ **点名不判红**(读集无法对账,一并点名);未登记的 ⇒ **照旧判红**。
+    """
+    p = os.path.join(ROOT, "models", "external-libraries.json")
+    if not os.path.exists(p):
+        return {}
+    try:
+        with open(p, encoding="utf-8") as fh:
+            doc = json.load(fh)
+    except Exception:
+        return {}
+    out: Dict[str, Dict[str, Any]] = {}
+    for lib in (doc.get("libraries") or []):
+        for mid, info in ((lib.get("model_ids") or {}).items()):
+            out[mid] = dict(info or {})
+            out[mid]["library"] = lib.get("id")
+    return out
+
+
 def compare(catalog: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
     entries = {e.get("id"): e for e in (catalog.get("entries") or []) if e.get("id")}
+    external = load_external()
     problems: List[Dict[str, Any]] = []
     stats = {"spaces": 0, "functions": 0, "predicate_exempt": 0, "checked": 0,
-             "space_defined": 0, "partial_use": 0}
+             "space_defined": 0, "partial_use": 0, "external_private": 0}
+    notices: List[Dict[str, Any]] = []
     used: Dict[str, Set[str]] = {}      # 模型 id → 所有用到它的空间声明的读集(∪)
     used_by: Dict[str, List[str]] = {}  # 模型 id → 用到它的空间/函数(报告用)
 
@@ -203,6 +228,19 @@ def compare(catalog: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, An
             stats["functions"] += 1
             entry = entries.get(mid)
             if entry is None:
+                ext = external.get(mid)
+                if ext:
+                    # ★ **库外私有扩展**(`models/external-libraries.json` 已登记)⇒
+                    #   点名**不判红**(它不是「清单漏了」,是**主库之外**的库)⇒
+                    #   ⚠ 代价也要点名:**读集无法对账**(主库清单里没有它的读集)⇒
+                    #   ⇒ 「读集漂移」这一类对它**不设防** ⇒ 只能靠入库后才有对账。
+                    stats["external_private"] += 1
+                    notices.append({"space": app, "function": fn.get("id"), "impl": mid,
+                                    "library": ext.get("library"),
+                                    "source": ext.get("source"),
+                                    "detail": "库外私有扩展(已在 models/external-libraries.json 登记)"
+                                              " ⇒ 点名不判红;⚠ 读集无法对账(主库清单里没有它)"})
+                    continue
                 problems.append({"kind": "impl_not_in_catalog", "space": app,
                                  "function": fn.get("id"), "impl": mid,
                                  "detail": "空间用了清单里没有的模型 id ⇒ 清单不是全集"})
@@ -252,6 +290,7 @@ def compare(catalog: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, An
                 "detail": "清单声明的读量在**任何空间**里都没有被声明 ⇒ 要么清单过期(模型并不读它)"
                           ",要么这条能力从未被任何用法验证 ⇒ 两种都该红",
             })
+    stats["external_notices"] = notices
     return problems, stats
 
 
@@ -271,6 +310,13 @@ def render(problems: List[Dict[str, Any]], stats: Dict[str, Any]) -> str:
         lines.append("  · 非空间型用例(无 definition)跳过 %d 条" % stats["cases_skipped"])
     lines.append("  · 读集由空间给定(清单记 null,显式登记):%d 个 · 空间没用满模型能力(观察):%d 个"
                  % (stats.get("space_defined", 0), stats.get("partial_use", 0)))
+    notices = stats.get("external_notices") or []
+    if notices:
+        lines.append("  ★ **库外私有扩展 %d 处(已在 models/external-libraries.json 登记 ⇒ 点名不判红;"
+                     "⚠ 读集无法对账,主库清单里没有它)**:" % len(notices))
+        for n in notices:
+            lines.append("      · %s / %s (impl=%s · 库 %s · 出处 %s)"
+                         % (n["space"], n["function"], n["impl"], n.get("library"), n.get("source")))
     if not problems:
         lines.append("结果:一致(无漂移)")
         return "\n".join(lines)

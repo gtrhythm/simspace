@@ -1,0 +1,87 @@
+{
+ "format": "simspace-delivery-assumptions/1.0",
+ "app": "flap-plane",
+ "note": "本台账登记**结论所依赖的建模假定**(交付报告里的「成立」= 在这些前提下成立)。方向图例:optimistic=偏乐观(真机更差,加安全系数可兜)· conservative=偏保守 · unknown=方向未知(必须实测)",
+ "direction_legend": {
+  "optimistic": "算出的结论偏乐观(真机更差)⇒ 制造方加安全系数即可兜住",
+  "conservative": "算出的结论偏保守(真机更好)⇒ 安全侧",
+  "unknown": "方向未知 ⇒ 不能靠安全系数兜 ⇒ 必须实测或加验收项"
+ },
+ "assumptions": [
+  {
+   "id": "A-1",
+   "assumption": "地面摩擦系数 μ_g = 0.6 是 [估](橡胶-木,无实测)",
+   "value": "0.6",
+   "source": "design/parameters.json#/mu_ground(施工单 §3.1)",
+   "affects": [
+    "no_slip_ok",
+    "car_moves_ok"
+   ],
+   "direction": "unknown",
+   "direction_note": "μ 变 ⇒ 牵引力与滑移率都变,方向随 μ 与工况的关系而定",
+   "action": "实测橡胶-木摩擦;或按 μ 上界重跑判据"
+  },
+  {
+   "id": "A-2",
+   "assumption": "库仑摩擦正则化尺度 v_ref = 3e-2 m/s 是数值化尺度(非物理属性)",
+   "value": "0.03 m/s",
+   "source": "design/parameters.json#/ground_slip_ref_speed_mps(P-G10d)",
+   "affects": [
+    "slip 类观测"
+   ],
+   "direction": "optimistic",
+   "direction_note": "v_ref 过小 ⇒ bang-bang 极限环(已修);落在物理粘-滑区间 10~50 mm/s 内",
+   "action": "真机滑移实测回填"
+  },
+  {
+   "id": "A-3",
+   "assumption": "外购件(电机/伞齿轮组/轴承)按目录量级登记,未实测",
+   "value": "GA25 级电机 · T_max=0.3 N·m [目录量级]",
+   "source": "design/parameters.json#/bevel_vendor_rated_torque_Nm(P-G7)",
+   "affects": [
+    "crown_no_slip_ok",
+    "EXP-R9"
+   ],
+   "direction": "unknown",
+   "direction_note": "额定扭矩是钳位容量 ⇒ 偏差方向随真实容量而定",
+   "action": "购入后按铭牌回填并重跑 R10/R9"
+  },
+  {
+   "id": "A-4",
+   "assumption": "公差带是激光切割自由公差 ±0.2 mm(工程经验,未实测分布)",
+   "value": "±0.2 mm",
+   "source": "manufacturing/package.json tolerance_band",
+   "affects": [
+    "销配合间隙账(dowel_play_ok)"
+   ],
+   "direction": "conservative",
+   "direction_note": "自由公差取值宽于激光切割典型能力 ⇒ 安全侧",
+   "action": "首件实测回填分布"
+  },
+  {
+   "id": "A-6",
+   "assumption": "激光切割机器参数(功率/速度/焦距/多趟)未定",
+   "value": "由机器定(源树 docs/激光切割使用说明.md:95)",
+   "source": "源树 docs/激光切割使用说明.md + 激光可切性与工序清单.md(:43 割缝 0.20 / :51 补偿 δ=0.10 / :25 十七道盲槽第二道铣)",
+   "affects": [
+    "切后尺寸(割缝口径已进判据)",
+    "盲槽深度(第二道铣)"
+   ],
+   "direction": "unknown",
+   "direction_note": "参数随机器变 ⇒ 首件必须实测;割缝与补偿是已定的,不算本条",
+   "action": "上机后按首件回填参数并记录"
+  },
+  {
+   "id": "A-5",
+   "assumption": "桨推进两原语(aero.prop/aero.drive)参数是目录量级(非实测)",
+   "value": "K_T/K_Q 外注(V/k_t/R/J 同)",
+   "source": "docs/adr/0075-aero-propulsion.md 口径边界",
+   "affects": [
+    "推进类判据"
+   ],
+   "direction": "unknown",
+   "direction_note": "桨系数随桨/气压变 ⇒ 必须重注",
+   "action": "台架实测 K_T/K_Q;换桨重注系数"
+  }
+ ]
+}

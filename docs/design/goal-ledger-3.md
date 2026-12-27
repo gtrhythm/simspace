@@ -1134,3 +1134,161 @@
 | 3 | ★★ **根因②(清单缺失不许崩)**:加载器把"清单文件缺失"当成**崩溃** ⇒ 交付演练副本(没有 `tools/apps.json`)会**整道门禁崩掉** ⇒ **修法**:清单缺失 ⇒ **按磁盘发现兜底** + audit 带 `no_manifest` ⇒ 调用方**点名**「本次无清单文件」⇒ **不许静默** | 同上 |
 | 4 | ★★ **根因③(失败不许哑,顺带修)**:自测原来**只捕获 stdout** ⇒ **stderr 被吞** ⇒ "J 为什么红"根本查不到(查了半小时)⇒ **教训:自测必须把子进程的 stderr 带回来** —— 与 `perf_bill.py` 那次「失败不吭声」是**同一类病** ⇒ 建议写成**通用要求**(所有自测:子进程 stderr 必须带回) | 同上 |
 | 5 | ★★★ **布局纪律第二条(与"共享 inode"那条并列;Lead 自己踩的)**:**农场仓的 `tools/` 是软链接**(`git ls-files -s tools` 返回 **mode 120000**)⇒ 农场仓跟踪的是**那个软链接本身**,不是里面的文件 ⇒ **`git add tools/` 在农场仓直接报 `pathspec 'tools/' is beyond a symbolic link`** ⇒ ⇒ **凡是在 `tools/`、`apps/`、`artifacts/` 下的改动,都只能在真仓(`/simspace-root/projects/simspace`)提交**;农场仓只跟踪 `docs/` `conformance/` `kernel-rs/` 这些**实体目录** ⇒ 与"共享 inode"那条并列:**两条都是布局级事实**,不是谁的疏忽 | Lead 实测(2026-12-27)· 本轮复测:`git ls-files -s tools` 首行 mode 120000 |
+
+### §3bt · 2026-12-27:A/B/C/D 四条回执的落账位(**⏳ 骨架已立,等三位同事的实数回执填**)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ✅ **A · 小车制造包补齐**(g4-libs 回执 · Lead 复核):`manufacturing/package.json` **65 行**(45 自制 + 20 外购;逐件 出处/材料/工艺/公差带(**basis 显式标 [估] 未实测,不编 ISO 等级**)/检验/trust_source)· `readiness.json` · `material_gaps.md` **11 件待补** · `process-cards/` **45 张**(含关键尺寸 + 检验方法)· `sheets/` **45 张逐件 DXF**(ezdxf 全过)· `parts/` **空**(本车无打印件 ⇒ 几何 = DXF,已在 gaps.md 登记口径)· `assumptions.json` A-1…A-5 · `gaps.md` G1–G6。★ **Lead 复核发现两处口径冲突(见 §3bu 第 3/4 行)** | g4-libs 回执(2026-12-27)· Lead 复核 |
+| 2 | ✅ **B① · 模型入库(两条判据类)**(p3-dxf 回执 · Lead 复核):`mech.check_balance@1.0`(原型 flap-plane/ext/mech_ext.c:**821** 行;物理式 `rel=\|ΣN−W\|/W ≤ tol`,裕度 = tol−rel)与 `aero.check_cg@1.0`(原型 rc-plane/ext/aero_ext.c:**375** 行;成立 ⇔ `frac≥min_frac 且 in_chord≥0.5 且 above>0`)⇒ **判据类(catalog kind=criterion · scope=declaration)与函数类体例分清,未混**;规格段 `conformance/fixtures.md` §13.1/§13.2(**物理式 / 读集 / 原型行号 / 手算核对**)· `models/catalog.json` +2 · WALKTHROUGH 行 163/164 · README 用例数 **164**;用例 `mech-check-balance`(ΣN=980 · W=1000 · tol=0.05 ⇒ **rel=0.02 ≤ 0.05 ⇒ 成立, margin=0.03**)与 `aero-check-cg`(0.35≥0.25 · 1 · 12 mm ⇒ **成立, margin=0.10**)——**手算逐位核对 ✓**;缺口 `flight.stability`「已登记规格」⇒「**部分实现**(配平判据已入库;闭环飞控仍缺)」,coverage `flight_stability` ⇒ **partial**;**扩展 C ABI 零改动**;门禁 conformance **164/164** · selfcheck **420/420** | p3-dxf 回执(2026-12-27)· 提交:真仓 `e044a34` / 农场 `f5d85bc` |
+| 3 | ⚠️ **B② · `joint.face_hold`(56 面)未做 —— 如实登记原因**:它读 `joint.face`(逐面多面接触求解:装配链 gap/preload + 注入几何 + 运行期摩擦)与 `joint.demand` 的输出 ⇒ 入库要**连两个函数 + 13 读 6 写的槽约定 + 逐面手算基准**一起搬 ⇒ 工作量与风险显著高于两条判据 ⇒ 按取舍**先做 ①**;缺口 `struct.connection_failure` **状态不变**(原型指针/状态在 `models/physics-gaps.json` 原样保留);`fixtures.md` §13.3 已登记「未入库 + 原因」⇒ **下轮候选** | p3-dxf 回执(2026-12-27) |
+| 4 | ✅ **C · 视觉资产/网格**(g4-libs 回执 · Lead 复核):**19/65 件精确网格**(矩形含矩形孔条带分解 / 圆环扇 / 无孔多边形耳切 ⇒ 外轮廓精确挤出;**体积对账**:网格面积 vs bom 净面积 ≤1% 逐件通过)· **46/65 件显式缺口、不出文件**(★ **不造假几何**):圆孔需布尔/带孔三角化 **28** · 渐开线齿形 **8** · **体积对账超 1% 的 10**(车轮/吊耳/销 —— bom 口径差异待核,宁缺勿假)⇒ 逐件原因在 `assets/manifest.json` 的 gaps;守卫:manifest 记 `design/*.json` 逐件 SHA(AS_OF=2026-12-27)+ 逐资产 sha256(与四台同款 `sha256:` 前缀);生成器 `tools/build_assets.py --check` 内容哈希守卫 | g4-libs 回执(2026-12-27)· Lead 复核 |
+| 5 | ⚠️ **D · 性能第四轮:未做 ⇒ 顺延下一轮**(如实登记):三条病的「先量」输入**已备齐**(序列化 ≈1.0 ns/字节 ⇒ 削法 = 少渲染/少记录;L3 框架已分相 invoke 11.7% + 结果 JSON 6.9% + 槽准备 3.2%;谓词 27.0% **只能同一次求值内**改)⇒ **本轮不产 before/after 表** | p3-dxf 回执(2026-12-27) |
+| 6 | ★ **数字纪律**:一律照同事回执抄,不润色;没做的照实登记("未做 + 原因",如 joint.face_hold 若未完 ⇒ 写"未做 + 原因") | 本行 |
+| 7 | ★★ **工具小改(已落地)**:app 清单的点名提示**改为会话级只提示一次**(第一道门禁打全文;后续进程静默,由 ~/.cache 会话戳去重,键 = 未列集合 + 清单路径 + mtime ⇒ 集合或清单变了会重新提示;**缓存写不进去 ⇒ 退回每进程都提示,宁可吵不可哑**)—— 解决"七道门禁各打一遍"的刷屏;**点名信息不丢**(首行全文 + 戳文件同名单)、**不是静默跳过**(未列 app 依旧进不了门禁);实测:同集合三连跑 = 1 提示 + 2 静默 · 集合变化 ⇒ 重新提示 · 真仓四台输出逐字节不变(点名不触发) | `tools/app_registry.py::notice_line` · 本轮实测(~/.cache/simspace-app-registry 戳) |
+| 8 | ★ **入列前置警告(本轮实测发现)**:部分门禁有**逐 app 元数据表**(如 check_objects 的 `SPACE_FILE[app]` 字典)⇒ 新 app 入列后若该表没补 ⇒ 门禁会 KeyError 崩(本轮 demo 实测)⇒ ⇒ **Lead 把 flap-plane 加进清单前,九道门禁的逐 app 表要先行补齐** —— ★ **但这条已被 §3bu 的机器化清单修正**:实测**九条里只有一条真会崩**(`check_objects.py`,因为只有它读 manifest);其余八条根本不读 manifest ⇒ 补表 = **将来切清单化时的前置**,不是本轮的崩溃源 | 本轮 demo 实测(KeyError: 'flap-plane')· `tools/validate/check_objects.py:91` · §3bu 第 5 行 |
+
+### §3bu · 2026-12-27:★★ 小车**入列实测**(清单化门禁组逐条)—— 九条「入列前置」里只有一条真会崩 · 三个真缺口 · 主仓内核能跑小车场景
+
+> **一句话**:把 `flap-plane` 加进 `tools/apps.json` 之后,**九道制造级门禁逐条实测** ⇒ 拿到一份**机器给的**红项清单(不是推理),并顺手把「哪台设备过了哪些门禁」从散文变成**表**。
+
+#### 1 · 入列口径(Lead 拍板)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★ **空间真源 = `apps/flap-plane/models/definition-c.json`**(34/36 条薄覆盖指向它;definition-a/b 是 72 成员的粗场景,c/d/e 是 125 成员的全量场景)⇒ ⇒ 为了让既有门禁的 `apps/<app>/space/*.json` 口径成立 ⇒ 建**软链接** `apps/flap-plane/space/flap-plane.json → ../models/definition-c.json` ⇒ **同一 inode ⇒ 不产生第二份真源** | 实测:34/36 薄覆盖 `definition_ref` 指向 c · c/d/e 均 125 成员 · a/b 均 72 成员 |
+| 2 | ★ **入列 = 进 `tools/apps.json`** ⇒ 清单化的门禁组(**9 道**:check_manufacturing_parts.sh · order_readiness.py · check_objects.py · check_dynamic_cad_delivery.py · check_multi_model.py · check_request_schema.py · check_selected_variant.py · fidelity_guard.py · sync_export.py)自动带上小车 ⇒ **四台输出逐字节不变**(清单化的纪律第 1 条) | 本轮实测 |
+
+#### 2 · 九道门禁**逐条实测**(加完清单后立刻跑,不是推理)
+
+| # | 门禁 | 实测结果 | 性质 |
+|---|---|---|---|
+| 1 | `check_objects.py` | ✗ **KeyError: 'flap-plane'**(`SPACE_FILE[app]` 字典没这条)⇒ **已补条目**(并注明 flap-plane 的空间文件是软链接) | ★ **真崩溃**(唯一一条) |
+| 2 | `check_manufacturing_parts.sh` | ✗ **C1–C5 崩**:ezdxf 找不到 `apps/flap-plane/sheets/bay_01.dxf` ⇒ 根因 = 制造包行里的 `sheet`/`process_card` 路径是 **manufacturing 相对**,而门禁按 **app 目录相对**解析 ⇒ ⇒ **45 件自制件被误判「几何不可制造/缺失」+「工艺卡缺失」** | ★ **真 bug**(路径口径) |
+| 3 | `order_readiness.py` | ✓ 绿(基线不许回退),但 flap-plane **0/65** ⇒ 红项分解:几何 45 + 工艺卡 45(口径 bug,见上)· **外购件缺订购链接/型号 20** · **材料未声明 18** ⇒ ⇒ 后两项是**真缺口**(厂商目录没给 ⇒ **不许编**) | 混合(一半 bug 一半真缺口) |
+| 4 | `check_selected_variant.py` | ✗ 「所选变体 **baseline(P-G17 合并后基线)** 不在变体表里」⇒ 根因 = `selected` 里塞的是**描述文字**而不是变体 id ⇒ 修法:`selected="baseline"` + 建 `variants/baseline.json` | ★ **真 bug**(口径) |
+| 5 | `fidelity_guard.py` | ✗ 「**model_level=None 不在 levels 里**」⇒ fidelity.json 缺 `levels`/`model_level`;另有 G10 要求把空间里 **11 个函数**的粒度声明写出来 | ★ **真缺口**(声明缺) |
+| 6 | `check_dynamic_cad_delivery.py` | ✗ 「没有动态 CAD 交付包(`apps/flap-plane/run/out/dynamic-cad`)」⇒ 依赖 visual-map + 网格 + 信封 | ★ **真缺口**(未产出) |
+| 7 | `check_multi_model.py` | ⚠ **静默跳过**(★ 最阴的一条):`apps/flap-plane/space/` 不存在 ⇒ glob 空 ⇒ `continue` ⇒ **门禁绿得像查过,其实没查** ⇒ ⇒ 修法 = 上面第 1 条的软链接 ⇒ 这就是「静默漏掉」的活样本 | ★ **静默失效** |
+| 8 | `check_request_schema.py` | — 「该 app 没有落盘的请求(**显式跳过**)」⇒ **合规**(显式 ≠ 静默) | ✓ 合规 |
+| 9 | `sync_export.py` | ✓ 自动带上小车 ⇒ `apps-manufacturing/flap-plane/`(制造包 + catalog 快照)与 `apps-flap-plane/`(真源区)两处 | ✓ |
+
+#### 3 · ★ 三条被实测改写的判断(自己的推断被机器推翻)
+
+| # | 判断 | 实测 | 出处 |
+|---|---|---|---|
+| 1 | ★★★ **「九条逐 app 表都要补,否则加进清单就 KeyError 崩」—— 错**:实测**九条里只有一条真会崩**(`check_objects.py`,因为**只有它读 manifest**);其余八条各有自己的硬编码 app 列表 ⇒ **小车根本进不去** ⇒ ⇒ **补表 = 将来把它们切到清单化时的前置**,不是本轮的崩溃源 ⇒ ⇒ 教训:**「崩溃点」要数,不能推** | 本轮实测(8 道硬编码门禁跑下来全是绿的/静默的,没有 KeyError) | §3bt 第 8 行已改写 |
+| 2 | ★★ **「小车的 readiness 是 54/65」—— 与门禁口径打架**:制造包自带的 `readiness.json` 写 **54/65 就绪**,而权威门禁 `order_readiness.py` 判 **0/65** ⇒ 两个**都自称** `simspace-order-readiness/1.0` ⇒ ⇒ **小的那个在骗人** ⇒ 修法:readiness.json 改成**门禁同口径**(七项判据逐条重算),缺口照实写 | 本轮实测(0/65 vs 54/65) | `apps/flap-plane/manufacturing/readiness.json` · `tools/package/order_readiness.py` |
+| 3 | ★ **「小车还没进制造级门禁」这个状态本身是可以机器判的** ⇒ ⇒ 新工具 `tools/validate/check_app_gate_coverage.py`:扫全仓**按 app 跑**的脚本 ⇒ 判每个脚本的 app 来源(清单化 / 硬编码)⇒ 输出 **app × 脚本 覆盖矩阵**(✓/–)⇒ 两条硬红:① manifest 里的 app **一道门禁都没覆盖** ⇒ 清单在骗人;② 硬编码门禁列了 **manifest 里没有的 app** ⇒ 两套清单漂移;另**点名(不判红)**:逐 app **字典表**缺 manifest 里的 app ⇒ 「若把它加进这道门禁,运行时会 KeyError」(⇒ **只认字典(`{`);列表缺 app 只是少覆盖,矩阵里已看得出来 ⇒ 不混进点名,否则 69 条噪音埋掉真信号**)。实测:**143 个按 app 跑的脚本 · 清单化 11 · 硬编码 132** · **点名 21 条**(逐 app 字典表缺 flap-plane)· 四台**零漂移**(无硬红)⇒ 已挂进 `tools/check_all.sh` | 本轮实测 · `tools/validate/check_app_gate_coverage.py` · 表落 `docs/design/app-gate-coverage.md` |
+
+#### 4 · ★ 主仓内核**能跑**小车场景(证据链的地基)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **主仓内核可以直接跑小车的场景**:`kernel-rs/target/release/simspace-kernel --request <req> --envelope --registry /tmp/fp-registry` ⇒ `status=normal` · 判定「成立」· witness `x_body = 0.41450983390386903` —— ★ **与兄弟树旧信封逐位一致**(源树 `runs/` 里那份同值)⇒ ⇒ **小车场景不用等迁移就能出证据** | Lead 实测(2026-12-27)· 15000 步 ≈ 7.7 s |
+| 2 | ★★★ **但信封体积是拦路虎**:每条 **286 MB**(events **24 万**条 + execution_order **210 万**条)⇒ ★ `record_policy` 四种模式(full/delta/sampled/key_events)**实测都不影响这个量级**(都还是 286 MB)⇒ ⇒ 证据落盘只能走「**精简信封(records + provenance)+ 全量信封 sha256**」的路子(判定值四模式**逐位相同** ⇒ 记录策略不影响判定) | Lead 实测(四模式对照) |
+| 3 | ★ **`apps/*/run/out/*.envelope.json` 本来就在 .gitignore 里**(四台也一样)⇒ ⇒ 信封可以落盘不入库;**入库的是请求与摘要** ⇒ 这条与四台体例一致,不是为小车开的后门 | `.gitignore:51` · `git check-ignore -v` 实测 |
+
+#### 5 · ★ 小车**离「可下单」还差什么**(本轮实测后的诚实清单)
+
+| # | 阻塞项 | 性质 | 谁来解 |
+|---|---|---|---|
+| 1 | 45 件自制件的**几何/工艺卡路径口径**(manufacturing 相对 ⇒ 门禁解析不到) | **bug**,本轮已派修 | g4-libs |
+| 2 | **20 件外购**缺订购链接/型号 · **18 件**材料未声明 | **真缺口**(厂商目录没给 ⇒ **不许为入列放宽判据**)⇒ 需**人工采购数据** | 需人 |
+| 3 | **46/65 件无网格**(圆孔布尔 28 · 齿形 8 · 体积口径 10)⇒ ⇒ **装配 STEP 不完整 ⇒ 下单包的 O6「精确档 CAD 齐备」无法诚实满足** ⇒ ⇒ **本轮不出下单包**(出了就是半成品) | **真缺口** ⇒ 登记,不造假 | 下一轮(网格真值) |
+| 4 | `models/physics-gaps.json` 里的 `aero.lift`/`aero.drag` 仍缺 ⇒ 飞不起来(本车是地面车 ⇒ 不阻塞地面结论) | 已登记 | — |
+
+### §3bv · 2026-12-27:★★ 小车**入列的三个机制决定**(ADR-0076 显式豁免 · 主库之外的模型登记册 · domain 不新增词汇)
+
+> **一句话**:小车入列把三件**框架层**的事逼到了台面上 —— ① 「缺件」怎么在门禁里**如实表达**;
+> ② 「主库之外还有模型」怎么**有册可查**;③ 分类词汇**能不能新增**。三条都定了,都写了 ADR 或落到数据文件。
+
+#### 1 · ADR-0076 · 门禁的「显式豁免」(缺件可以登记,但不许冒充通过)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **问题**:门禁只有「通过 / 红」两个出口,但一台设备**确实做不出**某件交付物时,现实有第三种状态。现有机制(如动态 CAD 的 `motion.expected="none"` + `--motion-why` + 「理由必须在 `fidelity.json` 里逐字出现」)证明了这条路可行,但它是**逐项特化**的 ⇒ 每来一个新交付物就复制一遍 ⇒ **不可推广** | ADR-0076 §1 |
+| 2 | ★★ **决策**:豁免**逐 app 逐项**声明,写在**该 app 自己的** `catalog/fidelity.json` 的 `known_boundaries` 里(`code` = 交付物名 + `detail` **不许为空**)⇒ 门禁缺件时先查登记:有 ⇒ 打印「**未交付**」**不判红**(⚠ 输出行**不许**显示 ✓,不算进「齐备」口径);无 ⇒ **照旧判红**。★ **豁免只对「交付物在不在」这一层有效** ⇒ 判据/哈希/几何一律照旧红;★ **不许在门禁里写死 app 名** | ADR-0076 §2 · `docs/adr/0076-gate-explicit-exemption.md` |
+| 3 | ★★ **否掉的四个备选**:① **交半成品**(动态 CAD 只含 19/65 件有网格的件)—— 门禁只查「文件在不在 + 材质自洽」⇒ **半成品会静默通过** ⇒ 这正是本项目反复治的病;② **把 app 移出清单**(= 不入列)⇒ 已经做好的制造包/就绪度/对象层/粒度声明白做,且违反「不许静默跳过」;③ **门禁永远红** ⇒ 红项的信号价值被稀释;④ **门禁里写死 app 名** ⇒ 责任进了门禁,app 侧看不到 | ADR-0076 §3 |
+| 4 | ★ **小车侧落地**:该 app 的 `fidelity.json` 登记了三条 —— `DYNAMIC-CAD`(**46/65 件无网格 ⇒ 装配几何不完整 ⇒ 不出半成品**)· `ASSEMBLY-PACKAGE`(装配层级/爆炸图未产出)· `PHYSICAL-CLOSURE`(实物闭环对账未产出)⇒ 三条**逐条一件交付物**;★ 判据/哈希/几何层**没有任何豁免**(check_objects 六层 19 对象红 0 · fidelity_guard 全绿) | g4-libs 回执 · Lead 复核 |
+
+#### 2 · **主库之外的模型**登记册(新数据文件 · 不是新系统概念)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **触发**:空间真源进仓(本轮给小车建了 `space/flap-plane.json` 软链接)⇒ ⇒ L-11 立刻报 **7 处**「空间用了清单里没有的模型 id ⇒ 清单不是全集」(`mech.dyn` / `mech.gravity` / `mech.publish` ×2 / `joint.demand` / `joint.face` / `contact.hertz`)⇒ ⇒ **这不是清单写错,是「主库之外还有模型」这件事从来没被登记过** | L-11 实测(2026-12-27)· `tools/validate/check_space_library_reads.py` |
+| 2 | ★★ **事实**:扩展 C ABI + `simspace-kernel --registry <目录>` **本来就是既有机制** ⇒ 空间**可以**用主库以外的模型 ⇒ ⇒ 兄弟树 flap-plane 的私有扩展(`ext/{aero,joint,mech}_ext.c` 注册 **22** 个 id)与接触家族库(`contact_ext.c` 注册 **30** 个 id)都是这种 | `models/external-libraries.json` · 源树只读 |
+| 3 | ★★ **决策**:新增 **`models/external-libraries.json`**(数据文件,登记「哪个库 · 哪些 id · 来自哪一行 · 是否已入主库」)⇒ ⇒ L-11 改为:库外 id **已登记** ⇒ **点名不判红**(⚠ 同时点名「**读集无法对账**」—— 这一类漂移对它**不设防**,只能等入库);**未登记** ⇒ **照旧判红** | `models/external-libraries.json` · `tools/validate/check_space_library_reads.py` |
+| 4 | ★ **逐条出处可查**:22 个 id 全部带 `ext/<file>.c:<行号>`(例:`mech.dyn` → `mech_ext.c:907` · `contact.hertz` → `contact_ext.c:2740`)⇒ ⇒ 「库外模型」从此**不是黑箱** | 同上 |
+
+#### 3 · **domain 词汇不新增**(p3-dxf 的两条新条目踩到这条)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★ `model_catalog --validate` 红 2:新入库的 `mech.check_balance`(domain=`mechanism`)与 `aero.check_cg`(domain=`aero`)**用了 catalog 里没有的 domain 值** ⇒ ⇒ **分类词汇新增 ⇒ 门禁红** | `python3 tools/model_catalog.py --validate` 实测 |
+| 2 | ★ **裁决**:按 **ADR-0075 的先例**(aero.prop 归 `fluid` · aero.drive 归 `kinematics` ⇒ **复用既有 domain,不新增词汇**)⇒ ⇒ 重映射:`mech.check_balance` → **`contact`**(判据读的就是**接触法向力**之和)· `aero.check_cg` → **`fluid`**(与 aero.prop 同域)⇒ ⇒ 改后 `--validate` **0 项失败** | Lead 裁决 · `models/catalog.json` |
+
+#### 4 · A3 回执的实数(小车离「可下单」更近了)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **外购 20 件的厂商数据:20/20 全部挖到**(源树 `docs/采购清单.md` §2 A1/A2/A3,只读引用)⇒ 逐件填进 `package.json`(`vendor_model` / `order_url` / `material` / `source_geometry.vendor_source` + `trust_source` 出处)⇒ ⇒ **就绪度 45/65 → 54/65**;对照表落 `apps/flap-plane/manufacturing/vendor-sourcing.md` | g4-libs 回执 · Lead 复核 |
+| 2 | ★★ 挖到的具体件:GA25-370 电机(**厂商页实链**)· Adafruit 3521 LR6 电池 · 5×10 玻璃管保险丝 1A/250V · 1模 20T:20T 伞齿轮对(⌀3 孔)· ISO 2338/DIN 6325 m6 销 · `shaft_prop_01`(**免购**=电机自带输出轴)⇒ ★ **仍 11 件未就绪**:13 根棒料切制件(轴/销)——**唯一真缺口 = 钢种目录未给**(规格 ⌀3.0 h8 已够下单棒料) | 同上 |
+| 3 | ★★ **10 件「体积对账超 1%」逐件量化后分类**(无一可「直接出件」⇒ **阈值未动 · 覆盖维持 19**):`wheel_l/r` = **盘网格算错**(4×⌀8 减重孔 + ⌀3 轴孔未建模 ⇒ 1469.2 vs 1310.0 = +12.2%,**bom 对**)⇒ 需多孔盘布尔;`pylon×4` = **bom 净面积含拼版搭头**(105.1 = 88.0 + ~17.1,搭头尺寸不在 outline 真源)⇒ 口径缺口;`dowel_cl/cr/rl/rr` = **代理轮廓**(rect 装配代理 vs 真件 ⌀3 圆杆,差 1.3~1.6%)⇒ 按 outline 出网格 = **假几何** ⇒ 待真件回填 | 同上 |
+| 4 | ★ **切割工序参数已迁**:`package.json` 顶层 `cutting_process`(割缝 0.20 / 补偿 δ=0.10 / 17 道盲槽第二道铣 / 可切性 45/45,**逐条带源树行号**)· `assumptions.json` 新增 **A-6**(功率/速度/焦距「由机器定」⇒ 未定登记为缺口) | 同上 |
+
+### §3bw · 2026-12-27:★★ 小车**正式入列**为第五台 app —— r89 中止 · r90 一红 · **r91 = PASS=69 FAIL=0**
+
+> **一句话**:小车从「造出来的模型」变成「**进了制造级门禁清单的第五台 app**」——
+> 9 道清单化门禁逐条绿 · 2 道 glob 门禁自动带上它 · 就绪度 45/65 → **54/65** ·
+> 判据证据 **128 条全过** · 导出 **189 一致 / 0 不一致**。
+
+#### 1 · 入列的**实测**结果(九道清单化门禁逐条)
+
+| # | 门禁 | flap-plane 的结果 | 备注 |
+|---|---|---|---|
+| 1 | `check_manufacturing_parts.sh` | ✓ **C1–C6 全绿**(self=45 · stl=0 · sheet=45 · buy=20) | G2 按四台口径改写为「每件制造几何已产出(M4)」并标**已收口**;切割参数缺口另起 G7 |
+| 2 | `order_readiness.py` | ✓ **54/65**(自制 45 全就绪 · 外购 20 件里 9 件就绪) | ★ 厂商数据 **20/20 从源树挖到** ⇒ 45→54;剩 11 件唯一真缺口 = **钢种目录未给** |
+| 3 | `check_objects.py` | ✓ **对象 19 个 · 红项 0**(六层重算) | 19 = 有网格的 19 件 ⇒ 与 46 件缺口口径一致 |
+| 4 | `check_multi_model.py` | ✓ **空间 1 个 · 函数 11 个 · 写集冲突 0** | ★ 靠 `space/flap-plane.json` 软链接 ⇒ 修掉了「**静默跳过**」那一条 |
+| 5 | `fidelity_guard.py` | ✓ **全绿**(粒度 L4 · 覆盖现象 7 · 11 个函数逐个声明) | G10 的差集已点名 |
+| 6 | `check_selected_variant.py` | ✓ **baseline 判据 128 条全过** | 负控四族(fit / fit-loose / gear-mesh-flip / joint_face_hold-flip)**单独归入 `negative_controls`** ⇒ 不进判据集 |
+| 7 | `check_request_schema.py` | ✓ **全绿** | `run/out/` 里放的是**装配后的可执行请求**(顶层 = space_id/definition/steps/params/judge/probes) |
+| 8 | `check_dynamic_cad_delivery.py` | ✓ 绿,输出「**未交付**」(ADR-0076 显式豁免) | ★ **不是 ✓** ⇒ 收件人一眼看出这台缺了什么 |
+| 9 | `check_app_gate_coverage.py`(**本轮新增**) | ✓ **无硬红**(点名 20 条) | app × 门禁 覆盖矩阵 |
+| + | **glob 覆盖的两道**(不读清单,但按 `apps/*/` 扫全 app) | `check_asset_layer.sh` A9(**0/189** 面朝外)· `check_space_library_reads.py`(**7 处库外扩展点名**) | ★ 这是「入列」的**副作用**:小车自动进了这两道 ⇒ 两道都暴露了真问题 ⇒ 都已收口 |
+
+#### 2 · 三次跑批的**如实记录**(中止与红项都是证据)
+
+| # | 跑批 | 结果 | 根因与处置 |
+|---|---|---|---|
+| 1 | **r89** | **中止**(未出结论) | ★ 资产层 **A9 判红**:3 件网格**面朝内**(fuse_01 −50.0 / wing_r_01 −1700.4 / wing_r_boom_01 −617.8 mm³)⇒ 根因 = 挤出后**没统一定向**(绕向随轮廓顶点序)⇒ ⇒ 修法在**生成器**(带符号体积为负 ⇒ 翻绕向 + 重算法线)⇒ 不是手改 JSON |
+| 2 | **r90** | **PASS=68 FAIL=1** | 唯一红项 = **物理覆盖度对账(九案例)** ⇒ 根因 = B① 把 `flight_stability` 的台账状态写成 `gap="partial"`,而台账体例是「**gap 指向缺的那一环** + `partial=true`」(同 hysteresis / hull_bending / pressure_control / force_feedback)⇒ ⇒ 按体例修台账 + `make_physics_cases.py` **重生成需求侧** ⇒ 覆盖数:已覆盖 22 · **部分覆盖 4→5** · 需新机制 5→4 ⇒ **缺口既不增也不减** |
+| 3 | **r91** | **PASS=69 FAIL=0 · 全链全绿** | 比 r88 多 1 项 = 新增的覆盖对账门禁;★ **四台的逐 app 输出逐字节不变**(只有「合计」与全局标题因多了一台而变 —— 标题不改就是**说假话**) |
+
+#### 3 · 小车**离「可下单」还差什么**(本轮收口后的诚实清单)
+
+| # | 阻塞项 | 性质 | 谁来解 |
+|---|---|---|---|
+| 1 | **46/65 件无网格**(圆孔布尔 28 · 渐开线齿形 8 · 口径/代理轮廓 10)⇒ ⇒ 装配 STEP 不完整 ⇒ ⇒ **动态 CAD 交付包与下单包(O6 精确档)都做不出** ⇒ ⇒ 本轮**交的是显式登记,不是半成品** | **真缺口** | 下一轮:从 DXF 内轮廓生成带孔网格(28 件)+ 补真源(10 件) |
+| 2 | **11 件外购缺钢种**(13 根棒料切制件)⇒ 规格 ⌀3.0 h8 已够下单棒料 | **真缺口**(厂商目录没给) | 需人(采购页) |
+| 3 | **18 件材料未声明** | **真缺口** | 需人 |
+| 4 | **7 个库外私有扩展未入主库**(mech.dyn / mech.gravity / mech.publish / joint.demand / joint.face / contact.hertz)⇒ ⇒ 它们的**读集无法对账**(L-11 点名) | 已登记(`models/external-libraries.json`) | 下一轮:提升入库(与 B② 同批) |
+| 5 | **B② `joint.face_hold`(56 面)未入库** ⇒ `struct.connection_failure` 缺口不变 | 已登记(§13.3) | 下一轮 |
+| 6 | **D 性能第四轮未做** | 已登记 | 下一轮 |
+
+#### 4 · 交付与导出
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★ **外部交付目录同步**:**189 一致 / 0 不一致** · **1638 条软链接**;新增 `apps-manufacturing/flap-plane/`(第五台进制造区)· `apps-flap-plane/{assets,run,space}`(新) | `python3 tools/package/sync_export.py` |
+| 2 | ★ **小车证据链**:主仓内核**直接跑**小车场景(15000 步 ≈ 8 s · `x_body = 0.41450983390386903` 与兄弟树旧信封**逐位一致**)⇒ 38 条请求 ⇒ **精简信封 + results.json**;全量信封 **286 MB/条**(events 24 万 + execution_order 210 万;`record_policy` 四模式**实测都不影响量级**)⇒ ⇒ 证据只能以「精简件 + 全量件 sha256 + 可逐位复现的复跑命令」的形式入库 | §3bu 第 4 节 · p3-dxf 回执 |
+
+#### 5 · ★ 「确定性自检」撞上**内核签发时间戳** ⇒ 结论改写(方法论一条)
+
+| # | 结论 | 出处 |
+|---|---|---|
+| 1 | ★★★ **两遍「逐字节一致」这个自检,在信封层面**不可能通过**:Lead 实测两遍跑批的 38 份精简信封**逐件哈希都不同** ⇒ ⇒ 逐字段 diff 定位出三处差异:① `provenance.full_envelope_sha256`(全量信封含内核签发时间戳 ⇒ 哈希随之变)② `summary.budget_used.wall_seconds`(**墙钟**,天然变)③ `provenance.kernel_git_commit`(两遍之间**仓库 HEAD 动了**(f5d85bc → e044a34)⇒ 这是**提交位移**,不是随机性) | Lead 实测(2026-12-27)· `apps/flap-plane/run/out/envelope-sha256s.txt` 的逐件复算 |
+| 2 | ★★ **但判据内容是确定的**:同一请求两遍的 `records`(**判定结论 + witness 的量/值/阈值/裕度**)⇒ **逐字段完全一致** ⇒ ⇒ ⇒ **确定性自检必须比「判据记录」,不是比「信封字节」** ⇒ ⇒ 这是**方法论**的一条:凡带签发时间戳/墙钟的产物,**字节级复现承诺就是假的** ⇒ ⇒ 该比的比「内容」,该注的注「用的是哪个提交」 | 同上(`records identical: True`) |
+| 3 | ★★ **顺带实测到一个真缺陷(Lead 自己踩到)**:证据脚本的**过滤模式**(`make_evidence.sh <名字>`)会**覆盖聚合产物** `results.json` ⇒ ⇒ 过滤跑一次 ⇒ 聚合从 41 键 / 128 判据行塌成 4 键 / 1 行 ⇒ ⇒ **修法**:过滤跑**不许写聚合**(或与已有聚合**合并**)⇒ ⇒ 本轮已重新全量跑恢复(41 键 · baseline 34 请求 / 128 判据行 / 全 ok) | Lead 实测 · p3-dxf 回执 |
+| 4 | ★ **证据的「内核提交号」要随提交动**:证据是用 `e044a34` 的内核跑的 ⇒ ⇒ 收件人复核时以**仓内那条记录**为准 ⇒ ⇒ 「这份证据对应哪个提交」是**证据的一部分**,不是元数据 | 同上 |

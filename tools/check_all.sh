@@ -172,6 +172,7 @@ run "订单就绪度 + 基线不回退"   python3 tools/package/order_readiness.
 echo "--- 全局与外部 ---"
 # ★ 门禁脚本自检(G1–G2)：抓「门禁项其实没跑」这类**静默失效**(本轮真抓到过 ⇒ 嵌套在 bash -c 里的 run 会被子 shell 静默吞掉)
 run "门禁脚本自检 G1–G2"          python3 tools/validate/check_gate_script.py
+run "app × 门禁 覆盖对账(清单化 vs 硬编码)" python3 tools/validate/check_app_gate_coverage.py --json artifacts/benchmark/app-gate-coverage.json --md docs/design/app-gate-coverage.md
 run "模型库目录对账"            python3 tools/model_catalog.py --validate
 run "零件接口/类型层"          python3 tools/validate/check_interfaces.py
 run "多模型同体体检(ADR-0057)"  python3 tools/validate/check_multi_model.py

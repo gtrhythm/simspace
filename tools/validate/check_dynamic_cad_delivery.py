@@ -45,6 +45,37 @@ def _read(path):
         return fh.read()
 
 
+def exemption(app, code):
+    """★ **显式豁免**(ADR-0076):该 app 是否在**自己的** `fidelity.json` 里登记了
+    「这件交付物还没交 + 为什么」。
+
+    ★ 口径(见 docs/adr/0076-gate-explicit-exemption.md):
+      ① 登记写在 `apps/<app>/catalog/fidelity.json` 的 `known_boundaries` 里,
+         条目 `{"code": "<交付物>", "level": "缺口"|"未交付", "detail": "<原因>"}`;
+      ② **原因不许为空**(空的等于没登记);
+      ③ 有登记 ⇒ 打印「未交付」(**不判红**)⇒ ⚠ **豁免 ≠ 通过**:输出行不许显示 ✓;
+      ④ 没有登记 ⇒ **判红**(本 ADR 之前的行为一字不变);
+      ⑤ 豁免只对「**交付物是否存在**」这一层有效 ⇒ 判据/哈希/几何 一律照旧判红。
+    """
+    p = os.path.join(ROOT, "apps", app, "catalog", "fidelity.json")
+    if not os.path.exists(p):
+        return None
+    try:
+        doc = json.loads(_read(p))
+    except Exception:
+        return None
+    for b in (doc.get("known_boundaries") or []):
+        if not isinstance(b, dict):
+            continue
+        if str(b.get("code") or "").strip() != code:
+            continue
+        detail = str(b.get("detail") or "").strip()
+        if not detail:
+            continue
+        return "%s(%s)" % (detail, b.get("level") or "缺口")
+    return None
+
+
 def check_app(app):
     """返回 (problems, info_lines)"""
     problems = []
@@ -54,6 +85,11 @@ def check_app(app):
     fid = os.path.join(ROOT, "apps", app, "catalog", "fidelity.json")
 
     if not os.path.isdir(pkg):
+        exc = exemption(app, "DYNAMIC-CAD")
+        if exc:
+            # ★ 显式豁免 ⇒ 报「未交付」,**不判红**;但也不许显示成「齐备」
+            info.append("未交付动态 CAD 交付包(ADR-0076 显式豁免 · 已在该 app 的 fidelity.json 登记:%s)" % exc)
+            return problems, info
         problems.append("%s: 没有动态 CAD 交付包(%s)" % (app, os.path.relpath(pkg, ROOT)))
         return problems, info
 
@@ -111,7 +147,7 @@ def main():
         probs, info = check_app(app)
         problems.extend(probs)
         lines.append("  · %-24s %s" % (app, "；".join(info) if info else "—"))
-    print("== 动态 CAD 交付包(四台设备) ==")
+    print("== 动态 CAD 交付包(app 清单 %d 台)==" % len(APPS))
     for ln in lines:
         print(ln)
     if problems:
@@ -119,7 +155,7 @@ def main():
         for p in problems:
             print("  ✗ " + p)
         return 1
-    print("结果:四台设备的动态 CAD 交付包齐备且口径自洽")
+    print("结果:清单内各 app 的动态 CAD 交付包齐备且口径自洽(「未交付」项已在各 app 的 fidelity.json 登记)")
     return 0
 
 

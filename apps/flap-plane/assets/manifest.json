@@ -1,0 +1,643 @@
+{
+ "format": "simspace-asset-manifest/1.0",
+ "app": "flap-plane",
+ "root": "..",
+ "created": "2026-12-27",
+ "policy": {
+  "bytes_in_repo": "仓库内自产(本生成器程序化生成)⇒ 字节在仓库里",
+  "evidence_allowed": "能进证据轨(可反查+可复现)",
+  "display_allowed": "能进展示轨(只影响观感)"
+ },
+ "generator": "apps/flap-plane/tools/build_assets.py",
+ "content_guard": {
+  "as_of": "2026-12-27",
+  "source_sha256": {
+   "cad-derived.json": "0169175bd97cd5dee4dcbe9bef06216ad378a3af3260f97499ad538eac0b2bb1",
+   "derived.json": "ae85e4de521c9c5f915960e1fc8208073cf742baa8dee076c0b2146d5e6ddeff",
+   "joints.json": "1f4886dff957d552a9caf67954c92b0951417f937becbd5bdc828dfd4b893344",
+   "parameters.json": "d670a1ab6dabe3e0ebffc0678ec0ae759a61aa643bf3aef1e4612da2c390a329",
+   "parts.json": "2404f5c52ba8995f7d65098a978fdec1a7b9f6bb57c1d764a37c23d7c2cf388c"
+  },
+  "note": "★ 内容哈希守卫:design/*.json 变了 ⇒ 必须重跑本生成器并同步本清单(体例照 apps/telehand/tools/build_space.py 的 CATALOG_AS_OF/CONTENT_SHA256);核对 = sha256(assets/meshes/*.mesh.json) 与 assets[].sha256 逐条一致"
+ },
+ "counts": {
+  "parts_total": 65,
+  "meshes": 19,
+  "gaps": 46
+ },
+ "gaps": [
+  {
+   "part_id": "deck_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle,rect)"
+  },
+  {
+   "part_id": "rail_l_01",
+   "outline": "tabbed_rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle,rect)"
+  },
+  {
+   "part_id": "rail_r_01",
+   "outline": "tabbed_rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle,rect)"
+  },
+  {
+   "part_id": "nose_beam_01",
+   "outline": "poly",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "tail_beam_01",
+   "outline": "poly",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "mid_wall_01",
+   "outline": "poly",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "motor_mount",
+   "outline": "poly",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "bay_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle,rect)"
+  },
+  {
+   "part_id": "bay_strap_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "gt_in_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "gt_mid_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "gt_mid_pin_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "gt_out_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "gt_d_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "gt_e_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "prop_01",
+   "outline": "poly",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wheel_l_01",
+   "outline": "disc",
+   "reason": "几何缺口:outline 缺 4×⌀8 减重孔+⌀3 轴孔(多孔盘布尔)⇒ 我的盘网格算大 1469.2 vs bom 净面积 1310.0 mm²(+12.2%;bom 对)⇒ 待多孔盘求值"
+  },
+  {
+   "part_id": "wheel_r_01",
+   "outline": "disc",
+   "reason": "几何缺口:outline 缺 4×⌀8 减重孔+⌀3 轴孔(多孔盘布尔)⇒ 我的盘网格算大 1469.2 vs bom 净面积 1310.0 mm²(+12.2%;bom 对)⇒ 待多孔盘求值"
+  },
+  {
+   "part_id": "crank_l_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "crank_r_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "rod_l_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "rod_r_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wing_l_lug_b_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wing_l_lug_s_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wing_r_lug_b_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wing_r_lug_s_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "pylon_l_a_01",
+   "outline": "tabbed_rect",
+   "reason": "口径缺口:bom 净面积含拼版工艺搭头(mesh 外轮廓 88.0 vs bom 105.1 mm²,差 17.1 mm²=+19.4%;搭头尺寸不在 outline 真源)⇒ 待真源补搭头尺寸"
+  },
+  {
+   "part_id": "pylon_l_b_01",
+   "outline": "tabbed_rect",
+   "reason": "口径缺口:bom 净面积含拼版工艺搭头(mesh 外轮廓 88.0 vs bom 105.1 mm²,差 17.1 mm²=+19.4%;搭头尺寸不在 outline 真源)⇒ 待真源补搭头尺寸"
+  },
+  {
+   "part_id": "pylon_r_a_01",
+   "outline": "tabbed_rect",
+   "reason": "口径缺口:bom 净面积含拼版工艺搭头(mesh 外轮廓 88.0 vs bom 105.1 mm²,差 17.1 mm²=+19.4%;搭头尺寸不在 outline 真源)⇒ 待真源补搭头尺寸"
+  },
+  {
+   "part_id": "pylon_r_b_01",
+   "outline": "tabbed_rect",
+   "reason": "口径缺口:bom 净面积含拼版工艺搭头(mesh 外轮廓 88.0 vs bom 105.1 mm²,差 17.1 mm²=+19.4%;搭头尺寸不在 outline 真源)⇒ 待真源补搭头尺寸"
+  },
+  {
+   "part_id": "pylon_l_a_lug_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "pylon_l_b_lug_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "pylon_r_a_lug_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "pylon_r_b_lug_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "dowel_cl_01",
+   "outline": "rect",
+   "reason": "代理轮廓:钢件 outline 是 rect 装配代理(质量口径 steel_cylinder,真件=⌀3 圆杆)⇒ 按 outline 出网格=假几何(mesh 23.4 vs bom 23.1 mm²,差 1.3%)⇒ 待真件数据回填"
+  },
+  {
+   "part_id": "dowel_cr_01",
+   "outline": "rect",
+   "reason": "代理轮廓:钢件 outline 是 rect 装配代理(质量口径 steel_cylinder,真件=⌀3 圆杆)⇒ 按 outline 出网格=假几何(mesh 22.5 vs bom 22.2 mm²,差 1.4%)⇒ 待真件数据回填"
+  },
+  {
+   "part_id": "dowel_rl_01",
+   "outline": "rect",
+   "reason": "代理轮廓:钢件 outline 是 rect 装配代理(质量口径 steel_cylinder,真件=⌀3 圆杆)⇒ 按 outline 出网格=假几何(mesh 18.6 vs bom 18.3 mm²,差 1.6%)⇒ 待真件数据回填"
+  },
+  {
+   "part_id": "dowel_rr_01",
+   "outline": "rect",
+   "reason": "代理轮廓:钢件 outline 是 rect 装配代理(质量口径 steel_cylinder,真件=⌀3 圆杆)⇒ 按 outline 出网格=假几何(mesh 18.6 vs bom 18.3 mm²,差 1.6%)⇒ 待真件数据回填"
+  },
+  {
+   "part_id": "gt_bevel_drive_e_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "gt_bevel_drive_i_01",
+   "outline": "spur_gear",
+   "reason": "spur_gear(真齿廓需渐开线求值)"
+  },
+  {
+   "part_id": "shaft_bevel_i_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "bevel_mount_01",
+   "outline": "poly",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wing_l_boom_lug_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "wing_r_boom_lug_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "bearing_lug_c_a_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  },
+  {
+   "part_id": "bearing_lug_c_b_01",
+   "outline": "rect",
+   "reason": "圆孔需布尔/带孔三角化求值(hole types: circle)"
+  }
+ ],
+ "gap_rule": "★ 不造假几何:渐开线齿形与圆孔布尔本轮算不出来 ⇒ 这些件**不出网格文件**,逐件登记原因",
+ "assets": [
+  {
+   "asset_id": "asset://mesh/motor_01",
+   "kind": "geometry",
+   "path": "assets/meshes/motor_01.mesh.json",
+   "sha256": "sha256:cbfe27c8d4e3eb2e5bbf11fa71c135c24c5e92e18ef635ee62acaa4bce295bee",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "motor_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/batt_01",
+   "kind": "geometry",
+   "path": "assets/meshes/batt_01.mesh.json",
+   "sha256": "sha256:0131d698ff732dcce896715f5c7bea6e7a9d6e2a90b6f751b7775b5599227940",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "batt_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/batt_02",
+   "kind": "geometry",
+   "path": "assets/meshes/batt_02.mesh.json",
+   "sha256": "sha256:82130de7336812d513d0fb47c34c70c935ec3cf15ec973c069182d5f0394d892",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "batt_02",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/fuse_01",
+   "kind": "geometry",
+   "path": "assets/meshes/fuse_01.mesh.json",
+   "sha256": "sha256:268d2e9c200a4b58a1736f593b9f854fd4941e3cd552f1d627fa21cbaebd498e",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "fuse_01",
+   "outline_type": "rect"
+  },
+  {
+   "asset_id": "asset://mesh/shaft_prop_01",
+   "kind": "geometry",
+   "path": "assets/meshes/shaft_prop_01.mesh.json",
+   "sha256": "sha256:c7132fe4761ebead72510650e9616ea593bf16986cda1833c14cbc384bd16c5d",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "shaft_prop_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/shaft_b_01",
+   "kind": "geometry",
+   "path": "assets/meshes/shaft_b_01.mesh.json",
+   "sha256": "sha256:4cebec7444b7a081fa7a3659766e935873bdc281cf30a42955fe66582fd33f5b",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "shaft_b_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/shaft_c_01",
+   "kind": "geometry",
+   "path": "assets/meshes/shaft_c_01.mesh.json",
+   "sha256": "sha256:218241a04261553061ed20e30c4fb7266bdd4304eb827d64dddba1bf6380b46a",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "shaft_c_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/shaft_e_01",
+   "kind": "geometry",
+   "path": "assets/meshes/shaft_e_01.mesh.json",
+   "sha256": "sha256:873520d9e9c9088479d210ebc14689784e0c15b937989c29048efe80926d1249",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "shaft_e_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/axle_l_01",
+   "kind": "geometry",
+   "path": "assets/meshes/axle_l_01.mesh.json",
+   "sha256": "sha256:f94211414228dd9fb990d95f1f65b64cb87124e6a50c8234065fcfd84d14b6f6",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "axle_l_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/wing_l_01",
+   "kind": "geometry",
+   "path": "assets/meshes/wing_l_01.mesh.json",
+   "sha256": "sha256:b9d3fe28b6fb7f2d9c96f4487c540db9543e056079157d1313b2fdd124ee60b5",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "wing_l_01",
+   "outline_type": "poly"
+  },
+  {
+   "asset_id": "asset://mesh/wing_l_boom_01",
+   "kind": "geometry",
+   "path": "assets/meshes/wing_l_boom_01.mesh.json",
+   "sha256": "sha256:e9becdef5ff6cc6d2a9322186e296b3df0a34f1fa00447592fbcc1c34002e064",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "wing_l_boom_01",
+   "outline_type": "poly"
+  },
+  {
+   "asset_id": "asset://mesh/wing_r_01",
+   "kind": "geometry",
+   "path": "assets/meshes/wing_r_01.mesh.json",
+   "sha256": "sha256:6938bff75b862051239f3e4122df10c7e70a6f725041289dc15a95833db4294c",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "wing_r_01",
+   "outline_type": "poly"
+  },
+  {
+   "asset_id": "asset://mesh/wing_r_boom_01",
+   "kind": "geometry",
+   "path": "assets/meshes/wing_r_boom_01.mesh.json",
+   "sha256": "sha256:a347daa2f113a998032f004ade9b7002cbeb7f8b570555ab9e57897ca5efa94a",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "wing_r_boom_01",
+   "outline_type": "poly"
+  },
+  {
+   "asset_id": "asset://mesh/dowel_l_01",
+   "kind": "geometry",
+   "path": "assets/meshes/dowel_l_01.mesh.json",
+   "sha256": "sha256:bc760c55994901301ebf9d923c7552e708d38e2b7aa337534b46ed553e6cbf56",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "dowel_l_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/dowel_r_01",
+   "kind": "geometry",
+   "path": "assets/meshes/dowel_r_01.mesh.json",
+   "sha256": "sha256:6ee0b826963529d444f787baf3230e049e21a5b3c7f820e7ae2747cd66110a07",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "dowel_r_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/dowel_batt_01",
+   "kind": "geometry",
+   "path": "assets/meshes/dowel_batt_01.mesh.json",
+   "sha256": "sha256:6603b2a6b9f379daa7770f27994a32847ebb34998ed0866aeade22476f1e7b80",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "dowel_batt_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/dowel_batt_02",
+   "kind": "geometry",
+   "path": "assets/meshes/dowel_batt_02.mesh.json",
+   "sha256": "sha256:a329257287055494515ea56a6df766ce2719793f92db1aba7e451e676573cb0c",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "dowel_batt_02",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/bevel_e_01",
+   "kind": "geometry",
+   "path": "assets/meshes/bevel_e_01.mesh.json",
+   "sha256": "sha256:527f1985690fa1bc8d435ac610dfccce159c35618f07b5f9046554b7e1223726",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "bevel_e_01",
+   "outline_type": "disc"
+  },
+  {
+   "asset_id": "asset://mesh/bevel_w_01",
+   "kind": "geometry",
+   "path": "assets/meshes/bevel_w_01.mesh.json",
+   "sha256": "sha256:36a1d0337300b2d2e69d2dd2ae46d11e17f75f4d89b9ec308c95b4a2aae8b75a",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "bevel_w_01",
+   "outline_type": "disc"
+  }
+ ]
+}

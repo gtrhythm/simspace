@@ -1,0 +1,234 @@
+{
+ "schema": "simspace-external-model-libraries/1.0",
+ "note": "**主库之外的模型**登记册。★ 为什么需要:扩展 C ABI + `simspace-kernel --registry <目录>` **本来就是既有机制** ⇒ 空间**可以**用主库以外的模型(兄弟树的私有扩展 / 接触家族库就是这种)⇒ ⇒ 但「哪些是库外的、来自哪一行、是否已入主库」必须**有册可查** ⇒ ⇒ 否则 L-11 会把「空间用了库外模型」误报成「清单不是全集」⇒ ⇒ 空间真源一进仓(apps/<app>/space/*.json)就会撞上。★ 本文件**只登记事实**(来源·行号·是否已入主库)⇒ **不改任何门禁判据**:L-11 对**已登记**的库外模型**点名不判红**(读集无法对账,一并点名)⇒ **未登记**的库外 id 仍然**判红**(那才是真问题)。★ 两个源都**只读**。",
+ "libraries": [
+  {
+   "id": "flap-plane-ext",
+   "kind": "兄弟树私有扩展(C · 扩展 ABI v1 · 只读源树)",
+   "source": "/simspace-root/projects/simspace-apps/flap-plane/ext",
+   "build": "ext/libs/*.so(2026-11-23 编;头文件取自主仓 kernel-rs/include/simspace_ext.h ⇒ ABI 未变 ⇒ 不重编)",
+   "load": "simspace-kernel --request <r> --envelope --registry <目录>(目录里放这些 .so 的软链)",
+   "status": "共 22 个 id;其中 4 个**已入主库**(见 promoted);其余**未入库** ⇒ 缺口台账另记",
+   "model_ids": {
+    "aero.check_cg": {
+     "source": "aero_ext.c:506",
+     "promoted": "2026-12-27 入主库(catalog kind=criterion;p3-dxf B①)"
+    },
+    "aero.check_eq": {
+     "source": "aero_ext.c:505",
+     "promoted": null
+    },
+    "aero.check_ge": {
+     "source": "aero_ext.c:504",
+     "promoted": null
+    },
+    "aero.check_le": {
+     "source": "aero_ext.c:503",
+     "promoted": null
+    },
+    "aero.check_servo": {
+     "source": "aero_ext.c:507",
+     "promoted": null
+    },
+    "aero.drive": {
+     "source": "aero_ext.c:496",
+     "promoted": "2026-12-27 入主库(ADR-0075)"
+    },
+    "aero.prop": {
+     "source": "aero_ext.c:497",
+     "promoted": "2026-12-27 入主库(ADR-0075)"
+    },
+    "aero.publish": {
+     "source": "aero_ext.c:502",
+     "promoted": null
+    },
+    "aero.rudder": {
+     "source": "aero_ext.c:499",
+     "promoted": null
+    },
+    "aero.rudder_peak": {
+     "source": "aero_ext.c:501",
+     "promoted": null
+    },
+    "aero.surface": {
+     "source": "aero_ext.c:498",
+     "promoted": null
+    },
+    "aero.surface_peak": {
+     "source": "aero_ext.c:500",
+     "promoted": null
+    },
+    "joint.demand": {
+     "source": "joint_ext.c:382",
+     "promoted": null
+    },
+    "joint.face": {
+     "source": "joint_ext.c:383",
+     "promoted": null
+    },
+    "joint.face_hold": {
+     "source": "joint_ext.c:384",
+     "promoted": null
+    },
+    "mech.check_balance": {
+     "source": "mech_ext.c:913",
+     "promoted": "2026-12-27 入主库(catalog kind=criterion;p3-dxf B①)"
+    },
+    "mech.check_eq": {
+     "source": "mech_ext.c:912",
+     "promoted": null
+    },
+    "mech.check_ge": {
+     "source": "mech_ext.c:911",
+     "promoted": null
+    },
+    "mech.check_le": {
+     "source": "mech_ext.c:910",
+     "promoted": null
+    },
+    "mech.dyn": {
+     "source": "mech_ext.c:907",
+     "promoted": null
+    },
+    "mech.gravity": {
+     "source": "mech_ext.c:908",
+     "promoted": null
+    },
+    "mech.publish": {
+     "source": "mech_ext.c:909",
+     "promoted": null
+    }
+   }
+  },
+  {
+   "id": "contact-family-ext",
+   "kind": "接触家族扩展库(C · 扩展 ABI v1 · 只读)",
+   "source": "/simspace-root/lib/library/contact/ext",
+   "build": "libs/libcontact_ext.so",
+   "load": "simspace-kernel --request <r> --envelope --registry <目录>(与 flap-plane-ext 的 .so 放同一目录)",
+   "status": "共 30 个 id;其中 0 个**已入主库**(contact.stiffness 等);其余**未入库**",
+   "model_ids": {
+    "contact.adhesion": {
+     "source": "contact_ext.c:2773",
+     "promoted": null
+    },
+    "contact.adhesion_ellipse": {
+     "source": "contact_ext.c:2776",
+     "promoted": null
+    },
+    "contact.adhesion_ellipse_ok": {
+     "source": "contact_ext.c:2777",
+     "promoted": null
+    },
+    "contact.adhesion_ellipse_pressure": {
+     "source": "contact_ext.c:2782",
+     "promoted": null
+    },
+    "contact.adhesion_ellipse_pressure_ok": {
+     "source": "contact_ext.c:2783",
+     "promoted": null
+    },
+    "contact.adhesion_ellipse_size": {
+     "source": "contact_ext.c:2779",
+     "promoted": null
+    },
+    "contact.adhesion_ellipse_size_ok": {
+     "source": "contact_ext.c:2780",
+     "promoted": null
+    },
+    "contact.adhesion_ok": {
+     "source": "contact_ext.c:2774",
+     "promoted": null
+    },
+    "contact.bearing_ok": {
+     "source": "contact_ext.c:2741",
+     "promoted": null
+    },
+    "contact.damping": {
+     "source": "contact_ext.c:2764",
+     "promoted": null
+    },
+    "contact.damping_ok": {
+     "source": "contact_ext.c:2765",
+     "promoted": null
+    },
+    "contact.elastoplastic": {
+     "source": "contact_ext.c:2761",
+     "promoted": null
+    },
+    "contact.elastoplastic_ok": {
+     "source": "contact_ext.c:2762",
+     "promoted": null
+    },
+    "contact.face_bearing": {
+     "source": "contact_ext.c:2749",
+     "promoted": null
+    },
+    "contact.face_bearing_ok": {
+     "source": "contact_ext.c:2750",
+     "promoted": null
+    },
+    "contact.fatigue": {
+     "source": "contact_ext.c:2743",
+     "promoted": null
+    },
+    "contact.fatigue_crack": {
+     "source": "contact_ext.c:2767",
+     "promoted": null
+    },
+    "contact.fatigue_crack_ok": {
+     "source": "contact_ext.c:2768",
+     "promoted": null
+    },
+    "contact.fatigue_ok": {
+     "source": "contact_ext.c:2744",
+     "promoted": null
+    },
+    "contact.friction": {
+     "source": "contact_ext.c:2770",
+     "promoted": null
+    },
+    "contact.friction_ok": {
+     "source": "contact_ext.c:2771",
+     "promoted": null
+    },
+    "contact.hertz": {
+     "source": "contact_ext.c:2740",
+     "promoted": null
+    },
+    "contact.plastic": {
+     "source": "contact_ext.c:2752",
+     "promoted": null
+    },
+    "contact.plastic_line": {
+     "source": "contact_ext.c:2755",
+     "promoted": null
+    },
+    "contact.plastic_line_ok": {
+     "source": "contact_ext.c:2756",
+     "promoted": null
+    },
+    "contact.plastic_ok": {
+     "source": "contact_ext.c:2753",
+     "promoted": null
+    },
+    "contact.rainflow": {
+     "source": "contact_ext.c:2758",
+     "promoted": null
+    },
+    "contact.spectrum_ok": {
+     "source": "contact_ext.c:2759",
+     "promoted": null
+    },
+    "contact.wear": {
+     "source": "contact_ext.c:2746",
+     "promoted": null
+    },
+    "contact.wear_ok": {
+     "source": "contact_ext.c:2747",
+     "promoted": null
+    }
+   }
+  }
+ ]
+}

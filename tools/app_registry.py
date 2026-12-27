@@ -74,8 +74,33 @@ def red_line(audit: dict) -> str | None:
 
 
 def notice_line(audit: dict) -> str | None:
-    """audit 里有 unlisted ⇒ 返回**点名文本**(不判红);否则 None。"""
-    if audit.get("unlisted"):
-        return ("[app 清单] 磁盘上有但清单未列的 app(点名,不判红):%s —— 要进制造级门禁请加进 %s"
-                % (", ".join(audit["unlisted"]), audit["path"]))
-    return None
+    """audit 里有 unlisted ⇒ 返回**点名文本**(不判红);否则 None。
+
+    ★ **每进程只提示一次**(2026-12-27 改):同一次批量运行里七道门禁各打一遍 = 噪音
+      ⇒ 第一道打全文,后续进程静默(由 ~/.cache 的会话戳去重:键 = 未列 app 集合 + 清单路径 + mtime;
+      集合或清单变了 ⇒ 重新提示)。**缓存写不进去 ⇒ 退回"每进程都提示"**(宁可吵,不可哑)。
+      ★ 点名信息不丢:首行全文 + 戳文件里留有同一份名单;**这不是静默跳过** —— 未列 app 依旧
+        进不了门禁,只是提醒不再刷屏。
+    """
+    if not audit.get("unlisted"):
+        return None
+    text = ("[app 清单] 磁盘上有但清单未列的 app(点名,不判红):%s —— 要进制造级门禁请加进 %s"
+            % (", ".join(audit["unlisted"]), audit["path"]))
+    import hashlib
+    key = hashlib.sha256(json.dumps({
+        "unlisted": sorted(audit["unlisted"]),
+        "path": audit.get("path", ""),
+        "mtime": os.path.getmtime(audit.get("path")) if os.path.exists(audit.get("path", "")) else 0,
+    }).encode("utf-8")).hexdigest()
+    cache_dir = os.environ.get("XDG_CACHE_HOME") or os.path.expanduser("~/.cache")
+    stamp_dir = os.path.join(cache_dir, "simspace-app-registry")
+    stamp = os.path.join(stamp_dir, key)
+    if os.path.exists(stamp):
+        return None  # 同一集合已提示过 ⇒ 静默(信息在首行与戳文件里,未丢)
+    try:
+        os.makedirs(stamp_dir, exist_ok=True)
+        with open(stamp, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+    except OSError:
+        pass  # 缓存写不进去 ⇒ 下次照常提示(宁可吵,不可哑)
+    return text

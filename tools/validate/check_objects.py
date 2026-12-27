@@ -43,8 +43,12 @@ if _red:
 _notice = _notice_line(_APP_AUDIT)
 if _notice:
     print(_notice, file=sys.stderr)
+# ★ 逐 app 的空间真源文件名(app 目录下的 space/<名>)。
+#   flap-plane 的空间真源 = apps/flap-plane/models/definition-c.json ⇒ 用**软链接**
+#   apps/flap-plane/space/flap-plane.json 指向它(同一 inode ⇒ 不产生第二份真源)。
 SPACE_FILE = {"telehand": "telehand.json", "coffee-switch-actuator": "cs-actuator.json",
-              "lab-thermal": "lab-thermal.json", "laser-engraver": "le-engraver.json"}
+              "lab-thermal": "lab-thermal.json", "laser-engraver": "le-engraver.json",
+              "flap-plane": "flap-plane.json"}
 
 
 def sha256(path):
