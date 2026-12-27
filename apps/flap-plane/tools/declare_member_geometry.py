@@ -54,6 +54,13 @@ def main():
             "source": {"id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
                        "version": "1.0"},
         }
+        dm = json.load(open(mp, encoding="utf-8"))
+        vsz = dm["vertices"]
+        ext = [round(max(x[i] for x in vsz) - min(x[i] for x in vsz), 9) for i in range(3)]
+        gsz = {"id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+               "version": "1.0"}
+        for axis, val in zip(("x", "y", "z"), ext):
+            attrs["geom_size_%s" % axis] = {"dim": "m", "value": val, "source": dict(gsz)}
         # ★ source 串必须**全体成员一致**(kernel 按量名+mode 全局去重:不同成员同名量
         #   source 串不同 ⇒ SOURCE_MISMATCH;coffee 先例=全体同一条 build_space source)
         gs_src = {"id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
