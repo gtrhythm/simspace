@@ -122,6 +122,7 @@ fn main() {
     let mut steps = 200usize;
     let mut repeats = 5usize;
     let mut out_path: Option<String> = None;
+    let mut phases = false;
     let mut args = std::env::args().skip(1);
     while let Some(a) = args.next() {
         match a.as_str() {
@@ -131,6 +132,7 @@ fn main() {
                 repeats = args.next().expect("--repeats 缺值").parse().expect("repeats 非数字")
             }
             "--out" => out_path = Some(args.next().expect("--out 缺值")),
+            "--phases" => phases = true,
             other => {
                 eprintln!("未知参数 {other}");
                 eprintln!("用法:perf_probe [--request <request.json>] [--steps N] [--repeats N] [--out <baseline.json>]");
@@ -141,6 +143,16 @@ fn main() {
     if steps == 0 || repeats == 0 {
         eprintln!("steps/repeats 必须 > 0");
         std::process::exit(2);
+    }
+    #[cfg(not(feature = "profiling"))]
+    if phases {
+        eprintln!("[profiling] --phases 需要 profiling 构建:cargo build --release --manifest-path kernel-rs/Cargo.toml --features profiling");
+        std::process::exit(2);
+    }
+    #[cfg(feature = "profiling")]
+    if phases {
+        // ★ 留痕:这是**测量跑**(计时只读,信封字节不变;但别拿它当结果跑)
+        println!("[profiling] 测量跑:六相计时已开启(feature profiling)");
     }
 
     // ---- 装载(一次;重复用全新 Run)----
@@ -170,13 +182,46 @@ fn main() {
     let mut advance_ms = 0.0f64;
     let mut advance_steps = 0usize;
     let mut advance_calls = 0i64;
+    #[cfg(feature = "profiling")]
+    let mut phase_ns = [0u64; 6];
     for _ in 0..repeats {
+        #[cfg(feature = "profiling")]
+        simspace_kernel::profiling::take_report(); // 清零 ⇒ 各轮不串账
         let mut run = Run::new(&space, &registry, Json::obj(), Json::obj());
         let started = Instant::now();
         let (done, calls) = run_steps(&mut run, steps, false).expect("advance 失败");
         advance_ms += started.elapsed().as_secs_f64() * 1000.0;
         advance_steps += done;
         advance_calls += calls;
+        #[cfg(feature = "profiling")]
+        {
+            let rep = simspace_kernel::profiling::take_report();
+            for i in 0..6 {
+                phase_ns[i] += rep[i];
+            }
+        }
+    }
+
+    #[cfg(feature = "profiling")]
+    if phases {
+        let total: u64 = phase_ns.iter().sum();
+        let run_ns = advance_ms.max(1e-9) * 1.0e6; // 整个测量窗(repeats×steps)的 advance 纳秒
+        let per_step_ns = |ns: u64| ns as f64 / 1.0e6 / advance_steps.max(1) as f64;
+        println!("[profiling] 六相占比(advance 共 {} 步;窗口 = 全部 repeats):", advance_steps);
+        for (i, name) in simspace_kernel::profiling::PHASE_NAMES.iter().enumerate() {
+            let share = 100.0 * phase_ns[i] as f64 / run_ns;
+            println!(
+                "  {:<2} {}  占整步 {:.1}%  ({:.4} ms/步)",
+                i,
+                name,
+                share,
+                per_step_ns(phase_ns[i])
+            );
+        }
+        println!(
+            "  六相合计占整步 {:.1}%(其余 = 行为调用、scope_enter/exit 事件、作用域冻结、判据等;判据求值发生在信封构建 judge,不在 advance 窗口 ⇒ 另见 no_criteria 消融臂)",
+            100.0 * total as f64 / run_ns
+        );
     }
 
     // ---- hot_loop(只量子步 × 行为)× repeats 次 × steps 步 ----

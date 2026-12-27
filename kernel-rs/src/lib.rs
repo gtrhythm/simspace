@@ -22,6 +22,7 @@ pub mod fixtures;
 pub mod formula;
 pub mod graph;
 pub mod hertz;
+pub mod profiling;
 pub mod models;
 pub mod interfaces;
 pub mod json;

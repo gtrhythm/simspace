@@ -659,11 +659,13 @@ impl StateStore {
         let only_changed = mode == "delta";
         // 快照走**预渲染**路径(热路径:不为每条记录建 JSON 树)
         let block_size = self.policy.block_size.max(1);
-        let blocks: Vec<Json> = self
-            .snapshot_blocks(space, only_changed, block_size)
-            .into_iter()
-            .map(Json::raw)
-            .collect();
+        // ⑥ 快照渲染/落账(计时只读;渲染的就是这些块)
+        let blocks: Vec<Json> = crate::phase_time!(crate::profiling::PH_SNAPSHOT, {
+            self.snapshot_blocks(space, only_changed, block_size)
+                .into_iter()
+                .map(Json::raw)
+                .collect()
+        });
         let snapshot = crate::jobj! {
             "time" => Json::from_f64(time),
             "step" => Json::from_i64(step),

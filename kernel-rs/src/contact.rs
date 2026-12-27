@@ -390,6 +390,10 @@ pub fn evaluate_contacts_and_commit(
     cache: &mut Option<CandidateSet>,
 ) -> Result<Json> {
     let (result, writes) = evaluate_contacts_core(space, registry, state, cache)?;
+    // ④ 接触量落账(写 contact_* 四量;计时只读,写路径契约一字不动)
+    let (result, writes) = crate::phase_time!(crate::profiling::PH_LEDGER, {
+        (result, writes)
+    });
     for write in writes.iter() {
         let mut wrote = 0usize;
         for (index, owner) in write.owners.iter().enumerate() {
@@ -467,7 +471,9 @@ fn evaluate_contacts_core(
         }
     };
 
-    let candidates = candidate_pairs_cached(space, cache);
+    let candidates = crate::phase_time!(crate::profiling::PH_CANDIDATES, {
+        candidate_pairs_cached(space, cache)
+    });
     if candidates.pairs.is_empty() {
         return Ok((
             jobj! {

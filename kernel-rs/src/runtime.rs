@@ -1206,22 +1206,25 @@ impl<'a> Run<'a> {
                 right += 1;
             }
         }
-        for target in &established {
-            self.state.append_event(
-                EV_CONTACT_ESTABLISHED,
-                self.time,
-                self.step,
-                jobj! { "target" => Json::from_str(target) },
-            );
-        }
-        for target in &lost {
-            self.state.append_event(
-                EV_CONTACT_LOST,
-                self.time,
-                self.step,
-                jobj! { "target" => Json::from_str(target) },
-            );
-        }
+        crate::phase_time!(crate::profiling::PH_EVENTS, {
+            for target in &established {
+                self.state.append_event(
+                    EV_CONTACT_ESTABLISHED,
+                    self.time,
+                    self.step,
+                    jobj! { "target" => Json::from_str(target) },
+                );
+            }
+            for target in &lost {
+                self.state.append_event(
+                    EV_CONTACT_LOST,
+                    self.time,
+                    self.step,
+                    jobj! { "target" => Json::from_str(target) },
+                );
+            }
+        });
+        crate::phase_time!(crate::profiling::PH_EVENTS, {
         if let Some(unresolved) = result.get("unresolved").and_then(|v| v.as_arr()) {
             for entry in unresolved {
                 let target_id = entry
@@ -1247,6 +1250,7 @@ impl<'a> Run<'a> {
                 }
             }
         }
+        });
         self.last_contacts = current;
     }
 
@@ -1347,16 +1351,18 @@ impl<'a> Run<'a> {
             let record = if self.status == STATUS_BUDGET {
                 self.truncated_record(&criterion, target_id, &extra)
             } else {
-                let outcome = criteria::evaluate_criterion(
-                    self.space,
-                    self.registry,
-                    &criterion,
-                    &owner,
-                    target_id,
-                    &self.state,
-                    self.time,
-                    &extra,
-                );
+                let outcome = crate::phase_time!(crate::profiling::PH_CRITERIA, {
+                    criteria::evaluate_criterion(
+                        self.space,
+                        self.registry,
+                        &criterion,
+                        &owner,
+                        target_id,
+                        &self.state,
+                        self.time,
+                        &extra,
+                    )
+                });
                 if let Some(error) = outcome.error {
                     self.record_failure(&error);
                     if self.status == STATUS_NORMAL {

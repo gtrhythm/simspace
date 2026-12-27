@@ -8,6 +8,9 @@ license = "MIT"
 
 # 内核**零第三方依赖**(ADR-0040:不用 numpy/torch/pydantic 之类做内核依赖)。
 # 跑测器与生成器**也在这个 crate 里** ⇒ 同样不许引 serde / serde_json。
+[features]
+profiling = []
+
 [dependencies]
 
 [lib]
