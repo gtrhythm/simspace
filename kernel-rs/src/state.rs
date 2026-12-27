@@ -481,7 +481,10 @@ impl StateStore {
     ///
     /// 热路径:直接写进**一块缓冲**(不逐条建字符串);归属键与目标标识也**不分配**。
     fn snapshot_blocks(&self, space: &Space, only_changed: bool, block_size: usize) -> Vec<String> {
+        crate::phase_time!(crate::profiling::PH_SNAPSHOT_ASSEMBLE, {
         let mut blocks: Vec<String> = Vec::new();
+        let mut render_bytes = 0u64;
+        let mut render_calls = 0usize;
         let mut block = String::with_capacity(block_size * 160);
         let mut count = 0usize;
         let (member_names, pair_names) = crate::phase_time!(crate::profiling::PH_SNAPSHOT_CATALOGUE, {
@@ -504,6 +507,7 @@ impl StateStore {
                 if count > 0 {
                     block.push(',');
                 }
+                let before = block.len();
                 crate::phase_time!(crate::profiling::PH_SNAPSHOT_RENDER, {
                     self.record_text_into(
                         space,
@@ -515,6 +519,8 @@ impl StateStore {
                         &mut block,
                     )
                 });
+                render_bytes += (block.len() - before) as u64;
+                render_calls += 1;
                 count += 1;
                 if count >= block_size {
                     blocks.push(wrap_block(block));
@@ -556,6 +562,7 @@ impl StateStore {
                 if count > 0 {
                     block.push(',');
                 }
+                let before = block.len();
                 crate::phase_time!(crate::profiling::PH_SNAPSHOT_RENDER, {
                     self.record_text_into(
                         space,
@@ -567,6 +574,8 @@ impl StateStore {
                         &mut block,
                     )
                 });
+                render_bytes += (block.len() - before) as u64;
+                render_calls += 1;
                 count += 1;
                 if count >= block_size {
                     blocks.push(wrap_block(block));
@@ -578,7 +587,10 @@ impl StateStore {
         if count > 0 {
             blocks.push(wrap_block(block));
         }
+        #[allow(clippy::unnecessary_cast)]
+        crate::profiling::record_render_stats(render_bytes as u64, render_calls as u64);
         blocks
+        })
     }
 
     /// 把一条分片记录写进缓冲(**不分配**)。

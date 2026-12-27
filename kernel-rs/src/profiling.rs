@@ -1,75 +1,64 @@
 //! ★ **构建期测量仪**(feature `profiling`;**默认关闭**)—— 不是系统概念、不是运行期能力:
-//!   默认构建里**连计数器都不存在**(本文件除宏外全部被 `cfg` 编译掉),
-//!   `phase_time!` 退化为"只执行 body" ⇒ 交付构建**零开销、输出逐字节不变**。
+//!   默认构建里**连计数器都不存在**(`phase_time!` 退化为"只执行 body"⇒ 零开销、零字节)。
 //!
-//! ## 六个相位("物理 vs 记账"的拆账口径)
+//! ## 十六相位("物理 vs 记账"拆账口径;第三轮加细分)
 //!
-//! | 相位 | 常量 | 量什么 | 属于 |
+//! | # | 常量 | 量什么 | 属于 |
 //! |---|---|---|---|
-//! | ① 接触候选 | `PH_CANDIDATES` | BVH/候选对计算(`contact.rs::candidate_pairs_cached`) | 记账(结构性) |
-//! | ② 接触求解 | `PH_SOLVE` | 挂载扩展逐候选求值(含 Hertz 闭式 + von Mises) | **物理** |
-//! | ③ 接触事件 | `PH_EVENTS` | `contact_established/lost/unresolved` 事件流 | 记账 |
-//! | ④ 接触量落账 | `PH_LEDGER` | `contact_*` 四量写回状态(`write_num_by_qid`) | 记账 |
-//! | ⑤ 判据求值 | `PH_CRITERIA` | 全部 criteria 的求值(+judgement 记录) | **判定**(非物理) |
-//! | ⑥ 快照渲染/落账 | `PH_SNAPSHOT` | `snapshot_blocks`(预渲染记录块) | 记账 |
+//! | 0 | PH_CANDIDATES | BVH/候选对计算 | 记账(结构性) |
+//! | 1 | PH_SOLVE | 挂载扩展逐候选求值(Hertz 闭式 + von Mises) | **物理** |
+//! | 2 | PH_EVENTS | contact_established/lost/unresolved 事件流 | 记账 |
+//! | 3 | PH_LEDGER | contact_* 四量写回状态 | 记账 |
+//! | 4 | PH_CRITERIA | criteria 求值(**信封构建 judge;不在 advance 窗口**) | 判定 |
+//! | 5 | PH_SNAPSHOT | 快照整体(snapshot_blocks + 块→Raw) | 记账 |
+//! | 6 | PH_SNAPSHOT_RENDER | 逐条记录的文本序列化(record_text_into) | 记账 |
+//! | 7 | PH_CONTACT_PREPARE | L3:读槽收集/CString/CallInput 构建 | 记账 |
+//! | 8 | PH_CONTACT_INVOKE | L3:挂载扩展 invoke | 记账 |
+//! | 9 | PH_CONTACT_RESULT | L3:结果 JSON 构建 + 写值收集 | 记账 |
+//! | 10 | PH_SNAPSHOT_CATALOGUE | 快照:目录构建与排序 | 记账 |
+//! | 11 | PH_SNAPSHOT_ASSEMBLE | 快照:块组装(遍历骨架:查表/changed/拼接/wrap_block) | 记账 |
+//! | 12 | PH_GLOBAL_SLOT_PREP | ★全局:每步槽位准备/gather(refresh + build_prepared) | 记账 |
+//! | 13 | PH_FREEZE | 作用域冻结(整体,含谓词求值与目标集比较) | 记账 |
+//! | 14 | PH_PREDICATE | 谓词求值(逐候选) | 记账 |
+//! | 15 | PH_CONTACT_RUNTIME | record_contacts(runtime 接触路径总账) | 记账 |
 //!
 //! ## 怎么开
-//!
 //! ```bash
 //! cargo build --release --manifest-path kernel-rs/Cargo.toml --features profiling
-//! kernel-rs/target/release/perf_probe --phases ...   # 输出里带 [profiling] 测量跑 留痕
+//! kernel-rs/target/release/perf_probe --phases ...   # 首行 [profiling] 测量跑 留痕
 //! ```
-//!
-//! ★ 计时**只读不改**:不碰任何计算结果/事件流/信封字节(计时器只累加纳秒;
-//!   默认构建下这些代码根本不编译)。perf_probe 输出里 `[profiling]` 一行是
-//!   "这是测量跑"的留痕,免得有人拿测量跑当结果跑。
+//! ★ 计时**只读不改**:不碰计算结果/事件流/信封字节;默认构建下这些代码不编译。
 
-/// 相位常量(feature 关闭时不存在;`phase_time!` 的相位参数在关闭构建里不编译)。
-#[cfg(feature = "profiling")]
 pub const PH_CANDIDATES: u8 = 0;
-#[cfg(feature = "profiling")]
 pub const PH_SOLVE: u8 = 1;
-#[cfg(feature = "profiling")]
 pub const PH_EVENTS: u8 = 2;
-#[cfg(feature = "profiling")]
 pub const PH_LEDGER: u8 = 3;
-#[cfg(feature = "profiling")]
 pub const PH_CRITERIA: u8 = 4;
-#[cfg(feature = "profiling")]
 pub const PH_SNAPSHOT: u8 = 5;
-// ★ 第三轮细分(快照块内部 + L3 框架内部)
-#[cfg(feature = "profiling")]
-pub const PH_SNAPSHOT_RENDER: u8 = 6;  // 快照:逐条记录的文本序列化(record_text_into)
-#[cfg(feature = "profiling")]
-pub const PH_CONTACT_PREPARE: u8 = 7;  // L3:槽准备(CString/Vec/CallInput/PreparedCall 构建)
-#[cfg(feature = "profiling")]
-pub const PH_CONTACT_INVOKE: u8 = 8;   // L3:挂载扩展 invoke(含模型读槽/写槽)
-#[cfg(feature = "profiling")]
+pub const PH_SNAPSHOT_RENDER: u8 = 6;
+pub const PH_CONTACT_PREPARE: u8 = 7;
+pub const PH_CONTACT_INVOKE: u8 = 8;
 pub const PH_CONTACT_RESULT: u8 = 9;
-#[cfg(feature = "profiling")]
-pub const PH_SNAPSHOT_CATALOGUE: u8 = 10; // 快照:目录构建与排序(record_catalogue ×2 + pair_ids sort)
-#[cfg(feature = "profiling")]
-pub const PH_GLOBAL_SLOT_PREP: u8 = 11;
-#[cfg(feature = "profiling")]
-pub const PH_FREEZE: u8 = 12;       // 作用域冻结整体(含谓词求值与目标集比较)
-#[cfg(feature = "profiling")]
-pub const PH_PREDICATE: u8 = 13;    // 谓词求值(逐候选;含每次读的 to_json)
-#[cfg(feature = "profiling")]
-pub const PH_CONTACT_RUNTIME: u8 = 14; // record_contacts 整体(runtime 侧接触路径总账) // ★ 全局:每步槽位准备/gather(refresh + build_prepared;对账 no_l3 的 47.7%)   // L3:结果 JSON 构建 + 写值收集
+pub const PH_SNAPSHOT_CATALOGUE: u8 = 10;
+pub const PH_SNAPSHOT_ASSEMBLE: u8 = 11;
+pub const PH_GLOBAL_SLOT_PREP: u8 = 12;
+pub const PH_FREEZE: u8 = 13;
+pub const PH_PREDICATE: u8 = 14;
+pub const PH_CONTACT_RUNTIME: u8 = 15;
 
-#[cfg(feature = "profiling")]
-pub const PHASE_NAMES: [&str; 15] = [
+pub const PHASE_NAMES: [&str; 16] = [
     "接触候选",
     "接触求解(Hertz+VM)",
     "接触事件",
     "接触量落账",
-    "判据求值",
+    "判据求值(信封构建 judge)",
     "快照渲染/落账(整体)",
     "快照:记录序列化",
     "L3:槽准备",
     "L3:扩展invoke",
     "L3:结果JSON",
     "快照:目录构建/排序",
+    "快照:块组装(遍历骨架)",
     "★全局槽位准备/gather(refresh+build_prepared)",
     "作用域冻结(整体)",
     "谓词求值(逐候选)",
@@ -77,7 +66,8 @@ pub const PHASE_NAMES: [&str; 15] = [
 ];
 
 #[cfg(feature = "profiling")]
-static NS: [std::sync::atomic::AtomicU64; 15] = [
+static NS: [std::sync::atomic::AtomicU64; 16] = [
+    std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
@@ -96,29 +86,104 @@ static NS: [std::sync::atomic::AtomicU64; 15] = [
 ];
 
 #[cfg(feature = "profiling")]
+static ATTEMPTED: [std::sync::atomic::AtomicU64; 16] = [
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+];
+
+#[cfg(feature = "profiling")]
+static RENDER_BYTES: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+#[cfg(feature = "profiling")]
+static RENDER_CALLS: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+#[cfg(feature = "profiling")]
 pub fn record(phase: u8, d: std::time::Duration) {
     use std::sync::atomic::Ordering::Relaxed;
-    static SEEN: [std::sync::atomic::AtomicBool; 15] = [
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false), std::sync::atomic::AtomicBool::new(false),
-        std::sync::atomic::AtomicBool::new(false),
-    ];
-    if !SEEN[phase as usize].swap(true, std::sync::atomic::Ordering::Relaxed) {
-        eprintln!("[profiling-debug] phase={phase} 首次 record");
-    }
     NS[phase as usize].fetch_add(d.as_nanos() as u64, Relaxed);
 }
 
-/// 取六相累计纳秒并**清零**(perf_probe 每个 repeat 之间调用 ⇒ 各轮不串账)。
+/// ★ 仪表自检:进入计时区即记一次 attempt ⇒ **"恒 0"(有 attempt、无时长)与
+///   "未采集"(无 attempt)从此可区分** —— 恒 0 看起来像"这段不要钱",
+///   那是本轮最危险的错觉(Lead 复核纪律)。
 #[cfg(feature = "profiling")]
-pub fn take_report() -> [u64; 15] {
+pub fn attempt(phase: u8) {
     use std::sync::atomic::Ordering::Relaxed;
-    let mut out = [0u64; 15];
+    ATTEMPTED[phase as usize].fetch_add(1, Relaxed);
+}
+
+/// 快照序列化的字节数/调用数(渲染细分:格式化 vs 组装的对账输入)。
+#[cfg(feature = "profiling")]
+pub fn record_render_stats(bytes: u64, calls: u64) {
+    use std::sync::atomic::Ordering::Relaxed;
+    RENDER_BYTES.fetch_add(bytes, Relaxed);
+    RENDER_CALLS.fetch_add(calls, Relaxed);
+}
+
+#[cfg(feature = "profiling")]
+pub fn render_stats() -> (u64, u64) {
+    use std::sync::atomic::Ordering::Relaxed;
+    (RENDER_BYTES.load(Relaxed), RENDER_CALLS.load(Relaxed))
+}
+
+#[cfg(feature = "profiling")]
+pub fn attempts() -> [u64; 16] {
+    use std::sync::atomic::Ordering::Relaxed;
+    let mut out = [0u64; 16];
+    for (i, cell) in ATTEMPTED.iter().enumerate() {
+        out[i] = cell.load(Relaxed);
+    }
+    out
+}
+
+#[cfg(feature = "profiling")]
+pub fn reset_attempts() {
+    use std::sync::atomic::Ordering::Relaxed;
+    for cell in ATTEMPTED.iter() {
+        cell.store(0, Relaxed);
+    }
+}
+
+#[cfg(not(feature = "profiling"))]
+pub fn attempts() -> [u64; 16] {
+    [u64::MAX; 16]
+}
+
+#[cfg(not(feature = "profiling"))]
+pub fn record(_phase: u8, _d: std::time::Duration) {}
+
+#[cfg(not(feature = "profiling"))]
+pub fn record_render_stats(_bytes: u64, _calls: u64) {}
+
+#[cfg(not(feature = "profiling"))]
+pub fn reset_attempts() {}
+
+/// 必须被采到的相位(装载无关、每步必走):快照族 + 冻结/谓词/全局槽位准备。
+/// 接触族(0,1,2,3,7,8,9,15)与判据(4,信封构建)是**负载相关** ⇒ 不进必须集。
+#[cfg(feature = "profiling")]
+pub const REQUIRED_PHASES: [u8; 7] = [5, 6, 10, 11, 12, 13, 14];
+
+#[cfg(not(feature = "profiling"))]
+pub const REQUIRED_PHASES: [u8; 0] = [];
+
+/// 取各相位累计纳秒并**清零**(perf_probe 每个 repeat 之间调用 ⇒ 各轮不串账)。
+#[cfg(feature = "profiling")]
+pub fn take_report() -> [u64; 16] {
+    use std::sync::atomic::Ordering::Relaxed;
+    let mut out = [0u64; 16];
     for (i, cell) in NS.iter().enumerate() {
         out[i] = cell.swap(0, Relaxed);
     }
@@ -126,16 +191,16 @@ pub fn take_report() -> [u64; 15] {
 }
 
 #[cfg(not(feature = "profiling"))]
-pub fn take_report() -> [u64; 15] {
-    [0; 15]
+pub fn take_report() -> [u64; 16] {
+    [0; 16]
 }
 
-/// 计时宏:**默认构建 = 只执行 body**(宏体退化为 body 本身 ⇒ 连 Instant::now 都没有);
-/// profiling 构建 = 计时 + 累加。
+/// 计时宏:默认构建 = 只执行 body;profiling 构建 = 计时 + 累加。
 #[cfg(feature = "profiling")]
 #[macro_export]
 macro_rules! phase_time {
     ($phase:expr, $body:block) => {{
+        $crate::profiling::attempt($phase);
         let __p_t0 = std::time::Instant::now();
         let __p_r = $body;
         $crate::profiling::record($phase, __p_t0.elapsed());

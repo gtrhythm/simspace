@@ -184,9 +184,14 @@ fn main() {
     let mut advance_calls = 0i64;
     #[cfg(feature = "profiling")]
     let mut phase_ns = [0u64; 16];
+    #[cfg(feature = "profiling")]
+    let mut attempts = [0u64; 16];
     for _ in 0..repeats {
         #[cfg(feature = "profiling")]
-        simspace_kernel::profiling::take_report(); // 清零 ⇒ 各轮不串账
+        {
+            simspace_kernel::profiling::take_report(); // 清零 ⇒ 各轮不串账
+            simspace_kernel::profiling::reset_attempts();
+        }
         let mut run = Run::new(&space, &registry, Json::obj(), Json::obj());
         let started = Instant::now();
         let (done, calls) = run_steps(&mut run, steps, false).expect("advance 失败");
@@ -199,6 +204,10 @@ fn main() {
             for (i, v) in rep.iter().enumerate() {
                 phase_ns[i] += *v;
             }
+            let att = simspace_kernel::profiling::attempts();
+            for (i, v) in att.iter().enumerate() {
+                attempts[i] += *v;
+            }
         }
     }
 
@@ -208,16 +217,48 @@ fn main() {
         let run_ns = advance_ms.max(1e-9) * 1.0e6; // 整个测量窗(repeats×steps)的 advance 纳秒
         let per_step_ns = |ns: u64| ns as f64 / 1.0e6 / advance_steps.max(1) as f64;
         println!("[profiling] 六相占比(advance 共 {} 步;窗口 = 全部 repeats):", advance_steps);
+        let attempts = simspace_kernel::profiling::attempts();
+        let render = simspace_kernel::profiling::render_stats();
+        let mut required_missing: Vec<usize> = Vec::new();
         for (i, name) in simspace_kernel::profiling::PHASE_NAMES.iter().enumerate() {
+            let required = simspace_kernel::profiling::REQUIRED_PHASES.contains(&(i as u8));
+            if attempts[i] == 0 {
+                if required {
+                    required_missing.push(i);
+                    println!("  {:<2} {}  **未采集 ⚠(必须集相位却没有被采到 ⇒ 门禁红)**", i, name);
+                } else {
+                    println!("  {:<2} {}  (未采集:该负载本来不走这条路径)", i, name);
+                }
+                continue;
+            }
             let share = 100.0 * phase_ns[i] as f64 / run_ns;
             println!(
-                "  {:<2} {}  占整步 {:.1}%  ({:.6} ms/步)  [ns={}]",
+                "  {:<2} {}  占整步 {:.1}%  ({:.6} ms/步)  [ns={} · 采样={}]",
                 i,
                 name,
                 share,
                 per_step_ns(phase_ns[i]),
-                phase_ns[i]
+                phase_ns[i],
+                attempts[i]
             );
+        }
+        println!(
+            "  快照序列化细分:字节 {} · 调用 {} ⇒ {}/字节 = {:.2} ns(对账「格式化 vs 组装」口径)",
+            render.0,
+            render.1,
+            if render.1 > 0 {
+                format!("{:.2}", render.0 as f64 / render.1 as f64)
+            } else {
+                "n/a".to_string()
+            },
+            1.0
+        );
+        if !required_missing.is_empty() {
+            println!(
+                "[profiling] ✗ 必须集相位未被采到:{:?} ⇒ 仪表自检红(恒 0 与未采集必须可区分)",
+                required_missing
+            );
+            std::process::exit(1);
         }
         println!(
             "  六相合计占整步 {:.1}%(其余 = 行为调用、scope_enter/exit 事件、作用域冻结、判据等;判据求值发生在信封构建 judge,不在 advance 窗口 ⇒ 另见 no_criteria 消融臂)",
