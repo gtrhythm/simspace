@@ -1819,3 +1819,45 @@
 |---|---|
 | flap-plane `catalog/objects.json` | `build_objects_flap.py --check` 报「与现算不一致」⇒ **g4-libs 在飞**(E3-car 扩表)⇒ **已回执**,待其回执后另写 §3cp |
 | 总闸 r95 | 两队收工后跑(85 min · 期间不改仓库)⇒ 本轮改动**必须**进闸 |
+
+### §3cp · 2026-12-28:★★ **Opt C 契约分析(只读)完成 ⇒ 「性能任务」先被降级成「契约任务」** + 结论修正
+
+#### 1 · 为什么这一轮**只读不写**(方法论先说)
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | 上一轮 Lead 把 Opt C 判为「**先确认契约,再动代码**」⇒ 理由:**它是契约问题,不是性能问题** ⇒ ⇒ 本轮工单写死「**零写入**」⇒ 只读源码 + 只跑只读工具 ⇒ 结论回 Lead,由 Lead 决定要不要动刀 | 台账 §3cd 第 5 条 · 本轮工单 |
+| 2 | ⇒ ⇒ **结果**:不写一行代码就拿到了**决定性信息** —— 原来的「优化项」被拆成了「**一条已经是跨步复用的路径** +「**一条每步全量重建的路径**」⇒ ⇒ **能不能优化**取决于契约而不是性能 | 本节 2 |
+
+#### 2 · 两问的答案(每条带文件·行号·函数)
+
+**问 1 · `from_input` 的 plans 跨步保留吗?—— 两条路径,答案相反**
+
+| 路径 | 事实 | 出处 |
+|---|---|---|
+| **函数路径(热路径)** | ★ **跨步复用**:plans 只在**作用域激活时**构造一次 —— `refresh_scopes` → `build_prepared(function, &selected)`(PH_GLOBAL_SLOT_PREP)⇒ `scopes.insert(fid, ScopeEntry{targets, call})` ⇒ 之后每步只做 `entry.call.refresh(&self.state)` + `set_time` ⇒ ⇒ **plans / 槽缓冲 / CString 全部跨步复用**;每步只重搬「全部写槽 + **非 static** 读槽」;**static 读槽**由 `PreparedCall::new` 的**首次全量 gather** 填好(P2 优化) | `kernel-rs/src/runtime.rs:563,565,44,71,636,715,722-724` · `ext.rs:1312-1328`(refresh)· `:994`(static_slot 标记)· `:1133-1141`(首次全量 gather) |
+| **接触路径** | ★ **每步全量重建,零复用**:`evaluate_contacts_core` 在 **PH_CONTACT_PREPARE 内每步重新构造整个 `CallInput`**(逐候选对收读槽),再 `PreparedCall::from_input(input)` ⇒ 而 **`from_input` 把 `read_plans/write_plans` 留成空 Vec** ⇒ ⇒ **无 plans ⇒ 无 static 概念** ⇒ 连**冻结属性**也每步重搬 | `contact.rs:492`(phase_time 包住输入构造)· `:494-539`(逐候选对收槽)· `:592`(from_input)· `ext.rs:1148` 起(空 plans) |
+| 附 | `invoke_per_target` 在**批处理失败回退**时逐 owner 重建 `build_prepared` —— 非热路径 | `runtime.rs:852-866` |
+| 附 | 唯一跨步保留的是**候选对集合**缓存(`Option<CandidateSet>`),经 `runtime.rs:1156` 传给 `contact.rs:386` | `runtime.rs:78` |
+
+**问 2 · per-target pair 的槽 gather 语义**
+
+| # | 事实 | 出处 |
+|---|---|---|
+| 1 | **各自一份槽段、共享一条缓冲**:批处理 `PreparedCall` 的每个读/写计划槽 = `SlotData::Num(vec![0.0; plan.positions()])`;`positions()` = 该量在**各 target** 上的槽位数 ⇒ ⇒ **每个 target 有独立槽段**,同一条连续 Vec 按 target 分段;`gather` 按 plan 逐 target 写入 | `ext.rs:1046-1062` · `:1358` |
+| 2 | **开销落点**:① 函数路径 = 每步 × 每读槽 × 每 target(PH12 全局槽准备 **1.0% / 0.0024 ms/步**)② 接触路径 = 每步 × 每读槽 × **每候选对**(PH_CONTACT_PREPARE **PH7 = 3.0% / 0.00716 ms/步**,含 CallInput 构造与 `from_input`/`link` 的全部分配)③ 激活期 `build_prepared` 一次性成本**不在每步** | 同上 + 实测基线 |
+| 3 | **静态槽** = 冻结属性(装载期参数覆盖后运行期不变)⇒ 函数路径 refresh 跳过(P2 已吃)⇒ ⇒ **接触路径没有这个概念**(无 plans ⇒ 无从跳过) | `ext.rs:994` |
+
+#### 3 · 结论:能省多少 + 阻断点在哪(**下一轮的输入,本轮不动手**)
+
+| # | 结论 | 说明 |
+|---|---|---|
+| 1 | ★ **阻断点**:`from_input` 留空 plans ⇒ 缓存后 `refresh` 是**无操作** ⇒ 扩展每步会读到「**第一步的旧值**」⇒ ⇒ **语义破坏** ⇒ ⇒ 必须**先补 plan 构造**(contact_spec.reads → SlotPlan + 冻结属性标 static_slot),**没有捷径** | `ext.rs:1148` 与 `:1312` 是**同一条不变量的两端** |
+| 2 | **最小改动点清单(待 Lead 拍板)**:① `contact.rs`:把 runtime 的 plan 构造逻辑提为可复用函数,给 contact_spec.reads 建 SlotPlan 并标 static_slot(动态的 = 上一拍写出的接触量,gap/preload 类**必须** refresh)② `runtime.rs`:`Run` 结构增 `contact_call: Option<PreparedCall>`(+write_qids/owners),候选集变化 ⇒ 重建,否则每步 `refresh + set_time + invoke`(镜像函数路径 ScopeEntry 模式)③ 预期省 = PH_CONTACT_PREPARE 全额 **≈3.0%**(laser 口径) | p3-dxf 回执(只读) |
+| 3 | ★★ **结论修正一条**:Opt C 的真实天花板是 **3.0%**(PH7),**不是** 3.2% 的旧口径;且该收益**只在 laser**(telehand 没有接触路径)⇒ ⇒ **是单台局部收益,不是全局收益** ⇒ ⇒ 下一轮做之前要先回答「值不值得为单台 3% 动内核」 | 实测基线(perf_probe --phases · laser open-loop · 采样 200/400) |
+| 4 | **实测基线(原样记)**:advance **0.2353 ms/步**(13 调用/步)· PH15 接触路径总账 **35.7%**(0.0841 ms)· **PH7 槽准备 3.0%** · PH8 扩展 invoke 11.3% · PH9 结果 JSON 6.5% · PH5/11 快照 31.9%(Opt A 后)· PH12 全局槽准备 1.0% · PH13 冻结 8.1% · PH14 谓词 5.7% —— 全部带「采样=N」自证 | 同上 |
+
+#### 4 · 本轮一条新纪律(从这一轮的形状里长出来的)
+
+**性能任务先问「契约允不允许」,再问「能省多少」** ⇒ ⇒ 否则会去优化一条**契约上根本不能动**的路径 ⇒ ⇒ 而且省下来的数字还可能是**另一条路径的**(把函数路径已复用的东西误算成新收益)⇒ ⇒ 本轮就把「3.2%」修正成了「3.0% · 且只在 laser」。
+⇒ ⇒ 落法:**消融 Δ + 契约出处 + 受益面(哪几台)** 三样缺一不可 ⇒ 不许只报一个百分比。
