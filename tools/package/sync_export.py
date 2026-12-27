@@ -25,7 +25,17 @@ ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 #   (容器内 /simspace-root/… ⇒ 宿主上 /data/wyc/for_docker/simspace-root/… ⇒ 同构 ⇒ 相对路径照旧解析)。
 TRUE_ROOT = os.environ.get("SIMSPACE_TRUE_ROOT", "/simspace-root/projects/simspace")
 DEFAULT_EXPORT = "/simspace-root/export/simspace-deliverables-20261127"
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ app 清单从硬编码改为**配置数据**(tools/apps.json;对账:缺 app 报红 · 磁盘上有但清单没列 ⇒ 点名)
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from app_registry import load_app_list, red_line as _red_line, notice_line as _notice_line
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+_notice = _notice_line(_APP_AUDIT)
+if _notice:
+    print(_notice, file=sys.stderr)
 NAME = {"telehand": "遥操作手", "coffee-switch-actuator": "咖啡机开关执行器",
         "lab-thermal": "热学实验台", "laser-engraver": "激光雕刻机"}
 
@@ -67,7 +77,7 @@ def copy_tree(src, dst):
 # ★ **跨机器**:软链接指向本机绝对路径 ⇒ 整个目录拷到别的机器会**悬空**
 #   ⇒ ⇒ 用 `--copy` 模式导出(实体拷贝,保持旧行为)。
 
-VIEW_APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+VIEW_APPS = list(APPS)  # 与主清单同源(同一份数据)
 
 
 def build_link_plan():

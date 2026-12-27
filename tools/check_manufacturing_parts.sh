@@ -12,12 +12,31 @@
 #   C6 gaps.md G2 状态 = 已收口
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APPS=(telehand coffee-switch-actuator lab-thermal laser-engraver)
+APPS=($(python3 - "$ROOT/tools/apps.json" <<'PY'
+import json,sys
+print(" ".join(json.load(open(sys.argv[1]))["apps"]))
+PY
+))
+# ★ app 清单从硬编码改为**配置数据**(tools/apps.json)⇒ 达标的新 app 一键入列。
+#   对账(不许静默跳过):清单里写了但磁盘上没有 ⇒ **报红**;磁盘上有但清单没列 ⇒ **点名**(不判红)。
+#   (对账循环在下方 fail()/pass() 定义之后执行。)
 ONLY="${1:-}"
 FAIL=0
 pass(){ printf '  \033[32m✓\033[0m %s\n' "$1"; }
 fail(){ printf '  \033[31m✗\033[0m %s\n' "$1"; FAIL=1; }
 head_(){ printf '\n\033[1m%s\033[0m\n' "$1"; }
+
+for app in "${APPS[@]}"; do
+  [[ -d "$ROOT/apps/$app" ]] || fail "app 清单对账失败:清单里写了但磁盘上没有:$app"
+done
+for d in "$ROOT"/apps/*; do
+  [[ -d "$d" ]] || continue
+  app=$(basename "$d")
+  [[ -d "$d/space" || -d "$d/catalog" || -d "$d/run" ]] || continue   # 只有 manufacturing 的残留目录(如 apps/--help)不算 app
+  listed=0
+  for a in "${APPS[@]}"; do [[ "$a" == "$app" ]] && listed=1; done
+  [[ $listed -eq 0 ]] && printf '  \033[33m⚠\033[0m 磁盘上有但清单未列(点名,不判红):%s —— 要进制造级门禁请加进 tools/apps.json\n' "$app"
+done
 
 for app in "${APPS[@]}"; do
   [[ -n "$ONLY" && "$app" != "$ONLY" ]] && continue

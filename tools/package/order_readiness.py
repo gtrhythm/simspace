@@ -23,7 +23,17 @@ import os
 import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
-APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+# ★ app 清单从硬编码改为**配置数据**(tools/apps.json;对账:缺 app 报红 · 磁盘上有但清单没列 ⇒ 点名)
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from app_registry import load_app_list, red_line as _red_line, notice_line as _notice_line
+APPS, _APP_AUDIT = load_app_list(ROOT)
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+_notice = _notice_line(_APP_AUDIT)
+if _notice:
+    print(_notice, file=sys.stderr)
 UNDECLARED = ("目录未给", "未声明", "(未给", "未给")
 
 
@@ -154,10 +164,12 @@ def main():
     md = ["# 订单就绪度清单（2026-12-01）", "",
           "> 逐件七项：几何可制造 · 材料声明 · 工艺声明 · 公差结构化 · 工艺卡(关键尺寸+检验方法) · 出处 · trust_source。",
           "> 缺一即不可下单；缺口逐条列出，不静默。", ""]
+    missing_mfg = []  # ★ 清单里列了但制造包不存在 ⇒ **报缺**(不许静默跳过;新 app 达标前就该被点名)
     for app in APPS:
         rows = check_app(app)
         if rows is None:
             print(f"  [{app}] — 无制造包")
+            missing_mfg.append(app)
             continue
         made = [r for r in rows if not r["make_buy"].startswith("外购")]
         buy = [r for r in rows if r["make_buy"].startswith("外购")]
@@ -244,8 +256,11 @@ def main():
             print("  ✗ [%s] %s" % (app, err))
         else:
             print("  ✓ [%s] 就绪 %d/%d(未回退)" % (app, nr, tot))
-    if bad_base:
-        print("\n结果:有红项(就绪度回退 %d 个 app)" % bad_base)
+    if missing_mfg:
+        print("\n✗ 清单里列了但制造包缺失的 app:%s(要求 apps/<app>/manufacturing/readiness.json)"
+              % ", ".join(missing_mfg))
+    if bad_base or missing_mfg:
+        print("\n结果:有红项(就绪度回退 %d 个 app · 制造包缺失 %d 个 app)" % (bad_base, len(missing_mfg)))
         return 1
     return 0
 

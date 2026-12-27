@@ -14,7 +14,20 @@
 import glob, json, os, sys, collections
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
-APPS = ["telehand", "coffee-switch-actuator", "laser-engraver", "lab-thermal"]
+# ★ app 清单从硬编码改为**配置数据**(tools/apps.json;对账:缺 app 报红 · 磁盘上有但清单没列 ⇒ 点名)
+import sys as _sys
+_sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+from app_registry import load_app_list, red_line as _red_line, notice_line as _notice_line
+APPS, _APP_AUDIT = load_app_list(ROOT)
+# 本脚本的历史输出顺序(telehand → coffee → laser → lab)与新清单顺序不同 ⇒ 为**字节不回退**保留旧序
+_LEACY_ORDER = ["telehand", "coffee-switch-actuator", "laser-engraver", "lab-thermal"]
+APPS = [a for a in _LEACY_ORDER if a in APPS] + [a for a in APPS if a not in _LEACY_ORDER]
+_red = _red_line(_APP_AUDIT)
+if _red:
+    raise SystemExit(_red)
+_notice = _notice_line(_APP_AUDIT)
+if _notice:
+    print(_notice, file=sys.stderr)
 
 
 def scope_key(f):
