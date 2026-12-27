@@ -95,6 +95,9 @@ def run_case(space: dict, params: dict, criterion: str, targets: list, steps: in
         "steps": steps,
         "params": params,
         "judge": {"criterion": criterion, "targets": targets},
+        # ★ **要 state_records**(2026-12-27):归因规则要判「这个量在被判的作用对象上到底有没有被产生」
+        #   ⇒ ⇒ 得看得到逐作用对象的量值 ⇒ ⇒ 只加探针、不改判定(判定记录逐字段不变)。
+        "probes": ["state_records"],
     }
     # ★ 请求落**临时目录**(会很大:定义 + 变体覆盖)⇒ 不进 git
     import tempfile
@@ -218,6 +221,77 @@ def pair_attrs(space: dict, pair_id: str) -> dict:
         if own.get("id") == pair_id:
             out[attr.get("name")] = attr.get("value")
     return out
+
+
+# ---------------------------------------------------------------------------
+# ★ 归因规则(2026-12-27):判据读的量,在**被判的作用对象**上到底有没有被产生?
+# ---------------------------------------------------------------------------
+#
+# ★ 为什么要有它(实测逼出来的,真案例):telehand 的 `assist_gain_ok` 判据读 `assist_gain`(对级)。
+#   这个量由 `mech.freeze`(预算冻结通道:把**外部算好的预算值**从属性搬进状态)搬运 ⇒
+#   预算轨只把增益值放在**助力离合级**那 5 个对上(`master_clutch_*` = 3.255)，
+#   臂关节那一对对上是 0 ⇒ ⇒ **判据若盯臂关节 ⇒ 读到 0 ⇒ 不成立**。
+#   ⇒ 而**设计侧的增益是 3.255 ≥ 2.0(达标)** ⇒ ⇒ **不是设计缺口** ⇒
+#   ⇒ **归因应是「期望错:作用对象写错了」** ⇒ ⇒ 改 targets 后同一判据**成立**。
+#
+# ★ 两条可判规则(都要有**旁证**才生效,不许单凭"值为 0"就下结论):
+#   ① **期望错 · 作用对象写错了**:该量在**被判目标**上的值 == 它的**声明初值**(没被改变过),
+#      而**同一个量在别处有非零值** ⇒ ⇒ "它在这儿根本没被产生" ⇒ ⇒ 去改期望的作用对象。
+#   ② **未覆盖**:该量在**全空间**所有作用对象上都等于声明初值 ⇒ ⇒ 没有任何模型产生它
+#      ⇒ ⇒ 框架没有这个能力(不是设计没做到)。
+#   ★ 读不出初值 / 旁证不足 ⇒ **一律不改归因**(保持原判定)⇒ 不猜。
+
+
+def declared_initial(space: dict, quantity: str, owner_id: str):
+    """某个量在某个作用对象上的**声明初值**(空间里写死的那个)⇒ 读不到返回 None。"""
+    for attr in space.get("attributes") or []:
+        if attr.get("name") == quantity:
+            own = attr.get("owner") or {}
+            if own.get("id") == owner_id:
+                return attr.get("value")
+    for member in space.get("members") or []:
+        if member.get("id") != owner_id:
+            continue
+        decl = (member.get("vars") or {}).get(quantity)
+        if decl is not None:
+            return decl.get("value")
+    return None
+
+
+def untouched_targets(space: dict, quantity: str, envelope: dict, judged: list) -> dict:
+    """该量在**哪些作用对象上还是声明初值**(没被模型改变过)⇒ 兼带"别处有没有非零值"。
+
+    ★ 数据来源:信封的 `probes.state_records`(逐作用对象的量值)⇒ 需请求里带 `probes`。
+    ★ 判不了(没带 state_records / 量不在记录里)⇒ 返回 `{"ok": False, ...}` ⇒ 调用方不改归因。
+    """
+    recs = ((envelope.get("probes") or {}).get("state_records") or [])
+    if not recs:
+        return {"ok": False, "reason": "信封没带 state_records ⇒ 判不了"}
+    values = {}
+    for rec in recs:
+        if rec.get("name") != quantity:
+            continue
+        tid = rec.get("target_id")
+        if tid is None:
+            continue
+        values[tid] = rec.get("value")
+    if not values:
+        return {"ok": False, "reason": "state_records 里没有这个量 ⇒ 判不了"}
+    untouched, nonzero_elsewhere = [], []
+    for tid, val in values.items():
+        init = declared_initial(space, quantity, tid)
+        # ★ "别处的非零值"**不依赖初值查得到**(初值只是判断"未被动过"的依据)⇒
+        #   否则那些没声明初值的对会被整个漏掉 ⇒ 旁证就丢了(2026-12-27 实测踩到)。
+        if isinstance(val, (int, float)) and val != 0:
+            nonzero_elsewhere.append((tid, val))
+        if init is None:
+            continue
+        same = (val == init) or (isinstance(val, (int, float)) and isinstance(init, (int, float))
+                                 and abs(float(val) - float(init)) <= 1e-12)
+        if same:
+            untouched.append(tid)
+    return {"ok": True, "untouched": untouched, "nonzero_elsewhere": nonzero_elsewhere,
+            "values": values}
 
 
 def python_load_chain(attrs: dict, shaft_deg: float) -> float:
@@ -407,6 +481,25 @@ def evaluate_expectation(space, params, expectation, steps) -> dict:
     #   ★ 前提检查**不进 `sound`** —— 否则「前提不成立」会被误判成「仿真错」。
     precond = check_preconditions(space, params, expectation)
     result["evidence"]["preconditions"] = precond
+    # ★ 归因规则(2026-12-27):该量在**被判的作用对象**上到底有没有被产生?
+    qname = None
+    for rec in records:
+        w = rec.get("witness") or {}
+        if w.get("quantity"):
+            qname = w["quantity"]
+            break
+    judged = list((expectation.get("applies_if") or {}).get("targets") or [])
+    prod = None
+    if qname and judged:
+        prod = untouched_targets(space, qname, envelope, judged)
+        untouched_judged = [t for t in (prod.get("untouched") or []) if t in judged]
+        result["evidence"]["quantity_production"] = {
+            "quantity": qname,
+            "judged_targets": judged,
+            "untouched_on_judged": untouched_judged if prod.get("ok") else None,
+            "nonzero_elsewhere_sample": (prod.get("nonzero_elsewhere") or [])[:3] if prod.get("ok") else None,
+            "note": prod.get("reason") or "ok",
+        }
     unsound = [name for name, item in sound.items() if not item.get("ok")]
     if unsound:
         result["attribution"] = "仿真错"
@@ -422,6 +515,25 @@ def evaluate_expectation(space, params, expectation, steps) -> dict:
     elif held:
         result["attribution"] = None
         result["evidence"]["attribution_reason"] = "成立 ⇒ 无需归因"
+    elif (prod and prod.get("ok") and qname
+          and all(t in (prod.get("untouched") or []) for t in judged)
+          and prod.get("nonzero_elsewhere")):
+        # ★ 规则①:这个量在**被判的作用对象**上还是声明初值(没被任何模型改变),
+        #   而同一个量在别处有非零值 ⇒ ⇒ "它在这儿根本没被产生" ⇒ ⇒ **期望的作用对象写错了**
+        sample = ", ".join("%s=%s" % (t, v) for t, v in (prod.get("nonzero_elsewhere") or [])[:3])
+        result["attribution"] = "期望错"
+        result["evidence"]["attribution_reason"] = (
+            "判据读的量 %s 在**被判的作用对象**上仍然是它的声明初值(没被任何模型改变)⇒ "
+            "而同一个量在别处有非零值(%s)⇒ ⇒ **这个量在这儿根本没被产生** ⇒ ⇒ "
+            "**是期望的作用对象写错了**(不是设计没做到)⇒ ⇒ 去改 targets" % (qname, sample))
+    elif (prod and prod.get("ok") and qname and judged
+          and all(t in (prod.get("untouched") or []) for t in judged)
+          and not prod.get("nonzero_elsewhere")):
+        # ★ 规则②:该量在**全空间**都还是声明初值 ⇒ ⇒ 没有任何模型产生它 ⇒ ⇒ 框架没这个能力
+        result["attribution"] = "未覆盖"
+        result["evidence"]["attribution_reason"] = (
+            "判据读的量 %s 在**整个空间**的所有作用对象上都还是声明初值 ⇒ ⇒ "
+            "没有任何模型产生它 ⇒ ⇒ 框架缺这个能力(不是设计没做到)" % qname)
     else:
         result["attribution"] = "设计缺口"
         result["evidence"]["attribution_reason"] = "仿真与期望都没问题 ⇒ 设计没做到这条期望"
