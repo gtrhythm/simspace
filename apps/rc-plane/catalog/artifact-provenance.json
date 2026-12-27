@@ -1,0 +1,17 @@
+{
+ "schema": "rc-plane-artifact-provenance/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "note": "★ 产物出处(骨架):本目录全部由 tools/build_catalog.py 生成;请求件 = 源树 models-ext 完整请求逐字节复制(run/out/*.request.json)",
+ "artifacts": [
+  {
+   "path": "run/out/*.request.json",
+   "count": 15,
+   "origin": "源树 models-ext(逐字节复制)"
+  },
+  {
+   "path": "catalog/*",
+   "origin": "build_catalog.py 生成"
+  }
+ ]
+}

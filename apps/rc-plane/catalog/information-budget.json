@@ -1,0 +1,18 @@
+{
+ "schema": "rc-plane-information-budget/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "note": "★ 信息预算(骨架):源真源清单与迁入状态",
+ "budget": [
+  {
+   "source": "design/derived.json",
+   "content": "起飞总质量 153 g(上限 180)· 重心 X 61.7 mm · 重心高于推力线 3.7 mm · 平衡转速 4195 rad/s · 巡航推力 1.132 N / 14.59 W · 拼版 72.5% · 铰链自由量 0.230 mm(阈值 0.30)",
+   "status": "引用(未迁入,E2)"
+  },
+  {
+   "source": "design/parameters.json",
+   "content": "g_nominal 等参数",
+   "status": "引用(未迁入)"
+  }
+ ]
+}

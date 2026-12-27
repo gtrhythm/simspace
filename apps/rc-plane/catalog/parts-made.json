@@ -1,0 +1,74 @@
+{
+ "schema": "rc-plane-parts-made/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "note": "★ E1 骨架:14 件椴木板零件的**清单形态**;数值真源 = 源树 design/derived.json(E2 迁入),本版只登记 id/材料/分组,不编尺寸",
+ "units": {
+  "length": "mm",
+  "mass": "g"
+ },
+ "material": {
+  "balsa": {
+   "spec": "椴木板(源树 design/parts.json 口径;厚度档 E2 迁入)",
+   "process": "激光切割",
+   "density_kg_m3": null
+  }
+ },
+ "parts": [
+  {
+   "id": "motor_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "shaft_prop_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "prop_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "fuse_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "wing_l_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "wing_r_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "elev_l_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "elev_r_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "rud_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "servo_l_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  },
+  {
+   "id": "servo_r_01",
+   "material": "balsa",
+   "source": "source-tree design/parts.json(引用;未迁入)"
+  }
+ ]
+}

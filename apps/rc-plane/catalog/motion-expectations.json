@@ -1,0 +1,42 @@
+{
+ "schema": "simspace-motion-expectations/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(骨架手写;格式严格照 apps/flap-plane/catalog/motion-expectations.json 与 ADR-0071 可证伪三件套)",
+ "note": "★ rc-plane(会飞的第六台)运动期望:5 条可证伪(source / applies_if / falsifiers);冲突仲裁按 ADR-0071(先查仿真 → 后查期望;归因四分类:仿真错/期望错/设计缺口/未覆盖)。★ 数字真源 = 源树 design/derived.json(E1 引用未迁入,出处照写)。",
+ "expectations": [
+  {
+   "id": "EXP-RC1-thrust-vs-weight",
+   "source": "源树 design/derived.json:巡航推力 1.132 N / 起飞总质量 153 g ⇒ 推重比 ≈ 0.75(滑跑/手抛起飞口径)",
+   "applies_if": "巡航工况(throttle=巡航;prop 曲线 = aero.prop 输出)",
+   "falsifiers": ["巡航推力 < 手抛起飞所需最小推力(阈值出处 derived.json)⇒ 期望不成立 ⇒ 飞不起来 = 设计信息"],
+   "note": "★ 推力物理在 aero.prop(已入主库,ADR-0075)"
+  },
+  {
+   "id": "EXP-RC2-trim",
+   "source": "源树 design/derived.json:重心 X 61.7 mm(弦长百分比口径)· aero.check_cg 三条件(弦长比 ≥ 最小 · 在弦内 · 高于推力线?)",
+   "applies_if": "巡航配平检查(check_cg 判据)",
+   "falsifiers": ["重心弦长比 < 最小 ⇒ 不成立", "重心不在弦内 ⇒ 不成立", "重心低于推力线 ⇒ 不成立(★ derived 记录重心**高于**推力线 3.7 mm ⇒ 配平关注点,已登记)"]
+  },
+  {
+   "id": "EXP-RC3-no-roll",
+   "source": "源树 design/derived.json:左右翼反力对称(翼反力 ±2000 N 口径为小车;rc-plane 为对称升力口径)",
+   "applies_if": "巡航稳态(左右翼升力对称)",
+   "falsifiers": ["左右翼升力差超对称容差 ⇒ 滚转力矩 ⇒ 不成立(翻滚)"]
+  },
+  {
+   "id": "EXP-RC4-hinge-free-play",
+   "source": "源树 design/derived.json:铰链自由量 0.230 mm · 阈值 0.30 mm",
+   "applies_if": "舵面铰链装配检查(hinge 场景)",
+   "falsifiers": ["铰链自由量 > 0.30 mm ⇒ 不成立(操纵反冲超限)"]
+  },
+  {
+   "id": "EXP-RC5-servo-margin",
+   "source": "源树 design/derived.json:舵机额定力矩 × 安全系数口径(aero.check_servo)",
+   "applies_if": "舵机最坏负载工况(peak 场景)",
+   "falsifiers": ["舵机峰值负载 × 安全系数 > 额定 ⇒ 不成立(舵机堵转/烧毁风险)"]
+  }
+ ],
+ "uncovered": [
+  {"id": "闭环飞控(扰动后姿态不发散)", "reason": "框架 T3 明确拒绝外部求解器 ⇒ 显式判不了(flight_stability 缺口,partial:配平判据已入库)"}
+ ]
+}

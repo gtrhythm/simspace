@@ -1,0 +1,33 @@
+{
+ "schema": "rc-plane-fidelity/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "note": "★ 保真度登记(如实;E1 = 能装载/能跑判据/有目录/有运动期望)",
+ "items": [
+  {
+   "channel": "geometry",
+   "delivered": false,
+   "reason": "真几何网格未产出(椴木板 2.5D 派生留 E2/E3);不编几何"
+  },
+  {
+   "channel": "manufacturing",
+   "delivered": false,
+   "reason": "制造包/下单包留 E2/E3"
+  },
+  {
+   "channel": "nesting",
+   "delivered": false,
+   "reason": "拼版利用 72.5%(源树 design 口径)数字已登记,E2 迁机器可查产物"
+  },
+  {
+   "channel": "dynamics",
+   "delivered": true,
+   "reason": "mech.dyn/aero 面族已入主库;car_moves 同族涌现动力学"
+  },
+  {
+   "channel": "criteria",
+   "delivered": true,
+   "reason": "15 场景判据全量在主库(aero.check_* 9 id + asm.* 内置)"
+  }
+ ]
+}

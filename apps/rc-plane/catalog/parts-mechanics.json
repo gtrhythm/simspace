@@ -1,0 +1,39 @@
+{
+ "schema": "rc-plane-parts-mechanics/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "note": "★ 机制件清单(H7 销钉铰链/电机/舵机):E1 只登记 id 与角色;数值真源 E2 迁入",
+ "parts": [
+  {
+   "id": "motor",
+   "kind": "motor",
+   "role": "power",
+   "source": "source-tree design/parts.json(引用)"
+  },
+  {
+   "id": "prop",
+   "kind": "propeller",
+   "role": "thrust",
+   "source": "引用"
+  },
+  {
+   "id": "servo_elev",
+   "kind": "servo",
+   "role": "elevator",
+   "source": "引用"
+  },
+  {
+   "id": "servo_rud",
+   "kind": "servo",
+   "role": "rudder",
+   "source": "引用"
+  },
+  {
+   "id": "hinge_pins",
+   "kind": "hinge_pin_d3_h7",
+   "role": "hinge",
+   "count": 4,
+   "source": "引用"
+  }
+ ]
+}

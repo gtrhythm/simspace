@@ -1,0 +1,326 @@
+{
+ "meta": {
+  "baseline": "15 条完整请求主库直跑(零外部 .so;run/out/*.request.json = 源树 models-ext 逐字节复制)",
+  "criteria_total": 21,
+  "criteria_ok": 21,
+  "smoke": "15/15 normal"
+ },
+ "cg": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "cg_ok",
+    "quantity": "cg_frac",
+    "value": 0.8536902211621968,
+    "ok": true,
+    "margin": 0.7036902211621968,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "mass": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "mass_ok",
+    "quantity": "total_mass_kg",
+    "value": 0.15299836080488058,
+    "ok": true,
+    "margin": 0.027001639195119415,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "balance": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "balance_ok",
+    "quantity": "balance_kgm",
+    "value": 9.969660000000002e-05,
+    "ok": true,
+    "margin": 0.0119003034,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "prop-twist": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "prop_twist_ok",
+    "quantity": "prop_twist_deg",
+    "value": 9.0,
+    "ok": true,
+    "margin": 4.0,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "hinge-ext": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "hinge_play_ok",
+    "quantity": "gap",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "quantity": "gap",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "quantity": "gap",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "quantity": "gap",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "hinge_play_ok",
+    "quantity": "gap",
+    "value": 0.0002301,
+    "ok": true,
+    "margin": 6.989999999999996e-05,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 5,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "nest-area": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "nest_area_ok",
+    "quantity": "nest_ratio",
+    "value": 0.72512,
+    "ok": true,
+    "margin": 0.02512000000000003,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "power": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "power_ok",
+    "quantity": "flight_energy_J",
+    "value": 656.4636732641964,
+    "ok": true,
+    "margin": 58959.536326735804,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "cut-envelope": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "cut_envelope_ok",
+    "quantity": "cut_env_max_m",
+    "value": 0.124,
+    "ok": true,
+    "margin": 0.055999999999999994,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "thrust": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "thrust_ok",
+    "quantity": "cruise_thrust_N",
+    "value": 1.1324740712966415,
+    "ok": true,
+    "margin": 0.012474071296641354,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "servo-margin": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "servo_margin_ok",
+    "quantity": "servo_load_peak_Nm",
+    "value": 0.011865589802854076,
+    "ok": true,
+    "margin": 1.7762688203942918,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "servo_margin_ok",
+    "quantity": "servo_load_peak_Nm",
+    "value": 0.011865589802854076,
+    "ok": true,
+    "margin": 1.7762688203942918,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 2,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "sheet-thickness": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "sheet_thickness_ok",
+    "quantity": "sheet_th_m",
+    "value": 0.003,
+    "ok": true,
+    "margin": 3.0001e-05,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "rudder-margin": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "rudder_margin_ok",
+    "quantity": "rud_load_peak_Nm",
+    "value": 0.012227570440898613,
+    "ok": true,
+    "margin": 1.7755448591182028,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "flight": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "thrust_ok",
+    "quantity": "cruise_thrust_N",
+    "value": 1.1324740712966415,
+    "ok": true,
+    "margin": 0.012474071296641354,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "prop-clearance": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "prop_clearance_ok",
+    "quantity": "prop_clear_m",
+    "value": 0.045498460374174834,
+    "ok": true,
+    "margin": 0.04049846037417484,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 1,
+   "不成立": 0,
+   "判不了": 0
+  }
+ },
+ "servo-horn-play-ext": {
+  "status": "normal",
+  "criteria": [
+   {
+    "id": "servo_horn_play_ok",
+    "quantity": "gap",
+    "value": 0.0004301,
+    "ok": true,
+    "margin": 0.0002699,
+    "note": "主库实现(零外部 .so)"
+   },
+   {
+    "id": "servo_horn_play_ok",
+    "quantity": "gap",
+    "value": 0.0004301,
+    "ok": true,
+    "margin": 0.0002699,
+    "note": "主库实现(零外部 .so)"
+   }
+  ],
+  "conclusion_counts": {
+   "成立": 2,
+   "不成立": 0,
+   "判不了": 0
+  }
+ }
+}

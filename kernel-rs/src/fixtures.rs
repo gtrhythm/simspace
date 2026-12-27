@@ -2314,6 +2314,39 @@ pub fn library_manifest() -> Vec<LibraryEntry> {
         LibraryEntry { id: "mech.check_eq", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
             summary: "判据:|value − threshold| ≤ 1%·|threshold| + 1e-9(witness 带 tolerance)",
             scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.12" },
+        // ---- E1 · rc-plane 面族(§13.13;别名注册同函数指针)----
+        LibraryEntry { id: "aero.surface", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "舵面 1 自由度动力学 → 舵机负载(伺服=位置弹簧;aero.rudder 同实现别名)",
+            scope: "member",
+            reads: Some(&["theta_elev", "omega_elev", "elev_cmd_rad", "elev_J_kgm2", "elev_k_servo",
+                           "elev_c_damp", "elev_moment_coeff", "elev_hinge_friction_Nm", "elev_horn_ratio"]),
+            writes: Some(&["theta_elev", "omega_elev", "servo_load_Nm"]), spec: "§13.13" },
+        LibraryEntry { id: "aero.rudder", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "方向舵(= aero.surface 同实现别名;读集同名 rudder_*)",
+            scope: "member", reads: None, writes: None, spec: "§13.13" },
+        LibraryEntry { id: "aero.surface_peak", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "舵机负载轨迹峰值 next = max(load, peak)(aero.rudder_peak 同实现别名)",
+            scope: "pair", reads: Some(&["servo_load_Nm", "servo_load_peak_Nm"]),
+            writes: Some(&["servo_load_peak_Nm"]), spec: "§13.13" },
+        LibraryEntry { id: "aero.rudder_peak", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "方向舵峰值(= aero.surface_peak 同实现别名)",
+            scope: "pair", reads: None, writes: None, spec: "§13.13" },
+        LibraryEntry { id: "aero.publish", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
+            summary: "发布通道(= mech.publish 同实现别名)",
+            scope: "member", reads: None, writes: None, spec: "§13.13" },
+        LibraryEntry { id: "aero.check_le", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:≤(= mech.check_le 同实现别名)",
+            scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.13" },
+        LibraryEntry { id: "aero.check_ge", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:≥(= mech.check_ge 同实现别名)",
+            scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.13" },
+        LibraryEntry { id: "aero.check_eq", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:≈(= mech.check_eq 同实现别名)",
+            scope: "pair", reads: Some(&["value", "threshold"]), writes: None, spec: "§13.13" },
+        LibraryEntry { id: "aero.check_servo", version: "1.0", kind: ext::SIMSPACE_CALL_CRITERION,
+            summary: "判据:舵机负载 load×SF ≤ 额定(witness 带 safety_factor)",
+            scope: "pair", reads: Some(&["servo_load_peak_Nm", "servo_T_rated_Nm", "servo_safety_factor"]),
+            writes: None, spec: "§13.13" },
         // ---- `mech.*` 穿戴态运动链(2026-12-26;ADR-0073)------------------------
         LibraryEntry { id: "mech.joint_command", version: "1.0", kind: ext::SIMSPACE_CALL_FUNCTION,
             summary: "外生关节运动指令:按时间剖面给关节角/角速度(手的运动是输入)",
@@ -2555,6 +2588,16 @@ pub fn make_registry() -> Registry {
         ("mech.check_le", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_le),
         ("mech.check_ge", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_ge),
         ("mech.check_eq", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_eq),
+        // ---- E1 · rc-plane 入列:aero 面族(别名注册同函数指针 ⇒ 共用实现可见,不复制逻辑)----
+        ("aero.surface", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_aero_surface),
+        ("aero.rudder", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_aero_surface),
+        ("aero.surface_peak", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_aero_surface_peak),
+        ("aero.rudder_peak", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_aero_surface_peak),
+        ("aero.publish", "1.0", ext::SIMSPACE_CALL_FUNCTION, simspace_fx_mech_publish),
+        ("aero.check_le", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_le),
+        ("aero.check_ge", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_ge),
+        ("aero.check_eq", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_mech_check_eq),
+        ("aero.check_servo", "1.0", ext::SIMSPACE_CALL_CRITERION, simspace_fx_aero_check_servo),
         // ---- 穿戴态运动链(2026-12-26;ADR-0073)--------------------------------
         //   「手怎么动」是**外生输入**(神经肌肉系统不在框架内)⇒ 指令剖面模型;
         //   「手动了设备怎么跟」= 主端指令桥;「功能怎么随动」= 主端载荷链。
@@ -3024,6 +3067,28 @@ unsafe fn run_formula(
 /// 取一个**必读**槽的下标(缺 ⇒ `UNDECLARED_READ`)。
 fn need_read(view: &ExtView, name: &str) -> Result<usize, i32> {
     view.find_read(name).ok_or(ext::SIMSPACE_ERR_UNDECLARED_READ)
+}
+
+/// ★ 多应用同名异槽的解决口:按**候选名序**找第一个存在的读槽
+///   (ADR-0075 的测试空间与 rc-plane 生产空间的槽名不同 ⇒ 库条目读集 = 并集,
+///    运行期按空间声明绑定 ⇒ 这只是槽解析,零语义)。
+fn need_read_any(view: &ExtView, names: &[&str]) -> Result<usize, i32> {
+    for n in names {
+        if let Some(idx) = view.find_read(n) {
+            return Ok(idx);
+        }
+    }
+    Err(ext::SIMSPACE_ERR_UNDECLARED_READ)
+}
+
+/// 同上(写槽)。
+fn need_write_any(view: &ExtView, names: &[&str]) -> Result<usize, i32> {
+    for n in names {
+        if let Some(idx) = view.find_write(n) {
+            return Ok(idx);
+        }
+    }
+    Err(ext::SIMSPACE_ERR_UNDECLARED_WRITE)
 }
 
 /// 取一个**必写**槽的下标(缺 ⇒ `UNDECLARED_WRITE`)。
@@ -3663,11 +3728,11 @@ pub unsafe extern "C" fn simspace_fx_mech_motor(
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_torque = match need_write(&view, "motor_torque") {
+    let w_torque = match need_write_any(&view, &["motor_torque", "motor_torque_Nm"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_current = match need_write(&view, "motor_current") {
+    let w_current = match need_write_any(&view, &["motor_current", "motor_current_A"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
@@ -4865,23 +4930,23 @@ pub unsafe extern "C" fn simspace_fx_aero_prop(
     outcome: *mut SimspaceOutcome,
 ) -> i32 {
     let view = ExtView::new(&*ctx);
-    let omega_slot = match need_read(&view, "prop_omega") {
+    let omega_slot = match need_read_any(&view, &["prop_omega", "omega_prop"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let kt_slot = match need_read(&view, "prop_K_T") {
+    let kt_slot = match need_read_any(&view, &["prop_K_T", "prop_k_t"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let kq_slot = match need_read(&view, "prop_K_Q") {
+    let kq_slot = match need_read_any(&view, &["prop_K_Q"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_thrust = match need_write(&view, "prop_thrust") {
+    let w_thrust = match need_write_any(&view, &["prop_thrust", "thrust_N"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_torque = match need_write(&view, "prop_torque") {
+    let w_torque = match need_write_any(&view, &["prop_torque", "prop_torque_Nm"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
@@ -4942,31 +5007,31 @@ pub unsafe extern "C" fn simspace_fx_aero_drive(
     outcome: *mut SimspaceOutcome,
 ) -> i32 {
     let view = ExtView::new(&*ctx);
-    let theta_slot = match need_read(&view, "prop_theta") {
+    let theta_slot = match need_read_any(&view, &["prop_theta", "theta_prop"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let omega_slot = match need_read(&view, "prop_omega") {
+    let omega_slot = match need_read_any(&view, &["prop_omega", "omega_prop"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let volt_slot = match need_read(&view, "motor_V_supply") {
+    let volt_slot = match need_read_any(&view, &["motor_V_supply"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let kt_slot = match need_read(&view, "motor_k_t") {
+    let kt_slot = match need_read_any(&view, &["motor_k_t"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let rw_slot = match need_read(&view, "motor_R_w") {
+    let rw_slot = match need_read_any(&view, &["motor_R_w"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let inertia_slot = match need_read(&view, "J_total") {
+    let inertia_slot = match need_read_any(&view, &["J_total", "J_total_kgm2"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let kq_slot = match need_read(&view, "prop_K_Q") {
+    let kq_slot = match need_read_any(&view, &["prop_K_Q"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
@@ -4974,27 +5039,27 @@ pub unsafe extern "C" fn simspace_fx_aero_drive(
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_theta = match need_write(&view, "prop_theta") {
+    let w_theta = match need_write_any(&view, &["prop_theta", "theta_prop"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_omega = match need_write(&view, "prop_omega") {
+    let w_omega = match need_write_any(&view, &["prop_omega", "omega_prop"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_current = match need_write(&view, "motor_current") {
+    let w_current = match need_write_any(&view, &["motor_current", "motor_current_A"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_torque = match need_write(&view, "motor_torque") {
+    let w_torque = match need_write_any(&view, &["motor_torque", "motor_torque_Nm"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_power = match need_write(&view, "electrical_power") {
+    let w_power = match need_write_any(&view, &["electrical_power", "elec_power_W"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
-    let w_energy = match need_write(&view, "energy_J") {
+    let w_energy = match need_write_any(&view, &["energy_J"]) {
         Ok(slot) => slot,
         Err(code) => return code,
     };
@@ -6677,6 +6742,212 @@ pub unsafe extern "C" fn simspace_fx_mech_check_eq(
                 "threshold" => Json::from_f64(threshold),
                 "margin" => Json::from_f64(tol - diff.abs()),
                 "tolerance" => Json::from_f64(tol),
+            },
+        },
+    );
+    ext::SIMSPACE_OK
+}
+
+// ===========================================================================
+// ★ E1 · rc-plane 入列:aero 面族提升(2026-12-28;C ABI 零改动)
+//    原型:rc-plane/ext/aero_ext.c。别名注册(aero.rudder = surface 同实现、
+//    aero.rudder_peak = surface_peak 同实现、aero.check_le/ge/eq = mech.check_le/ge/eq
+//    同函数指针)⇒ 登记面可见共用实现,不复制逻辑。
+// ===========================================================================
+
+/// `aero.surface@1.0` —— 舵面 1 自由度动力学 → 舵机负载
+/// (原型 aero_ext.c:187;读 9 写 3;伺服=位置弹簧,气动/铰链摩擦为阻力)。
+/// 数学:α = [k·(cmd−θ) − c·ω − cm·θ − fric]/J;半隐式积分(先 ω 后 θ);
+///   舵机负载 = |cm·θ|/摇臂比 + 摩擦。手算核对(用例 aero-surface-servo):
+///   θ=0.1、cmd=0.3、k=0.5、c=0.02、cm=0.02、fric=0.005、J=1e-4、ratio=2、dt=0.1
+///   ⇒ α = (0.5·0.2 − 0 − 0.002 − 0.005)/1e-4 = 930;ω₁=93;θ₁=0.1+93×0.1=9.4;
+///   load = |0.002|/2 + 0.005 = 0.006。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_aero_surface(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    const S_THETA: usize = 0;
+    const S_OMEGA: usize = 1;
+    const S_CMD: usize = 2;
+    const S_J: usize = 3;
+    const S_K: usize = 4;
+    const S_C: usize = 5;
+    const S_CM: usize = 6;
+    const S_FRIC: usize = 7;
+    const S_RATIO: usize = 8;
+    let view = ExtView::new(&*ctx);
+    for target in 0..view.target_count() {
+        let mut v = [0.0f64; 9];
+        for (i, slot) in v.iter_mut().enumerate() {
+            match view.read_value(i, target) {
+                Ok(value) => *slot = value,
+                Err(_) => {
+                    mech_error(
+                        &mut *outcome,
+                        "UNDECLARED_READ",
+                        "aero.surface/reads",
+                        "读槽不可用",
+                        "检查舵面读槽声明",
+                    );
+                    return ext::SIMSPACE_ERR_UNDECLARED_READ;
+                }
+            }
+        }
+        let (theta, omega, cmd, j, k_servo, c_damp, cm, fric, ratio) =
+            (v[S_THETA], v[S_OMEGA], v[S_CMD], v[S_J], v[S_K], v[S_C], v[S_CM], v[S_FRIC], v[S_RATIO]);
+        if ![theta, omega, cmd, j, k_servo, c_damp, cm, fric, ratio].iter().all(|x| x.is_finite())
+            || j <= 0.0 || ratio <= 0.0
+        {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "aero.surface/reads",
+                "输入不是有限数(或 J/力臂比 非正)",
+                "检查舵面参数",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        let m_aero = cm * theta;
+        let alpha = (k_servo * (cmd - theta) - c_damp * omega - m_aero - fric) / j;
+        let omega_new = omega + alpha * dt_of(&view);
+        let theta_new = theta + omega_new * dt_of(&view);
+        let load = m_aero.abs() / ratio + fric;
+        if !theta_new.is_finite() || !omega_new.is_finite() || !load.is_finite() {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "aero.surface/integration",
+                "积分出非有限数",
+                "检查步长与刚度量级",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        for (slot, value) in [(0usize, theta_new), (1, omega_new), (2, load)] {
+            if view.write_value(slot, target, value).is_err() {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_WRITE",
+                    "aero.surface/writes",
+                    "写槽不可用",
+                    "检查写槽声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+            }
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+fn dt_of(view: &ExtView<'_>) -> f64 {
+    let s = view.step();
+    if s > 0.0 { s } else { view.macro_step() }
+}
+
+/// `aero.surface_peak@1.0` —— 舵机负载的**轨迹峰值**(原型 aero_ext.c:262;读 2 写 1;
+/// next = max(load, peak) —— 动态判据看最坏值)。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_aero_surface_peak(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    for target in 0..view.target_count() {
+        let load = match view.read_value(0, target) {
+            Ok(v) => v,
+            Err(_) => {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_READ",
+                    "aero.surface_peak/reads",
+                    "读槽不可用",
+                    "检查负载/峰值声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_READ;
+            }
+        };
+        let peak = match view.read_value(1, target) {
+            Ok(v) => v,
+            Err(_) => {
+                mech_error(
+                    &mut *outcome,
+                    "UNDECLARED_READ",
+                    "aero.surface_peak/reads",
+                    "读槽不可用",
+                    "检查负载/峰值声明",
+                );
+                return ext::SIMSPACE_ERR_UNDECLARED_READ;
+            }
+        };
+        let next = if load > peak { load } else { peak };
+        if !next.is_finite() {
+            mech_error(
+                &mut *outcome,
+                "NON_FINITE_VALUE",
+                "aero.surface_peak/peak",
+                "峰值非有限数",
+                "检查负载轨迹",
+            );
+            return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+        }
+        if view.write_value(0, target, next).is_err() {
+            mech_error(
+                &mut *outcome,
+                "UNDECLARED_WRITE",
+                "aero.surface_peak/writes",
+                "写槽不可用",
+                "检查写槽声明",
+            );
+            return ext::SIMSPACE_ERR_UNDECLARED_WRITE;
+        }
+    }
+    ext::SIMSPACE_OK
+}
+
+/// `aero.check_servo@1.0` —— 舵机负载判据:载荷×安全系数 ≤ 额定
+/// (原型 aero_ext.c:467 附近;读 3;witness 带 safety_factor)。
+/// 手算核对(用例 aero-servo-negative):load=0.02、rated=0.015、SF=2
+///   ⇒ need=0.04 > rated ⇒ **不成立**(负控),margin=−0.025。
+#[no_mangle]
+pub unsafe extern "C" fn simspace_fx_aero_check_servo(
+    ctx: *const SimspaceCallCtx,
+    outcome: *mut SimspaceOutcome,
+) -> i32 {
+    let view = ExtView::new(&*ctx);
+    let load = match view.read_value(0, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let rated = match view.read_value(1, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    let sf = match view.read_value(2, 0) {
+        Ok(v) => v,
+        Err(code) => return code,
+    };
+    if !load.is_finite() || !rated.is_finite() || !sf.is_finite() {
+        mech_error(
+            &mut *outcome,
+            "NON_FINITE_VALUE",
+            "aero.check_servo/reads",
+            "非有限数",
+            "检查负载/额定/安全系数",
+        );
+        return ext::SIMSPACE_ERR_NON_FINITE_VALUE;
+    }
+    let need = load * sf;
+    let margin = rated - need;
+    set_result(
+        &mut *outcome,
+        &jobj! {
+            "conclusion" => Json::from_str(if rated >= need { "成立" } else { "不成立" }),
+            "witness" => jobj! {
+                "quantity" => Json::from_str(&view.read_ref(0).0),
+                "value" => Json::from_f64(load),
+                "threshold" => Json::from_f64(need),
+                "margin" => Json::from_f64(margin),
+                "safety_factor" => Json::from_f64(sf),
             },
         },
     );

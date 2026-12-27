@@ -1367,3 +1367,7 @@ ADR-0040 写死的目标是 **≤ 200 ns/成员/步**;**实测超出它**。
 
 | 165 | `mech-gravity-publish` | **判据类入库·槽名绑定**:`mech.gravity`(mass_g_raw=500 克×1e-3×9.81 ⇒ weight_N=**4.905 N** 逐位)+ `mech.publish`(weight_N→total_weight_N 通道闭合)⇒ 判据成立(§13.4/§13.5;★ 用例跑的是**生产槽名** ⇒ 同时证算术与槽绑定——本轮「恒 0 变种」的正面记录) | — | — | §13.4–13.5 |
 | 166 | `contact-hertz-point` | **判据类入库**:`contact.hertz` 点接触过盈驱动(R*=0.01 m、δ=1e-4 m、钢-钢)⇒ F=**(4/3)E*√R*·δ^1.5 = 15384.615 N** 快照逐位;k=2.3076923e8 N/m 区间判据成立(§13.6;15 生产槽名含 mesh_face_flag 经 scope predicate 进作用域) | — | — | §13.6 |
+
+| 167 | `aero-surface-servo` | **E1 · aero 面族**:`aero.surface@1.0` 舵面 1 自由度动力学(生产槽名 elev_*):α=(k(cmd−θ)−cω−cmθ−fric)/J ⇒ 手算 α=930 ⇒ ω₁=93、θ₁=9.4、load=|cm·θ|/摇臂比+摩擦=**0.006 N·m** 快照逐位(§13.13;判据 aero.check_ge 成立) | — | — | §13.13 |
+| 168 | `aero-surface-peak` | **E1 · aero 面族**:`aero.surface_peak@1.0` 轨迹峰值 next=max(load,peak) ⇒ 手算 0.02 N·m 快照逐位(check_eq ±1% 成立,margin=0.0002) | — | — | §13.13 |
+| 169 | `aero-servo-negative` | **E1 负控**:`aero.check_servo@1.0` 载荷 0.02×SF 2 = 0.04 > 额定 0.015 ⇒ **不成立**(margin=−0.025,手算逐位;超载工况判据本就不成立 = 设计意图 ⇒ exit 1/normal) | — | — | §13.13 |
