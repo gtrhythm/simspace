@@ -37,19 +37,36 @@ pub const PH_LEDGER: u8 = 3;
 pub const PH_CRITERIA: u8 = 4;
 #[cfg(feature = "profiling")]
 pub const PH_SNAPSHOT: u8 = 5;
+// ★ 第三轮细分(快照块内部 + L3 框架内部)
+#[cfg(feature = "profiling")]
+pub const PH_SNAPSHOT_RENDER: u8 = 6;  // 快照:逐条记录的文本序列化(record_text_into)
+#[cfg(feature = "profiling")]
+pub const PH_CONTACT_PREPARE: u8 = 7;  // L3:槽准备(CString/Vec/CallInput/PreparedCall 构建)
+#[cfg(feature = "profiling")]
+pub const PH_CONTACT_INVOKE: u8 = 8;   // L3:挂载扩展 invoke(含模型读槽/写槽)
+#[cfg(feature = "profiling")]
+pub const PH_CONTACT_RESULT: u8 = 9;   // L3:结果 JSON 构建 + 写值收集
 
 #[cfg(feature = "profiling")]
-pub const PHASE_NAMES: [&str; 6] = [
+pub const PHASE_NAMES: [&str; 10] = [
     "接触候选",
     "接触求解(Hertz+VM)",
     "接触事件",
     "接触量落账",
     "判据求值",
-    "快照渲染/落账",
+    "快照渲染/落账(整体)",
+    "快照:记录序列化",
+    "L3:槽准备",
+    "L3:扩展invoke",
+    "L3:结果JSON",
 ];
 
 #[cfg(feature = "profiling")]
-static NS: [std::sync::atomic::AtomicU64; 6] = [
+static NS: [std::sync::atomic::AtomicU64; 10] = [
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
+    std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
     std::sync::atomic::AtomicU64::new(0),
@@ -66,9 +83,9 @@ pub fn record(phase: u8, d: std::time::Duration) {
 
 /// 取六相累计纳秒并**清零**(perf_probe 每个 repeat 之间调用 ⇒ 各轮不串账)。
 #[cfg(feature = "profiling")]
-pub fn take_report() -> [u64; 6] {
+pub fn take_report() -> [u64; 10] {
     use std::sync::atomic::Ordering::Relaxed;
-    let mut out = [0u64; 6];
+    let mut out = [0u64; 10];
     for (i, cell) in NS.iter().enumerate() {
         out[i] = cell.swap(0, Relaxed);
     }
@@ -76,8 +93,8 @@ pub fn take_report() -> [u64; 6] {
 }
 
 #[cfg(not(feature = "profiling"))]
-pub fn take_report() -> [u64; 6] {
-    [0; 6]
+pub fn take_report() -> [u64; 10] {
+    [0; 10]
 }
 
 /// 计时宏:**默认构建 = 只执行 body**(宏体退化为 body 本身 ⇒ 连 Instant::now 都没有);

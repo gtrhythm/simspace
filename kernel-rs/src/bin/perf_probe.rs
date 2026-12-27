@@ -183,7 +183,7 @@ fn main() {
     let mut advance_steps = 0usize;
     let mut advance_calls = 0i64;
     #[cfg(feature = "profiling")]
-    let mut phase_ns = [0u64; 6];
+    let mut phase_ns = [0u64; 10];
     for _ in 0..repeats {
         #[cfg(feature = "profiling")]
         simspace_kernel::profiling::take_report(); // 清零 ⇒ 各轮不串账

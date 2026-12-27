@@ -499,15 +499,17 @@ impl StateStore {
                 if count > 0 {
                     block.push(',');
                 }
-                self.record_text_into(
-                    space,
-                    &owner,
-                    member_id,
-                    member_id,
-                    name,
-                    *qid as usize,
-                    &mut block,
-                );
+                crate::phase_time!(crate::profiling::PH_SNAPSHOT_RENDER, {
+                    self.record_text_into(
+                        space,
+                        &owner,
+                        member_id,
+                        member_id,
+                        name,
+                        *qid as usize,
+                        &mut block,
+                    )
+                });
                 count += 1;
                 if count >= block_size {
                     blocks.push(wrap_block(block));
@@ -546,15 +548,17 @@ impl StateStore {
                 if count > 0 {
                     block.push(',');
                 }
-                self.record_text_into(
-                    space,
-                    &owner,
-                    owner_text.as_str(),
-                    target_id,
-                    name,
-                    *qid as usize,
-                    &mut block,
-                );
+                crate::phase_time!(crate::profiling::PH_SNAPSHOT_RENDER, {
+                    self.record_text_into(
+                        space,
+                        &owner,
+                        owner_text.as_str(),
+                        target_id,
+                        name,
+                        *qid as usize,
+                        &mut block,
+                    )
+                });
                 count += 1;
                 if count >= block_size {
                     blocks.push(wrap_block(block));
