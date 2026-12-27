@@ -35,7 +35,8 @@ ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 # ★ app 清单从硬编码改为**配置数据**(tools/apps.json;对账:缺 app 报红 · 磁盘上有但清单没列 ⇒ 点名)
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-from app_registry import load_app_list, red_line as _red_line, notice_line as _notice_line
+from app_registry import (load_app_list, red_line as _red_line, notice_line as _notice_line,
+                          space_file_for)
 APPS, _APP_AUDIT = load_app_list(ROOT)
 _red = _red_line(_APP_AUDIT)
 if _red:
@@ -43,8 +44,9 @@ if _red:
 _notice = _notice_line(_APP_AUDIT)
 if _notice:
     print(_notice, file=sys.stderr)
-# ★ 逐 app 的空间真源文件名(app 目录下的 space/<名>)。
-#   flap-plane 的空间真源 = apps/flap-plane/models/definition-c.json ⇒ 用**软链接**
+# ★ 空间真源文件名**从清单读**(`space_file` 段 · tools/app_registry.py::space_file_for)
+#   ⇒ 工具里不再有逐 app 文件名表 ⇒ 新 app 入列不会 KeyError。
+#   ★ flap-plane 的空间真源 = apps/flap-plane/models/definition-c.json ⇒ 用**软链接**
 #   apps/flap-plane/space/flap-plane.json 指向它(同一 inode ⇒ 不产生第二份真源)。
 def sha256(path):
     h = hashlib.sha256()
@@ -83,34 +85,19 @@ def mesh_shape_ok(d):
     return errs
 
 
-def space_file(app):
-    """空间定义文件 = **按约定找**(2026-12-28 清单化)⇒ 工具里不写死 app 名。
-
-    约定:`apps/<app>/space/<app>.json` 优先;没有就取 `space/` 目录里唯一的 `*.json`
-    (四台与 flap-plane 都是「一个空间文件 + 若干变体」;flap-plane 的 space/flap-plane.json
-    是指向 models/definition-c.json 的软链 ⇒ 单一 inode)。
-    ⇒ ⇒ **找不到** ⇒ 返回 None(调用方按「该 app 还没有空间定义」显式跳过,不判红)。
-    """
-    d = os.path.join(ROOT, "apps", app, "space")
-    if not os.path.isdir(d):
-        return None
-    cand = os.path.join(d, "%s.json" % app)
-    if os.path.exists(cand):
-        return cand
-    js = sorted(f for f in os.listdir(d) if f.endswith(".json"))
-    if len(js) == 1:
-        return os.path.join(d, js[0])
-    return None
-
-
 def check_app(app):
     base = os.path.join(ROOT, "apps", app)
     objs_p = os.path.join(base, "catalog", "objects.json")
     vm_p = os.path.join(base, "catalog", "visual-map.json")
-    sp_p = space_file(app)
+    # ★ 空间真源 = 清单 `space_file` 段 ⇒ 三态(见 app_registry.space_file_for):
+    #   ok / declared-missing(清单声明了但磁盘上没有 ⇒ **真缺口 ⇒ 判红**) / none(未声明 ⇒ 跳过)
+    sp_p, sp_state = space_file_for(ROOT, app)
+    if sp_state == "declared-missing":
+        return {"app": app, "missing": sp_p,
+                "why": "清单声明了这台 app 的空间定义文件,但磁盘上没有 ⇒ 交付没落地(不是「没声明」)"}
     if sp_p is None:
         # ★ 没有空间定义 ⇒ 这台 app 还没到「对象层对账」这一步 ⇒ **显式跳过**(不判红)
-        return {"app": app, "skip": "没有 space/<app>.json(该 app 尚未声明空间定义 ⇒ 跳过对象层对账)"}
+        return {"app": app, "skip": "没有声明空间定义文件(该 app 尚未声明 ⇒ 跳过对象层对账)"}
     for p in (objs_p, vm_p, sp_p):
         if not os.path.exists(p):
             return {"app": app, "missing": p}
@@ -189,7 +176,8 @@ def main():
         r = check_app(app)
         reports.append(r)
         if r.get("missing"):
-            print("  [FAIL] %s 缺 %s" % (app, r["missing"]))
+            print("  [FAIL] %s 缺 %s%s" % (app, r["missing"],
+                                          ("  ← %s" % r["why"]) if r.get("why") else ""))
             all_red += 1
             continue
         if r.get("skip"):

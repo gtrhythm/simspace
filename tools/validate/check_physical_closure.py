@@ -31,6 +31,11 @@ import glob
 import hashlib
 
 ROOT = "/opt/simspace"
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 # ★ 清单化(2026-12-28):本工具的实现覆盖集仍是四台(硬编码)⇒ 清单里其它 app 的覆盖情况
 #   必须**被看见**(不许静默漏检)⇒ 读 tools/apps.json。

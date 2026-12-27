@@ -20,22 +20,26 @@
   python3 tools/package/derive_variant_parts.py --app coffee-switch-actuator --variant J-belt-stepper40t-slide --apply
      (--apply: 把推导结果写进 catalog/variant_usage.json 的 **suggested**(不是 part_ids —— 人工确认才算))
 """
+import os
+import sys
+
+# ★ 空间定义文件名**从清单读**(tools/apps.json 的 `space_file` 段)
+#   ⇒ 工具里不再有逐 app 文件名表 ⇒ 新 app 入列不会 KeyError
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app_registry import space_file_for
 import argparse
 import glob
 import json
 import math
-import os
 import re
-import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")   # 交付演练可在副本上跑
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
-SPACE_FILE = {
-    "telehand": "space/telehand.json",
-    "coffee-switch-actuator": "space/cs-actuator.json",
-    "lab-thermal": "space/lab-thermal.json",
-    "laser-engraver": "space/le-engraver.json",
-}
 R_TOL = 0.3      # 节圆半径容差 mm
 LEAD_TOL = 0.2   # 导程容差 mm/rev
 
@@ -76,7 +80,8 @@ def catalog_items(app):
 
 def effective_params(app, vid):
     """基线空间属性 + 变体覆盖 ⇒ 有效参数。"""
-    sp = load(os.path.join(ROOT, "apps", app, SPACE_FILE.get(app, ""))) or {}
+    _sp, _st = space_file_for(ROOT, app)
+    sp = load(_sp) or {} if _sp else {}
     params = {}
     for m in (sp.get("members") or []):
         for k, v in (m.get("attrs") or {}).items():

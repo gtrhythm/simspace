@@ -23,6 +23,11 @@ import math
 import os
 import re
 import struct
+import sys
+
+# ★ 空间真源文件**从清单读**(tools/apps.json 的 `space_file` 段)⇒ 工具里没有逐 app 表
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from app_registry import space_file_for
 
 
 def normalize(v):
@@ -426,33 +431,23 @@ def compute_normals(vertices, triangles):
 
 # 各 app 的空间真源文件名(唯一真源;不在表里的 app 用 glob 兜底:
 # space/*.json 里恰有一个含 members 数组的文件,多于一个 ⇒ 报错,不猜)。
-SPACE_FILES = {
-    "laser-engraver": "le-engraver.json",
-    "telehand": "telehand.json",
-    "coffee-switch-actuator": "cs-actuator.json",
-    "lab-thermal": "lab-thermal.json",
-}
 
 
 def resolve_space_path(app_root: str) -> str:
-    space_dir = os.path.join(app_root, "space")
-    name = SPACE_FILES.get(os.path.basename(app_root.rstrip("/")))
-    if name is None:
-        candidates = []
-        for path in sorted(glob.glob(os.path.join(space_dir, "*.json"))):
-            with open(path, encoding="utf-8") as fh:
-                data = json.load(fh)
-            if isinstance(data, dict) and data.get("members"):
-                candidates.append(path)
-        if len(candidates) != 1:
-            raise SystemExit(
-                "认不出 %s 的空间真源(候选 %d 个:%s);请在 SPACE_FILES 里登记"
-                % (app_root, len(candidates), candidates)
-            )
-        return candidates[0]
-    path = os.path.join(space_dir, name)
-    if not os.path.isfile(path):
-        raise SystemExit("空间真源不存在:%s" % path)
+    """空间真源 = 清单 `space_file` 段(tools/app_registry.py)⇒ 工具里没有逐 app 表。
+
+    ★ 旧实现在表里没有该 app 时会**在 space/ 里猜**(找唯一含 members 的 json);
+      猜不出来就报错让��人登记」⇒ ⇒ 现在表在清单里 ⇒ ⇒ **猜的分支删掉**
+      (留着就是「换一个生产空间还能不能读」的隐患:猜出来的文件未必是空间真源)。
+    """
+    app = os.path.basename(app_root.rstrip("/"))
+    path, state = space_file_for(REPO_ROOT, app)
+    if path is None:
+        raise SystemExit(
+            "认不出 %s 的空间真源:清单(tools/apps.json)的 space_file 段未登记这台 app"
+            % app)
+    if state == "declared-missing":
+        raise SystemExit("空间真源不存在(清单声明了但磁盘上没有):%s" % path)
     return path
 
 
@@ -934,6 +929,11 @@ def washer_mesh(od, idm, h, seg=48):
 #   参数经求值器得出;这里声明参数 = 真源出处)。
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 
 
 def _sha256_of(path: str) -> str:

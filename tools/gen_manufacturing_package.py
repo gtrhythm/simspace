@@ -10,14 +10,23 @@
 import glob, hashlib, json, math, os, shutil, struct, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 SHA = lambda p: "sha256:" + hashlib.sha256(open(p, "rb").read()).hexdigest()
 LOAD = lambda p: json.load(open(p, encoding="utf-8"))
 
-APPS = {
-    "telehand": {"space": "telehand.json", "stl_dir": "apps/telehand/media/stl",
+# ★ **app 集从清单派生**(tools/apps.json 的 `manufacturing_generator` 段):
+#   本工具只负责**清单里声明用它当制造包生成器**的那几台 ⇒ ⇒ 新 app 入列时
+#   本工具**不会**自动接手(flap-plane 是源树冻结副本 · rc-plane 有自己的生成器)
+#   ⇒ ⇒ 「新 app 进来 ⇒ 这里 KeyError」的场景不存在。
+# ★ 下面的 `space` 键是**死配置**(代码从不读它)⇒ ⇒ 删掉(留着就是第二个真源)。
+MANUFACTURING_CFG = {
+    "telehand": {"stl_dir": "apps/telehand/media/stl",
                  "prefix": "made-", "strip": 5},
-    "coffee-switch-actuator": {"space": "cs-actuator.json",
-                               "stl_dir": "apps/coffee-switch-actuator/media/stl",
+    "coffee-switch-actuator": {"stl_dir": "apps/coffee-switch-actuator/media/stl",
                                "prefix": "made-", "strip": 5,
                                "stl_alias": {"made-elec-box": "electronics-box"},
                                "member_alias": [
@@ -26,9 +35,26 @@ APPS = {
                                    (r"elec-box|electronics-box", "ble"),
                                    (r"clamp-base|left-edge-clip|rail-support-mid|rail-support-rear|rear-hook", "machine"),
                                ]},
-    "lab-thermal": {"space": "lab-thermal.json", "stl_dir": None, "prefix": None},
-    "laser-engraver": {"space": "le-engraver.json", "stl_dir": None, "prefix": None},
+    "lab-thermal": {"stl_dir": None, "prefix": None},
+    "laser-engraver": {"stl_dir": None, "prefix": None},
 }
+
+
+def _owned_apps():
+    """本工具负责的 app 集 = 清单里声明**用它**当制造包生成器的那几台。"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from app_registry import load_manufacturing_generators
+    gens = load_manufacturing_generators(ROOT)
+    return [a for a, cmd in gens.items()
+            if len(cmd) == 3 and cmd[0] == "python3"
+            and cmd[1] == "tools/gen_manufacturing_package.py" and cmd[2] == a]
+
+
+APPS = _owned_apps()
+# ★ 配置表与清单声明**必须一致**(不许漂)⇒ 不一致 ⇒ 直接报错(不做「谁多谁少都能跑」)
+if set(MANUFACTURING_CFG) != set(APPS):
+    raise SystemExit("制造包配置表与清单不一致:配置 %s / 清单 %s"
+                     % (sorted(MANUFACTURING_CFG), sorted(APPS)))
 
 # lab 的自制/外购判定(工程判断,显式登记;目录未给采购信息):
 LAB_BUY = {"power": "配电箱整机采购", "dev_01_box": "被测设备整机", "dev_02_box": "被测设备整机",
@@ -186,7 +212,7 @@ def build(app):
             model_level = fid_doc.get("model_level") or ""
         except Exception:
             fid_doc, fidelity, model_level = {}, {}, ""
-    cfg = APPS[app]
+    cfg = MANUFACTURING_CFG[app]
     made_prefix = cfg["prefix"]
     bom_rows = LOAD(os.path.join(ROOT, f"artifacts/{app}/bom.json"))["rows"]["rows"]
     # ★ **制造信息以 BOM 制造段为准**(下游权威;BOM 里已有"从件名/规格推断"的材料,

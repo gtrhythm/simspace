@@ -14,6 +14,18 @@ import os
 import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+
+# ★ 设备短名**从清单读**(tools/apps.json 的 `names` 段)⇒ 工具里不再有逐 app 名字表
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app_registry import load_app_names
+
+_names = load_app_names(ROOT)
+
 sys.path.insert(0, os.path.join(ROOT, "tools", "validate"))
 import matplotlib
 matplotlib.use("Agg")
@@ -28,8 +40,10 @@ for cand in ("Noto Sans CJK JP", "Noto Serif CJK JP"):
 plt.rcParams["axes.unicode_minus"] = False
 
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
-APP_CN = {"telehand": "telehand", "coffee-switch-actuator": "coffee 开关执行器",
-          "lab-thermal": "lab 热管理", "laser-engraver": "激光雕刻机"}
+# ★ 图注(caption)**不等于**设备短名 ⇒ 清单的 `names` 段是短名,图注另存一张**覆盖表**;
+#   ★ 覆盖表**没有**的 app ⇒ 退回清单短名 ⇒ ⇒ **不会 KeyError** ⇒ 新 app 一键入列
+CAPTION = {"telehand": "telehand", "coffee-switch-actuator": "coffee 开关执行器",
+           "lab-thermal": "lab 热管理", "laser-engraver": "激光雕刻机"}
 C = {"facet": "#8b949e", "flat": "#58a6ff", "tree": "#bc8cff",
      "exact": "#3fb950", "gap": "#f85149", "part": "#d29922"}
 PROFILE_LABEL = [("facet_profile", "①面片档"),
@@ -104,7 +118,7 @@ def figure_profiles(profiles, out_png):
         flat = r.get("flat_profile") or {}
         if ex.get("solids") is None or flat.get("solids") is None:
             continue
-        xs.append(i); labs.append(APP_CN[a])
+        xs.append(i); labs.append(CAPTION.get(a) or _names.get(a, a))
         ex_v.append(ex["solids"]); fl_v.append(flat["solids"])
     w = 0.38
     ax.bar([x - w / 2 for x in xs], fl_v, width=w, color=C["flat"], label="② 平面档")

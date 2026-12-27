@@ -10,23 +10,27 @@
 
 用法: python3 artifacts/projection-registry-review-build.py   # 重建四台 overlay
 """
-import json, hashlib, os, glob
+import json, hashlib, os, glob, sys
+
+# ★ 空间定义文件名**从清单读** ⇒ 工具里不再有逐 app 文件名表
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app_registry import space_file_for
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 APPS = ["laser-engraver", "telehand", "coffee-switch-actuator", "lab-thermal"]
-SPACE = {
-    "laser-engraver": "apps/laser-engraver/space/le-engraver.json",
-    "telehand": "apps/telehand/space/telehand.json",
-    "coffee-switch-actuator": "apps/coffee-switch-actuator/space/cs-actuator.json",
-    "lab-thermal": "apps/lab-thermal/space/lab-thermal.json",
-}
 SHA = lambda p: "sha256:" + hashlib.sha256(open(os.path.join(ROOT, p), "rb").read()).hexdigest()
 LOAD = lambda p: json.load(open(os.path.join(ROOT, p), encoding="utf-8"))
 
 # ---- 每台的事实底座(全部从真源/产物实读,不手抄) ----
 def facts(app):
     f = {}
-    f["space_path"] = SPACE[app]
+    _sp, _st = space_file_for(ROOT, app)
+    f["space_path"] = os.path.relpath(_sp, ROOT) if _sp else ""
     f["space_sha"] = SHA(f["space_path"])
     f["space"] = LOAD(f["space_path"])
     mp = f"apps/{app}/catalog/visual-map.json"

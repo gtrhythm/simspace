@@ -31,8 +31,12 @@ import glob,json,os,sys
 sys.path.insert(0,os.path.join(root_dir:=sys.argv[1],"tools","validate"))
 from fit_chain import deviations
 root=root_dir
-APPS={"laser-engraver":"le-engraver.json","telehand":"telehand.json",
-      "coffee-switch-actuator":"cs-actuator.json","lab-thermal":"lab-thermal.json"}
+# ★ 空间定义文件名**从清单读**(tools/apps.json 的 `space_file` 段)⇒ 这里没有逐 app 文件名表
+sys.path.insert(0,os.path.join(root,"tools"))
+from app_registry import space_file_for
+APPS=("laser-engraver","telehand","coffee-switch-actuator","lab-thermal")
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+COVERS="telehand coffee-switch-actuator lab-thermal laser-engraver"
 errs=[];stats={}
 import re
 CLASS_RE=re.compile(r"^[Hhfge]\d+$")
@@ -58,9 +62,12 @@ def band_ok(b,ctx):
     if not src or not str(src).strip(): return "%s source 为空"%ctx
     return None
 tot_band=0; missing_declared=0; src_missing=0; fit_missing=0
-for app,sp in APPS.items():
+for app in APPS:
+    _sp,_st=space_file_for(root,app)
+    if _sp is None:
+        errs.append("%s 没有空间定义文件(清单 space_file 段未登记)"%app); continue
     vmap=json.load(open(os.path.join(root,"apps",app,"catalog","visual-map.json")))
-    space=json.load(open(os.path.join(root,"apps",app,"space",sp)))
+    space=json.load(open(_sp))
     geoms={m["id"]:[m.get("attrs",{}).get("geom_size_"+a,{}).get("value") or 0 for a in "xyz"] for m in space["members"]}
     vparts={p["part_id"]:p for p in vmap.get("parts",[])}
     catalog={}

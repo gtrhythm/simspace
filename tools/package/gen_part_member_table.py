@@ -18,16 +18,24 @@
 用法:
   python3 tools/package/gen_part_member_table.py [--app <dir>] [--apply]
 """
-import argparse
-import json
 import os
-import re
 import sys
 
+# ★ 空间定义文件名**从清单读**(tools/apps.json 的 `space_file` 段)
+#   ⇒ 工具里不再有逐 app 文件名表 ⇒ 新 app 入列不会 KeyError
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app_registry import space_file_for
+import argparse
+import json
+import re
+
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
-SPACE = {"telehand": "space/telehand.json", "coffee-switch-actuator": "space/cs-actuator.json",
-         "lab-thermal": "space/lab-thermal.json", "laser-engraver": "space/le-engraver.json"}
 FING = ("thumb", "index", "middle", "ring", "pinky")
 
 
@@ -82,7 +90,8 @@ def main():
         if not nomem:
             print("  [%s] 自制件全部有成员归属 ⇒ 无待确认项" % app)
             continue
-        sp = load(os.path.join(ROOT, "apps", app, SPACE[app])) or {}
+        _sp, _st = space_file_for(ROOT, app)
+        sp = load(_sp) or {} if _sp else {}
         mem = [m.get("id") for m in sp.get("members", []) if m.get("id")]
         cat = catalog_map(app)
         vm = load(os.path.join(ROOT, "apps", app, "catalog", "visual-map.json")) or {}

@@ -177,6 +177,44 @@ def explicit_exemption(root: str, app: str, code: str) -> str | None:
     return None
 
 
+def load_space_files(root: str) -> dict:
+    """清单里的**每台 app 的空间定义文件名**(`space_file` 段)⇒ `{app: 文件名}`。
+
+    ★ 文件名**相对** `apps/<app>/space/`(不带目录前缀)。
+    ★ 为什么必须显式登记(2026-12-28 实测):文件名字面量**不等于 app id**
+      (`coffee-switch-actuator` → `cs-actuator.json` · `laser-engraver` → `le-engraver.json`)
+      ⇒ ⇒ 也**不能**用「目录里唯一的 json」当候选(激光雕刻机的 space/ 里有 **5** 个 json)
+      ⇒ ⇒ 只能显式登记 ⇒ ⇒ 本函数是**唯一**读它的地方。
+    """
+    doc = load_app_manifest(root)
+    sf = doc.get("space_file")
+    if not isinstance(sf, dict):
+        return {}
+    return {str(k): str(v) for k, v in sf.items() if v}
+
+
+def space_file_for(root: str, app: str) -> tuple[str | None, str]:
+    """空间定义文件 = 清单 `space_file` 段 → 约定 `space/<app>.json` ⇒ `(路径|None, 状态)`。
+
+    状态三态(★ 与「有没有声明 / 声明得对不对」同一纪律):
+      ``ok``              ⇒ 路径存在(可读)
+      ``declared-missing``⇒ **清单声明了但磁盘上没有** ⇒ ⇒ **真缺口** ⇒ 调用方**应判红**
+      ``none``            ⇒ 没声明、约定也没命中 ⇒ ⇒ **尚未声明空间定义** ⇒ 调用方可**显式跳过**
+
+    ★ 调用方不许把 `declared-missing` 当成 `none` 静默跳过 —— 那正是「静默漏检」:
+      清单说了这台 app 有空间定义,磁盘上却没有 ⇒ 说明交付没落地 ⇒ 必须可见。
+    """
+    files = load_space_files(root)
+    rel = files.get(app)
+    if rel:
+        p = os.path.join(root, "apps", app, "space", rel)
+        return (p, "ok") if os.path.exists(p) else (p, "declared-missing")
+    cand = os.path.join(root, "apps", app, "space", "%s.json" % app)
+    if os.path.exists(cand):
+        return cand, "ok"
+    return None, "none"
+
+
 def red_line(audit: dict) -> str | None:
     """audit 里有 missing ⇒ 返回**报红文本**;否则 None。"""
     if audit.get("missing"):

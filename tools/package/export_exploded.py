@@ -24,21 +24,29 @@
 用法:
   python3 tools/package/export_exploded.py --app coffee-switch-actuator --frames 24 --workers 12
 """
+import os
+import sys
+
+# ★ 空间定义文件名**从清单读**(tools/apps.json 的 `space_file` 段)
+#   ⇒ 工具里不再有逐 app 文件名表 ⇒ 新 app 入列不会 KeyError
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app_registry import space_file_for
 import argparse
 import json
-import os
 import math
 import shutil
 import subprocess
-import sys
 import tempfile
 import time
 import multiprocessing as mp
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 BIN = os.path.join(ROOT, "kernel-rs", "target", "release")
-SPACE_FILE = {"telehand": "telehand.json", "coffee-switch-actuator": "cs-actuator.json",
-              "lab-thermal": "lab-thermal.json", "laser-engraver": "le-engraver.json"}
 
 _W = {}
 

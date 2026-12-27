@@ -22,6 +22,12 @@ import re
 import sys
 
 ROOT = "/opt/simspace"
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
+#   ⇒ 依据:精确档 STEP:四台各有 assembly-exact.step(实测 artifacts/*/assembly-exact.step)
 MM = 1000.0
 
 

@@ -42,10 +42,20 @@ import json
 import os
 import sys
 
+# ★ 空间真源文件**从清单读**(tools/apps.json 的 space_file 段)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from app_registry import space_file_for
+
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 
 APP = "apps/laser-engraver"
-SPACE_FILE = os.path.join(APP, "space", "le-engraver.json")
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["laser-engraver"]
+# ★ 空间真源文件**从清单读** ⇒ 本工具里没有写死的文件名(新 app 换一台机器即可用)
+SPACE_FILE = space_file_for(ROOT, "laser-engraver")[0] or os.path.join(APP, "space", "le-engraver.json")
 VARIANTS_DIR = os.path.join(APP, "variants")
 PARTS_FILE = os.path.join(APP, "catalog", "parts.json")
 

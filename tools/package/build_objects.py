@@ -26,18 +26,24 @@
 
 用法: python3 tools/package/build_objects.py [--app <app>] [--check]
 """
-import argparse
-import hashlib
-import json
 import os
 import sys
 
+# ★ 空间定义文件名**从清单读**(tools/apps.json 的 `space_file` 段)
+#   ⇒ 工具里不再有逐 app 文件名表 ⇒ 新 app 入列不会 KeyError
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app_registry import space_file_for
+import argparse
+import hashlib
+import json
+
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 APPS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
-SPACE_FILE = {"telehand": "telehand.json",
-              "coffee-switch-actuator": "cs-actuator.json",
-              "lab-thermal": "lab-thermal.json",
-              "laser-engraver": "le-engraver.json"}
 
 
 def sha256(path):
@@ -65,8 +71,10 @@ def mesh_bbox(path):
 
 def build(app):
     base = os.path.join(ROOT, "apps", app)
-    space = json.load(open(os.path.join(base, "space", SPACE_FILE.get(app, app + ".json")),
-                           encoding="utf-8"))
+    _sp, _st = space_file_for(ROOT, app)
+    if _sp is None:
+        raise SystemExit("没有 %s 的空间定义文件(清单 space_file 段未登记 / 磁盘上没有)" % app)
+    space = json.load(open(_sp, encoding="utf-8"))
     vm = json.load(open(os.path.join(base, "catalog", "visual-map.json"), encoding="utf-8"))
     pose = {m.get("id"): ((m.get("pose") or {}).get("position") or [0.0, 0.0, 0.0])
             for m in (space.get("members") or [])}

@@ -8,6 +8,14 @@
     "flap-plane": "扑翼轮式小车",
     "rc-plane": "遥控飞机"
   },
+  "space_file": {
+    "telehand": "telehand.json",
+    "coffee-switch-actuator": "cs-actuator.json",
+    "lab-thermal": "lab-thermal.json",
+    "laser-engraver": "le-engraver.json",
+    "flap-plane": "flap-plane.json",
+    "rc-plane": "rc-plane.json"
+  },
   "manufacturing_generator": {
     "telehand": ["python3", "tools/gen_manufacturing_package.py", "telehand"],
     "coffee-switch-actuator": ["python3", "tools/gen_manufacturing_package.py", "coffee-switch-actuator"],
@@ -16,6 +24,7 @@
     "rc-plane": ["python3", "apps/rc-plane/tools/build_manufacturing.py"]
   },
   "names_note": "★ 设备名(短名)也从清单里读 ⇒ 六个工具(sync_export / delivery_overview / gen_acceptance_report / gen_fill_checklist / gen_gaps / build_purchase_order)不再各自硬编码一张 NAME 表 ⇒ 新 app 入列时只改这一处。**delivery_sheet.py 例外**:它要的是带括注的长名(「遥操作手（穿戴式主从手）」)⇒ 那是**文案选择**不是**清单数据**⇒ 仍留在该工具里。",
+  "space_file_note": "★ 每台 app 的**空间定义文件名**(相对 `apps/<app>/space/`)⇒ 为什么这张表在清单里而不在工具里:新 app 的空间文件**名字不一定等于 app id**(如 `coffee-switch-actuator` → `cs-actuator.json` · `laser-engraver` → `le-engraver.json`)⇒ 且**不能用「目录里唯一的 json」候选**(激光刻字机的 space/ 里有 5 个 json)⇒ ⇒ 只能显式登记⇒ ⇒ 本段就是**唯一真源**⇒ ⇒ 工具里不得再各写一张逐 app 文件名表。读取方 = tools/app_registry.py 的 space_file_for(root, app)⇒ 返回 (路径|空, 状态)状态分 ok / declared-missing / none。",
   "manufacturing_generator_note": "★ 每台 app 的**制造包生成器命令**(配置数据)⇒ 派生刷新可以按清单跑,而不是写死四台。★ **flap-plane 故意不在这张表里**:它的制造包是**源树冻结副本**(BOM/DXF/工艺卡来自源树,仓内再生成会把人工写的 gaps.md 冲掉)⇒ ⇒ 它**不参加**派生刷新,但**参加**下单包重建(下单包是纯派生产物)。⇒ 清单里**没有**这一项 ⇒ 派生刷新就跳过它 ⇒ 不是漏项。★ **rc-plane 在这张表里**(2026-12-28):它的制造包由 `apps/rc-plane/tools/build_manufacturing.py` 生成(E3 转成四台体例:package.json rows[] 21 行 = 自制 14 + 外购 7 · source_geometry 用仓库相对路径 + 全量 sha256)⇒ ⇒ **它的 order 是 blocked**(材料密度无出处 / 外购 datasheet 缺失 / 电子件细目缺 ⇒ **不假下单**)⇒ ⇒ 生成器只产出「下单前的准备件」,下单动作由 order.json 的 status=blocked 封锁。",
   "order_package": {
     "default": {

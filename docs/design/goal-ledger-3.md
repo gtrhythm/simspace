@@ -1782,3 +1782,40 @@
 |---|---|
 | flap-plane `catalog/objects.json` 与现算不一致 | `python3 apps/flap-plane/tools/build_objects_flap.py --check` → `[FAIL] objects.json 与现算不一致`;现象 = 成员位姿 **0 个变**但 **attrs 变了 57 个成员** ⇒ 根因在 g4-libs 工作树 ⇒ **已回执重生成** ⇒ **本条不落账,待回执后另写 §3co** |
 | 刚结束的那次总闸后台 run | 打印 `PASS=69 FAIL=0`(= r94,已在 §3cm 落账)⇒ ★ **但它与 g4-libs 的在飞改动并发** ⇒ ⇒ 该数字**不是干净快照** ⇒ ⇒ **两队收工后必须重跑 r95** ⇒ ⇒ r95 期间**不改仓库** |
+
+### §3co · 2026-12-28:★★ **14 处逐 app 硬编码表 ⇒ 清单化(点名 14 → 0)+ 自抓到一处「我自己引入的静默漏检」**
+
+#### 1 · 先说最难看的那条:**我上一轮的改动引入了一处静默漏检(当场自测抓到)**
+
+| # | 事实 | 出处 / 实测 |
+|---|---|---|
+| 1 | ★★ 上一轮(§3cn 第 4 条)我把 `check_objects.py` 的硬编码 `SPACE_FILE` 表换成「**按约定找**」⇒ ⇒ **激光雕刻机被**静默跳过**:它的空间文件叫 `le-engraver.json`(**不等于 app id**)⇒ 约定 `space/<app>.json` 不命中 ⇒ 又因为它的 `space/` 里有 **5** 个 json ⇒ 「目录里唯一的 json」兜底也不命中 ⇒ ⇒ **返回 None ⇒ 跳过 ⇒ 门禁对它不再检查** ⇒ ⇒ **覆盖从 23 个对象掉到 0**,而门禁输出只印一行「跳过」 | `python3 tools/validate/check_objects.py` 实测:`laser-engraver — 没有 space/<app>.json(跳过)`(改动前该行是「对象 23 个 · 红项 0」) |
+| 2 | ⇒ ⇒ **这正是我在 §3cn 刚立的纪律的反例**:「没有声明 ⇒ 跳过」如果**用错的判据**实现(按名字猜而不是按清单读),就变成「真覆盖被静默吞掉」⇒ ⇒ **判据必须是「清单说它有没有」,不是「我能不能猜到」** | 同一处 |
+| 3 | ⇒ ⇒ **修法(不是打补丁)**:空间定义文件名**入清单**(`tools/apps.json` 新增 `space_file` 段)⇒ 唯一解析器 `tools/app_registry.py::space_file_for(root, app)` ⇒ **三态**:`ok` / `declared-missing`(**清单声明了但磁盘上没有 ⇒ 真缺口 ⇒ 判红**)/ `none`(**没声明 ⇒ 显式跳过**)⇒ ⇒ 激光雕刻机回到 **23 个对象 · 红项 0** | `tools/apps.json` 的 `space_file` 段 · `app_registry.space_file_for` · 实测重跑 |
+| 4 | ⇒ ⇒ **文件名必须入清单的原因**:① 文件名 ≠ app id(咖啡机 `cs-actuator.json` · 激光 `le-engraver.json`)② 「目录里唯一的 json」**不成立**(激光的 `space/` 有 5 个)⇒ ⇒ 只能显式登记 | 实测 `ls apps/*/space/` |
+
+#### 2 · 14 处逐 app 表 ⇒ 清单化(「点名 14 条」→「点名 0 条」)
+
+| # | 项 | 内容 |
+|---|---|---|
+| 1 | **改了什么** | 13 个工具里的 **14 张逐 app 字典表**(`SPACE_FILE` / `SPACE` / `SPACE_FILES` / `APPS`(dict)/ `APP_CN`)全部删掉 ⇒ 空间定义文件名**一律从清单 `space_file` 段读**;设备短名从清单 `names` 段读(图注另有一张**覆盖表**,没有就退回短名 ⇒ 不会 KeyError) | `tools/validate/audit_single_source.py` · `check_assembly_vs_render.py` · `tools/package/{build_objects,calibrate_shots,derive_variant_parts,export_exploded,gen_part_member_table,make_figures,select_variant}.py` · `tools/registry/review-build.py` · `tools/{gen_mesh_parts,gen_manufacturing_package,render_orbit,screw_feed}.py` · `tools/check_tolerance_bands.sh` |
+| 2 | **探测器自身也有硬编码** | `check_app_gate_coverage.py` 的 `APP_LITERAL` 正则**写死了五个 app 名** ⇒ ⇒ **第六台 rc-plane 的字面量它根本扫不到** ⇒ ⇒ 覆盖集算错(不是「漏扫」,是「算错」)⇒ ⇒ 改成**运行时按清单拼** | `tools/validate/check_app_gate_coverage.py` |
+| 3 | **覆盖集不许靠猜** | 「读清单」只说明 **app 名单从哪来**,不说明**这道门禁管哪几台** ⇒ ⇒ 清单化脚本若只处理四台,矩阵按「清单全集」算就**虚报覆盖** ⇒ ⇒ 反过来靠「代码里出现过的 app 名」去猜也一样不可靠(实测 `_LEACY_ORDER` 是**排序**用的列表,不是覆盖集;shell 里转义命令里也夹着 app 名)⇒ ⇒ **只能显式声明**:门禁脚本里写 `COVERS = ["telehand", …]` 或 `COVERS = "清单全集"` ⇒ 矩阵按它算 | `covers_decl()` + 17 个工具里的 `COVERS` 行 |
+| 4 | **矩阵自己暴露的三处旧假阳性** | ① `check_physical_closure.py` 对 flap-plane 的 ✓(真相:实现覆盖集就是四台,矩阵 note 早就写着)② `mesh_props_export.py` 对 telehand 的 ✓(真相:`check_all.sh:254` 对**四台**逐台跑)③ `step_exact.py` 对 lab-thermal 的 ✓(真相:那句 `lab-thermal` 只出现在**注释**里)⇒ ⇒ 三个 ✓ 都是「**app 名只写在注释里**」造成的 | 修正后覆盖位:实物闭环 `✓✓✓✓–` · mesh-props `✓✓✓✓–` · 精确档 `✓✓✓✓–` |
+| 5 | ★ **诚实边界** | 本轮**只解决「新增 app 进来不会崩」**,**不自动扩大任何门禁的覆盖集** ⇒ ⇒ 「这台 app 该被哪几道门禁管」是**另一个决定**,要逐个判断 ⇒ ⇒ 例:rc-plane 的实物闭环仍是**未覆盖**(已按 ADR-0076 登记 `PHYSICAL-CLOSURE` 缺口)⇒ ⇒ 不因为「清单里有它」就说它被管了 | 台账 §3cn · `apps/rc-plane/catalog/fidelity.json` |
+
+#### 3 · 验证(不是「看起来对」)
+
+| 验证 | 结果 |
+|---|---|
+| **静态等价核对** | 四台的空间路径**解析结果与旧表逐字相同**(telehand / cs-actuator / lab-thermal / le-engraver)⇒ ⇒ 改写**没有改变任何一台的输入文件**;flap-plane 的软链仍指向 `models/definition-c.json`(同一 inode) | 一段一次性脚本(清单 `space_file` 段 ⇒ 解析 ⇒ 与旧表对比) |
+| **生成器幂等** | `python3 tools/gen_manufacturing_package.py telehand` 重跑 ⇒ **git 零 diff** ⇒ ⇒ 制造包**逐字节不变** | 实测(跑前/跑后 `git status` 无变化) |
+| **门禁实测** | `check_tolerance_bands.sh` **M8 全绿**(四台带行全过)· `build_objects --check` 四台对象数不变(100/30/15/23)· `audit_single_source` 正常出报告 · `screw_feed` 正常 · `check_objects` 激光雕刻机**回到 23 对象红 0** · `check_app_gate_coverage` **无硬红 · 点名 0 条** | 逐条命令 |
+| **编译** | 15 个改动的脚本全部 `py_compile` 过 · `bash -n` 过 | 批量 |
+
+#### 4 · 在飞 / 未落账(如实登记)
+
+| 项 | 状态 |
+|---|---|
+| flap-plane `catalog/objects.json` | `build_objects_flap.py --check` 报「与现算不一致」⇒ **g4-libs 在飞**(E3-car 扩表)⇒ **已回执**,待其回执后另写 §3cp |
+| 总闸 r95 | 两队收工后跑(85 min · 期间不改仓库)⇒ 本轮改动**必须**进闸 |

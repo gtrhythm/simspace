@@ -26,32 +26,38 @@
   python3 tools/render_orbit.py --out artifacts/render/orbit/laser-engraver \
       --angles 36 --turns 2 --resolution 960x720 --fps 12
 """
+import os
+import sys
+
+# ★ 空间定义文件名**从清单读**(tools/apps.json 的 `space_file` 段)
+#   ⇒ 工具里不再有逐 app 文件名表 ⇒ 新 app 入列不会 KeyError
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from app_registry import space_file_for
 import argparse
 import json
 import math
 import multiprocessing as mp
-import os
 import shutil
 import subprocess
-import sys
 import time
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
+
+# ★ **覆盖声明(机器可读)**:本工具处理哪几台 app ⇒ 覆盖矩阵按它算
+#   (docs/design/app-gate-coverage.md · 门禁 = tools/validate/check_app_gate_coverage.py)
+#   ⇒ 「读清单」只说明 app 名单从哪来,不说明这道门禁**管哪几台** ⇒ ⇒ 必须显式声明。
+COVERS = ["telehand", "coffee-switch-actuator", "lab-thermal", "laser-engraver"]
 BIN = os.path.join(ROOT, "kernel-rs", "target", "release")
 # ★ 渲染所需的**最小资产** = 空间定义 + 视觉映射表 + 机位表
 #   (材质 DSL / 纹理 / 环境 **可选** ⇒ 渲染器有默认值 ⇒ 缺它们也能出图)
 #   ⇒ 2026-12-19:coffee-switch-actuator 补了机位表 ⇒ 也能出图(默认材质)
 
 
-SPACE_FILE = {"laser-engraver": "le-engraver.json",
-              "telehand": "telehand.json",
-              "lab-thermal": "lab-thermal.json",
-              "coffee-switch-actuator": "cs-actuator.json"}
 
 
 def app_paths(app):
     return {
-        "space": os.path.join(ROOT, "apps", app, "space", SPACE_FILE.get(app, app + ".json")),
+        "space": space_file_for(ROOT, app)[0] or "",
         "map": os.path.join(ROOT, "apps", app, "catalog", "visual-map.json"),
         "shots": os.path.join(ROOT, "apps", app, "catalog", "shots.json"),
         "materials": os.path.join(ROOT, "apps", app, "materials"),
