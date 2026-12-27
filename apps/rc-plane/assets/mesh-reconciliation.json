@@ -1,0 +1,161 @@
+{
+ "schema": "rc-plane-mesh-reconciliation/1.0",
+ "generated": "2026-12-28",
+ "tolerance_percent": 1.0,
+ "rows": [
+  {
+   "part_id": "prop_01",
+   "make": "自制",
+   "mesh_volume_mm3": 1260.496301,
+   "bom_area_mm2": 332.3,
+   "delta_percent": 26.4416,
+   "pass": false,
+   "vertices": 936,
+   "triangles": 468,
+   "mesh_sha256_16": "7142c2964b9181c2"
+  },
+  {
+   "part_id": "fuse_bulkhead",
+   "make": "自制",
+   "mesh_volume_mm3": 1977.588876,
+   "bom_area_mm2": 643.7,
+   "delta_percent": 2.4074,
+   "pass": false,
+   "vertices": 2200,
+   "triangles": 1100,
+   "mesh_sha256_16": "71aae225821d1822"
+  },
+  {
+   "part_id": "fuse_keel",
+   "make": "自制",
+   "mesh_volume_mm3": 9673.333348,
+   "bom_area_mm2": 3144.0,
+   "delta_percent": 2.5587,
+   "pass": false,
+   "vertices": 136,
+   "triangles": 68,
+   "mesh_sha256_16": "5f68576f2155920d"
+  },
+  {
+   "part_id": "fuse_spar",
+   "make": "自制",
+   "mesh_volume_mm3": 8436.970254,
+   "bom_area_mm2": 2787.2,
+   "delta_percent": 0.9014,
+   "pass": true,
+   "vertices": 376,
+   "triangles": 188,
+   "mesh_sha256_16": "b7372dd3d0b8882d"
+  },
+  {
+   "part_id": "fuse_side_l",
+   "make": "自制",
+   "mesh_volume_mm3": 5360.817098,
+   "bom_area_mm2": 1765.5,
+   "delta_percent": 1.2143,
+   "pass": false,
+   "vertices": 376,
+   "triangles": 188,
+   "mesh_sha256_16": "0ad6fd632cf19f74"
+  },
+  {
+   "part_id": "fuse_side_r",
+   "make": "自制",
+   "mesh_volume_mm3": 5360.817098,
+   "bom_area_mm2": 1765.5,
+   "delta_percent": 1.2143,
+   "pass": false,
+   "vertices": 376,
+   "triangles": 188,
+   "mesh_sha256_16": "24d40ab8aa51d98f"
+  },
+  {
+   "part_id": "fuse_rail",
+   "make": "自制",
+   "mesh_volume_mm3": 5002.541742,
+   "bom_area_mm2": 1662.3,
+   "delta_percent": 0.3137,
+   "pass": true,
+   "vertices": 2312,
+   "triangles": 1156,
+   "mesh_sha256_16": "8b3079b0ae90f61d"
+  },
+  {
+   "part_id": "wing_l",
+   "make": "自制",
+   "mesh_volume_mm3": 10401.252401,
+   "bom_area_mm2": 3191.6,
+   "delta_percent": 8.6315,
+   "pass": false,
+   "vertices": 648,
+   "triangles": 324,
+   "mesh_sha256_16": "194563b1664bc4c4"
+  },
+  {
+   "part_id": "wing_r",
+   "make": "自制",
+   "mesh_volume_mm3": 10401.252401,
+   "bom_area_mm2": 3191.6,
+   "delta_percent": 8.6315,
+   "pass": false,
+   "vertices": 648,
+   "triangles": 324,
+   "mesh_sha256_16": "80771e8bd747c830"
+  },
+  {
+   "part_id": "htail",
+   "make": "自制",
+   "mesh_volume_mm3": 6351.666676,
+   "bom_area_mm2": 2044.2,
+   "delta_percent": 3.5722,
+   "pass": false,
+   "vertices": 2464,
+   "triangles": 1232,
+   "mesh_sha256_16": "e4ff2e0356c869b3"
+  },
+  {
+   "part_id": "fin_v",
+   "make": "自制",
+   "mesh_volume_mm3": 2724.0,
+   "bom_area_mm2": 880.5,
+   "delta_percent": 3.1232,
+   "pass": false,
+   "vertices": 48,
+   "triangles": 24,
+   "mesh_sha256_16": "6dcf8c4519b5a12e"
+  },
+  {
+   "part_id": "elev_l",
+   "make": "自制",
+   "mesh_volume_mm3": 1952.284703,
+   "bom_area_mm2": 623.5,
+   "delta_percent": 4.3723,
+   "pass": false,
+   "vertices": 712,
+   "triangles": 356,
+   "mesh_sha256_16": "e4bce3200727a4fe"
+  },
+  {
+   "part_id": "elev_r",
+   "make": "自制",
+   "mesh_volume_mm3": 1952.284703,
+   "bom_area_mm2": 623.5,
+   "delta_percent": 4.3723,
+   "pass": false,
+   "vertices": 712,
+   "triangles": 356,
+   "mesh_sha256_16": "4c93596fa938a961"
+  },
+  {
+   "part_id": "rud_01",
+   "make": "自制",
+   "mesh_volume_mm3": 2774.397199,
+   "bom_area_mm2": 838.5,
+   "delta_percent": 10.2921,
+   "pass": false,
+   "vertices": 616,
+   "triangles": 308,
+   "mesh_sha256_16": "0aff701fda5479d7"
+  }
+ ]
+}

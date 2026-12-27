@@ -1,0 +1,47 @@
+{
+ "schema": "rc-plane-manufacturing-readiness/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
+ "checks": [
+  {
+   "id": "R1-bom",
+   "ok": true,
+   "note": "bom/rc-plane-bom.csv = 源树逐字节复制(14 件,净面积/质量/孔数/装配位置)"
+  },
+  {
+   "id": "R2-dxf",
+   "ok": true,
+   "note": "源树 artifacts/dxf/ 15 个 DXF(14 件 + 拼版);E2 暂存引用,未逐字节复制(15×体积,待 E2 第二步迁入)"
+  },
+  {
+   "id": "R3-nest",
+   "ok": true,
+   "note": "拼版 1 张 180×180 利用率 72.5%(源树 derived 口径);nest-sheet DXF 已复制"
+  },
+  {
+   "id": "R4-material",
+   "ok": false,
+   "note": "★ 缺口:椴木 3 mm 密度无出处(material_gaps.md);bom 质量列按面积×密度反推 ⇒ 密度真源待登记"
+  },
+  {
+   "id": "R5-fasteners",
+   "ok": false,
+   "note": "★ 缺口:⌀3 H7 销钉/电机螺钉的采购规格(fasteners.json 骨架)与外购 datasheet"
+  },
+  {
+   "id": "R6-electronics",
+   "ok": false,
+   "note": "★ 缺口:电池/接收机源树未列细目(gaps.md)"
+  },
+  {
+   "id": "R7-mesh-fidelity",
+   "ok": false,
+   "note": "★ 缺口:网格体账 Δ 超差(12/14 件 >1%;build_meshes.py 扫描带分解尚有定向/差分问题)⇒ 几何通道声明未接入空间(等对账达标)"
+  },
+  {
+   "id": "R8-order",
+   "ok": false,
+   "note": "order.json 骨架;下单动作等 R4–R7 全绿"
+  }
+ ]
+}

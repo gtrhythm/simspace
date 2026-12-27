@@ -1,0 +1,162 @@
+{
+ "schema": "rc-plane-cut-list/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
+ "note": "由 bom 生成(件名/板厚/净面积/包络/孔数/缺口数);DXF 路径为源树引用",
+ "items": [
+  {
+   "id": "elev_l",
+   "name": "左升降舵",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 623.5,
+   "mass_g": 1.12,
+   "bbox_mm": "35.9×17.8",
+   "holes": 0,
+   "notches": 2,
+   "dxf": "artifacts/dxf/elev_l.dxf"
+  },
+  {
+   "id": "elev_r",
+   "name": "右升降舵",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 623.5,
+   "mass_g": 1.12,
+   "bbox_mm": "35.9×17.8",
+   "holes": 0,
+   "notches": 2,
+   "dxf": "artifacts/dxf/elev_r.dxf"
+  },
+  {
+   "id": "fin_v",
+   "name": "垂直尾翼",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 880.5,
+   "mass_g": 1.58,
+   "bbox_mm": "36.0×28.0",
+   "holes": 0,
+   "notches": 2,
+   "dxf": "artifacts/dxf/fin_v.dxf"
+  },
+  {
+   "id": "fuse_bulkhead",
+   "name": "机头隔框(电机座)",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 643.7,
+   "mass_g": 1.16,
+   "bbox_mm": "25.9×25.9",
+   "holes": 4,
+   "notches": 0,
+   "dxf": "artifacts/dxf/fuse_bulkhead.dxf"
+  },
+  {
+   "id": "fuse_keel",
+   "name": "机身水平龙骨",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 3144.0,
+   "mass_g": 5.66,
+   "bbox_mm": "124.0×28.0",
+   "holes": 0,
+   "notches": 0,
+   "dxf": "artifacts/dxf/fuse_keel.dxf"
+  },
+  {
+   "id": "fuse_rail",
+   "name": "机翼安装横梁",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 1662.3,
+   "mass_g": 2.99,
+   "bbox_mm": "41.9×41.9",
+   "holes": 5,
+   "notches": 0,
+   "dxf": "artifacts/dxf/fuse_rail.dxf"
+  },
+  {
+   "id": "fuse_side_l",
+   "name": "机身左腹板",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 1765.5,
+   "mass_g": 3.18,
+   "bbox_mm": "73.9×23.9",
+   "holes": 0,
+   "notches": 0,
+   "dxf": "artifacts/dxf/fuse_side_l.dxf"
+  },
+  {
+   "id": "fuse_side_r",
+   "name": "机身右腹板",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 1765.5,
+   "mass_g": 3.18,
+   "bbox_mm": "73.9×23.9",
+   "holes": 0,
+   "notches": 0,
+   "dxf": "artifacts/dxf/fuse_side_r.dxf"
+  },
+  {
+   "id": "fuse_spar",
+   "name": "机身垂直中框",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 2787.2,
+   "mass_g": 5.02,
+   "bbox_mm": "99.9×27.9",
+   "holes": 0,
+   "notches": 0,
+   "dxf": "artifacts/dxf/fuse_spar.dxf"
+  },
+  {
+   "id": "htail",
+   "name": "水平尾翼",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 2044.2,
+   "mass_g": 3.68,
+   "bbox_mm": "45.8×45.8",
+   "holes": 4,
+   "notches": 0,
+   "dxf": "artifacts/dxf/htail.dxf"
+  },
+  {
+   "id": "prop_01",
+   "name": "螺旋桨",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 332.3,
+   "mass_g": 0.6,
+   "bbox_mm": "10.0×60.0",
+   "holes": 1,
+   "notches": 0,
+   "dxf": "artifacts/dxf/prop_01.dxf"
+  },
+  {
+   "id": "rud_01",
+   "name": "方向舵",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 838.5,
+   "mass_g": 1.51,
+   "bbox_mm": "17.9×47.8",
+   "holes": 0,
+   "notches": 2,
+   "dxf": "artifacts/dxf/rud_01.dxf"
+  },
+  {
+   "id": "wing_l",
+   "name": "左主翼",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 3191.6,
+   "mass_g": 5.74,
+   "bbox_mm": "41.7×77.8",
+   "holes": 0,
+   "notches": 2,
+   "dxf": "artifacts/dxf/wing_l.dxf"
+  },
+  {
+   "id": "wing_r",
+   "name": "右主翼",
+   "thickness_mm": 3.0,
+   "net_area_mm2": 3191.6,
+   "mass_g": 5.74,
+   "bbox_mm": "41.7×77.8",
+   "holes": 0,
+   "notches": 2,
+   "dxf": "artifacts/dxf/wing_r.dxf"
+  }
+ ]
+}

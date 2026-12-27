@@ -1,0 +1,30 @@
+{
+ "schema": "rc-plane-fasteners/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
+ "note": "★ 骨架:型号/供应商/额定为缺口(gaps.md);数量与口径来自 bom/derived",
+ "items": [
+  {
+   "id": "hinge_pin_d3_h7",
+   "kind": "销钉",
+   "spec": "⌀3 H7",
+   "qty": 4,
+   "role": "机翼销销接头 + 舵面销轴",
+   "datasheet": null
+  },
+  {
+   "id": "prop_shaft_d3",
+   "kind": "桨轴",
+   "spec": "⌀3(桨毂孔 ⌀2.70 切后夹紧)",
+   "qty": 1,
+   "datasheet": null
+  },
+  {
+   "id": "motor_screws",
+   "kind": "螺钉",
+   "spec": "电机座 14×14 孔距(规格待登记)",
+   "qty": 4,
+   "datasheet": null
+  }
+ ]
+}

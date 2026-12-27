@@ -1,0 +1,22 @@
+{
+ "schema": "rc-plane-assumptions/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
+ "assumptions": [
+  {
+   "id": "A1",
+   "text": "板厚一律 3 mm(parts.json thickness_mm 全列 3.0;逐件核对过)",
+   "status": "已核对"
+  },
+  {
+   "id": "A2",
+   "text": "孔 ⌀3 H7 配合:铰链自由量 0.230 mm ≤ 0.30 阈值(design/derived 口径);公差带待制造侧登记",
+   "status": "引用(真源 derived.json)"
+  },
+  {
+   "id": "A3",
+   "text": "桨轴孔 ⌀2.70 切后 ⌀2.95 夹紧 ⌀3 桨轴(bom 装配位置列)",
+   "status": "引用"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "schema": "rc-plane-manufacturing-package/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
+ "app": "rc-plane",
+ "stage": "E1/E2(能下单骨架)",
+ "bom_total_parts": 14,
+ "material": "椴木板 3 mm(激光切割)",
+ "nest": {
+  "sheet": "sheets/nest-sheet-1.dxf(源树逐字节复制)",
+  "sheet_mm": [
+   180,
+   180
+  ],
+  "utilization": 0.725,
+  "sheets": 1
+ },
+ "readiness_ref": "readiness.json",
+ "gaps_ref": "gaps.md"
+}

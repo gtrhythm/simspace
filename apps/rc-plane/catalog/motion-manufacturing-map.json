@@ -1,0 +1,20 @@
+{
+ "schema": "rc-plane-motion-manufacturing-map/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(E2 骨架手写;照 ADR-0071 归因四分类)",
+ "note": "★ E1 五条运动期望 ↔ 制造侧可检性映射(Lead 2026-12-28 拍板口径:△ 必须写明具体检什么)",
+ "map": [
+  {"expectation": "EXP-RC4-hinge-free-play", "verdict": "✓ 可检",
+   "manufacturing_check": "铰链销孔 ⌀3 H7 公差带 + 半圆缺口半径公差 ⇒ geom-gate(DXF/网格逐件检孔径/位置度)+ 铰链自由量 0.230 ≤ 0.30(derived 真源)"},
+  {"expectation": "EXP-RC2-trim", "verdict": "✓ 可检",
+   "manufacturing_check": "重心 X 61.7 mm 与推力线 Z=−8(电机座孔轴线)的几何关系 ⇒ geom-gate(bom 逐件质量 × 质心累计,cad-derived 已有);推力线高度由 fuse_bulkhead 电机座孔位钉住"},
+  {"expectation": "EXP-RC3-no-roll", "verdict": "△ 部分(几何对称)",
+   "manufacturing_check": "具体检:① wing_l/wing_r 镜像对称(源树 sign 取反同局部定义)⇒ DXF 逐位对称检;② bom 净面积逐位相等(3191.6 = 3191.6)⇒ 对称性 gate。动力不对称(电机扭矩轴向分量)判不了 ⇒ 归因:未覆盖"},
+  {"expectation": "EXP-RC1-thrust-vs-weight", "verdict": "△ 部分(外购规格核对)",
+   "manufacturing_check": "具体检:bom/外购清单核对电机规格(7.4 V / k_t 0.0012 / R 1.2 Ω)与桨 ⌀60 的采购一致性 ⇒ 推力**数值**判不了(动力学)⇒ 归因:未覆盖"},
+  {"expectation": "EXP-RC5-servo-margin", "verdict": "△ 部分(几何贡献)",
+   "manufacturing_check": "具体检:摇臂比(elev_horn_ratio)与铰链摩擦的**几何量**可检(孔位/力臂长);舵机额定力矩是外购 datasheet ⇒ 数值余量判不了 ⇒ 归因:未覆盖(待 datasheet 缺口关闭)"},
+  {"expectation": "闭环飞控(扰动后姿态不发散)", "verdict": "✗ 判不了",
+   "manufacturing_check": "框架 T3 拒绝外部求解器 ⇒ 维持 uncovered(motion-expectations.uncovered 已登记)"}
+ ]
+}

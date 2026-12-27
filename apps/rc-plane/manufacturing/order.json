@@ -1,0 +1,26 @@
+{
+ "schema": "rc-plane-order/1.0",
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_manufacturing.py(生成产物骨架,2026-12-28;数值真源 = 源树逐字节复制件)",
+ "note": "★ 骨架:R4–R7 全绿前不下单(order 动作封锁)",
+ "status": "blocked",
+ "blocked_by": [
+  "R4-material",
+  "R5-fasteners",
+  "R6-electronics",
+  "R7-mesh-fidelity"
+ ],
+ "lines": [
+  {
+   "kind": "cut",
+   "item": "椴木板 3 mm × 1 张 180×180(拼版 nest-sheet-1)",
+   "qty": 1
+  },
+  {
+   "kind": "buy",
+   "item": "电机/舵机×2/桨轴/⌀3 H7 销×4",
+   "qty": null,
+   "note": "外购清单待 datasheet"
+  }
+ ]
+}
