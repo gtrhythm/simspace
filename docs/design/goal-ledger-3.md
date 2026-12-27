@@ -1660,3 +1660,29 @@
 | 2 | ⇒ ⇒ **未做第二空间实测**(rc-plane 的 15 场景**不引用**这 6 条 ⇒ 无从冒烟)⇒ ⇒ **显式登记**「结构免疫 + 未做第二空间实测」⇒ ★ 「给 rc-plane 硬加一条引用 joint 链的场景」= **编造**(rc-plane 设计上无多面榫槽结构)⇒ ⇒ **不做** | 同上 |
 | 3 | ⇒ ⇒ **纪律精化**(把 §3cf 那条写死):★ **库条目入库的验收要看它怎么取槽** —— **索引制 ⇒ 结构免疫**;**名字制 ⇒ 必须换一个生产空间冒烟** ⇒ ⇒ (ADR-0075 的 `aero.drive`/`aero.prop` 属于后者 ⇒ 已修成候选名序解析) | 本节 · fixtures.md §13.13 |
 | 4 | ★ **内核改动的一个字节级副产物(已核)**:槽名解析改成候选名序后,`conformance/cases/aero-drive-spinup.json` 与 `aero-prop-thrust.json` **文件字节变了** ⇒ ⇒ 但 **JSON 内容逐字段一致**(Lead 实测)⇒ ⇒ **既有快照零变化** ⇒ ⇒ **D1 成立**(语义没变)⇒ ⇒ 字节变化只是**缩进规范归一**(2 空格 → 1 空格,与仓内其余用例一致)⇒ ⇒ 已如实登记 | Lead 实测(`git show` 对比 + `git status conformance/snapshots/` 空) |
+
+### §3ci · 2026-12-28:★★ 一次**误诊 → 误修 → 撤回**的完整记录(动态 CAD 的几何通道阻塞)⇒ ⇒ 「先审检查本身再改代码」的正面样本
+
+> **一句话**:g4-libs 报告「动态 CAD 卡在 `mesh-export` 要 `geom_size_*` vs 内核 SOURCE_MISMATCH 正面冲突,修法归 Lead」⇒
+> ⇒ Lead 按这条诊断**改了 mesh-export**(资产族免 `geom_size`、尺寸改取资产包围盒)⇒ ⇒ 实测**打破了 coffee 的 'drive'**(M2 门禁变红)⇒ ⇒ ⇒ **撤回**⇒ ⇒ ⇒ 回头审「内核到底报的是什么」⇒ ⇒ **原诊断不成立** ⇒ ⇒ ⇒ 真正的修法在**声明侧**(只在一处声明),且配方**已实测通过**。
+
+#### 1 · 时间线(全部实测)
+
+| # | 步骤 | 结果 | 出处 |
+|---|---|---|---|
+| 1 | g4-libs 报:成员 attrs 里**显式声明** `geom_size_*` + `geometry.mapping=asset-mesh` ⇒ 内核报 `SOURCE_MISMATCH`(`members/gt_in_01/attrs/geom_size_x 同一个量被声明了两个来源`)⇒ ⇒ 推论「内核从资产 bbox 自动派生尺寸 ⇒ 显式声明=第二个来源」⇒ ⇒ 修法归 Lead(改 mesh-export:资产族免 `geom_size`) | 报告 | g4-libs 回执 |
+| 2 | ★★ Lead 审「内核到底有没有派生逻辑」⇒ **`kernel-rs/src/loader.rs` 里搜不到 `asset` / `asset_mesh` / `geom_size`**(全 kernel 只有 `bin/visual_audit.rs` 读 `geom_size_*`,那是视觉工具)⇒ ⇒ **原推论没有代码依据** | ✔ 查实 | Lead 源码检索 |
+| 3 | ★★ 读 `loader.rs:1383-1393`:`SOURCE_MISMATCH` 的真实语义 = 「**同一个量被声明了两次,且两次的 `source` 不同**」⇒ ⇒ **不是**「一个量有两个来源」 | ✔ 查实 | 同上 |
+| 4 | ★★ Lead 按原诊断改 `tools/mesh-export/src/main.rs`(资产族免 `geom_size` + 尺寸取资产包围盒)⇒ ⇒ 实测 **coffee 的 'drive' 变了**:F_cad 报的是**装配包络** 30/313/50 mm,而资产是**导轨件** 12/235/8 mm ⇒ ⇒ `tools/mesh-export/p3-check.sh` 的 **M2 变红** | ✗ 改坏 | Lead 实测 |
+| 5 | ⇒ ⇒ **撤回**(改动只有 1 个文件 ⇒ 撤回成本极低 ⇒ ⇒ 这是「先小步改 + 立刻跑既有门检」的价值)⇒ ⇒ `p3-check.sh` **复绿** | ✔ 撤回 | Lead 实测 |
+| 6 | ★★ **实测探针(决定性)**:给某成员的 attrs 注入 `geom_size_x/y/z`(带 source)⇒ 跑内核 ⇒ **status=normal,零错** ⇒ ⇒ **「声明 geom_size + asset-mesh」本来就可以共存** | ✔ | Lead 实测 |
+| 7 | ★★ **实测探针(端到端)**:给 26 个成员补上 `geom_size_*` ⇒ `mesh-export --check-only` ⇒ **「成员网格 26 · 非投影 99 · status=PASS」**+「L4 装配 CAD:成员 26 · solid 26 · asset 26」⇒ ⇒ **动态 CAD 包能出** | ✔ | Lead 实测(探针文件用完即删) |
+| 8 | ⇒ ⇒ **真正的根因在声明侧**:第一版脚本多半把 `geom_size_x` **声明在了两处/两个文件**(`models/definition-c.json` 与 `space/flap-plane.json` 各一份、source 不同)⇒ ⇒ **修法 = 只在一处声明** ⇒ ⇒ ★ **四台里现成的先例**:coffee 的 'drive' 成员**同时**有 `geom_size_x/y/z`(装配包络)+ `geometry.mapping=asset-mesh` + `geometry.asset_mesh` ⇒ ⇒ 内核与 mesh-export **都吃这套** | ⇒ 交回 g4-libs | Lead 回执 |
+
+#### 2 · ★★ 落成三条纪律(本轮最有价值的产出)
+
+| # | 纪律 | 为什么 |
+|---|---|---|
+| 1 | ★★ **报错信息先读代码,再信推论** —— 拿到「A 与 B 正面冲突」这类结论时,**第一件事是查 A 到底有没有那个行为**(本例:内核有没有派生尺寸的逻辑)⇒ ⇒ 查完发现 **A 根本没有那个行为** ⇒ ⇒ 冲突不存在 ⇒ ⇒ 修法自然落到声明侧 | 本节第 2·3·6 条 |
+| 2 | ★★ **改投影器/加载器前先问:它服务几个 app?** —— 本例 mesh-export 同时服务四台 + 小车;为**第五台**的一个缺口改**共有**加载器 ⇒ ⇒ 四台的语义(装配包络 vs 资产包围盒)被悄悄改掉 ⇒ ⇒ ⇒ **「为新 app 改共有件」必须先问「旧 app 的语义会不会被动」** ⇒ ⇒ 本例的答案是**会** ⇒ ⇒ 改共有件 ⇒ **要么不动,要么把口径差异显式化并让门禁先红给你看** | 本节第 4·5 条 |
+| 3 | ★ **误诊也要落账**(不是只落成功)⇒ ⇒ 将来有人再看到「mesh-export 要 geom_size / 内核不让声明」这对说法 ⇒ ⇒ 台账里已经写着「这是误诊,真因是声明重复」⇒ ⇒ ⇒ **省一次重复劳动** | 本节 |
