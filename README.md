@@ -227,10 +227,11 @@ Conformance        169 / 169 passed  (169 snapshots compared field by field)
 Design self-check  421 / 421 passed
 ```
 
-**Known gap, stated rather than hidden** — the kernel's per-member-step cost is
-`10533.6 ns` against the `200.0 ns` budget written into ADR-0040. The gap is recorded
-and analysed in [`docs/design/implementation-r1.md`](docs/design/implementation-r1.md) §6;
-the budget is deliberately *not* relaxed.
+**Known gap, stated rather than hidden** — the kernel's per-member-step cost measures
+**≈9.0–10.5 µs** (`8998.4 ns` idle · `10533.6 ns` under concurrent load) against the
+`200.0 ns` budget written into ADR-0040. The gap is recorded and analysed in
+[`docs/design/implementation-r1.md`](docs/design/implementation-r1.md) §6; the budget is
+deliberately *not* relaxed.
 
 Other honest boundaries are tracked as `B-*` entries in
 [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) and [`docs/LESSONS.md`](docs/LESSONS.md).
@@ -354,7 +355,8 @@ python3 docs/design/selfcheck.py
 
 ### 已知缺口(诚实登记)
 
-内核每成员每步实测 `10533.6 ns`,高于 ADR-0040 写死的 `200.0 ns` 预算。
+内核每成员每步实测 **≈9.0–10.5 µs**(空载 `8998.4 ns` · 并发时 `10533.6 ns`),
+高于 ADR-0040 写死的 `200.0 ns` 预算。
 差距已记录并分析于 [`docs/design/implementation-r1.md`](docs/design/implementation-r1.md) §6
 —— **预算不放水**。其余诚实边界登记在 `docs/REQUIREMENTS.md` 的 `B-*` 与
 [`docs/LESSONS.md`](docs/LESSONS.md)。
