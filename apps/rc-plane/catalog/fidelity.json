@@ -218,8 +218,9 @@
   },
   {
    "code": "JOINT-COVERAGE",
+   "case": "PHYSICS-MISSING",
    "level": "缺口",
-   "detail": "S1 物理侧 0 条关系 + S2 无 design/joints.json + S3 登记侧 0 条 ⇒ 机翼与机身的胶接、舵机铰链、桨轴压紧**都没进框架** ⇒ **仿真跑通不覆盖**这些装配关系 ⇒ ⇒ 真修法 = 补 relations + 带 joint_id 的成员 + 判据 + 装配侧清单"
+   "detail": "**装配侧有 9 条、物理侧 0 条** ⇒ 仿真跑通**不覆盖**这些关系 ⇒ 真源在仓外源树(/simspace-root/projects/simspace-apps/rc-plane/design/joints.json:elev_hinge_l/elev_hinge_r/motor_shaft/prop_hub/rud_hinge/servo_horn_l/servo_horn_r/wing_hinge_l + 另 1 条;kind = dowel 5 · slot_pin 2 · **press 2**—— press 就是过盈配合)⇒ 空间定义里 0 个带 attrs.joint_id 的成员 ⇒ ⇒ 真修法 = 把这 9 条落成带 joint_id 的成员 + 关系类判据(间隙/过盈/压装力)⇒ 机器推不出来(人工活)"
   }
  ],
  "known_uncovered": [

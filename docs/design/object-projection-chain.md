@@ -57,19 +57,24 @@
 | 落点 | 在哪 | 体例 | 会被仿真求值吗 |
 |---|---|---|---|
 | **S1 物理侧** | 空间定义里带 `attrs.joint_id` / `joint_kind` 的成员 | 量 + 判据 | ✅ **会** |
-| **S2 装配侧** | `apps/<app>/design/joints.json` | 装配关系清单(榫 / 销 / 胶 + `members[]`) | 间接(须经 S1) |
+| **S2 装配侧** | 装配关系清单(榫 / 销 / 胶 / **压配** + `members[]`) | 间接(须经 S1) |
 | **S3 登记侧** | `apps/<app>/catalog/fidelity.json` 的 `relations` | **假定 + 投影口径**(`assumes` / `invariants` / `level` / `projection`) | ❌ **不会**(无量、无判据) |
 
 **逐台实测**:
 
 | app | S1 物理 | S2 装配 | S3 登记 | 关系类判据 | 状态 |
 |---|---|---|---|---|---|
-| flap-plane | **96** | **96** | 0 | **11** | ✅ 三侧一致(逐条 + 逐 kind) |
-| telehand | 0 | 无 | **6** | 0 | ⚠️ 6 条**降级为假定** |
-| coffee-switch-actuator | 0 | 无 | **3** | 0 | ⚠️ 3 条**降级为假定** |
-| lab-thermal | 0 | 无 | **6** | 0 | ⚠️ 6 条**降级为假定** |
-| laser-engraver | 0 | 无 | **5** | 0 | ⚠️ 5 条**降级为假定** |
-| rc-plane | 0 | 无 | 0 | 0 | ⚠️ **未声明** |
+| flap-plane | **96** | **96**(仓内 + 仓外) | 0 | **11** | ✅ 三侧一致(逐条 + 逐 kind + 双副本逐字节相等) |
+| telehand | 0 | 无 | **6** | 0 | ⚠️ `DOWNGRADE` —— 6 条**降级为假定** |
+| coffee-switch-actuator | 0 | 无 | **3** | 0 | ⚠️ `DOWNGRADE` —— 3 条降级 |
+| lab-thermal | 0 | 无 | **6** | 0 | ⚠️ `DOWNGRADE` —— 6 条降级 |
+| laser-engraver | 0 | 无 | **5** | 0 | ⚠️ `DOWNGRADE` —— 5 条降级 |
+| rc-plane | 0 | **9**(仓外) | 0 | 0 | ⚠️ `PHYSICS-MISSING` —— **装配侧有 9 条、物理侧 0 条** |
+
+**★ S2 的真源有「两个位置」(实测 2026-12-28)**:
+① 仓内 `apps/<app>/design/joints.json`;② **仓外源树** `/simspace-root/projects/simspace-apps/<app>/design/joints.json`
+⇒ flap-plane 两处都有(仓内那份是**副本**,今天逐字节相同)⇒ rc-plane **只有仓外**(9 条:`dowel 5` · `slot_pin 2` · **`press 2` —— `press` 就是用户问的「过盈配合」」)
+⇒ ⇒ **门禁第一版只扫仓内 ⇒ 漏掉了 rc-plane 的全部 9 条**(把「有 9 条」误报成「未声明」)⇒ ⇒ **门禁自己也要先审一遍**。
 
 **flap-plane 的 S1 ⇄ S2 对账(2026-12-28 实测)**:两侧各 **96** 条 · **双向差集 = 0 / 0** · kind 计数**逐项相等**(`glue 2` · `pin 26` · `mortise 15` · `tongue_slot 53` ≡ `mortise_face 53` —— 榫槽 ≡ 榫面,同物异名)· S2 引用的成员在物理侧**缺 0**。
 
@@ -93,19 +98,26 @@
 
 **脚本**:`tools/validate/check_joint_coverage.py`(2026-12-28 新增)· **接入**:`tools/check_all.sh` 的「关系覆盖度对账 S1⇄S2⇄S3」· **覆盖矩阵**:`docs/design/app-gate-coverage.md` 第 49 行(清单化 · 六台全覆盖)。
 
-**七条口径**:
+**口径:先算「缺口形态」,再按形态分别处置**(登记**只对形态生效**,漂移类永不可豁免):
 
-| # | 口径 | 判红条件 |
+| 形态 | 条件 | 处置 |
 |---|---|---|
-| C1 | S1 ⇄ S2 双向差集 = 0 | 任一侧多出来 ⇒ 红 |
-| C2 | 逐 kind 计数相等(别名表 `mortise_face ≡ tongue_slot`) | 不等 ⇒ 红 |
-| C3 | S2 引用的 `members[]` 必须存在(多空间 app 取**并集**) | 挂不上 ⇒ 红 |
-| C4 | S1 > 0 ⇒ 必须有关系类判据 | 一条都没有 ⇒ 红 |
-| C5 | S1 = 0 且 S3 = 0 ⇒ **未声明** | 无显式登记 ⇒ 红 |
-| C6 | S1 = 0 且 S3 > 0 ⇒ **降级为假定** | 无显式登记 ⇒ 红 |
-| C7 | S3 每条 relation 引用的成员必须存在 | 挂不上 ⇒ 红 |
+| `DRIFT` | S1 与 S2 都有 ⇒ 差集≠0 或 kind 不等 | ★ **一律判红**(双真源漂移) |
+| `UNDECLARED` | S1 = S2 = S3 = 0 | 须登记 `case=UNDECLARED` ⇒ 否则红 |
+| `DOWNGRADE` | S1 = 0 且 S2 = 0 且 S3 > 0 | 须登记 `case=DOWNGRADE` ⇒ 否则红 |
+| `PHYSICS-MISSING` | S1 = 0 且 S2 > 0 | 须登记 `case=PHYSICS-MISSING` ⇒ 否则红 |
+| `ASSEMBLY-MISSING` | S1 > 0 且 S2 = 0 | 须登记 `case=ASSEMBLY-MISSING` ⇒ 否则红 |
+| `NO-CRITERION` | S1 > 0 但没有关系类判据 | ★ **一律判红**(声明了却没人判) |
+| `DANGLING` | 任一侧引用的成员挂不上 | ★ **一律判红** |
+| `COPY-DRIFT` | 仓内副本与仓外真源逐字节不等 | ★ **一律判红** |
 
-**显式登记机制**(沿用 ADR-0076):`apps/<app>/catalog/fidelity.json` 的 `known_boundaries`,`code=JOINT-COVERAGE`,`level=缺口` ⇒ **五台已登记**(telehand / coffee / lab-thermal / laser-engraver = 降级;rc-plane = 未声明)⇒ ⇒ **「我没写关系」和「关系都判过了」在输出上必须长得不一样**(★ 不许静默 0)。
+**显式登记机制**(沿用 ADR-0076 + 一处扩展):`apps/<app>/catalog/fidelity.json` 的
+`known_boundaries` 条目 `{"code":"JOINT-COVERAGE", "case":"<形态>", "level":"缺口", "detail":"<原因>"}`
+⇒ ★ **`case` 必须与实际形态一致** ⇒ 登记「降级」**不能**用来放过「物理侧没落」
+⇒ ★ 有登记 ⇒ 打印「未覆盖 · 已登记」(**不判红**)⇒ ⚠ **登记 ≠ 通过**:输出行不许显示 ✓
+⇒ ★ 没有登记 ⇒ 判红 ⇒ ⇒ **「我没写关系」和「关系都判过了」在输出上必须长得不一样**(★ 不许静默 0)。
+
+**已登记(五台)**:telehand / coffee-switch-actuator / lab-thermal / laser-engraver = `case=DOWNGRADE`;rc-plane = `case=PHYSICS-MISSING`(9 条在仓外,物理侧 0 条)。
 
 **验收(本轮已跑)**:
 ```
@@ -113,6 +125,8 @@ python3 tools/validate/check_joint_coverage.py     # → ✓ 关系覆盖度全�
 python3 docs/design/selfcheck.py                   # → 421/421 通过
 python3 tools/validate/check_app_gate_coverage.py  # → 结果:无硬红(点名 0 条)
 ```
+**负向自测(本轮已跑)**:往 `apps/flap-plane/design/joints.json` 注入一条假 joint(`j_TAMPER`)⇒ 门禁**报 4 项红并逐条点名**:
+① 双副本不一致(仓内 vs 仓外)② S2 多出 1 条关系 ③ 两侧 kind 计数不等(`pin` 26→27)④ S2 引用了不存在的成员 ⇒ ⇒ 还原后 md5 与原文一致。
 
 **本门禁管不到的(诚实边界)**:
 - 「声明了」只保证它被求值与判定,**不保证「应当存在的全集」本身完备** ⇒ 完备性只能由**人**对着图纸 / 装配清单核(⇒ 属「人工真缺口」,台账 §3cr 第 5 节)。

@@ -262,8 +262,9 @@
  "known_boundaries": [
   {
    "code": "JOINT-COVERAGE",
+   "case": "DOWNGRADE",
    "level": "缺口",
-   "detail": "装配关系只写在 catalog/fidelity.json 的 relations(6 条:chiller_rack/exhaust_channel/fan_channel/heater_rack/power_heater/…),体例=**假定 + 投影口径**(assumes 里明写「安装面导热忽略」「通道阻力未建模」)⇒ 物理侧 0 条关系成员 ⇒ **仿真跑通不覆盖**器件在架/风道/导热耦合 ⇒ 且无 design/joints.json⇒ ⇒ 真修法 = 同 telehand"
+   "detail": "装配关系只写在 catalog/fidelity.json 的 relations(6 条:chiller_rack/exhaust_channel/fan_channel/heater_rack/power_heater/…),体例=**假定 + 投影口径**(assumes 里明写「安装面导热忽略」「通道阻力未建模」)⇒ 物理侧 0 条关系成员 ⇒ **仿真跑通不覆盖**器件在架/风道/导热耦合 ⇒ 且无装配侧清单(仓内/仓外皆无)⇒ ⇒ 真修法 = 同 telehand"
   }
  ],
  "known_uncovered": [

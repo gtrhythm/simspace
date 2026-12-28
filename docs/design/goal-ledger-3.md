@@ -2023,4 +2023,19 @@ flap-plane 的 S1⇄S2 细账:**两侧各 96** · **双向差集 0/0** · kind �
 | **G-4 绑定收到自由度级** | **待拍板** ⇒ 158 条绑定实际只对应 **6 个量名**(`x_body`×145 · `theta_E`×4 · `theta_A`×3 · `theta_C`×2 · `theta_B`×2 · `theta_W`×2)· 3 种 `op` ⇒ 验收 = flap-plane D1 判定 **32 条逐条不变** |
 | **五台把 S3 升级成 S1** | **人工活**(机器推不出装配关系)⇒ 需:带 `joint_id` 的成员 + 关系类判据 + `design/joints.json` |
 | **人工真缺口(沿用 §3cr 第 5 节)** | 外购钢种 / 外购件型号链接 / 椴木密度 / 厂商交期备选 / 「变体谁来定」 |
-| **总闸** | **本轮未跑 r97**(新增门禁 + 五台 fidelity 登记已改仓)⇒ ⇒ **跑批期间不得改仓** |
+| **总闸** | **r97 已停一次**:门禁第一版跑起来后发现**盲区** ⇒ 修完再跑(见下) |
+
+#### 6 · ★ r97 停批一次:门禁自己先审一遍 ⇒ 抓到两处盲区(已修)
+
+**触发**:r97 起跑后复核新门禁的覆盖面 ⇒ 抓到两个盲区 ⇒ **宁可停批也不拿有盲区的门禁跑总闸**(纪律:先审检查本身再改代码)。
+
+| # | 盲区 | 后果 | 修法 |
+|---|---|---|---|
+| 1 | ★ **S2 只扫仓内** ⇒ **漏掉 rc-plane 的全部 9 条装配关系**(真源在仓外源树 `/simspace-root/projects/simspace-apps/rc-plane/design/joints.json`:`dowel 5` · `slot_pin 2` · **`press 2`** —— `press` 正是用户问的「过盈配合」)⇒ ⇒ **把「有 9 条」误报成「未声明」** ⇒ ⇒ **「静默漏检」又一次** | 门禁给出**假绿** | ① 清单 `apps.json` 新增配置段 `assembly_source`(每台的仓外真源路径)· ② `app_registry.py` 新增 `load_assembly_sources()` · ③ 门禁从**仓内 + 仓外**两处读,**双副本必须逐字节相等**(flap-plane 的仓内那份是副本) |
+| 2 | 「已登记的缺口」与「真漂移」混在一起 ⇒ 已登记 ⇒ 漂移也被放过 | 双真源漂移会静默 | 门禁改为**按缺口形态分别处置**:`DRIFT` / `NO-CRITERION` / `DANGLING` / `COPY-DRIFT` **一律判红(永不可豁免)**;只有 `UNDECLARED` / `DOWNGRADE` / `PHYSICS-MISSING` / `ASSEMBLY-MISSING` 可登记 ⇒ 且登记条目必须带 `case` 且**与实际形态一致**(登记「降级」不能用来放过「物理侧没落」) |
+
+**新增纪律(第 4 条)**:★ **门禁自身的覆盖面也要审** ⇒ 「我扫了哪些位置」必须写进清单(不许靠约定猜)⇒ ⇒ 本轮两次都栽在「只扫仓内」上。
+
+**负向自测(已跑)**:注入假 joint ⇒ 门禁**报 4 红并逐条点名**(双副本不一致 / S2 多出 1 条 / kind 计数不等 / 引用挂不上)⇒ ⇒ 还原后 md5 与原文一致。
+
+**改完后状态**:`python3 tools/validate/check_joint_coverage.py` ⇒ ✓ 全绿(exit 0)· 五台登记:`telehand`/`coffee-switch-actuator`/`lab-thermal`/`laser-engraver` = `case=DOWNGRADE`;`rc-plane` = `case=PHYSICS-MISSING`(9 条在仓外,物理侧 0 条)⇒ ⇒ **总闸 r97 重跑**。

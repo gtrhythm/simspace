@@ -49,5 +49,10 @@
     }
   },
   "order_package_note": "★ 下单包要带哪些 CAD、每档 CAD **从哪儿来**、在 README 里**怎么描述**,按 app 声明(配置数据)⇒ 工具里**不写死 app 名**。`default` 段是四台的通用声明(逐字节不变);某 app 有特殊档位就自己写一段覆盖。★ `required_cad` = O6 门禁要求**必须在包里**的文件(缺 ⇒ 红);声明了但没产出的档位要在 README 与 gaps 里如实写出来。",
+  "assembly_source": {
+    "flap-plane": {"external": "/simspace-root/projects/simspace-apps/flap-plane", "note": "仓外源树 = 装配真源(人在那边写);仓内 apps/flap-plane/design/joints.json 是**副本**⇒ 门禁核两者**逐字节相等**(双副本不许漂)"},
+    "rc-plane": {"external": "/simspace-root/projects/simspace-apps/rc-plane", "note": "装配真源**只在仓外**(仓内无 design/joints.json)⇒ 门禁从仓外读并对账 ⇒ 源树缺失时**跳过 + 点名**,不许当「没有关系」"}
+  },
+  "assembly_source_note": "★ 每台 app 的**装配关系真源位置**(配置数据)⇒ 装配真源既可能在仓内(`apps/<app>/design/joints.json`)**也可能在仓外源树**(flap-plane / rc-plane 的设计在源树里写)⇒ ⇒ 两处都有 ⇒ 必须**逐字节相等**(不许双副本漂);只有仓外 ⇒ 门禁从仓外读(源树缺失 ⇒ 跳过 + 点名,**不许当成「没有关系」**)。★ 2026-12-28 加:起因是关系覆盖度门禁第一版只扫仓内 ⇒ **漏掉了 rc-plane 的 9 条装配关系**(dowel 5 · slot_pin 2 · press 2 —— 其中 `press` 就是用户问的「过盈配合」)⇒ ⇒ **门禁自己先审一遍**。",
   "note": "制造级门禁的 app 清单(配置数据,不是系统概念):把「哪几台进制造级门禁」从各门禁脚本里的硬编码清单改成这一份数据 ⇒ 达标的新 app 一键入列(改这一行即可)。对账口径:清单里写了但磁盘上没有的 app ⇒ 门禁报红(缺 app 不许静默跳过);磁盘上有 app(space/catalog/run/manufacturing 任一目录)但清单没列 ⇒ 门禁点名(不判红,防新 app 被静默漏掉)。加载方 = tools/app_registry.py 的 load_app_list(逐门禁调用);本轮接线范围见 goal-ledger-3.md §3bq。★ 2026-12-27:第五台 app「flap-plane」(扑翼轮式小车)入列 ⇒ ⇒ 清单化门禁组 9 道自动带上它 ⇒ 四台的逐 app 输出**逐字节不变**(只有「合计」与全局标题因多了一台而变)。★ 该 app 的空间真源 = apps/flap-plane/models/definition-c.json(用 space/flap-plane.json 软链接指过去 ⇒ 单一 inode)。★ 该 app 的未交付项按 ADR-0076 在**它自己的** catalog/fidelity.json 里显式登记(门禁打「未交付」而不是「✓」)。★ 2026-12-27(本轮):清单再加两段配置数据 —— `names`(设备短名,给六个报告/清单工具共用)与 `manufacturing_generator`(每台的制造包生成器命令,给 check_all.sh 的派生刷新按清单跑)。★ 2026-12-28:**第六台 app「rc-plane」(遥控飞机)入列**(E1+E2+E3:9 个 aero.* 入主库 · 15 场景零外部 .so · 真几何 2.5D 体账 14/14 ≤0.32% · geom-gate PASS · 制造包转四台体例)⇒ ⇒ 它的**未交付项**按 ADR-0076 在**它自己的** catalog/fidelity.json 里登记(DYNAMIC-CAD / PHYSICAL-CLOSURE / ORDER-CAD 三条)⇒ ⇒ 门禁打「未交付」而不是「✓」。"
 }

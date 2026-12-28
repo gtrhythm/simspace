@@ -193,6 +193,29 @@ def load_space_files(root: str) -> dict:
     return {str(k): str(v) for k, v in sf.items() if v}
 
 
+def load_assembly_sources(root: str) -> dict:
+    """清单里的**每台 app 的装配关系真源位置**(`assembly_source` 段)⇒ `{app: {"external": 路径, "note": …}}`。
+
+    ★ 为什么要显式登记(2026-12-28 实测):装配真源**不一定在仓内**——
+      flap-plane 的 `apps/flap-plane/design/joints.json` 是仓外源树
+      `/simspace-root/projects/simspace-apps/flap-plane/design/joints.json` 的**副本**;
+      rc-plane **只有仓外**(`…/simspace-apps/rc-plane/design/joints.json`,9 条:dowel 5 · slot_pin 2 · press 2)
+      ⇒ ⇒ 门禁若只扫仓内 ⇒ **漏掉 rc-plane 的全部装配关系**(实测:门禁第一版把 rc-plane 打成「未声明」)
+      ⇒ ⇒ 「装配真源在哪」必须是**配置数据**,不能靠约定猜。
+    ★ 目录不存在(交付副本 / 演练副本)⇒ 调用方**跳过 + 点名**,**不许当成「没有关系」**。
+    """
+    doc = load_app_manifest(root)
+    block = doc.get("assembly_source")
+    if not isinstance(block, dict):
+        return {}
+    out: dict[str, dict] = {}
+    for app, spec in block.items():
+        if isinstance(spec, dict) and spec.get("external"):
+            out[str(app)] = {"external": str(spec["external"]),
+                             "note": str(spec.get("note") or "")}
+    return out
+
+
 def space_file_for(root: str, app: str) -> tuple[str | None, str]:
     """空间定义文件 = 清单 `space_file` 段 → 约定 `space/<app>.json` ⇒ `(路径|None, 状态)`。
 
