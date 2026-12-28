@@ -34,6 +34,13 @@ run() { # run <名称> <命令...>
   fi
 }
 
+# ★ **仓库冻结**(2026-12-29 r97 实测加):跑批期间**不许有新提交落进来**
+#   ⇒ r97 的两个红项(精确档/登记表)根因就是「跑批期间落了三个 README 提交」⇒ 自检 421→429
+#      ⇒ 门禁读到半新半旧的世界 ⇒ 重跑全绿 ⇒ 与产品无关
+#   ⇒ 这条纪律原来只写在 AGENTS.md 里,没有机器拦 ⇒ 现在机器接管:起跑记 HEAD,收尾核对
+GATE_HEAD_FILE="$LOGDIR/.gate_head_start"
+git rev-parse HEAD > "$GATE_HEAD_FILE" 2>/dev/null || : > "$GATE_HEAD_FILE"
+
 echo "== 全链总闸门 =="
 echo "--- 派生刷新(从真源重算派生文件) ---"
 # ★ 派生文件必须**在门禁之前**重算,否则读到的是上一轮的旧值(演练里抓到的假红):
@@ -320,6 +327,8 @@ if [[ $QUICK -eq 0 ]]; then
   run "并行层(逐位一致+加速比)"   bash tools/check_parallel.sh
   run "执行流程硬保证"          bash tools/check_execution_flow.sh
 fi
+
+run "仓库冻结(跑批期间未落新提交)" python3 tools/validate/check_repo_frozen.py --start-file "$GATE_HEAD_FILE"
 
 echo
 echo "结果:PASS=$PASS FAIL=$FAIL"
