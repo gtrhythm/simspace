@@ -1,0 +1,97 @@
+{
+ "schema": "simspace-manufacturing-standard/1.0",
+ "kind": "processes",
+ "generated": "2026-12-29",
+ "note": "★ **能力边界**(最小孔径/最小壁厚/切缝/公差/幅面)= 「造不造得出来」的判据来源。★ 现在这些值**多数未给** ⇒ 符合性门禁只能先查「材料 id 在册 + 尺寸有出处」,**能力边界要人工补**才能真正判红(不许拿默认值糊)。",
+ "processes": {
+  "laser_cut_co2": {
+   "id": "laser_cut_co2",
+   "name": "CO2 激光切割",
+   "machine": "CO2 激光切割机",
+   "capability": {
+    "min_hole_dia_mm": "未给",
+    "min_wall_mm": "未给",
+    "kerf_mm": "未给",
+    "pos_tol_mm": "未给",
+    "max_sheet_mm": "180×180(幅面)",
+    "applies_to": [
+     "birch_plywood",
+     "alu_6061_t6"
+    ]
+   },
+   "source": {
+    "status": "部分给",
+    "note": "★ 来源 = apps/flap-plane/manufacturing/process-cards/*.md 的「工艺:CO2 激光切割(切割路径 = DXF,**无割缝补偿**;EXP-M1 口径)」⇒ 设备与补偿口径已给,**最小孔径/最小壁厚/切缝/公差未给**"
+   },
+   "note": "flap-plane 45 张工艺卡 + telehand 76 张表的「主工艺 = laser-cut」"
+  },
+  "fdm_cf": {
+   "id": "fdm_cf",
+   "name": "FDM 打印(碳纤增强)",
+   "machine": "FDM",
+   "capability": {
+    "min_hole_dia_mm": "未给",
+    "min_wall_mm": "未给",
+    "layer_mm": "未给",
+    "pos_tol_mm": "未给",
+    "applies_to": [
+     "pa_cf",
+     "pla_cf"
+    ]
+   },
+   "source": {
+    "status": "未给",
+    "note": "★ laser-engraver 的写法自带「目录未给 ⇒ 显式登记;车削 6061 备选」⇒ 这条登记尚未被补"
+   },
+   "note": "telehand PA-CF 2 处 + coffee PA-CF 10 处 + laser PLA-CF 2 处"
+  },
+  "cnc_mill": {
+   "id": "cnc_mill",
+   "name": "CNC 铣削",
+   "machine": "CNC 铣床",
+   "capability": {
+    "min_hole_dia_mm": "未给",
+    "min_wall_mm": "未给",
+    "kerf_mm": "0(刀具半径决定)",
+    "pos_tol_mm": "未给",
+    "applies_to": [
+     "alu_6061_t6",
+     "alu_6063"
+    ]
+   },
+   "source": {
+    "status": "未给"
+   },
+   "note": "laser-engraver 备选工艺(车削 6061 备选)"
+  },
+  "turn_lathe": {
+   "id": "turn_lathe",
+   "name": "车削",
+   "machine": "车床",
+   "capability": {
+    "min_hole_dia_mm": "未给",
+    "applies_to": [
+     "alu_6063"
+    ]
+   },
+   "source": {
+    "status": "未给"
+   },
+   "note": "laser-engraver 备选"
+  },
+  "bought_as_is": {
+   "id": "bought_as_is",
+   "name": "外购件直接使用(不做加工)",
+   "machine": "-",
+   "capability": {
+    "applies_to": [
+     "steel_wire_304_7x7"
+    ]
+   },
+   "source": {
+    "status": "未给"
+   },
+   "note": "★ 「工艺」对购买件不是加工而是**检验**(来料检验)⇒ 见 purchased.json"
+  }
+ }
+}

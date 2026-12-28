@@ -1,0 +1,133 @@
+{
+ "schema": "simspace-manufacturing-standard/1.0",
+ "kind": "connections",
+ "generated": "2026-12-29",
+ "note": "★ **连接方式 = 装配意图的受控词表** ⇒ 装配侧清单(design/joints.json)里的 kind 必须落在这里 ⇒ 「装配用了标准外的方式」就能判红。★ 允许的工艺 + 所需特征 ⇒ 符合性门禁的口径来源。 ★ `aliases` = 同物异名(装配侧叫法 ≠ 物理侧叫法)⇒ 门禁按 id + aliases 判受控。",
+ "connections": {
+  "glue": {
+   "id": "glue",
+   "name": "胶接",
+   "allowed_processes": [
+    "bought_as_is"
+   ],
+   "fit_kinds": [
+    "bonded"
+   ],
+   "required_features": [
+    "surface_area"
+   ],
+   "source": {
+    "status": "仓内",
+    "note": "来源 = flap-plane design/joints.json 的 kind=glue 2 条"
+   },
+   "note": "★ 白名单胶 ⇒ 「用哪种胶」是设计决策,不在模型里 ⇒ 装配意图必须作为输入存在"
+  },
+  "pin": {
+   "id": "pin",
+   "name": "销接(⌀3 定位销)",
+   "allowed_processes": [
+    "laser_cut_co2"
+   ],
+   "fit_kinds": [
+    "clearance",
+    "transition"
+   ],
+   "required_features": [
+    "hole_dia",
+    "pin_dia",
+    "depth"
+   ],
+   "source": {
+    "status": "仓内",
+    "note": "来源 = joints.json kind=pin 26 条 + rc-plane joints.json dowel 5 条(孔径 ⌀3.0)"
+   },
+   "note": "★ 孔径与销径都已是机器可读 ⇒ 间隙/过盈可派生",
+   "aliases": [
+    "dowel"
+   ]
+  },
+  "mortise": {
+   "id": "mortise",
+   "name": "榫卯(通榫入槽)",
+   "allowed_processes": [
+    "laser_cut_co2"
+   ],
+   "fit_kinds": [
+    "interference"
+   ],
+   "required_features": [
+    "tenon_w",
+    "slot_w",
+    "depth"
+   ],
+   "source": {
+    "status": "仓内",
+    "note": "来源 = joints.json kind=mortise 15 条(带 tenon_w_mm/slot_w_mm/interference_mm)"
+   },
+   "note": "★ 过盈值已是机器可读 ⇒ 装配意图的量可派生"
+  },
+  "tongue_slot": {
+   "id": "tongue_slot",
+   "name": "榫面接触(逐面)",
+   "allowed_processes": [
+    "laser_cut_co2"
+   ],
+   "fit_kinds": [
+    "interference"
+   ],
+   "required_features": [
+    "face_normal",
+    "bearing_area",
+    "load_share"
+   ],
+   "source": {
+    "status": "仓内",
+    "note": "来源 = joints.json kind=tongue_slot 53 条(物理侧叫 mortise_face ⇒ 同物异名)"
+   },
+   "note": "★ 承压面积/载荷分配/单边过盈都已是机器可读 ⇒ 定义里那 4 个键可派生",
+   "aliases": [
+    "mortise_face"
+   ]
+  },
+  "press": {
+   "id": "press",
+   "name": "压配(过盈)",
+   "allowed_processes": [
+    "cnc_mill",
+    "turn_lathe"
+   ],
+   "fit_kinds": [
+    "interference"
+   ],
+   "required_features": [
+    "dia",
+    "depth",
+    "press_force"
+   ],
+   "source": {
+    "status": "仓内",
+    "note": "来源 = rc-plane joints.json kind=press 2 条 ⇒ ★ 这就是用户问的「过盈配合」"
+   },
+   "note": "★ 真源在**仓外源树**(rc-plane)⇒ 门禁必须扫仓外(已修)"
+  },
+  "slot_pin": {
+   "id": "slot_pin",
+   "name": "销槽舵面",
+   "allowed_processes": [
+    "laser_cut_co2"
+   ],
+   "fit_kinds": [
+    "clearance"
+   ],
+   "required_features": [
+    "slot",
+    "pin_dia"
+   ],
+   "source": {
+    "status": "仓内",
+    "note": "来源 = rc-plane joints.json kind=slot_pin 2 条"
+   },
+   "note": ""
+  }
+ }
+}

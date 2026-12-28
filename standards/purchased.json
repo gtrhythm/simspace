@@ -1,0 +1,41 @@
+{
+ "schema": "simspace-manufacturing-standard/1.0",
+ "kind": "purchased",
+ "generated": "2026-12-29",
+ "note": "★ **外购件 = 标准件目录的一部分** ⇒ 台账里那个最大的「人工缺口」(外购件型号/链接/材料/出处/交期/备选)有了**同一个归宿**:库里的一行,带出处。★ 现在全部「未给」⇒ 这是**人工活**,机器推不出来 ⇒ 但机器可以**守住它不被静默略过**。",
+ "purchased": {
+  "motor_ga25": {
+   "id": "motor_ga25",
+   "name": "GA25 齿轮箱电机(⌀25)",
+   "spec": "GA25",
+   "material": "alu_6061_t6",
+   "source": {
+    "status": "未给",
+    "note": "★ 型号/链接/材料/交期/备选**五项都未给** ⇒ 台账「人工真缺口」之一"
+   },
+   "note": "来源 = flap-plane design/joints.json 的 male_part 原文"
+  },
+  "servo_standard": {
+   "id": "servo_standard",
+   "name": "舵机(标准件)",
+   "spec": "未给",
+   "material": "未给",
+   "source": {
+    "status": "未给",
+    "note": "rc-plane 外购件之一"
+   },
+   "note": "rc-plane 制造包:buy(\"hinge_pin_d3_h7\", …) 与舵机/电机/桨轴/铰链销/电池/接收机 ⇒ 型号/链接/材料/出处均未给"
+  },
+  "hinge_pin_d3_h7": {
+   "id": "hinge_pin_d3_h7",
+   "name": "⌀3 H7 定位销(间隙配合;非螺纹)",
+   "spec": "⌀3 H7",
+   "material": "steel_1045",
+   "source": {
+    "status": "未给",
+    "note": "★ 来自 rc-plane 制造包;源树 joints.json 的 dowel/slot_pin 口径"
+   },
+   "note": "rc-plane 制造包:buy(... , \"fastener\", \"⌀3 H7 定位销(间隙配合;非螺纹)\", 4, \"joints.json dowel/slot_pin\")"
+  }
+ }
+}

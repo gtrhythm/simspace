@@ -1,0 +1,65 @@
+{
+ "schema": "simspace-manufacturing-standard/1.0",
+ "kind": "interfaces",
+ "generated": "2026-12-29",
+ "note": "★ **材料对 → 界面参数**(μ / 承压 / 抗拔 / 接触刚度)⇒ 这是「手写物性」的**替代品**。★ 全部「未给」是**如实登记**:今天 flap-plane 那 53 个面的值是**一个广播的默认值**,不是标准取值 ⇒ ⇒ 「仿真跑通 ⇒ 关系没问题」这句话在界面强度这一层是**空的** ⇒ 这正是要治的点。",
+ "interfaces": {
+  "birch_plywood|birch_plywood": {
+   "material_a": "birch_plywood",
+   "material_b": "birch_plywood",
+   "mu": "未给",
+   "sigma_bear_Pa": "未给",
+   "sigma_pull_Pa": "未给",
+   "contact_stiffness_N_per_m": "未给",
+   "source": {
+    "status": "未给",
+    "note": "★ flap-plane 定义里 53 个面用的是**同一个默认值**(μ=0.15 · 承压 3.0 MPa · 抗拔 4.0 MPa)· 且抗拔对胶接/销/榫面同值 ⇒ 那是**占位默认值**,不是标准取值 ⇒ 本条如实登记为「未给」"
+   }
+  },
+  "alu_6061_t6|alu_6061_t6": {
+   "material_a": "alu_6061_t6",
+   "material_b": "alu_6061_t6",
+   "mu": "未给",
+   "sigma_bear_Pa": "未给",
+   "sigma_pull_Pa": "未给",
+   "contact_stiffness_N_per_m": "未给",
+   "source": {
+    "status": "未给",
+    "note": "同上:今天没有标准值"
+   }
+  },
+  "birch_plywood|steel_1045": {
+   "material_a": "birch_plywood",
+   "material_b": "steel_1045",
+   "mu": "未给",
+   "sigma_bear_Pa": "未给",
+   "sigma_pull_Pa": "未给",
+   "contact_stiffness_N_per_m": "未给",
+   "source": {
+    "status": "未给"
+   }
+  },
+  "pa_cf|steel_1045": {
+   "material_a": "pa_cf",
+   "material_b": "steel_1045",
+   "mu": "未给",
+   "sigma_bear_Pa": "未给",
+   "sigma_pull_Pa": "未给",
+   "contact_stiffness_N_per_m": "未给",
+   "source": {
+    "status": "未给"
+   }
+  },
+  "pla_cf|steel_1045": {
+   "material_a": "pla_cf",
+   "material_b": "steel_1045",
+   "mu": "未给",
+   "sigma_bear_Pa": "未给",
+   "sigma_pull_Pa": "未给",
+   "contact_stiffness_N_per_m": "未给",
+   "source": {
+    "status": "未给"
+   }
+  }
+ }
+}

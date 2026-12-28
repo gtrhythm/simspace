@@ -1,0 +1,155 @@
+{
+ "schema": "simspace-manufacturing-standard/1.0",
+ "kind": "materials",
+ "generated": "2026-12-29",
+ "note": "★ **框架外的数据**(不是系统概念)⇒ 不进七层契约、不改扩展 C ABI。★ 体例照 apps/<app>/catalog/mesh-props.json:每条带出处;**查不到就显式写「未给」,不许编数**(同 mesh-props 里「catalog 里查不到密度 ⇒ 不可判定」那条先例)。★ 材料 id 受控 ⇒ 模型侧只声明 id,不许自由文本(当前全仓材料词表 9 种写法 ⇒ 归一到这里的 id)。",
+ "materials": {
+  "alu_6061_t6": {
+   "id": "alu_6061_t6",
+   "name": "铝 6061-T6",
+   "kind": "板材/棒材",
+   "aliases_in_repo": [
+    "6061-T6",
+    "铝 6061-T6 3 mm"
+   ],
+   "properties": {
+    "density_kg_m3": 2700,
+    "E_Pa": 68900000000,
+    "yield_Pa": 276000000
+   },
+   "source": {
+    "status": "推定值",
+    "note": "常见牌号手册值;**未在本仓找到出处** ⇒ 用前需补数据表来源"
+   },
+   "note": "telehand 的 6061-T6 与『铝 6061-T6 3 mm』是同一个材料 ⇒ 同物异名,归一到本 id"
+  },
+  "alu_6063": {
+   "id": "alu_6063",
+   "name": "铝 6063",
+   "kind": "板材/棒材",
+   "aliases_in_repo": [
+    "aluminum_6063"
+   ],
+   "properties": {
+    "density_kg_m3": 2700
+   },
+   "source": {
+    "status": "推定值",
+    "note": "未在本仓找到出处 ⇒ 用前需补"
+   },
+   "note": "laser-engraver 的写法已是 id 形态"
+  },
+  "pa_cf": {
+   "id": "pa_cf",
+   "name": "PA-CF(碳纤增强尼龙)",
+   "kind": "粒料/成品件",
+   "aliases_in_repo": [
+    "PA-CF"
+   ],
+   "properties": {
+    "density_kg_m3": "未给"
+   },
+   "source": {
+    "status": "未给"
+   },
+   "note": "telehand 2 处 + coffee-switch-actuator 10 处 ⇒ 同一材料两种场景;密度未给"
+  },
+  "pla_cf": {
+   "id": "pla_cf",
+   "name": "PLA-CF(3D 打印)",
+   "kind": "粒料",
+   "aliases_in_repo": [
+    "PLA-CF(FDM 默认档;目录未给 ⇒ 显式登记;车削 6061 备选)"
+   ],
+   "properties": {
+    "density_kg_m3": 1300
+   },
+   "source": {
+    "status": "推定值",
+    "note": "未在本仓找到出处"
+   },
+   "note": "laser-engraver 2 处;原写法自带『目录未给 ⇒ 显式登记』⇒ 归一后本条即为那条登记"
+  },
+  "birch_plywood": {
+   "id": "birch_plywood",
+   "name": "桦木胶合板",
+   "kind": "板材",
+   "aliases_in_repo": [
+    "ply",
+    "birch_plywood"
+   ],
+   "properties": {
+    "density_kg_m3": "未给"
+   },
+   "source": {
+    "status": "未给",
+    "note": "★ 台账已登记「椴木密度无出处(质量链反推)」⇒ 本条就是那个缺口 ⇒ 补出处的动作在人工侧"
+   },
+   "note": "flap-plane 45 件 + laser-engraver 1 处;厚度档见 processes/laser_cut_co2"
+  },
+  "steel_1045": {
+   "id": "steel_1045",
+   "name": "钢(碳钢)",
+   "kind": "棒材/板材",
+   "aliases_in_repo": [
+    "steel"
+   ],
+   "properties": {
+    "density_kg_m3": 7850
+   },
+   "source": {
+    "status": "仓内实测",
+    "note": "来源 = apps/flap-plane/design/parts.json 的 density_kg_m3(唯一带数的材料 ⇒ 其余材料缺位即由此暴露)"
+   },
+   "note": "flap-plane 20 件"
+  },
+  "steel_frame_wood_top": {
+   "id": "steel_frame_wood_top",
+   "name": "钢架 + 木台面(混合写法)",
+   "kind": "复合",
+   "aliases_in_repo": [
+    "steel_frame_wood_top"
+   ],
+   "properties": {
+    "density_kg_m3": "未给"
+   },
+   "source": {
+    "status": "未给",
+    "note": "★ 这是**两种材料写在同一个字段** ⇒ 应拆成两个 id(钢架 / 木台面)⇒ 拆分动作在人工侧"
+   },
+   "note": "laser-engraver 1 处 ⇒ 典型的「词表没受控」样本"
+  },
+  "steel_wire_304_7x7": {
+   "id": "steel_wire_304_7x7",
+   "name": "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)",
+   "kind": "购买件",
+   "aliases_in_repo": [
+    "304 7×7 钢丝绳(内丝 PTFE 干膜润滑)"
+   ],
+   "properties": {
+    "density_kg_m3": 7900
+   },
+   "source": {
+    "status": "推定值",
+    "note": "未在本仓找到出处"
+   },
+   "note": "telehand 5 处 ⇒ ★ 这是**成品件**不是材料 ⇒ 「材料字段里塞了零件」⇒ 应进 purchased.json"
+  },
+  "unknown_numeric_1_0": {
+   "id": "unknown_numeric_1_0",
+   "name": "(值疑为误填:1.0)",
+   "kind": "未登记",
+   "aliases_in_repo": [
+    "1.0"
+   ],
+   "properties": {
+    "density_kg_m3": "未给"
+   },
+   "source": {
+    "status": "误填待人工确认",
+    "note": "coffee-switch-actuator 1 处把数字 1.0 写进了 material 字段 ⇒ 显式登记,不许猜"
+   },
+   "note": "★ 反例样本:材料字段没有受控词表约束时会落进什么"
+  }
+ }
+}
