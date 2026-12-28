@@ -163,6 +163,23 @@ run "真源一致性 P7(双真源对账)"    python3 tools/validate/check_source
 run "派生刷新:DXF 展开 + 制造清单 + 下单包(哈希跟着精确档重算)" bash -c '
   kernel-rs/target/release/dxf-export --app telehand --catalog apps/telehand/catalog/parts-made.json --params apps/telehand/catalog/params.json --space apps/telehand/space/telehand.json --old-dir apps/telehand/media/dxf --out artifacts/telehand/dxf >/dev/null 2>&1
   kernel-rs/target/release/dxf-export --app coffee-switch-actuator --catalog apps/coffee-switch-actuator/catalog/parts-made.json --space apps/coffee-switch-actuator/space/cs-actuator.json --old-dir apps/coffee-switch-actuator/media/dxf --out artifacts/coffee-switch-actuator/dxf >/dev/null 2>&1
+  # ★★ **装配包也要跟着「精确档」重出**(2026-12-28 实测撞到 ⇒ 与上面「下单包哈希要跟着重算」同一类):
+  #   精确档这一步会**重生成网格资产**⇒ ⇒ 而「装配层级+装配包 G8–G10」(m5-check)跑在精确档**之前**
+  #   ⇒ ⇒ 它产的 exploded.svg / exploded.manifest.json 用的是**上一轮**的资产
+  #   ⇒ ⇒ 后果:① 同一份输入两次跑出**不同字节**(工作树每跑一次闸门就脏一次)
+  #             ② 下单包里记的装配包哈希 = **陈旧**的那一份
+  #   ⇒ ⇒ 这里在精确档之后**再跑一次装配包** ⇒ ⇒ 装配包用最终资产
+  #   ⇒ ⇒ 顺序变成:精确档 → 装配包 → 制造清单 → 下单包 ⇒ ⇒ 下单包记的哈希才是最终那份
+  for a in telehand lab-thermal laser-engraver coffee-switch-actuator; do
+    case "$a" in
+      telehand) sp="telehand.json";;
+      lab-thermal) sp="lab-thermal.json";;
+      laser-engraver) sp="le-engraver.json";;
+      coffee-switch-actuator) sp="cs-actuator.json";;
+    esac
+    python3 tools/validate/assembly_pack.py "apps/$a" "apps/$a/space/$sp" \
+      "artifacts/$a/csg-tree.json" "apps/$a/manufacturing/assembly" >/dev/null 2>&1
+  done
   # ★ 制造清单:按**清单**里声明的生成器命令跑(配置数据)⇒ 新 app 入列只改 tools/apps.json
   #   ⇒ 清单里没有生成器的 app(如 flap-plane:制造包是源树冻结副本)⇒ 跳过,不是漏跑
   for a in $(python3 -c "import json;print(\" \".join(json.load(open(\"tools/apps.json\"))[\"apps\"]))"); do
