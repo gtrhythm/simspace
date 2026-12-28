@@ -1,0 +1,766 @@
+{
+ "envelope_version": "1.0",
+ "exit_code": 0,
+ "provenance": {
+  "definition_id": "flap-plane-fit-v1",
+  "evidence_note": "精简信封 = 全量信封去掉 events/execution_order;对账锚:full_envelope_sha256 对 /tmp 全量件,request_sha256 对请求,kernel_git_commit 对内核版本;重跑 request 即可逐位复算",
+  "extensions": [
+   {
+    "id": "asm.seat_shift",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.preload",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.contact_eval",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.friction",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.gap_criterion",
+    "version": "1.0"
+   }
+  ],
+  "full_envelope_sha256": "9ff9b05ec756bbb0f58171e99d9964db8000b7532a9cb2a45ac4937f3301185e",
+  "hash": "20d4575bb574a177d815e24af2939fbf71d041892973ff8622d149f5570aafb9",
+  "kernel_git_commit": "cbc2e688c380",
+  "parallel": {
+   "units": 1
+  },
+  "params": {},
+  "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "read_ledger": {
+   "max_entries": 512
+  },
+  "record_policy": {
+   "block_size": 16,
+   "mode": "full"
+  },
+  "request_sha256": "58b59d437f2768cea8660ae73aec470384a9aee6c58819e3e0b5b2097edb3ea3",
+  "seed": 20261108,
+  "space_id": "flap-plane-fit-v1",
+  "step_sequence": [
+   0.0002,
+   0.0002,
+   0.0002,
+   0.0002,
+   0.0002
+  ]
+ },
+ "records": [
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_batt_in_bay",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_batt_strap",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_bevel_mesh",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_crank_rod_l",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_crank_rod_r",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_gear_ab",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_gear_bc",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_gear_bevel_drive",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_gear_ce",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_rod_wing_l",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_rod_wing_r",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_wing_hinge_l",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "dowel_play_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0002
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.001,
+        "value": 0.0001801
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 1.9900000000000023e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_wing_hinge_r",
+    "threshold": 0.0002,
+    "time": 0.001,
+    "value": 0.0001801
+   }
+  }
+ ],
+ "space_id": "flap-plane-fit-v1",
+ "status": "normal",
+ "step": 5,
+ "summary": {
+  "budget_limits": {
+   "max_steps": 30000,
+   "max_substeps": 100
+  },
+  "budget_used": {
+   "extension_calls": 1005,
+   "steps": 5,
+   "time": 0.001,
+   "wall_seconds": 0.00908
+  },
+  "conclusion_counts": {
+   "不成立": 0,
+   "判不了": 0,
+   "成立": 13
+  },
+  "conclusion_counts_by_criterion": {
+   "dowel_play_ok": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 13
+   }
+  },
+  "degradations": [],
+  "failure_classes": {},
+  "failures": [],
+  "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+  "status": "normal",
+  "uncovered_count": 0
+ }
+}

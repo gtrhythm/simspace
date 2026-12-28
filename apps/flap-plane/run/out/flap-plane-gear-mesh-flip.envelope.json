@@ -1,0 +1,418 @@
+{
+ "envelope_version": "1.0",
+ "exit_code": 1,
+ "provenance": {
+  "definition_id": "flap-plane-gear-mesh-flip-v1",
+  "evidence_note": "精简信封 = 全量信封去掉 events/execution_order;对账锚:full_envelope_sha256 对 /tmp 全量件,request_sha256 对请求,kernel_git_commit 对内核版本;重跑 request 即可逐位复算",
+  "extensions": [
+   {
+    "id": "asm.seat_shift",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.preload",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.contact_eval",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.friction",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.dyn",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.gravity",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.publish",
+    "version": "1.0"
+   },
+   {
+    "id": "joint.demand",
+    "version": "1.0"
+   },
+   {
+    "id": "joint.face",
+    "version": "1.0"
+   },
+   {
+    "id": "contact.hertz",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.gap_criterion",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_le",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_ge",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_balance",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_eq",
+    "version": "1.0"
+   },
+   {
+    "id": "contact.bearing_ok",
+    "version": "1.0"
+   },
+   {
+    "id": "joint.face_hold",
+    "version": "1.0"
+   }
+  ],
+  "full_envelope_sha256": "630695a92bda61d70393d64687db20b8cfd12a4e84b8c8e25bbbcdd88d88b535",
+  "hash": "fd189ffb265da05943f49dfb54949b5305cc26b1568f9713e33385df54cbfe94",
+  "kernel_git_commit": "cbc2e688c380",
+  "parallel": {
+   "units": 1
+  },
+  "params": {},
+  "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "read_ledger": {
+   "max_entries": 512
+  },
+  "record_policy": {
+   "block_size": 16,
+   "mode": "sampled",
+   "sample_every": 32
+  },
+  "request_sha256": "5d39a182c57b95fb192a9928bb69f776652687206307941ce9fa7d574e8660b3",
+  "seed": 20261108,
+  "space_id": "flap-plane-gear-mesh-flip-v1",
+  "step_sequence": [
+   0.0002,
+   0.0002
+  ]
+ },
+ "records": [
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "gear_mesh_ok",
+    "extension": {
+     "id": "contact.bearing_ok",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "Pa",
+      "value": 3000000.0
+     }
+    },
+    "window": {
+     "contact_engaged@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": 1.0
+       }
+      ],
+      "mode": "pair"
+     },
+     "contact_pressure_Pa@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": 1005843.8177422356
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "joint_preload_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "Pa",
+    "margin": 1994156.1822577645,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "contact_pressure_Pa",
+    "target": "j_gear_ab",
+    "threshold": 3000000,
+    "time": 0.0004,
+    "value": 1005843.8177422356
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "gear_mesh_ok",
+    "extension": {
+     "id": "contact.bearing_ok",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "Pa",
+      "value": 3000000.0
+     }
+    },
+    "window": {
+     "contact_engaged@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": 1.0
+       }
+      ],
+      "mode": "pair"
+     },
+     "contact_pressure_Pa@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": 1698059.8014255224
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "joint_preload_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "Pa",
+    "margin": 1301940.1985744776,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "contact_pressure_Pa",
+    "target": "j_gear_bc",
+    "threshold": 3000000,
+    "time": 0.0004,
+    "value": 1698059.8014255224
+   }
+  },
+  {
+   "conclusion": "不成立",
+   "dependency": {
+    "definition": "gear_mesh_ok",
+    "extension": {
+     "id": "contact.bearing_ok",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "Pa",
+      "value": 3000000.0
+     }
+    },
+    "window": {
+     "contact_engaged@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": 1.0
+       }
+      ],
+      "mode": "pair"
+     },
+     "contact_pressure_Pa@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": 3844937.830402557
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "joint_preload_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "Pa",
+    "margin": -844937.8304025568,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "contact_pressure_Pa",
+    "target": "j_gear_ce",
+    "threshold": 3000000,
+    "time": 0.0004,
+    "value": 3844937.830402557
+   }
+  }
+ ],
+ "space_id": "flap-plane-gear-mesh-flip-v1",
+ "status": "normal",
+ "step": 2,
+ "summary": {
+  "budget_limits": {
+   "max_steps": 30000,
+   "max_substeps": 100
+  },
+  "budget_used": {
+   "extension_calls": 1106,
+   "steps": 2,
+   "time": 0.0004,
+   "wall_seconds": 0.022825
+  },
+  "conclusion_counts": {
+   "不成立": 1,
+   "判不了": 0,
+   "成立": 2
+  },
+  "conclusion_counts_by_criterion": {
+   "gear_mesh_ok": {
+    "不成立": 1,
+    "判不了": 0,
+    "成立": 2
+   }
+  },
+  "degradations": [],
+  "failure_classes": {},
+  "failures": [],
+  "next_hint": "有 1 条不成立:按见证点定位到具体作用对象",
+  "status": "normal",
+  "uncovered_count": 93
+ }
+}

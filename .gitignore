@@ -49,10 +49,18 @@ target/
 apps/*/run/out/dynamic-cad/motion/pose_*.step
 # ★ 逐帧信封(体积大 + 含运行期时间戳)⇒ 同样可由 request+space 确定性重跑复现
 apps/*/run/out/*.envelope.json
+#   ⇒ ★ 例外:flap-plane 的 **38 份精简信封**是**可核证据本体**(合计 3 MB,非 286 MB 全量件)
+#   ⇒ 由 apps/flap-plane/tools/make_evidence.sh 重跑逐位复现;校验器 tools/validate/check_envelope_validity.py 依赖它们
+#   ⇒ ★ 否定规则必须写在忽略规则**之后**(git:后写的覆盖先写的)
+!apps/flap-plane/run/out/*.envelope.json
 # ★ 292 MB 的"瘦身信封"其实没瘦(逐帧快照全量)⇒ 派生件 ⇒ 不进版本库
 apps/*/run/out/*.slim.json
 # ★ 爆炸装配 STEP(单份 27–120 MB)⇒ 由 tools/package/build_order_package.py 确定性重建
 apps/*/manufacturing/assembly/exploded.step
+
+# ★ **渲染帧序列**(逐帧 PNG,单应用可达 1.3 GB / 6800 张)⇒ 纯派生件 ⇒ 不进版本库
+#   ⇒ 重建:`python3 apps/<app>/tools/gen_video.py`(确定性)⇒ 帧 + mp4 + gif 一次性重出
+apps/*/media/frames/
 
 # ★ 构建中间目录(构建结束会自删,中断时会残留)⇒ 不进版本库
 apps/*/run/out/dynamic-cad/_work/

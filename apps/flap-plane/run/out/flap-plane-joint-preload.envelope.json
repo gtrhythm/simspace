@@ -1,0 +1,1396 @@
+{
+ "envelope_version": "1.0",
+ "exit_code": 0,
+ "provenance": {
+  "definition_id": "flap-plane-joint-preload-v1",
+  "evidence_note": "精简信封 = 全量信封去掉 events/execution_order;对账锚:full_envelope_sha256 对 /tmp 全量件,request_sha256 对请求,kernel_git_commit 对内核版本;重跑 request 即可逐位复算",
+  "extensions": [
+   {
+    "id": "asm.seat_shift",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.preload",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.contact_eval",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.friction",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.dyn",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.gravity",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.publish",
+    "version": "1.0"
+   },
+   {
+    "id": "joint.demand",
+    "version": "1.0"
+   },
+   {
+    "id": "joint.face",
+    "version": "1.0"
+   },
+   {
+    "id": "contact.hertz",
+    "version": "1.0"
+   },
+   {
+    "id": "asm.gap_criterion",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_le",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_ge",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_balance",
+    "version": "1.0"
+   },
+   {
+    "id": "mech.check_eq",
+    "version": "1.0"
+   },
+   {
+    "id": "contact.bearing_ok",
+    "version": "1.0"
+   },
+   {
+    "id": "joint.face_hold",
+    "version": "1.0"
+   }
+  ],
+  "full_envelope_sha256": "2aba0f373249674b89413ee9bd52899750fdc2f172d16a1666c5e869cc5a4bfa",
+  "hash": "4f232ab14e15755e38931f8ef6bf926409a11a15f671b318d860c5565b0ec994",
+  "kernel_git_commit": "cbc2e688c380",
+  "parallel": {
+   "units": 1
+  },
+  "params": {},
+  "params_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "read_ledger": {
+   "max_entries": 512
+  },
+  "record_policy": {
+   "block_size": 16,
+   "mode": "sampled",
+   "sample_every": 32
+  },
+  "request_sha256": "1f9212f4ce0d971a9314a32c92d0ea4d620974ae85ebdbf9e19855f6248fd12a",
+  "seed": 20261108,
+  "space_id": "flap-plane-joint-preload-v1",
+  "step_sequence": [
+   0.0002,
+   0.0002
+  ]
+ },
+ "records": [
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_bevel_mount_rail",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_deck_rail_l",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_deck_rail_r",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_mid_wall_rail_l",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_mid_wall_rail_r",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_motor_mount_rail_l",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_motor_mount_rail_r",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_nose_beam_rail_l",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_nose_beam_rail_r",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_pylon_deck_l_a",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_pylon_deck_l_b",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_pylon_deck_r_a",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_pylon_deck_r_b",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_tail_beam_rail_l",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  },
+  {
+   "conclusion": "成立",
+   "dependency": {
+    "definition": "joint_preload_ok",
+    "extension": {
+     "id": "asm.gap_criterion",
+     "version": "1.0"
+    },
+    "parameters": {
+     "threshold": {
+      "dim": "m",
+      "value": 0.0
+     }
+    },
+    "window": {
+     "gap@pair": {
+      "count": 1,
+      "entries": [
+       {
+        "time": 0.0004,
+        "value": -9.99e-05
+       }
+      ],
+      "mode": "pair"
+     }
+    }
+   },
+   "uncovered": {
+    "boundary": [
+     "系统不核验物理正确性:物理模型的正确性由外部承担",
+     "系统不核验连续性与逼近误差(那是外部函数的性质)",
+     "系统不为第三方几何的正确性背书,只记录它是谁写的",
+     "系统不拦截程序内的裸数字:证据中量纲标为『未声明量纲』的量,其单位未在定义层声明",
+     "系统不提供跨机事务性/回滚/跨机全局顺序:一致性只到通信点",
+     "系统不做冲击/互补接触求解:未解析的接触事件列在本槽"
+    ],
+    "unevaluated_criteria": [
+     "backlash_ok",
+     "battery_cg_ok",
+     "battery_fit_ok",
+     "battery_supply_ok",
+     "bearing_clearance_ok",
+     "car_moves_ok",
+     "crown_no_slip_ok",
+     "cut_envelope_ok",
+     "dowel_fit_ok",
+     "dowel_play_ok",
+     "energy_ok",
+     "flap_amplitude_ok",
+     "gear_mesh_ok",
+     "gear_ratio_ok",
+     "gear_tooth_ok",
+     "glue_free_ok",
+     "ground_balance_ok",
+     "joint_face_hold_ok",
+     "joint_fit_ok",
+     "knock_ok",
+     "mass_ok",
+     "motor_margin_ok",
+     "nest_area_ok",
+     "no_slip_ok",
+     "omega_e_steady_ok",
+     "prop_clearance_ok",
+     "sheet_thickness_ok",
+     "stall_ok",
+     "tip_ok",
+     "torque_chain_ok",
+     "wheel_load_ok"
+    ],
+    "unresolved_contact_events": [],
+    "unsatisfied_step_requests": []
+   },
+   "witness": {
+    "dimension": "m",
+    "margin": 9.99e-05,
+    "margin_saturated": false,
+    "mode": "pair",
+    "quantity": "gap",
+    "target": "j_tail_beam_rail_r",
+    "threshold": 0.0,
+    "time": 0.0004,
+    "value": -9.99e-05
+   }
+  }
+ ],
+ "space_id": "flap-plane-joint-preload-v1",
+ "status": "normal",
+ "step": 2,
+ "summary": {
+  "budget_limits": {
+   "max_steps": 30000,
+   "max_substeps": 100
+  },
+  "budget_used": {
+   "extension_calls": 1176,
+   "steps": 2,
+   "time": 0.0004,
+   "wall_seconds": 0.022756
+  },
+  "conclusion_counts": {
+   "不成立": 0,
+   "判不了": 0,
+   "成立": 15
+  },
+  "conclusion_counts_by_criterion": {
+   "joint_preload_ok": {
+    "不成立": 0,
+    "判不了": 0,
+    "成立": 15
+   }
+  },
+  "degradations": [],
+  "failure_classes": {},
+  "failures": [],
+  "next_hint": "本次运行没有降级;若要更细的结论,看第三槽的依赖与第四槽的未覆盖",
+  "status": "normal",
+  "uncovered_count": 465
+ }
+}
