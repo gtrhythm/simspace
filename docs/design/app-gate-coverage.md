@@ -53,6 +53,7 @@
 | `tools/validate/check_request_schema.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_selected_variant.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/fidelity_guard.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/validate/measure_material_conformance.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/authoring/attach_trees.py` | 硬编码 | – | – | ✓ | ✓ | – | – |
 | `tools/bom-projection/p3-check.sh` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – | – |
 | `tools/build_asset_manifest.py` | 硬编码 | – | – | – | ✓ | – | – |
@@ -170,9 +171,9 @@
 
 ## 统计
 
-- **telehand**:覆盖 101 道门禁
-- **coffee-switch-actuator**:覆盖 101 道门禁
-- **lab-thermal**:覆盖 89 道门禁
-- **laser-engraver**:覆盖 132 道门禁
-- **flap-plane**:覆盖 26 道门禁
-- **rc-plane**:覆盖 24 道门禁
+- **telehand**:覆盖 102 道门禁
+- **coffee-switch-actuator**:覆盖 102 道门禁
+- **lab-thermal**:覆盖 90 道门禁
+- **laser-engraver**:覆盖 133 道门禁
+- **flap-plane**:覆盖 27 道门禁
+- **rc-plane**:覆盖 25 道门禁
