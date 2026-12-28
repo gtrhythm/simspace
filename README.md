@@ -12,6 +12,8 @@
 [![Rust 1.99.1](https://img.shields.io/badge/rust-1.99.1%20pinned-orange.svg)](kernel-rs/rust-toolchain.toml)
 [![Zero deps](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](kernel-rs/Cargo.toml)
 
+**[English](README.md)** · [简体中文](README.zh-CN.md)
+
 ![SimSpace — coffee-machine actuator: layout, clearance, and travel budget](apps/coffee-switch-actuator/media/usage-demo.gif)
 
 </div>
@@ -224,7 +226,7 @@ Measured on the committed tree:
 ```
 Rust unit tests    141 passed / 0 failed
 Conformance        169 / 169 passed  (169 snapshots compared field by field)
-Design self-check  421 / 421 passed
+Design self-check  429 / 429 passed
 ```
 
 **Known gap, stated rather than hidden** — the kernel's per-member-step cost measures
@@ -235,6 +237,27 @@ deliberately *not* relaxed.
 
 Other honest boundaries are tracked as `B-*` entries in
 [`docs/REQUIREMENTS.md`](docs/REQUIREMENTS.md) and [`docs/LESSONS.md`](docs/LESSONS.md).
+
+### The numbers are machine-checked across languages
+
+This README exists in several languages, so the numbers could drift — the English
+copy could say `169` while the Chinese copy still says `168`. To make that
+impossible, **every language variant carries the identical manifest below**, and
+[`docs/design/selfcheck.py`](docs/design/selfcheck.py) fails the build if the
+variants disagree with each other or with reality.
+
+```text
+conformance_cases           = 169
+unit_tests                  = 141
+design_selfcheck            = 429
+applications                = 7
+budget_ns_per_member_step   = 200.0
+measured_ns_per_member_step = 8998.4..10533.6
+```
+
+The first four are measured from the tree; the last two are the budget and the
+observed range. The single source of truth for cross-file numbers is
+[`docs/design/README.md`](docs/design/README.md) §3.1.
 
 ---
 
@@ -287,86 +310,6 @@ licence to track.
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full checklist.
 
 CI runs the unit tests and the full conformance suite on every push.
-
----
-
-<div align="center">
-
-## 中文说明
-
-</div>
-
-### 一句话
-
-> **SimSpace 是一个空的三维空间。**
-> 你往里放**成员**(零件、零件堆、鸟、自行车、原子),给它**属性**(形状、材料、公差),
-> 再放**函数**(怎么碰、怎么磨、怎么骑车、怎么保持平衡),最后放**判据**(什么算合格)。
-> 系统只做五件事:**把时间推着走、把过程记下来、把步子调细、把活切开并行、把结论和日志统一交出去。**
-> 它不认识刚体、不认识原子、不认识材料、不认识"什么算通过" —— 这些全是你放进去的。
-
-### 交付物不是一次仿真,是一次**可复核的判定**
-
-一次运行交回一个**信封**,每条记录回答四个问题 —— 第四个是多数仿真系统不做的那一个:
-
-| 槽 | 内容 |
-|---|---|
-| ① 结论 | **成立 / 不成立 / 判不了** —— "判不了"是一等公民,绝不悄悄算成通过 |
-| ② 见证点 | 不成立时:**哪个量、哪个时刻、哪个对象、实测 vs 阈值、差多少(带符号)** |
-| ③ 依赖 | 这个结论**站在**哪个定义、哪个扩展、哪组参数、哪个时间窗上 |
-| ④ 未覆盖 | **明确写出哪些没查** —— 不靠"没提到"来暗示 |
-
-失败也必须有界(**R7**):任何程序(哪怕不终止)都要被截断成**结构化错误 + 见证点**,
-所以**"跑不完"和"跑完没通过"必须分得开**。只报 pass/fail 的系统分不开这两者,
-于是只好把不方便报的那一个报成通过。
-
-### 目录
-
-```
-simspace/
-├── kernel-rs/       # ★ 纯物理内核 —— Rust,零第三方依赖;跑测器与生成器也在这个 crate 里
-├── renderkit/       #   渲染侧 —— 观测侧口径 + 渲染核心 + 外部程序
-├── conformance/     # ★ 唯一的尺子 —— 用例(cases)+ 金标快照(snapshots),语言中立
-├── apps/            #   7 个应用:rc-plane / flap-plane / laser-engraver / telehand
-│                    #   / coffee-switch-actuator / lab-thermal / benchmark
-├── docs/            #   两份真源(REQUIREMENTS.md + CASES.md)+ 现行设计 + ADR + 归档
-├── prompts/         #   设计讨论提示词
-├── tools/           #   打包 / 校验 / 交付脚本
-└── viewer/          #   容器前端资产
-```
-
-**两个 crate,一条依赖方向**:`simspace-kernel`(纯物理)**不知道渲染的存在**;
-`renderkit`(观测侧)可以被换实现,内核、判定结论与存储层都不受"谁画的"影响。
-
-### 怎么跑
-
-```bash
-# 编内核(零第三方依赖 ⇒ 构建不依赖网络)
-cargo build --release --manifest-path kernel-rs/Cargo.toml
-
-# 单测 —— 141 条全过
-cargo test --release --manifest-path kernel-rs/Cargo.toml
-
-# 验收套件 —— 169/169,快照逐字段比对
-./kernel-rs/target/release/conformance
-
-# 设计文档自检 —— 421/421
-python3 docs/design/selfcheck.py
-```
-
-### 已知缺口(诚实登记)
-
-内核每成员每步实测 **≈9.0–10.5 µs**(空载 `8998.4 ns` · 并发时 `10533.6 ns`),
-高于 ADR-0040 写死的 `200.0 ns` 预算。
-差距已记录并分析于 [`docs/design/implementation-r1.md`](docs/design/implementation-r1.md) §6
-—— **预算不放水**。其余诚实边界登记在 `docs/REQUIREMENTS.md` 的 `B-*` 与
-[`docs/LESSONS.md`](docs/LESSONS.md)。
-
-### 规约
-
-- **需求与案例是唯一真源**;归档件不参与推演;
-- **ADR 正文不可变**:推翻靠新 ADR + 旧的改 `Superseded by NNNN`;
-- 每条结论必须配**机检** —— "应该能跑"不是证据,命令 + 日期 + 数字才是;
-- 不改写已发布的历史,用分支和标签。
 
 ---
 

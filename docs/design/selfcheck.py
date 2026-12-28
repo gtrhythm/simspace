@@ -1149,6 +1149,101 @@ check("★ 数字口径表:资产清单条目 = 实测(%d)" % _n_assets,
       _n_assets > 0 and "**%d**" % _n_assets in _rd and "资产清单条目" in _rd,
       "表里应写 **%d**" % _n_assets)
 
+# ---------- 18. 多语言 README:切换器完备 + 数字口径跨语言一致 ----------
+# ★ 背景:README 有多语言版本 ⇒ **同一个数字出现在 N 处** ⇒ 漂移风险 N 倍
+#   (英文版写了 169、中文版还留着 168 —— 这正是 §3.1 要防的那类漂移,只是换了个战场)
+#   ⇒ 修法:**逐字节相同的「数字口径块」**把 N 处收敛成 1 处,再由机检守住:
+#     ① 每个变体都必须带口径块
+#     ② 各变体的口径块必须逐字节相同
+#     ③ 每个变体的切换器必须列出**全部**变体(加语言时不许漏链接)
+#     ④ 口径块里可量的那几个数必须与实测一致
+#   ⇒ 跨文件数字的**唯一出处**仍是 docs/design/README.md §3.1(ADR-0050 · CP-1)
+_README_VARIANTS = ["README.md", "README.zh-CN.md"]
+
+
+def _readme_manifest(path):
+    """抽出 README 里的「数字口径块」—— ```text 围栏里的 key = value 那几行。"""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            txt = fh.read()
+    except OSError:
+        return None
+    m = re.search(r"```text\n(conformance_cases.*?)```", txt, re.S)
+    return m.group(1).rstrip() if m else None
+
+
+_variants_present = [f for f in _README_VARIANTS
+                     if os.path.exists(os.path.join(ROOT, f))]
+_mans = {f: _readme_manifest(os.path.join(ROOT, f)) for f in _variants_present}
+_distinct = set(m for m in _mans.values() if m is not None)
+
+# ① 每个变体都带口径块
+_no_block = [f for f in _variants_present if _mans[f] is None]
+check("★ 多语言 README:每个变体都带数字口径块",
+      bool(_variants_present) and not _no_block,
+      "缺口径块的变体: %s" % (", ".join(_no_block) or "(无)"))
+
+# ② 各变体的口径块逐字节相同
+check("★ 多语言 README:各语言口径块逐字节相同",
+      len(_distinct) <= 1,
+      "出现 %d 种不同版本(各变体必须一模一样)" % len(_distinct))
+
+# ③ 每个变体的切换器都列出全部变体
+_sw_bad = []
+for _f in _variants_present:
+    with open(os.path.join(ROOT, _f), encoding="utf-8") as _fh:
+        _head = _fh.read(4000)
+    for _other in _variants_present:
+        if "(%s)" % _other not in _head:
+            _sw_bad.append("%s 缺 %s 的链接" % (_f, _other))
+check("★ 多语言 README:每个变体的切换器都列出全部语言",
+      bool(_variants_present) and not _sw_bad,
+      "; ".join(_sw_bad))
+
+# ④ 口径块里可量的数必须与实测一致
+_man = next(iter(_distinct), "") or ""
+
+
+def _man_val(key):
+    mm = re.search(r"^%s\s*=\s*(\S+)$" % re.escape(key), _man, re.M)
+    return mm.group(1) if mm else None
+
+
+# 应用数 = apps/ 下**有文件**的一级子目录数(空目录如 apps/--help 不算)
+_n_apps = 0
+_apps_dir = os.path.join(ROOT, "apps")
+if os.path.isdir(_apps_dir):
+    for _name in sorted(os.listdir(_apps_dir)):
+        _sub = os.path.join(_apps_dir, _name)
+        if not os.path.isdir(_sub):
+            continue
+        for _dp, _dn, _fn in os.walk(_sub):
+            if _fn:
+                _n_apps += 1
+                break
+
+check("★ 多语言 README 口径块:验收用例数 = 实测(%d)" % _n_cases,
+      _man_val("conformance_cases") == str(_n_cases),
+      "口径块里应写 conformance_cases = %d" % _n_cases)
+check("★ 多语言 README 口径块:源码 #[test] 点 = 实测(%d)" % _n_test_points,
+      _man_val("unit_tests") == str(_n_test_points),
+      "口径块里应写 unit_tests = %d" % _n_test_points)
+check("★ 多语言 README 口径块:应用数 = 实测(%d)" % _n_apps,
+      _man_val("applications") == str(_n_apps),
+      "口径块里应写 applications = %d" % _n_apps)
+check("★ 多语言 README 口径块:性能预算 = 200.0 ns(ADR-0040 写死)",
+      _man_val("budget_ns_per_member_step") == "200.0",
+      "口径块里应写 budget_ns_per_member_step = 200.0")
+
+# ⑤ 口径块里的自检项数 = overview.md 记的那个(= 实测,由第 17 项兜底)
+#    ⇒ 链:实测 → overview.md → 口径块 ⇒ 三处不会各说各话
+_ov_txt = read(rel(DOCS, "design", "overview.md"))
+_ovm = re.search(r"\*\*(\d+)/\1 通过\*\*", _ov_txt)
+check("★ 多语言 README 口径块:自检项数 = overview.md 记的(%s)" % (_ovm.group(1) if _ovm else "?"),
+      bool(_ovm) and _man_val("design_selfcheck") == _ovm.group(1),
+      "口径块里 design_selfcheck 应与 overview.md 的 **N/N 通过** 一致")
+
+
 # ---------- 17. 文档里记录的自检项数必须与实际一致(防止"承诺型元数据"漂移) ----------
 # (放在最后:它数的是**全部**检查项)
 _n = len(results) + 1  # 加上本项自己

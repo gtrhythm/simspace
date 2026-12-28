@@ -285,6 +285,7 @@
 | 案例矩阵条数 | **38** | `docs/design/scenario-matrix.md`(自检已核) |
 | 资产清单条目 | **50** | `apps/laser-engraver/assets/manifest.json`(M9 新增 x_nut_seat) |
 | 渲染质量机检 | **(见 `tools/check_render_quality.sh` 末行)** | `bash tools/check_render_quality.sh` |
+| 多语言 README 口径块 | **同本表**(用例数 / `#[test]` 点 / 应用数 / 预算) | `README.md` 与 `README.zh-CN.md` 各带一份**逐字节相同**的 ```text 块 ⇒ `docs/design/selfcheck.py` 第 18 组机检守着(① 每个变体都带块 ② 各变体逐字节相同 ③ 切换器列出全部语言 ④ 可量的数与实测一致 ⑤ 自检项数与本表同源)⇒ **同一数字出现在 N 个语言版本里,但只有一份机器可校验的出处** |
 
 > ★ **本文档的编号 0050 之后**:新的架构决策一律先落 ADR(正文不可变),再回写本表与相关文档;
 > 任何"跨文件数字"都必须在本表里有出处 —— 这是 ADR-0050 的 **CP-1(单源)** 与 **CP-3(完备)** 对**框架自己**的要求。

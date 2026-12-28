@@ -9,7 +9,7 @@
 cargo build --release --manifest-path kernel-rs/Cargo.toml
 cargo test --release --manifest-path kernel-rs/Cargo.toml   # 141 passed
 ./kernel-rs/target/release/conformance                       # 169/169
-python3 docs/design/selfcheck.py                             # 421/421
+python3 docs/design/selfcheck.py                             # 429/429
 ```
 
 **这四条必须先绿。** 如果在你动手之前它们就已经红了,那不是你的问题 —— 先开 issue。
