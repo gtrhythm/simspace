@@ -1,76 +1,4 @@
 {
- "schema": "rc-plane-fidelity/1.0",
- "generated": "2026-12-28",
- "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
- "note": "★ 保真度登记(如实;E1 = 能装载/能跑判据/有目录/有运动期望)",
- "items": [
-  {
-   "channel": "geometry",
-   "delivered": false,
-   "reason": "真几何网格未产出(椴木板 2.5D 派生留 E2/E3);不编几何"
-  },
-  {
-   "channel": "manufacturing",
-   "delivered": false,
-   "reason": "制造包/下单包留 E2/E3"
-  },
-  {
-   "channel": "nesting",
-   "delivered": false,
-   "reason": "拼版利用 72.5%(源树 design 口径)数字已登记,E2 迁机器可查产物"
-  },
-  {
-   "channel": "dynamics",
-   "delivered": true,
-   "reason": "mech.dyn/aero 面族已入主库;car_moves 同族涌现动力学"
-  },
-  {
-   "channel": "criteria",
-   "delivered": true,
-   "reason": "15 场景判据全量在主库(aero.check_* 9 id + asm.* 内置)"
-  },
-  {
-   "channel": "geometry-2.5d",
-   "delivered": true,
-   "reason": "E2:mesh-reconciliation 14/14 件 Δ≤0.32%(≤1% 红线)⇒ geometry.mapping/asset_mesh/geom_size 已接入 15 请求(90 成员注入,6 个 1:1 板件成员);复合件 fuse_01 与外购件(motor/servo/shaft)如实无网格"
-  },
-  {
-   "channel": "manufacturing",
-   "delivered": true,
-   "reason": "E2 骨架:bom/cut-list/nest-sheet/process-card 逐字节或生成;order=blocked(R4 密度/R5 datasheet/R6 电子件缺口)—— 如实封锁,不假下单"
-  },
-  {
-   "channel": "dynamic-cad-full",
-   "delivered": false,
-   "reason": "DYNAMIC-CAD 全量 CAD 未交付(46/65 同族豁免逻辑;fin_v/htail/fuse 板件无独立成员 ⇒ 无几何通道,如实登记)"
-  }
- ],
- "known_boundaries": [
-  {
-   "code": "DYNAMIC-CAD",
-   "level": "未交付",
-   "detail": "动态 CAD 交付包未交付(E3);fin_v/htail/fuse 板件无独立空间成员 ⇒ 无几何通道;复合件 fuse_01(6 张机身板)与外购件(motor/servo/shaft)如实无网格"
-  },
-  {
-   "code": "PHYSICAL-CLOSURE",
-   "level": "缺口",
-   "detail": "实物闭环 C1–C4 本门禁的实现覆盖集当前只有四台 ⇒ rc-plane 未被覆盖;即便覆盖,C2 也会红(制造包 14 件 ↔ 空间成员 12 个,数量不等)⇒ 真修法 = 补装配挂接关系"
-  },
-  {
-   "code": "ORDER-CAD",
-   "level": "未交付",
-   "detail": "总装 CAD 未产出(E3;源树 artifacts/step/rc-plane-assembly.step 为源树产物,未迁入)⇒ 本包无 CAD 档 ⇒ order.json = blocked,不假下单"
-  }
- ],
- "levels": {
-  "L0": "机构级:整体工作正常(全假定)",
-  "L1": "尺寸级:尺寸/包络/集中参数;接触与细节为假定",
-  "L2": "几何级:真几何面;接触仍为假定",
-  "L3": "接触级:接触/流场力学为结果",
-  "L4": "制造级:公差/配合/表面进入模型"
- },
- "model_level": "L1",
- "model_level_reason": "rc-plane = 2.5D 椴木板 + 集中参数动力学(mech.dyn/aero 面族已入主库);真几何为 2.5D 拉伸网格(几何通道已接)但接触/公差细节未进模型 ⇒ L1",
  "coverage": {
   "thrust": "L1+",
   "gravity_weight": "L1+",
@@ -228,6 +156,85 @@
    "reason": "同 hinge_play(摇臂槽配合)"
   }
  },
+ "generated": "2026-12-28",
+ "generator": "apps/rc-plane/tools/build_catalog.py(生成产物,勿手改;--check 守卫)",
+ "items": [
+  {
+   "channel": "geometry",
+   "delivered": false,
+   "reason": "真几何网格未产出(椴木板 2.5D 派生留 E2/E3);不编几何"
+  },
+  {
+   "channel": "manufacturing",
+   "delivered": false,
+   "reason": "制造包/下单包留 E2/E3"
+  },
+  {
+   "channel": "nesting",
+   "delivered": false,
+   "reason": "拼版利用 72.5%(源树 design 口径)数字已登记,E2 迁机器可查产物"
+  },
+  {
+   "channel": "dynamics",
+   "delivered": true,
+   "reason": "mech.dyn/aero 面族已入主库;car_moves 同族涌现动力学"
+  },
+  {
+   "channel": "criteria",
+   "delivered": true,
+   "reason": "15 场景判据全量在主库(aero.check_* 9 id + asm.* 内置)"
+  },
+  {
+   "channel": "geometry-2.5d",
+   "delivered": true,
+   "reason": "E2:mesh-reconciliation 14/14 件 Δ≤0.32%(≤1% 红线)⇒ geometry.mapping/asset_mesh/geom_size 已接入 15 请求(90 成员注入,6 个 1:1 板件成员);复合件 fuse_01 与外购件(motor/servo/shaft)如实无网格"
+  },
+  {
+   "channel": "manufacturing",
+   "delivered": true,
+   "reason": "E2 骨架:bom/cut-list/nest-sheet/process-card 逐字节或生成;order=blocked(R4 密度/R5 datasheet/R6 电子件缺口)—— 如实封锁,不假下单"
+  },
+  {
+   "channel": "dynamic-cad-full",
+   "delivered": false,
+   "reason": "DYNAMIC-CAD 全量 CAD 未交付(46/65 同族豁免逻辑;fin_v/htail/fuse 板件无独立成员 ⇒ 无几何通道,如实登记)"
+  }
+ ],
+ "known_boundaries": [
+  {
+   "code": "DYNAMIC-CAD",
+   "level": "未交付",
+   "detail": "动态 CAD 交付包未交付(E3);fin_v/htail/fuse 板件无独立空间成员 ⇒ 无几何通道;复合件 fuse_01(6 张机身板)与外购件(motor/servo/shaft)如实无网格"
+  },
+  {
+   "code": "PHYSICAL-CLOSURE",
+   "level": "缺口",
+   "detail": "实物闭环 C1–C4 本门禁的实现覆盖集当前只有四台 ⇒ rc-plane 未被覆盖;即便覆盖,C2 也会红(制造包 14 件 ↔ 空间成员 12 个,数量不等)⇒ 真修法 = 补装配挂接关系"
+  },
+  {
+   "code": "ORDER-CAD",
+   "level": "未交付",
+   "detail": "总装 CAD 未产出(E3;源树 artifacts/step/rc-plane-assembly.step 为源树产物,未迁入)⇒ 本包无 CAD 档 ⇒ order.json = blocked,不假下单"
+  },
+  {
+   "code": "JOINT-COVERAGE",
+   "level": "缺口",
+   "detail": "S1 物理侧 0 条关系 + S2 无 design/joints.json + S3 登记侧 0 条 ⇒ 机翼与机身的胶接、舵机铰链、桨轴压紧**都没进框架** ⇒ **仿真跑通不覆盖**这些装配关系 ⇒ ⇒ 真修法 = 补 relations + 带 joint_id 的成员 + 判据 + 装配侧清单"
+  }
+ ],
+ "known_uncovered": [
+  "闭环飞控(扰动后姿态不发散):框架 T3 拒绝外部求解器 ⇒ 显式判不了(motion-expectations.uncovered 同步)",
+  "配平判据的质量链:bom 质量 = 面积×厚×密度,**密度无出处(反推)** ⇒ 验收卡尺实测回填后才闭环(gaps.md)",
+  "外购 7 行 datasheet 未给 ⇒ 舵机额定/电机规格为 derived 推导口径(真源待补)",
+  "hinge_play_ok / servo_horn_play_ok 两个判据在当前粒度(L1)不可判:L4 制造公差链未建模(割缝/锥度/孔位公差叠加)⇒ 当前用 derived 0.230 常量代答 ⇒ geom-gate GG1 在制品侧核对"
+ ],
+ "levels": {
+  "L0": "机构级:整体工作正常(全假定)",
+  "L1": "尺寸级:尺寸/包络/集中参数;接触与细节为假定",
+  "L2": "几何级:真几何面;接触仍为假定",
+  "L3": "接触级:接触/流场力学为结果",
+  "L4": "制造级:公差/配合/表面进入模型"
+ },
  "members": {
   "judge_01": {
    "level": "L1",
@@ -358,10 +365,8 @@
    ]
   }
  },
- "known_uncovered": [
-  "闭环飞控(扰动后姿态不发散):框架 T3 拒绝外部求解器 ⇒ 显式判不了(motion-expectations.uncovered 同步)",
-  "配平判据的质量链:bom 质量 = 面积×厚×密度,**密度无出处(反推)** ⇒ 验收卡尺实测回填后才闭环(gaps.md)",
-  "外购 7 行 datasheet 未给 ⇒ 舵机额定/电机规格为 derived 推导口径(真源待补)",
-  "hinge_play_ok / servo_horn_play_ok 两个判据在当前粒度(L1)不可判:L4 制造公差链未建模(割缝/锥度/孔位公差叠加)⇒ 当前用 derived 0.230 常量代答 ⇒ geom-gate GG1 在制品侧核对"
- ]
+ "model_level": "L1",
+ "model_level_reason": "rc-plane = 2.5D 椴木板 + 集中参数动力学(mech.dyn/aero 面族已入主库);真几何为 2.5D 拉伸网格(几何通道已接)但接触/公差细节未进模型 ⇒ L1",
+ "note": "★ 保真度登记(如实;E1 = 能装载/能跑判据/有目录/有运动期望)",
+ "schema": "rc-plane-fidelity/1.0"
 }

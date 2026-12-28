@@ -326,6 +326,13 @@
    ]
   }
  },
+ "known_boundaries": [
+  {
+   "code": "JOINT-COVERAGE",
+   "level": "缺口",
+   "detail": "装配关系只写在 catalog/fidelity.json 的 relations(6 条:arm_chain/assist_spring/finger_tendon/master_cable/…),体例=**假定 + 投影口径**(assumes 里明写「关节间隙忽略」「绳与鼓轮无滑移」)⇒ 物理侧 0 条关系成员⇒ **仿真跑通不覆盖**销接/转动副/绳索摩擦 ⇒ 真实关系角色成员存在(arm_joint_1..4)但未打 joint_id ⇒ ⇒ 真修法 = 把 relations 落成带 joint_id 的成员 + 关系类判据 + design/joints.json(装配侧全集)"
+  }
+ ],
  "known_uncovered": [
   "backlash(齿侧间隙对回差的影响):L4 未建模(公差带仅覆盖配合件)",
   "gear_contact/pad_contact 的真实接触力学:L3 未建模",

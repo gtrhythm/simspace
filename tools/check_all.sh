@@ -82,6 +82,12 @@ run "运行产物可复现 R9"           python3 tools/validate/check_run_reprod
 #   写进 results.json ⇒ ⇒ **失败是静默的** ⇒ ⇒ 当时只有「所选变体判据 C5」偶然把它报红
 #   ⇒ ⇒ ⇒ 把「信封有效性」变成**显式的一条**(别指望运气)。
 run "证据信封有效性(有效+同源)"   python3 tools/validate/check_envelope_validity.py
+# ★ **关系覆盖度对账**(2026-12-28 新增):关系的三个落点必须互相不矛盾
+#   S1 物理侧(空间定义里带 attrs.joint_id 的成员)/ S2 装配侧(design/joints.json)/ S3 登记侧(fidelity.relations)
+#   ⇒ 起因:用户问「仿真跑通了,摩擦/配合/不穿模这些关系应该都没问题,为什么还会出现"没有"?」
+#   ⇒ ⇒ 实测:四台的关系写在 **fidelity.relations** 里(体例=假定+投影口径)⇒ **仿真不覆盖**
+#   ⇒ ⇒ ⇒ 这道门禁把「关系降级为假定」变成**可见且已登记**的状态(不许静默 0)
+run "关系覆盖度对账 S1⇄S2⇄S3"    python3 tools/validate/check_joint_coverage.py
 # ★ 帧交接面(F1–F5)：仿真的帧必须落成 L1 形状(列式帧体 + 全局索引 + 量字典随文件走)
 #   ⇒ 单帧体积降一个量级(实测 14.7 KB ⇒ 1,156 B)、可逆、可随机访问、sidecar 带关系表
 run "帧交接面 F1–F5"                bash -c 'python3 tools/validate/check_frame_store.py --envelope apps/laser-engraver/run/out/small.envelope.json'
