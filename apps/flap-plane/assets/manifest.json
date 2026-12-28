@@ -13,6 +13,7 @@
   "parts_total": 65,
   "selfmade_true_meshes": 45,
   "bought_proxy_meshes": 15,
+  "render_rig_meshes": 1,
   "not_modeled_by_convention": 5,
   "gaps": 0
  },
@@ -271,6 +272,26 @@
    "display_allowed": true,
    "part_id": "bevel_w_01",
    "class": "bought-assembly-proxy(装配代理几何,非厂商真几何)"
+  },
+  {
+   "asset_id": "asset://mesh/camera",
+   "kind": "geometry",
+   "path": "assets/meshes/camera.mesh.json",
+   "sha256": "sha256:d9aa6efa03150ba58ccc954d5e4eb8e038c10a8dcfac3500d2ddebff05b25ed5",
+   "license": "CC0-1.0",
+   "source": {
+    "id": "apps/flap-plane/tools/build_assets.py(装配代理)",
+    "version": "1.0"
+   },
+   "author": "programmatic",
+   "acquired_on": "2026-12-27",
+   "applies_to_backends": [
+    "cprime"
+   ],
+   "evidence_allowed": true,
+   "display_allowed": true,
+   "part_id": "camera",
+   "class": "render-rig(虚拟机位,声明盒)"
   },
   {
    "asset_id": "asset://mesh/crank_l_01",

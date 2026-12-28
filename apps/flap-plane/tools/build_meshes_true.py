@@ -276,7 +276,8 @@ def write_manifest():
         p = pmap.get(pid)
         selfmade = p is not None and p.get("material") == "ply" and pid in rec
         bought_ok = p is not None and p.get("material") != "ply" and pid not in not_conv_ids
-        if not (selfmade or bought_ok):
+        render_rig = pid == "camera"   # 渲染机位虚拟件(声明盒;render-rig 类)
+        if not (selfmade or bought_ok or render_rig):
             orphan_removed.append(fn)
             os.remove(os.path.join(meshes_dir, fn))   # ★ 按体例不建模的件不留网格文件(A9 扫描面收紧)
             continue
@@ -289,7 +290,9 @@ def write_manifest():
             "author": "programmatic", "acquired_on": AS_OF,
             "applies_to_backends": ["cprime"], "evidence_allowed": True, "display_allowed": True,
             "part_id": pid,
-            "class": ("selfmade-true-geometry" if selfmade else "bought-assembly-proxy(装配代理几何,非厂商真几何)"),
+            "class": ("selfmade-true-geometry" if selfmade else
+                      ("render-rig(虚拟机位,声明盒)" if render_rig else
+                       "bought-assembly-proxy(装配代理几何,非厂商真几何)")),
         }
         if selfmade:
             r = rec[pid]
@@ -310,6 +313,7 @@ def write_manifest():
         "policy": {"bytes_in_repo": "仓库内自产(生成器程序化生成)", "evidence_allowed": "证据轨(可反查+可复现)", "display_allowed": "展示轨"},
         "counts": {"parts_total": 65, "selfmade_true_meshes": sum(1 for a in assets if a["class"].startswith("selfmade")),
                    "bought_proxy_meshes": sum(1 for a in assets if a["class"].startswith("bought")),
+                   "render_rig_meshes": sum(1 for a in assets if a["class"].startswith("render-rig")),
                    "not_modeled_by_convention": len(conv), "gaps": len(gaps)},
         "gaps": gaps,
         "gap_rule": "★ 真口径(2026-12-27 真几何链路后):45/45 自制件全有 OCCT 真几何网格;外购 20 件中 15 件为**装配代理几何**(显式标注,非厂商真几何),5 件按四台体例不建模(not_modeled_by_convention)",
@@ -331,6 +335,17 @@ def write_manifest():
                 g = json.load(open(mp, encoding="utf-8"))["provenance"]["generation"]
                 e["offset"] = g.get("render_offset_m", e.get("offset"))
                 n += 1
+        # ★ camera(渲染机位成员)也进 visual-map:raster 取景要用它的 part.center(obs.rs:3444)
+        if "camera" not in {e["part_id"] for e in vm["parts"]}:
+            defn = json.load(open(os.path.join(APP, "models", "definition-c.json"), encoding="utf-8"))
+            cam = next((m for m in defn["members"] if m["id"] == "camera"), None)
+            if cam:
+                cp = (cam.get("pose") or {}).get("position", [0.0, 0.0, 0.0])
+                vm["parts"].append({"part_id": "camera", "member_id": "camera",
+                                    "mesh": "assets/meshes/camera.mesh.json",
+                                    "offset": [0.0, 0.0, 0.0], "anchor": "center",
+                                    "color": [0.2, 0.2, 0.22], "role": "camera",
+                                    "geometry_class": "render-rig(虚拟机位,声明盒)"})
         vm["note"] = vm["note"].split("★")[0] + "★ offset 口径(2026-12-27 Lead 拍板):offset = 网格中心(装配系) − 有效 pose;成员用 definition-c 成员 pose,非成员 pose=[0,0,0] ⇒ 渲染中心 == 真几何中心(断言在 build_meshes_true 生成器内,1e-6)。5 件外购按四台体例不建模,见 not_modeled_by_convention。geometry_class 区分「真几何/装配代理」。"
         with open(vm_path, "w", encoding="utf-8") as fh:
             json.dump(vm, fh, ensure_ascii=False, indent=1)

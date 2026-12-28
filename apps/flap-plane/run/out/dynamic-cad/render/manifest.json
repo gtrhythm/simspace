@@ -1,0 +1,1790 @@
+{
+  "format": "cprime-frames/1.1",
+  "assets": [],
+  "renderer": {
+    "name": "cprime",
+    "version": "1.0",
+    "seed": 0,
+    "note": "单线程 · 定点像素判定 · 先写者胜 · 逐字节可复现",
+    "track": "evidence",
+    "deterministic": "byte-reproducible",
+    "deterministic_claim": "同样的空间定义 + 视觉映射表 + 交接面 + 旋钮 ⇒ 逐字节相同(无时间、无随机、无并发顺序依赖)",
+    "mode": "deterministic",
+    "capabilities": {
+      "shading": [
+        "flat",
+        "lambert",
+        "pbr"
+      ],
+      "color_management": [
+        "none",
+        "srgb"
+      ],
+      "brdf_energy": [
+        "legacy",
+        "split"
+      ],
+      "aa": [
+        "none",
+        "ssaa2"
+      ],
+      "tone_mapping": [
+        "none",
+        "reinhard",
+        "aces"
+      ],
+      "shadows": true,
+      "ssao": true,
+      "detail_maps": true,
+      "geometry": [
+        "box",
+        "prism",
+        "cylinder",
+        "mesh"
+      ],
+      "asset_formats": [
+        "simspace-mesh/1.0",
+        "simspace-tex/1.0",
+        "simspace-env/1.0",
+        "radiance-hdr",
+        "gltf-2.0"
+      ],
+      "gi": false,
+      "displacement": false,
+      "post": []
+    }
+  },
+  "camera": {
+    "member_id": "camera",
+    "resolution_x_px": 1600,
+    "resolution_y_px": 1200,
+    "pixel_size_um": 2.2,
+    "lens_focal_len_m": 0.012,
+    "extrinsic": {
+      "eye": [
+        7.514056782558559,
+        -10.488275929632376,
+        3.953704989561661
+      ],
+      "target": [
+        0.031002950826979552,
+        -0.020203232779859918,
+        0.09340737704959466
+      ],
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "provenance": {
+    "space_id": "flap-plane",
+    "definition_hash": "fnv1a64:4136baf3b6798409",
+    "variant": "",
+    "overrides": [],
+    "parallelism_cost": "逐帧全局计算 ⇒ 并行度 = 1",
+    "occlusion": "z 缓冲(几何仍是盒近似);被完全遮挡的件该帧不可观测 ⇒ 进未覆盖槽",
+    "mask_index_convention": "掩码每像素 u16 = 装配件序号;0 = 背景;序号 = manifest.parts 数组下标 + 1;见 parts[].mask_id",
+    "parts_without_dynamics": [
+      "axle_l_01",
+      "batt_01",
+      "batt_02",
+      "bay_01",
+      "bay_strap_01",
+      "bearing_lug_c_a_01",
+      "bearing_lug_c_b_01",
+      "bevel_e_01",
+      "bevel_mount_01",
+      "bevel_w_01",
+      "camera",
+      "crank_l_01",
+      "crank_r_01",
+      "deck_01",
+      "dowel_batt_01",
+      "dowel_batt_02",
+      "dowel_l_01",
+      "dowel_r_01",
+      "fuse_01",
+      "gt_bevel_drive_e_01",
+      "gt_bevel_drive_i_01",
+      "gt_d_01",
+      "gt_e_01",
+      "gt_in_01",
+      "gt_mid_01",
+      "gt_mid_pin_01",
+      "gt_out_01",
+      "mid_wall_01",
+      "motor_01",
+      "motor_mount",
+      "nose_beam_01",
+      "prop_01",
+      "pylon_l_a_01",
+      "pylon_l_a_lug_01",
+      "pylon_l_b_01",
+      "pylon_l_b_lug_01",
+      "pylon_r_a_01",
+      "pylon_r_a_lug_01",
+      "pylon_r_b_01",
+      "pylon_r_b_lug_01",
+      "rail_l_01",
+      "rail_r_01",
+      "rod_l_01",
+      "rod_r_01",
+      "shaft_b_01",
+      "shaft_c_01",
+      "shaft_e_01",
+      "shaft_prop_01",
+      "tail_beam_01",
+      "wheel_l_01",
+      "wheel_r_01",
+      "wing_l_01",
+      "wing_l_boom_01",
+      "wing_l_boom_lug_01",
+      "wing_l_lug_b_01",
+      "wing_l_lug_s_01",
+      "wing_r_01",
+      "wing_r_boom_01",
+      "wing_r_boom_lug_01",
+      "wing_r_lug_b_01",
+      "wing_r_lug_s_01"
+    ],
+    "state_source": "内核快照(snapshots 探针)· 跑 32 步 · 每步一帧 · 帧的 step/time 取自该步快照",
+    "pixel_scale_m": 0.0024629421844036526,
+    "resolution_override": "无(用 camera 成员的 resolution_x_px/resolution_y_px = 1600x1200)",
+    "parts_not_drawn": [
+      "gt_d_01",
+      "pylon_l_a_lug_01",
+      "shaft_b_01",
+      "shaft_c_01",
+      "tail_beam_01",
+      "wing_l_lug_b_01"
+    ],
+    "declarations_consumed": [
+      "空间定义:160 个成员",
+      "几何属性:160 个成员的 geom_shape / geom_size_x / geom_size_y / geom_size_z",
+      "相机内参(成员 camera):resolution_x_px=1600 / resolution_y_px=1200 / pixel_size_um=2.2 / lens_focal_len=0.012",
+      "视觉映射表:61 条装配件条目;角色 camera/gear/linkage/payload/pin/prop/shaft/structure/wheel/wing",
+      "装配件级覆盖:0 项",
+      "属性覆盖:0 项已应用(逐项见 overrides)",
+      "未画(own_part=false 而跳过):61 件",
+      "外部参数:相机外参(eye/target/up)由命令行或确定性自动取景给定"
+    ],
+    "geometry": "box",
+    "cylinder_size": "diameter",
+    "cylinder_size_convention": "成员级圆柱的 geom_size_x 解释为**diameter**(真源未声明 ⇒ 观测侧约定;换约定会改画面)",
+    "shading": "lambert",
+    "ambient": 0.25,
+    "light_dir": [
+      0.3980148760839957,
+      -0.5970223141259935,
+      0.6965260331469924
+    ],
+    "ssaa": 1,
+    "mask_rule": "nearest_depth"
+  },
+  "parts": [
+    {
+      "part_id": "axle_l_01",
+      "member_id": "axle_l_01",
+      "role": "shaft",
+      "color": [
+        0.75,
+        0.75,
+        0.78
+      ],
+      "size": [
+        0.003,
+        0.058,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 1,
+      "visible_pixels": 2,
+      "visible_pixels_by_frame": [
+        2
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "batt_01",
+      "member_id": "batt_01",
+      "role": "payload",
+      "color": [
+        0.35,
+        0.55,
+        0.75
+      ],
+      "size": [
+        0.0145,
+        0.0505,
+        0.0145
+      ],
+      "offset": [
+        -0.0145,
+        0.0,
+        0.0
+      ],
+      "mask_id": 2,
+      "visible_pixels": 37,
+      "visible_pixels_by_frame": [
+        37
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "batt_02",
+      "member_id": "batt_02",
+      "role": "payload",
+      "color": [
+        0.35,
+        0.55,
+        0.75
+      ],
+      "size": [
+        0.0145,
+        0.0505,
+        0.0145
+      ],
+      "offset": [
+        -0.01075,
+        -0.023500000000000007,
+        0.07025
+      ],
+      "mask_id": 3,
+      "visible_pixels": 131,
+      "visible_pixels_by_frame": [
+        131
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bay_01",
+      "member_id": "bay_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.034,
+        0.058,
+        0.003
+      ],
+      "offset": [
+        -0.0033813999999999997,
+        -0.0070209,
+        0.0
+      ],
+      "mask_id": 4,
+      "visible_pixels": 42,
+      "visible_pixels_by_frame": [
+        42
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bay_strap_01",
+      "member_id": "bay_strap_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.034,
+        0.058,
+        0.003
+      ],
+      "offset": [
+        -0.017,
+        -0.021000000000000005,
+        0.079
+      ],
+      "mask_id": 5,
+      "visible_pixels": 121,
+      "visible_pixels_by_frame": [
+        121
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bearing_lug_c_a_01",
+      "member_id": "bearing_lug_c_a_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.006,
+        0.0074
+      ],
+      "offset": [
+        -0.014499999999999999,
+        0.023999999999999997,
+        0.05329999999999999
+      ],
+      "mask_id": 6,
+      "visible_pixels": 1,
+      "visible_pixels_by_frame": [
+        1
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bearing_lug_c_b_01",
+      "member_id": "bearing_lug_c_b_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.006,
+        0.0074
+      ],
+      "offset": [
+        0.013500000000000002,
+        0.023999999999999997,
+        0.05329999999999999
+      ],
+      "mask_id": 7,
+      "visible_pixels": 6,
+      "visible_pixels_by_frame": [
+        6
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bevel_e_01",
+      "member_id": "bevel_e_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.00434,
+        0.02,
+        0.02
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 8,
+      "visible_pixels": 2,
+      "visible_pixels_by_frame": [
+        2
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bevel_mount_01",
+      "member_id": "bevel_mount_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.0299,
+        0.012
+      ],
+      "offset": [
+        0.0,
+        -0.0004890999999999993,
+        0.0
+      ],
+      "mask_id": 9,
+      "visible_pixels": 6,
+      "visible_pixels_by_frame": [
+        6
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "bevel_w_01",
+      "member_id": "bevel_w_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.02,
+        0.00434,
+        0.02
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 10,
+      "visible_pixels": 2,
+      "visible_pixels_by_frame": [
+        2
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "camera",
+      "member_id": "camera",
+      "role": "camera",
+      "color": [
+        0.2,
+        0.2,
+        0.22
+      ],
+      "size": [
+        0.04,
+        0.03,
+        0.02
+      ],
+      "offset": [
+        0.38,
+        -0.52,
+        0.1
+      ],
+      "mask_id": 11,
+      "visible_pixels": 268,
+      "visible_pixels_by_frame": [
+        268
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "crank_l_01",
+      "member_id": "crank_l_01",
+      "role": "linkage",
+      "color": [
+        0.6,
+        0.5,
+        0.4
+      ],
+      "size": [
+        0.003,
+        0.018,
+        0.018
+      ],
+      "offset": [
+        0.0,
+        0.0001176,
+        0.0
+      ],
+      "mask_id": 12,
+      "visible_pixels": 5,
+      "visible_pixels_by_frame": [
+        5
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "crank_r_01",
+      "member_id": "crank_r_01",
+      "role": "linkage",
+      "color": [
+        0.6,
+        0.5,
+        0.4
+      ],
+      "size": [
+        0.003,
+        0.018,
+        0.018
+      ],
+      "offset": [
+        0.0,
+        -0.0001176,
+        0.0
+      ],
+      "mask_id": 13,
+      "visible_pixels": 11,
+      "visible_pixels_by_frame": [
+        11
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "deck_01",
+      "member_id": "deck_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.09,
+        0.1,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0615
+      ],
+      "mask_id": 14,
+      "visible_pixels": 374,
+      "visible_pixels_by_frame": [
+        374
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dowel_batt_01",
+      "member_id": "dowel_batt_01",
+      "role": "pin",
+      "color": [
+        0.7,
+        0.7,
+        0.72
+      ],
+      "size": [
+        0.003,
+        0.003,
+        0.018
+      ],
+      "offset": [
+        -0.03,
+        0.0045,
+        0.07200000000000001
+      ],
+      "mask_id": 15,
+      "visible_pixels": 6,
+      "visible_pixels_by_frame": [
+        6
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dowel_batt_02",
+      "member_id": "dowel_batt_02",
+      "role": "pin",
+      "color": [
+        0.7,
+        0.7,
+        0.72
+      ],
+      "size": [
+        0.003,
+        0.003,
+        0.018
+      ],
+      "offset": [
+        -0.017,
+        0.0045,
+        0.07200000000000001
+      ],
+      "mask_id": 16,
+      "visible_pixels": 14,
+      "visible_pixels_by_frame": [
+        14
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dowel_l_01",
+      "member_id": "dowel_l_01",
+      "role": "pin",
+      "color": [
+        0.7,
+        0.7,
+        0.72
+      ],
+      "size": [
+        0.012,
+        0.003,
+        0.003
+      ],
+      "offset": [
+        0.035500000000000004,
+        0.04,
+        0.078
+      ],
+      "mask_id": 17,
+      "visible_pixels": 4,
+      "visible_pixels_by_frame": [
+        4
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "dowel_r_01",
+      "member_id": "dowel_r_01",
+      "role": "pin",
+      "color": [
+        0.7,
+        0.7,
+        0.72
+      ],
+      "size": [
+        0.012,
+        0.003,
+        0.003
+      ],
+      "offset": [
+        0.035500000000000004,
+        -0.04,
+        0.078
+      ],
+      "mask_id": 18,
+      "visible_pixels": 6,
+      "visible_pixels_by_frame": [
+        6
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "fuse_01",
+      "member_id": "fuse_01",
+      "role": "payload",
+      "color": [
+        0.35,
+        0.55,
+        0.75
+      ],
+      "size": [
+        0.01,
+        0.005,
+        0.003
+      ],
+      "offset": [
+        0.011110972,
+        -0.031841549,
+        0.018906755999999997
+      ],
+      "mask_id": 19,
+      "visible_pixels": 4,
+      "visible_pixels_by_frame": [
+        4
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_bevel_drive_e_01",
+      "member_id": "gt_bevel_drive_e_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.035999136,
+        0.035907716
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 20,
+      "visible_pixels": 72,
+      "visible_pixels_by_frame": [
+        72
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_bevel_drive_i_01",
+      "member_id": "gt_bevel_drive_i_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.035999136,
+        0.035907716
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 21,
+      "visible_pixels": 120,
+      "visible_pixels_by_frame": [
+        120
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_d_01",
+      "member_id": "gt_d_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.01399847,
+        0.01399847
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 22,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_e_01",
+      "member_id": "gt_e_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.037999172,
+        0.037999172
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 23,
+      "visible_pixels": 52,
+      "visible_pixels_by_frame": [
+        52
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_in_01",
+      "member_id": "gt_in_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.01399847,
+        0.01399847
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 24,
+      "visible_pixels": 15,
+      "visible_pixels_by_frame": [
+        15
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_mid_01",
+      "member_id": "gt_mid_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.037999172,
+        0.037999172
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 25,
+      "visible_pixels": 47,
+      "visible_pixels_by_frame": [
+        47
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_mid_pin_01",
+      "member_id": "gt_mid_pin_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.01399847,
+        0.01399847
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 26,
+      "visible_pixels": 5,
+      "visible_pixels_by_frame": [
+        5
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "gt_out_01",
+      "member_id": "gt_out_01",
+      "role": "gear",
+      "color": [
+        0.45,
+        0.45,
+        0.48
+      ],
+      "size": [
+        0.003,
+        0.037999172,
+        0.037999172
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 27,
+      "visible_pixels": 47,
+      "visible_pixels_by_frame": [
+        47
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "mid_wall_01",
+      "member_id": "mid_wall_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.0478,
+        0.03
+      ],
+      "offset": [
+        -0.0015000000000000005,
+        0.0,
+        0.045
+      ],
+      "mask_id": 28,
+      "visible_pixels": 79,
+      "visible_pixels_by_frame": [
+        79
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "motor_01",
+      "member_id": "motor_01",
+      "role": "payload",
+      "color": [
+        0.35,
+        0.55,
+        0.75
+      ],
+      "size": [
+        0.036,
+        0.025,
+        0.025
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 29,
+      "visible_pixels": 145,
+      "visible_pixels_by_frame": [
+        145
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "motor_mount",
+      "member_id": "motor_mount",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.0478,
+        0.034
+      ],
+      "offset": [
+        -0.041499999999999995,
+        0.0,
+        0.025
+      ],
+      "mask_id": 30,
+      "visible_pixels": 165,
+      "visible_pixels_by_frame": [
+        165
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "nose_beam_01",
+      "member_id": "nose_beam_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.0478,
+        0.042
+      ],
+      "offset": [
+        0.04349999999999999,
+        0.0,
+        0.03899999999999999
+      ],
+      "mask_id": 31,
+      "visible_pixels": 203,
+      "visible_pixels_by_frame": [
+        203
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "prop_01",
+      "member_id": "prop_01",
+      "role": "prop",
+      "color": [
+        0.4,
+        0.42,
+        0.45
+      ],
+      "size": [
+        0.003,
+        0.011,
+        0.036
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 32,
+      "visible_pixels": 41,
+      "visible_pixels_by_frame": [
+        41
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_l_a_01",
+      "member_id": "pylon_l_a_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.008,
+        0.003,
+        0.0139
+      ],
+      "offset": [
+        0.030999999999999996,
+        0.04,
+        0.06705
+      ],
+      "mask_id": 33,
+      "visible_pixels": 12,
+      "visible_pixels_by_frame": [
+        12
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_l_a_lug_01",
+      "member_id": "pylon_l_a_lug_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.006,
+        0.0064
+      ],
+      "offset": [
+        0.031,
+        0.04,
+        0.0772
+      ],
+      "mask_id": 34,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_l_b_01",
+      "member_id": "pylon_l_b_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.008,
+        0.003,
+        0.0139
+      ],
+      "offset": [
+        0.04,
+        0.04,
+        0.06705
+      ],
+      "mask_id": 35,
+      "visible_pixels": 18,
+      "visible_pixels_by_frame": [
+        18
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_l_b_lug_01",
+      "member_id": "pylon_l_b_lug_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.006,
+        0.0064
+      ],
+      "offset": [
+        0.04,
+        0.04,
+        0.0772
+      ],
+      "mask_id": 36,
+      "visible_pixels": 1,
+      "visible_pixels_by_frame": [
+        1
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_r_a_01",
+      "member_id": "pylon_r_a_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.008,
+        0.003,
+        0.0139
+      ],
+      "offset": [
+        0.030999999999999996,
+        -0.04,
+        0.06705
+      ],
+      "mask_id": 37,
+      "visible_pixels": 24,
+      "visible_pixels_by_frame": [
+        24
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_r_a_lug_01",
+      "member_id": "pylon_r_a_lug_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.006,
+        0.0064
+      ],
+      "offset": [
+        0.031,
+        -0.039999999999999994,
+        0.0772
+      ],
+      "mask_id": 38,
+      "visible_pixels": 5,
+      "visible_pixels_by_frame": [
+        5
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_r_b_01",
+      "member_id": "pylon_r_b_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.008,
+        0.003,
+        0.0139
+      ],
+      "offset": [
+        0.04,
+        -0.04,
+        0.06705
+      ],
+      "mask_id": 39,
+      "visible_pixels": 24,
+      "visible_pixels_by_frame": [
+        24
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "pylon_r_b_lug_01",
+      "member_id": "pylon_r_b_lug_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.006,
+        0.0064
+      ],
+      "offset": [
+        0.04,
+        -0.039999999999999994,
+        0.0772
+      ],
+      "mask_id": 40,
+      "visible_pixels": 8,
+      "visible_pixels_by_frame": [
+        8
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "rail_l_01",
+      "member_id": "rail_l_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.103,
+        0.003,
+        0.0449
+      ],
+      "offset": [
+        0.006499999999999999,
+        0.022499999999999996,
+        0.04045
+      ],
+      "mask_id": 41,
+      "visible_pixels": 276,
+      "visible_pixels_by_frame": [
+        276
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "rail_r_01",
+      "member_id": "rail_r_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.103,
+        0.003,
+        0.0449
+      ],
+      "offset": [
+        0.006499999999999999,
+        -0.0225,
+        0.04045
+      ],
+      "mask_id": 42,
+      "visible_pixels": 404,
+      "visible_pixels_by_frame": [
+        404
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "rod_l_01",
+      "member_id": "rod_l_01",
+      "role": "linkage",
+      "color": [
+        0.6,
+        0.5,
+        0.4
+      ],
+      "size": [
+        0.003,
+        0.012,
+        0.025
+      ],
+      "offset": [
+        0.0,
+        -0.000024100000000000857,
+        0.000009700000000001374
+      ],
+      "mask_id": 43,
+      "visible_pixels": 25,
+      "visible_pixels_by_frame": [
+        25
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "rod_r_01",
+      "member_id": "rod_r_01",
+      "role": "linkage",
+      "color": [
+        0.6,
+        0.5,
+        0.4
+      ],
+      "size": [
+        0.003,
+        0.012,
+        0.025
+      ],
+      "offset": [
+        0.0,
+        0.000024100000000000857,
+        0.000009700000000001374
+      ],
+      "mask_id": 44,
+      "visible_pixels": 36,
+      "visible_pixels_by_frame": [
+        36
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_b_01",
+      "member_id": "shaft_b_01",
+      "role": "shaft",
+      "color": [
+        0.75,
+        0.75,
+        0.78
+      ],
+      "size": [
+        0.0445,
+        0.003,
+        0.003
+      ],
+      "offset": [
+        -0.021750000000000005,
+        0.0,
+        0.049
+      ],
+      "mask_id": 45,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_c_01",
+      "member_id": "shaft_c_01",
+      "role": "shaft",
+      "color": [
+        0.75,
+        0.75,
+        0.78
+      ],
+      "size": [
+        0.0415,
+        0.003,
+        0.003
+      ],
+      "offset": [
+        0.004750000000000001,
+        0.0237432,
+        0.0525
+      ],
+      "mask_id": 46,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_e_01",
+      "member_id": "shaft_e_01",
+      "role": "shaft",
+      "color": [
+        0.75,
+        0.75,
+        0.78
+      ],
+      "size": [
+        0.061,
+        0.003,
+        0.003
+      ],
+      "offset": [
+        0.0275,
+        0.0,
+        0.056
+      ],
+      "mask_id": 47,
+      "visible_pixels": 33,
+      "visible_pixels_by_frame": [
+        33
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "shaft_prop_01",
+      "member_id": "shaft_prop_01",
+      "role": "shaft",
+      "color": [
+        0.75,
+        0.75,
+        0.78
+      ],
+      "size": [
+        0.012,
+        0.003,
+        0.003
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 48,
+      "visible_pixels": 2,
+      "visible_pixels_by_frame": [
+        2
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "tail_beam_01",
+      "member_id": "tail_beam_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.0478,
+        0.018
+      ],
+      "offset": [
+        -0.043,
+        0.0,
+        0.051
+      ],
+      "mask_id": 49,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wheel_l_01",
+      "member_id": "wheel_l_01",
+      "role": "wheel",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "size": [
+        0.044,
+        0.003,
+        0.044
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 50,
+      "visible_pixels": 22,
+      "visible_pixels_by_frame": [
+        22
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wheel_r_01",
+      "member_id": "wheel_r_01",
+      "role": "wheel",
+      "color": [
+        0.3,
+        0.3,
+        0.32
+      ],
+      "size": [
+        0.044,
+        0.003,
+        0.044
+      ],
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mask_id": 51,
+      "visible_pixels": 261,
+      "visible_pixels_by_frame": [
+        261
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_l_01",
+      "member_id": "wing_l_01",
+      "role": "wing",
+      "color": [
+        0.65,
+        0.72,
+        0.8
+      ],
+      "size": [
+        0.04,
+        0.0431,
+        0.003
+      ],
+      "offset": [
+        0.0030999999999999986,
+        0.0498644,
+        0.002040299999999995
+      ],
+      "mask_id": 52,
+      "visible_pixels": 109,
+      "visible_pixels_by_frame": [
+        109
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_l_boom_01",
+      "member_id": "wing_l_boom_01",
+      "role": "wing",
+      "color": [
+        0.65,
+        0.72,
+        0.8
+      ],
+      "size": [
+        0.0235,
+        0.0313,
+        0.003
+      ],
+      "offset": [
+        0.04425,
+        0.022649999999999997,
+        0.078
+      ],
+      "mask_id": 53,
+      "visible_pixels": 50,
+      "visible_pixels_by_frame": [
+        50
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_l_boom_lug_01",
+      "member_id": "wing_l_boom_lug_01",
+      "role": "structure",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "size": [
+        0.003,
+        0.0125,
+        0.006
+      ],
+      "offset": [
+        0.0479,
+        0.013250000000000001,
+        0.076
+      ],
+      "mask_id": 54,
+      "visible_pixels": 11,
+      "visible_pixels_by_frame": [
+        11
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_l_lug_b_01",
+      "member_id": "wing_l_lug_b_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.007,
+        0.0048
+      ],
+      "offset": [
+        0.034,
+        0.0405,
+        0.07800000000000001
+      ],
+      "mask_id": 55,
+      "visible_pixels": 0,
+      "visible_pixels_by_frame": [
+        0
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_l_lug_s_01",
+      "member_id": "wing_l_lug_s_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.007,
+        0.0048
+      ],
+      "offset": [
+        0.037,
+        0.0405,
+        0.07800000000000001
+      ],
+      "mask_id": 56,
+      "visible_pixels": 1,
+      "visible_pixels_by_frame": [
+        1
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_r_01",
+      "member_id": "wing_r_01",
+      "role": "wing",
+      "color": [
+        0.65,
+        0.72,
+        0.8
+      ],
+      "size": [
+        0.04,
+        0.0431,
+        0.003
+      ],
+      "offset": [
+        0.0030999999999999986,
+        -0.0498644,
+        0.002040299999999995
+      ],
+      "mask_id": 57,
+      "visible_pixels": 112,
+      "visible_pixels_by_frame": [
+        112
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_r_boom_01",
+      "member_id": "wing_r_boom_01",
+      "role": "wing",
+      "color": [
+        0.65,
+        0.72,
+        0.8
+      ],
+      "size": [
+        0.0235,
+        0.0313,
+        0.003
+      ],
+      "offset": [
+        0.04425,
+        -0.022649999999999997,
+        0.078
+      ],
+      "mask_id": 58,
+      "visible_pixels": 49,
+      "visible_pixels_by_frame": [
+        49
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_r_boom_lug_01",
+      "member_id": "wing_r_boom_lug_01",
+      "role": "structure",
+      "color": [
+        0.6,
+        0.6,
+        0.6
+      ],
+      "size": [
+        0.003,
+        0.0125,
+        0.006
+      ],
+      "offset": [
+        0.0479,
+        -0.013250000000000001,
+        0.076
+      ],
+      "mask_id": 59,
+      "visible_pixels": 9,
+      "visible_pixels_by_frame": [
+        9
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_r_lug_b_01",
+      "member_id": "wing_r_lug_b_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.007,
+        0.0048
+      ],
+      "offset": [
+        0.034,
+        -0.040499999999999994,
+        0.07800000000000001
+      ],
+      "mask_id": 60,
+      "visible_pixels": 6,
+      "visible_pixels_by_frame": [
+        6
+      ],
+      "dynamics": []
+    },
+    {
+      "part_id": "wing_r_lug_s_01",
+      "member_id": "wing_r_lug_s_01",
+      "role": "structure",
+      "color": [
+        0.55,
+        0.45,
+        0.35
+      ],
+      "size": [
+        0.003,
+        0.007,
+        0.0048
+      ],
+      "offset": [
+        0.037,
+        -0.040499999999999994,
+        0.07800000000000001
+      ],
+      "mask_id": 61,
+      "visible_pixels": 4,
+      "visible_pixels_by_frame": [
+        4
+      ],
+      "dynamics": []
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": 0,
+      "step": 32,
+      "timestamp": 0.006399999999999997,
+      "camera_id": "camera",
+      "width": 1600,
+      "height": 1200,
+      "channels": 3,
+      "bytes_per_channel": 1,
+      "pixel_format": "rgb8",
+      "rgb_file": "raw/frame_00000.rgb",
+      "mask_file": "raw/frame_00000.mask",
+      "mask_format": "u16_part_index"
+    }
+  ]
+}

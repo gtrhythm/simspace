@@ -1574,6 +1574,155 @@
    }
   },
   {
+   "id": "camera",
+   "pose": {
+    "position": [
+     0.38,
+     -0.52,
+     0.1
+    ]
+   },
+   "env_accept": [
+    "inertial"
+   ],
+   "groups": [
+    "render_rig"
+   ],
+   "vars": {
+    "weight_N": {
+     "dim": "N",
+     "value": 0.0
+    },
+    "seat_shift": {
+     "dim": "m",
+     "value": 0.0
+    }
+   },
+   "attrs": {
+    "part_role": {
+     "dim": null,
+     "value": "camera",
+     "source": {
+      "id": "flap_plane.scenario",
+      "version": "1.0"
+     }
+    },
+    "resolution_x_px": {
+     "dim": null,
+     "value": 1600.0,
+     "source": {
+      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
+      "version": "1.0"
+     }
+    },
+    "resolution_y_px": {
+     "dim": null,
+     "value": 1200.0,
+     "source": {
+      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
+      "version": "1.0"
+     }
+    },
+    "pixel_size_um": {
+     "dim": null,
+     "value": 2.2,
+     "source": {
+      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
+      "version": "1.0"
+     }
+    },
+    "lens_focal_len": {
+     "dim": "m",
+     "value": 0.012,
+     "source": {
+      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
+      "version": "1.0"
+     }
+    },
+    "work_distance": {
+     "dim": "m",
+     "value": 0.45,
+     "source": {
+      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
+      "version": "1.0"
+     }
+    },
+    "geom_shape": {
+     "dim": null,
+     "value": "box",
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_x": {
+     "dim": "m",
+     "value": 0.04,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_y": {
+     "dim": "m",
+     "value": 0.03,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_size_z": {
+     "dim": "m",
+     "value": 0.02,
+     "source": {
+      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
+      "version": "1.0"
+     }
+    },
+    "geom_note": {
+     "dim": null,
+     "value": "虚拟机位(渲染装配夹具):本体 40×30×20mm 沿 laser 体例;不接任何物理函数 ⇒ 不进物理作用域(D1 断言抓)",
+     "source": {
+      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
+      "version": "1.0"
+     }
+    },
+    "geometry.mapping": {
+     "dim": null,
+     "value": "asset-mesh",
+     "source": {
+      "id": "flap_plane.geometry_channel",
+      "version": "1.0",
+      "note": "渲染/导出层几何通道(Lead 授权选 B,2026-12-28);kernel 物理不读"
+     }
+    },
+    "geometry.asset_mesh": {
+     "dim": null,
+     "value": "assets/meshes/camera.mesh.json",
+     "source": {
+      "id": "apps/flap-plane/assets/manifest.json(selfmade-true-geometry)",
+      "version": "1.0"
+     }
+    },
+    "geometry.placement": {
+     "dim": null,
+     "value": {
+      "parent": "deck_01",
+      "frame": "mount",
+      "offset": [
+       0.425,
+       -0.47,
+       0.04
+      ]
+     },
+     "source": {
+      "id": "flap_plane.placement_channel(派生自 design/joints.json 96 连接 + design/parts.json origin;派生器=apps/flap-plane/tools/derive_placement.py)",
+      "version": "1.0"
+     }
+    }
+   }
+  },
+  {
    "id": "crank_l_01",
    "pose": {
     "position": [
@@ -41325,122 +41474,6 @@
      "value": "translate-x",
      "source": {
       "id": "design/joints.json 轴名登记 + mech.dyn 写槽(逐名对齐,不新造量名)",
-      "version": "1.0"
-     }
-    }
-   }
-  },
-  {
-   "id": "camera",
-   "pose": {
-    "position": [
-     0.3,
-     -0.45,
-     0.25
-    ]
-   },
-   "env_accept": [
-    "inertial"
-   ],
-   "groups": [
-    "render_rig"
-   ],
-   "vars": {
-    "weight_N": {
-     "dim": "N",
-     "value": 0.0
-    },
-    "seat_shift": {
-     "dim": "m",
-     "value": 0.0
-    }
-   },
-   "attrs": {
-    "part_role": {
-     "dim": null,
-     "value": "camera",
-     "source": {
-      "id": "flap_plane.scenario",
-      "version": "1.0"
-     }
-    },
-    "resolution_x_px": {
-     "dim": null,
-     "value": 1600.0,
-     "source": {
-      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
-      "version": "1.0"
-     }
-    },
-    "resolution_y_px": {
-     "dim": null,
-     "value": 1200.0,
-     "source": {
-      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
-      "version": "1.0"
-     }
-    },
-    "pixel_size_um": {
-     "dim": null,
-     "value": 2.2,
-     "source": {
-      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
-      "version": "1.0"
-     }
-    },
-    "lens_focal_len": {
-     "dim": "m",
-     "value": 0.012,
-     "source": {
-      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
-      "version": "1.0"
-     }
-    },
-    "work_distance": {
-     "dim": "m",
-     "value": 0.45,
-     "source": {
-      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
-      "version": "1.0"
-     }
-    },
-    "geom_shape": {
-     "dim": null,
-     "value": "box",
-     "source": {
-      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
-      "version": "1.0"
-     }
-    },
-    "geom_size_x": {
-     "dim": "m",
-     "value": 0.04,
-     "source": {
-      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
-      "version": "1.0"
-     }
-    },
-    "geom_size_y": {
-     "dim": "m",
-     "value": 0.03,
-     "source": {
-      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
-      "version": "1.0"
-     }
-    },
-    "geom_size_z": {
-     "dim": "m",
-     "value": 0.02,
-     "source": {
-      "id": "flap_plane.geometry_channel(真几何包围盒;逐件=assets/meshes/<part_id>.mesh.json)",
-      "version": "1.0"
-     }
-    },
-    "geom_note": {
-     "dim": null,
-     "value": "虚拟机位(渲染装配夹具):本体 40×30×20mm 沿 laser 体例;不接任何物理函数 ⇒ 不进物理作用域(D1 断言抓)",
-     "source": {
-      "id": "flap_plane.render_rig(虚拟机位;体例照 laser-engraver camera;非物理声明)",
       "version": "1.0"
      }
     }

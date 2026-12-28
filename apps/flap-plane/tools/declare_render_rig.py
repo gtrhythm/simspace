@@ -58,7 +58,7 @@ def main():
     if True:
         doc["members"].append({
             "id": "camera",
-            "pose": {"position": [0.30, -0.45, 0.25]},   # 机位:车前方斜上,俯视整车(渲染夹具)
+            "pose": {"position": [0.38, -0.52, 0.10]},   # 机位:车前方斜侧、近地平视(渲染夹具;避免 up 视线平行)
             "env_accept": ["inertial"],
             "groups": ["render_rig"],
             # ★ fleet 约定:每个成员都要 own 内核自动量 weight_N/seat_shift(缺 ⇒ QUANTITY_NOT_OWNED)
@@ -107,7 +107,26 @@ def main():
         return 0 if old == new else 1
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(new)
-    print("camera 成员就位;read/op 绑定 %d 件(translate-x x_body / rotate-* theta)" % n_bind)
+    # camera 的**声明盒网格**(geom_shape=box/geom_size 0.04×0.03×0.02 是它自己的 attrs 声明
+    # ⇒ 网格=声明的盒,不是编造;类=render-rig,不参与对账体积)
+    mesh_dir = os.path.join(APP, "assets", "meshes")
+    os.makedirs(mesh_dir, exist_ok=True)
+    hx, hy, hz = 0.02, 0.015, 0.01
+    verts = [(-hx,-hy,-hz),(hx,-hy,-hz),(hx,hy,-hz),(-hx,hy,-hz),
+             (-hx,-hy, hz),(hx,-hy, hz),(hx,hy, hz),(-hx,hy, hz)]
+    tris = [[0,2,1],[0,3,2],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[1,2,6],[1,6,5],
+            [2,3,7],[2,7,6],[3,0,4],[3,4,7]]
+    mesh = {"format":"simspace-mesh/1.0","id":"asset://mesh/camera",
+            "coordinate_space":"part-local","unit":"m",
+            "vertices":[list(v) for v in verts],
+            "normals":[[0.0,0.0,-1.0]]*8,
+            "triangles":tris,
+            "provenance":{"author":"programmatic","created":"2026-12-28",
+                          "generation":{"mode":"declared-box(geom_shape=box,geom_size=自身 attrs)",
+                                        "note":"camera=渲染机位虚拟件;盒=其 attrs 声明,非厂商几何"}}}
+    with open(os.path.join(mesh_dir, "camera.mesh.json"), "w", encoding="utf-8") as fh:
+        json.dump(mesh, fh, ensure_ascii=False, indent=1)
+    print("camera 成员就位;声明盒网格就位;read/op 绑定 %d 件(translate-x x_body / rotate-* theta)" % n_bind)
     return 0
 
 

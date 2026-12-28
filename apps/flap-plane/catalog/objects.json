@@ -4,8 +4,8 @@
  "generated": "2026-12-27",
  "note": "对象清单(生成式):只含 visual-map 列出的 19 件(有真网格);46 件无网格件**不进清单**(不造假几何;缺口 = assets/manifest.json gaps + README §10)",
  "counts": {
-  "objects": 60,
-  "gap_parts": 5
+  "objects": 61,
+  "gap_parts": 4
  },
  "objects": [
   {
@@ -2220,6 +2220,43 @@
     0.55,
     0.45,
     0.35
+   ],
+   "provenance": {
+    "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
+    "geometry": "assets/meshes/<part_id>.mesh.json(本 app 唯一形状真源;generator = tools/build_assets.py)",
+    "member_pose": "space/flap-plane.json(软链 ⇒ models/definition-c.json)成员 pose",
+    "offset": "catalog/visual-map.json parts[].offset(件 origin/1000;与成员 pose 同源 ⇒ 全 0)"
+   }
+  },
+  {
+   "object_id": "camera",
+   "part_id": "camera",
+   "member_id": "camera",
+   "geometry": "assets/meshes/camera.mesh.json",
+   "geometry_sha256": "sha256:d9aa6efa03150ba58ccc954d5e4eb8e038c10a8dcfac3500d2ddebff05b25ed5",
+   "size_m": [
+    0.04,
+    0.03,
+    0.02
+   ],
+   "local_center_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_position_m": [
+    0.76,
+    -1.04,
+    0.2
+   ],
+   "mesh_stats": {
+    "vertices": 8,
+    "triangles": 12
+   },
+   "color": [
+    0.2,
+    0.2,
+    0.22
    ],
    "provenance": {
     "generated_by": "apps/flap-plane/tools/build_objects_flap.py(--check 守卫;勿手改)",
