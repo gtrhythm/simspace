@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kernel:
+    name: Kernel · build · unit tests · conformance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # ★ 工具链版本**钉死**在 kernel-rs/rust-toolchain.toml(ADR-0040)
+      #   ⇒ 这里从文件里读,不写死第二份,免得两处漂移。
+      - name: Install pinned Rust toolchain
+        run: |
+          set -euo pipefail
+          TOOLCHAIN="$(sed -n 's/^channel = "\(.*\)"/\1/p' kernel-rs/rust-toolchain.toml)"
+          echo "pinned toolchain: $TOOLCHAIN"
+          rustup toolchain install "$TOOLCHAIN" --profile minimal
+          rustup default "$TOOLCHAIN"
+
+      # ★ 内核**零第三方依赖** ⇒ 这一步不拉任何 crate ⇒ 构建可离线复现。
+      #   target-dir 由 .cargo/config.toml 固定在 kernel-rs/target ⇒ 二进制路径与本机一致。
+      - name: Build workspace (kernel + renderkit)
+        run: cargo build --release
+
+      - name: Unit tests
+        run: cargo test --release
+
+      # ★ 唯一的尺子:169 个用例 + 169 个逐字段快照。
+      #   退出码 0 = 全绿;1 = 有用例没过或与快照不一致;2 = 命令行用错了。
+      - name: Conformance suite
+        run: ./kernel-rs/target/release/conformance
+
+      - name: Machine-readable conformance report
+        if: always()
+        run: ./kernel-rs/target/release/conformance --json > conformance-report.json
+
+      - name: Upload conformance report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: conformance-report
+          path: conformance-report.json
+          if-no-files-found: ignore
+
+  selfcheck:
+    name: Docs · self-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      # ★ 对**设计文档自身**的自动核对(纯标准库 · 不调外部命令 · 不需要构建产物):
+      #   数字口径表(用例数 / #[test] 数 / 资产条目数)必须与实测一致;
+      #   声明了却没落到实现上的条目 = 缺陷。
+      - name: Design self-check
+        run: python3 docs/design/selfcheck.py
