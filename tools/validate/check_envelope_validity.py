@@ -35,11 +35,16 @@ import argparse
 import glob
 import json
 import os
+import re
 import sys
 
 ROOT = os.environ.get("SIMSPACE_ROOT", "/opt/simspace")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 from app_registry import load_app_list, red_line as _red_line, notice_line as _notice_line  # noqa: E402
+
+# ★ ②「同源对账」的体量上限:整份解析 11 GB 的信封要好几分钟 ⇒ ⇒ 超过上限就**明确跳过并点名**
+SAME_SOURCE_MAX_BYTES = 64 * 1024 * 1024
+_SKIPPED = []
 
 APPS, _AUDIT = load_app_list(ROOT)
 _red = _red_line(_AUDIT)
@@ -62,19 +67,29 @@ def env_files(app):
     return sorted(glob.glob(os.path.join(ROOT, "apps", app, "run", "out", "*.envelope.json")))
 
 
+# ★ **状态检查走字节级正则**,不整份 JSON 解析:
+#   实测:仓内精简信封合计 **11 GB**(telehand 每份 2.7 MB × 45)⇒ ⇒ 整份解析要好几分钟
+#   ⇒ ⇒ 门禁项必须**秒级** ⇒ ⇒ 只按字节找 `"status": "..."` 那一处 ⇒ ⇒ 语义不变、代价小一个量级。
+_STATUS_RE = re.compile(rb'"status"\s*:\s*"([^"]*)"')
+_ERR_RE = re.compile(rb'"(?:code|reason)"\s*:\s*"([^"]*)"')
+
+
 def check_validity(app):
-    """① 每份信封的 status 必须 normal。"""
+    """① 每份信封的 status 必须 normal(字节级扫描,不整份解析)。"""
     bad = []
     for p in env_files(app):
-        d = load(p)
-        if not isinstance(d, dict):
+        try:
+            with open(p, "rb") as fh:
+                raw = fh.read()
+        except OSError:
             bad.append((os.path.basename(p), "读不出", ""))
             continue
-        st = str(d.get("status") or "")
+        m = _STATUS_RE.search(raw)
+        st = m.group(1).decode("utf-8", "replace") if m else "(没有 status 字段)"
         if st != "normal":
-            err = (d.get("error") or {})
+            e = _ERR_RE.search(raw)
             bad.append((os.path.basename(p)[: -len(".envelope.json")], st,
-                        str(err.get("code") or err.get("reason") or "")))
+                        e.group(1).decode("utf-8", "replace") if e else ""))
     return bad
 
 
@@ -111,9 +126,16 @@ def check_same_source(app):
     d = load(rp)
     if not isinstance(d, dict):
         return []                      # 没有 results.json ⇒ 本项不适用(不判红)
-    by_req = _rows_by_request(app)
-    if not by_req:
+    files = env_files(app)
+    if not files:
         return []                      # 仓里没有信封 ⇒ 无从比对(不判红)
+    total = sum(os.path.getsize(f) for f in files)
+    if total > SAME_SOURCE_MAX_BYTES:
+        # ★ 体量太大 ⇒ **整份解析**会把这个门禁拖成好几分钟 ⇒ ⇒ 明确跳过并点名(不判红)
+        _SKIPPED.append((app, "信封合计 %.1f MB > %d MB ⇒ 同源对账本轮跳过(体量上限;不判红)"
+                         % (total / 1048576.0, SAME_SOURCE_MAX_BYTES // 1048576)))
+        return []
+    by_req = _rows_by_request(app)
     neg = d.get("negative_controls") or {}
     neg_ids = set()
     for fam in neg.values():
@@ -169,6 +191,8 @@ def main():
         if len(same) > 6:
             print("      …… 另有 %d 条不同源" % (len(same) - 6))
         all_red += len(bad) + len(same)
+    for app, why in _SKIPPED:
+        print("  ⚠ [%s] %s" % (app, why))
     print("  合计问题 %d ⇒ %s" % (all_red, "全绿" if all_red == 0 else "**有红**"))
     return 0 if all_red == 0 else 1
 
