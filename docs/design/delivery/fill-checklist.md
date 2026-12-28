@@ -2,7 +2,7 @@
 
 > **怎么用**：找到你负责的表 → 打开对应 `apps/<app>/catalog/fills/<类>.json` → 填 `defaults` 里**空着的字段** → 跑 `python3 tools/package/batch_fill.py --app <app> --apply` → 再跑 `python3 tools/package/preorder_audit.py` 看缺口变化。
 > **纪律**：模板只提供"往哪填"，**不代填** —— 价格/交期/来源必须人填并负责。
-> 合计 **71 个类 / 342 件**（四台）
+> 合计 **71 个类 / 342 件**（全部 6 台）
 
 ## 遥操作手（`telehand`）
 

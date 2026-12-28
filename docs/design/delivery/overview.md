@@ -55,7 +55,7 @@
 | 激光雕刻机 | `power-5` | 1 条 | 变体特有:resolution_ok |
 | 激光雕刻机 | `screw` (基线) | 4 条 | **全过** |
 | 激光雕刻机 | `small-200` | 4 条 | 变体特有:drift_bounded |
-| 扑翼轮式小车 | `baseline` (基线) | 128 条 | 设备级缺口:backlash_ok,battery_cg_ok,battery_fit_ok,battery_supply_ok,bearing_clearance_ok,car_moves_ok,crown_no_slip_ok,cut_envelope_ok,dowel_fit_ok,dowel_play_ok,energy_ok,flap_amplitude_ok,gear_mesh_ok,gear_ratio_ok,gear_tooth_ok,glue_free_ok,ground_balance_ok,joint_face_hold_ok,joint_fit_ok,joint_preload_ok,knock_ok,mass_ok,motor_margin_ok,nest_area_ok,no_slip_ok,omega_e_steady_ok,prop_clearance_ok,sheet_thickness_ok,stall_ok,tip_ok,torque_chain_ok,wheel_load_ok |
+| 扑翼轮式小车 | `baseline` (基线) | 128 条 | **全过** |
 | 遥控飞机 | `baseline` (基线) | 21 条 | **全过** |
 
 ## 已收口（本轮机检/工具产出）

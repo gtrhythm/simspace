@@ -44,6 +44,7 @@
 | `tools/validate/audit_single_source.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | – | – |
 | `tools/validate/check_assembly_vs_render.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | – | – |
 | `tools/validate/check_dynamic_cad_delivery.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tools/validate/check_envelope_validity.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_geometry_determinism.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_multi_model.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | `tools/validate/check_objects.py` | 清单化 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -90,6 +91,7 @@
 | `tools/package/apply_fastener_confirmations.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – | – |
 | `tools/package/apply_part_members.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – | – |
 | `tools/package/batch_fill.py` | 硬编码 | ✓ | ✓ | ✓ | ✓ | – | – |
+| `tools/package/build_dynamic_cad.py` | 硬编码 | – | – | – | – | ✓ | – |
 | `tools/package/build_telehand_hand.py` | 硬编码 | ✓ | – | – | – | – | – |
 | `tools/package/build_telehand_worn.py` | 硬编码 | ✓ | – | – | – | – | – |
 | `tools/package/compare_evaluators.py` | 硬编码 | ✓ | ✓ | – | – | – | – |
@@ -167,9 +169,9 @@
 
 ## 统计
 
-- **telehand**:覆盖 99 道门禁
-- **coffee-switch-actuator**:覆盖 99 道门禁
-- **lab-thermal**:覆盖 87 道门禁
-- **laser-engraver**:覆盖 130 道门禁
-- **flap-plane**:覆盖 23 道门禁
-- **rc-plane**:覆盖 22 道门禁
+- **telehand**:覆盖 100 道门禁
+- **coffee-switch-actuator**:覆盖 100 道门禁
+- **lab-thermal**:覆盖 88 道门禁
+- **laser-engraver**:覆盖 131 道门禁
+- **flap-plane**:覆盖 25 道门禁
+- **rc-plane**:覆盖 23 道门禁
