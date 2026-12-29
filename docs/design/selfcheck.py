@@ -291,12 +291,15 @@ for root, dirs, files in os.walk(DOCS):
             if not t:
                 continue
             tgt = os.path.normpath(os.path.join(root, t))
-            if os.path.exists(tgt):
-                continue
             rel_t = os.path.relpath(tgt, ROOT)
+            # ★ 分类**只看路径**,不问文件系统:产物目录按体例**永不入版本控制**
+            #   ⇒ 链接指到那儿就是产物链接,无论本机工作区里它存不存在。
+            #   (早先先问"文件在不在"再分类 ⇒ 本地 artifacts/ 有 2.9 GB ⇒ 少算一条,
+            #    干净检出里没有 ⇒ 多算一条 ⇒ 同一份代码两处数不同 ⇒ 判据本身不可靠。)
             if rel_t.split(os.sep)[0] in _PROD_DIRS:
                 prod_links.append(f"{os.path.relpath(fp, ROOT)}->{t}")
-            else:
+                continue
+            if not os.path.exists(tgt):
                 broken.append(f"{os.path.relpath(fp, ROOT)}->{t}")
 check("文档间相对链接无断裂", not broken, "; ".join(broken[:5]))
 # 产物链接不许静默:数必须与 §3.1 登记的一致(新增一条却没登记 ⇒ 判红)
