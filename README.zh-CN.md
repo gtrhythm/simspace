@@ -7,7 +7,7 @@
 
 *把零件、行为与判据放进一个空的三维空间 —— 拿回一份你能复核的判定结论。*
 
-[![CI](https://github.com/__GITHUB_OWNER__/simspace/actions/workflows/ci.yml/badge.svg)](https://github.com/__GITHUB_OWNER__/simspace/actions/workflows/ci.yml)
+[![CI](https://github.com/gtrhythm/simspace/actions/workflows/ci.yml/badge.svg)](https://github.com/gtrhythm/simspace/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Rust 1.99.1](https://img.shields.io/badge/rust-1.99.1%20pinned-orange.svg)](kernel-rs/rust-toolchain.toml)
 [![Zero deps](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](kernel-rs/Cargo.toml)
@@ -110,7 +110,7 @@
 ## 快速开始
 
 ```bash
-git clone https://github.com/__GITHUB_OWNER__/simspace.git
+git clone https://github.com/gtrhythm/simspace.git
 cd simspace
 
 # 编内核 —— 不需要网络,零第三方 crate

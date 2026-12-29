@@ -7,7 +7,7 @@
 
 *Put parts, behaviours and criteria into an empty 3D space — get back a verdict you can check.*
 
-[![CI](https://github.com/__GITHUB_OWNER__/simspace/actions/workflows/ci.yml/badge.svg)](https://github.com/__GITHUB_OWNER__/simspace/actions/workflows/ci.yml)
+[![CI](https://github.com/gtrhythm/simspace/actions/workflows/ci.yml/badge.svg)](https://github.com/gtrhythm/simspace/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Rust 1.99.1](https://img.shields.io/badge/rust-1.99.1%20pinned-orange.svg)](kernel-rs/rust-toolchain.toml)
 [![Zero deps](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](kernel-rs/Cargo.toml)
@@ -124,7 +124,7 @@ dependency licence to track.
 ## Quick start
 
 ```bash
-git clone https://github.com/__GITHUB_OWNER__/simspace.git
+git clone https://github.com/gtrhythm/simspace.git
 cd simspace
 
 # Build the kernel — no network needed, zero third-party crates
