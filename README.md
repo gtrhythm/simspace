@@ -226,7 +226,7 @@ Measured on the committed tree:
 ```
 Rust unit tests    141 passed / 0 failed
 Conformance        169 / 169 passed  (169 snapshots compared field by field)
-Design self-check  429 / 429 passed
+Design self-check  430 / 430 passed
 ```
 
 **Known gap, stated rather than hidden** — the kernel's per-member-step cost measures
@@ -249,7 +249,7 @@ variants disagree with each other or with reality.
 ```text
 conformance_cases           = 169
 unit_tests                  = 141
-design_selfcheck            = 429
+design_selfcheck            = 430
 applications                = 7
 budget_ns_per_member_step   = 200.0
 measured_ns_per_member_step = 8998.4..10533.6

@@ -268,7 +268,17 @@ for f in adrs:
     check(f"{f[:4]} 有状态/日期/背景/决策/后果/备选", all(k in body for k in ("状态:", "日期:", "## 背景", "## 决策", "## 后果", "## 备选")))
 
 # ---------- 9. 相对链接完好 ----------
+# ★ 分两类,**不许混**:
+#   ① **真断链** —— 目标本该入库却不在 ⇒ 判红
+#   ② **工作区产物链接** —— 目标在 media/ plugins/ examples/ artifacts/ 等**产物目录**
+#      (按体例不入版本控制)⇒ 仓内必然没有 ⇒ 公开仓里是 404。
+#      ⇒ 不判红,但**必须计数并登记**(§3.1)⇒ 悄悄新增一条却不登记 ⇒ 判红。
+#   ⇒ ★ 这里原来兜底到硬编码的 `/opt/simspace`(会话工作区):本地有那个路径 ⇒
+#     "看起来没断";**CI 上没有 ⇒ 判红**(实测踩过:GitHub Actions 首个 run 就挂在这条)。
+#     兜底路径是**机器特定的**,不能当判据 ⇒ 改成分类 + 登记。
 broken = []
+prod_links = []
+_PROD_DIRS = ("media", "plugins", "examples", "artifacts")
 for root, dirs, files in os.walk(DOCS):
     if "archive" in root:
         continue
@@ -278,14 +288,22 @@ for root, dirs, files in os.walk(DOCS):
         fp = os.path.join(root, f)
         for m in re.finditer(r"\]\((\.[^)#]*)(#[^)]*)?\)", read(fp)):
             t = m.group(1)
-            if t and not os.path.exists(os.path.normpath(os.path.join(root, t))):
-                # ★ 产物目录(media/ plugins/ examples/ artifacts/)只在**工作区**存在(不入版本控制)
-                #   ⇒ 家族仓里看着"断链"、工作区里可达 ⇒ 不算断裂
-                _alt = os.path.normpath(os.path.join("/opt/simspace",
-                                                    os.path.relpath(os.path.join(root, t), ROOT)))
-                if not os.path.exists(_alt):
-                    broken.append(f"{os.path.relpath(fp, ROOT)}->{t}")
+            if not t:
+                continue
+            tgt = os.path.normpath(os.path.join(root, t))
+            if os.path.exists(tgt):
+                continue
+            rel_t = os.path.relpath(tgt, ROOT)
+            if rel_t.split(os.sep)[0] in _PROD_DIRS:
+                prod_links.append(f"{os.path.relpath(fp, ROOT)}->{t}")
+            else:
+                broken.append(f"{os.path.relpath(fp, ROOT)}->{t}")
 check("文档间相对链接无断裂", not broken, "; ".join(broken[:5]))
+# 产物链接不许静默:数必须与 §3.1 登记的一致(新增一条却没登记 ⇒ 判红)
+_rd_links = read(rel(DOCS, "design", "README.md"))
+check("★ 工作区产物链接数 = §3.1 登记的(%d 条)" % len(prod_links),
+      "**%d**" % len(prod_links) in _rd_links and "工作区产物链接" in _rd_links,
+      "§3.1 里应登记 **%d** 条工作区产物链接(公开仓里它们是 404)" % len(prod_links))
 
 # ---------- 10. 场景清单含 M 组 / N 组 ----------
 cases_md = read(rel(DOCS, "CASES.md"))

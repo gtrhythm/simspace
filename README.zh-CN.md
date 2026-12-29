@@ -211,7 +211,7 @@ simspace/
 ```
 Rust 单测      141 passed / 0 failed
 验收套件        169 / 169 passed(169 个快照逐字段比对)
-设计自检        429 / 429 passed
+设计自检        430 / 430 passed
 ```
 
 **已知缺口,写出来而不是藏起来** —— 内核每成员每步实测 **≈9.0–10.5 µs**
@@ -231,7 +231,7 @@ Rust 单测      141 passed / 0 failed
 ```text
 conformance_cases           = 169
 unit_tests                  = 141
-design_selfcheck            = 429
+design_selfcheck            = 430
 applications                = 7
 budget_ns_per_member_step   = 200.0
 measured_ns_per_member_step = 8998.4..10533.6
